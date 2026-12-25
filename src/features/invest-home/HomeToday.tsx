@@ -25,7 +25,7 @@ function Card({ day }: { day: string }) {
       {hero.link && <Link to={hero.link.to}>{hero.link.label}<ChevronRight size={15} aria-hidden="true"/></Link>}
     </div>
     {hero.rest.length > 0 && <Link className="dc-rest" to="/invest/daily">
-      <span><b>另外留意 {hero.rest.length} 项</b><small>{hero.rest.map(t => t.title).join('；')}</small></span>
+      <span><b>另外留意</b><small>{hero.rest.map(t => t.title).join('；')}</small></span>
       <ChevronRight size={16} aria-hidden="true"/>
     </Link>}
     {result?.problem && <button type="button" onClick={retry}>重试穿透数据</button>}

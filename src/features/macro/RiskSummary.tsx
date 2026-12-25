@@ -1,9 +1,10 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ChevronDown } from 'lucide-react'
-import { stageFromSnapshot, type MacroSnapshot } from './indicators'
+import type { MacroSnapshot } from './indicators'
+import { riskAssessment, STAGE_PLAIN } from './riskStage'
 import { SIGNALS, signalTone } from './stages'
-import { checkQuality, QUALITY_LABEL } from './quality'
+import { QUALITY_LABEL } from './quality'
 import { glueNumbers } from '../../utils/plainWrap'
 import './risk-summary.css'
 
@@ -12,22 +13,9 @@ const names: Record<string, string> = {
   kre: '小银行股连续跑输大盘', dd: '标普比最高点跌了',
 }
 const labels = { yellow: '留意', red: '危险', green: '正常', gray: '缺失', blue: '参考' }
-/** 每个阶段一句结论、一句做什么；完整规则仍按 stages.ts */
-const PLAIN = [
-  { title: '没有出事的苗头', action: '照平时的规则做，不用为它动。' },
-  { title: '美国市场出现预警，先暂停新买个股', action: '已经拿着的不用因此卖。' },
-  { title: '出事的苗头不少', action: '不再加个股。该卖的，按买入前写好的条件卖。' },
-  { title: '已经在出事', action: '留着生活用的钱别动。指数按写好的规则分批买，别一次买满。' },
-] as const
 /** 利差换成百分点，其余照原单位 */
 const amount = (id: string, value: number, unit: string): string =>
   id === 'hy' ? (value / 100).toFixed(2) + ' 个百分点' : value.toLocaleString('zh-CN') + (unit ? ' ' + unit : '')
-
-export function riskAssessment(snap: MacroSnapshot) {
-  const reading = stageFromSnapshot(snap)
-  const { us, stageAffected } = checkQuality(snap, null)
-  return { ...reading, us, valid: !!reading.stage && !stageAffected.length }
-}
 
 export function RiskSummary({ snap, compact = false, assessment = riskAssessment(snap) }: {
   snap: MacroSnapshot; compact?: boolean; assessment?: ReturnType<typeof riskAssessment>
@@ -43,7 +31,7 @@ export function RiskSummary({ snap, compact = false, assessment = riskAssessment
   }).sort((a, b) => a.order - b.order)
   const triggers = rows.filter(r => r.tone === 'yellow' || r.tone === 'red')
   const valid = stage && assessment.valid
-  const status = !stage ? '信号还没到齐' : valid ? PLAIN[stage.level].title : '数据要先核对'
+  const status = !stage ? '信号还没到齐' : valid ? STAGE_PLAIN[stage.level].title : '数据要先核对'
   const reason = !valid
     ? rows.filter(r => r.tone === 'gray').map(r => r.name + QUALITY_LABEL[r.quality.quality]).join('、') + '，暂缓判断。'
     : triggers.length
@@ -76,7 +64,7 @@ export function RiskSummary({ snap, compact = false, assessment = riskAssessment
       </div>
       <h2>{status}</h2>
       <p className="risk-reason">{glueNumbers(reason)}</p>
-      {valid && <p className="risk-do"><b>要做什么：</b>{PLAIN[stage.level].action}</p>}
+      {valid && <p className="risk-do"><b>要做什么：</b>{STAGE_PLAIN[stage.level].action}</p>}
       {!compact && <p>它只管要不要新买个股。股票总共放多少，看<Link to="/invest/strategy">综合策略</Link>。</p>}
       {!compact && valid && <div className="risk-actions">
         <details><summary>这个阶段的完整规则</summary>

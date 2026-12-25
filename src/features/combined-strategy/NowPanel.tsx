@@ -10,7 +10,7 @@ import { OWNER_RESCORE, rescoreMatches, type OwnerRescore } from '../investment-
 import { findCandidate, worst2008Text } from '../strategy-lab/data/objective-rescore'
 import CapCalculator from './CapCalculator'
 import { SATELLITE_MAX_PCT } from './decision'
-import { formatSharePct, HEAT_LABEL, resolveExecutable, SCOPE_NOTE, tierLabel, visibleText } from './labels'
+import { formatSharePct, HEAT_LABEL, PLAN_ACTION, resolveExecutable, SCOPE_NOTE, tierLabel, visibleText } from './labels'
 import type { CombinedStrategyFile } from './types'
 import type { TacticalWatch } from './watch'
 
@@ -52,6 +52,8 @@ export default function NowPanel({
   const tier = current.macroTier
   const share = formatSharePct(current.equityShare)
   const official = current.official?.tier ? officialText(current.official.month) : null
+  // 雷达缺读数时原文说的是「只按仓位执行」，照样适用
+  const planStep = (text: string) => text.startsWith('雷达读数') || text.startsWith('等待') ? visibleText(text) : PLAN_ACTION
   const action = current.steps.find(step => step.title === '做法')?.text
   const capInput = useEquityCapInput()
   // 港股高股息 ETF 实盘（L-098 C2）读按新目标复算的数据；持仓一行读现组合的重算结果
@@ -93,7 +95,7 @@ export default function NowPanel({
             {heat && <span className="cs-heat" data-hot={current.heat === 'hot'}>市场{heat}</span>}
           </div>
           <p className="cs-now__instruction" data-testid="cs-instruction">{position.text}</p>
-          {action && !pendingMonth && <p className="cs-guidance">{visibleText(action)}</p>}
+          {action && !pendingMonth && <p className="cs-guidance">{planStep(action)}</p>}
           <div className="cs-review-day">
             <CalendarDays size={16} aria-hidden="true"/>
             {pendingMonth ? '待确认的月底' : outdated ? '原定复核' : '下次定档'} <b>{review || '待确认'}</b>
@@ -133,7 +135,7 @@ export default function NowPanel({
                 <li key={step.title} data-testid={`cs-step-${step.title}`}>
                   <span className="cs-now__step-no" aria-hidden="true">{i + 1}</span>
                   <strong className="cs-now__step-title">{step.title}</strong>
-                  <span className="cs-now__step-text">{visibleText(step.text)}</span>
+                  <span className="cs-now__step-text">{step.title === '做法' ? planStep(step.text) : visibleText(step.text)}</span>
                 </li>
               ))}
             </ol>

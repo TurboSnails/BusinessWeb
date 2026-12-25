@@ -1,7 +1,7 @@
 import { DOMESTIC_TABLE } from '../investment-plan/domesticProgress'
 import { monthDay } from '../../utils/monthDay'
 import type { ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import PlainCard from '../../components/PlainCard'
 import { ReachOddsNote } from './ReachOddsNote'
 import { issuerGroups } from '../portfolio-risk/issuers'
@@ -20,17 +20,24 @@ export function listedName(r: ReviewedGate): string {
 }
 
 export const reviewPath = (r: ReviewedGate): string => `/research-notes/${r.market}/${encodeURIComponent(r.code)}`
+/** 进公司页时记下从哪来，「返回公司研究」才能回到原列表 */
+function useFrom(): { from: string } {
+  const { pathname, search } = useLocation()
+  return { from: pathname + search }
+}
 /** 去看新结论：有公司页的进公司页，没有的打开研究报告 */
 export function ReviewLink({ review: r, children }: { review: ReviewedGate; children: ReactNode }): JSX.Element {
-  return r.report ? <a href={researchHref(r.report, import.meta.env.BASE_URL)} target="_blank" rel="noreferrer">{children}</a> : <Link to={reviewPath(r)}>{children}</Link>
+  const state = useFrom()
+  return r.report ? <a href={researchHref(r.report, import.meta.env.BASE_URL)} target="_blank" rel="noreferrer">{children}</a> : <Link to={reviewPath(r)} state={state}>{children}</Link>
 }
 /** 粗算挑出来的公司，逐家细看后的结果（2026-12-25 第二十一、二十二批） */
 const ROUGH_TRACK = '前六批排在最前面的一百五十六家（美国上市 70 家、A 股 76 家、港股 10 家），逐家细看以后没有一家够便宜。所以这里只说明下一批先看谁。'
 const percent = (gap: number): string => `${Math.max(1, Math.round(gap * 100))}%`
 
 /** 离便宜价最近的几家好公司；每天跟着报价自动变。只用已有的估价，不改评级 */
-export function NearCheapCard(): JSX.Element | null {
+export function NearCheapCard({ onOpen }: { /** 点公司名时记下列表滚到哪了 */ onOpen?: () => void }): JSX.Element | null {
   const list = useReviewedGates()
+  const state = useFrom()
   if (!list) return null
   const near = nearCheap(list)
   if (!near.length) return null
@@ -42,7 +49,7 @@ export function NearCheapCard(): JSX.Element | null {
       action={arrived.length ? '先点进去看最新消息和财报，没有变坏再考虑。' : <>等的只是个股。方案里的钱按各自的条件走，不用一起等。<Link to={DOMESTIC_TABLE}>看逐笔金额表</Link></>}
       rows={near.map(r => ({
         id: r.key,
-        label: <Link className="rn-link" to={reviewPath(r)}>{listedName(r)}</Link>,
+        label: <Link className="rn-link" to={reviewPath(r)} state={state} onClick={onOpen}>{listedName(r)}</Link>,
         word: distanceToGate(r),
         tone: r.gap! <= 0 ? 'good' : 'mid',
       }))}
@@ -53,6 +60,7 @@ export function NearCheapCard(): JSX.Element | null {
 /** 还没细看过的公司里，电脑粗算离便宜价最近的几家：下一批先看谁 */
 export function RoughNearCard({ market = 'all' }: { market?: 'all' | 'cn' | 'hk' | 'us' }): JSX.Element | null {
   const list = useRoughGates()
+  const state = useFrom()
   const near = list ? nearRough(list, { market }) : []
   if (!near.length) return null
   return (
@@ -60,7 +68,7 @@ export function RoughNearCard({ market = 'all' }: { market?: 'all' | 'cn' | 'hk'
       action="先别买。这是电脑拿每家公司和它自己过去四年比，粗算出来的，误差常有两成。"
       rows={near.map(r => ({
         id: r.key,
-        label: <Link className="rn-link" to={reviewPath(r)}>{listedName(r)}</Link>,
+        label: <Link className="rn-link" to={reviewPath(r)} state={state}>{listedName(r)}</Link>,
         word: r.gap! <= 0 ? `看着已经到了（约 ${gateText({ ...r, gate: Number(r.gate.toPrecision(3)) })}）` : `再跌约 ${percent(r.gap!)}（约 ${gateText({ ...r, gate: Number(r.gate.toPrecision(3)) })}）`,
         tone: 'mid' as const,
       }))}

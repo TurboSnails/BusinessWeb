@@ -49,12 +49,13 @@ function Earnings({ calendar }: { calendar: Calendar }) {
   </>
 }
 
-export function OwnerDaily({ book, calendar, reports, plan, loading = false, ready, boughtCount = 0 }: {
+export function OwnerDaily({ book, calendar, reports, plan, loading = false, ready, boughtCount = 0, heldCount = 0 }: {
   book: OwnerBook; calendar: Calendar; reports: Report[]; plan: Plan
   /** 正式档位还在读取 */
   loading?: boolean
+  /** 境内方案记了买好几笔、A 股四只拿着几只 */
+  boughtCount?: number; heldCount?: number
   /** 月底已收盘、结果还没出来：哪天能看到 */
-  boughtCount?: number
   ready?: string
 }) {
   const waiting = book.status === 'ready' ? null : NO_MARK[book.status]
@@ -79,7 +80,7 @@ export function OwnerDaily({ book, calendar, reports, plan, loading = false, rea
       <div className="dr-rule"><h3>美股股票比例</h3><p>{plan
         ? `按月调整的那部分钱，股票放 ${plan.target}%。月中不调${plan.review ? `，${tierReadyText(plan.review.slice(0, 7))}看新的` : ''}，个股不跟着动。`
         : loading ? '核对正式档位中…' : ready ? `月底的结果还没出来，先不变，${ready}再看。` : '正式档位暂缺，先不判断。'}</p></div>
-      <div className="dr-rule"><h3>境内第一笔</h3><p>{boughtCount ? `6 笔买好了 ${boughtCount} 笔。` : '还没开始买。'}<Link className="rf-link" to={DOMESTIC_TABLE}>看逐笔金额表</Link></p></div>
+      <div className="dr-rule"><h3>境内方案买到哪了</h3><p>{boughtCount || heldCount ? `前 5 笔买好了 ${boughtCount} 笔。${heldCount ? `A 股四只拿着 ${heldCount} 只。` : ''}` : '还没开始买。'}<Link className="rf-link" to={DOMESTIC_TABLE}>看逐笔金额表</Link></p></div>
       <div className="dr-rule"><h3>未来 {EARNINGS_WINDOW} 天财报</h3><Earnings calendar={calendar}/></div>
       {reports.length > 0 && <div className="dr-rule"><h3>最近已披露</h3>
         <ul>{reports.map(r => <ReportRow key={r.code} report={r}/>)}</ul>

@@ -2,6 +2,7 @@
 import React from 'react'
 import { SIGNAL_NAMES, type Direction, type Signal } from '../../features/signals/companySignals'
 import type { DcfSummary } from '../../features/dcf/filter'
+import { autoDcfExclusion } from '../../features/dcf/participation'
 import { formatMoneyAmount } from './scenarioPrices'
 
 const DIRECTION: Record<string, { text: string; dot?: string }> = {
@@ -23,6 +24,13 @@ function plainVerdict(s: Signal, dcf: DcfSummary | undefined): string {
   return s.verdict
 }
 
+/** 电脑估得离谱或靠不住时，不给价格、也不说便宜还是贵 */
+function skipText(dcf: DcfSummary | undefined): string | undefined {
+  const excluded = autoDcfExclusion(dcf)
+  if (!excluded) return undefined
+  return excluded.short === '缺少现价' ? '缺少现价，这次不看' : '这种算法不适合这家公司，不看'
+}
+
 export default function SignalStrip({ signals, dcf, outdated, caution, conflicts, reviewedWait }: {
   signals: readonly Signal[]
   reviewedWait?: boolean
@@ -41,6 +49,13 @@ export default function SignalStrip({ signals, dcf, outdated, caution, conflicts
       <h2 id="cd-strip-title" className="cd-sr-only">几种算法怎么看</h2>
       <dl className="cd-strip__grid">
         {signals.map(s => {
+          const skip = s.id === 'dcf' ? skipText(dcf) : undefined
+          if (skip) return (
+            <div key={s.id} data-signal={s.id}>
+              <dt className="rf-sub">{SIGNAL_NAMES.dcf}</dt>
+              <dd><span className="cd-strip__dir">{skip}</span></dd>
+            </div>
+          )
           const roughOnly = reviewedWait && s.id === 'dcf' && dcf?.source === 'auto' && dcf.price != null
           const d = roughOnly ? { text: '电脑粗算，只作参考', dot: 'rf-dot' } : dirOf(s.direction)
           return (

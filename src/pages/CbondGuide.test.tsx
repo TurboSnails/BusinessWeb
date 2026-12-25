@@ -73,7 +73,7 @@ describe('操作指南', () => {
     vi.setSystemTime(new Date('2027-01-04T06:00:00Z'))
     mockData({ forward: () => JSON_RESPONSE(CYCLE), alerts: FAIL })
     open()
-    expect(await screen.findByText(/今天是换仓日/)).toBeTruthy()
+    expect(await screen.findByText(/开始换仓，最晚 1 月 6 日/)).toBeTruthy()
     expect(await screen.findByText(/赎回核查数据尚未发布/)).toBeTruthy()
     expect(screen.getByText('甲转债')).toBeTruthy()
     expect(screen.queryByText('目标张数表')).toBeNull()
@@ -148,20 +148,10 @@ describe('操作指南', () => {
     vi.setSystemTime(new Date('2027-01-04T06:00:00Z'))
     mockData({ forward: () => JSON_RESPONSE(CYCLE), alerts: () => JSON_RESPONSE(CYCLE_ALERTS) })
     open()
-    await screen.findByText(/今天是换仓日/)
+    await screen.findByText(/开始换仓，最晚 1 月 6 日/)
     const steps = screen.getByRole('list', { name: '每个月的节奏' })
     const current = within(steps).getAllByRole('listitem').find(li => li.getAttribute('aria-current') === 'step')
     expect(current?.textContent).toContain('下一个交易日')
-  })
-
-  it('换仓窗口刚过（成交日 15:01）不点亮任何一步', async () => {
-    vi.setSystemTime(new Date('2027-01-04T07:01:00Z'))
-    mockData({ forward: () => JSON_RESPONSE(CYCLE), alerts: () => JSON_RESPONSE(CYCLE_ALERTS) })
-    open()
-    await screen.findByText(/本期调仓窗口已过/)
-    const steps = screen.getByRole('list', { name: '每个月的节奏' })
-    expect(within(steps).getAllByRole('listitem').some(li => li.getAttribute('aria-current') === 'step')).toBe(false)
-    expect(within(steps).queryByText('你在这里')).toBeNull()
   })
 
   it('成交日中午还在等名单：讲清到点没出就不换，且不点亮任何一步', async () => {
@@ -206,12 +196,11 @@ describe('操作指南', () => {
     expect(within(card).queryByRole('link', { name: '看公告提醒' })).toBeNull()
   })
 
-  it('过了指南期限，仍分开列出同一期两种方案的截止日', async () => {
-    vi.setSystemTime(new Date('2027-01-05T02:00:00Z'))
+  it('平时就写清下次从哪天开始换、最晚哪天换完', async () => {
     mockData()
     open()
-    await screen.findByTestId('cg-plain')
-    expect(screen.getByText(/本页指南的换仓期限是/).textContent).toBe('对照 12 月 31 日的名单。本页指南的换仓期限是 1 月 4 日 15:00。境内方案可以分几天换。最晚到 1 月 6 日收盘。')
+    const card = await screen.findByTestId('cg-plain')
+    expect(card.textContent).toContain('2027-01-04（周一） 开始换，最晚 1 月 6 日收盘（15:00）前换完。')
   })
 
   it('广核红条列出确切日期、最后转股日期、原公告与赎回价；长海到期兑付排在后面、不告急', async () => {
@@ -293,8 +282,7 @@ describe('操作指南', () => {
     visibility.mockRestore()
   })
 
-  it('到点自动移除数量，并显示窗口已过', async () => {
-    vi.setSystemTime(new Date('2027-01-04T06:59:59.950Z'))
+  it('到点不用刷新就改成「没换完的接着换」，个人清单保留', async () => {
     mockData({ forward: () => JSON_RESPONSE(CYCLE), alerts: () => JSON_RESPONSE(CYCLE_ALERTS) })
     // 控制系统钟和定时器，保留真实计时以完成异步数据读取。
     vi.useRealTimers()
@@ -304,8 +292,8 @@ describe('操作指南', () => {
     await act(async () => { await vi.advanceTimersByTimeAsync(0) })
     expect(screen.getByText('目标张数表', { exact: false })).toBeTruthy()
     await act(async () => { await vi.advanceTimersByTimeAsync(50) })
-    expect(screen.getByText(/本期调仓窗口已过/)).toBeTruthy()
-    expect(screen.queryByText(/^\d+ 张$/)).toBeNull()
+    expect(screen.getByText(/还没换完的，最晚 1 月 6 日/)).toBeTruthy()
+    expect(screen.getByText('甲转债').closest('li')?.textContent).toMatch(/\d+ 张/)
   })
 
   it('顶部卡片用大白话说结论，说明部分默认收起且每块有一句结果', async () => {
@@ -318,7 +306,7 @@ describe('操作指南', () => {
     const folds = [...document.querySelectorAll<HTMLDetailsElement>('details.pf-fold')]
     expect(folds.map(d => d.parentElement!.id)).toEqual(['cg-market', 'cg-calendar', 'cg-intro', 'cg-beginner', 'cg-why', 'cg-rules', 'cg-faq', 'cg-record', 'cg-closing'])
     expect(folds.every(d => !d.open)).toBe(true)
-    expect(document.querySelector('#cg-market .pf-plain')?.textContent).toBe('现在很贵：2018 年以来有 100% 的交易日不比现在贵。')
+    expect(document.querySelector('#cg-market .pf-plain')?.textContent).toBe('现在很贵：按价格和溢价合起来的分数，2018 年以来有 100% 的交易日不比现在贵。')
   })
 
   it('点页内目录直接打开对应的收起块', async () => {
@@ -345,5 +333,116 @@ describe('操作指南', () => {
     open()
     expect(screen.queryByTestId('cg-plain')).toBeNull()
     expect(document.querySelector('#cg-market .pf-plain')?.textContent).toBe('行情还在读取。')
+  })
+})
+
+describe('换仓窗口（1 月 4 日开始，最晚 1 月 6 日收盘）', () => {
+  const clear = alertsEnvelope({
+    ...CYCLE_ALERTS.data,
+    bonds: Object.fromEntries(Object.keys(ALERTS.bonds).map(code => [code, { name: ALERTS.bonds[code].name, status: 'clear' as const }])),
+    coverage: { ...ALERTS.coverage, failed: [] },
+  })
+  // 成交日收盘数据到了以后：holdings 已换成新名单，旧持仓只能从上一期名单取
+  const AFTER = {
+    ...CYCLE,
+    holdings: NEXT.picks.map(([code, name, rankClose]) => ({ code, name, rankClose, last: rankClose, ended: null })),
+    periods: [...FORWARD.periods, { rankDate: NEXT.rankDate, execDate: '2027-01-04' }],
+  }
+  const at = (time: string, forward: unknown = AFTER, alerts: unknown = { ...clear, data: { ...clear.data, checkedAt: time, asOf: time.slice(0, 10) }, asOf: time.slice(0, 10) }) => {
+    vi.setSystemTime(new Date(time))
+    mockData({ forward: () => JSON_RESPONSE(forward), alerts: () => JSON_RESPONSE(alerts) })
+    open()
+    return screen.findByTestId('cg-plain')
+  }
+
+  it.each([
+    ['2027-01-04T11:00:00+08:00', CYCLE, '今天要换仓', '最晚 1 月 6 日收盘（15:00）前换完'],
+    ['2027-01-04T15:01:00+08:00', CYCLE, '没换完的接着换', '还没换完的，最晚 1 月 6 日收盘（15:00）前换完；已经换完就不用动。'],
+    ['2027-01-05T11:00:00+08:00', AFTER, '没换完的接着换', '还没换完的，最晚 1 月 6 日收盘（15:00）前换完'],
+    ['2027-01-06T14:59:00+08:00', AFTER, '没换完的接着换', '还没换完的，最晚 1 月 6 日收盘（15:00）前换完'],
+    ['2027-01-06T15:01:00+08:00', AFTER, '现在不用换仓', '这个月不用换仓'],
+  ])('%s', async (time, forward, title, text) => {
+    const card = await at(time, forward)
+    expect(within(card).getByRole('heading', { name: title })).toBeTruthy()
+    expect(card.textContent).toContain(text)
+  })
+
+  it.each([
+    ['收盘数据未到', CYCLE],
+    ['收盘数据已到', AFTER],
+  ])('第 2 天仍能看到要卖的旧债、要买的新债，并按实际持仓换算张数（%s）', async (_, forward) => {
+    await at('2027-01-05T11:00:00+08:00', forward)
+    fireEvent.click(screen.getByRole('button', { name: '我已经有仓位' }))
+    fireEvent.change(screen.getByLabelText('可用现金（元）'), { target: { value: '50000' } })
+    for (const input of screen.getAllByRole('spinbutton').filter(el => el.closest('.cg-positions'))) {
+      const old = /广核|长海/.test(input.closest('label')!.textContent!)
+      fireEvent.change(input, { target: { value: old ? '100' : '0' } })
+    }
+    const list = within(screen.getByRole('region', { name: '清单' }))
+    const sell = within(list.getByRole('heading', { name: /卖出 \/ 退出名单/ }).closest('section')!)
+    expect(sell.getByText('广核转债').closest('li')?.textContent).toMatch(/卖出100 张/)
+    expect(sell.getByText('长海转债')).toBeTruthy()
+    // 卖出成交后把旧债改成 0 张，买入张数随之给出
+    for (const input of screen.getAllByRole('spinbutton').filter(el => el.closest('.cg-positions'))) {
+      fireEvent.change(input, { target: { value: '0' } })
+    }
+    const buy = within(list.getByRole('heading', { name: /买入 \/ 新入名单/ }).closest('section')!)
+    expect(buy.getByText('甲转债').closest('li')?.textContent).toMatch(/买入\d+ 张/)
+  })
+
+  it('换成新名单后，没卖掉的旧债有公告仍然提醒；窗口过了才撤下', async () => {
+    await at('2027-01-05T11:00:00+08:00', AFTER, CYCLE_ALERTS)
+    expect(within(screen.getByRole('region', { name: '先看这里：有转债发了公告' })).getByText(/广核转债（127110）/)).toBeTruthy()
+    cleanup()
+    resetDataJsonCache()
+    await at('2027-01-06T15:01:00+08:00', AFTER, CYCLE_ALERTS)
+    expect(screen.queryByRole('region', { name: '先看这里：有转债发了公告' })).toBeNull()
+  })
+})
+
+describe('默认资金跟着「我的策略」的总本金', () => {
+  const input = async () => {
+    mockData()
+    open()
+    await screen.findByTestId('cg-plain')
+    return (screen.getByLabelText('专项资金（元）') as HTMLInputElement).value
+  }
+
+  it('没填总本金：5 万元，不写比例说明', async () => {
+    expect(await input()).toBe('50000')
+    expect(screen.queryByText(/按你填的总本金/)).toBeNull()
+  })
+
+  it('填了 5 万：只算 5,000 元，说明不够买', async () => {
+    localStorage.setItem('owner-plan-domestic-wan', '5')
+    expect(await input()).toBe('5000')
+    expect(screen.getByText('按你填的总本金 5 万的 10% 算。')).toBeTruthy()
+    expect(screen.queryByText(/这笔钱凑不齐/)).toBeNull()
+  })
+
+  it('填了 100 万：按 10 万元算', async () => {
+    localStorage.setItem('owner-plan-domestic-wan', '100')
+    expect(await input()).toBe('100000')
+    expect(screen.getByText('按你填的总本金 100 万的 10% 算。')).toBeTruthy()
+  })
+
+  it('没改过资金时，总本金改了跟着变；自己改过就用自己的', async () => {
+    localStorage.setItem('owner-plan-domestic-wan', '100')
+    expect(await input()).toBe('100000')
+    cleanup()
+    resetDataJsonCache()
+    localStorage.setItem('owner-plan-domestic-wan', '200')
+    expect(await input()).toBe('200000')
+    fireEvent.change(screen.getByLabelText('专项资金（元）'), { target: { value: '80000' } })
+    expect(screen.queryByText(/按你填的总本金/)).toBeNull()
+    cleanup()
+    resetDataJsonCache()
+    expect(await input()).toBe('80000')
+  })
+
+  it('钱凑不齐时写明先不买和最少要多少', async () => {
+    localStorage.setItem('owner-plan-domestic-wan', '1')
+    expect(await input()).toBe('1000')
+    expect(screen.getByText(/^这笔钱凑不齐 2 只，先不买，放货币基金。最少约要 [\d,]+ 元。$/)).toBeTruthy()
   })
 })

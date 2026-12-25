@@ -33,7 +33,7 @@ describe('我的策略页', () => {
     expect(row.todo).toContain('先放货币基金，等每只下一次买入信号再买')
     const bear = monthTodo({ suggested: 85, tierLabel: '偏进攻', refill: READING, broad: { ...broad, hs300Bull: false } })[3]
     expect(bear.reading).toBe('熊市（先不买新的）；4 只里该拿着 3 只（沪深 300、中证 500、中证 1000）')
-    expect(bear.todo).toBe('现在算熊市，先不买新的：想开始就等牛市里下一次买入信号；已经拿着的 3 只，出现卖出信号再卖')
+    expect(bear.todo).toBe('现在算熊市，先不买新的：想开始就等牛市里下一次买入信号')
     const unknown = monthTodo({ suggested: null, tierLabel: null, refill: null, broad: { ...broad, hs300Bull: null } })[3]
     expect(unknown).toMatchObject({ reading: '市场状态待核实', todo: '等待市场状态更新' })
     const fresh = { ...broad, items: [...broad.items.slice(0, 3), { ...broad.items[3], pending: 'buy' as const }] }

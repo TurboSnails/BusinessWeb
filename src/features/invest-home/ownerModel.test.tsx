@@ -15,7 +15,9 @@ import type { EarningsTrackFile } from '../research-hub/earningsTrack'
 import { DailyTasks, dailyVerdict } from './DailyTasks'
 import { HomeToday } from './HomeToday'
 import { OwnerDaily } from './OwnerDaily'
-import { overCap, ownerBook, ownerCalendar, holdOffTask, ownerTasks, premiumTask, recentReports, swingExitTasks } from './ownerModel'
+import type { BroadItem } from '../investment-plan/broadSignals'
+import { cautiousShare } from '../investment-plan/ownerPlanDomestic'
+import { broadTasks, cbondTasks, overCap, ownerBook, ownerCalendar, holdOffTask, ownerTasks, premiumTask, recentReports, startTask, swingExitTasks, yearlyTask } from './ownerModel'
 
 afterEach(() => { cleanup(); localStorage.clear() })
 
@@ -64,7 +66,7 @@ describe('作者模拟组合', () => {
 
   it('先不加仓的持仓合成一条，说法相同的并在一起；芯片和云合计超线另列，都不算今天要处理', () => {
     const task = holdOffTask()!
-    expect(task).toMatchObject({ title: '先不加仓 · 6 只持仓', tone: 'info' })
+    expect(task).toMatchObject({ title: '作者模拟组合 · 6 只先不加仓', tone: 'info' })
     expect(task.note).toBe('谷歌：2 月 3 日看财报。\n其余 5 只等各自下次财报，今天不用卖。')
     const basis = task.details!.join('')
     expect(basis).toMatch(/^谷歌[^。]*：花完投资后剩下的现金连续两个季度是负数。2 月 3 日的财报还是这样，就先减一半。/)
@@ -105,6 +107,70 @@ describe('作者模拟组合', () => {
     expect(ownerTasks({ book: ownerBook(marks, now), calendar: none, reports: [], monthEnd: null, premium: task })[0]).toBe(task)
   })
 
+  it('提醒买时写清最高多少钱；月底可能降档就先按较低的比例买', () => {
+    const list = [{ code: '513650', name: '南方标普 500 ETF', kind: 'etf' as const, date: at(1), premium: 0.02, base: 1.7829 }]
+    const soon = { status: 'change' as const, direction: 'down' as const, from: 'lean-offense' as const, to: 'neutral' as const, asOf: '2026-12-24', remaining: 4, condition: '' }
+    const note = (careful: ReturnType<typeof cautiousShare>) => premiumTask(list, new Date(at(2) + 'T20:00:00+08:00'), { careful, capital: 500_000 })!.note
+    expect(note(null)).toContain('下单写限价，最高 1.836 元，超过就不买')
+    expect(note(null)).not.toContain('先按较低')
+    expect(note(cautiousShare(soon, false))).toContain('按月那份先按较低的 70% 买，约 14 万：月底可能降，1 月 2 日中午看结果再补。')
+    // 离月底还早、补仓生效、升档，都照本月比例买
+    for (const outlook of [{ ...soon, remaining: 6 }, { ...soon, direction: 'up' as const }, null]) expect(cautiousShare(outlook, false)).toBeNull()
+    expect(cautiousShare(soon, true)).toBeNull()
+  })
+
+  it('还没买的人知道哪天能先买什么；两样都买了就不再提', () => {
+    const sat = new Date('2026-12-26T09:00:00+08:00')
+    expect(startTask([], sat)).toMatchObject({ title: '按方案买还没开始。12 月 28 日可以先买货币基金和红利低波', tone: 'info' })
+    expect(startTask(['cash'], new Date('2026-12-28T10:00:00+08:00'))!.title).toBe('今天可以先买红利低波')
+    expect(startTask(['cash', 'lowvol'], sat)).toBeNull()
+  })
+
+  it('可转债换仓那三天提醒买过的人；没买但已开始、钱也够的只作关注', () => {
+    const on = (time: string, bought: ('cash' | 'cbond')[], capital = 1_000_000) =>
+      cbondTasks({ bought, started: bought.length > 0, capital, now: new Date(time) }).map(t => [t.tone, t.title])
+    expect(on('2027-01-05T10:00:00+08:00', ['cbond'])).toEqual([['watch', '可转债这几天要换，最晚 1 月 6 日收盘']])
+    expect(on('2027-01-05T10:00:00+08:00', ['cash'])).toEqual([['info', '可转债可以买了，最晚 1 月 6 日收盘']])
+    expect(on('2027-01-05T10:00:00+08:00', ['cash'], 100_000)).toEqual([])
+    expect(on('2027-01-06T15:01:00+08:00', ['cbond'])).toEqual([])
+    expect(on('2026-12-28T10:00:00+08:00', ['cbond'])).toEqual([])
+    expect(on('2027-01-05T10:00:00+08:00', [])).toEqual([])
+  })
+
+  it('手里的转债出了强赎公告，平时也提醒；过了最后交易日不再提', () => {
+    const forward = { rankings: [], missedRankings: [], holdings: [{ code: '110001', name: '甲转债', last: 130, rankClose: 128, ended: null }], periods: [{ rankDate: '2026-11-30', execDate: '2026-12-01' }], summary: null }
+    const alerts = { bonds: { 110001: { name: '甲转债', status: 'alert', kind: 'redeem', lastTradeDate: '2026-12-29' }, 110002: { name: '没拿的', status: 'alert', kind: 'redeem' } } } as unknown as NonNullable<Parameters<typeof cbondTasks>[0]['alerts']>
+    const on = (time: string, bought: 'cbond'[]) => cbondTasks({ bought, started: true, capital: null, now: new Date(time), forward, alerts })
+    expect(on('2026-12-28T10:00:00+08:00', ['cbond'])).toMatchObject([{ title: '可转债有公告：甲转债', tone: 'watch', note: '甲转债已公告强赎，最晚 12 月 29 日收盘前卖。手里有就马上处理，拖过会亏很多。' }])
+    expect(on('2026-12-30T10:00:00+08:00', ['cbond'])).toEqual([])
+    expect(on('2026-12-28T10:00:00+08:00', [])).toEqual([])
+  })
+
+  it('A 股基金：拿着的该卖要提醒，没拿的不提；买入信号只提醒已经开始、买得起一手的', () => {
+    const item = (over: Partial<BroadItem>): BroadItem => ({ code: '510500', name: '', index: '中证 500', date: '2026-12-25', close: 6.365, holding: true, pending: null, lastSignal: null, ...over })
+    const file = { asOf: '2026-12-25', hs300Bull: false, items: [item({ pending: 'sell' }), item({ code: '510300', index: '沪深 300', close: 3.978, holding: false, pending: 'buy' })] }
+    const on = (over: Partial<Parameters<typeof broadTasks>[0]>) => broadTasks({ file, stale: false, held: [], started: false, capital: 100_000, now: new Date('2026-12-26T09:00:00+08:00'), ...over })
+    expect(on({})).toEqual([])
+    expect(on({ started: true, held: ['510500'] })).toMatchObject([
+      { title: 'A 股基金要卖：中证 500', tone: 'watch', note: '12 月 28 日开盘卖，钱转回货币基金。卖完在金额表里去掉勾。' },
+      { title: 'A 股基金可以买：沪深 300', tone: 'watch', note: '12 月 28 日开盘买，每只约 1,250 元，从货币基金转出。' },
+    ])
+    // 一份只有 250 元，买不起一手
+    expect(on({ started: true, capital: 20_000 })).toEqual([])
+    // 开盘过了还没卖：继续催，不会变成「等新记录」
+    expect(on({ held: ['510500'], now: new Date('2026-12-28T10:00:00+08:00') })[0].note).toContain('该卖了，还没卖就尽快卖')
+    expect(on({ held: ['510500'], stale: true })).toMatchObject([{ title: 'A 股基金的信号待更新', tone: 'unknown' }])
+    expect(on({ held: ['510500'], file: null })).toMatchObject([{ tone: 'unknown' }])
+    expect(on({ held: ['510500'], file: undefined })).toEqual([])
+  })
+
+  it('比例调回原样：2027 年刚开始买不提醒，2028 年起每年 1 月头几天提醒', () => {
+    expect(yearlyTask(true, new Date('2027-01-04T10:00:00+08:00'))).toBeNull()
+    expect(yearlyTask(true, new Date('2028-01-04T10:00:00+08:00'))).toMatchObject({ tone: 'watch' })
+    expect(yearlyTask(false, new Date('2028-01-04T10:00:00+08:00'))).toBeNull()
+    expect(yearlyTask(true, new Date('2028-02-01T10:00:00+08:00'))).toBeNull()
+  })
+
   it('行情缺失或过期不判断偏离，结论写资料不全', () => {
     expect(ownerBook(missing, now)).toMatchObject({ status: 'missing', daily: null, seats: [], over: [] })
     const old = ownerBook(marks, new Date(at(12) + 'T20:00:00Z'))
@@ -138,12 +204,18 @@ describe('作者模拟组合', () => {
     const [task] = ownerTasks({ ...base, plan, day: '2027-01-04' })
     expect(task).toMatchObject({ title: '计划里的股票比例已从 85% 改为 70%', tone: 'info' })
     expect(task.note).toContain('按月那份标普还没买，没有东西要卖')
-    const input = { ...base, plan, day: '2027-01-04', capital: 1_000_000, shares: { previous: 0.85, current: 0.7 } }
+    const input = { ...base, plan, day: '2027-01-04', capital: 1_000_000, shares: { previous: 0.85, current: 0.7, refill: false, refillBefore: false } }
     expect(ownerTasks({ ...input, bought: ['cash', 'hold'] })[0].note).toContain('没有东西要卖')
     expect(ownerTasks({ ...input, bought: ['refill'] })[0].note).toContain('从 34 万调到 28 万')
-    expect(ownerTasks({ ...input, bought: ['cash', 'hold', 'refill', 'broad', 'cbond', 'lowvol'] })[0].note).toContain('从 34 万调到 28 万')
-    expect(ownerTasks({ ...input, bought: ['refill'], shares: { previous: 0.85, current: 1 } })[0].note).toContain('从 34 万调到 40 万')
-    expect(ownerTasks({ ...input, bought: ['refill'], shares: null })[0].note).toContain('按新比例调。')
+    expect(ownerTasks({ ...input, bought: ['cash', 'hold', 'refill', 'cbond', 'lowvol'] })[0].note).toContain('从 34 万调到 28 万')
+    expect(ownerTasks({ ...input, bought: ['refill'], shares: { previous: 0.85, current: 1, refill: true, refillBefore: false } })[0].note).toContain('从 34 万调到 40 万：从货币基金转约 6 万买标普基金')
+    // 新一月的配置还没算出来：不催着调，只说哪天有数
+    expect(ownerTasks({ ...input, bought: ['refill'], shares: null })[0]).toMatchObject({ tone: 'info', note: '2026-12-31 正式定档。先别动，要调多少 1 月 5 日前后出来。' })
+    // 档位没变，补仓开始或结束照样要调
+    const same = { ...input, plan: { ...plan, unchanged: true }, bought: ['refill'] as const }
+    expect(ownerTasks({ ...same, shares: { previous: 0.7, current: 1, refill: true, refillBefore: false } })).toMatchObject([{ title: '大跌后的补仓开始了', tone: 'watch' }])
+    expect(ownerTasks({ ...same, shares: { previous: 1, current: 0.7, refill: false, refillBefore: true } })).toMatchObject([{ title: '补仓结束了', tone: 'watch' }])
+    expect(ownerTasks({ ...same, shares: { previous: 1, current: 1, refill: true, refillBefore: true } })).toEqual([])
     expect(ownerTasks({ ...base, plan, day: '2027-01-15' })).toEqual([])
     expect(ownerTasks({ ...base, plan: { ...plan, unchanged: true }, day: '2027-01-04' })).toEqual([])
   })

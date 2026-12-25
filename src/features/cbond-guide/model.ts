@@ -29,7 +29,7 @@ export function monthSchedule(month: string) {
   return covered(rankDate) && covered(execDate) ? { rankDate, execDate } : null
 }
 
-type State = 'before-close' | 'waiting-list' | 'list-ready' | 'rebalance-today' | 'window-passed' | 'missed' | 'late' | 'holding' | 'unconfirmed'
+type State = 'before-close' | 'waiting-list' | 'list-ready' | 'rebalance-today' | 'switching' | 'missed' | 'late' | 'holding' | 'unconfirmed'
 
 function timelyRanking(data: Forward | null, rankDate: string, execDate: string, now: Date): Ranking | null {
   const deadline = beijingTime(execDate, '15:00')
@@ -43,14 +43,18 @@ type GuideState = {
   schedule: ReturnType<typeof monthSchedule>
   pending: Ranking | null
   days: number | null
+  /** 这期换仓最晚哪天收盘前换完 */
+  end: string | null
 }
 
 export function guideState(data: Forward | null, now: Date): GuideState {
   const today = beijingDate(now)
   const thisMonth = monthSchedule(today.slice(0, 7))
   const lastMonth = monthSchedule(addDays(`${today.slice(0, 7)}-01`, -1).slice(0, 7))
-  if (!covered(today) || (!thisMonth && (!lastMonth || today > lastMonth.execDate))) {
-    return { key: 'unconfirmed', schedule: null, pending: null, days: null }
+  const windowEnd = (schedule: ReturnType<typeof monthSchedule>) =>
+    schedule && domesticWindow(schedule.rankDate.slice(0, 7))?.end || null
+  if (!covered(today) || (!thisMonth && (!lastMonth || today > (windowEnd(lastMonth) ?? lastMonth.execDate)))) {
+    return { key: 'unconfirmed', schedule: null, pending: null, days: null, end: null }
   }
   const active = thisMonth && today >= thisMonth.rankDate ? thisMonth : lastMonth
   if (active && active.rankDate >= FIRST_RANK) {
@@ -58,40 +62,57 @@ export function guideState(data: Forward | null, now: Date): GuideState {
     const pending = timelyRanking(data, rankDate, execDate, now)
     const missed = data?.missedRankings.includes(rankDate)
     const past = now.getTime() >= beijingTime(execDate, GUIDE_CLOSE)
+    const end = windowEnd(active)
     let key: State | null = null
     if (missed) key = 'missed'
     else if (now.getTime() < beijingTime(rankDate, '15:00')) key = 'before-close'
     else if (past && !pending) key = 'late'
-    else if (today <= execDate) {
-      if (past) key = 'window-passed'
-      else if (!pending) key = 'waiting-list'
+    // 模型按成交日 15:00 记账；实际操作最晚到窗口最后一天收盘
+    else if (past && end && now.getTime() < beijingTime(end, GUIDE_CLOSE)) key = 'switching'
+    else if (!past && today <= execDate) {
+      if (!pending) key = 'waiting-list'
       else key = today === execDate ? 'rebalance-today' : 'list-ready'
     }
-    if (key) return { key, schedule: active, pending: missed ? null : pending, days: null }
+    if (key) return { key, schedule: active, pending: missed ? null : pending, days: null, end }
   }
   return {
     key: thisMonth ? 'holding' : 'unconfirmed',
-    schedule: thisMonth, pending: null,
+    schedule: thisMonth, pending: null, end: windowEnd(thisMonth),
     days: thisMonth ? tradingDaysBetween('cn', today, thisMonth.execDate) : null,
   }
 }
 
-export function modelHoldings(data: Forward | null) {
-  const lastPeriod = data?.periods.at(-1)
+function latestPrices(data: Forward | null, codes: Set<string>) {
   const prices = new Map<string, { price: number; priceDate: string }>()
-  const held = new Set(data?.holdings.map(h => h.code))
   for (const [date, quotes] of data?.prices ?? []) {
     for (const [code, price] of Object.entries(quotes)) {
-      if (held.has(code) && price && (!prices.has(code) || prices.get(code)!.priceDate < date)) {
+      if (codes.has(code) && price && (!prices.has(code) || prices.get(code)!.priceDate < date)) {
         prices.set(code, { price, priceDate: date })
       }
     }
   }
+  return prices
+}
+
+export function modelHoldings(data: Forward | null) {
+  const lastPeriod = data?.periods.at(-1)
+  const prices = latestPrices(data, new Set(data?.holdings.map(h => h.code)))
   const bonds: Bond[] = (data?.holdings ?? []).map(h => ({
     code: h.code, name: h.name, ended: Boolean(h.ended),
     ...(!h.ended && prices.get(h.code) || { price: h.rankClose, priceDate: lastPeriod?.rankDate ?? null }),
   }))
   return { rankDate: lastPeriod?.rankDate ?? null, bonds }
+}
+
+/** 换仓窗口里要卖的旧持仓。成交日收盘数据到了以后 holdings 已是 rankDate 的新名单，旧的要从上一期名单取 */
+export function holdingsBefore(data: Forward | null, rankDate: string) {
+  if (data?.periods.at(-1)?.rankDate !== rankDate) return modelHoldings(data)
+  const priorDate = data.periods.at(-2)?.rankDate ?? null
+  const old = rankingBonds(data.rankings.find(r => r.rankDate === priorDate) ?? null)
+  const prices = latestPrices(data, new Set(old.map(b => b.code)))
+  const ended = new Set(data.ended?.map(([code]) => code))
+  const bonds: Bond[] = old.map(b => ({ ...b, ended: ended.has(b.code), ...(!ended.has(b.code) && prices.get(b.code)) }))
+  return { rankDate: priorDate, bonds }
 }
 
 export function rankingBonds(ranking: Ranking | null): Bond[] {
@@ -151,7 +172,7 @@ export function nextDomesticWindow(now: Date) {
 export function bondWindowText(now: Date) {
   const window = nextDomesticWindow(now)
   if (!window) return '换仓日期待确认。'
-  return `境内方案 ${monthDay(window.start)}开始，最晚 ${monthDay(window.end)}收盘换完。指南按 ${monthDay(window.start)} 15:00 记成交。`
+  return `${monthDay(window.start)}开始，最晚 ${monthDay(window.end)}收盘前买完`
 }
 
 const alertNames = { redeem: '已公告强赎', maturity: '到期赎回', credit: '信用风险', delist: '退市风险' }

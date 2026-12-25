@@ -44,6 +44,13 @@ describe('SignalStrip', () => {
       cleanup()
     }
   })
+  it('电脑估得离现价太远或靠不住：不给价格，也不说便宜还是贵', () => {
+    for (const bad of [{ ...dcf, price: 23, mos: -0.77 }, { ...dcf, price: 260, mos: 1.6 }, { ...dcf, credibility: 'low' as const }]) {
+      expect(cells({}, bad).dcf).toBe('按现金流算这种算法不适合这家公司，不看')
+      cleanup()
+    }
+    expect(cells({}, { ...dcf, source: 'mine', price: 23, mos: -0.77 }).dcf).toContain('$23')
+  })
   it('估得比现在低、没有估价都照实写', () => {
     expect(cells({ scenarios: [{ name: '基准', price: usd(80) }] }).scenario).toBe('按正常情况估比现在低 20%要小心')
     cleanup()

@@ -1,14 +1,14 @@
 // /invest/my-rules「只在境内买」：填多少钱，就把上面的方案换算成一笔一笔的金额。独立一块，不写回方案、规则信号或持仓。
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { beijingDate, bondWindowText, domesticBondList, nextBuyDay } from '../../cbond-guide/model'
+import { beijingDate, bondWindowText, domesticBondList, nextBuyDay, nextDomesticWindow } from '../../cbond-guide/model'
 import { useBondLists } from '../../cbond-guide/useGuideData'
 import { monthDay } from '../../../utils/monthDay'
 import { PURCHASES, useDomesticProgress, type Purchase } from '../domesticProgress'
 import PlainFold from '../../../components/PlainFold'
 import { TableWrap } from '../../../components/ui'
 import { loadDataJson } from '../../../utils/dataJson'
-import { BROAD_ETFS, CAPITAL_WAN, CBOND_COUNT, CBOND_LOT, DOMESTIC_CAPITAL, DOMESTIC_TIERS, PREMIUM_LINE, SP500_FUNDS, domesticAmounts, parseCapital, OLD_PREMIUM, premiumDate, premiumState, spPremiums, wan, type PremiumReading } from '../ownerPlanDomestic'
+import { BROAD_ETFS, CAPITAL_WAN, CASH_LOT, CBOND_COUNT, CBOND_LOT, DOMESTIC_CAPITAL, DOMESTIC_TIERS, PREMIUM_LINE, SP500_FUNDS, cautiousShare, domesticAmounts, limitText, parseCapital, OLD_PREMIUM, premiumDate, premiumState, spPremiums, wan, type PremiumReading } from '../ownerPlanDomestic'
 import { refillGap, type useRuleReadings } from './OwnerRulesCard'
 
 const pct = (n: number): string => `${(n * 100).toFixed(1).replace('-', '−')}%`
@@ -23,9 +23,13 @@ export function domesticPlain(premiums: PremiumReading[] | undefined, now = new 
     : `先不买标普 500 基金：最便宜的也贵了 ${pct(pick.premium)}，等降到 ${line} 以内。`
 }
 
-export function OwnerPlanDomestic({ readings, fetcher }: { readings: Pick<ReturnType<typeof useRuleReadings>, 'signals' | 'refill'>; fetcher?: typeof fetch }): JSX.Element {
+function Tick({ on, label, name, flip }: { on: boolean; label: string; name: string; flip: () => void }): JSX.Element {
+  return <label className="ip-bought"><input type="checkbox" checked={on} onChange={flip} aria-label={label} />{name}</label>
+}
+
+export function OwnerPlanDomestic({ readings, fetcher }: { readings: Pick<ReturnType<typeof useRuleReadings>, 'signals' | 'refill'> & Partial<Pick<ReturnType<typeof useRuleReadings>, 'broad' | 'outlook'>>; fetcher?: typeof fetch }): JSX.Element {
   const [premiums, setPremiums] = useState<PremiumReading[]>()
-  const { saved, changeCapital, bought, toggle } = useDomesticProgress()
+  const { saved, changeCapital, bought, toggle, held, toggleHeld } = useDomesticProgress()
   const text = saved ?? String(DOMESTIC_CAPITAL / 10_000)
   const typed = parseCapital(text)
   const lists = useBondLists(fetcher)
@@ -47,10 +51,26 @@ export function OwnerPlanDomestic({ readings, fetcher }: { readings: Pick<Return
   const bondsShort = a.cbondEach < CBOND_LOT
   const month = next ? `${next.t.slice(0, 4)} 年 ${Number(next.t.slice(5, 7))} 月` : ''
   const { pick, old, reference } = premiumState(premiums ?? [], now)
-  const nextPurchase = (Object.keys(PURCHASES) as Purchase[]).find(id => !bought.includes(id))
-  const rows: { id: Purchase; when: string; what: string; amount: string; note: React.ReactNode }[] = [
-    { id: 'cash', when: '开始那天', what: '货币基金（如 511880、511990）', amount: yuan(a.parked), note: <>
-      等着买标普的 {wan(a.parked - a.broad)}，加规则④的 {wan(a.broad)}。
+  const cheap = !!pick && pick.premium <= PREMIUM_LINE
+  // 月底很可能降档时，按月那份先按较低的比例买
+  const careful = next ? cautiousShare(readings.outlook, next.refill === 1) : null
+  const lower = careful && next && careful.share < next.R2.eq ? careful.share : null
+  const refillNow = lower === null ? a.refillStock : domesticAmounts(lower, typed ?? 0).refillStock
+  const cashLots = Math.floor(a.parked / CASH_LOT)
+  const priceOf = (code: string) => readings.broad?.items.find(i => i.code === code)?.close
+  const tooSmall = BROAD_ETFS.filter(e => a.broadEach < (priceOf(e.code) ?? 0) * 100)
+  const window = nextDomesticWindow(now)
+  const whenToBuy: Record<Purchase, string> = {
+    cash: '开始那天就买', lowvol: '开始那天就买',
+    cbond: window ? `${monthDay(window.start)}到 ${monthDay(window.end)}收盘前买` : '等换仓日期',
+    hold: cheap ? '现在就可以买' : `等标普基金溢价降到 ${line} 以内`,
+    refill: cheap ? '现在就可以买' : `等标普基金溢价降到 ${line} 以内`,
+  }
+  const order: Purchase[] = cheap ? ['cash', 'lowvol', 'hold', 'refill', 'cbond'] : ['cash', 'lowvol', 'cbond', 'hold', 'refill']
+  const nextPurchase = order.find(id => !bought.includes(id) && !(id === 'cbond' && bondsShort))
+  const rows: { id: Purchase | 'broad'; when: string; what: string; amount: string; note: React.ReactNode }[] = [
+    { id: 'cash', when: '开始那天', what: '货币基金（如 511880、511990）', amount: cashLots ? yuan(a.parked) : '不够买 1 手，先留在账户', note: <>
+      等着买标普的 {wan(a.parked - a.broad)}，加规则④的 {wan(a.broad)}。{cashLots > 0 && `1 手约 1 万元，大约买 ${cashLots} 手，零头留在账户。`}
       {/* 银华基金 2026-12-24 分红公告：每 10 份派 10.562 元，12-29 除息，场内 01-04 到账；基金合同规定每年分红一次 */}
       <p>{beijingDate(now) <= '2027-01-04' ? '511880 在 12 月 29 日分红。那天价格会少约 1 元，这笔钱 1 月 4 日到你的账户，不是亏钱。' : '511880 每年年底分红一次。那天价格会少一截，钱会到你的账户，不是亏钱。'}</p>
     </> },
@@ -67,8 +87,9 @@ export function OwnerPlanDomestic({ readings, fetcher }: { readings: Pick<Return
         {bondsShort && <p>每只不够买 1 手。总共约 {wan(CBOND_LOT * CBOND_COUNT * 10)}以上才凑得齐 {CBOND_COUNT} 只。</p>}
       </> },
     { id: 'hold', when: old ? OLD_PREMIUM : `标普基金溢价降到 ${line} 以内`, what: '标普 500 基金，一直持有的部分', amount: yuan(a.hold), note: <>从货币基金转出，买哪只看下面的表。{next && <p>美元兑人民币每跌 10%，买足 {wan(a.spTotal)}标普约少 {wan(a.spTotal * 0.1)}，不换档。</p>}</> },
-    { id: 'refill', when: '和长期那份标普同一天', what: '标普 500 基金，按月调整的部分', amount: next ? yuan(a.refillStock) : gap ? '等新配置' : '等本月读数', note: next ? `${month}放 ${Math.round(next.R2.eq * 100)}% 买标普。买入时看当月比例。余下 ${wan(a.refillCash)}留在货币基金。` : gap ? `${gap}：股票 ${Math.round(readings.refill!.next!.R2.eq * 100)}%。不按它算金额。` : '按当月股票比例，见下表。' },
-    { id: 'broad', when: '谁先出现买入信号，下一个交易日就买谁', what: `A 股四只 ETF：${BROAD_ETFS.map(e => `${e.name}（${e.code}）`).join('、')}`, amount: `每只 ${yuan(a.broadEach)}，共 ${yuan(a.broad)}`, note: '信号看上面第④条。从货币基金转出；出现卖出信号就卖，钱转回去。' },
+    { id: 'refill', when: '和长期那份标普同一天', what: '标普 500 基金，按月调整的部分', amount: next ? yuan(refillNow) : gap ? '等新配置' : '等本月读数', note: next && lower !== null ? `先按较低的 ${Math.round(lower * 100)}% 买。月底比例可能从 ${Math.round(next.R2.eq * 100)}% 降到 ${Math.round(lower * 100)}%，${careful!.ready}看结果，没降再补 ${wan(a.refillStock - refillNow)}。`
+      : next ? `${month}放 ${Math.round(next.R2.eq * 100)}% 买标普。买入时看当月比例。余下 ${wan(a.refillCash)}留在货币基金。` : gap ? `${gap}：股票 ${Math.round(readings.refill!.next!.R2.eq * 100)}%。不按它算金额。` : '按当月股票比例，见下表。' },
+    { id: 'broad', when: '谁先出现买入信号，下一个交易日就买谁', what: `A 股四只 ETF：${BROAD_ETFS.map(e => `${e.name}（${e.code}）`).join('、')}`, amount: `每只 ${yuan(a.broadEach)}，共 ${yuan(a.broad)}`, note: <>信号看上面第④条。从货币基金转出；出现卖出信号就卖，钱转回去。{tooSmall.length > 0 && <p>{tooSmall.map(e => e.name).join('、')} 不够买 1 手，那份先留在货币基金。</p>}</> },
   ]
   return (
     <PlainFold id="ip-owner-plan-domestic" title="只在境内买：每一笔买多少" plain={typed === null ? '先填本金，再看每笔金额。' : domesticPlain(premiums, now)} testId="ip-owner-plan-domestic">
@@ -85,8 +106,9 @@ export function OwnerPlanDomestic({ readings, fetcher }: { readings: Pick<Return
       <p><b>下一个能买的日子：{buyDay
         ? `${buyDay === beijingDate(now) ? '今天，' : ''}${monthDay(buyDay)}（周${'日一二三四五六'[new Date(buyDay).getUTCDay()]}）`
         : '等交易日历更新'}</b></p>
-      <p aria-live="polite">6 笔买好了 {bought.length} 笔。{nextPurchase ? `下一笔：${PURCHASES[nextPurchase]}，先看买入条件。` : '全部买好了。'}</p>
+      <p aria-live="polite">前 5 笔买好了 {bought.length} 笔。{nextPurchase ? `下一笔：${PURCHASES[nextPurchase]}，${whenToBuy[nextPurchase]}。` : '要先买的都买好了。'}{held.length > 0 && `A 股四只拿着 ${held.length} 只。`}</p>
       {saved === null && <p>成交后再勾，只记在这台设备上。</p>}
+      {held.length > 0 && <p>A 股基金卖掉以后，把「拿着」的勾去掉。</p>}
       <TableWrap label="境内逐笔金额">
         <table className="ip-table ip-stack-table" data-testid="ip-owner-plan-domestic-table">
           <thead><tr><th scope="col">买什么</th><th scope="col">什么时候</th><th scope="col" className="ip-num">金额</th><th scope="col">说明</th><th scope="col">成交记录</th></tr></thead>
@@ -96,11 +118,9 @@ export function OwnerPlanDomestic({ readings, fetcher }: { readings: Pick<Return
               <td data-label="什么时候">{r.when}</td>
               <td className="ip-num" data-label="金额">{r.amount}</td>
               <td data-label="说明">{r.note}</td>
-              <td data-label="成交记录"><label className="ip-bought">
-                <input type="checkbox" checked={bought.includes(r.id)} onChange={() => toggle(r.id)}
-                  aria-label={PURCHASES[r.id] + '买好了'} />
-                {bought.includes(r.id) ? '已买' : '买好了'}
-              </label></td>
+              <td data-label="成交记录">{r.id === 'broad'
+                ? <div className="ip-held">{BROAD_ETFS.map(e => <Tick key={e.code} on={held.includes(e.code)} label={`拿着${e.name}`} name={`拿着 ${e.name}`} flip={() => toggleHeld(e.code)} />)}</div>
+                : <Tick on={bought.includes(r.id)} label={PURCHASES[r.id] + '买好了'} name={bought.includes(r.id) ? '已买' : '买好了'} flip={() => toggle(r.id as Purchase)} />}</td>
             </tr>
           ))}</tbody>
         </table>
@@ -111,7 +131,7 @@ export function OwnerPlanDomestic({ readings, fetcher }: { readings: Pick<Return
         : old && reference ? OLD_PREMIUM + premiumDate(reference)
           : !pick ? '没读到价格，先等更新。'
             : <>{pick.premium <= PREMIUM_LINE ? '可以买了。' : '先不买，继续等。'}{premiumDate(pick)}
-              {pick.name}（{pick.code}）比净值贵 {pct(pick.premium)}。</>}</p>
+              {pick.name}（{pick.code}）比净值贵 {pct(pick.premium)}。{cheap && limitText(pick)}</>}</p>
       {!!premiums?.length && <TableWrap label="标普 500 基金溢价">
         <table className="ip-table ip-premium-table" data-testid="ip-domestic-premium-table">
           <thead><tr><th scope="col">基金</th><th scope="col" className="ip-num">溢价</th><th scope="col" className="ip-num">每年费用</th></tr></thead>

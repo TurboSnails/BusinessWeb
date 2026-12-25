@@ -12,7 +12,7 @@ describe('L-093 北京时间状态', () => {
     ['2026-12-31T09:00:00Z', 'list-ready', data],
     ['2027-01-02T10:00:00Z', 'list-ready', data],
     ['2027-01-04T06:59:59Z', 'rebalance-today', data],
-    ['2027-01-04T07:00:00Z', 'window-passed', data],
+    ['2027-01-04T07:00:00Z', 'switching', data],
     ['2027-01-04T07:00:00Z', 'late', FORWARD],
     ['2027-01-05T10:00:00Z', 'missed', missed],
     ['2026-12-05T10:00:00Z', 'holding', FORWARD],
@@ -82,7 +82,7 @@ describe('风险核查', () => {
 })
 
 it('境内三日与指南首日共用月末起点，过了首日仍显示本期截止日', () => {
-  const window = '境内方案 1 月 4 日开始，最晚 1 月 6 日收盘换完。指南按 1 月 4 日 15:00 记成交。'
+  const window = '1 月 4 日开始，最晚 1 月 6 日收盘前买完'
   for (const at of ['2026-12-26T09:00', '2027-01-04T15:00', '2027-01-06T14:59']) {
     expect(bondWindowText(new Date(at + ':00+08:00'))).toBe(window)
   }

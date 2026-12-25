@@ -13,7 +13,7 @@ export default function MyRules(): JSX.Element {
   return (
     <Page className="investment-plan ip-rules-page" title="我的策略">
       <header className="rules-intro">
-        <p><b>作者模拟组合</b> 下面是<Link to="#ip-owner-plan-title">一笔钱打算怎么分</Link>和每个月看什么，还没有按它买过，现有的个股也不归它管。规则来自<Link to="/invest/strategy-lab">研究中</Link>，仅供复盘，不构成投资建议。</p>
+        <p><b>作者模拟组合</b> 下面是<Link to="#ip-owner-plan-title">一笔钱打算怎么分</Link>和每个月看什么，{!readings.started && '还没有按它买过，'}现有的个股也不归它管。这些规则<Link to="/invest/strategy-lab">还在观察</Link>，只供参考，不构成投资建议。</p>
         <nav aria-label="策略快捷入口">
           <Link to="#ip-buy-checklist-title"><ClipboardCheck size={16} aria-hidden="true" />加仓前检查</Link>
           <Link to="/invest/my-plan"><Wallet size={16} aria-hidden="true" />作者的模拟持仓<ArrowUpRight size={14} aria-hidden="true" /></Link>

@@ -30,7 +30,7 @@ describe('NowPanel', () => {
     expect(within(screen.getByTestId('cs-now-scope')).getByRole('link', { name: '风险预算阶段' }).getAttribute('href')).toBe('/monitor?tab=method')
     expect(screen.getByTestId('cs-steps').textContent).toContain('10 月底定档为偏进攻')
     expect(screen.getByTestId('cs-step-仓位').querySelector('strong')?.textContent).toBe('仓位')
-    expect(screen.getByTestId('cs-step-做法').textContent).toContain('不因为贵提前减仓')
+    expect(screen.getByTestId('cs-step-做法').textContent).toContain('比例变低，卖标普基金，钱转到货币基金')
     expect(screen.getByTestId('cs-step-下次定档').textContent).toContain('11 月 30 日')
     expect(screen.getByTestId('mp-equity-cap')).toBeTruthy()
     expect(screen.queryByTestId('cs-macro-chip')).toBeNull()

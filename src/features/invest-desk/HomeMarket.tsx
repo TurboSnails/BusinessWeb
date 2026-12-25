@@ -143,12 +143,12 @@ export function HomeMarket({ children, enabled = true }: { children?: ReactNode;
               <button type="button" aria-label="重试宏观攻守" onClick={posture.retry}>重试</button></p>
           : <p role="status"><span className="rf-sub">正在读取…</span></p>}
         </div>
-        <div className="rf-panel rf-panel--pad hm-card" role="group" aria-label="美国市场有没有出现压力警报">
+        <div className="rf-panel rf-panel--pad hm-card" role="group" aria-label="全球市场有没有突然一起变差">
           <div className="rf-panel__head"><ChartLine className="rf-icon" aria-hidden="true" />
-            <Link to="/monitor?tab=us-market&view=stress">美国市场有没有出现压力警报</Link>
+            <Link to="/monitor?tab=us-market&view=stress">全球市场有没有突然一起变差</Link>
             {snap && desc && <time className="rf-sub">{snap.latest.date}</time>}</div>
           {snap && desc ? <p><Dot tone={stressTone} /><strong>{desc.status}</strong>
-            <span className="rf-sub">{desc.pct !== null && `监测项目中，${desc.pct.toFixed(0)}% 达到了各自的警戒线。`}这个提醒不改变本月股票比例。{snap.stale && ' · 待更新'}{snap.partial && ' · 部分缺失'}</span></p>
+            <span className="rf-sub">{desc.pct !== null && `各国监测的项目里，${desc.pct.toFixed(0)}% 最近两周突然变差。`}这个提醒不改变本月股票比例。{snap.stale && ' · 待更新'}{snap.partial && ' · 部分缺失'}</span></p>
           : stressDone ? <p role="status"><span className="rf-sub">压力数据暂不可用，无法判断是否触发。</span>
               <button type="button" aria-label="重试压力信号" onClick={() => setAttempt(n => n + 1)}>重试</button></p>
           : <p role="status"><span className="rf-sub">正在读取…</span></p>}

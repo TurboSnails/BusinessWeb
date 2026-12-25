@@ -27,6 +27,7 @@ import {
   markYahooRateLimit,
   isYahooRateLimited,
   resetYahooRateLimit,
+  handleStockLookup,
 } from './stockLookup.mjs'
 
 const fixtures = path.join(path.dirname(fileURLToPath(import.meta.url)), '../src/features/stock-lookup/fixtures')
@@ -209,4 +210,55 @@ test('FINRA synthetic 解析', () => {
   const ats = parseFinraAtsRows(load('finra-ats-MRVL-synthetic.json').rows, 'MRVL')
   assert.ok(ats.length >= 2)
   assert.ok(ats[0].shares > 0)
+})
+
+const smartbox = 'v_hint="sh~000847~\\u817e\\u8baf\\u6d4e\\u5b89~txja~ZS^hk~00700~\\u817e\\u8baf\\u63a7\\u80a1~txkg~GP^hk~13005~\\u817e\\u8baf\\u8d2d~tx~QZ^us~aapl.oq~\\u82f9\\u679c~pg~GP^sz~300750~\\u5b81\\u5fb7\\u65f6\\u4ee3~ndsd~GP-A"'
+const hkRow = (name, time) => {
+  const f = Array(40).fill('0')
+  Object.assign(f, { 1: name, 2: '00700', 3: '359.0', 4: '360.6', 30: time })
+  return `v_hk00700="${f.join('~')}";`
+}
+
+/** 只替换联网：按地址给假响应，记下请求过哪些地址 */
+async function withFetch(reply, run) {
+  const original = globalThis.fetch
+  const urls = []
+  globalThis.fetch = async url => { urls.push(String(url)); return reply(String(url)) }
+  try { return await run(urls) } finally { globalThis.fetch = original }
+}
+
+test('中文搜索：走腾讯，只留股票；上游失败给空列表而不是 502', async () => {
+  await withFetch(() => new Response(smartbox), async urls => {
+    const res = await handleStockLookup('lookup-search', { q: '腾讯' })
+    assert.equal(res.status, 200)
+    assert.deepEqual(res.body.map(h => `${h.symbol} ${h.name}`), ['hk00700 腾讯控股', 'AAPL 苹果', 'sz300750 宁德时代'])
+    assert.ok(urls.every(u => !u.includes('yahoo')))
+  })
+  await withFetch(() => { throw new Error('down') }, async () => {
+    const res = await handleStockLookup('lookup-search', { q: '腾讯' })
+    assert.equal(res.status, 200)
+    assert.deepEqual(res.body, [])
+  })
+})
+
+test('港股新闻按公司名搜，不按数字代码', async () => {
+  await withFetch(url => url.includes('qt.gtimg.cn')
+    ? new Response(new TextEncoder().encode(hkRow('TENCENT-SW', '2026/12/24 11:59:59')))
+    : new Response('j({"result":{"cmsArticleWebOld":[]}})'), async urls => {
+    await handleStockLookup('lookup-news', { symbol: 'hk00700' })
+    const search = new URL(urls.find(u => u.includes('search-api-web')))
+    assert.equal(JSON.parse(search.searchParams.get('param')).keyword, 'TENCENT')
+  })
+})
+
+test('港股交易状态：休市、隔日、半日市收盘后都是已收盘', () => {
+  const session = (time, now) => parseTencentQuote(hkRow('腾讯控股', time), 'hk00700', new Date(now)).session
+  // 周六看周四半日市的最后成交
+  assert.equal(session('2026/12/24 11:59:59', '2026-12-26T10:00:00+08:00'), 'closed')
+  assert.equal(session('2026/12/24 11:45:00', '2026-12-24T11:59:00+08:00'), 'regular')
+  assert.equal(session('2026/12/24 11:59:59', '2026-12-24T14:00:00+08:00'), 'closed')
+  assert.equal(session('2026/12/23 14:00:00', '2026-12-23T14:10:00+08:00'), 'regular')
+  assert.equal(session('2026/12/23 15:59:59', '2026-12-23T16:05:00+08:00'), 'closed')
+  // 圣诞节休市，上游即使给出当天时间也不算盘中
+  assert.equal(session('2026/12/25 10:00:00', '2026-12-25T10:05:00+08:00'), 'closed')
 })

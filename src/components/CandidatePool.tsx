@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { canUseValuationPage, isOwnerHere } from './research/ownerAccess'
 import { Link } from 'react-router-dom'
 import { Bell } from 'lucide-react'
 import type { ListCompany as Company } from '../data/companyList'
@@ -349,7 +350,7 @@ export default function CandidatePool({ items, companies, companiesLoading = fal
       <>
         <Progress p={toolProgress(i.market, i.code, tools)} />
         <div className="cand-tools">
-          <Link className="tool-btn" to={valuationLink(i.market, i.code)} aria-label={`估值工作台 ${i.code}`}>估值</Link>
+          {canUseValuationPage() && <Link className="tool-btn" to={valuationLink(i.market, i.code)} aria-label={`估值工作台 ${i.code}`}>估值</Link>}
           <Link className="tool-btn" to={dcfLink(i.market, i.code, name)} aria-label={`DCF ${i.code}`}>DCF</Link>
           <Link className="tool-btn" to={comprehensiveValuationLink(i.market, i.code)} aria-label={`综合估值 ${i.code}`}>综合估值</Link>
           {grid && <Link className="tool-btn" to={grid} aria-label={`网格 ${i.code}`}>网格</Link>}
@@ -486,7 +487,7 @@ export default function CandidatePool({ items, companies, companiesLoading = fal
                   <section aria-label={`研究结论 ${i.code}`} className="cand-verdict">
                     <h4>研究结论</h4>
                     <strong>{d.rating}</strong><span>{d.headline}</span>
-                    <small><Link to={`/research-notes/company/${i.market}/${encodeURIComponent(i.code)}/notes`} className="rn-link">研究笔记</Link></small>
+                    {isOwnerHere() && <small><Link to={`/research-notes/company/${i.market}/${encodeURIComponent(i.code)}/notes`} className="rn-link">研究笔记</Link></small>}
                   </section>
                   <section aria-label={`估值 ${i.code}`}>
                     <h4>估值</h4>
@@ -515,7 +516,7 @@ export default function CandidatePool({ items, companies, companiesLoading = fal
                   <td className="rn-drag" draggable={dcfF === 'all' && !archived} title={dcfF === 'all' && !archived ? '拖动调整顺序' : '筛选时不能调整顺序'} onDragStart={() => dcfF === 'all' && !archived && setDragFrom(n)} onDragEnd={() => { setDragFrom(null); setOver(null) }}>⠿ {n + 1}</td>
                   <td className="cand-company">
                     {d.href ? <Link to={d.href} className="rn-link">{d.name || i.code} {i.code}</Link> : <span>{i.code}</span>}
-                    <small>{MARKET_LABEL[groupOf(i)]} · <Link to={`/research-notes/company/${groupOf(i)}/${encodeURIComponent(i.code)}/notes`} className="rn-link">研究笔记</Link>{archived ? ` · 已归档${i.archiveReason ? ` · ${ARCHIVE_REASONS[i.archiveReason]}` : ''}` : ''}</small>
+                    <small>{MARKET_LABEL[groupOf(i)]}{isOwnerHere() && <> · <Link to={`/research-notes/company/${groupOf(i)}/${encodeURIComponent(i.code)}/notes`} className="rn-link">研究笔记</Link></>}{archived ? ` · 已归档${i.archiveReason ? ` · ${ARCHIVE_REASONS[i.archiveReason]}` : ''}` : ''}</small>
                   </td>
                   <td className="cand-decision-cell">
                     <DecisionCell item={i} today={today} cooling={cooling} onOpen={() => setEditing(`${i.market}:${i.code}`)} />

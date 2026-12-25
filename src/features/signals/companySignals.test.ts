@@ -110,7 +110,7 @@ describe('companySignals', () => {
     expect(notes({ rating: '优先关注' })).not.toMatch(/都看着不错|没有互相打架/)
     const lynch = (attention: string) => ({ lynch: { type: '稳健型', attention } })
     expect(notes({ rating: '观察', ...lynch('中') })).toContain('都说一般')
-    expect(notes({ rating: '观察', ...lynch('高') })).toContain('只有「公司类型」看着不错，其余都说一般')
+    expect(notes({ rating: '观察', ...lynch('高') })).toContain('只有「公司类型」看着不错，其余算数的都说一般')
     expect(notes({ rating: '优先关注', ...lynch('高') })).toContain('都看着不错')
   })
 

@@ -154,7 +154,7 @@ export function companySignals(input: SignalInput): SignalSummary {
   if (usable.length < 2) notes.push(`能用的太少：${usable.length ? `只有「${usable[0]}」这一项算数` : '没有一项算数'}，比不出什么。`)
   else if (conflicts.length) return { signals, conflicts, notes }
   else if (!leaning.length) notes.push('几种算法都说一般，不算便宜也不算贵。')
-  else if (leaning.length === 1) notes.push(`只有「${leaning[0]}」${positive.length ? '看着不错' : '说要小心'}，其余都说一般，没有互相打架。`)
+  else if (leaning.length === 1) notes.push(`只有「${leaning[0]}」${positive.length ? '看着不错' : '说要小心'}，其余${usable.length < signals.length ? '算数的' : ''}都说一般，没有互相打架。`)
   else notes.push(positive.length ? '说得上好坏的几项都看着不错，没有互相打架；买之前还是要看数据新不新。' : '说得上好坏的几项都说要小心，没有互相打架。')
   return { signals, conflicts, notes }
 }

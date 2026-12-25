@@ -31,7 +31,7 @@ it('图上说清收盘只是一天，月底条件看剩余几天的平均', () =
       monthEnd: { status: 'change', from: 'lean-offense', to: 'neutral', direction: 'down', asOf: '2026-12-21', condition: '', remaining: line.remaining, line },
     }}/></MemoryRouter>)
   const chart = screen.getByRole('figure')
-  expect(chart.querySelector('figcaption')?.textContent).toBe('月底再判断。接下来 7 个交易日，标普 500 的平均收盘点数低于 7,768 点，才满足这项条件。')
+  expect(chart.querySelector('figcaption')?.textContent).toBe('接下来 7 个交易日，标普 500 平均收盘低于 7,768 点就算走弱，股票要少放一档。月底再定。')
   expect(within(chart).getByText('7 日平均值的门槛 7,768 点')).toBeTruthy()
   expect(within(chart).getByText('上次收盘 7,349 点，仅供对照')).toBeTruthy()
 })
@@ -109,5 +109,5 @@ it('网站首页也给一句结论，其余事项合成一行',async()=>{
   render(<MemoryRouter><HomeToday/></MemoryRouter>)
   const verdict=await screen.findByRole('status')
   expect(verdict.textContent).toMatch(/今天|正在核对|暂无|投资逻辑复查/)
-  expect(screen.getByRole('link',{name:/另外留意 \d+ 项/}).getAttribute('href')).toBe('/invest/daily')
+  expect(screen.getByRole('link',{name:/另外留意/}).getAttribute('href')).toBe('/invest/daily')
 })

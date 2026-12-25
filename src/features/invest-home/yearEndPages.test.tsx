@@ -196,8 +196,8 @@ it('在金额表勾好按月份额，重开每日页就按当期记录给出换�
     fireEvent.click(rules.getByLabelText('按月那份标普买好了'))
     rules.unmount()
     const daily = render(<MemoryRouter><DailyDecision /></MemoryRouter>)
-    await waitFor(() => expect(daily.container.textContent).toContain('按月那份标普从 17 万调到 14 万。'))
-    expect(daily.container.textContent).toContain('6 笔买好了 1 笔。')
+    await waitFor(() => expect(daily.container.textContent).toContain('按月那份标普从 17 万调到 14 万：卖掉约 3 万标普基金，钱转到货币基金。'))
+    expect(daily.container.textContent).toContain('前 5 笔买好了 1 笔。')
     expect(daily.container.textContent).not.toContain('还没开始买。')
   } finally {
     localStorage.clear()

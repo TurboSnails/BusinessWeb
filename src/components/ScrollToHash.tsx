@@ -21,7 +21,8 @@ function openForClick(e: MouseEvent): void {
  * 异步内容渲染后补一次 hash 定位（原生定位时常目标尚未挂载）。
  * 目标在收起的 <details> 里时先打开，否则滚不过去。
  * 同页锚点点击不拦截，只先打开收起的块（openForClick）；hash 变化时再滚，已有的 scroll-margin-top / 返回键行为照旧。
- * 返回 / 前进 / 刷新（POP）时若 ScrollManager 记有该条目的位置，以恢复位置为准，不再跳到锚点。
+ * 返回 / 前进 / 刷新（POP）时若 ScrollManager 记有该条目的位置，以恢复位置为准，不再跳到锚点；
+ * 收起的块仍要打开，否则页面变短，记下的位置也回不去。
  */
 export default function ScrollToHash(): null {
   useEffect(() => {
@@ -34,7 +35,7 @@ export default function ScrollToHash(): null {
     if (!hash || hash === '#') return
     // 分章 / 全文切换已按小节还原段落位置，避免再次跳到小节顶部。
     if (navType === 'PUSH' && state?.keepReadingPosition) return
-    if (navType === 'POP' && savedScroll(key, pathname + search) !== null) return
+    const restoring = navType === 'POP' && savedScroll(key, pathname + search) !== null
     let id = hash.slice(1)
     try {
       id = decodeURIComponent(id)
@@ -49,7 +50,7 @@ export default function ScrollToHash(): null {
       if (!el) return false
       openFold(id)
       openAround(el)
-      el.scrollIntoView()
+      if (!restoring) el.scrollIntoView()
       done = true
       return true
     }

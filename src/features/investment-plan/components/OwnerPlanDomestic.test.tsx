@@ -137,7 +137,7 @@ it('周六打开显示周一，勾选、重开和取消都会更新进度', () =
   expect(screen.getByText(/下一个能买的日子：12 月 28 日（周一）/)).toBeTruthy()
   const box = () => screen.getByLabelText('货币基金买好了') as HTMLInputElement
   fireEvent.click(box())
-  expect(screen.getByText(/6 笔买好了 1 笔。下一笔：红利低波/)).toBeTruthy()
+  expect(screen.getByText(/前 5 笔买好了 1 笔。下一笔：红利低波，开始那天就买/)).toBeTruthy()
   cleanup()
   render(view)
   expect(box().checked).toBe(true)
@@ -159,10 +159,58 @@ it('本机不能存取时仍可输入本金并勾选', () => {
     render(<MemoryRouter><OwnerPlanDomestic readings={readings(0.85)} fetcher={fetcher(file(1.8))} /></MemoryRouter>)
     fireEvent.change(screen.getByLabelText('一共打算投'), { target: { value: '30' } })
     fireEvent.click(screen.getByLabelText('按月那份标普买好了'))
-    expect(screen.getByText(/6 笔买好了 1 笔/)).toBeTruthy()
+    expect(screen.getByText(/前 5 笔买好了 1 笔/)).toBeTruthy()
     expect(screen.getByText('102,000 元')).toBeTruthy()
   } finally {
     read.mockRestore()
     write.mockRestore()
   }
+})
+
+it('A 股四只分开记：买一只勾一只，卖了去掉；旧的合并勾选当作四只都拿着', () => {
+  const view = <MemoryRouter><OwnerPlanDomestic readings={readings(0.85)} fetcher={fetcher(file(1.94))} /></MemoryRouter>
+  render(view)
+  fireEvent.click(screen.getByLabelText('拿着中证 500'))
+  expect(screen.getByText(/A 股四只拿着 1 只/)).toBeTruthy()
+  expect(screen.getByText(/卖掉以后，把「拿着」的勾去掉/)).toBeTruthy()
+  cleanup()
+  render(view)
+  expect((screen.getByLabelText('拿着中证 500') as HTMLInputElement).checked).toBe(true)
+  expect((screen.getByLabelText('拿着沪深 300') as HTMLInputElement).checked).toBe(false)
+  cleanup()
+  localStorage.clear()
+  localStorage.setItem('owner-plan-domestic-bought', '["cash","broad"]')
+  render(view)
+  expect(screen.getByText(/前 5 笔买好了 1 笔.*A 股四只拿着 4 只/)).toBeTruthy()
+  // 再勾别的，四只的记录不能丢
+  fireEvent.click(screen.getByLabelText('红利低波买好了'))
+  cleanup()
+  render(view)
+  expect(screen.getByText(/前 5 笔买好了 2 笔.*A 股四只拿着 4 只/)).toBeTruthy()
+})
+
+it('可以买时写清限价最高多少；月底可能降档，按月那份先按较低的比例买', async () => {
+  const outlook = { status: 'change', direction: 'down', from: 'lean-offense', to: 'neutral', asOf: '2026-12-23', remaining: 5, condition: '' } as const
+  render(<MemoryRouter><OwnerPlanDomestic readings={{ ...readings(0.85), outlook }} fetcher={fetcher(file(1.8))} /></MemoryRouter>)
+  expect((await screen.findByText(/可以买了。/)).textContent).toContain('最高 1.836 元，超过就不买')
+  const table = within(screen.getByTestId('ip-owner-plan-domestic-table'))
+  expect(table.getByText('280,000 元')).toBeTruthy()
+  expect(table.getByText('先按较低的 70% 买。月底比例可能从 85% 降到 70%，1 月 2 日中午看结果，没降再补 6 万。')).toBeTruthy()
+})
+
+it('钱少时写清哪几样不够买 1 手', () => {
+  const close: Record<string, number> = { 510300: 3.978, 510500: 6.365, 512100: 2.422, 159915: 2.206 }
+  const broad = { asOf: '2026-12-23', hs300Bull: true, items: Object.entries(close).map(([code, price]) => ({ code, name: '', index: code, date: '2026-12-23', close: price, holding: false, pending: null, lastSignal: null })) }
+  render(<MemoryRouter><OwnerPlanDomestic readings={{ ...readings(0.85), broad }} fetcher={fetcher(file(1.94))} /></MemoryRouter>)
+  const fill = (value: string) => fireEvent.change(screen.getByLabelText('一共打算投'), { target: { value } })
+  const table = within(screen.getByTestId('ip-owner-plan-domestic-table'))
+  expect(table.getByText(/大约买 83 手/)).toBeTruthy()
+  expect(table.queryByText(/那份先留在货币基金/)).toBeNull()
+  fill('5')
+  expect(table.getByText('中证 500 不够买 1 手，那份先留在货币基金。')).toBeTruthy()
+  // 可转债一直买不起：下一笔不能卡在它上面
+  for (const name of ['货币基金', '红利低波']) fireEvent.click(screen.getByLabelText(name + '买好了'))
+  expect(screen.getByText(/下一笔：长期那份标普/)).toBeTruthy()
+  fill('1')
+  expect(table.getByText('不够买 1 手，先留在账户')).toBeTruthy()
 })

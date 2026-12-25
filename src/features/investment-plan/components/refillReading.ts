@@ -38,7 +38,7 @@ export function lastReading(file?: RefillFile | null) {
   return r
 }
 
-/** 正式换档的前后两个月，均以规则③实际给出的股票比例为准。 */
+/** 定档前后两个月规则③实际给出的股票比例；档位没变时，补仓开始或结束也会让它变 */
 export function refillShares(file: RefillFile | null | undefined, officialDay: string) {
   if (!file || quality(file) || !Array.isArray(file.readings)) return null
   const current = lastReading(file)
@@ -48,10 +48,6 @@ export function refillShares(file: RefillFile | null | undefined, officialDay: s
   nextMonth.setUTCMonth(nextMonth.getUTCMonth() + 1)
   const prior = lastReading({ readings: file.readings.filter(r => r?.next?.t === month) })
   if (!prior?.next || current?.m !== month || current.next?.t !== nextMonth.toISOString().slice(0, 7)) return null
-  return { previous: prior.next.R2.eq, current: current.next.R2.eq }
+  return { previous: prior.next.R2.eq, current: current.next.R2.eq, refill: current.next.refill === 1, refillBefore: prior.next.refill === 1 }
 }
-
-export function useTierShares(officialDay: string | null, attempt: number) {
-  const file = useRuleFile<RefillFile>(officialDay ? 'refill-shadow/l086.json' : null, undefined, attempt)
-  return officialDay ? refillShares(file, officialDay) : null
-}
+export type MonthlyShares = NonNullable<ReturnType<typeof refillShares>>

@@ -82,7 +82,7 @@ function Today({ day, onDecisionReady }: { day: string; onDecisionReady?: () => 
     <details className="rf-panel rf-fold hh-rest">
       <summary>
         <span className="rf-mono"><ClipboardCheck className="rf-icon" aria-hidden="true"/></span>
-        <span><strong>另外留意{rest.length ? ` ${rest.length} 项` : ''}</strong>
+        <span><strong>另外留意</strong>
           <small className="rf-sub">{rest.length ? rest.map(t => t.title).join('；') : checking ? '正在核对今天的事项…' : '没有其他事项'}</small></span>
         <ChevronRight className="rf-chevron" size={16} aria-hidden="true"/>
       </summary>
@@ -94,7 +94,7 @@ function Today({ day, onDecisionReady }: { day: string; onDecisionReady?: () => 
       <p className="rf-row hh-links">
         <Link className="rf-link" to={riskUrl(primary, 'check')}>组合智能体检</Link>
         <Link className="rf-link" to={riskUrl(primary, 'simulate')}>模拟调仓</Link>
-        <Link className="rf-link" to="/invest/daily">查看市场与策略</Link>
+        <Link className="rf-link" to="/invest/daily">完整清单看每日决策</Link>
         {result?.problem && <button type="button" className="rf-link" onClick={retry}>重试穿透数据</button>}
       </p>
     </details>

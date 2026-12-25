@@ -234,4 +234,15 @@ describe('财报日历结论卡', () => {
     await screen.findByRole('alert')
     expect(screen.queryByTestId('earnings-plain')).toBeNull()
   })
+
+  it('已公布里没有营收数据时，不写营收这一行', async () => {
+    const result = { epsActual: 1.2, epsEstimate: 1, surprisePct: 0.2, revenueActual: null, revenueYoY: null, netProfitYoY: null, currency: 'USD', source: 'x', asOf: '2026-11-13' }
+    vi.stubGlobal('fetch', okFetch(calendar({ items: [item({ name: '空白公司', date: '2026-11-13', result } as never)] })))
+    renderPage()
+    fireEvent.click(await screen.findByRole('button', { name: /已公布/ }))
+    const card = await screen.findByRole('article', { name: '空白公司 已公布' })
+    expect(card.textContent).toContain('EPS')
+    expect(card.textContent).not.toContain('营收')
+    expect(card.textContent).not.toContain('缺失')
+  })
 })

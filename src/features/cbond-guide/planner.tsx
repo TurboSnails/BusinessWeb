@@ -1,19 +1,29 @@
 import { bondRisk } from './model'
 import { useEffect, useState } from 'react'
+import { readCapital } from '../investment-plan/domesticProgress'
+import { domesticAmounts, parseCapital } from '../investment-plan/ownerPlanDomestic'
 import { allocate, FEES, MAX_FUNDS, memberChanges, rebalance, toCents, type Fee } from './allocation'
 import { Checklist, dateLabel, money, pct, SMALL_BUDGET_NOTE, type ChecklistRow } from './parts'
 import type { Alerts, Bond } from './types'
 
 type Mode = 'first' | 'existing'
-type Settings = { version: 1; mode: Mode; capital: number; fee: Fee }
+/** capital 没填过就不存：默认值跟着「我的策略」的总本金走 */
+type Settings = { version: 1; mode: Mode; capital?: number; fee: Fee }
 const STORAGE = 'cbond-guide:settings'
-const DEFAULT: Settings = { version: 1, mode: 'first', capital: 50000, fee: 'w1min1' }
+const DEFAULT: Settings = { version: 1, mode: 'first', fee: 'w1min1' }
+const FALLBACK_CAPITAL = 50000
+
+/** 按方案可转债只用总本金的一部分；没填过总本金时用 5 万 */
+function defaultCapital() {
+  const total = parseCapital(readCapital() ?? '')
+  return { total, capital: total === null ? FALLBACK_CAPITAL : domesticAmounts(1, total).cbond }
+}
 
 function readSettings(): Settings {
   try {
     const value = JSON.parse(localStorage.getItem(STORAGE) ?? 'null') as Partial<Settings> | null
     if (value?.version === 1 && (value.mode === 'first' || value.mode === 'existing')
-      && typeof value.capital === 'number' && validFunds(value.capital)
+      && (value.capital === undefined || typeof value.capital === 'number' && validFunds(value.capital))
       && (value.fee === 'w1min1' || value.fee === 'w2min5')) return value as Settings
   } catch {
     // Storage can be unavailable in a private or embedded browser.
@@ -54,7 +64,7 @@ type Props = {
 function allocationWarning(result: ReturnType<typeof allocate>, count: number) {
   if (result.reason === 'short') return (
     <p className="cg-warning" role="status">
-      当前资金无法按 {count} 只等权整手配置。按同额分配且最贵一只也能买 1 手，至少需要 {money(result.minimum)}；可买转债各 1 手合计 {money(result.oneLotTotal)}（含佣金）。
+      这笔钱凑不齐 {count} 只，先不买，放货币基金。最少约要 {Math.ceil(result.minimum / 100).toLocaleString('zh-CN')} 元。
     </p>
   )
   if (result.reason === 'no-price') return <p className="cg-warning" role="status">有可买转债缺少有效报价，本次暂不计算张数。</p>
@@ -64,7 +74,9 @@ function allocationWarning(result: ReturnType<typeof allocate>, count: number) {
 
 export function PositionPlanner(props: Props) {
   const { settings, onSettings, holdings, pending, holdingRank, inWindow, holding, mayJoin, nextExecution, alerts, globallyBlocked, unknown, close } = props
-  const [capital, setCapital] = useState(String(settings.capital))
+  const [fallback] = useState(defaultCapital)
+  const [capital, setCapital] = useState(String(settings.capital ?? fallback.capital))
+  const fromPlan = settings.capital === undefined && fallback.total !== null && capital === String(fallback.capital)
   const [entry, setEntry] = useState<'wait' | 'join'>('wait')
   const [cash, setCash] = useState('')
   const [positions, setPositions] = useState<Record<string, string>>({})
@@ -87,6 +99,9 @@ export function PositionPlanner(props: Props) {
     ? rebalance(candidates, allBonds.map(b => ({ ...b, blocked: Boolean(riskOf(b)), exit: alerts?.bonds[b.code]?.status === 'alert' })), Object.fromEntries(allBonds.map(({ code }) => [code, Number(positions[code])])), toCents(cashValue), settings.fee)
     : null
   const result = planned ?? actual
+  // 不在换仓日也要先说清钱够不够
+  const fit = first && available && target.length ? planned ?? allocate(target, toCents(capitalValue), settings.fee) : null
+  const short = fit?.reason === 'short'
   const orders = new Map([...(actual?.sells ?? []), ...(actual?.buys ?? [])].map(order => [order.code, order]))
   const targets = new Map(result?.targets.map(row => [row.code, row]))
   const changes = memberChanges(holdings.map(b => b.code), pending.map(b => b.code))
@@ -139,8 +154,10 @@ export function PositionPlanner(props: Props) {
             <option value="w1min1">{FEES.w1min1.label}</option><option value="w2min5">{FEES.w2min5.label}</option>
           </select></label>
         </div>
+        {first && fromPlan && <p className="cg-meta">按你填的总本金 {fallback.total! / 10_000} 万的 10% 算。</p>}
         {first && !available && <p role="status">请输入 0.01 元至 1 亿元的专项资金。</p>}
-        {first && available && capitalValue < 50000 && <p className="cg-meta">{SMALL_BUDGET_NOTE}</p>}
+        {fit && allocationWarning(fit, target.length)}
+        {first && available && !short && capitalValue < FALLBACK_CAPITAL && <p className="cg-meta">{SMALL_BUDGET_NOTE}</p>}
         {first && holding && nextExecution && <>
           <div className="cg-controls cg-start" role="group" aria-label="开始时间">
             <button type="button" aria-pressed={entry === 'wait'} onClick={() => setEntry('wait')}>等下次调仓日一起开始（推荐）</button>
@@ -175,7 +192,7 @@ export function PositionPlanner(props: Props) {
         {hasTarget && candidates.some(b => b.blocked) && <p>有风险或待核实的份额留现金，名单名次保持原样。</p>}
         {hasTarget && target.length > 0 && target.length < 20 && <p>本名单有 {target.length} 只，按名单份数换算。</p>}
         {!first && inWindow && !positionsReady && <p>填完每只实际张数和可用现金后，才会换算个人调仓数量。</p>}
-        {result && allocationWarning(result, target.length)}
+        {result && !fit && allocationWarning(result, target.length)}
         {planned && !planned.reason && <p className="cg-cash">剩余现金 <strong>{money(planned.cash)}</strong>，占 {pct(planned.cash / budget)}。下方金额已计入估算佣金。</p>}
         {actual && !actual.reason && <p className="cg-cash">
           {actual.cashShortfall > 0

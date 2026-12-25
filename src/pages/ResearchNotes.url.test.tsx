@@ -46,6 +46,15 @@ describe('公司库 URL 筛选与返回（H1 / L8 / M2 / L6）', () => {
     await waitFor(() => expect(decodeURIComponent(router.state.location.search)).toContain('rating=条件关注'))
   }, 30_000)
 
+  it('这个市场搜不到、别的市场有：直接给链接，进公司页带着原列表地址', async () => {
+    const router = await mount('/research-notes?tab=companies&q=贵州茅台')
+    const link = await screen.findByRole('link', { name: '贵州茅台' }, { timeout: 20_000 })
+    expect(screen.getByText(/沪深里有 1 家/)).toBeTruthy()
+    await act(async () => { fireEvent.click(link) })
+    expect(router.state.location.pathname).toBe('/research-notes/cn/600519')
+    expect((router.state.location.state as { from: string }).from).toContain('tab=companies')
+  }, 30_000)
+
   it('切换市场保留研究视图，同时移除原市场的筛选', async () => {
     const router = await mount('/research-notes?m=us&v=lynch&q=MSFT&ly=稳健型')
     const hk = await screen.findByRole('button', { name: '港股' })

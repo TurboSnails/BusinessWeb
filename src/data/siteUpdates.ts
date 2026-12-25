@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'after-buy-2026-12-26',
+    date: '2026-12-26',
+    title: '买了以后也有人提醒：哪天该卖、最高多少钱买、钱少买不起哪几样',
+    description: 'A 股四只基金可以分开打勾，拿着的那只该卖了，「每日决策」会写哪天开盘卖。可转债换仓那三天、补仓开始和结束，也会提醒。标普基金降到能买的时候，直接写限价最高填多少钱；月底可能要少放股票，就先少买一点，免得刚买就卖。钱不够买一手的，写明先放哪里。另外，查股票可以直接打中文名，比如「腾讯」「茅台」；点进去看完再返回，页面还停在原来的地方。',
+    href: '/invest/my-rules#ip-owner-plan-domestic-title',
+  },
+  {
     id: 'late-forty-2026-12-26',
     date: '2026-12-26',
     title: '又看完 40 家公司的最新财报：没有一家够便宜',

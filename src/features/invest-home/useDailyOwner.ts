@@ -7,7 +7,7 @@ import { loadCombinedStrategyDataset } from '../combined-strategy/load'
 import { evaluateQqqRisk, nyClock, QQQ_PRICES_FILE, type QqqRiskState } from '../combined-strategy/qqqRisk'
 import { prices } from '../invest-desk/structure'
 import { dailyFocus, officialPlan } from '../invest-desk/decision'
-import { monthEndOutlook, officialTier, type LoadedStrategy } from '../invest-desk/decisionMonthEnd'
+import { monthEndOutlook, officialTier, type LoadedStrategy, type MonthEnd } from '../invest-desk/decisionMonthEnd'
 import type { Board } from '../invest-desk/model'
 import { loadMarketBoards } from '../invest-desk/loadMarketBoards'
 import { useDeskPosture } from '../invest-desk/posture'
@@ -15,17 +15,22 @@ import { useEarningsTrack } from '../investment-plan/components/OwnerBooksSectio
 import { useOwnerMarks } from '../investment-plan/components/useOwnerMarks'
 import { useOwnerValuation } from '../investment-plan/components/useOwnerValuation'
 import type { OwnerMarks } from '../investment-plan/ownerMarks'
+import type { MacroSnapshot } from '../macro/indicators'
+import { riskAssessment, STAGE_PLAIN } from '../macro/riskStage'
 import { useDomesticProgress } from '../investment-plan/domesticProgress'
-import { useTierShares } from '../investment-plan/components/refillReading'
+import { alertsSchema, forwardSchema } from '../cbond-guide/types'
+import { broadReading, type BroadFile } from '../investment-plan/broadSignals'
+import { lastReading, quality, refillShares, useRuleFile, type RefillFile } from '../investment-plan/components/refillReading'
 import { previousTradingDay, latestReadySession } from '../../../scripts/lib/trading-calendar.mjs'
-import { spPremiums, type PremiumReading } from '../investment-plan/ownerPlanDomestic'
+import { cautiousShare, spPremiums, type PremiumReading } from '../investment-plan/ownerPlanDomestic'
 import { ownerPlanDocument } from '../investment-plan/ownerPortfolio'
 import { computeTracking, trackInputs } from '../investment-plan/tracking'
 import { useCompositePosture } from '../macro-posture/composite/load'
 import { readEquityCap } from '../macro-posture/composite/useEquityCapInput'
 import { loadDataJson } from '../../utils/dataJson'
 import type { OwnerSummary } from './DailyTasks'
-import { BIG_DROP_TASK, holdOffTask, ownerBook, ownerCalendar, ownerTasks, premiumTask, recentReports, swingExitTasks } from './ownerModel'
+import type { Task } from './dailyHero'
+import { BIG_DROP_TASK, broadTasks, cbondTasks, holdOffTask, ownerBook, ownerCalendar, ownerTasks, premiumTask, recentReports, startTask, swingExitTasks, yearlyTask } from './ownerModel'
 
 const SHORT = { us: 'SPY ', qqq: 'QQQ ', cn: 'A 股', hk: '港股' }
 
@@ -130,9 +135,43 @@ function useSpPremium(attempt: number, enabled: boolean) {
   return list
 }
 
+/** 境内方案里规则②③④要做的事：只在自己记过买入以后才去读信号 */
+function useDomesticTasks(attempt: number, enabled: boolean, monthEnd: MonthEnd | null, plan: ReturnType<typeof officialPlan>) {
+  const { bought, held, capital, started } = useDomesticProgress()
+  const now = useMinuteClock()
+  const monthlyBought = bought.includes('refill')
+  const bothBought = monthlyBought && bought.includes('hold')
+  const premiums = useSpPremium(attempt, enabled && !bothBought)
+  const file = (path: string, wanted: boolean) => enabled && wanted ? path : null
+  const refill = useRuleFile<RefillFile>(file('refill-shadow/l086.json', true), undefined, attempt)
+  const broadFile = useRuleFile<BroadFile>(file('etf-timing-broad.json', started), undefined, attempt)
+  const cbondBought = bought.includes('cbond')
+  const forward = useRuleFile<unknown>(file('cbond-forward/l093.json', cbondBought), undefined, attempt)
+  const alerts = useRuleFile<unknown>(file('cbond-guide/alerts.json', cbondBought), undefined, attempt)
+  const premium = useMemo(() => bothBought || !premiums ? null
+    : premiumTask(premiums, now, { careful: cautiousShare(monthEnd, lastReading(refill)?.next?.refill === 1), capital }), [bothBought, premiums, now, monthEnd, refill, capital])
+  const shares = useMemo(() => monthlyBought && plan ? refillShares(refill, plan.date) : null, [monthlyBought, plan, refill])
+  const domestic = useMemo(() => [
+    yearlyTask(started, now),
+    ...broadTasks({ file: broadFile && broadReading(broadFile), stale: quality(broadFile) === '待更新', held, started, capital, now }),
+    ...cbondTasks({ bought, started, capital, now, forward: forwardSchema.safeParse(forward).data, alerts: alertsSchema.safeParse(alerts).data }),
+    startTask(bought, now),
+  ].filter(task => task !== null), [started, now, broadFile, held, capital, bought, forward, alerts])
+  return { bought, held, capital, shares, premium, domestic, monthlyBought, loading: enabled && !bothBought && !premiums || (started && broadFile === undefined) }
+}
+
+/** 市场快览首屏的个股预警也列进每日决策，两页说法才对得上 */
+export function stockWarning(snap: MacroSnapshot | null | undefined): Task | null {
+  if (!snap?.series) return null
+  const { stage, valid } = riskAssessment(snap)
+  if (!stage || !valid || !stage.level) return null
+  const { title, action } = STAGE_PLAIN[stage.level]
+  return { title, note: `${action}只管新买个股，不改股票比例。`, to: '/watch', tone: 'info' }
+}
+
 /**
  * attempt 大于 0 表示用户点了刷新，绕过缓存重读。
- * lazyMarkets：首页只在没有要处理的事时才需要市场提醒，到那时再读四个市场的数据。
+ * lazyMarkets：首页只在没有要处理的事时才需要市场提醒，到那时再读四个市场的数据；个股预警也只在每日决策页读。
  */
 export function useDailyOwner(day: string, { attempt = 0, lazyMarkets = false, nearMarkets = true }: { attempt?: number; lazyMarkets?: boolean; nearMarkets?: boolean } = {}) {
   const { loading, cap, plan, monthEnd, awaiting, spDrop } = useRules(day, attempt)
@@ -140,29 +179,25 @@ export function useDailyOwner(day: string, { attempt = 0, lazyMarkets = false, n
   const marks = useOwnerMarks(rulesReady)
   const valuation = useOwnerValuation(rulesReady)
   const track = useEarningsTrack(rulesReady)
-  const { bought, capital } = useDomesticProgress()
-  const monthlyBought = bought.includes('refill')
-  const shares = useTierShares(monthlyBought && plan && !plan.unchanged ? plan.date : null, attempt)
-  const bothBought = monthlyBought && bought.includes('hold')
-  const premiums = useSpPremium(attempt, rulesReady && !bothBought)
-  const now = useMinuteClock()
-  const premium = useMemo(() => bothBought || !premiums ? null : premiumTask(premiums, now), [bothBought, premiums, now])
+  const { bought, held, capital, shares, premium, domestic, monthlyBought, loading: domesticLoading } = useDomesticTasks(attempt, rulesReady, monthEnd, plan)
   const book = useMemo(() => ownerBook(marks), [marks])
   const value = useMemo(() => ownerValue(marks), [marks])
   const calendar = useMemo(() => ownerCalendar(valuation.status === 'done' ? valuation.file : valuation.status === 'loading' ? undefined : null, day), [valuation, day])
   const reports = useMemo(() => recentReports(track.status === 'done' ? track.file : null, day), [track, day])
-  const tasks = useMemo(() => ownerTasks({ book, calendar, reports, monthEnd, cap, trackFailed: track.status === 'error', noPlan: !loading && !plan, plan, day, holdOff: holdOffTask(), exits: swingExitTasks(marks, day), premium, bought, capital, shares }),
-    [premium, bought, capital, shares, day, marks, book, calendar, reports, monthEnd, cap, loading, track.status, plan])
-  const ownerPending = !rulesReady || !!marks?.historyPending || (!bothBought && !premiums) || book.status === 'loading' || calendar.status === 'loading' || track.status === 'loading'
+  const tasks = useMemo(() => ownerTasks({ book, calendar, reports, monthEnd, cap, trackFailed: track.status === 'error', noPlan: !loading && !plan, plan, day, holdOff: holdOffTask(), exits: swingExitTasks(marks, day), premium, domestic, bought, capital, shares }),
+    [premium, domestic, bought, capital, shares, day, marks, book, calendar, reports, monthEnd, cap, loading, track.status, plan])
+  const ownerPending = !rulesReady || !!marks?.historyPending || domesticLoading || book.status === 'loading' || calendar.status === 'loading' || track.status === 'loading'
   const needsSignals = !lazyMarkets || (!ownerPending && !tasks.some(t => t.tone === 'risk' || t.tone === 'watch' || t.kind === 'month-end'))
   const markets = useMarkets(day, attempt, rulesReady && needsSignals, nearMarkets && !ownerPending)
   const checking = ownerPending || (needsSignals && markets.riskLoading && !spDrop)
   const { signals } = markets
+  const macro = useRuleFile<MacroSnapshot>(rulesReady && !lazyMarkets ? 'macro-us.json' : null, undefined, attempt)
+  const stock = useMemo(() => stockWarning(macro), [macro])
   const { month: awaitMonth = '', ready = '' } = awaiting ?? {}
   const bigDrop = spDrop || markets.qqqDrop
   const owner = useMemo((): OwnerSummary => ({
-    tasks: bigDrop ? [...tasks, BIG_DROP_TASK] : tasks, checking, nextReview: plan?.review ?? null,
+    tasks: [...tasks, ...(stock ? [stock] : []), ...(bigDrop ? [BIG_DROP_TASK] : [])], checking, nextReview: plan?.review ?? null,
     rules: { loading, monthlyBought, plan, monthEnd, cap, signals, awaiting: ready ? { month: awaitMonth, ready } : null },
-  }), [tasks, bigDrop, checking, loading, plan, monthEnd, cap, signals, awaitMonth, ready, monthlyBought])
-  return { owner, rulesReady, book, value, calendar, reports, plan, loading, markets, boughtCount: bought.length }
+  }), [tasks, stock, bigDrop, checking, loading, plan, monthEnd, cap, signals, awaitMonth, ready, monthlyBought])
+  return { owner, rulesReady, book, value, calendar, reports, plan, loading, markets, boughtCount: bought.length, heldCount: held.length }
 }

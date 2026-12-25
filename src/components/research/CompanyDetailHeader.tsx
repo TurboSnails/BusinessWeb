@@ -15,6 +15,7 @@ import { glueNumbers } from '../../utils/plainWrap'
 import { currencyName, heroScenario, heroStatus, signedPct, splitPrice, splitRating, type HeroScenario } from './companyHero'
 import { ValuationRolesPanel } from './HeaderStatus'
 import type { ValuationRole } from './valuationRoles'
+import { canUseValuationPage, isOwnerHere } from './ownerAccess'
 import {
   noteSourceLabel,
   oneSetLabel,
@@ -395,9 +396,9 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
               <CandidateButton on={isCandidate} onClick={onToggleCandidate} />
             </span>
           )}
-          <Link to={valuationHref} className="rf-btn">估值模型</Link>
+          {canUseValuationPage() && <Link to={valuationHref} className="rf-btn">估值模型</Link>}
           <Link to={dcfHref} className="rf-btn">DCF 估值</Link>
-          <Link to={notesHref} className="rf-btn">研究笔记</Link>
+          {isOwnerHere() && <Link to={notesHref} className="rf-btn">研究笔记</Link>}
         </div>
       </div>
 

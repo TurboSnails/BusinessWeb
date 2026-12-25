@@ -4,7 +4,7 @@ import { ArrowUpRight, CircleCheck, CircleHelp, Crosshair, Info, OctagonAlert, T
 import { loadCombinedStrategyDataset } from '../combined-strategy/load'
 import { awaitingOfficial, tierReadyText } from '../combined-strategy/freshness'
 import { nyClock } from '../combined-strategy/qqqRisk'
-import { SCOPE_NOTE } from '../combined-strategy/labels'
+import { PLAN_ACTION, SCOPE_NOTE } from '../combined-strategy/labels'
 import { readEquityCap } from '../macro-posture/composite/useEquityCapInput'
 import { marketFocus, officialPlan, signalOf, toneNames, type Tone } from './decision'
 import { headings, type Board } from './model'
@@ -52,14 +52,14 @@ function UsPlan({ posture, refresh }: { posture?: PostureSnapshot | null; refres
     <div className="idk-target">
       <strong>{plan.target}%</strong>
       <div><h2>{plan.unchanged ? '按原档位持有' : '按正式档位核对仓位'}</h2>
-        <small>美股上限 {cap}% × {plan.tier}档 {plan.share}%</small>
+        <small>{cap === 100 ? `${plan.tier}档` : `你设的美股上限 ${cap}% × ${plan.tier}档 ${plan.share}%`}</small>
       </div>
     </div>
-    <small>这是按月调整的那部分钱里的股票比例，{SCOPE_NOTE}未设置上限时按 100% 计算。</small>
+    <small>这是按月调整的那部分钱里的股票比例，{SCOPE_NOTE}</small>
     {plan.guidance
       ? <div className="idk-guidance" data-tone={heat}>
           <Signal tone={heat}>市场{plan.guidance.label}</Signal>
-          <p>{plan.guidance.action}</p>
+          <p>{PLAN_ACTION}</p>
         </div>
       : <p>对照实际仓位和月度计划，月中预估不触发调仓。</p>}
     <div className="idk-dates"><small>正式定档 {plan.date}</small>{plan.review && <small>下次看 {tierReadyText(plan.review.slice(0, 7))}</small>}</div>

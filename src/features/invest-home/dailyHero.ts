@@ -10,7 +10,7 @@ export type Task = {
   title: string; note: string; to: string; tone: keyof typeof TASK_LABEL
   details?: string[]
   /** 单独展示或优先处理的事项 */
-  kind?: 'reduce' | 'tier-change' | 'month-end' | 'offset' | 'no-plan' | 'month-gap' | 'calendar' | 'cheap'
+  kind?: 'reduce' | 'tier-change' | 'month-end' | 'offset' | 'no-plan' | 'month-gap' | 'calendar' | 'cheap' | 'start'
 }
 
 export type DailyRules = {
@@ -65,11 +65,14 @@ const STRATEGY = '/invest/strategy'
 /** 换档只影响按月调整的那部分标普（规则③）；还没买入时连这部分也不用动 */
 export const TIER_SCOPE = '按月那份标普还没买，没有东西要卖。'
 
+/** 自己设过上限才说怎么乘；没设就是档位本身的比例 */
+const capText = (cap: number, share: number) => `你设的美股上限 ${cap}% × 档位 ${share}%`
+
 function officialText({ loading, plan, cap, awaiting }: DailyRules): string {
   if (loading) return '核对正式档位中…'
   if (!plan && awaiting) return `正式档位：${Number(awaiting.month.slice(5))} 月底的还没出来。`
   if (!plan) return NO_PLAN
-  return `正式档位：${plan.tier}，目标 ${plan.target}%（美股上限 ${cap}% × 档位比例 ${plan.share}%）· ${plan.date} 正式定档${plan.review ? ` · 下次看 ${tierReadyText(plan.review.slice(0, 7))}` : ''}`
+  return `正式档位：${plan.tier}，目标 ${plan.target}%${cap === 100 ? '' : `（${capText(cap, plan.share)}）`} · ${plan.date} 正式定档${plan.review ? ` · 下次看 ${tierReadyText(plan.review.slice(0, 7))}` : ''}`
 }
 
 /** 没有换档迹象时的月底状态；换档、抵消、读数缺失都另有事项承载 */
@@ -96,11 +99,11 @@ export function dailyHero({ tasks, checking, nextReview, rules }: {
   const urgent = top?.tone === 'risk' || top?.kind === 'reduce'
   const waiting = !!rules && (rules.loading || !rules.monthEnd) && !urgent
 
-  const capNote = '未设置上限时按 100% 计算。'
+  const capNote = plan && rules!.cap !== 100 ? capText(rules!.cap, plan.share) + '。' : null
   const build = (hero: Omit<DailyHero, 'official' | 'notes' | 'rest' | 'why'> & { why?: string[] }, shown: Task | null, notes: (string | null)[] = []): DailyHero => ({
     why: [], ...hero,
     official: !rules ? null : shown?.kind === 'no-plan' && !rules.awaiting ? '正式档位：待核对。' : officialText(rules),
-    notes: [...notes, plan && capNote].filter((n): n is string => !!n),
+    notes: [...notes, capNote].filter((n): n is string => !!n),
     rest: tasks.filter(t => t !== shown && t.kind !== 'calendar' && !(t.kind === 'no-plan' && rules))
       .map(t => t.kind === 'month-end' ? { ...t, note: t.note + scope } : t),
   })

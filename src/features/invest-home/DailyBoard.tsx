@@ -24,7 +24,7 @@ function TriggerChart({ line }: { line: TriggerLine }) {
   const thresholdLabel = `${points(line.threshold)} 点`
   const period = `${line.remaining} 个交易日`
   return <figure className="dr-trigger">
-    <figcaption className="rf-sub">月底再判断。接下来 <span className="nowrap-unit">{period}</span>，{indices.us} 的平均收盘点数低于 <span className="nowrap-unit">{thresholdLabel}</span>，才满足这项条件。</figcaption>
+    <figcaption className="rf-sub">接下来 <span className="nowrap-unit">{period}</span>，{indices.us} 平均收盘低于 <span className="nowrap-unit">{thresholdLabel}</span>就算走弱，股票要少放一档。月底再定。</figcaption>
     <svg width="100%" height="86" role="img"
       aria-label={`${closeLabel}。${period}平均值的门槛是 ${thresholdLabel}。`}>
       <rect className="dr-trigger__track" x="4%" y="40" width="92%" height="6" rx="3"/>
@@ -50,12 +50,10 @@ function cells({ loading, plan, monthEnd, awaiting }: DailyRules): [string, stri
 function Hero({ hero, rules }: { hero: DailyHero; rules?: DailyRules }) {
   const { state, lead, title, body, line, link, official } = hero
   const plan = rules?.plan
-  // 档位与截至日期已在四格里；其余说明和比例算法写在重点块下面
+  // 档位与截至日期已在四格里；其余说明写在重点块下面
   const notes = hero.notes.map(note => note.replace(/^截至 [\d-]+ 收盘。/, ''))
-  const basis = plan ? `美股上限 ${rules!.cap}% × 档位比例 ${plan.share}%，` : official
-  if (plan) notes.splice(-1, 0, basis!)
   // 「待核对」四格里已经写了，这里只补完整的原因
-  else if (basis && !basis.startsWith('正式档位：')) notes.unshift(basis)
+  if (!plan && official && !official.startsWith('正式档位：')) notes.unshift(official)
   return <>
     <section className="rf-hero" data-state={state} aria-label="今天最重要的事">
       <div className={line ? 'rf-hero__body dr-focus--chart' : 'rf-hero__body'}>

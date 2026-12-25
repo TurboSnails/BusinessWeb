@@ -42,7 +42,7 @@ describe('HomeMarket', () => {
     expect(screen.getByRole('link', { name: /综合策略/ }).getAttribute('href')).toBe('/invest/strategy')
     expect(screen.getByRole('link', { name: /策略失效监测/ }).getAttribute('href')).toBe('/invest/strategy-health')
     expect(screen.getByRole('link', { name: /宏观攻守 · 美国/ }).getAttribute('href')).toBe('/invest/macro-posture?market=us')
-    expect(screen.getByRole('link', { name: /美国市场有没有出现压力警报/ }).getAttribute('href')).toContain('view=stress')
+    expect(screen.getByRole('link', { name: /全球市场有没有突然一起变差/ }).getAttribute('href')).toContain('view=stress')
     await expand()
     expect(screen.getAllByRole('listitem')).toHaveLength(6)
   })
@@ -137,8 +137,8 @@ describe('HomeMarket', () => {
     load.mockImplementation(async (m: Board['market']) => [board(m, 'x', '2026-12-17', { stress: { latest, lastHit: null, stale: false, partial: false, recent: [] } })])
     mount()
     await waitFor(() => expect(screen.getByText('2026-12-16')).toBeTruthy())
-    expect(screen.getByRole('link', { name: /美国市场有没有出现压力警报/ })).toBeTruthy()
-    expect(screen.getByText(/监测项目中，20% 达到了各自的警戒线。这个提醒不改变本月股票比例。/)).toBeTruthy()
+    expect(screen.getByRole('link', { name: /全球市场有没有突然一起变差/ })).toBeTruthy()
+    expect(screen.getByText(/各国监测的项目里，20% 最近两周突然变差。这个提醒不改变本月股票比例。/)).toBeTruthy()
   })
 
   it('六张卡片原地打开，关闭后可以继续选其他维度',async()=>{

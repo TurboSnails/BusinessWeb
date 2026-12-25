@@ -3,11 +3,12 @@ import { MemoryRouter } from 'react-router-dom'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { combinedStrategyFixture } from '../../combined-strategy/fixture'
-import { BroadTable, broadExecution, broadLine, monthEndText, monthTodo, OwnerRulesCard, ownerTargetShares, refillGap, refillSentence, type BroadItem } from './OwnerRulesCard'
+import { broadExecution, broadLine, type BroadItem } from '../broadSignals'
+import { BroadTable, monthEndText, monthTodo, OwnerRulesCard, ownerTargetShares, refillGap, refillSentence } from './OwnerRulesCard'
 
 // 固定时钟：北京时间 2026-12-05 08:00，默认 12 月 4 日的信号还没到开盘
 beforeEach(() => { vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date('2026-12-05T08:00:00+08:00')) })
-afterEach(() => { cleanup(); vi.useRealTimers() })
+afterEach(() => { cleanup(); localStorage.clear(); vi.useRealTimers() })
 
 const official = vi.hoisted(() => ({ tier: 'lean-offense' as string | null }))
 vi.mock('../../combined-strategy/load', () => ({
@@ -38,20 +39,21 @@ describe('我的策略卡片', () => {
     expect(ownerTargetShares()).toEqual({ stocks: 74, crypto: 0 })
   })
 
-  it('股票比例和 v2.2 建议差 5 个百分点以内算一致，超出就说该降到多少', () => {
-  })
-
   it('③本月配置：股票 / 管理期货 / 现金，不用补仓时说满足了几个条件；触发时说补满', () => {
     expect(refillSentence(READING)).toBe('2026 年 12 月按这条：股票 85%、管理期货 15%（DBMF、KMLM 各一半）。还不用补仓：要四个条件都满足，现在满足 0 个。')
     expect(refillSentence({ ...READING, P: 1, D: 1, next: { t: '2027-03', refill: 1, R2: { eq: 1, mf: 0, cash: 0 } } })).toBe('2027 年 3 月按这条：股票 100%。大跌后的补仓正在生效：股票补满到 100%。')
   })
 
-  it('④每只宽基 ETF 一句话：买入信号次日买、当天卖出信号、持有中、没拿着等信号', () => {
-    expect(broadLine(item({ pending: 'sell', holding: true }), '2026-12-04')).toContain('12 月 7 日开盘卖出')
-    expect(broadLine(item({ pending: 'buy' }), '2026-12-04')).toBe('沪深 300（510300）：12 月 4 日出现买入信号，12 月 7 日开盘买入')
-    expect(broadLine(item({ lastSignal: { date: '2026-12-04', side: 'sell' } }), '2026-12-04')).toBe('沪深 300（510300）：12 月 4 日出现卖出信号（旧记录按当天收盘卖出）')
-    expect(broadLine(BROAD.items[0], '2026-12-04')).toBe('沪深 300（510300）：持有中（11 月 27 日按信号买入）')
-    expect(broadLine(BROAD.items[1], '2026-12-04')).toBe('创业板指（159915）：没拿着，等牛市里下一次买入信号（11 月 20 日按信号卖出）')
+  it('④每只宽基 ETF 一句话：按读者拿没拿着说该买、该卖还是不动', () => {
+    const line = (over: Partial<BroadItem>, held: boolean) => broadLine(item(over), '2026-12-04', held)
+    expect(line({ pending: 'sell', holding: true }, true)).toBe('沪深 300（510300）：出现卖出信号，12 月 7 日开盘卖')
+    expect(line({ pending: 'sell', holding: true }, false)).toBe('沪深 300（510300）：信号转弱（没拿着，不用卖）')
+    expect(line({ pending: 'buy' }, false)).toBe('沪深 300（510300）：12 月 4 日出现买入信号，12 月 7 日开盘买入')
+    // 规则早就卖了、自己还拿着：不能说「没拿着，等下一次买入」
+    expect(line({ lastSignal: { date: '2026-11-20', side: 'sell' } }, true)).toBe('沪深 300（510300）：规则已经不拿了，该卖了，还没卖就尽快卖')
+    expect(line({ holding: true }, true)).toBe('沪深 300（510300）：继续拿着，出现卖出信号再卖')
+    expect(broadLine(BROAD.items[0], '2026-12-04', false)).toBe('沪深 300（510300）：规则拿着，你没拿。不追，等下一次买入信号（上次 11 月 27 日）')
+    expect(broadLine(BROAD.items[1], '2026-12-04', false)).toBe('创业板指（159915）：没拿着，等牛市里下一次买入信号（11 月 20 日按信号卖出）')
   })
 
   it('读当前档位、转债溢价率和③本月配置，大跌加仓只看第③条', async () => {
@@ -67,7 +69,7 @@ describe('我的策略卡片', () => {
     expect((await within(card).findByText(/管理期货 15%/)).getAttribute('data-testid')).toBe('ip-rule-refill')
     expect(within(card).getByRole('link', { name: '还在验证' }).getAttribute('href')).toBe('/invest/strategy-lab?tab=forward')
     expect(within(card).queryByText(/513530/)).toBeNull()
-    expect((await within(card).findByText(/持有中（11 月 27 日按信号买入）/))).toBeTruthy()
+    expect((await within(card).findByText(/规则拿着，你没拿。不追，等下一次买入信号/))).toBeTruthy()
     expect(within(card).getByTestId('ip-rule-broad').textContent).toContain('牛市')
     expect(within(card).getByTestId('ip-rule-bottom').textContent).toContain('大跌时想加仓，只看第③条')
   })
@@ -85,17 +87,31 @@ describe('我的策略卡片', () => {
     fireEvent.click(table.getByRole('button', { name: '显示全部' }))
     expect(table.getAllByRole('listitem')).toHaveLength(2)
   })
-  it('④没买过时只说信号转弱，不叫人卖；已建仓保留待卖出', () => {
+  it('④没拿着时只说信号转弱，不叫人卖；拿着的写该卖', () => {
     const file = { asOf: '2026-12-04', hs300Bull: false, items: [item({ holding: true, pending: 'sell' })] }
+    const todo = (held: string[], broadStale = false) => monthTodo({ suggested: 85, tierLabel: '偏进攻', refill: null, broad: file, held, broadStale })[3].todo
     const { container } = render(<BroadTable file={file} stale={false} />)
-    expect(container.textContent).toContain('信号转弱（没买过，不用卖）')
-    expect(container.textContent).not.toMatch(/待卖出|待执行|开盘卖出 /)
-    expect(monthTodo({ suggested: 85, tierLabel: '偏进攻', refill: null, broad: file })[3].todo).toBe('沪深 300：信号转弱（没买过，不用卖）')
+    expect(container.textContent).toContain('信号转弱（没拿着，不用卖）')
+    expect(container.textContent).not.toMatch(/该卖了|开盘卖/)
+    expect(todo([])).toBe('沪深 300：信号转弱（没拿着，不用卖）')
     cleanup()
-    const built = render(<BroadTable file={file} stale={false} built />)
-    expect(built.container.textContent).toContain('待卖出')
-    expect(built.container.textContent).toContain('只看待执行（1）')
-    expect(monthTodo({ suggested: 85, tierLabel: '偏进攻', refill: null, broad: file, broadBuilt: true })[3].todo).toBe('12 月 7 日开盘卖出 沪深 300')
+    const mine = render(<BroadTable file={file} stale={false} held={['510300']} />)
+    expect(mine.container.textContent).toContain('该卖了')
+    expect(mine.container.textContent).toContain('只看新信号（1）')
+    expect(todo(['510300'])).toBe('12 月 7 日开盘卖 沪深 300')
+    // 信号过期就不照旧信号叫人动
+    expect(todo(['510300'], true)).toBe('信号待更新，先不动')
+  })
+
+  it('勾了拿着，规则卡片跟着变：标出有卖出信号，不再写还没买', async () => {
+    localStorage.setItem('owner-plan-domestic-broad', '["510300"]')
+    const file = { asOf: '2026-12-04', hs300Bull: false, items: [item({ holding: true, pending: 'sell' })] }
+    render(<MemoryRouter><OwnerRulesCard fetcher={async () => json(file)} /></MemoryRouter>)
+    await screen.findByTestId('ip-rule-broad')
+    const card = document.getElementById('rule-broad')!
+    expect(card.textContent).toContain('有卖出信号')
+    expect(card.textContent).not.toContain('还没买')
+    expect(document.getElementById('rule-cbond')!.textContent).toContain('还没买')
   })
 
   it('①只认正式档位：月中预估不顶替；没有正式档写待确认', async () => {
@@ -121,29 +137,23 @@ describe('我的策略卡片', () => {
     expect(row).toMatchObject({ reading: '2027 年 1 月配置还没公布，上次是 2026 年 12 月的', todo: '等新配置' })
   })
 
-  it('④12-24 开盘前算待执行，开盘后只写原定日期、不计数', () => {
+  it('④12-24 开盘前写哪天卖；开盘过了还拿着就催着卖，没拿着始终不用管', () => {
     const sell = item({ date: '2026-12-23', holding: true, pending: 'sell' })
     const file = { asOf: '2026-12-23', hs300Bull: false, items: [sell] }
     const before = new Date('2026-12-24T08:00:00+08:00'), after = new Date('2026-12-24T10:00:00+08:00')
     expect(broadExecution(sell, before)).toEqual({ day: '2026-12-24', passed: false })
     expect(broadExecution(sell, after)).toEqual({ day: '2026-12-24', passed: true })
     expect(broadExecution(item({ date: '2026-12-31', pending: 'buy' }), before)?.day).toBe('2027-01-04')
-    expect(broadLine(sell, file.asOf, true, after)).toBe('沪深 300（510300）：原定 12 月 24 日开盘，等下一份收盘记录')
-    expect(monthTodo({ suggested: 85, tierLabel: '偏进攻', refill: null, broad: file, broadBuilt: true, now: after })[3].todo)
-      .toBe('沪深 300：原定 12 月 24 日开盘，等下一份收盘记录')
-    // 没建过仓：开盘过没过都一句话，没有东西可卖
-    expect(broadLine(sell, file.asOf, false, after)).toBe('沪深 300（510300）：信号转弱（没买过，不用卖）')
-    expect(monthTodo({ suggested: 85, tierLabel: '偏进攻', refill: null, broad: file, broadBuilt: false, now: after })[3].todo).toBe('沪深 300：信号转弱（没买过，不用卖）')
-    vi.setSystemTime(before)
-    const early = render(<BroadTable file={file} stale={false} built />)
-    expect(early.container.textContent).toContain('待卖出')
-    expect(early.container.textContent).toContain('只看待执行（1）')
-    cleanup()
+    const todo = (held: string[], now: Date) => monthTodo({ suggested: 85, tierLabel: '偏进攻', refill: null, broad: file, held, now })[3].todo
+    expect(todo(['510300'], before)).toBe('12 月 24 日开盘卖 沪深 300')
+    expect(todo(['510300'], after)).toBe('该卖了，还没卖就尽快卖 沪深 300')
+    expect(todo([], after)).toBe('沪深 300：信号转弱（没拿着，不用卖）')
     vi.setSystemTime(after)
-    const late = render(<BroadTable file={file} stale={false} built />)
-    expect(late.container.textContent).toContain('原定 12 月 24 日开盘，等下一份收盘记录')
-    expect(late.container.textContent).toContain('只看待执行（0）')
-    expect(late.container.textContent).not.toContain('待卖出')
+    const late = render(<BroadTable file={file} stale={false} held={['510300']} />)
+    expect(late.container.textContent).toContain('还没卖就尽快卖')
+    expect(late.container.textContent).toContain('只看新信号（1）')
+    // 买入信号错过那个开盘：等新记录，不追
+    expect(broadLine(item({ date: '2026-12-23', pending: 'buy' }), '2026-12-23', false, after)).toBe('沪深 300（510300）：原定 12 月 24 日开盘买，等下一份收盘记录')
   })
 
   it('①月底提示：有风险写条件和截止日，没有迹象、缺数据分别说清', async () => {

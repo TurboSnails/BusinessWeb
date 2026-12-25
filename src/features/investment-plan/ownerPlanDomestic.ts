@@ -1,8 +1,11 @@
 // 「只在境内买」的逐笔清单（金额可以自己填，默认 100 万）：按 ownerPlan.ts 的比例换算成金额，只是示例，不改方案比例、信号和历史数字。
 // 境内买不到 DBMF、KMLM，那部分放货币基金；标普溢价线用 L-112 事先写定的 3%（docs/research/qdii-premium-2026-11-30/RESULTS.md）。
-import { daysBetween, latestReadySession, tradingDaysBetween } from '../../../scripts/lib/trading-calendar.mjs'
+import { addDays, daysBetween, isTradingDay, latestReadySession, tradingDaysBetween } from '../../../scripts/lib/trading-calendar.mjs'
 import { isCalendarDate } from '../../utils/datasetEnvelope'
 import { monthDay } from '../../utils/monthDay'
+import { tierReadyText } from '../combined-strategy/freshness'
+import { TIER_EQUITY_SHARE } from '../combined-strategy/labels'
+import type { MonthEnd } from '../invest-desk/decisionMonthEnd'
 import { PREMIUM_LINE_PCT } from '../plan/decisionLines'
 import { CBOND_COUNT, OWNER_PLAN } from './ownerPlan'
 
@@ -11,6 +14,8 @@ export const PREMIUM_LINE = PREMIUM_LINE_PCT / 100
 export { CBOND_COUNT } from './ownerPlan'
 /** 1 手 10 张转债大约要多少钱：双低名单里的转债价格多在 80–135 元 */
 export const CBOND_LOT = 1_300
+/** 场内货币基金 1 手 100 份，每份 100 元上下；511880 会涨到 101 元多，往高了算 */
+export const CASH_LOT = 10_200
 /** 自己填的本金范围（万元） */
 export const CAPITAL_WAN = { min: 1, max: 100_000 } as const
 export const BROAD_ETFS = [
@@ -64,7 +69,7 @@ export const SP500_FUNDS: Readonly<Record<string, { name: string; fee: number }>
   161125: { name: '易方达标普 500 LOF', fee: 1 },
 }
 
-export interface PremiumReading { code: string; name: string; kind: 'etf' | 'lof'; date: string; premium: number; stale?: boolean; navDate?: string }
+export interface PremiumReading { code: string; name: string; kind: 'etf' | 'lof'; date: string; premium: number; base?: number; stale?: boolean; navDate?: string }
 
 /**
  * 从 qdii-funds.json 取标普 500 场内基金的溢价，低的在前；缺数据或格式不对的跳过，旧价交给两页共用的检查。
@@ -81,13 +86,34 @@ export function spPremiums(file: unknown): PremiumReading[] {
     const navUsable = lag >= 0 && (lag <= 6 || tradingDaysBetween('cn', l.navDate, l.date) <= 1)
     const base = l.iopv > 0 ? l.iopv : l.nav > 0 && navUsable ? l.nav : null
     if (!base) return []
-    return [{ code: f.code, name: SP500_FUNDS[f.code]?.name ?? f.name, kind: f.kind, date: l.date, stale: !!f.stale, navDate: l.iopv > 0 ? undefined : l.navDate, premium: l.close / base - 1 }]
+    return [{ code: f.code, name: SP500_FUNDS[f.code]?.name ?? f.name, kind: f.kind, date: l.date, stale: !!f.stale, navDate: l.iopv > 0 ? undefined : l.navDate, premium: l.close / base - 1, base }]
   }).sort((a, b) => a.premium - b.premium)
 }
 
 /** 该看哪只：有 ETF 在溢价线以内就选其中最低的（长期费用低），否则看溢价最低的一只 */
 export const spPick = (list: readonly PremiumReading[]): PremiumReading | undefined =>
   list.find(p => p.kind === 'etf' && p.premium <= PREMIUM_LINE) ?? list[0]
+
+/** 限价单最高写多少：净值加 3%，往低取到分以下三位 */
+export const maxPrice = (p: PremiumReading): string | null => p.base ? (Math.floor(p.base * (1 + PREMIUM_LINE) * 1000) / 1000).toFixed(3) : null
+export const limitText = (p: PremiumReading): string => {
+  const price = maxPrice(p)
+  return price ? `下单写限价，最高 ${price} 元，超过就不买。前一晚美股跌了，就等这里更新再买。` : ''
+}
+
+/** 月底很快要定档、又可能降档时，按月那份先按较低的比例买，免得刚买就要卖。补仓生效时比例不看档位，不受影响 */
+export function cautiousShare(outlook: MonthEnd | null | undefined, refilling: boolean): { share: number; ready: string } | null {
+  if (refilling || outlook?.status !== 'change' || outlook.direction !== 'down' || outlook.remaining > CAUTION_DAYS) return null
+  return { share: TIER_EQUITY_SHARE[outlook.to], ready: tierReadyText(outlook.asOf.slice(0, 7)) }
+}
+const CAUTION_DAYS = 5
+
+/** 定档后，规则③新一月的配置要等当月第一个美股交易日收盘才算得出来：给出能看到的那天（北京时间） */
+export function sharesReadyDay(officialDay: string): string {
+  let day = addDays(officialDay, 1)
+  while (!isTradingDay('us', day)) day = addDays(day, 1)
+  return addDays(day, 1)
+}
 
 export const wan = (n: number): string => `${Number((n / 10_000).toFixed(2))} 万`
 

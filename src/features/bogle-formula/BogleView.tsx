@@ -66,7 +66,7 @@ function Field({
 }
 
 /** 和 scenarios 的四种终点一一对应 */
-const PLAIN_SCENARIOS = ['以后还是这么贵', '回到平常价', '比平常便宜两成', '比平常贵四分之一'] as const
+const PLAIN_SCENARIOS = ['还是现在这么贵', '回到平常价', '比平常便宜两成', '比平常贵四分之一'] as const
 
 export default function BogleView(): JSX.Element {
   const [presets, setPresets] = useState<BoglePreset[]>(FALLBACK_PRESETS)
@@ -158,7 +158,9 @@ export default function BogleView(): JSX.Element {
         title={`${preset ? preset.label.split(' · ')[0] : '按你填的数算'}：要是回到平常价，以后 ${input.years} 年平均每年约${result.expectedReturn >= 0 ? '赚' : '亏'} ${Math.abs(result.expectedReturn).toFixed(1)}%`}
         action="什么都不用做。这是照公式估的，不是预测，更不是说明年会怎样。"
         rows={scenarios.map((row, i) => ({
-          id: row.label, label: PLAIN_SCENARIOS[i], word: row.result ? `每年 ${fmtPct(row.result.expectedReturn)}` : '算不出',
+          id: row.label,
+          label: `假设 ${input.years} 年后${i === 3 && input.peStart > input.peEnd ? '仍' : ''}${PLAIN_SCENARIOS[i]}`,
+          word: row.result ? `每年大约${row.result.expectedReturn < 0 ? '亏' : '赚'} ${Math.abs(row.result.expectedReturn).toFixed(1)}%` : '算不出',
           tone: !row.result ? 'missing' as const : row.result.expectedReturn < 0 ? 'bad' as const : 'mid' as const,
         }))}
         note={`赚的钱分两块：公司自己赚的，和大家愿意出多贵的价。${spec < 0 ? '现在比平常贵，以后回到平常价，第二块就是亏的。' : '现在不比平常贵，以后回到平常价，第二块不会亏。'}`} />}

@@ -42,6 +42,7 @@ import { researchDateText, STALE_LABEL } from '../features/signals/reportFreshne
 import { useReportDates } from '../features/signals/useReportDates'
 import { cheapOnes, isCheap, libraryPlain } from '../features/signals/libraryPlain'
 import { NearCheapCard } from '../features/research/ReviewNotes'
+import OtherMarketHits, { matchesQuery } from './ResearchNotes.otherMarkets'
 import { byGap, useReviewedGates, type ReviewedGate } from '../features/research/reviewedGates'
 import PlainCard from '../components/PlainCard'
 import { hold } from '../utils/hold'
@@ -311,7 +312,7 @@ export default function ResearchNotes(): JSX.Element {
     const missing = NDX_CODES.filter(code => !ndxByCode.has(code))
     return `${NDX_ASOF} 已有 ${ndxList.length} 只可查看公司研究。${missing.length ? '暂缺研究页：' + missing.join('、') + '。' : ''}`
   }
-  const matched = secList.filter(c => matchValuationFilter(valuationF, c.valuation, c.marketRefresh) && (ratingF === '全部' || ratingOf(c) === ratingF) && (stageF === '全部' || researchStage(c) === stageF) && (reportF === 'all' || reportDates.status === 'loading' || reportKindOf(c) === reportF) && (!q.trim() || (c.name + c.code).toLowerCase().includes(q.trim().toLowerCase())))
+  const matched = secList.filter(c => matchValuationFilter(valuationF, c.valuation, c.marketRefresh) && (ratingF === '全部' || ratingOf(c) === ratingF) && (stageF === '全部' || researchStage(c) === stageF) && (reportF === 'all' || reportDates.status === 'loading' || reportKindOf(c) === reportF) && matchesQuery(c, q))
   const shownCompanies = oldOrder ? matched : byGap(matched, gateOf)
 
   // 导出：公司、代码、评级、结论（当前筛选 / 全部）
@@ -336,7 +337,7 @@ export default function ResearchNotes(): JSX.Element {
   const lynchShown = lynchBase
     .filter(c => {
       const l = lynchOf(c) as LynchInfo
-      return dcfOk(c) && (lType === '全部' || l.t === lType) && (lTier === '全部' || l.r === lTier) && (lMoat === '全部' || (l.m && l.m.l.startsWith(lMoat))) && (!q.trim() || (c.name + c.code).toLowerCase().includes(q.trim().toLowerCase()))
+      return dcfOk(c) && (lType === '全部' || l.t === lType) && (lTier === '全部' || l.r === lTier) && (lMoat === '全部' || (l.m && l.m.l.startsWith(lMoat))) && matchesQuery(c, q)
     })
     .sort((a, b) => {
       const la = lynchOf(a) as LynchInfo; const lb = lynchOf(b) as LynchInfo
@@ -363,6 +364,12 @@ export default function ResearchNotes(): JSX.Element {
     )
   }
   const chip = (on: boolean): string => (on ? 'ui-chip is-active' : 'ui-chip')
+  const listUrl = `/research-notes?${params.toString()}`
+  const rememberScroll = (): void => {
+    try {
+      sessionStorage.setItem('rn-scroll', JSON.stringify({ y: window.scrollY, key: listKeyOf(params), limit }))
+    } catch { /* ignore */ }
+  }
   // 慢加载时不要冒充「共 0 家 · 没有符合条件」（M2）
   const emptyHint = (n: number, pending: boolean = combinedLoading): React.ReactNode => {
     if (pending && n === 0) {
@@ -381,8 +388,11 @@ export default function ResearchNotes(): JSX.Element {
       )
     }
     if (n !== 0) return null
+    // 这个市场连名字都对不上，才去别的市场找（被其他筛选挡掉的不算）
+    const elsewhere = !!q.trim() && !progList.some(c => matchesQuery(c, q))
     return (
       <div className="rn-empty">
+        {elsewhere && <OtherMarketHits current={catMarket} q={q} from={listUrl} onOpen={rememberScroll} />}
         没有符合当前筛选条件的公司{progPartial ? '（部分公司数据暂不可用，结果可能不完整）' : ''}。
         <button type="button" onClick={resetFilters} className="tool-btn tool-btn--primary">清除筛选</button>
       </div>
@@ -640,16 +650,11 @@ export default function ResearchNotes(): JSX.Element {
 
   const companyLink = (market: Market, code: string, label: string): React.ReactNode => {
     const exists = (market === 'us' ? usList : market === 'cn' ? cnList : market === 'adr' ? adrList : market === 'ndx' ? ndxNewList : hkList).some(c => c.code === code)
-    const listUrl = `/research-notes?${params.toString()}`
     return exists
       ? <Link
           to={`/research-notes/${market}/${encodeURIComponent(code)}`}
           state={{ from: listUrl }}
-          onClick={() => {
-            try {
-              sessionStorage.setItem('rn-scroll', JSON.stringify({ y: window.scrollY, key: listKeyOf(params), limit }))
-            } catch { /* ignore */ }
-          }}
+          onClick={rememberScroll}
           className="rn-link"
         >{label}</Link>
       : label
@@ -702,11 +707,11 @@ export default function ResearchNotes(): JSX.Element {
           ? <div className="plain-card hold-height" style={hold(351, 244)} role="status">正在数哪些公司的结论还新…</div>
           : !progPartial && <PlainCard testId="rn-plain" {...libraryPlain(plainItems, marketLabel(catMarket).replace(/(\D)(\d)/, '$1 $2'))}
               note={<>
-                {cheapNow.length > 0 && <span className="rn-plain-cheap">按现有估价算便宜的：{cheapNow.map(({ c }) => <Link key={c.market + c.code} className="rn-link" to={`/research-notes/${c.market}/${encodeURIComponent(c.code)}`}>{c.name}</Link>)}</span>}
+                {cheapNow.length > 0 && <span className="rn-plain-cheap">按现有估价算便宜的：{cheapNow.map(({ c }) => <Link key={c.market + c.code} className="rn-link" to={`/research-notes/${c.market}/${encodeURIComponent(c.code)}`} state={{ from: listUrl }} onClick={rememberScroll}>{c.name}</Link>)}</span>}
                 股价每天会更新，评级不会跟着变。点公司名字，能看到结论是哪天写的。
               </>} />
       )}
-      {activeTab === 'companies' && view === 'list' && <NearCheapCard />}
+      {activeTab === 'companies' && view === 'list' && <NearCheapCard onOpen={rememberScroll} />}
       {activeTab === 'companies' && (
         <div className="rn-info-bar">
           {!combinedLoading && <PageDataFreshness

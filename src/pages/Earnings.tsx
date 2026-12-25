@@ -178,7 +178,7 @@ function ReportedRow({ item, inPool, data }: { item: EarningsItem; inPool: boole
           <>
             <span>EPS {fmtEps(r.epsActual, ccy)} <span className="ec-muted">vs {fmtEps(r.epsEstimate, ccy)}</span></span>
             {item.market !== 'cn' && <SurpriseBadge item={item} pct={r.surprisePct} />}
-            <span>营收 {fmtAmount(r.revenueActual, ccy)} <span className="ec-muted">同比 {fmtPct(r.revenueYoY)}</span></span>
+            <AmountLine label="营收" amount={r.revenueActual} yoy={r.revenueYoY} currency={ccy} />
             {r.netProfitYoY != null && <span className="ec-muted">净利同比 {fmtPct(r.netProfitYoY)}</span>}
             <small className="ec-muted">{data.sources[r.source]?.label ?? r.source}，{r.asOf}</small>
           </>
@@ -187,6 +187,12 @@ function ReportedRow({ item, inPool, data }: { item: EarningsItem; inPool: boole
       <div className="ec-row__tags">{inPool && <span className="ec-tag is-pool">候选池</span>}<LibraryBadge item={item} /></div>
     </article>
   )
+}
+
+/** 金额和同比哪个有就写哪个；两个都没有，整行不显示 */
+function AmountLine({ label, amount, yoy, currency }: { label: string; amount: number | null | undefined; yoy: number | null | undefined; currency: Parameters<typeof fmtAmount>[1] }): JSX.Element | null {
+  if (amount == null && yoy == null) return null
+  return <span>{label}{amount != null && ` ${fmtAmount(amount, currency)}`} {yoy != null && <span className="ec-muted">同比 {fmtPct(yoy)}</span>}</span>
 }
 
 const amountRange = (n: CnNotice): string => (n.lower != null || n.upper != null ? `${fmtAmount(n.lower, 'CNY')} 至 ${fmtAmount(n.upper, 'CNY')}` : '金额缺失')
@@ -216,8 +222,8 @@ function CnNoticesView({ data, filters, pool }: { data: EarningsCalendar; filter
                 ) : (
                   <>
                     <span><span className="ec-tag">业绩快报</span> EPS {fmtEps(n.eps, 'CNY')}</span>
-                    <span>营收 {fmtAmount(n.revenue, 'CNY')} <span className="ec-muted">同比 {fmtPct(n.revenueYoY)}</span></span>
-                    <span>归母净利 {fmtAmount(n.netProfit, 'CNY')} <span className="ec-muted">同比 {fmtPct(n.netProfitYoY)}</span></span>
+                    <AmountLine label="营收" amount={n.revenue} yoy={n.revenueYoY} currency="CNY" />
+                    <AmountLine label="归母净利" amount={n.netProfit} yoy={n.netProfitYoY} currency="CNY" />
                   </>
                 )}
                 <small className="ec-muted">{data.sources[n.source]?.label ?? n.source}</small>
