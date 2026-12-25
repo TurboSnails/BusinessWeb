@@ -456,13 +456,13 @@ describe('两套估值逐处标来源（财报日未知：维持原有行为）'
     expect(screen.queryByText(/没有互相打架/)).toBeNull()
   }, 20_000)
 
-  it('MSI（综合估值没有写明兑现日）：不显示偏离、不判断方向分歧，但下方仍标原研究来源', async () => {
-    await renderAt('/research-notes/us/MSI')
-    await h1('摩托罗拉解决方案')
+  it('MGM（综合估值没有写明兑现日）：不显示偏离、不判断方向分歧，但下方仍标原研究来源', async () => {
+    await renderAt('/research-notes/us/MGM')
+    await h1('美高梅')
     await waitFor(() => expect(document.querySelector('.cc-levels__caption')).toBeTruthy())
     expect(document.querySelector('.cd-premium')).toBeNull()
-    expect(text('.cd-scenarios__other')).toContain('原研究情景 · 2026-09-21')
-    expectResearchLabels('2026-09-21')
+    expect(text('.cd-scenarios__other')).toContain('原研究情景 · 2026-09-28')
+    expectResearchLabels('2026-09-28')
     expect(text('.sig-callout')).not.toContain('两套情景')
   }, 20_000)
 

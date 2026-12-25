@@ -10,6 +10,9 @@ describe('大白话卡片怎么换行', () => {
     for (const unit of ['万亿元', '亿港元', '亿元', '万元', '美元', '分钟', '个百分点']) {
       expect(html(`约 2.50 ${unit}`)).toBe(`约 <span class="nowrap-unit">2.50 ${unit}</span>`)
     }
+    expect(html('同花顺 12 月 25 日的名单')).toBe('同花顺 <span class="nowrap-unit">12 月 25 日</span>的名单')
+    expect(html('这是 2026-10-14 的旧报告')).toBe('这是 <span class="nowrap-unit">2026-10-14</span> 的旧报告')
+    expect(html('A 股五月卖出')).toBe('<span class="nowrap-unit">A 股</span>五月卖出')
     expect(html('SMH 每年多赚')).toBe('SMH 每年多赚')
   })
   it('一段放不下一行时改用普通换行', () => {

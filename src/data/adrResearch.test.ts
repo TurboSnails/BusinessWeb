@@ -32,6 +32,7 @@ const REVIEWED: Record<string, string> = {
   ARM: 'research/ai-chain-refresh-2026-12-26/index.html#adr-ARM',
   ...Object.fromEntries(['BP', 'TTE', 'E', 'DEO'].map(code => [code, `research/wide-refresh-2026-12-26/index.html#adr-${code}`])),
   ...Object.fromEntries(['VALE', 'VIPS', 'MNSO', 'EDU', 'SE', 'PAGS', 'STNE'].map(code => [code, `research/lead-refresh-2026-12-25/index.html#adr-${code}`])),
+  ...Object.fromEntries(['UL', 'SHEL', 'MELI'].map(code => [code, `research/close-refresh-2026-12-26/index.html#adr-${code}`])),
 }
 
 describe('非标普全部分类的原件复核与运行时覆盖', () => {
@@ -97,7 +98,8 @@ describe('非标普全部分类的原件复核与运行时覆盖', () => {
     expect(find('SPCX').segments?.map(s => s.name)).toEqual(['Space', 'Connectivity', 'AI'])
     // 估值初稿覆盖层的结论格式为「评级（估值初稿，未认证）：{10-07 公司专属判断}；估值：…」，事实复核结论仍随 judgment 保留
     const audit = read('audit.json')
-    for (const code of ['BHP', 'RIO', 'UL', 'BTI', 'ONC']) expect(find(code).headline).toContain(audit.companies.find((r: { code: string }) => r.code === code).judgment)
+    // UL 12-26 换成第三季度，旧结论留档
+    for (const code of ['BHP', 'RIO', 'UL', 'BTI', 'ONC']) expect(code === 'UL' ? metric(code, '上轮结论存档') : find(code).headline).toContain(audit.companies.find((r: { code: string }) => r.code === code).judgment)
   })
 
   it('只发布两家银行的静态敏感性，不认证价格/赔率；每股单位不混用', () => {

@@ -24,7 +24,7 @@ it('卡片按最近公司的市场读表，公司短句按所在市场和跌幅�
   vi.stubGlobal('fetch', vi.fn(async (url: string) => new Response(JSON.stringify(url.includes('company-refs') ? refs : table))))
   render(<MemoryRouter><NearCheapCard /><ReachOddsNote market="adr" gap={6} /></MemoryRouter>)
   expect((await screen.findByText(/港股大公司等一年/)).textContent).toContain('再跌 6%，10 次里约有 7 次等到；再跌 25%，10 次里约有 3 次等到')
-  expect((await screen.findByText(/美股大公司等一年/)).textContent).toContain('再跌 6%，10 次里约有 4 次等到')
+  expect((await screen.findByText(/美股大公司等一年/)).textContent).toContain('再跌 6%，10 次里约有 4 次等到。到价了')
 })
 
 it('表缺失时保留便宜价卡片，省去历史比例', async () => {
@@ -46,7 +46,7 @@ it('公司页在现价结论下读取实际发布的小表，超过最大跌幅�
   render(<MemoryRouter><CompanyDetailHeader name="测试" market="cn" code="600000" sector="银行" rating="观察"
     isCandidate={false} onToggleCandidate={() => {}} valuationHref="#" dcfHref="#" notesHref="#" back={null}
     verdict={verdict} verdictDrop={46} /></MemoryRouter>)
-  const line = await screen.findByText(/只能按 40% 算/)
+  const line = await screen.findByText(/这家要跌得更多，更难等到/)
   expect(screen.getByText(verdict).nextElementSibling).toBe(line)
   const rate = published.markets.cn.periods['252'].all.monthly[published.drops.indexOf(40)]
   expect(line.textContent).toContain(`再跌 40%，10 次里约有 ${Math.round(rate * 10)} 次等到`)

@@ -13,7 +13,7 @@
 .sh-overview,.sh-record { background:var(--bg-card); padding:20px; border:1px solid var(--border-subtle); border-radius:16px; }
 .sh-overview { background:var(--accent-soft); }
 .sh-overview strong { font-size:20px; color:var(--accent-ink); }
-.sh-overview nav { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:16px; }
+.sh-overview nav { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin-top:16px; }
 .sh-overview nav details { grid-column:1/-1; font-size:14px; }
 .sh-overview nav details div { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin-top:8px; }
 .sh-overview nav button { text-align:left; padding:10px 14px; border:1px solid var(--border-subtle); border-radius:10px; background:var(--bg-card); font-size:14px; }
@@ -45,7 +45,8 @@
   .sh-panes { grid-template-columns:1fr; }
   .sh-record,.sh-overview { padding:14px; }
   .sh-record h2 button { font-size:16px; gap:5px; }
-  .sh-overview nav button { font-size:13px; padding:8px 5px; text-align:center; }
+  .sh-overview nav { gap:4px; }
+  .sh-overview nav button { font-size:13px; padding:8px 2px; text-align:center; }
   .sh-overview b { font-size:21px; }
   .sh-overview nav details div { grid-template-columns:repeat(3,minmax(0,1fr)); }
   .sh-stats { gap:8px; }

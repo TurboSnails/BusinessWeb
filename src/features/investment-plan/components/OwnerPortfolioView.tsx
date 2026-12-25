@@ -79,14 +79,14 @@ function useAnchorReveal(): void {
   }, [key, hash])
 }
 
-/** 收起时的一句话：今天哪只赚得最多、哪只亏得最多（金额） */
+/** 收起时的一句话：当天哪只赚得最多、哪只亏得最多（金额） */
 function driversPlain(rows: ProfitRow[]): string {
   const known = rows.flatMap(r => !r.cash && r.daily ? [{ name: r.name, amount: r.daily.amount }] : []).sort((a, b) => b.amount - a.amount)
-  if (!known.length) return '今天的涨跌还没有算出来。点开看钱分在哪。'
+  if (!known.length) return '当天的涨跌还没有算出来。点开看钱分在哪。'
   const up = known[0], down = known[known.length - 1]
   // 英文名两边和中文之间留空格
   const said = (name: string) => `${/^[A-Za-z0-9]/.test(name) ? ' ' : ''}${name}${/[A-Za-z0-9]$/.test(name) ? ' ' : ''}`
-  return [up.amount > 0 && `今天帮忙最多的是${said(up.name)}`.trim(), down.amount < 0 && `拖累最多的是${said(down.name)}`.trim()].filter(Boolean).join('，') + (up.amount > 0 || down.amount < 0 ? '。' : '今天没有涨跌。')
+  return [up.amount > 0 && `当天帮忙最多的是${said(up.name)}`.trim(), down.amount < 0 && `拖累最多的是${said(down.name)}`.trim()].filter(Boolean).join('，') + (up.amount > 0 || down.amount < 0 ? '。' : '当天没有涨跌。')
 }
 
 export function OwnerPortfolioView(): JSX.Element {
@@ -169,7 +169,7 @@ export function OwnerPortfolioView(): JSX.Element {
               action="不用做任何事。这是作者的模拟记录，不是叫你照着买。" />
           </div>
         }}
-        belowHero={rows => <div><PlainFold id="ip-holdings-summary" title="钱分在哪、今天谁在拉动" plain={driversPlain(rows)}>
+        belowHero={rows => <div><PlainFold id="ip-holdings-summary" title="钱分在哪、当天谁在拉动" plain={driversPlain(rows)}>
           <div className="rf-grid2 hf-summary"><FundAllocation holdings={rows} /><DailyDrivers holdings={rows} marks={marks} /></div>
         </PlainFold></div>}
         frame={body => <>

@@ -25,7 +25,7 @@ import '../styles/home.css'
 import '../styles/investment-plan.css'
 import { Page, Seal, Signature, InkHero, SectionHead } from '../components/ui'
 import { useNearViewport } from '../hooks/useNearViewport'
-import { RECENT_STUDIES, recentStudyHref, type RecentStudy } from '../data/recentStudies'
+import { RECENT_STUDIES, type RecentStudy } from '../data/recentStudies'
 import { publishedPosts } from '../features/blog/catalog'
 import { cnDate, greeting, solarTerm, termLabel } from '../utils/almanac'
 import { homeScene } from '../utils/homeArtwork'
@@ -85,7 +85,7 @@ function RecentStudies({ year }: { year: number }): JSX.Element {
       <ul className="home-studies__list">
         {RECENT_STUDIES.map(s => (
           <li key={s.id}>
-            <Link to={recentStudyHref(s)} className="home-study">
+            <Link to={s.href} className="home-study">
               <time dateTime={s.date}>{Number(s.date.slice(0, 4)) !== year && s.date.slice(0, 4) + ' 年 '}{mmdd(s.date)}</time>
               <Seal tone={s.status}>{SEAL_TEXT[s.status]}</Seal>
               <span>{s.title}</span>

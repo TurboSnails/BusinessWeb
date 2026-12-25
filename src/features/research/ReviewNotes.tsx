@@ -34,6 +34,14 @@ export function ReviewLink({ review: r, children }: { review: ReviewedGate; chil
 const ROUGH_TRACK = '前六批排在最前面的一百五十六家（美国上市 70 家、A 股 76 家、港股 10 家），逐家细看以后没有一家够便宜。所以这里只说明下一批先看谁。'
 const percent = (gap: number): string => `${Math.max(1, Math.round(gap * 100))}%`
 
+/** 股价是哪天的：A 股和美股、港股收盘日常差一天，不同就分开写 */
+export function pricedOn(list: readonly Pick<ReviewedGate, 'market' | 'priceDate'>[]): string {
+  const oldest = (cn: boolean): string | undefined => list.filter(r => (r.market === 'cn') === cn && r.priceDate).map(r => r.priceDate!).sort()[0]
+  const [cn, rest] = [oldest(true), oldest(false)]
+  if (cn && rest && cn !== rest) return `股价：A 股截至 ${monthDay(cn)}，其他截至 ${monthDay(rest)}`
+  return `股价截至 ${cn ?? rest ? monthDay((cn ?? rest)!) : '最近一天'}`
+}
+
 /** 离便宜价最近的几家好公司；每天跟着报价自动变。只用已有的估价，不改评级 */
 export function NearCheapCard({ onOpen }: { /** 点公司名时记下列表滚到哪了 */ onOpen?: () => void }): JSX.Element | null {
   const list = useReviewedGates()
@@ -42,7 +50,6 @@ export function NearCheapCard({ onOpen }: { /** 点公司名时记下列表滚�
   const near = nearCheap(list)
   if (!near.length) return null
   const arrived = near.filter(r => r.gap! <= 0)
-  const dates = near.map(r => r.priceDate).filter((d): d is string => !!d).sort()
   return (
     <PlainCard testId="near-cheap" tone={arrived.length ? 'good' : 'mid'}
       title={arrived.length ? `${arrived.map(listedName).join('、')}跌到便宜价了` : `各市场已复核的公司中，${listedName(near[0])}最接近便宜价`}
@@ -53,7 +60,7 @@ export function NearCheapCard({ onOpen }: { /** 点公司名时记下列表滚�
         word: distanceToGate(r),
         tone: r.gap! <= 0 ? 'good' : 'mid',
       }))}
-      note={<>{`便宜价的意思：到了这个价，往上涨的空间是往下跌的两倍。股价截至 ${dates.length ? monthDay(dates[0]) : '最近一天'}，每天更新。`}{!arrived.length && <ReachOddsNote market={near[0].market} />}</>} />
+      note={<>{`便宜价的意思：到了这个价，往上涨的空间是往下跌的两倍。${pricedOn(near)}，每天更新。`}{!arrived.length && <ReachOddsNote market={near[0].market} />}</>} />
   )
 }
 

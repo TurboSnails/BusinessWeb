@@ -40,10 +40,20 @@
       "id": "research-ndx",
       "url": "research/comprehensive-valuation-2026-10-22/universe-ndx.json",
       "fetchedAt": null
+    },
+    {
+      "id": "filing-6",
+      "url": "https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=usFER.OQ,day,2026-01-01,2026-12-31,300",
+      "fetchedAt": null
+    },
+    {
+      "id": "filing-7",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/FER.MC?period1=1546300800&period2=1798200000&interval=1d",
+      "fetchedAt": null
     }
   ],
   "asOf": "2026-12-25",
-  "generatedAt": "2026-12-25T22:36:35.156Z",
+  "generatedAt": "2026-12-25T23:29:06.787Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -635,160 +645,150 @@
       "market": "ndx",
       "code": "FER",
       "name": "Ferrovial（高速公路和机场）",
-      "sector": "工业",
-      "currency": "USD",
       "asOf": "2026-12-25",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 62.63,
-        "date": "2026-12-24",
         "currency": "USD",
-        "source": "yahoo-batch"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "ndx:FER",
         "closeDate": "2026-12-24"
       },
-      "status": "conditional",
       "value": {
-        "low": 64.54,
-        "base": 78.88,
-        "high": 86.05,
-        "kind": "undated",
-        "date": null,
+        "low": 35,
+        "base": 54.6,
+        "high": 72.8,
+        "kind": "future",
+        "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
-        "priceValue": 62.63,
-        "priceDate": "2026-12-24",
-        "low": 0.03,
-        "base": 0.26,
-        "high": 0.37
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 1.82、前瞻 1.43），可用 PE；倍数沿用原研究情景（悲观/基准/乐观 45×/55×/60×，未重估）",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "倍数是股价相当于每股项目分红的几倍。2022 至 2025 年底依次约 37.3、32.5、31、41.1 倍。中间是 34.9 倍。基准用 30 倍，因为 407 公路今年分的钱远多于它赚的。悲观用 25 倍，考虑分红缩水、市场少给钱。乐观用 35 倍。",
+          "formula": "每股项目分红 × 倍数 × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "FER",
-            "rawEpsForward": 1.4341356,
-            "epsTrailingTwelveMonths": 1.82,
-            "epsForward": 1.4341356,
-            "researchMultiples": {
-              "low": 45,
-              "base": 55,
-              "high": 60
-            },
-            "researchScenarioEPS": {
-              "low": null,
-              "base": null,
-              "high": null
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 3,
-            "yahooTrailingPE": 34.412086,
-            "yahooForwardPE": 43.670906,
-            "priceUsed": 62.63,
-            "researchBase": "原研究假设（未重估）：美国管理车道增长兑现，EPS €0.95 × 55×",
-            "researchMultiple": "55× PE",
-            "quoteAsOf": "2026-12-25",
-            "forecastPeriod": null,
-            "targetDate": null
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              1.4,
+              1.82,
+              2.08
+            ],
+            "multiples": [
+              25,
+              30,
+              35
+            ]
           },
-          "values": [
-            64.54,
-            78.88,
-            86.05
-          ],
           "sourceIds": [
-            "yahoo-batch",
-            "research-ndx"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5",
+            "filing-6",
+            "filing-7"
+          ],
+          "values": [
+            35,
+            54.6,
+            72.8
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "缺增速来源（Lynch 未覆盖），PEG 不适用",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": null,
-            "yahooForwardPE": 43.670906,
-            "currentForwardPEComputed": 43.67
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
           "sourceIds": []
         },
         {
           "name": "PB",
-          "applicable": true,
-          "reason": "资产与产能型；目标PB需可持续ROE依据，原研究未给出，未计值",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": 8.915462,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
           "applicable": false,
-          "reason": "缺预取财报或股数，无法复算 DCF 输入，本批次不适用",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
           "inputs": {},
           "values": null,
           "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中：现金回报稳定、407 ETR 分红确定，但净利受资产出售时点扰动大，估值需分部 NAV 验证；现金回收强：H1 北美高速公路分红 €3.57 亿，407 ETR 批准 Q3 派息 CAD 5.5 亿；特许经营权：407 ETR 与美国管理车道为多年期特许经营，定价与经营权壁垒强",
-      "pricing": "2026-12-25 快照的前瞻每股收益为 1.4341356 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 64.54 / 78.88 / 86.05 USD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 一致预期 1.43（供应商口径）；验证节点：2026Q3 交易更新：待公告（按往年节奏约 11 月初）；验证建筑项目与 EBITDA 增速；持续期：美国管理车道与 407 ETR 现金流可见度到 2027 年底；净利是否扣除出售收益是主要口径问题",
-      "risk": "建筑板块出现项目减值（验证：2026Q3 交易更新，约 11 月初，待公告）；407 ETR 派息被削减（验证：公告与 407 ETR 季度披露）；净利波动大：H1 净利 €2.58 亿，对比上年 €5.40 亿（含资产轮动收益），TTM 净利难代表经常性盈利；压力：悲观价 64.54 相对现价 +3.0%，倍数压缩情景而非下限，另需检融资与股权稀释",
+      "quality": "便宜价约 41.53 美元，先不买。",
+      "pricing": "项目分红是各条路和机场一年分给公司的现金，除以股数。股数按 12 月发股票股息后约 7.26 亿算。1 欧元按 1.0695 美元折算。基准推算项目分红约 12.4 亿欧元，每股约 1.82 美元。建筑业务没单独算。",
+      "expectations": "若期末股价与报价相同，按基准 30 倍 反推，每股项目分红需达到 2.088 USD。基准假设为 1.82，均非市场一致预期。",
+      "risk": "多伦多经济变差，开车上收费路的人会更少。 涨价太快，可能引来政府改规则。这是判断，四季度没查到相关消息。 纽约机场航站楼客流预测已经下调，以后可能还要减值。 新项目要投钱，能分给股东的现金会变少。",
       "assumptions": [
-        "PE 倍数取原研究情景（45×/55×/60×，未重估，研究假设）",
-        "分母为 Yahoo 前瞻 EPS（1.43，一致预期口径，待与公司披露核对），非价格÷PE 倒推",
-        "悲观/乐观仅改变倍数，EPS 不变（不等于原研究的 EPS 与倍数同时下修/上修情景）",
-        "方法分歧：原研究 EPS 假设为欧元口径，未换算，不与前瞻 EPS 比较",
-        "价格 62.63（2026-12-24，供应商最后报价）",
-        "原研究资料日期：2026-10-06（原文：价格锚定 2026-10-06 收盘。名单采用2026-10-09 Invesco官方QQQ持仓代理，2026-10-1）"
+        "2027 年全年每股项目分红（美元）。不是股东拿到的股息，也没扣总部开支和税",
+        "报表和报价均用 USD。",
+        "407 公路车流继续掉，涨价推不动，分红退回去。",
+        "407 公路靠涨价抵住车流下滑，美国快车道稳步多分。",
+        "车流回升，美国几条路继续增长，新项目顺利。"
       ],
       "missing": [
-        "原稿使用欧元，须核对美元换算日及汇率。核对同一证券的预测期、每股盈利口径及倍数适用日。",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值",
-        "PB 目标倍数缺同口径 ROE/股权成本依据"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
-          "asOf": "2026-12-25"
+          "id": "filing-1",
+          "title": "2026 年前九个月经营报告",
+          "url": "https://www.sec.gov/Archives/edgar/data/1468522/000162828026067625/ferrovial-9m2026operatin.htm",
+          "asOf": "2026-10-27"
         },
         {
-          "id": "research-ndx",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-ndx.json",
-          "asOf": "2026-10-22"
+          "id": "filing-2",
+          "title": "2025 年年报",
+          "url": "https://www.sec.gov/Archives/edgar/data/1468522/000162828026011789/fer-20251231.htm",
+          "asOf": "2026-02-25"
+        },
+        {
+          "id": "filing-3",
+          "title": "纽约机场航站楼减值公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/1468522/000146852226000095/ntopressreleaseeng.htm",
+          "asOf": "2026-12-16"
+        },
+        {
+          "id": "filing-4",
+          "title": "407 公路第三季度业绩",
+          "url": "https://newsroom.407etr.com/2026-10-21-407-International-Reports-Third-Quarter-Results",
+          "asOf": "2026-10-21"
+        },
+        {
+          "id": "filing-5",
+          "title": "407 公路 2027 年收费表公告",
+          "url": "https://newsroom.407etr.com/2026-11-20-407-ETR-announces-2027-rate-schedule",
+          "asOf": "2026-11-20"
+        },
+        {
+          "id": "filing-6",
+          "title": "腾讯美股日线",
+          "url": "https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=usFER.OQ,day,2026-01-01,2026-12-31,300",
+          "asOf": "2026-12-24"
+        },
+        {
+          "id": "filing-7",
+          "title": "雅虎财经马德里日线",
+          "url": "https://query1.finance.yahoo.com/v8/finance/chart/FER.MC?period1=1546300800&period2=1798200000&interval=1d",
+          "asOf": "2026-12-24"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
+          "asOf": "2026-12-24"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "已按快照分母和原研究倍数或股息率复算三档。未核定兑现日，未重新认证财务预测。"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "高速公路（407 ETR、美国管理车道）、建筑与机场的基础设施运营商，2026H1 营收 €47 亿（+11.3% 同口径）、调整后 EBITDA €7.46 亿（+21.6%），净利 €2.58 亿（上年含资产轮动收益 €5.40 亿）；股价处 52 周低点（较高点 −31%），但分部估值本次未取到，单一方法下盈亏比 0.52:1，观察、等待证据。",
-        "discipline": "合理买入区 US$42.5–47（由 (Base−P)/(P−Bear)=2 反推约 US$44.71；条件化研究区间，非交易指令；估值依赖单一 PE 方法，需分部 NAV 交叉）；当前价高于区间上沿约 9%",
-        "dcfAuto": null,
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-26 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     },
     {
@@ -822,7 +822,7 @@
           "name": "PB",
           "applicable": true,
           "reason": "倍数是股价相当于每股净币值的几倍。2023 至 2025 年底约 1.8、2.05、1.06 倍。中间是 1.8 倍。这几个倍数没扣股息利息。2022 年底净值是负数，不列。基准只用 1.0 倍，不指望溢价回来。悲观用 0.8 倍。乐观用 1.25 倍。",
-          "formula": "每股净资产 × PB × 汇率。报表和报价均用 USD。",
+          "formula": "每股净币值 × 倍数 × 汇率。报表和报价均用 USD。",
           "inputs": {
             "fiscalYear": "FY2027",
             "currency": "USD",
@@ -872,7 +872,7 @@
       ],
       "quality": "便宜价约 37 美元，先不碰。",
       "pricing": "每股净币值，指币和现金减掉债和优先股后每股剩多少。前面的 63.8 美元没扣股息利息。三档先扣一年股息利息约 12.6 亿美元，再算进 2027 年增发。软件业务和可能的税收好处不算。三档比特币价约 3.1 万、5.5 万、9.5 万美元。这些是假设，不是预测。悲观按打折增发算，取每股 25 美元。",
-      "expectations": "若期末股价与报价相同，按基准 1 倍 PB 反推，每股净资产需达到 65.900 USD。基准假设为 71，均非市场一致预期。",
+      "expectations": "若期末股价与报价相同，按基准 1 倍 反推，每股净币值需达到 65.900 USD。基准假设为 71，均非市场一致预期。",
       "risk": "比特币继续跌。把一年股息利息也扣掉来算。币价约 1.7 万美元时，普通股就不剩钱了（推算）。 继续增发普通股，老股东手里的份额变少。 优先股股息很高，有一种年息 12%。 公司董事会授权可以继续卖币。",
       "assumptions": [
         "扣过一年股息利息的每股净币值（美元）。含 2027 年增发的影响",
@@ -1218,161 +1218,143 @@
       "market": "ndx",
       "code": "TRI",
       "name": "汤森路透",
-      "sector": "工业",
-      "currency": "USD",
       "asOf": "2026-12-25",
+      "currency": "USD",
+      "status": "conditional",
       "price": {
         "value": 102.19,
-        "date": "2026-12-24",
         "currency": "USD",
-        "source": "yahoo-batch"
+        "date": "2026-12-24",
+        "source": "quote"
       },
       "priceRef": {
         "key": "ndx:TRI",
         "closeDate": "2026-12-24"
       },
-      "status": "conditional",
       "value": {
-        "low": 79.81,
-        "base": 117.36,
-        "high": 140.83,
-        "kind": "undated",
-        "date": null,
+        "low": 66,
+        "base": 114.8,
+        "high": 149.6,
+        "kind": "future",
+        "date": "2027-12-31",
         "primaryMethod": "PE"
-      },
-      "comparison": {
-        "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
-        "priceValue": 102.19,
-        "priceDate": "2026-12-24",
-        "low": -0.22,
-        "base": 0.15,
-        "high": 0.38
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 3.26、前瞻 4.69），可用 PE；倍数沿用原研究情景（悲观/基准/乐观 17×/25×/30×，未重估）",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
+          "reason": "2022 至 2025 年底依次为 44.6、41.7、42.5、33.6 倍。中间约 42.1 倍。那些数含印刷业务，也是并股前口径，和现在不完全一样。怕人工智能抢生意，基准只给 28 倍。悲观用 20 倍，接近 2026 年 6 月最低时的 19.5 倍。乐观用 34 倍。",
+          "formula": "每股盈利 × PE × 汇率。报表和报价均用 USD。",
           "inputs": {
-            "quoteSymbol": "TRI",
-            "rawEpsForward": 4.69446,
-            "epsTrailingTwelveMonths": 3.26,
-            "epsForward": 4.69446,
-            "researchMultiples": {
-              "low": 17,
-              "base": 25,
-              "high": 30
-            },
-            "researchScenarioEPS": {
-              "low": 3.7,
-              "base": 4.5,
-              "high": 4.95
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 3,
-            "yahooTrailingPE": 31.346626,
-            "yahooForwardPE": 21.768213,
-            "priceUsed": 102.19,
-            "researchBase": "原研究假设（未重估）：指引兑现，2027 EPS US$4.50 × 25×（FCF 交叉：每股 FCF 约 US$5.3 × 21× ≈ US$111）",
-            "researchMultiple": "25× PE",
-            "quoteAsOf": "2026-12-25",
-            "forecastPeriod": null,
-            "targetDate": null,
-            "researchPeriodLabel": "2027 EPS"
+            "fiscalYear": "FY2027",
+            "currency": "USD",
+            "fx": 1,
+            "perShare": [
+              3.3,
+              4.1,
+              4.4
+            ],
+            "multiples": [
+              20,
+              28,
+              34
+            ]
           },
-          "values": [
-            79.81,
-            117.36,
-            140.83
-          ],
           "sourceIds": [
-            "yahoo-batch",
-            "research-ndx"
+            "filing-1",
+            "filing-2",
+            "filing-3",
+            "filing-4",
+            "filing-5",
+            "filing-6"
+          ],
+          "values": [
+            66,
+            114.8,
+            149.6
           ]
         },
         {
           "name": "PEG",
           "applicable": false,
-          "reason": "缺增速来源（Lynch 未覆盖），PEG 不适用",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": null,
-            "yahooForwardPE": 21.768213,
-            "currentForwardPEComputed": 21.77
-          },
+          "reason": "缺少可持续且口径一致的多年每股盈利增速，不用单年增速外推。",
+          "formula": "",
+          "inputs": {},
           "values": null,
           "sourceIds": []
         },
         {
           "name": "PB",
-          "applicable": true,
-          "reason": "资产与产能型；目标PB需可持续ROE依据，原研究未给出，未计值",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": 25.894,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
-          "values": null,
-          "sourceIds": [
-            "yahoo-batch"
-          ]
-        },
-        {
-          "name": "DCF",
           "applicable": false,
-          "reason": "缺预取财报或股数，无法复算 DCF 输入，本批次不适用",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
+          "reason": "未单独建立净资产回报与资本成本模型，不从账面价值推导目标价。",
+          "formula": "",
           "inputs": {},
           "values": null,
           "sourceIds": []
         }
       ],
-      "quality": "原研究口径（未重核）：中—高：订阅收入占比高、续约率稳，但 AI 替代的长期风险没有被财务数据排除；增长在加速：营收同比 +3.4% → +5.2% → +9.8% → +9.5%，三大业务有机增速升至 10%（公司 2026Q2 公告）；内容与数据：Westlaw 等权威法律内容库，积累数十年，对手难以复制",
-      "pricing": "2026-12-25 快照的前瞻每股收益为 4.69446 USD，未标明预测财年与财季范围。原稿写有 2027 EPS，只说明盈利期间。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 79.81 / 117.36 / 140.83 USD，不计算年化回报。",
-      "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 一致预期 4.69（供应商口径）；验证节点：2026Q3 财报：待公告（按往年节奏约 11 月初）；验证有机增速、调整后 EBITDA 利润率、2026 指引；持续期：订阅与合同收入可见度到 2027 年底；增长约 8–10%，不是高增长",
-      "risk": "三大业务有机增速降到 9% 以下（验证：2026Q3 财报，约 11 月初，待公告）；调整后 EBITDA 利润率低于 38%（验证：Q3 财报）；AI 替代风险：股价较高点 −40% 反映市场对生成式 AI 压低法律与研究信息定价的担忧，财务数据尚未显示恶化；压力：悲观价 79.81 相对现价 -21.9%，倍数压缩情景而非下限，另需检融资与股权稀释",
+      "quality": "便宜价约 82.27 美元，先不买。",
+      "pricing": "2026 年收入约 76 亿美元，2027 年按增约 7% 到 81.5 亿（推算）。每 100 美元收入约留 21.5 美元调整后利润。分给约 4.28 亿股，每股约 4.1 美元。省下的钱大多再投进人工智能。",
+      "expectations": "若期末股价与报价相同，按基准 28 倍 PE 反推，每股盈利需达到 3.650 USD。基准假设为 4.1，均非市场一致预期。",
+      "risk": "通用人工智能工具压低法律资料库价格。 遣散费、收购和模型花费让法律利润率下降。 2027 年加大投入，利润可能增长更慢。 卖掉印刷业务时给了最低回报支持，以后可能要付钱。",
       "assumptions": [
-        "PE 倍数取原研究情景（17×/25×/30×，未重估，研究假设）",
-        "分母为 Yahoo 前瞻 EPS（4.69，一致预期口径，待与公司披露核对），非价格÷PE 倒推",
-        "悲观/乐观仅改变倍数，EPS 不变（不等于原研究的 EPS 与倍数同时下修/上修情景）",
-        "方法分歧：原研究基准 EPS 假设 4.5（未重估）与前瞻一致预期 4.69 相差 +4.3%；本批次采用一致预期口径，原研究 EPS 口径未采用",
-        "价格 102.19（2026-12-24，供应商最后报价）",
-        "原研究资料日期：2026-10-06（原文：价格锚定 2026-10-06 收盘。名单采用2026-10-09 Invesco官方QQQ持仓代理，2026-10-1）"
+        "2027 年全年主业调整后每股盈利（美元，不含已卖印刷业务，员工股票已扣，推算）",
+        "报表和报价均用 USD。",
+        "通用人工智能工具压低法律资料价格，利润率下滑。",
+        "收入增约 7%，省下的钱大多再投进人工智能。",
+        "续费不掉，人工智能产品带来提价。"
       ],
       "missing": [
-        "核对同一证券的预测期、每股盈利口径及倍数适用日。",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值",
-        "PB 目标倍数缺同口径 ROE/股权成本依据"
+        "未做独立现金流折现，缺少可比的多年一致盈利预测。"
       ],
       "sources": [
         {
-          "id": "yahoo-batch",
-          "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-25/yahoo-quote-batch.json",
-          "asOf": "2026-12-25"
+          "id": "filing-1",
+          "title": "2026 年第三季业绩",
+          "url": "https://www.sec.gov/Archives/edgar/data/1075124/000119312526444408/d65855dex991.htm",
+          "asOf": "2026-11-03"
         },
         {
-          "id": "research-ndx",
-          "title": "历史导出，仅供对照。本次取值见方法输入与当期研究情景",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-ndx.json",
-          "asOf": "2026-10-22"
+          "id": "filing-2",
+          "title": "第三季管理层讨论",
+          "url": "https://www.sec.gov/Archives/edgar/data/1075124/000119312526447349/tri-ex99_1.htm",
+          "asOf": "2026-11-04"
+        },
+        {
+          "id": "filing-3",
+          "title": "2025 年度报告",
+          "url": "https://www.sec.gov/Archives/edgar/data/1075124/000119312526094222/",
+          "asOf": "2026-03-05"
+        },
+        {
+          "id": "filing-4",
+          "title": "出售印刷业务公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/1075124/000119312526425302/d309783dex991.htm",
+          "asOf": "2026-10-01"
+        },
+        {
+          "id": "filing-5",
+          "title": "回购公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/1075124/000119312526456883/d129320dex991.htm",
+          "asOf": "2026-11-11"
+        },
+        {
+          "id": "filing-6",
+          "title": "腾讯日线股价",
+          "url": "https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=usTRI.OQ,day,2026-12-18,2026-12-26,20",
+          "asOf": "2026-12-24"
+        },
+        {
+          "id": "quote",
+          "title": "腾讯延迟行情，供应商最后报价",
+          "url": "research/data-refresh-2026-12-25/tencent-quotes.json",
+          "asOf": "2026-12-24"
         }
       ],
       "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "已按快照分母和原研究倍数或股息率复算三档。未核定兑现日，未重新认证财务预测。"
-      },
-      "legacy": {
-        "rating": "观察",
-        "headline": "法律、税务与合规专业信息服务龙头（Westlaw、CoCounsel、Reuters），Q2 有机增速 +8%（三大主力业务 +10%）、调整后 EBITDA 利润率 38.1%，上调指引；股价较 52 周高点 −40%（我的判断：反映对 AI 替代信息服务的担忧），PE 26×；基准 +15% 对悲观 −36%，盈亏比 0.41:1，观察。",
-        "discipline": "合理买入区 US$75–83（由 (Base−P)/(P−Bear)=2 反推约 US$79.43；条件化研究区间，非交易指令）；当前价高于区间上沿约 18%",
-        "dcfAuto": null,
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+        "mode": "company",
+        "by": "公司研究",
+        "note": "2026-12-26 按最新已披露财报复核建模。后续报价刷新仅重算价差，不重新核准模型。"
       }
     }
   ]

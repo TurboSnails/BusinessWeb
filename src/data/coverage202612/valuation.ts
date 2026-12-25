@@ -35,7 +35,7 @@ export function studyValuation(c: Company, study: Study, asOf: string): CompanyV
     value: { low, base, high, kind: 'future', date: horizon, primaryMethod: model.method },
     methods: [{
       name: model.method, applicable: true, reason: model.rationale,
-      formula: `${unit} × ${model.method} × 汇率。${fxNote}`,
+      formula: `${unit} × ${model.words ? '倍数' : model.method} × 汇率。${fxNote}`,
       inputs: {
         fiscalYear: ['us:OKTA', 'us:MRVL', 'us:NVDA', 'us:MDT', 'us:CRM', 'us:ADSK', 'us:WDAY', 'us:ORCL', 'us:WMT', 'adr:INFY', 'adr:TAL'].includes(key) ? 'FY2028' : 'FY2027',
         currency: model.currency, fx, perShare: model.cases.map(r => r.driver), multiples: model.cases.map(r => r.multiple),
@@ -43,7 +43,7 @@ export function studyValuation(c: Company, study: Study, asOf: string): CompanyV
       sourceIds: evidence.map(s => s.id), values,
     }, ...excluded.map(([name, reason]) => ({ name, applicable: false, reason, formula: '', inputs: {}, values: null, sourceIds: [] }))],
     quality: study.bullBear.verdict, pricing: model.bridge,
-    expectations: `若期末股价与报价相同，按基准 ${basis.multiple} 倍 ${model.method} 反推，${unit}需达到 ${implied.toFixed(3)} ${model.currency}。基准假设为 ${basis.driver}，均非市场一致预期。${hurdle}`,
+    expectations: `若期末股价与报价相同，按基准 ${basis.multiple} 倍${model.words ? '' : ' ' + model.method} 反推，${unit}需达到 ${implied.toFixed(3)} ${model.currency}。基准假设为 ${basis.driver}，均非市场一致预期。${hurdle}`,
     risk: study.risk.join(' '), assumptions: [model.unit, fxNote, ...model.cases.map(s => s.assumption)],
     missing: [...(study.evidenceReview ? [study.evidenceReview.up] : []), '未做独立现金流折现，缺少可比的多年一致盈利预测。'],
     sources: [...evidence, { id: 'quote', title: '腾讯延迟行情，供应商最后报价', url: quote.source, asOf: quote.priceDate }],

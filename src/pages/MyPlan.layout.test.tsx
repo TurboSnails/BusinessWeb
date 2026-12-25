@@ -30,7 +30,7 @@ vi.mock('../utils/dataJson', async importOriginal => {
 })
 
 const NOW = '2026-11-28T12:00:00.000Z'
-const SPLIT = '钱分在哪、今天谁在拉动'
+const SPLIT = '钱分在哪、当天谁在拉动'
 const TOOLS = '计划工具（可选）：预算、配置类别、检查日、复盘、备份'
 const STRESS = '压力测试'
 const SIZING = '仓位控制'

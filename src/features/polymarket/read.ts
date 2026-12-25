@@ -45,9 +45,9 @@ export function outcomeName(m: PolyMarket, ev: Pick<PolyEvent, 'shape' | 'title'
   if ((x = raw.match(/^Below\s+(.+)$/i))) return '低于 ' + x[1]
   if (/^no change$/i.test(raw)) return '利率不变'
   if ((x = raw.match(/^(\d+)(\+)?\s*bps\s+(increase|decrease|hike|cut)$/i))) {
-    return (/increase|hike/i.test(x[3]) ? '加息 ' : '降息 ') + x[1] + ' 基点' + (x[2] ? '及以上' : '')
+    return (/increase|hike/i.test(x[3]) ? '加息 ' : '降息 ') + Number(x[1]) / 100 + ' 个百分点' + (x[2] ? '及以上' : '')
   }
-  if ((x = raw.match(/^(\d+)\s*\((\d+)\s*bps\)$/i))) return x[2] === '0' ? `${x[1]} 次` : `${x[1]} 次（${x[2]} 基点）`
+  if ((x = raw.match(/^(\d+)\s*\((\d+)\s*bps\)$/i))) return x[2] === '0' ? `${x[1]} 次` : `${x[1]} 次（${Number(x[2]) / 100} 个百分点）`
   if (/rate cuts/i.test(ev.title) && (x = raw.match(/^(\d+)(\+)?$/))) return `${x[1]} 次${x[2] ? '及以上' : ''}`
   if ((x = raw.match(/^<\s*(\$[\d,.]+)T$/i))) return '低于 ' + trillion(x[1])
   if ((x = raw.match(/^>\s*(\$[\d,.]+)T$/i))) return '高于 ' + trillion(x[1])

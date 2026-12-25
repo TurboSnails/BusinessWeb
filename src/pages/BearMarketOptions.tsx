@@ -1,5 +1,6 @@
 // 熊市期权策略对比（2026-12-07）：用户 Notion 笔记里 16 张幻灯片的综合整理，加本站核对与提醒。
 // 第二版：先问两个问题给出建议，行情可切换，术语点开有白话，口吻改成说话。
+import { glueNumbers } from '../utils/plainWrap'
 import React from 'react'
 import PlainCard from '../components/PlainCard'
 import PlainFold from '../components/PlainFold'
@@ -38,7 +39,7 @@ export default function BearMarketOptions(): JSX.Element {
     <Page className="bo-page" title="熊市期权策略对比">
       <header className="bo-head">
         <p className="bo-kicker">笔记整理 · {SOURCE.organizedOn} · 来自一份 16 张幻灯片的 Notion 笔记</p>
-        <h2 className="bo-title">熊市里手上有 10 万美元，期权能帮上什么忙？</h2>
+        <h2 className="bo-title">{glueNumbers('熊市里手上有 10 万美元，期权能帮上什么忙？')}</h2>
       </header>
 
       <PlainCard

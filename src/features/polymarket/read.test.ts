@@ -16,10 +16,10 @@ describe('outcomeName', () => {
   const name = (label: string, shape: PolyEvent['shape'] = 'exclusive', title = 'T', extra: Partial<PolyMarket> = {}) =>
     outcomeName(m(label, 0.1, extra), { shape, title })
   it('译出常见合约标签', () => {
-    expect(name('25 bps increase')).toBe('加息 25 基点')
-    expect(name('50+ bps decrease')).toBe('降息 50 基点及以上')
+    expect(name('25 bps increase')).toBe('加息 0.25 个百分点')
+    expect(name('50+ bps decrease')).toBe('降息 0.5 个百分点及以上')
     expect(name('No change')).toBe('利率不变')
-    expect(name('1 (25 bps)')).toBe('1 次（25 基点）')
+    expect(name('1 (25 bps)')).toBe('1 次（0.25 个百分点）')
     expect(name('0 (0 bps)')).toBe('0 次')
     expect(name('3', 'exclusive', 'How many Fed rate cuts in 2027?')).toBe('3 次')
     expect(name('<$4.00T')).toBe('低于 4 万亿美元')

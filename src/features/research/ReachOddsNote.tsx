@@ -39,7 +39,7 @@ export function ReachOddsNote({ market, gap }: { market: string; gap?: number })
     return `再跌 ${d}%，10 次里${times ? `约有 ${times} 次` : '不到 1 次'}等到`
   })
   if (lines.includes(null)) return null
-  const bound = gap !== undefined && examples[0] !== gap
+  const beyond = gap === undefined || examples[0] === gap ? '' : gap > examples[0] ? '这家要跌得更多，更难等到。' : '这家要跌得更少，更容易等到。'
   const Tag = gap === undefined ? 'span' : 'p'
-  return <Tag className={gap === undefined ? undefined : 'rf-sub'}>{gap === undefined && <br />}等得到吗？{bound && `历史数据只能按 ${examples[0]}% 算。`}{table.startMonth.slice(0, 4)} 年以来，{names[venue]}等一年：{lines.join('；')}。到价了也先看财报。</Tag>
+  return <Tag className={gap === undefined ? undefined : 'rf-sub'}>{gap === undefined && <br />}等得到吗？{table.startMonth.slice(0, 4)} 年以来，{names[venue]}等一年：{lines.join('；')}。{beyond}到价了也先看财报。</Tag>
 }

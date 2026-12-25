@@ -21,6 +21,8 @@ import { LATE_REPORT, LATE_REVIEW_DATE } from './coverage202612/priorityLate'
 import { lateRows } from './coverage202612/priorityLateRows'
 import { WIDE_REPORT, WIDE_REVIEW_DATE } from './coverage202612/priorityWide'
 import { wideRows } from './coverage202612/priorityWideRows'
+import { CLOSE_REPORT, CLOSE_REVIEW_DATE } from './coverage202612/priorityClose'
+import { closeRows } from './coverage202612/priorityCloseRows'
 import { AI_REPORT, AI_REVIEW_DATE } from './coverage202612/priorityAi'
 import { aiFirstRows, aiRows } from './coverage202612/priorityAiRows'
 import type { HoldingStudy } from './coverage202612/holdings'
@@ -180,6 +182,28 @@ const BATCHES: Batch[] = [
     noOld: [],
     cheap: [],
   },
+  {
+    name: '粗算离便宜价最近的五十二家', rows: closeRows, report: CLOSE_REPORT, date: CLOSE_REVIEW_DATE,
+    // 利润在最高处、倍数在最低处的那年不列，利润薄到倍数没意义的也不列；刚分拆上市的霍尼韦尔航空航天、按几块业务相加的莫德纳没有年底倍数
+    yearEnd: {
+      'ndx:FER': [37.3, 32.5, 31.0, 41.1], 'us:FFIV': [20.7, 21.1, 24.1, 19.8], 'us:HPQ': [9.2, 9.7, 7.1], 'us:MSI': [26.9, 28.5, 36.3, 27.3],
+      'us:WSM': [13.6, 21.1, 20.2], 'us:BBY': [11.3, 12.3, 13.5, 10.4], 'us:DRI': [18.7, 20.5, 21.0, 19.3], 'us:DHI': [1.58, 2.24, 1.79, 1.75],
+      'us:VEEV': [62.8, 65.5, 46.6, 38.1], 'us:IQV': [20.2, 22.7, 17.7, 18.9], 'us:NDAQ': [23.1, 20.6, 27.4, 27.9], 'ndx:TRI': [44.6, 41.7, 42.5, 33.6],
+      'us:WAT': [28.5, 28.0, 31.3, 28.9], 'us:TMO': [23.7, 24.6, 23.8, 25.3], 'us:DHR': [30.5, 30.7, 29.3], 'us:RVTY': [17.6, 23.5, 22.8, 19.1],
+      'us:HSIC': [14.9, 16.8, 15.1, 16.3], 'us:MCK': [15.7, 16.8, 19.7, 22.6], 'us:COR': [15.0, 17.1, 16.3, 21.1], 'us:ZBH': [18.5, 16.1, 13.2, 11.0],
+      'us:ORLY': [25.2, 24.7, 29.2, 30.7], 'us:ULTA': [19.5, 18.8, 17.2, 23.6], 'us:HAS': [13.7, 13.9, 14.8], 'us:HONA': [],
+      'us:TSN': [18.5, 14.2], 'us:MNST': [45.5, 36.9, 31.7, 37.2], 'us:KDP': [21.2, 18.6, 16.7, 13.7], 'us:SJM': [17.8, 12.7, 10.9, 10.7],
+      'us:ILMN': [34.8, 32.1, 27.1], 'us:BDX': [22.4, 20.0, 17.3, 13.5], 'adr:UL': [18.3, 16.9, 18.4, 18.1], 'adr:SHEL': [11.0, 11.7, 10.4, 11.7],
+      'hk:00291': [19.2, 16.1, 13.4], 'hk:06186': [12.4, 13.3, 15.1], 'hk:00001': [0.343, 0.295, 0.297, 0.36], 'hk:00101': [16.4, 11.8, 9.3, 13.2],
+      'hk:00386': [10.4, 17.3], 'cn:600028': [16.9, 25.3], 'hk:01919': [0.57, 0.58, 0.81, 0.83], 'cn:601919': [0.83, 0.79, 1.05, 1.01],
+      'hk:02319': [23.6, 15.6, 15.6, 13.3], 'adr:MELI': [88.8, 80.8, 51.1, 45.1], 'cn:600968': [13.86, 10.12, 11.41], 'cn:601958': [28.38, 16.03],
+      'cn:600131': [23.21, 32.72, 32.28], 'cn:600578': [14.12], 'cn:002284': [40, 27.7], 'cn:000703': [14.5, 19.0, 14.3],
+      'cn:603659': [24.4, 25.1, 32.0, 26.3], 'cn:600989': [13.8, 19.0, 19.2, 13.1], 'us:DASH': [2.75, 4.5, 6.73, 7.26], 'us:MAR': [22.3, 26.8, 29.7, 31.0],
+      'us:MRNA': [], 'us:GEV': [135, 93],
+    },
+    noOld: ['cn:601919', 'us:DASH', 'us:MAR'],
+    cheap: [],
+  },
 ]
 
 const pages = new Map<string, Company>()
@@ -220,10 +244,10 @@ describe.each(BATCHES)('$name', ({ rows, report: path, date, yearEnd, peakYear =
         expect(metric(c, '上轮评级存档'), study.key).toContain(was)
       }
       const { price, priceDate } = c.marketRefresh!
-      if (priceDate === '2026-12-24') expect(price <= gateOf(study), study.key).toBe(cheap.includes(study.key))
+      if (['2026-12-24', '2026-12-25'].includes(priceDate)) expect(price <= gateOf(study), study.key).toBe(cheap.includes(study.key))
       expect(studyValuation({ ...c, marketRefresh: { ...c.marketRefresh!, priceDate: '2026-12-23' } }, study, '2026-12-25')!.value, study.key).toMatchObject({ low, base, high })
       if (first) continue
-      if (noOld.includes(study.key)) { expect(study.change, study.key).toMatch(/^原来没有给情景价/); continue }
+      if (noOld.includes(study.key)) { expect(study.change, study.key).toMatch(/^原来(?:没有给情景价|只按整家公司估过市值)/); continue }
       const old = /^原情景 ([\d.,]+) \/ ([\d.,]+) \/ ([\d.,]+)/.exec(study.change!)!.slice(1).map(n => Number(n.replace(/,/g, '')))
       for (const n of old) expect(metric(c, '上轮情景假设存档').replace(/,/g, ''), `${study.key} ${n}`).toContain(String(n))
     }
@@ -245,7 +269,7 @@ describe.each(BATCHES)('$name', ({ rows, report: path, date, yearEnd, peakYear =
   it('不靠市场重新喜欢它：基准倍数不高于过去几年年底的中间，悲观倍数低于每一年年底', () => {
     for (const study of rows) {
       const past = [...yearEnd[study.key]].sort((a, b) => a - b)
-      if (!past.length) { expect(['adr:ANT', 'us:CTVA']).toContain(study.key); continue }
+      if (!past.length) { expect(['adr:ANT', 'us:CTVA', 'us:HONA', 'us:MRNA']).toContain(study.key); continue }
       const mid = (past[Math.floor((past.length - 1) / 2)] + past[Math.ceil((past.length - 1) / 2)]) / 2
       const [bear, base] = study.model.cases.map(c => c.multiple)
       expect(base, study.key).toBeLessThanOrEqual(mid)

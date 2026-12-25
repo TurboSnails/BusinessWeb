@@ -1,14 +1,8 @@
-import type { LabStudy } from '../pages/StrategyLab.data'
+export interface RecentStudy { id: string; date: string; status: 'pass' | 'partial' | 'fail' | 'note'; title: string; href: string }
 
-export type RecentStudy = Pick<LabStudy, 'id' | 'tab' | 'date' | 'status' | 'title'>
-
-/** 首页「我最近在研究」：LAB_STUDIES 按日期倒序的前 3 条（Home.test.tsx 校验一致） */
+/** 首页「我最近在研究」：最近做完的 3 件事，手写一句外行能懂的问题和答案，新的在前（日期和去处由 Home.test.tsx 核对） */
 export const RECENT_STUDIES: readonly RecentStudy[] = [
-  { id: 'lab-qqq-spy-pe', tab: 'late', date: '2026-12-16', status: 'fail', title: 'QQQ 比 SPY 贵得多，是大盘高估的信号吗？估值差、均线与 QQQ 防守七组检验' },
-  { id: 'lab-optimization', tab: 'vol', date: '2026-12-16', status: 'note', title: '第三阶段策略优化：五组改动，哪些值得继续验证？' },
-  { id: 'lab-multi-factor-combo-us', tab: 'vol', date: '2026-12-16', status: 'fail', title: '美股三维组合：仓位、股票放什么、闲钱放哪里，合起来能不能比现在更好？' },
+  { id: 'company-reviews', date: '2026-12-26', status: 'note', title: '又看完 52 家公司的财报。有便宜到能买的吗？还没有', href: '/research-notes?tab=companies' },
+  { id: 'short-term', date: '2026-12-23', status: 'fail', title: '短线追热门股能赚钱吗？试了 10 种做法，一种都不行', href: '/invest/short-term-theme' },
+  { id: 'split-money', date: '2026-12-22', status: 'note', title: '钱该怎么分？把以前的做法从头重算一遍，定下了分法', href: '/invest/my-rules#ip-owner-plan-domestic-title' },
 ]
-
-/** 与 StrategyLab.data 的 labSearch(routeOfStudyTab(tab)) 同口径（Home.test.tsx 对拍），避免运行时引入整份研究数据 */
-export const recentStudyHref = (s: RecentStudy): string =>
-  `/invest/strategy-lab?tab=${s.tab === 'audit' ? 'method' : s.tab}#${s.id}`

@@ -6,8 +6,8 @@ import Home from './Home'
 import RecentUpdates from '../components/RecentUpdates'
 import { SITE_UPDATES } from '../data/siteUpdates'
 import { WORKBENCH_TOOLS } from '../data/siteMap'
-import { RECENT_STUDIES, recentStudyHref } from '../data/recentStudies'
-import { LAB_STUDIES, labSearch, routeOfStudyTab } from './StrategyLab.data'
+import { RECENT_STUDIES } from '../data/recentStudies'
+import { LAB_STUDIES } from './StrategyLab.data'
 import { resetAutoDcf } from '../features/dcf/autoDcf'
 import { resetPlanRepositoryForTests } from '../features/investment-plan/repository'
 import { createEmptyPlan, PLAN_KEYS } from '../features/investment-plan/types'
@@ -210,36 +210,32 @@ describe('Home', () => {
     expect(rules.map(item => within(item).queryByText('验证中') !== null)).toEqual([false, false, true, true])
   })
 
-  it('「我最近在研究」按日期列最近 3 项研究，每项盖结论印章', () => {
+  it('「我最近在研究」列最近做完的 3 件事，用外行话，每件盖结论印章', () => {
+    const sealText = { pass: '通过', partial: '部分成立', fail: '不通过', note: '记录' } as const
     stubFetch(() => new Promise(() => {}))
     render(<MemoryRouter><Home /></MemoryRouter>)
     const box = screen.getByRole('region', { name: '我最近在研究' })
-    const links = within(box).getAllByRole('link').filter(a => a.getAttribute('href')?.includes('#lab-'))
+    const links = within(box).getAllByRole('link').filter(a => a.classList.contains('home-study'))
+    expect(links.map(a => a.getAttribute('href'))).toEqual(RECENT_STUDIES.map(s => s.href))
     expect(links).toHaveLength(3)
-    expect(box.querySelectorAll('.seal')).toHaveLength(3)
+    links.forEach((a, i) => {
+      expect(a.textContent).toContain(RECENT_STUDIES[i].title)
+      expect(a.querySelector('time')?.getAttribute('datetime')).toBe(RECENT_STUDIES[i].date)
+      expect(a.querySelector('.seal')?.textContent).toBe(sealText[RECENT_STUDIES[i].status])
+      expect(RECENT_STUDIES[i].title.length).toBeLessThanOrEqual(30)
+      expect(RECENT_STUDIES[i].title).not.toMatch(/[A-Z]{3}|均线|估值差|因子|检验/)
+    })
   })
 
-  it('首页研究小表与 StrategyLab.data 按日期倒序前 3 条一致，链接指向对应页签与锚点', () => {
-    const sealText = { pass: '通过', partial: '部分成立', fail: '不通过', note: '记录' } as const
-    const expected = [...LAB_STUDIES]
-      .sort((a, b) => b.date.localeCompare(a.date))
-      .slice(0, 3)
-      .map(({ id, tab, date, status, title }) => ({ id, tab, date, status, title }))
-    expect(RECENT_STUDIES).toEqual(expected)
-
-    stubFetch(() => new Promise(() => {}))
-    render(<MemoryRouter><Home /></MemoryRouter>)
-    const box = screen.getByRole('region', { name: '我最近在研究' })
-    const links = within(box).getAllByRole('link').filter(a => a.getAttribute('href')?.includes('#lab-'))
-    expect(RECENT_STUDIES.map(recentStudyHref)).toEqual(
-      expected.map(s => `/invest/strategy-lab${labSearch(routeOfStudyTab(s.tab))}#${s.id}`),
-    )
-    expect(links.map(a => a.getAttribute('href'))).toEqual(RECENT_STUDIES.map(recentStudyHref))
-    links.forEach((a, i) => {
-      expect(a.textContent).toContain(expected[i].title)
-      expect(a.querySelector('time')?.getAttribute('datetime')).toBe(expected[i].date)
-      expect(a.querySelector('.seal')?.textContent).toBe(sealText[expected[i].status])
-    })
+  it('「我最近在研究」没有落后：新的在前，不早于研究库最新一项，也跟得上网站更新里最近一次看公司', () => {
+    const dates = RECENT_STUDIES.map(s => s.date)
+    expect(dates).toEqual([...dates].sort().reverse())
+    const newestLab = LAB_STUDIES.map(s => s.date).sort().at(-1)!
+    expect(dates.at(-1)! >= newestLab).toBe(true)
+    const newestReview = SITE_UPDATES.find(u => /看完 \d+ 家公司/.test(u.title))!
+    const mine = RECENT_STUDIES.find(s => s.id === 'company-reviews')!
+    expect(mine.date).toBe(newestReview.date)
+    expect(mine.title.match(/\d+ 家/)?.[0]).toBe(newestReview.title.match(/\d+ 家/)?.[0])
   })
 
   it('常用工具说明用短文案，不靠省略号截断长句', () => {

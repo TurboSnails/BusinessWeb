@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { OUTSIDE_REVIEWS } from './outsideReviews'
 import { byGap, findReviewed, gapText, nearCheap, nearRough, parseReviewedGates, parseRoughGates, refKeysOf, roughLine } from './reviewedGates'
-import { listedName, NearCheapCard, NewerReview, RoughNearCard } from './ReviewNotes'
+import { listedName, NearCheapCard, NewerReview, pricedOn, RoughNearCard } from './ReviewNotes'
 
 const q = (price: number, currency = 'CNY', extra = {}) => ({ price, priceDate: '2026-12-23', currency, ...extra })
 const items = {
@@ -107,5 +107,11 @@ describe('重看过的公司离便宜价还有多远', () => {
     expect(screen.getByTestId('near-cheap').textContent).toContain('再跌 5%（到 23.67 元）')
     expect(screen.getByRole('link', { name: '中际旭创（A 股）' }).getAttribute('href')).toBe('/research-notes/cn/300308')
     expect(screen.getByTestId('near-cheap').textContent).toContain('股价截至 12 月 23 日')
+  })
+  it('A 股和美股、港股收盘日不同时分开写日期', () => {
+    const [cn, us] = [{ market: 'cn', priceDate: '2026-12-25' }, { market: 'us', priceDate: '2026-12-24' }] as const
+    expect(pricedOn([cn, us])).toBe('股价：A 股截至 12 月 25 日，其他截至 12 月 24 日')
+    expect(pricedOn([us])).toBe('股价截至 12 月 24 日')
+    expect(pricedOn([{ market: 'us' }])).toBe('股价截至 最近一天')
   })
 })

@@ -1,4 +1,4 @@
-// 由复核数据生成公开报告（美国九家、港股十一家、A 股九家与美股外国公司四家、A 股龙头十三家、大公司十三家与四家港股、港股第二批十六家、主题研究筛出十二家、美国软件支付九家、大银行保险券商十四家、跌了很多的美国大公司九家、评级还是「条件关注」的港股和外国公司十一家、按旧估价写着「可以留意」「先查清楚」的美股和外国公司十八家、市值最大的美国公司十八家、旧估价写着「可以留意」「先查清楚」的 A 股和港股二十六家、还写着「条件关注」的美国公司十九家、机会雷达里的三十三家、大家最常听说的大公司三十五家、还写着「条件关注」「唯一达标」的二十二家、电脑粗算看着便宜的美国公司三十六家、A 股公司二十七家、还写着「条件关注」的最后十家美国公司、粗算看着不远的另外十四家加建滔和华虹、粗算看着只差一两成的十九家、粗算看着只差两成左右的二十家、旧估价看着不贵的四十家、AI 产业链十三家、旧估价看着便宜或快便宜的四十四家各一份）。用法：node docs/research/priority-refresh-2026-12-24/build-report.mjs
+// 由复核数据生成公开报告（美国九家、港股十一家、A 股九家与美股外国公司四家、A 股龙头十三家、大公司十三家与四家港股、港股第二批十六家、主题研究筛出十二家、美国软件支付九家、大银行保险券商十四家、跌了很多的美国大公司九家、评级还是「条件关注」的港股和外国公司十一家、按旧估价写着「可以留意」「先查清楚」的美股和外国公司十八家、市值最大的美国公司十八家、旧估价写着「可以留意」「先查清楚」的 A 股和港股二十六家、还写着「条件关注」的美国公司十九家、机会雷达里的三十三家、大家最常听说的大公司三十五家、还写着「条件关注」「唯一达标」的二十二家、电脑粗算看着便宜的美国公司三十六家、A 股公司二十七家、还写着「条件关注」的最后十家美国公司、粗算看着不远的另外十四家加建滔和华虹、粗算看着只差一两成的十九家、粗算看着只差两成左右的二十家、旧估价看着不贵的四十家、AI 产业链十三家、旧估价看着便宜或快便宜的四十四家、粗算离便宜价最近的五十二家各一份）。用法：node docs/research/priority-refresh-2026-12-24/build-report.mjs
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { priceStudy } from '../../../src/data/coverage202612/model.ts'
@@ -44,9 +44,12 @@ import { AI_REPORT } from '../../../src/data/coverage202612/priorityAi.ts'
 import { aiFirstRows, aiRows } from '../../../src/data/coverage202612/priorityAiRows.ts'
 import { WIDE_REPORT } from '../../../src/data/coverage202612/priorityWide.ts'
 import { wideRows } from '../../../src/data/coverage202612/priorityWideRows.ts'
+import { CLOSE_REPORT } from '../../../src/data/coverage202612/priorityClose.ts'
+import { closeRows } from '../../../src/data/coverage202612/priorityCloseRows.ts'
 import { laterRows } from '../../../src/data/coverage202612/laterBatches.ts'
 
 const nameOf = {
+  'ndx:FER': 'Ferrovial（高速公路和机场）（FER）', 'us:FFIV': 'F5（网络设备和安全）（FFIV）', 'us:HPQ': '惠普（HPQ）', 'us:MSI': '摩托罗拉解决方案（MSI）', 'us:WSM': '威廉姆斯索诺玛（WSM）', 'us:BBY': '百思买（BBY）', 'us:DRI': '达登餐饮（DRI）', 'us:DHI': '霍顿房屋（DHI）', 'us:VEEV': 'Veeva（药厂用的软件）（VEEV）', 'us:IQV': '艾昆纬（IQV）', 'us:NDAQ': '纳斯达克（NDAQ）', 'ndx:TRI': '汤森路透（TRI）', 'us:WAT': '沃特世（WAT）', 'us:TMO': '赛默飞世尔（TMO）', 'us:DHR': '丹纳赫（DHR）', 'us:RVTY': '瑞维缇（RVTY）', 'us:HSIC': '汉瑞祥（HSIC）', 'us:MCK': '麦克森（MCK）', 'us:COR': '森科拉（COR）', 'us:ZBH': '齐默邦美（ZBH）', 'us:ORLY': '奥莱利汽配（ORLY）', 'us:ULTA': '犹塔美妆（ULTA）', 'us:HAS': '孩之宝（HAS）', 'us:HONA': '霍尼韦尔航空航天（HONA）', 'us:TSN': '泰森食品（TSN）', 'us:MNST': '怪物饮料（MNST）', 'us:KDP': 'Keurig 胡椒博士（KDP）', 'us:SJM': '斯马克（SJM）', 'us:ILMN': '亿明达（ILMN）', 'us:BDX': '碧迪医疗（BDX）', 'adr:UL': '联合利华（UL）', 'adr:SHEL': '壳牌（SHEL）', 'hk:00291': '华润啤酒（00291）', 'hk:06186': '中国飞鹤（06186）', 'hk:00001': '长和（00001）', 'hk:00101': '恒隆地产（00101）', 'hk:00386': '中国石油化工股份（00386）', 'cn:600028': '中国石化（600028）', 'hk:01919': '中远海控（01919）', 'cn:601919': '中远海控（601919）', 'hk:02319': '蒙牛乳业（02319）', 'adr:MELI': 'MercadoLibre（拉美网购）（MELI）', 'cn:600968': '海油发展（600968）', 'cn:601958': '金钼股份（601958）', 'cn:600131': '国网信通（600131）', 'cn:600578': '京能电力（600578）', 'cn:002284': '亚太股份（002284）', 'cn:000703': '恒逸石化（000703）', 'cn:603659': '璞泰来（603659）', 'cn:600989': '宝丰能源（600989）', 'us:DASH': 'DoorDash（送外卖）（DASH）', 'us:MAR': '万豪国际（MAR）', 'us:MRNA': '莫德纳（MRNA）', 'us:GEV': 'GE Vernova（发电设备）（GEV）',
   'us:BMY': '百时美施贵宝（BMY）', 'us:PFE': '辉瑞（PFE）', 'us:VRTX': '福泰制药（VRTX）', 'us:INCY': '因塞特（INCY）', 'us:COIN': 'Coinbase（COIN）', 'ndx:MSTR': 'Strategy（MSTR）', 'adr:SOFI': 'SoFi（SOFI）', 'ndx:ALAB': 'Astera Labs（ALAB）', 'us:MET': '大都会人寿（MET）', 'us:AIG': '美国国际集团（AIG）', 'us:APO': '阿波罗（APO）', 'us:BEN': '富兰克林邓普顿（BEN）', 'adr:BP': '英国石油（BP）', 'adr:TTE': '道达尔能源（TTE）', 'adr:E': '埃尼（E）', 'adr:DEO': '帝亚吉欧（DEO）', 'us:CTVA': '科迪华（CTVA）', 'us:GPC': '纯牌零件（GPC）', 'us:MDLZ': '亿滋（MDLZ）', 'us:SOLV': 'Solventum（SOLV）', 'cn:001389': '广合科技（001389）', 'cn:001309': '德明利（001309）', 'cn:688110': '东芯股份（688110）', 'cn:603929': '亚翔集成（603929）', 'cn:600549': '厦门钨业（600549）', 'cn:000975': '山金国际（000975）', 'cn:002738': '中矿资源（002738）', 'cn:002466': '天齐锂业（002466）', 'cn:002756': '永兴材料（002756）', 'cn:000630': '铜陵有色（000630）', 'cn:000737': '北方铜业（000737）', 'cn:600160': '巨化股份（600160）', 'cn:600378': '昊华科技（600378）', 'cn:600873': '梅花生物（600873）', 'cn:000893': '亚钾国际（000893）', 'cn:300972': '万辰集团（300972）', 'cn:601991': '大唐发电（601991）', 'cn:600886': '国投电力（600886）', 'cn:000301': '东方盛虹（000301）', 'hk:01171': '兖矿能源 H（01171）', 'cn:600188': '兖矿能源 A（600188）', 'cn:600016': '民生银行（600016）', 'cn:601166': '兴业银行（601166）', 'cn:601229': '上海银行（601229）', 'cn:601577': '长沙银行（601577）',
   'adr:ARM': 'Arm（ARM）', 'us:KLAC': '科磊（KLAC）', 'us:CDNS': '铿腾电子（CDNS）', 'us:SNPS': '新思科技（SNPS）', 'us:ANET': 'Arista（ANET）', 'us:DDOG': 'Datadog（DDOG）', 'ndx:CRWV': 'CoreWeave（CRWV）', 'ndx:NBIS': 'Nebius（NBIS）', 'us:PANW': '派拓网络（PANW）', 'us:CRWD': 'CrowdStrike（CRWD）', 'adr:SNOW': 'Snowflake（SNOW）', 'adr:MDB': 'MongoDB（MDB）', 'adr:ANT': 'Anthropic（ANT）',
   'us:QCOM': '高通（QCOM）', 'us:HPE': '慧与（HPE）', 'us:TEL': '泰科电子（TEL）', 'us:NTAP': '美国网存（NTAP）', 'us:KEY': '科凯国际（KEY）', 'us:FITB': '五三银行（FITB）', 'us:GPN': '环汇（GPN）', 'us:EBAY': '易贝（EBAY）', 'us:ADI': '亚德诺（ADI）', 'us:NXPI': '恩智浦（NXPI）', 'us:TXN': '德州仪器（TXN）', 'us:TER': '泰瑞达（TER）', 'us:PODD': '英斯鲁特（PODD）', 'us:DXCM': '德康医疗（DXCM）', 'us:ABT': '雅培（ABT）', 'us:SYK': '史赛克（SYK）', 'cn:002920': '德赛西威（002920）', 'cn:603049': '中策橡胶（603049）', 'cn:601233': '桐昆股份（601233）', 'cn:600988': '赤峰黄金（600988）', 'hk:00823': '领展房产基金（00823）', 'hk:00522': 'ASMPT（00522）', 'hk:03888': '金山软件（03888）', 'hk:00857': '中国石油股份（00857）', 'cn:601857': '中国石油（601857）', 'cn:600276': '恒瑞医药（600276）', 'cn:300015': '爱尔眼科（300015）', 'cn:600196': '复星医药（600196）', 'cn:300832': '新产业（300832）', 'cn:300124': '汇川技术（300124）', 'cn:600406': '国电南瑞（600406）', 'cn:000001': '平安银行（000001）', 'cn:603816': '顾家家居（603816）', 'us:ATO': 'Atmos Energy（ATO）', 'us:LNT': '美国联合能源（LNT）', 'us:AOS': 'A.O.史密斯（AOS）', 'us:BRO': '布朗保险（BRO）', 'us:DG': '达乐（DG）', 'us:CL': '高露洁（CL）', 'us:LMT': '洛克希德马丁（LMT）', 'us:UNP': '联合太平洋（UNP）',
@@ -106,8 +109,11 @@ ${list(s.model.cases.map((c, i) => `<strong>${['悲观', '基准', '乐观'][i]}
 const TWIN = { 'adr:BABA': 'hk:09988', 'adr:NTES': 'hk:09999', 'adr:JD': 'hk:09618', 'adr:TCOM': 'hk:09961', 'adr:ZTO': 'hk:02057', 'adr:BILI': 'hk:09626', 'hk:09901': 'adr:EDU' }
 
 function write({ out, rows, title, h1, lead, basis, unitName, day = '2026 年 12 月 24 日' }) {
-  const dates = [...new Set(rows.map(s => snapshot[s.key].date))]
-  if (dates.length !== 1) throw new Error(`行情快照日期不一致：${dates.join('、')}`)
+  // 同一份报告里，A 股可以比美股、港股晚一天收盘；同一个市场只能有一个日期
+  const datesOf = cn => [...new Set(rows.filter(s => s.key.startsWith('cn:') === cn).map(s => snapshot[s.key].date))]
+  const [cnDates, otherDates] = [datesOf(true), datesOf(false)]
+  if (cnDates.length > 1 || otherDates.length > 1) throw new Error(`行情快照日期不一致：${[...otherDates, ...cnDates].join('、')}`)
+  const dates = [...new Set([...otherDates, ...cnDates])]
   mkdirSync(dirname(`public/${out}`), { recursive: true })
   writeFileSync(`public/${out}`, `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}｜${day}</title>
@@ -116,9 +122,9 @@ function write({ out, rows, title, h1, lead, basis, unitName, day = '2026 年 12
 </style>
 <header id="top"><h1>${h1}</h1>
 <p class="lead">${lead}</p>
-<p>材料截至 ${day}，报价取 ${dates[0]} 供应商最后报价。${basis}标明“媒体转述”“推算”的内容，证据强度较低。</p>
+<p>材料截至 ${day}，${dates.length === 1 ? `报价取 ${dates[0]} 供应商最后报价` : `美股、港股报价取 ${dates[0]}，A 股报价取 ${dates[1]}，都是供应商最后报价`}。${basis}标明“媒体转述”“推算”的内容，证据强度较低。</p>
 <p class="muted">情景价是研究假设，对应 2027 年底，没有折现，也没有分配概率。悲观价仍可能跌破。</p></header>
-<h2>价格放在一起看（${unitName}）</h2><div class="scroll"><table><thead><tr><th>公司</th><th>${dates[0]} 报价</th><th>悲观</th><th>基准</th><th>乐观</th><th>往上和往下的空间</th><th>到这个价，往上是往下的两倍</th></tr></thead><tbody>
+<h2>价格放在一起看（${unitName}）</h2><div class="scroll"><table><thead><tr><th>公司</th><th>${dates.length === 1 ? `${dates[0]} 报价` : '最后报价'}</th><th>悲观</th><th>基准</th><th>乐观</th><th>往上和往下的空间</th><th>到这个价，往上是往下的两倍</th></tr></thead><tbody>
 ${rows.map(row).join('\n')}
 </tbody></table></div>
 ${rows.map(s => (TWIN[s.key] ? twin(s) : article(s))).join('\n')}
@@ -265,5 +271,10 @@ write({
   out: WIDE_REPORT, rows: wideRows, title: '旧估价看着便宜或快便宜的四十四家公司，最新财报复核', h1: '旧估价看着便宜或快便宜的四十四家公司，最新财报复核', unitName: '美股为美元，A 股为元，港股为港元', day: '2026 年 12 月 26 日',
   lead: '这四十四家公司，按 9、10 月的旧估价看着已经便宜，或者差一点就便宜（在美国上市的二十家、A 股二十四家；兖矿能源 A 股、港股各看一份）。用最新财报逐家看完，结果：没有一家够便宜。最接近的是美国国际集团，还要再跌约 8%；民生银行约 12%，大都会人寿、兴业银行约 16%，亚钾国际约 18%。看着便宜，多半有原因：德明利、东芯股份最近赚的钱，主要靠内存涨价；铜陵有色上半年多赚的，有一大块是硫酸涨价，硫酸现在已经大跌；上海银行第三季坏账突然变多；科迪华刚把种子公司分出去，旧估价算的是分家以前的整家公司。',
   basis: '财务数字来自美国证监会、巨潮资讯、港交所的公告原件和它们的镜像；少数标明是媒体转述、券商说法或推算。三档由两边独立各算一遍。股价倍数用年底收盘价除以当年每股盈利推算，A 股去掉一次性的收益；每家用的是账面每股还是公司调整后每股，写在它自己那一段里。四家银行、SoFi、东方盛虹用每股净资产；Strategy 用手里的比特币减去欠债后，每股剩下的钱。季报、半年报都没有审计。',
+})
+write({
+  out: CLOSE_REPORT, rows: closeRows, title: '粗算离便宜价最近的五十二家公司，最新财报复核', h1: '粗算离便宜价最近的五十二家公司，最新财报复核', unitName: '美股为美元，A 股为元，港股为港元', day: '2026 年 12 月 26 日',
+  lead: '这五十二家公司，电脑粗算离便宜价最近，或者旧结论已经过期（在美国上市的三十七家、港股七家、A 股八家；中国石化、中远海控的 A 股和港股各看一份）。用最新财报逐家看完，结果：没有一家够便宜。最接近的是华润啤酒，还要再跌约 12%；璞泰来约 15%，宝丰能源约 18%，汉瑞祥约 19%，汤森路透、齐默邦美约 20%。看着便宜，多半有原因：泰森的牛肉生意一年亏了约 6.5 亿美元；中国飞鹤上半年利润又少了一成六；国网信通第三季主业利润少了 45%；中远海控正好赶上运价在高处；GE Vernova 的账面盈利多是一次性的。莫德纳的癌症疫苗有好消息，可现价比我们最乐观的估价还高，先不碰。',
+  basis: '财务数字来自美国证监会、巨潮资讯、港交所的公告原件和它们的镜像；少数标明是媒体转述、券商说法或推算。三档由两边独立各算一遍。股价倍数用年底收盘价除以当年每股盈利推算，A 股去掉一次性的收益；每家用的是账面每股还是公司调整后每股，写在它自己那一段里。霍顿房屋、长和、中远海控用每股净资产；DoorDash 用每股收入；Ferrovial 用各条路和机场分给公司的现金；莫德纳还在亏钱，用几块业务相加。美股、港股按 12 月 24 日收盘价，A 股按 12 月 25 日收盘价。季报、半年报都没有审计。',
 })
 console.log('ok')

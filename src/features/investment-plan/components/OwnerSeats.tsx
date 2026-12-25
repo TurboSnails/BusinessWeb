@@ -19,7 +19,7 @@ const money = (n: number) => '$' + n.toLocaleString('en-US', { minimumFractionDi
 const pct = (n: number) => (n * 100).toFixed(1) + '%'
 type Lookup = (code: string) => { href: string; title: string } | null
 
-function SeatProfit({ period, profit }: { period: '今天' | '累计'; profit: Profit | null }) {
+function SeatProfit({ period, profit }: { period: '当天' | '累计'; profit: Profit | null }) {
   if (!profit) return <small>{period}盈亏待更新</small>
   if (profit.amount === 0) return <small>{period}持平</small>
   const amount = Math.abs(profit.amount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
@@ -132,8 +132,8 @@ export function DailyDrivers({ holdings, marks }: { holdings: ProfitRow[]; marks
   const zero = -bottom / span * 100
   const missing = seats.length - rows.length
   return (
-    <div className="rf-panel rf-panel--pad hf-drivers" role="group" aria-label="今天谁在拉动">
-      <h3 className="rf-panel__head"><BarChart3 className="rf-icon" aria-hidden="true" />今天谁在拉动
+    <div className="rf-panel rf-panel--pad hf-drivers" role="group" aria-label="当天谁在拉动">
+      <h3 className="rf-panel__head"><BarChart3 className="rf-icon" aria-hidden="true" />当天谁在拉动
         <span className="rf-sub">{marks?.hasMark && marks.asOf.slice(0, 10) + ' · '}美元</span></h3>
       {rows.length > 0 && <ul>{rows.map(r => {
         const width = Math.abs(r.amount) / span * 100
@@ -297,7 +297,7 @@ export function OwnerSeats({ linkFor, marks, holdings, tools }: { linkFor: Looku
             <small>{metrics.actualPct === null ? '—' : metrics.actualPct + '%'} · 目标 {s.target}% · <span>偏离 {metrics.drift === null ? '—' : difference(metrics.drift)}</span></small>
           </span>
           <span className="hf-seat__day">
-            <SeatProfit period="今天" profit={metrics.daily} />
+            <SeatProfit period="当天" profit={metrics.daily} />
           </span>
           <span className="hf-seat__total">
             <SeatProfit period="累计" profit={metrics.cumulative} />
