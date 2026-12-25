@@ -1,0 +1,12 @@
+{
+  "daily_observations": 3018085,
+  "level1_conflict": 0,
+  "backfilled_after_availability": 275984,
+  "pool_missing": 0,
+  "groups": 1755,
+  "without_recipient": 242,
+  "eligible_anchors": 2004,
+  "anchor_days": 468,
+  "rows": 36421,
+  "slots": 161440
+}
