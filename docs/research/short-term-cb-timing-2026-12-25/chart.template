@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>转债上市后十日收益分解</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4f0;color:#192e39;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:870px;margin:auto;padding:34px 24px}h1{font-size:clamp(23px,4vw,35px);letter-spacing:-.02em;margin:5px 0}header,footer,p,label{font-size:14px;color:#485b65}
+header{letter-spacing:.1em;font-weight:650;color:#147165}p{margin:6px 0 18px}section{display:flex;gap:14px;margin-bottom:20px}
+label{flex:1}select{display:block;width:100%;background:white;border:1px solid #c6cdcc;border-radius:5px;padding:9px;margin-top:4px;color:#192e39;font-size:16px}
+article{background:white;border:1px solid #d8dcda;border-radius:10px;padding:22px}summary{display:block;font-size:14px}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0 24px}strong{display:block;font-size:clamp(18px,3vw,26px)}
+#stats span{font-size:13px;color:#455b64}.line{display:grid;grid-template-columns:40px 1fr 1fr 70px;align-items:center;gap:20px;min-height:36px;font-size:14px;text-align:right;border-bottom:1px solid #eee}
+.line:first-child{font-weight:600;font-size:13px}.line:first-child div:nth-child(2),.line:first-child div:nth-child(3){text-align:center}
+.bar{height:28px;position:relative;background:linear-gradient(90deg,transparent calc(50% - .5px),#99a6a6 calc(50% - .5px),#99a6a6 calc(50% + .5px),transparent calc(50% + .5px))}
+i{position:absolute;height:10px;top:9px;border-radius:2px}.bar b{position:absolute;top:3px;font-weight:500}.plus{background:#128276}.minus{background:#bf572b}footer{margin-top:20px}
+@media(max-width:560px){main{padding:18px 10px}article{padding:12px}.line{grid-template-columns:23px 1fr 1fr 49px;gap:7px;font-size:12px}#stats{grid-template-columns:repeat(2,1fr)}section{display:block;margin:8px 0 15px}select{margin-bottom:8px}.line:first-child{font-size:12px}}
+</style>
+<main>
+<header>沪深可转债　/　2018 – 2026　/　L-198</header>
+<h1>新券的十日收益来自哪个时段？</h1>
+<p>上市第三日开盘买入，十个交易日后开盘卖出。选择样本和比较对象，查看每一天的贡献。</p>
+<section>
+<label>样本<select id="group"><option value="all">全部成交</option><option value="first">截至 2023 年 9 月 15 日</option><option value="later">2023 年 9 月 16 日起</option><option value="11">上交所</option><option value="12">深交所</option><option value="trim">去掉利润最高的十个上市日</option><option value="complete">新老券报价及成交完整</option></select></label>
+<label>比较对象<select id="kind"><option value="edge">新券减同所老券</option><option value="new">新券</option><option value="peer">同所老券</option></select></label>
+</section>
+<article aria-live="polite">
+<div id="caption"></div>
+<div id="stats"></div>
+<div id="lines"></div>
+<footer id="end"></footer>
+</article>
+<footer>每个上市日等权。同所老券按券价、转股价值与涨幅匹配五只。新券每边费用 0.15%，老券按毛收益比较。缺价沿用前收，延卖另列。条形长度按当前视图的最大绝对值缩放。收益分解只用于历史归因，反复做日内交易会引入新的费用和成交风险。</footer>
+</main>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id);
+const fmt=x=>(x<0?'−':'+')+Math.abs(x*100).toFixed(3);
+function bar(x,bound){
+  const w=48*Math.abs(x)/bound,side=x<0?'right':'left',opposite=x<0?'left':'right';
+  return '<div class="bar"><i class="'+(x<0?'minus':'plus')+'" style="'+side+':50%;width:'+w+'%"></i><b style="'+opposite+':54%">'+fmt(x)+'</b></div>';
+}
+function draw(){
+  const group=data[el('group').value], key=el('kind').value;
+  const val=name=>group.avg[key+'_'+name];
+  el('caption').textContent=group.n+' 笔 · '+group.days+' 个上市日 · 单位为百分点';
+  const stats=[['日内合计','intraday'],['隔夜合计','overnight'],['延卖贡献','extra'],[key==='edge'?'净收益差':key==='new'?'新券净收益':'老券毛收益','net']];
+  el('stats').innerHTML=stats.map(([name,k])=>'<div><span>'+name+'</span><strong>'+fmt(val(k))+'</strong></div>').join('');
+  const daily=Array.from({length:10},(_,j)=>[val('d'+(j+1)+'i'),val('d'+(j+1)+'o')]);
+  const top=Math.max(...daily.flat().map(Math.abs),1e-9);
+  el('lines').innerHTML='<div class="line"><div>天</div><div>开盘到收盘</div><div>收盘到次开</div><div>合计</div></div>'+daily.map(([d,n],i)=>'<div class="line"><div>'+(i+1)+'</div>'+bar(d,top)+bar(n,top)+'<div>'+fmt(d+n)+'</div></div>').join('');
+  el('end').textContent='上表为持有期间的价格贡献。另计延卖 '+fmt(val('extra'))+' 和费用 '+fmt(val('fees'))+' 个百分点。';
+}
+el('group').onchange=el('kind').onchange=draw;
+draw();
+</script>
+</html>
