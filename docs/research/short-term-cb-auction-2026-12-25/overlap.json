@@ -1,0 +1,23 @@
+[
+  {
+    "coarse": 60,
+    "fine": 15,
+    "days": 325,
+    "different": 0,
+    "max_mill": 0
+  },
+  {
+    "coarse": 60,
+    "fine": 5,
+    "days": 89,
+    "different": 0,
+    "max_mill": 0
+  },
+  {
+    "coarse": 15,
+    "fine": 5,
+    "days": 89,
+    "different": 0,
+    "max_mill": 0
+  }
+]

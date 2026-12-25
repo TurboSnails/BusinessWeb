@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开盘晚一步 · 转债成交复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ee;color:#1b3239;font:15px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1000px;margin:auto;padding:26px 18px}h1,h2,p{margin:5px 0}h1{font-size:clamp(25px,4.5vw,36px)}h2{font-size:18px}small,.note{font-size:13px;color:#50666d}
+header,nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}select,input{border:1px solid #b8c7c5;border-radius:7px;color:inherit;background:white;padding:8px;font:inherit;max-width:100%}
+nav{justify-content:start}section{border-radius:14px;margin:15px 0;padding:18px;background:white;border:1px solid #dce1db}
+#cards{display:grid;grid-template-columns:repeat(3,1fr);background:#163d41;color:white;border-radius:12px;padding:16px;gap:8px;margin:16px 0}
+b{display:block;font-size:clamp(16px,3.2vw,29px)}#cards div{font-size:13px;color:#b7dcda}#cards b{color:white}
+.track{height:16px;background:linear-gradient(to right,#f1f3f3 49.8%,#93a9a9 49.8%,#93a9a9 50.2%,#f1f3f3 50.2%);position:relative}
+.bar{position:absolute;top:0;height:100%}.row{display:grid;align-items:center;grid-template-columns:8em 1fr 8em;margin:14px 0}.row span{text-align:right}#msg{padding:12px;background:#edf4f2;border-radius:8px}
+table{font-size:13px;border-collapse:collapse;text-align:right;width:100%;white-space:nowrap}td,th{padding:7px 6px;border-bottom:1px solid #dbe2df}th{background:#edf4f2;position:sticky;top:0}td:first-child,th:first-child{text-align:left}.scroll{overflow:auto;max-height:380px;margin-top:12px}.loss{color:#ac442d}.gain{color:#06766f}
+@media(max-width:580px){main{padding:15px 10px}section{padding:12px}#cards{padding:12px 8px}nav{gap:6px}select,input{font-size:13px}.row{font-size:13px;grid-template-columns:6.5em 1fr 6em}}
+</style>
+<main>
+<small>转债研究　/　L-211 · 成交核查</small>
+<h1>错过开盘，少赚在哪里？</h1>
+<p class="note">同一批五日交易，原限价与手数不变。每边计费 0.15%，未买入计零。</p>
+<section>
+<nav><select id="leg" aria-label="交易组"><option value="MR">两组一起</option><option value="R">不提前赎回</option><option value="M">月末新券</option></select>
+<select id="scale" aria-label="双边延后分钟"><option value="60">延后 60 分钟</option><option value="15">延后 15 分钟</option><option value="5">延后 5 分钟</option></select></nav>
+<p id="sample" class="note"></p><div id="cards"></div>
+<header><h2>利润变化拆解</h2><small>单位为元，右增左减</small></header>
+<div id="plot"></div><p id="msg"></p>
+<p id="match" class="note"></p>
+</section>
+<section>
+<header><h2>逐笔核查</h2><small id="total"></small></header>
+<nav><select id="status" aria-label="按成交状态筛选"><option value="any">全部订单</option><option value="miss">越限未买</option><option value="fill">仍可买</option><option value="bad">无法核验</option></select><input type="search" id="query" aria-label="筛选日期或代码" placeholder="日期或转债代码" size="15"></nav>
+<div class="scroll"><table><thead><tr><th>入场日</th><th>代码</th><th>状态</th><th>开盘买价</th><th>限价</th><th>延后买价</th><th>原利润</th><th>延后利润</th><th>原手数折张</th><th>首段买占比</th><th>首段卖占比</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note">按利润变化绝对值降序。占比按原订单张数除以开盘后首段成交量，无法证明开盘或延后时点可以足额成交。</p></section>
+<small>分时覆盖期不同，切换后样本会变化。数据来自已使用的历史，不构成独立验证。未纳入原开盘买不到的交易。</small></main>
+<script>
+const data=INSERT_HERE,$=s=>document.getElementById(s),fmt=x=>x==null?'—':Math.round(x).toLocaleString('zh-CN'),sign=x=>(x>0?'+':'')+fmt(x),price=x=>x==null?'—':x.toFixed(3),pct=x=>x==null?'—':(100*x).toFixed(2)+'%',val=s=>$(s).value;
+function state(x){return x.status!=='ok'?'bad':x.allowed?'fill':'miss'}
+function table(){
+ const items=data[val('scale')].rows.filter(x=>val('leg').includes(x.leg)&&(val('status')==='any'||val('status')===state(x))&&(x.code.includes(val('query'))||x.entry.includes(val('query'))));
+ const size=x=>x.both==null?-1:Math.abs(x.both-x.pnl);items.sort((a,b)=>size(b)-size(a));
+ $('total').textContent=items.length+' 笔';
+ $('rows').innerHTML=items.map(x=>'<tr>'+[x.entry,x.code,({bad:x.buy_check==='open'?'开价差异':'量差异',fill:'仍可买',miss:'越限'})[state(x)],price(x.open_buy),price(x.cap),price(x.later_buy),fmt(x.pnl),fmt(x.both),x.qty,pct(x.buy_share),pct(x.sell_share)].map(y=>'<td>'+y+'</td>').join('')+'</tr>').join('');
+ document.querySelector('.scroll').scrollTop=0
+}
+function draw(){
+ const t=val('scale'),s=data[t][val('leg')],p=s.paired;
+ $('sample').textContent=({'60':'2023-09-18','15':'2025-09-15','5':'2026-07-27'})[t]+' 起　原成交 '+s.total+' 笔，双端可核验 '+s.n+' 笔，延后仍可买 '+s.filled+' 笔。';
+ $('cards').innerHTML=[['开盘净利',s.pnl],['延后净利',s.both],['差额',s.both-s.pnl]].map(([k,v])=>'<div>'+k+' · 万元<b>'+(v/10000).toFixed(2)+'</b></div>').join('');
+ const vals=[['错过交易',-s.missed],['共同成交买价',s.buy],['共同成交卖价',s.sell]],m=Math.max(...vals.map(a=>Math.abs(a[1])));
+ $('plot').innerHTML=vals.map(([k,v])=>'<div class="row">'+k+'<div class="track"><div class="bar" style="'+(v<0?'right:50%;background:#c76843':'left:50%;background:#148579')+';width:'+Math.abs(v/m*50)+'%"></div></div><span class="'+(v<0?'loss':'gain')+'">'+sign(v)+'</span></div>').join('');
+ $('msg').textContent='延后有 '+(s.n-s.filled)+' 笔越限。仅推迟买入净赚 '+fmt(s.buy_only)+' 元，仅推迟卖出净赚 '+fmt(s.sell_only)+' 元。';
+ $('match').textContent=p?'对照完整的 '+p.n+' 笔按入场日等权，相对同期相似券的五日收益差由 '+pct(p.means.opening)+' 变为 '+pct(p.means.delayed)+'，延后差值的描述性 95% 区间为 '+pct(p.ci.delayed[0])+' 至 '+pct(p.ci.delayed[1])+'。':'此档仅复核目标交易，未计算分时相似券。';
+ table()
+}
+$('leg').onchange=$('scale').onchange=draw;$('status').onchange=$('query').oninput=table;draw()
+</script></html>
