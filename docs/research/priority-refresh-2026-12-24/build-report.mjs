@@ -1,4 +1,4 @@
-// 由复核数据生成公开报告（美国九家、港股十一家、A 股九家与美股外国公司四家、A 股龙头十三家、大公司十三家与四家港股、港股第二批十六家、主题研究筛出十二家、美国软件支付九家、大银行保险券商十四家、跌了很多的美国大公司九家、评级还是「条件关注」的港股和外国公司十一家、按旧估价写着「可以留意」「先查清楚」的美股和外国公司十八家、市值最大的美国公司十八家各一份）。用法：node docs/research/priority-refresh-2026-12-24/build-report.mjs
+// 由复核数据生成公开报告（美国九家、港股十一家、A 股九家与美股外国公司四家、A 股龙头十三家、大公司十三家与四家港股、港股第二批十六家、主题研究筛出十二家、美国软件支付九家、大银行保险券商十四家、跌了很多的美国大公司九家、评级还是「条件关注」的港股和外国公司十一家、按旧估价写着「可以留意」「先查清楚」的美股和外国公司十八家、市值最大的美国公司十八家、旧估价写着「可以留意」「先查清楚」的 A 股和港股二十六家各一份）。用法：node docs/research/priority-refresh-2026-12-24/build-report.mjs
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { priceStudy } from '../../../src/data/coverage202612/model.ts'
@@ -16,8 +16,11 @@ import { FALLEN_REPORT, fallenRows } from '../../../src/data/coverage202612/prio
 import { COND_REPORT, condRows } from '../../../src/data/coverage202612/priorityCond.ts'
 import { LEAD_REPORT, leadRows } from '../../../src/data/coverage202612/priorityLead.ts'
 import { TOP_REPORT, topRows } from '../../../src/data/coverage202612/priorityTop.ts'
+import { PLAIN_REPORT } from '../../../src/data/coverage202612/priorityPlain.ts'
+import { plainRows } from '../../../src/data/coverage202612/priorityPlain2.ts'
 
 const nameOf = {
+  'cn:000426': '兴业银锡（000426）', 'cn:002155': '湖南黄金（002155）', 'cn:002532': '天山铝业（002532）', 'cn:600595': '中孚实业（600595）', 'cn:600711': '盛屯矿业（600711）', 'cn:600295': '鄂尔多斯（600295）', 'hk:01898': '中煤能源港股（01898）', 'cn:301358': '湖南裕能（301358）', 'cn:300373': '扬杰科技（300373）', 'cn:688213': '思特威（688213）', 'cn:002841': '视源股份（002841）', 'cn:002236': '大华股份（002236）', 'cn:603379': '三美股份（603379）', 'cn:000997': '新大陆（000997）', 'cn:000623': '吉林敖东（000623）', 'cn:002432': '九安医疗（002432）', 'cn:600062': '华润双鹤（600062）', 'cn:688331': '荣昌生物（688331）', 'cn:688336': '三生国健（688336）', 'cn:601128': '常熟银行（601128）', 'cn:000729': '燕京啤酒（000729）', 'cn:002558': '巨人网络（002558）', 'cn:600363': 'ST联光（600363）', 'hk:06098': '碧桂园服务（06098）', 'hk:03896': '金山云（03896）', 'hk:09678': '云知声（09678）',
   'us:AAPL': '苹果（AAPL）', 'us:AMZN': '亚马逊（AMZN）', 'us:META': 'Meta（META）', 'us:TSLA': '特斯拉（TSLA）', 'us:BRK.B': '伯克希尔（BRK.B）', 'us:WMT': '沃尔玛（WMT）', 'us:LLY': '礼来（LLY）', 'us:JPM': '摩根大通（JPM）', 'us:V': '维萨（V）', 'us:MA': '万事达（MA）', 'us:JNJ': '强生（JNJ）', 'us:XOM': '埃克森美孚（XOM）', 'us:COST': '开市客（COST）', 'us:MU': '美光（MU）', 'us:ABBV': '艾伯维（ABBV）', 'us:AMD': 'AMD（AMD）', 'us:NFLX': '奈飞（NFLX）', 'us:CSCO': '思科（CSCO）',
   'us:CFG': '公民金融（CFG）', 'us:RF': '地区金融（RF）', 'us:PNC': 'PNC 金融（PNC）', 'us:TFC': '特鲁斯特银行（TFC）', 'us:PRU': '保德信金融（PRU）', 'us:SMCI': '超微电脑（SMCI）', 'us:APTV': '安波福（APTV）', 'us:LEN': '莱纳房屋（LEN）', 'us:NVR': 'NVR 房屋（NVR）', 'us:FIS': '富达信息（FIS）', 'ndx:ALNY': 'Alnylam 制药（ALNY）', 'adr:VALE': '淡水河谷（VALE）', 'adr:VIPS': '唯品会（VIPS）', 'adr:MNSO': '名创优品（MNSO）', 'adr:EDU': '新东方美股（EDU）', 'hk:09901': '新东方港股（09901）', 'adr:SE': 'Sea（SE）', 'adr:PAGS': 'PagSeguro（PAGS）', 'adr:STNE': 'StoneCo（STNE）',
   'hk:09961': '携程港股（09961）', 'adr:TCOM': '携程美股（TCOM）', 'hk:01024': '快手（01024）', 'hk:06618': '京东健康（06618）', 'hk:02331': '李宁（02331）', 'hk:02313': '申洲国际（02313）', 'hk:00914': '海螺水泥港股（00914）', 'cn:600585': '海螺水泥（600585）', 'hk:00836': '华润电力（00836）', 'hk:02057': '中通快递港股（02057）', 'adr:ZTO': '中通快递美股（ZTO）', 'hk:09626': '哔哩哔哩港股（09626）', 'adr:BILI': '哔哩哔哩美股（BILI）', 'adr:ASML': '阿斯麦（ASML）', 'adr:SAP': 'SAP（SAP）',
@@ -42,7 +45,7 @@ const unit = s => (s.key.startsWith('hk:') ? '港元' : s.key.startsWith('cn:') 
 const row = s => {
   const price = snapshot[s.key].price, [a, b, c] = priceStudy(s).values
   const room = price > a && price < b ? `往上 ${((b / price - 1) * 100).toFixed(1)}%，往下 ${((1 - a / price) * 100).toFixed(1)}%，${((b - price) / (price - a)).toFixed(2)}:1` : '现价已经高于基准价'
-  return `<tr><td><a href="#${id(s.key)}">${nameOf[s.key]}</a></td><td>${price}${s.key.startsWith('adr:') || [BIG_REPORT, EVENT_REPORT, HK2_REPORT, POOL_REPORT, FIN_REPORT, COND_REPORT, LEAD_REPORT].includes(s.report) ? ` ${unit(s)}` : ''}</td><td>${a}</td><td>${b}</td><td>${c}</td><td>${room}</td><td>${((b + 2 * a) / 3).toFixed(2)}</td></tr>`
+  return `<tr><td><a href="#${id(s.key)}">${nameOf[s.key]}</a></td><td>${price}${s.key.startsWith('adr:') || [BIG_REPORT, EVENT_REPORT, HK2_REPORT, POOL_REPORT, FIN_REPORT, COND_REPORT, LEAD_REPORT, PLAIN_REPORT].includes(s.report) ? ` ${unit(s)}` : ''}</td><td>${a}</td><td>${b}</td><td>${c}</td><td>${room}</td><td>${((b + 2 * a) / 3).toFixed(2)}</td></tr>`
 }
 const article = s => {
   const v = priceStudy(s).values
@@ -152,5 +155,10 @@ write({
   out: TOP_REPORT, rows: topRows, title: '市值最大的美国公司十八家最新财报复核', h1: '市值最大的美国公司十八家，最新财报复核', unitName: '美元', day: '2026 年 12 月 25 日',
   lead: '大家最常看的十八家美国大公司，用最新财报重看以后，没有一家够便宜，都先不买。十八家里有十三家，现在的价钱比「一切正常」时算出来的还高。离得最近的是奈飞，要跌到约 60 美元（现在 64.75），只差约 7%，要等 1 月说 2027 年的目标。万事达差约一成半，礼来差约一成七。苹果、沃尔玛、开市客都是好公司，但一年只多赚几个点到一成，市盈率却有 38 到 48 倍。亚马逊看着 22 倍，是假便宜，四成利润来自手里股票涨价。美光 7 倍市盈率也不是便宜，是大家怕涨价的好日子到头。特斯拉的价钱九成押在还没有收入的无人车和机器人上。',
   basis: '财务数字来自美国证监会网站上的公告原件，少数标明是媒体转述。三档由两边独立各算一遍。股价倍数用年底收盘价除以当年每股盈利推算；公司自己算的每股盈利和账面不一样的，各家都写明了口径。这些公司大多一起涨跌，买几家不等于分散。',
+})
+write({
+  out: PLAIN_REPORT, rows: plainRows, title: '旧估价说「可以留意」的 A 股和港股二十六家最新财报复核', h1: '旧估价说「可以留意」或「先查清楚」的 A 股和港股二十六家，最新财报复核', unitName: 'A 股为元，港股为港元', day: '2026 年 12 月 25 日',
+  lead: '这二十六家在公司库里看着便宜，市盈率大多只有 5 到 20 倍。用最新财报重看以后，没有一家够便宜，都先不买。低市盈率有三种假象：七家挖矿炼铝的，用的是金属价最高时的利润，现在银价、铝价、锑价都跌了一大截；荣昌、三生国健、九安、敖东、视源，利润里有一次性的首付款或手里股票涨价；裕能、三美、巨人，正赶上自己最好的一年。离得最近的是燕京啤酒，要跌到约 10.7 元（现在 12.44）；常熟银行约 5.3 元（现在 6.26）；扬杰科技约 48.5 元（现在 59.99）。ST联光不要碰：大股东拿走近 17 亿元没还，证监会已经立案。',
+  basis: '财务数字来自巨潮资讯和港交所的公告原件，少数标明是媒体转述或推算。三档由两边独立各算一遍。股价倍数用年底收盘价除以当年每股盈利推算；有一次性收益的，多数用去掉以后的盈利。人民币按 1 元 = 1.17 港元换算。A 股三季报都没有审计。',
 })
 console.log('ok')

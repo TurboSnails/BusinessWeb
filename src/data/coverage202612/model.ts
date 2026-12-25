@@ -73,10 +73,16 @@ export function applyCoverage(company: Company, study?: Study): Company {
   }
 }
 
-export async function loadStudies(market: Market): Promise<Map<string, Study>> {
+/** 12-17 首次覆盖的原稿。后来又复核过的公司也在内：先套原稿，再套复核，旧结论才能进存档 */
+export async function loadCoverage(market: Market): Promise<Map<string, Study>> {
   const rows: Study[] = market === 'hk' ? (await import('./hk.ts')).default
     : market === 'us' ? (await import('./us.ts')).default
     : market === 'cn' ? (await import('./cn.ts')).default : []
+  return new Map(rows.map(s => [s.key, s]))
+}
+
+/** 每家公司现行的一份：复核过的用复核，没有的用首次覆盖 */
+export async function loadStudies(market: Market): Promise<Map<string, Study>> {
   const { reviewedStudies } = await import('./holdings.ts')
-  return new Map([...rows, ...reviewedStudies(market)].map(s => [s.key, s]))
+  return new Map([...(await loadCoverage(market)).values(), ...reviewedStudies(market)].map(s => [s.key, s]))
 }

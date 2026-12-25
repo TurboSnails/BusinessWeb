@@ -18,6 +18,7 @@ import { fallenRows } from './priorityFallen.ts'
 import { condRows } from './priorityCond.ts'
 import { leadRows } from './priorityLead.ts'
 import { topRows } from './priorityTop.ts'
+import { plainRows } from './priorityPlain2.ts'
 
 export const HOLDING_REVIEW_DATE = '2026-12-22'
 export const HOLDING_REPORT = 'research/holdings-refresh-2026-12-22/index.html'
@@ -459,8 +460,8 @@ const checkedOnly: Record<string, NonNullable<Company['evidenceReview']>> = {
 }
 
 export const holdingStudies = (market: Market): HoldingStudy[] => all.filter(s => s.key.startsWith(`${market}:`))
-/** 持仓公司，加上公司库里另外复核的美国九家（priority.ts）、港股十一家（priorityHk.ts）、A 股九家与美股外国公司四家（priorityCnAdr.ts）、A 股龙头十三家（priorityCnBig.ts）、大公司十三家与四家 A 股龙头的港股（priorityBig.ts）、事情变了单独重算的（priorityEvent.ts）、港股第二批十六家连同 A 股和美股（priorityHk2.ts）、主题研究筛出剩下的十一家（priorityPool.ts）、美国软件支付九家（prioritySoftware.ts）、港股大银行保险券商十四家连同 A 股（priorityFin.ts）、跌了很多的美国大公司九家（priorityFallen.ts）、评级还是「条件关注」的港股和外国公司十一家（priorityCond.ts）、公司库里按旧估价写着「可以留意」「先查清楚」的美股和外国公司十八家（priorityLead.ts）、市值最大的美国公司十八家（priorityTop.ts）：套用方式相同 */
-const reviewed: HoldingStudy[] = [...all, ...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...softwareRows, ...finRows, ...fallenRows, ...condRows, ...leadRows, ...topRows]
+/** 持仓公司，加上公司库里另外复核的美国九家（priority.ts）、港股十一家（priorityHk.ts）、A 股九家与美股外国公司四家（priorityCnAdr.ts）、A 股龙头十三家（priorityCnBig.ts）、大公司十三家与四家 A 股龙头的港股（priorityBig.ts）、事情变了单独重算的（priorityEvent.ts）、港股第二批十六家连同 A 股和美股（priorityHk2.ts）、主题研究筛出剩下的十一家（priorityPool.ts）、美国软件支付九家（prioritySoftware.ts）、港股大银行保险券商十四家连同 A 股（priorityFin.ts）、跌了很多的美国大公司九家（priorityFallen.ts）、评级还是「条件关注」的港股和外国公司十一家（priorityCond.ts）、公司库里按旧估价写着「可以留意」「先查清楚」的美股和外国公司十八家（priorityLead.ts）、市值最大的美国公司十八家（priorityTop.ts）、旧估价写着「可以留意」「先查清楚」的 A 股和港股二十六家（priorityPlain.ts、priorityPlain2.ts）：套用方式相同 */
+const reviewed: HoldingStudy[] = [...all, ...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...softwareRows, ...finRows, ...fallenRows, ...condRows, ...leadRows, ...topRows, ...plainRows]
 export const reviewedStudies = (market: Market): HoldingStudy[] => reviewed.filter(s => s.key.startsWith(`${market}:`))
 export const holdingAnchor = (key: string): string => `${reviewed.find(s => s.key === key)?.report ?? HOLDING_REPORT}#${key.replace(':', '-')}`
 
@@ -533,6 +534,32 @@ const OLD_PERIOD: Record<string, string> = {
   'hk:02057': '截至 2026-06-30',
   'adr:ZTO': '截至 2026-06-30',
   'hk:09626': '截至 2026-06-30',
+  'cn:000426': '截至 2026-06-30',
+  'cn:002155': '截至 2026-06-30',
+  'cn:002532': '截至 2026-06-30',
+  'cn:600595': '截至 2026-06-30',
+  'cn:600711': '截至 2026-06-30',
+  'cn:600295': '截至 2026-06-30',
+  'hk:01898': '截至 2026-06-30',
+  'cn:301358': '截至 2026-06-30',
+  'cn:300373': '截至 2026-06-30',
+  'cn:688213': '截至 2026-06-30',
+  'cn:002841': '截至 2026-06-30',
+  'cn:002236': '截至 2026-06-30',
+  'cn:603379': '截至 2026-06-30',
+  'cn:000997': '截至 2026-06-30',
+  'cn:000623': '截至 2026-06-30',
+  'cn:002432': '截至 2026-06-30',
+  'cn:600062': '截至 2026-06-30',
+  'cn:688331': '截至 2026-06-30',
+  'cn:688336': '截至 2026-06-30',
+  'cn:601128': '截至 2026-06-30',
+  'cn:000729': '截至 2026-06-30',
+  'cn:002558': '截至 2026-06-30',
+  'cn:600363': '截至 2026-06-30',
+  'hk:06098': '截至 2026-06-30',
+  'hk:03896': '截至 2026-06-30',
+  'hk:09678': '截至 2026-06-30',
   'adr:BILI': '截至 2026-06-30',
   'adr:ASML': '截至 2026-06-30',
   'adr:SAP': '截至 2026-06-30',

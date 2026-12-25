@@ -14,7 +14,7 @@ import { applyCompanyMarketRefresh, type MarketRefreshQuote } from './companyMar
 import { applyNoteRating } from './noteOverrides'
 import { applySplitAdjust } from './splitAdjust'
 import { applyInitialThesis } from './initialTheses'
-import { applyCoverage, loadStudies } from './coverage202612/model'
+import { applyCoverage, loadCoverage } from './coverage202612/model'
 import { applyHoldingReview, hasHoldingReview } from './coverage202612/holdings'
 import { withReadableName } from './readableNames'
 import { plainLeadOf } from './plainLead'
@@ -588,7 +588,7 @@ export const resolveMarket = async (market: Market, opts?: { codes?: readonly st
   const codes = opts?.codes
   const selectedCnBase = codes ? cnBase.filter(company => codes.includes(company.code)) : cnBase
   const [details, applyCnSectorResearch, studies] = await Promise.all([
-    loadCompanyDetails(market), cnSectorOf(market, codes), loadStudies(market),
+    loadCompanyDetails(market), cnSectorOf(market, codes), loadCoverage(market),
   ])
   const withDetails = (list: Company[]): Company[] => list.map(c => (details[c.market + ':' + c.code] ? { ...c, ...details[c.market + ':' + c.code] } : c))
   const base =

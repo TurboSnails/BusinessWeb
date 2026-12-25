@@ -10,6 +10,7 @@ import { poolRows } from '../../data/coverage202612/priorityPool'
 import { finRows } from '../../data/coverage202612/priorityFin'
 import { condRows } from '../../data/coverage202612/priorityCond'
 import { leadRows } from '../../data/coverage202612/priorityLead'
+import { plainRows } from '../../data/coverage202612/priorityPlain2'
 import { hkRows } from '../../data/coverage202612/priorityHk'
 
 describe('全公司估值交付数据', () => {
@@ -63,7 +64,7 @@ describe('全公司估值交付数据', () => {
             const fiscalYears: Record<string, string> = { 'us:OKTA': 'FY2028', 'us:MRVL': 'FY2028', 'us:NVDA': 'FY2028', 'us:MDT': 'FY2028', 'us:CRM': 'FY2028', 'us:ADSK': 'FY2028', 'us:WDAY': 'FY2028', 'us:ORCL': 'FY2028', 'us:WMT': 'FY2028', 'adr:INFY': 'FY2028', 'adr:TAL': 'FY2028' }
             expect(inputs.fiscalYear).toBe(fiscalYears[r.key] ?? 'FY2027')
             // 2026-12-24 起复核的港股用当天汇率（人民币 1.17、美元 7.84）；更早的研究沿用 1.10 假设
-            const hkReviewed = [...hkRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...finRows, ...condRows, ...leadRows].some(s => s.key === r.key)
+            const hkReviewed = [...hkRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...finRows, ...condRows, ...leadRows, ...plainRows].some(s => s.key === r.key)
             const fx = inputs.currency === r.currency ? 1 : !hkReviewed ? 1.1 : inputs.currency === 'USD' ? 7.84 : 1.17
             if (fx !== 1) expect([inputs.currency, r.currency]).toEqual([hkReviewed && inputs.currency === 'USD' ? 'USD' : 'CNY', 'HKD'])
             expect(inputs.fx).toBe(fx)

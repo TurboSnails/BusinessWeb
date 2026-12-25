@@ -5,7 +5,7 @@ import { resolveMarket } from './companyCore'
 import { buildCompanyListPayload } from './companyListBuild'
 import { researchStage } from '../features/signals/maturity'
 import type { Company } from './companies'
-import { loadStudies } from './coverage202612/model'
+import { loadCoverage, loadStudies } from './coverage202612/model'
 import { studyValuation } from './coverage202612/valuation'
 
 const readJson = async (file: string) => JSON.parse(readFileSync(`public/data/${file}`, 'utf8'))
@@ -19,7 +19,7 @@ const initial = {
 }
 
 describe('公司研究页的定性分析', () => {
-  it('八家复查保留证据、反证和独立于专题的公司评级，报价变化只更新反推要求', async () => {
+  it('复查过的六家保留证据、反证和独立于专题的公司评级，报价变化只更新反推要求', async () => {
     const keys: string[] = []
     for (const market of ['us', 'hk'] as const) {
       const all = await buildResolvedCompanies(market, readJson)
@@ -48,16 +48,29 @@ describe('公司研究页的定性分析', () => {
         expect(second.expectations).toContain(threshold(33))
       }
     }
-    expect(keys.sort()).toEqual(['hk:02577', 'hk:02706', 'hk:03317', 'hk:03896', 'hk:06082', 'hk:09678', 'hk:09880', 'us:VYLR'])
+    expect(keys.sort()).toEqual(['hk:02577', 'hk:02706', 'hk:03317', 'hk:06082', 'hk:09880', 'us:VYLR']) // 金山云、云知声 12-25 又重看过，见下一条
   })
 
   it('云知声用两次回购后的在外股数，Vylor 用归母净利率推算每股盈利', async () => {
-    const hk = (await loadStudies('hk')).get('hk:09678')!
+    const hk = (await loadCoverage('hk')).get('hk:09678')!
     const us = (await loadStudies('us')).get('us:VYLR')!
     const shares = 74_675_593 - 173_100 - 104_900 - 44_100
     const cents = (n: number) => Math.round(n * 100) / 100
     expect(hk.model.cases.map(c => c.driver)).toEqual([14, 20, 28].map(n => cents(n * 1e8 / shares)))
     expect(us.model.cases.map(c => c.driver)).toEqual([100, 107, 111].map((n, i) => cents(n * [.08, .115, .14][i] / 6.7)))
+  })
+
+  it('又重看过的公司：首次覆盖的结论和情景留在存档里', async () => {
+    const all = await buildResolvedCompanies('hk', readJson)
+    const first = await loadCoverage('hk')
+    for (const code of ['03896', '09678']) {
+      const c = all.get(code)!
+      const archived = (label: string) => c.metrics.find(([k]) => k === label)?.[1]
+      expect(c.headline, code).not.toBe(first.get(`hk:${code}`)!.headline)
+      expect(archived('上轮结论存档'), code).toBe(first.get(`hk:${code}`)!.headline)
+      expect(archived('上轮评级存档'), code).toBe('等待证据')
+      expect(archived('上轮情景假设存档'), code).toContain('每股收入')
+    }
   })
 
   it('有手工研究页的美股都能读到护城河或对竞争壁垒的质疑', async () => {

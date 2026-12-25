@@ -24,11 +24,17 @@ describe('金融、房地产、工业复核的证据边界', () => {
     for (const row of audit.companies) {
       const company = list.find(c => c.code === row.code)!
       expect(company.sector).toBe(row.sector)
-      if (['300059', '600515', '601128'].includes(row.code)) {
+      if (['300059', '600515'].includes(row.code)) {
         expect(company.researchReport).toBe(`research/cn-valuation-2026-12-17/index.html#cn-${row.code}`)
         expect(company.rating).toBe(cnFinancePropertyIndustrialResearch[row.code].rating)
         expect(company.scenarios?.map(s => s.price.status)).toEqual(['ok', 'ok', 'ok'])
         expect(company.discipline?.zone).toContain('2027 年底')
+        continue
+      }
+      // 常熟银行 12-17 换过一次、12-25 又换一次：现在看到的是最后一次
+      if (row.code === '601128') {
+        expect(company.researchReport).toBe('research/plain-refresh-2026-12-25/index.html#cn-601128')
+        expect(company.previousReport).toBe('research/cn-valuation-2026-12-17/index.html#cn-601128')
         continue
       }
       // 2026-12-25 按三季报复核的（三家基建；德业、海博思创；十四家大银行、保险、券商）：10-07 的结论移进存档行，报告换成新的
