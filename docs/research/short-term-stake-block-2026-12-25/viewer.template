@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大宗买入与跟随价差</title><style>
+*{box-sizing:border-box}body{max-width:1140px;margin:auto;padding:4vw;background:#f6f5ee;color:#172e38;font:15px/1.65 system-ui;font-variant-numeric:tabular-nums}header,a{color:#0a6960}h1{font-size:clamp(24px,4vw,36px);line-height:1.3;margin:.4em 0}p{max-width:54em}label{display:inline-grid;font-size:13px;margin:0 10px 10px 0}select,input{font:inherit;color:inherit;padding:8px;background:white;font-size:15px;border:1px solid #a2b9b4;border-radius:5px;max-width:92vw}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:2px;margin:12px 0}article{padding:12px 14px;background:white}strong{display:block;font-size:21px}small{color:#526574}.grid{overflow:auto;max-height:57vh;margin-top:12px}table{background:white;white-space:nowrap;border-collapse:collapse;font-size:14px;width:100%}th,td{border-bottom:1px solid #e6eded;padding:9px 11px;text-align:right}th{position:sticky;top:0;background:#183742;color:white}td:first-child{text-align:left}tr:hover{background:#edf7f5}.loss{color:#b3451d}.gain{color:#0b705f}button{background:none;cursor:pointer;border:none;color:inherit;text-decoration:underline;font-size:14px}footer{margin:15px 0}</style>
+<header>L-216　/　深市大宗交易　·　2010 至 2023 年</header>
+<h1>大宗买方拿到的价格，跟随者拿得到吗？</h1>
+<p>从公告标注日后首个交易日开盘跟随，持有十个交易日。选择“十日量价配合”可看见反复阴线缩量、阳线放量的样本。点表头可切换净收益排序。</p>
+<label>披露组<select id="rule"><option value="B">全部买入</option><option value="I">含董监高本人</option><option value="R">仅关联或未核准身份</option><option value="M">同时披露卖出</option><option value="U">未见同组卖出</option></select></label>
+<label>入场前形态<select id="pattern"><option value="">全部</option><option value="V">十日量价配合</option><option value="priorV">往前一天量价配合</option><option value="other">行情完整但未配合</option></select></label>
+<label>大宗成交价<select id="discount"><option value="">全部</option><option value="yes">低于当日收盘</option><option value="no">平价或溢价</option></select></label>
+<label>上轮涉及股票<select id="old"><option value="">保留</option><option value="exclude">剔除</option></select></label>
+<label>剔除最佳入场日<select id="cut"><option value="0">不剔除</option><option value="3">三个</option><option value="10">十个</option></select></label>
+<label>股票代码<input type="search" id="search" placeholder="例如 002555"></label>
+<section id="cards"></section>
+<small>开盘价差按每笔跟随开盘价相对原大宗价计算，已处理复权变化。收益和对照差先同日等权，再跨入场日等权。差值为净收益减同日对照毛收益，单位为百分点。</small>
+<div class="grid"><table><thead><tr><th>股票</th><th>计划入场</th><th><button id="sort">十日净收益 ↕</button></th><th>开盘价差</th><th>大宗溢折价</th><th>同组卖出</th><th>买方</th><th>量价配合</th><th>实际变动</th><th>公告标注</th><th>风格差</th><th>行业差</th><th>量价差</th><th>退出</th></tr></thead><tbody id="rows"></tbody></table></div>
+<footer><small>同组指同股、同变动日、同公告标注日。股数相等也不能单凭数量确认交易对手。滞留指计划卖出后二十个交易日仍不能卖出，按最近收盘估值。筛选仅供事后分析，五组均未通过检验。</small></footer>
+<script>
+const data=DATASET, el=id=>document.getElementById(id), avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null, fmt=v=>v===null?'—':(v>0?'+':'')+(100*v).toFixed(3),percent=v=>v===null?'—':fmt(v)+'%';
+let direction=1;
+function draw(){
+const val=k=>el(k).value,pattern=val('pattern'),discount=val('discount'),days=new Map();
+for(const r of data){
+ if(!r[val('rule')]||!r.code.includes(val('search').trim())||(val('old')&&r.overlap))continue;
+ if(pattern&&!(pattern==='other'?r.fullV&&!r.V:r[pattern]))continue;
+ if(discount&&(discount==='yes')!==(r.premium< -1e-8))continue;
+ if(!days.has(r.buy))days.set(r.buy,[]);
+ days.get(r.buy).push(r);
+}
+const score=g=>avg(g.map(r=>r.net)),groups=Array.from(days.values()).sort((a,b)=>score(b)-score(a)).slice(+val('cut'));
+const rows=groups.flat().sort((a,b)=>direction*(b.net-a.net)),metric=f=>avg(groups.map(g=>avg(g.map(r=>r[f]))));
+const prices=rows.map(r=>r.paid_more).filter(x=>x!==null).sort((a,b)=>a-b),m=prices.length;
+const median=m?(prices[Math.floor((m-1)/2)]+prices[Math.floor(m/2)])/2:null;
+el('cards').innerHTML=[['机会 / 入场日',rows.length+' / '+groups.length],['开盘价差中位数',percent(median)],['十日净均',percent(metric('net'))],['相对风格',fmt(metric('style'))],['相对行业',fmt(metric('industry'))],['相对量价',fmt(metric('tape'))]].map(([a,b])=>'<article>'+a+'<strong>'+b+'</strong></article>').join('');
+el('rows').replaceChildren();
+for(const r of rows){
+ const tr=document.createElement('tr');
+ [r.code,r.buy,percent(r.net),percent(r.paid_more),percent(r.premium),r.equal?'等量':r.M?(r.sold>r.qty?'更多':'更少'):'未见',r.I?'含本人':'其他',!r.fullV?'缺行情':r.V?'符合':'否',r.trade,r.date,fmt(r.style),fmt(r.industry),fmt(r.tape),['按期或顺延','未买入','滞留估值'][r.status]].forEach((v,i)=>{let c=tr.insertCell();c.textContent=v;if(i===2)c.className=r.net<0?'loss':'gain'});
+ el('rows').append(tr)
+}
+}
+for(const field of document.querySelectorAll('select,input'))field.oninput=draw;
+el('sort').onclick=()=>{direction*=-1;draw()};draw();
+</script></html>
