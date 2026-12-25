@@ -11,7 +11,7 @@
 // 最后一次（GitHub 排程常迟到到次日凌晨，迟到不影响判定）要求当天数据。
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { addDays, latestReadySession, tradingDaysBetween } from './trading-calendar.mjs'
+import { addDays, isTradingDay, latestReadySession, tradingDaysBetween } from './trading-calendar.mjs'
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
 const asOf = j => j?.asOf
@@ -22,7 +22,7 @@ const seriesLast = key => j => lastRow(j?.series?.[key]?.history)
 /**
  * 每个工作流：market 交易日历、readyAfter（北京时间 HH:MM）、files 清单。
  * files[i]: { file, key?（同一文件多条时区分，巡检条目 id 用）, label?, script?（生产脚本，用来把脚本失败和产物对上）, date(json) → 观测日, lag?（允许落后的交易日数，
- *   如两融 T+1 发布 = 1）, degraded?(json) → 已知降级原因字符串（只提示不判失败）}
+ *   如两融 T+1 发布 = 1）, market?（产物跟着另一个市场走时写上，如港股页签；那边休市的日子不催）, degraded?(json) → 已知降级原因字符串（只提示不判失败）}
  */
 export const WORKFLOW_OUTPUTS = {
   'kpl-tabs': {
@@ -57,7 +57,7 @@ export const WORKFLOW_OUTPUTS = {
       { file: 'public/data/ths-tab-market.json', script: 'scripts/ths-market.mjs', date: asOf },
       { file: 'public/data/ths-tab-cbond.json', script: 'scripts/ths-cbond.mjs', date: asOf },
       { file: 'public/data/ths-tab-datacenter.json', script: 'scripts/ths-datacenter.mjs', date: asOf },
-      { file: 'public/data/ths-tab-hk.json', script: 'scripts/ths-hk.mjs', date: asOf },
+      { file: 'public/data/ths-tab-hk.json', script: 'scripts/ths-hk.mjs', date: asOf, market: 'hk' },
       {
         file: 'public/data/ths-tab-etf.json', script: 'scripts/ths-etf.mjs', date: asOf,
         // 深交所站点拒绝境外 IP：目标日只发布沪市，属已知降级（见 TODO 5.9）
@@ -75,7 +75,7 @@ export const WORKFLOW_OUTPUTS = {
       // 国证估值（cnindex）当日数据次日凌晨后才发布（2026-11-30 北京次日 02:24 仍未出），估值表与阀值表按 T+1 允许
       { file: 'public/data/jixing-table.json', script: 'scripts/jixing-table.mjs', date: asOf, lag: 1 },
       { file: 'public/data/jixing-threshold.json', script: 'scripts/jixing-threshold.mjs', date: asOf, lag: 1 },
-      { file: 'public/data/jixing-global.json', script: 'scripts/jixing-global.mjs', date: asOf },
+      { file: 'public/data/jixing-global.json', script: 'scripts/jixing-global.mjs', date: asOf, market: 'hk' },
       // 信号取各指标最新日的最小值，常落后一个交易日
       { file: 'public/data/jixing-signals.json', script: 'scripts/jixing-signals.mjs', date: asOf, lag: 1 },
       { file: 'public/data/jixing-star.json', script: 'scripts/jixing-star.mjs', date: asOf },
@@ -122,6 +122,13 @@ export function parseFailedScripts(text) {
   return out
 }
 
+/** 某个产物此刻应到的日期：先按工作流的市场推算，产物另有 market 时退到两边都开市的最近一天（2026-12-25 港股圣诞休市、A 股照常） */
+export function expectedFor(entry, spec, now) {
+  let day = latestReadySession(spec.market, now, spec.readyAfter)
+  if (entry.market) while (!isTradingDay(entry.market, day) || !isTradingDay(spec.market, day)) day = addDays(day, -1)
+  return day
+}
+
 /** 判一个产物文件（已解析的 JSON 或读取错误） */
 export function judgeOutput(entry, { json, error, expected, market }) {
   const base = { file: entry.file, label: entry.label ?? entry.file.replace(/^public\/data\//, ''), script: entry.script, expected, allowed: entry.lag ?? 0 }
@@ -151,7 +158,7 @@ export function checkWorkflowOutputs(name, { root, now = new Date(), failedScrip
     if (!cache.has(entry.file)) {
       try { cache.set(entry.file, { json: load(entry.file) }) } catch (error) { cache.set(entry.file, { error }) }
     }
-    const judged = judgeOutput(entry, { ...cache.get(entry.file), expected, market: spec.market })
+    const judged = judgeOutput(entry, { ...cache.get(entry.file), expected: expectedFor(entry, spec, now), market: entry.market ?? spec.market })
     const code = entry.script && failedScripts.get(entry.script)
     if (code === undefined || code === '') return judged
     const note = `${entry.script} 本次运行失败（退出码 ${code}）`

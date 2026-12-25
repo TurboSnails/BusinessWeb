@@ -35,7 +35,7 @@ export function annotations(report) {
   for (const it of report.items) {
     if (it.status === 'ok') continue
     const level = it.status === 'warn' ? 'warning' : 'error'
-    out.push(`::${level} file=${it.file}::${escapeAnnotation(`${it.label}：${it.detail ?? it.status}（观测 ${it.observed ?? '无'}，应到 ${report.expected}）`)}`)
+    out.push(`::${level} file=${it.file}::${escapeAnnotation(`${it.label}：${it.detail ?? it.status}（观测 ${it.observed ?? '无'}，应到 ${it.expected ?? report.expected}）`)}`)
   }
   for (const f of report.orphanFailures) out.push(`::warning::${escapeAnnotation(`${f} 失败，清单里没有登记它的产物`)}`)
   return out

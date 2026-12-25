@@ -34,10 +34,22 @@ const freshFor = (name, day) => {
     if (f.file.endsWith('cn-market-data.json')) out[f.file] = { series: Object.fromEntries(['cnAmount', 'cnLimitUp', 'cnMarginBalance'].map(k => [k, { history: [['2026-01-02', 1], [day, 2]] }])) }
     else if (f.file.endsWith('cn-market-slices.json')) out[f.file] = { slices: [{ history: [[day, 1]] }, { history: [[day, 2]] }] }
     else if (f.file.endsWith('etf-flow.json')) out[f.file] = { series: [{ date: day }] }
-    else out[f.file] = { asOf: day, date: day, to: day }
+    else out[f.file] = { asOf: day, date: day, to: day, latest: { asOf: day } }
   }
   return out
 }
+
+test('港股休市、A 股照常：港股产物停在上一个港股交易日不算没更新；港股开市后再停就判失败', () => {
+  for (const [name, file] of [['jixing-tabs', 'jixing-global.json'], ['ths-tabs', 'ths-tab-hk.json']]) {
+    const files = freshFor(name, '2026-12-25')
+    files[`public/data/${file}`] = { asOf: '2026-12-24' } // 12-25 港股圣诞休市
+    assert.equal(run(name, bj('2026-12-26T02:18'), files).failed, false)
+    const later = freshFor(name, '2026-12-28')
+    later[`public/data/${file}`] = { asOf: '2026-12-24' }
+    const r = run(name, bj('2026-12-29T01:00'), later)
+    assert.deepEqual(r.items.filter(it => it.status === 'stale').map(it => [it.label, it.lag]), [[file, 1]])
+  }
+})
 
 test('交易日北京 readyAfter 之前：只要求上一交易日，数据停在上一交易日不判失败', () => {
   // 2026-11-30 周一 16:47（kpl-tabs readyAfter 18:30）

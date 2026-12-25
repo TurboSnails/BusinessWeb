@@ -17,7 +17,7 @@ import { datasetPayload, isDatasetEnvelope, metaProblems, pickMeta } from './lib
 import { beijingDay } from './lib/finance-news/wscn.mjs'
 import { specFor } from './lib/dataset-specs.mjs'
 import { checkDue as erpMonthDue } from './erp-forward-record.mjs'
-import { WORKFLOW_OUTPUTS } from './lib/workflow-outputs.mjs'
+import { WORKFLOW_OUTPUTS, expectedFor } from './lib/workflow-outputs.mjs'
 import { DEFINITIONS, staleLimitOf } from './lib/market-radar/indicators.mjs'
 
 const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url))
@@ -832,15 +832,16 @@ const TAB_OUTPUTS_COVERED = new Set(['public/data/jixing-table.json', 'public/da
 export function checkTabOutputs(root, now) {
   const out = []
   for (const [name, spec] of Object.entries(WORKFLOW_OUTPUTS)) {
-    const expected = latestReadySession(spec.market, now, spec.readyAfter)
     for (const entry of spec.files) {
       if (TAB_OUTPUTS_COVERED.has(entry.file)) continue
+      const expected = expectedFor(entry, spec, now)
+      const market = entry.market ?? spec.market
       const stem = entry.file.replace(/^.*\//, '').replace(/\.json$/, '')
       const id = `tabs.${name}.${stem}${entry.key ? `.${entry.key}` : ''}`
       out.push(...guarded(id, entry.file, () => {
         const json = readJson(root, entry.file)
-        const base = { id, group: `页签产物 · ${spec.label}`, label: `${entry.label ?? stem} 观测日`, file: entry.file, market: spec.market }
-        const judged = judgeDate({ observed: entry.date(json) ?? null, market: spec.market, unit: THRESHOLDS.cnTabs.unit, max: THRESHOLDS.cnTabs.max + (entry.lag ?? 0), now, expected })
+        const base = { id, group: `页签产物 · ${spec.label}`, label: `${entry.label ?? stem} 观测日`, file: entry.file, market }
+        const judged = judgeDate({ observed: entry.date(json) ?? null, market, unit: THRESHOLDS.cnTabs.unit, max: THRESHOLDS.cnTabs.max + (entry.lag ?? 0), now, expected })
         if (json?.status === 'partial') return [item(base, { ...judged, status: 'stale' }, { detail: '文件标记 status: partial' })]
         const degraded = judged.status === 'ok' ? entry.degraded?.(json) : null
         return [item(base, degraded ? { ...judged, status: 'warn' } : judged, { detail: degraded || undefined })]
@@ -1131,9 +1132,8 @@ function workflowDates(root, file, now) {
   const name = file.replace(/\.ya?ml$/, '')
   const tab = WORKFLOW_OUTPUTS[name]
   if (tab) {
-    const expected = latestReadySession(tab.market, now, tab.readyAfter)
     return tab.files.map(entry => guarded('workflow', entry.file, () => {
-      const judged = judgeDate({ observed: entry.date(readJson(root, entry.file)), expected, market: tab.market, unit: 'trading', max: entry.lag ?? 0, now })
+      const judged = judgeDate({ observed: entry.date(readJson(root, entry.file)), expected: expectedFor(entry, tab, now), market: entry.market ?? tab.market, unit: 'trading', max: entry.lag ?? 0, now })
       return [{ ...judged, file: entry.file, label: entry.label, id: `envelope.${entry.file.slice('public/data/'.length, -5)}` }]
     })[0])
   }
