@@ -1,6 +1,6 @@
-// 重点块下方常驻的决策信号四格；完整依据、来源与规则在结论标签的「决策信号汇总」。
+// 重点块下方常驻的决策信号四格；完整依据、来源与规则在结论标签的「几种算法比一比」。
 import React from 'react'
-import type { Direction, Signal } from '../../features/signals/companySignals'
+import { SIGNAL_NAMES, type Direction, type Signal } from '../../features/signals/companySignals'
 import type { DcfSummary } from '../../features/dcf/filter'
 import { formatMoneyAmount } from './scenarioPrices'
 
@@ -11,8 +11,6 @@ const DIRECTION: Record<string, { text: string; dot?: string }> = {
   null: { text: '不算数' },
 }
 const dirOf = (d: Direction) => DIRECTION[String(d)]
-/** 这一排给外行看，用大白话；「决策信号汇总」里仍用原名 */
-const PLAIN: Record<Signal['id'], string> = { rating: '本站的看法', scenario: '按正常情况估', dcf: '按现金流算', lynch: '公司类型', decision: '我的决定' }
 const vsNow = (v: number): string => (Math.abs(v) < 0.005 ? '和现在差不多' : `比现在${v > 0 ? '高' : '低'} ${Math.abs(v * 100).toFixed(0)}%`)
 function plainVerdict(s: Signal, dcf: DcfSummary | undefined): string {
   if (s.id === 'scenario') {
@@ -34,7 +32,7 @@ export default function SignalStrip({ signals, dcf, outdated, caution, conflicts
   conflicts: number
 }): JSX.Element {
   const label = (s: Signal): string => (s.id === 'dcf' && dcf?.price != null
-    ? `${dcf.source === 'mine' ? '我自己算的' : PLAIN.dcf} · ${formatMoneyAmount(Number(dcf.price.toFixed(2)), dcf.currency)}` : PLAIN[s.id])
+    ? `${dcf.source === 'mine' ? '我自己算的' : SIGNAL_NAMES.dcf} · ${formatMoneyAmount(Number(dcf.price.toFixed(2)), dcf.currency)}` : SIGNAL_NAMES[s.id])
   const old = (s: Signal): boolean => (s.id === 'rating' && !!outdated.rating) || (s.id === 'scenario' && !!outdated.scenario)
   const limit = (s: Signal): string | undefined => (s.id === 'rating' ? caution?.rating : s.id === 'scenario' ? caution?.scenario : undefined)
   return (

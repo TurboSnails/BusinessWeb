@@ -401,11 +401,11 @@ describe('两套估值逐处标来源（财报日未知：维持原有行为）'
   const expectResearchLabels = (date: string) => {
     const label = `原研究情景 · ${date}`
     expect(text('.cd-rating-src')).toBe(`评级依据：${label}`)
-    expect(text('.sig-source')).toContain(label) // 信号表「研究评级」「三情景」行
+    expect(text('.sig-source')).toContain(label) // 「本站的看法」「按正常情况估」两行
     expect(text('.cc-levels__caption')).toContain(`三情景：${label}`)
   }
 
-  it('GRMN（双模型，固定低档在现价之上）：头部偏离与刻度标综合估值；悲观/低档方向相反进信号分歧', async () => {
+  it('GRMN（双模型，固定低档在现价之上）：头部偏离与刻度标综合估值；悲观/低档方向相反进「说法不一样」', async () => {
     // 原研究悲观 $171；把固定样本的低档抬到现价 $281.4 之上，造出「现价低于低档、高于悲观」
     // 只有写明兑现日的估值才画现价位置
     pinPatch = { GRMN: { low: 290, base: 320, high: 360, kind: 'future', date: '2027-12-31' } }
@@ -444,7 +444,7 @@ describe('两套估值逐处标来源（财报日未知：维持原有行为）'
     for (const old of ['原研究情景', '原研究三情景', '原研究日期', '两套各自保留', '综合估值 · 20', `原研究：${date}`]) expect(document.body.textContent).not.toContain(old)
   }, 20_000)
 
-  it('GRMN（双模型）：基准方向相反（+ 对 −）复用信号分歧，评级旁标原研究来源', async () => {
+  it('GRMN（双模型）：基准方向相反（+ 对 −）复用「说法不一样」，评级旁标原研究来源', async () => {
     await renderAt('/research-notes/us/GRMN')
     await h1('佳明')
     await waitFor(() => expect(document.querySelector('.cc-levels__caption')).toBeTruthy())
@@ -453,8 +453,8 @@ describe('两套估值逐处标来源（财报日未知：维持原有行为）'
     const conflicts = text('.sig-callout')
     expect(conflicts).toContain('现价低于基准 $298.07 5.6%')
     expect(conflicts).toContain('原研究情景 · 2026-09-21：基准 $276 距现价 −1.9%（现价高于基准）')
-    // 追加分歧后，不再保留「没有发现分歧」的说明
-    expect(screen.queryByText(/没有发现分歧/)).toBeNull()
+    // 追加分歧后，不再保留「没有互相打架」的说明
+    expect(screen.queryByText(/没有互相打架/)).toBeNull()
   }, 20_000)
 
   it('HPE（综合估值待核）：不显示偏离、不判断方向分歧，但下方仍标原研究来源', async () => {
@@ -514,16 +514,16 @@ describe('研究早于最近财报：照常显示，不计入方向', () => {
     await waitFor(() => expect(document.querySelector('[data-freshness="stale"]')).toBeTruthy(), { timeout: 10_000 })
     await waitFor(() => expect(document.querySelector('.cc-levels__caption')).toBeTruthy())
     const why = new RegExp(`研究早于最近财报（财报日 ${reported} / 研究(定价)?日 \\d{4}-\\d{2}-\\d{2}），更新前仅供参考`)
-    for (const id of ['研究评级', '三情景']) {
-      expect(rows()[id][2]).toBe('不参与')
+    for (const id of ['本站的看法', '按正常情况估']) {
+      expect(rows()[id][2]).toBe('不算数')
       expect(rows()[id][3]).toMatch(why)
     }
-    expect(rows()['三情景'][1]).toMatch(/^基准 [+-]\d+%$/)
+    expect(rows()['按正常情况估'][1]).toMatch(/^基准 [+-]\d+%$/)
     expect(text('.sig-callout')).not.toContain('两套情景')
     expect(text('.cc-levels__caption')).toMatch(/三情景：原研究情景 · \d{4}-\d{2}-\d{2} · 财报前/)
     expect(text('.cc-levels__list')).toContain('基准') // 刻度保留
     expect(text('#cd-reconcile')).not.toMatch(/各方法一致/)
-    expect(text('[data-valuation="research"]')).toContain('只作参考，不计入信号方向')
+    expect(text('[data-valuation="research"]')).toContain('只作参考，不算数')
     // 综合估值沿用同一份旧倍数、又没有兑现日：只作参考，不标「当前采用」，对账也不计权并写明原因
     const used = document.querySelector('[data-valuation="valuation"]')!
     expect(used.textContent).toContain('仅参考')
@@ -539,8 +539,8 @@ describe('研究早于最近财报：照常显示，不计入方向', () => {
     await h1('微软')
     await waitFor(() => expect(document.querySelector('[data-freshness="current"]')).toBeTruthy(), { timeout: 10_000 })
     await waitFor(() => expect(document.querySelector('.cc-levels__caption')).toBeTruthy())
-    expect(rows()['研究评级'][2]).not.toBe('不参与')
-    expect(rows()['三情景'][2]).not.toBe('不参与')
+    expect(rows()['本站的看法'][2]).not.toBe('不算数')
+    expect(rows()['按正常情况估'][2]).not.toBe('不算数')
     expect(text('.cc-levels__caption')).not.toContain('财报前')
   }, 30_000)
 })

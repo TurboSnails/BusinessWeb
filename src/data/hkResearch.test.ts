@@ -43,7 +43,7 @@ describe('港股本轮研究不会被历史手工页和筛选数据覆盖', () =
       const reviewed = REVIEWED.get(row.code)
       expect(company.researchReport).toBe(reviewed ? `${reviewed}#hk-${row.code}` : `research/hk-2026-10-07/${row.code}.html`)
       expect(existsSync(resolve('public', company.researchReport!.split('#')[0]))).toBe(true)
-      expect(company.discipline?.zone).toContain(reviewed ? '不是已认证买入区' : '[MISSING]')
+      expect(company.discipline?.zone).toContain(reviewed ? '不是叫你到了就买' : '[MISSING]')
       expect(company.scenarios).toHaveLength(3)
       expect(company.ratioNote).toMatch(/不认证|未认证/)
       const report = readFileSync(resolve(directory, `${row.code}.md`), 'utf8')

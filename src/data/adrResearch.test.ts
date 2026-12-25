@@ -42,9 +42,9 @@ describe('非标普全部分类的原件复核与运行时覆盖', () => {
       expect(row.code === 'PDD' ? company.metrics.find(([k]) => k.startsWith('上轮存档·更早结论'))?.[1] : reviewed ? metric(row.code, '上轮结论存档') : company.headline, row.code).toContain(row.judgment)
       if (reviewed) expect(metric(row.code, '上轮情景假设存档')).toMatch(/悲观.*基准.*乐观/)
       expect(company.scenarios).toHaveLength(3)
-      // 估值初稿覆盖层给出数字情景价的公司有条件研究门槛（带「不是已认证买入区」声明）；其余仍为 [MISSING]
+      // 估值初稿覆盖层给出数字情景价的公司有条件研究门槛（带「不是叫你到了就买」声明）；其余仍为 [MISSING]
       const hasDraftPrice = company.scenarios?.every(sc => scenarioPriceText(sc.price).includes('估值初稿'))
-      expect(company.discipline?.zone).toContain(hasDraftPrice ? '不是已认证买入区' : '[MISSING]')
+      expect(company.discipline?.zone).toMatch(hasDraftPrice ? /不是(?:叫你到了就买|已认证买入区)/ : /\[MISSING\]/)
       // 盈亏比文字必须写明未认证：估值初稿为「估值初稿（未认证）…」，无情景价的初稿为「…不认证可交易赔率」，旧页为「…未完成认证」
       expect(company.ratioNote).toMatch(/未完成认证|估值初稿（未认证）|不认证/)
       expect(metric(row.code, '价格锚点')).toMatch(/\d{4}-\d{2}-\d{2}T/)

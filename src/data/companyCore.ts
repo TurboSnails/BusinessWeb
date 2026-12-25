@@ -89,7 +89,7 @@ const aiCompanies: Company[] = AI_ROWS.split('\n').map(line => {
     ],
     thesis: split(thesis),
     risk: [],
-    next: ['评分 = 质量 + 增长 + 估值 + 护城河 − 风险；动态 PE / PEG 全样本缺失，未编造', '下单前核对数据源 PE 与「收盘价 ÷ 近四季 EPS」的口径差异'],
+    next: ['等按最新财报重看一遍再说', '动手前先核对：软件上的市盈率，和股价除以最近四季每股盈利算出来的，是不是一样'],
     asOf: '腾讯自选股 westock，时点 2026-09-21；财务为近 8 个季度滚动口径。情景价格为模型输出，非目标价。',
     url: notionUrl(notionIds[code]),
   }

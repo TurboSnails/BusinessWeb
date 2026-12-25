@@ -9,7 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { resolvePageScenarios } from '../components/research/scenarioPrices'
 import { noteOverrideFor } from '../data/noteOverrides'
 
-// 专题笔记给了情景价的公司：页首情景卡、决策信号汇总「三情景」、K 线 / 研究价位刻度、估值对账、三情景估值表
+// 专题笔记给了情景价的公司：页首情景卡、「几种算法比一比」里「按正常情况估」、K 线 / 研究价位刻度、估值对账、三情景估值表
 // 只用笔记一套数（src/data/noteOverrides.json），原研究情景至多一行披露，不再出现「两套各自保留」。
 // 用仓库真实数据（public/data + src/data）。
 
@@ -85,10 +85,10 @@ describe('专题笔记有情景价：全页一套情景数', () => {
     expect(document.body.textContent).not.toContain('两套各自保留')
     expect(text('.sig-callout')).not.toContain('两套情景')
 
-    // 决策信号汇总「三情景」行：来源与数值都是笔记
+    // 「几种算法比一比」里「按正常情况估」行：来源与数值都是笔记
     expect(text('.sig-source')).toContain(label)
     expect(text('.sig-source')).not.toContain('原研究情景')
-    expect(text('.sig-detail')).toContain(`基准情景价 ${c.nums[1]}；悲观 ${c.nums[0]}`)
+    expect(text('.sig-detail')).toContain(`正常情况值 ${c.nums[1]}；坏的情况 ${c.nums[0]}`)
 
     // K 线图例 / 研究价位刻度（同一 levels.scenarioSource 与 scenarios）
     expect(text('.cc-levels__caption')).toContain(`三情景：${label}`)
@@ -121,7 +121,7 @@ describe('专题笔记有情景价：全页一套情景数', () => {
 describe('没有笔记情景的公司：保持原研究情景', () => {
   it('GRMN（无笔记、头部用综合估值，两套数值不同）：两套提示保留，信号表、刻度与对账仍标原研究情景', async () => {
     await ready('/research-notes/us/GRMN')
-    expect(text('.cd-scenarios__other')).toBe('下方决策信号汇总、K 线图例与研究价位刻度用原研究情景 · 2026-09-21，数值与本卡不同，两套各自保留。')
+    expect(text('.cd-scenarios__other')).toBe('下方「几种算法比一比」、K 线图例与研究价位刻度用原研究情景 · 2026-09-21，数值与本卡不同，两套各自保留。')
     expect(text('.sig-source')).toContain('原研究情景 · 2026-09-21')
     expect(text('.cc-levels__caption')).toContain('三情景：原研究情景 · 2026-09-21')
     expect(text('#cd-reconcile')).toContain('原研究三情景')

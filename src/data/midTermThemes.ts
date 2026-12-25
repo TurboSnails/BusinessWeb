@@ -160,7 +160,7 @@ const oncologyTheme: MidTermTheme = {
     { name: 'Iovance', code: 'IOVA', rating: '高风险观察', note: '已上市个体化 TIL 疗法；门槛 ≤$4', to: '/research-notes/us/IOVA' },
     { name: '莫德纳', code: 'MRNA', rating: '高风险观察', note: 'intismeran 50% 权益；旧页基准价 $77 远低于现价 $253', to: '/research-notes/us/MRNA' },
   ],
-  valuation: '现价下没有一家达到 2:1；Caris 是唯一悲观价 < 现价 < 基准价的，其余龙头现价都高于基准价。这组股票 52 周回撤都在 54–61% 且同涨同跌，研究笔记的仓位纪律是整个主题 ≤5% 总资产、单只 ≤1.5%。',
+  valuation: '现价下没有一家达到 2:1。Caris 12 月 25 日按去掉补记收入重算以后，现价也高过基准价，和其余龙头一样。这组股票 52 周回撤都在 54–61% 且同涨同跌，研究笔记的仓位纪律是整个主题 ≤5% 总资产、单只 ≤1.5%。',
   invalidation: ['Medicare 下调 MRD 价格或收紧覆盖', 'MRD 检测量增速跌破 25%', '行业出现以价换量的价格战（某家主动降价 20% 以上）', '数据授权收入连续两季下滑或大客户流失'],
   source: '精准肿瘤研究笔记（2026-12-05，经五方圆桌复核）',
 }

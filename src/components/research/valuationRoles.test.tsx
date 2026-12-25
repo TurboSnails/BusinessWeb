@@ -28,7 +28,7 @@ describe('valuationRoles', () => {
     const roles = valuationRoles({ bundle: bundle(), valuation, page, price: 100, currency: 'USD', dcf, freshness: stale })
     expect(roles.map(r => [r.key, r.role])).toEqual([['research', 'expired'], ['valuation', 'reference'], ['dcf', 'excluded']])
     expect(roles[1].note).toContain('不能当作今天的合理价')
-    expect(roles[0].note).toBe('没有纳入最近财报；只作参考，不计入信号方向')
+    expect(roles[0].note).toBe('没有纳入最近财报；只作参考，不算数')
     expect(roles[1].note).toContain('用前先核对')
     expect(roles.map(r => r.gap)).toEqual(['高于现价 50%', '高于现价 100%', '低于现价 54%'])
     expect(rolesWhy(roles)).toContain('不取平均')

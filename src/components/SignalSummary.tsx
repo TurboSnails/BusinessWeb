@@ -5,20 +5,20 @@ import { OWN_STAGE, RESEARCH_STAGE, type OwnStage, type ResearchStage } from '..
 import '../styles/research.css'
 
 const DIRECTION: Record<string, { label: string; className: string }> = {
-  '1': { label: '偏积极', className: 'sig-dir is-pos' },
-  '0': { label: '中性', className: 'sig-dir is-neutral' },
-  '-1': { label: '偏谨慎', className: 'sig-dir is-neg' },
-  null: { label: '不参与', className: 'sig-dir is-none' },
+  '1': { label: '看着不错', className: 'sig-dir is-pos' },
+  '0': { label: '一般', className: 'sig-dir is-neutral' },
+  '-1': { label: '要小心', className: 'sig-dir is-neg' },
+  null: { label: '不算数', className: 'sig-dir is-none' },
 }
 const dir = (d: Direction) => DIRECTION[String(d)]
 
-// 追加分歧后，原有「没有发现分歧 / 没有明显方向」的说明不再成立
-const NO_CONFLICT_NOTE = /没有发现分歧|没有明显方向/
+// 追加分歧后，原有「没有互相打架 / 都说一般」的说明不再成立
+const NO_CONFLICT_NOTE = /没有互相打架|都说一般/
 
 /**
  * 公司页顶部：各信号的结论、依据与方向，方向相反时列出分歧。
  * sources：每行比较所用的数据来源（如「原研究情景 · 2026-09-30」），写在信号名下；
- * extraConflicts：页面层发现的其他分歧（如综合估值与原研究情景方向相反），复用同一「信号分歧」提示。
+ * extraConflicts：页面层发现的其他分歧（如综合估值与原研究情景方向相反），复用同一「说法不一样」提示。
  * disclosures：被覆盖、不参与判断的原数据（如专题笔记覆盖的原研究情景），各一行小字。
  */
 export default function SignalSummary({ summary, stage, own, sources, extraConflicts, disclosures }: {
@@ -33,15 +33,15 @@ export default function SignalSummary({ summary, stage, own, sources, extraConfl
   const conflicts = [...summary.conflicts, ...extra]
   const notes = extra.length ? summary.notes.filter(n => !NO_CONFLICT_NOTE.test(n)) : summary.notes
   return (
-    <Card title="决策信号汇总" className="rn-card sig-card">
+    <Card title="几种算法比一比" className="rn-card sig-card">
       <p className="sig-maturity">
-        <span title={RESEARCH_STAGE[stage].desc}>研究成熟度 <strong>{RESEARCH_STAGE[stage].label}</strong></span>
-        <span>本人 <strong className={own === 'recorded' ? 'is-done' : undefined}>{OWN_STAGE[own]}</strong></span>
-        {own !== 'recorded' && <span className="sig-maturity__hint">据此行动前，先自己估值并写决策记录</span>}
+        <span title={RESEARCH_STAGE[stage].desc}>研究做到 <strong>{RESEARCH_STAGE[stage].label}</strong></span>
+        <span>我自己 <strong className={own === 'recorded' ? 'is-done' : undefined}>{OWN_STAGE[own]}</strong></span>
+        {own !== 'recorded' && <span className="sig-maturity__hint">想买之前，先自己算一遍、写下理由</span>}
       </p>
-      <TableWrap label="决策信号汇总">
+      <TableWrap label="几种算法比一比">
         <table className="ui-table sig-table">
-          <thead><tr>{['信号', '结论', '方向', '依据'].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
+          <thead><tr>{['算法', '结果', '说法', '怎么来的'].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
           <tbody>
             {summary.signals.map(s => (
               <tr key={s.id}>
@@ -57,10 +57,13 @@ export default function SignalSummary({ summary, stage, own, sources, extraConfl
           </tbody>
         </table>
       </TableWrap>
-      {conflicts.map(c => <Callout key={c} tone="warn" title="信号分歧" className="sig-callout">{c}</Callout>)}
+      {conflicts.map(c => <Callout key={c} tone="warn" title="说法不一样" className="sig-callout">{c}</Callout>)}
       {notes.map(n => <p key={n} className="rn-footnote">{n}</p>)}
       {(disclosures ?? []).filter(Boolean).map(d => <p key={d} className="rn-footnote sig-disclosure">{d}</p>)}
-      <p className="rn-footnote">方向按固定规则判断：基准情景涨幅 ≥15%、DCF 安全边际 ≥20% 记为偏积极；基准情景低于现价 5% 以上、DCF 安全边际低于 −10% 记为偏谨慎；林奇分类看同类内关注度。自动 DCF 的合理价低于现价一半、高于现价 2 倍或可信度低时不参与；研究评级、三情景早于最近财报时只作参考、不参与；其他信号数据缺失时也不参与。汇总只帮助发现分歧，不是买卖建议。</p>
+      <details className="sig-rules">
+        <summary>「看着不错」「要小心」是怎么判的</summary>
+        <p className="rn-footnote">按正常情况估：比现价高 15% 以上、而且往上的空间至少是往下的两倍，算「看着不错」；比现价低 5% 以上，算「要小心」。按现金流算：合理价比现价高出四分之一以上（安全边际 20%）算「看着不错」，明显低于现价算「要小心」；算出来不到现价一半、超过两倍，或把握太低，就不算数。公司类型：看它在同类公司里值不值得关注。写在最近一次财报之前的看法和估价只作参考，不算数。这张表只帮你看出哪里说法不一样，不是买卖建议。</p>
+      </details>
     </Card>
   )
 }

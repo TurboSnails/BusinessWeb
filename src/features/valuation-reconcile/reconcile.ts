@@ -94,7 +94,7 @@ export const UNDATED_TEXT = '期限未定义，不可与现值直接比较；不
  */
 export type ReconcileGrade = 'none' | 'single' | 'consistent' | 'spread' | 'wide' | 'conflict'
 export const GRADE_LABEL: Record<ReconcileGrade, string> = {
-  none: '没有可比估值', single: '只有一种方法', consistent: '各方法一致', spread: '各方法有分歧', wide: '各方法分歧过大', conflict: '估值方向相反',
+  none: '没有别的算法可以对', single: '只有一种算法，没得对', consistent: '几种算法差不多', spread: '几种算法有点差别', wide: '几种算法差得太多', conflict: '有的说贵、有的说便宜',
 }
 
 export interface Reconciliation {

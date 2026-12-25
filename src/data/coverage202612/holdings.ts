@@ -3,7 +3,7 @@
 // 完整来源与口径：public/research/holdings-refresh-2026-12-22/、docs/research/holdings-refresh-2026-12-22/。
 import type { Company, CompanyScenario, Market } from '../companies'
 import { scenarioPriceText } from '../scenarioPrice.ts'
-import { priceStudy, type Study } from './model.ts'
+import { caseText, MONEY_UNIT, priceStudy, type Study } from './model.ts'
 import { priorityRows } from './priority.ts'
 import { hkRows } from './priorityHk.ts'
 import { cnAdrRows } from './priorityCnAdr.ts'
@@ -19,6 +19,7 @@ import { condRows } from './priorityCond.ts'
 import { leadRows } from './priorityLead.ts'
 import { topRows } from './priorityTop.ts'
 import { plainRows } from './priorityPlain2.ts'
+import { ucondRows } from './priorityUcond2.ts'
 
 export const HOLDING_REVIEW_DATE = '2026-12-22'
 export const HOLDING_REPORT = 'research/holdings-refresh-2026-12-22/index.html'
@@ -460,8 +461,8 @@ const checkedOnly: Record<string, NonNullable<Company['evidenceReview']>> = {
 }
 
 export const holdingStudies = (market: Market): HoldingStudy[] => all.filter(s => s.key.startsWith(`${market}:`))
-/** 持仓公司，加上公司库里另外复核的美国九家（priority.ts）、港股十一家（priorityHk.ts）、A 股九家与美股外国公司四家（priorityCnAdr.ts）、A 股龙头十三家（priorityCnBig.ts）、大公司十三家与四家 A 股龙头的港股（priorityBig.ts）、事情变了单独重算的（priorityEvent.ts）、港股第二批十六家连同 A 股和美股（priorityHk2.ts）、主题研究筛出剩下的十一家（priorityPool.ts）、美国软件支付九家（prioritySoftware.ts）、港股大银行保险券商十四家连同 A 股（priorityFin.ts）、跌了很多的美国大公司九家（priorityFallen.ts）、评级还是「条件关注」的港股和外国公司十一家（priorityCond.ts）、公司库里按旧估价写着「可以留意」「先查清楚」的美股和外国公司十八家（priorityLead.ts）、市值最大的美国公司十八家（priorityTop.ts）、旧估价写着「可以留意」「先查清楚」的 A 股和港股二十六家（priorityPlain.ts、priorityPlain2.ts）：套用方式相同 */
-const reviewed: HoldingStudy[] = [...all, ...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...softwareRows, ...finRows, ...fallenRows, ...condRows, ...leadRows, ...topRows, ...plainRows]
+/** 持仓公司，加上公司库里另外复核的美国九家（priority.ts）、港股十一家（priorityHk.ts）、A 股九家与美股外国公司四家（priorityCnAdr.ts）、A 股龙头十三家（priorityCnBig.ts）、大公司十三家与四家 A 股龙头的港股（priorityBig.ts）、事情变了单独重算的（priorityEvent.ts）、港股第二批十六家连同 A 股和美股（priorityHk2.ts）、主题研究筛出剩下的十一家（priorityPool.ts）、美国软件支付九家（prioritySoftware.ts）、港股大银行保险券商十四家连同 A 股（priorityFin.ts）、跌了很多的美国大公司九家（priorityFallen.ts）、评级还是「条件关注」的港股和外国公司十一家（priorityCond.ts）、公司库里按旧估价写着「可以留意」「先查清楚」的美股和外国公司十八家（priorityLead.ts）、市值最大的美国公司十八家（priorityTop.ts）、旧估价写着「可以留意」「先查清楚」的 A 股和港股二十六家（priorityPlain.ts、priorityPlain2.ts）、还写着「条件关注」的美国公司十九家（priorityUcond.ts、priorityUcond2.ts）：套用方式相同 */
+const reviewed: HoldingStudy[] = [...all, ...priorityRows, ...hkRows, ...cnAdrRows, ...cnBigRows, ...bigRows, ...eventRows, ...hk2Rows, ...poolRows, ...softwareRows, ...finRows, ...fallenRows, ...condRows, ...leadRows, ...topRows, ...plainRows, ...ucondRows]
 export const reviewedStudies = (market: Market): HoldingStudy[] => reviewed.filter(s => s.key.startsWith(`${market}:`))
 export const holdingAnchor = (key: string): string => `${reviewed.find(s => s.key === key)?.report ?? HOLDING_REPORT}#${key.replace(':', '-')}`
 
@@ -470,6 +471,25 @@ export const hasHoldingReview = (c: Company): boolean => c.researchReport === ho
 /** 旧研究用的最新一季期末：存档行名里写明，避免把旧数当成本季数 */
 const OLD_PERIOD: Record<string, string> = {
   'us:MSFT': '截至 2026-06-30',
+  'us:SYF': '截至 2026-06-30',
+  'us:CF': '截至 2026-06-30',
+  'us:APA': '截至 2026-06-30',
+  'us:HIG': '截至 2026-06-30',
+  'us:EIX': '截至 2026-06-30',
+  'us:PCG': '截至 2026-06-30',
+  'us:UAL': '截至 2026-06-30',
+  'us:DAL': '截至 2026-06-30',
+  'us:T': '截至 2026-06-30',
+  'us:CMCSA': '截至 2026-06-30',
+  'us:LDOS': '截至 2026-07-03',
+  'us:TXT': '截至 2026-07-04',
+  'us:IT': '截至 2026-06-30',
+  'us:CTSH': '截至 2026-06-30',
+  'us:GDDY': '截至 2026-06-30',
+  'us:CAI': '截至 2026-09-30',
+  'us:COO': '截至 2026-07-31',
+  'us:KR': '截至 2026-08-15',
+  'us:GEHC': '截至 2026-06-30',
   'us:AVGO': '截至 2026-08-02',
   'us:AXP': '截至 2026-06-30',
   'us:GOOG': '截至 2026-06-30',
@@ -760,7 +780,7 @@ export function applyHoldingReview(company: Company): Company {
   const names = ['悲观', '基准', '乐观']
   const scenarios: CompanyScenario[] = model.cases.map((c, i) => ({
     name: names[i], assumption: c.assumption, trigger: c.trigger,
-    multiple: `${unit} ${c.driver} ${model.currency} × ${c.multiple} 倍 ${model.method}`,
+    multiple: caseText(unit, c, model),
     price: { status: 'ok', value: values[i], currency, note: '估值初稿' }, change: '等待同币种报价',
   }))
   const oldScenarios = company.metrics.find(([k]) => k === '上轮情景假设存档')?.[1]
@@ -787,7 +807,7 @@ export function applyHoldingReview(company: Company): Company {
       ...company.metrics.filter(([k]) => /^(成分|板块)来源$/.test(k)),
     ],
     pitfalls: [...study.pitfalls, '情景价对应 2027 年底，未折现，未计股息、税费和交易成本。盈利和倍数是研究假设，没有分配概率，悲观价也可能跌破。'],
-    discipline: { ...study.discipline, zone: `约 ${currency} ${((base + 2 * low) / 3).toFixed(2)}：到了这里，往上的空间才有往下的两倍。按（基准价 + 2 × 悲观价）÷ 3 算出来的，没折现，不是已认证买入区。` },
+    discipline: { ...study.discipline, zone: `约 ${((base + 2 * low) / 3).toFixed(2)} ${MONEY_UNIT[currency] ?? currency}：到了这里，往上的空间才有往下的两倍。按（基准价 + 2 × 悲观价）÷ 3 算出来的，没折现。这是研究用的价，不是叫你到了就买。` },
     ratioNote: '估值初稿（未认证）；等待同币种报价后计算价差比。',
   }
 }

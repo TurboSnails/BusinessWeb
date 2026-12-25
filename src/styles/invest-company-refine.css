@@ -225,6 +225,8 @@
   .cd-page :is(.cd-stack--scen5, .cd-stack--scen4) td:first-child { grid-area: 1 / 1; }
   .cd-page :is(.cd-stack--scen5 td:nth-child(3), .cd-stack--scen4 td:nth-child(2)) { grid-area: 1 / 2; }
   .cd-page :is(.cd-stack--scen5 td:nth-child(4), .cd-stack--scen4 td:nth-child(3)) { grid-area: 1 / 3; text-align: right; }
+  /* 手机上没有表头，最后一行小字要说明是什么 */
+  .cd-page .cd-stack--scen5 td:nth-child(5) > span:not(:empty)::before { content: '看到这个就算：'; }
 
   /* 名目在上，内容在下 */
   .cd-page .cd-stack--pair tbody tr { grid-template-columns: minmax(0, 1fr); gap: 2px; }

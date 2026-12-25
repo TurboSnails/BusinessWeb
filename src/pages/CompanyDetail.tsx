@@ -25,6 +25,7 @@ import KeyMetricsTable from '../components/research/KeyMetricsTable'
 import SecurityUnit from '../components/research/SecurityUnit'
 import { lynchPeAsOfLabel } from '../components/research/LynchMetrics'
 import { isPausedScenarioChange, noteSourceLabel, pickScenarioTriple, oneSetLabel, researchSourceLabel, resolveHeaderScenarioBundle, resolvePageScenarios, sameModelSet, scenarioModelConflict } from '../components/research/scenarioPrices'
+import { plainDiscipline } from '../components/research/plainDiscipline'
 import { noteMethodLabel, noteOverrideFor } from '../data/noteOverrides'
 import { collectTocItems, CompanyDetailToc, type TocItem } from '../components/research/CompanyDetailToc'
 import { toneOf } from '../data/notionNotes'
@@ -120,7 +121,7 @@ export default function CompanyDetail(): JSX.Element {
   const reportDates = useReportDates(localDay())
   usePageSeo(company ? `${company.name}（${company.code}）研究笔记` : undefined, company ? `${company.name}（${company.code}）：${company.plainLead ?? company.headline}`.slice(0, 160) : undefined)
 
-  // 主题研究库对同一家的评级：与公司库倾向相反时在「信号分歧」里标出，以公司库为准
+  // 主题研究库对同一家的评级：与公司库倾向相反时在「说法不一样」里标出，以公司库为准
   const themeRating = useThemeResearchRating(company)
   const mainRef = useRef<HTMLDivElement>(null)
   const [tocItems, setTocItems] = useState<TocItem[]>([])
@@ -277,14 +278,14 @@ export default function CompanyDetail(): JSX.Element {
     ['多便宜才考虑', '旧估价已经停用，等按最新财报重新算'],
     ['什么时候再看', '按最新财报重新算完以后'],
     ['什么时候卖', undefined],
-    ['什么情况说明看错了', dz?.invalid || company.risk.find(t => /证伪|失效|跌破|连续|低于|恶化/.test(t)) || company.risk[0]],
+    ['什么情况说明看错了', plainDiscipline('invalid', dz?.invalid) || company.risk.find(t => /证伪|失效|跌破|连续|低于|恶化/.test(t)) || company.risk[0]],
     ['放多少钱', undefined],
   ] : [
-    ['多便宜才考虑', dz?.zone || pick(/买入区|买入观察|观察买入|买入区间|首次关注|重仓区|核心买入/)],
-    ['什么时候再看', dz?.add || pick(/确认加仓|加仓|突破|确认.{0,6}(后|才)/)],
-    ['什么时候卖', dz?.trim || pick(/减仓|止盈|兑现|卖出区|首减/)],
-    ['什么情况说明看错了', dz?.invalid || company.risk.find(t => /证伪|失效|跌破|连续|低于|恶化/.test(t)) || company.risk[0]],
-    ['放多少钱', dz?.position || pick(/仓位|建议仓位|不超过|上限/)],
+    ['多便宜才考虑', plainDiscipline('zone', dz?.zone) || pick(/买入区|买入观察|观察买入|买入区间|首次关注|重仓区|核心买入/)],
+    ['什么时候再看', plainDiscipline('add', dz?.add) || pick(/确认加仓|加仓|突破|确认.{0,6}(后|才)/)],
+    ['什么时候卖', plainDiscipline('trim', dz?.trim) || pick(/减仓|止盈|兑现|卖出区|首减/)],
+    ['什么情况说明看错了', plainDiscipline('invalid', dz?.invalid) || company.risk.find(t => /证伪|失效|跌破|连续|低于|恶化/.test(t)) || company.risk[0]],
+    ['放多少钱', plainDiscipline('position', dz?.position) || pick(/仓位|建议仓位|不超过|上限/)],
   ]
   // 缺项时按研究标准补默认条款，并明确标注（不冒充公司专属结论）
   // 用 pageScen（已剥离暂停存档），避免把「待重估」极端乐观价写进默认减仓条款
@@ -334,7 +335,7 @@ export default function CompanyDetail(): JSX.Element {
     <span className="rn-pending">待补充{label}（可在 Notion 原页查看）</span>
   )
 
-  // 头部可能用综合估值，信号表 / K 线 / 研究价位刻度用原研究情景：两套方向相反时进「信号分歧」（专题笔记覆盖时两处同一套，不会触发）
+  // 头部可能用综合估值，信号表 / K 线 / 研究价位刻度用原研究情景：两套方向相反时进「说法不一样」（专题笔记覆盖时两处同一套，不会触发）
   const headerBundle = resolveHeaderScenarioBundle({
     valuation: company.valuation,
     marketRefresh: company.marketRefresh,
@@ -353,7 +354,7 @@ export default function CompanyDetail(): JSX.Element {
     researchPrice: price,
     researchLabel: pageScen.label,
   })
-  // 估值对账（TODO 4.1）：研究三情景 / 自动 DCF / 本人 DCF / 工作台 / 综合草稿，方向相反时进「信号分歧」
+  // 估值对账（TODO 4.1）：研究三情景 / 自动 DCF / 本人 DCF / 工作台 / 综合草稿，方向相反时进「说法不一样」
   const today = localDay()
   const autoDcf = autoDcfOf(company.market, company.code, tools)
   const progress = toolProgress(company.market, company.code, tools)
@@ -390,7 +391,7 @@ export default function CompanyDetail(): JSX.Element {
 
   // 公司库评级早于财报时，与主题研究库的倾向不同只作披露，不算分歧
   const themeConflict = ratingConflict(rating, themeRating)?.message
-  const signalDisclosures = [pageScen.originalLine, outdated.rating && themeConflict && `${themeConflict}；公司库评级早于最近财报，不计入信号分歧`].filter((x): x is string => !!x)
+  const signalDisclosures = [pageScen.originalLine, outdated.rating && themeConflict && `${themeConflict}；公司库评级早于最近财报，不算说法不一样`].filter((x): x is string => !!x)
 
   const extraConflicts = [modelConflict, reconcileConflict, outdated.rating ? undefined : themeConflict].filter((x): x is string => !!x)
   const conflictCount = signals.conflicts.length + extraConflicts.length
@@ -459,7 +460,9 @@ export default function CompanyDetail(): JSX.Element {
   // 旧情景已停用时，结论里的赔率与价位也是旧的，要当面写明
   const headlineTag = oldTag ?? (paused ? `旧情景已停用，文中赔率与价位待重估${researchDate ? ` · ${researchDate.date}` : ''}` : undefined)
   const bulls = [company.bullBear?.bull, ...(company.pros ?? [])].filter((t, i, all): t is string => !!brief(t) && all.indexOf(t) === i).slice(0, 3)
-  const bears = [company.bullBear?.bear, company.cons?.[0], discipline[3][1], ...company.risk].filter((t, i, all): t is string => !!brief(t) && all.indexOf(t) === i).slice(0, 3)
+  // 「推翻条件」是假设，不加前缀会被读成已经发生
+  const wrongIf = brief(discipline[3][1]) && `要是出现这个，就说明看错了：${discipline[3][1]}`
+  const bears = [company.bullBear?.bear, company.cons?.[0], wrongIf, ...company.risk].filter((t, i, all): t is string => !!brief(t) && all.indexOf(t) === i).slice(0, 3)
   const triple = pickScenarioTriple(pageScen.scenarios, null, quoteCurrency || company.marketRefresh?.currency)
   const tripleText = [['悲观', triple.bear], ['基准', triple.base], ['乐观', triple.bull]]
     .map(([n, e]) => e && typeof e !== 'string' && e.parsed.kind !== 'none' ? `${n} ${e.display}` : '').filter(Boolean).join(' / ')
@@ -475,7 +478,8 @@ export default function CompanyDetail(): JSX.Element {
   const leadLimit = undated && lead?.key === 'valuation' ? '没有兑现日，不和现价比' : unread ? '财报日期没读到，只作参考' : lead?.gap
   const rolesLine = lead ? `${ROLE_LABEL[lead.role]}：${lead.label.split(' · ')[0]}${lead.base ? `，基准 ${lead.base}` : ''}${leadLimit ? `，${leadLimit}` : ''}` : '没有可用的估值；行情、研究与核验日期'
   const v = company.valuation
-  const valuationLine = !v ? '尚未加载综合估值记录' : v.value
+  const sameSet = oneSet && pageScen.source === 'research'
+  const valuationLine = !v ? '尚未加载综合估值记录' : sameSet && v.value ? '就是上面好、中、坏三档，点开看用的数和来源' : v.value
     ? `${v.value.primaryMethod}，低 / 基准 / 高 ${[v.value.low, v.value.base, v.value.high].map(n => n.toLocaleString('en-US', { maximumFractionDigits: 2 })).join(' / ')} ${v.currency}${reliability && !reliability.ok ? '，待核' : researchOutdated ? '，假设来自财报前' : ''}${v.value.kind === 'undated' ? '，没有兑现日' : ''}`
     : `${STATUS_LABEL[v.status]}，暂不给数值估值`
   const dcfLine = dcfSummary?.price != null
@@ -501,8 +505,8 @@ export default function CompanyDetail(): JSX.Element {
 
   const outlook = (
     <>
-      {company.certainty && <p className="rf-sub"><strong>确定性：</strong>{company.certainty}</p>}
-      {company.duration && <p className="rf-sub"><strong>增长可持续期限：</strong>{company.duration}</p>}
+      {company.certainty && <p className="rf-sub"><strong>有多大把握：</strong>{company.certainty}</p>}
+      {company.duration && <p className="rf-sub"><strong>能管多久：</strong>{company.duration}</p>}
     </>
   )
 
@@ -527,7 +531,7 @@ export default function CompanyDetail(): JSX.Element {
         )}
         {!company.plainLead && outlook}
         <details className="cd-more">
-          <summary className="summary-plain">{company.ratioNote ? '盈亏比说明与研究完整度' : '研究完整度'} {done}/{completeness.length}<ChevronRight className="rf-chevron" size={14} aria-hidden="true" /></summary>
+          <summary className="summary-plain">{company.ratioNote ? '空间怎么比、研究做全了没有' : '研究做全了没有'} {done}/{completeness.length}<ChevronRight className="rf-chevron" size={14} aria-hidden="true" /></summary>
           {company.ratioNote && <p className="rf-sub"><strong>盈亏比：</strong>{displayMissing(company.ratioNote)}</p>}
           <div className="rn-badges" aria-label={`最终返回标准完整度 ${done}/${completeness.length}`}>
             <span className="rn-inline-label">最终返回标准完整度 {done}/{completeness.length}</span>
@@ -577,8 +581,8 @@ export default function CompanyDetail(): JSX.Element {
               {points('要担心的', bears, <ShieldCheck className="rf-icon" aria-hidden="true" />)}
             </div>
           )}
-          <CompanyFold title="决策信号汇总" icon={Gauge} defaultOpen={conflictCount > 0} summary={conflictCount ? `有 ${conflictCount} 处信号分歧` : brief(signals.notes[0]) ?? '各信号的结论、依据与方向'}>
-            <div id="cd-signals" data-cd-title="决策信号汇总">
+          <CompanyFold title="几种算法比一比" icon={Gauge} summary={conflictCount ? `有 ${conflictCount} 处说法不一样` : brief(signals.notes[0]) ?? '每种算法的结果和来历'}>
+            <div id="cd-signals" data-cd-title="几种算法比一比">
               <SignalSummary summary={signals} sources={{ rating: `评级依据：${note?.rating ? noteSourceLabel(note) : researchLabel}${outdated.rating ? ` · ${STALE_LABEL}` : ''}`, scenario: `${pageScen.label}${outdated.scenario ? ` · ${STALE_LABEL}` : ''}` }} disclosures={signalDisclosures} extraConflicts={extraConflicts} stage={researchStage(company)} own={ownStage(!!lastDecision, !!(progress.dcf || progress.valuation))} />
             </div>
           </CompanyFold>
@@ -588,10 +592,10 @@ export default function CompanyDetail(): JSX.Element {
               {company.evidenceReview ? <>
                 <p className="rn-text"><strong>{company.evidenceReview.question}</strong></p>
                 <p className="rn-text">{company.evidenceReview.finding}</p>
-                <p className="rn-text"><strong>复算过程　</strong>{company.evidenceReview.reconciliation}</p>
-                <p className="rn-text"><strong>压力测试　</strong>{company.evidenceReview.stress}</p>
-                <p className="rn-text"><strong>支持改善　</strong>{company.evidenceReview.up}</p>
-                <p className="rn-text"><strong>主要反证　</strong>{company.evidenceReview.down}</p>
+                <p className="rn-text"><strong>重新加一遍　</strong>{company.evidenceReview.reconciliation}</p>
+                <p className="rn-text"><strong>往坏里想　</strong>{company.evidenceReview.stress}</p>
+                <p className="rn-text"><strong>什么会让人改看好　</strong>{company.evidenceReview.up}</p>
+                <p className="rn-text"><strong>什么说明看错了　</strong>{company.evidenceReview.down}</p>
               </> : <p className="rn-text">{firstCoverage
                 ? '本次深度研究核对了公司披露、股本和现金流。报告列出每股测算、三种情景、主要反证和原件位置。预测与估值仍待后续财报验证。'
                 : (company.market === 'hk' || company.market === 'adr') && company.researchReport ? '已逐家核读公司业绩原件并补充新行情，报告列明来源、旧结论修正及待补证据。部分公司有数值敏感性草案；两种独立估值、现金与股本桥接仍待补，旧评级和价位不作为当前结论。' : company.researchReport ? '已按公司核对财报与现金流，完整报告列明来源、旧结论调整及待补证据。估值假设尚未认证；林奇分类仍为此前的程序化筛选结果。' : '本轮已补充公司公告；证据分为公告原件、公告转载及待核实；旧情景价值的认证状态以本轮结论为准。“上轮”指标保留历史口径，林奇分类仍为此前的程序化筛选结果。'}</p>}
@@ -651,17 +655,17 @@ export default function CompanyDetail(): JSX.Element {
             {company.industry && <p className="rn-footnote">行业趋势含研究者判断，需随最新数据更新。</p>}
           </Card>
           </CompanyFold>
-          {!lynchHidden && <CompanyFold title="林奇分类" icon={Layers} summary={lynchLine}>{(() => {
+          {!lynchHidden && <CompanyFold title="公司类型" icon={Layers} summary={lynchLine}>{(() => {
             const ly = lynchInfo
             if (!ly) {
               const detail = lynchStatus === 'loading' ? '分类数据加载中…'
                 : lynchStatus === 'failed' ? '分类数据加载失败，请稍后刷新重试。'
-                : '该公司未覆盖林奇分类。'
-              return <Card id="cd-lynch" title="林奇分类"><p className="rn-text" role="status">{detail}</p></Card>
+                : '这家还没有分类。'
+              return <Card id="cd-lynch" title="公司类型"><p className="rn-text" role="status">{detail}</p></Card>
             }
             const peDay = lynchPeAsOfLabel(ly.peAsOf)
             return (
-              <Card id="cd-lynch" title={<>林奇分类：{ly.t}（同类关注度 {ly.r}）{ly.m ? ` · ${ly.m.l}` : ''}</>}>
+              <Card id="cd-lynch" title={<>公司类型：{ly.t}（同类里关注度 {ly.r}）{ly.m ? ` · ${ly.m.l}` : ''}</>}>
                 <p className="rn-text">{displayMissing([...ly.w, ly.v].filter(Boolean).join('；'))}</p>
                 <p className="rn-footnote rn-footnote--top">
                   {ly.pe ? `PE ${ly.pe}×` : 'PE 不适用'}{peDay ? `（${peDay}）` : ''}{ly.g !== null && ly.g !== undefined ? ` · 利润近一年 ${ly.g > 0 ? '+' : ''}${ly.g}%` : ''}{ly.c !== null && ly.c !== undefined ? `（两年年化 ${ly.c > 0 ? '+' : ''}${ly.c}%）` : ''}{ly.peg ? ` · PEG ${ly.peg}` : ''}{ly.ph ? ` · 周期位置：${ly.ph}` : ''}{ly.dy !== null && ly.dy !== undefined ? ` · 股息率 ${ly.dy}%` : ''}
@@ -773,13 +777,13 @@ export default function CompanyDetail(): JSX.Element {
           </Card>
           </CompanyFold>
           {valuationReconcile.sources.length > 0 && (
-            <CompanyFold title="几种算法对不对得上" icon={ListChecks} defaultOpen={!!reconcileConflict} summary={brief(GRADE_LABEL[valuationReconcile.grade], `${valuationReconcile.sources.length} 个来源，${valuationReconcile.sources.filter(x => x.weight > 0).length} 个计权`)}>
+            <CompanyFold title="几种算法对不对得上" icon={ListChecks} defaultOpen={!!reconcileConflict} summary={brief(GRADE_LABEL[valuationReconcile.grade], valuationReconcile.sources.length > 1 ? `一共 ${valuationReconcile.sources.length} 种，${valuationReconcile.sources.filter(x => x.weight > 0).length} 种能用` : undefined)}>
               <ReconcileCard rec={valuationReconcile} />
             </CompanyFold>
           )}
 
-          <CompanyFold title={`综合估值 · ${v ? STATUS_LABEL[v.status] : '等待数据'}`} icon={Landmark} summary={valuationLine}>
-            <CompanyValuationDetail company={company} note={note} oneSet={oneSet && pageScen.source === 'research'} />
+          <CompanyFold title={sameSet ? '这套估价怎么算的' : `综合估值 · ${v ? STATUS_LABEL[v.status] : '等待数据'}`} icon={Landmark} summary={valuationLine}>
+            <CompanyValuationDetail company={company} note={note} oneSet={sameSet} />
           </CompanyFold>
           <CompanyFold title="自己按现金流算一算" icon={Calculator} summary={dcfLine}>
           <div id="cd-quick-dcf" data-cd-title="快速 DCF（简版）">

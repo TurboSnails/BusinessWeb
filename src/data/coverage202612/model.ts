@@ -47,6 +47,12 @@ export function priceStudy({ key, model }: Study) {
   return { currency, values, fx, fxNote, unit } as const
 }
 
+/** 币种的中文单位；页面上不写 CNY、USD */
+export const MONEY_UNIT: Record<string, string> = { CNY: '元', USD: '美元', HKD: '港元' }
+/** 「每股盈利 0.78 元 × 17.5 倍市盈率」 */
+export const caseText = (unit: string, c: { driver: number; multiple: number }, model: { currency: string; method: string }): string =>
+  `${unit} ${c.driver} ${MONEY_UNIT[model.currency] ?? model.currency} × ${c.multiple} 倍${model.method === 'PS' ? '市销率' : '市盈率'}`
+
 export function applyCoverage(company: Company, study?: Study): Company {
   // 只接管该证券的名单占位行。后续写入的实质研究优先，不覆盖别的市场或人工模型。
   if (!study || study.report || study.key !== `${company.market}:${company.code}` || company.thesis.length !== 1 ||
@@ -55,7 +61,7 @@ export function applyCoverage(company: Company, study?: Study): Company {
   const { currency, values, fxNote, unit } = priceStudy(study)
   const scenarios: CompanyScenario[] = model.cases.map((c, i) => ({
     name: names[i], assumption: c.assumption, trigger: c.trigger,
-    multiple: `${unit} ${c.driver} ${model.currency} × ${c.multiple} 倍 ${model.method}`,
+    multiple: caseText(unit, c, model),
     price: { status: 'ok', value: values[i], currency, note: '估值初稿' }, change: '等待同币种报价',
   }))
   const threshold = ((values[1] + 2 * values[0]) / 3).toFixed(2)
@@ -67,7 +73,7 @@ export function applyCoverage(company: Company, study?: Study): Company {
     thesisSource: { title: source.title, url: source.url },
     metrics: [...metrics, ['预测依据', model.bridge], ['股本及货币', model.unit + '。' + fxNote],
       ['估值方法', model.rationale], ...company.metrics.filter(([k]) => /^(成分|板块)来源$/.test(k))],
-    discipline: { ...discipline, zone: `按（基准价 + 2 × 悲观价）÷ 3，未折现的 2∶1 研究门槛约为 ${currency} ${threshold}。仅在悲观价与基准价之间比较，另须验证经营条件。低于悲观价时应重做压力测试。` },
+    discipline: { ...discipline, zone: `按（基准价 + 2 × 悲观价）÷ 3，未折现的 2∶1 研究门槛约为 ${threshold} ${MONEY_UNIT[currency] ?? currency}。仅在悲观价与基准价之间比较，另须验证经营条件。低于悲观价时应重做压力测试。` },
     pitfalls: [...pitfalls, '情景价对应 2027 年底，未计股息、税费和交易成本。倍数和盈利预测属于研究假设，未分配情景概率。悲观情景仍可能高估实际回收价值。'],
     ratioNote: '等待同币种行情，再用悲观价和基准价计算价差比。',
   }

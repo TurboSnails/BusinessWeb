@@ -64,12 +64,12 @@ describe('CompanyDetailToc', () => {
     const root = document.createElement('div')
     root.innerHTML = `
       <section id="company-chart" class="ui-card"><h2 class="ui-card__title">价格走势与情景价位</h2></section>
-      <div id="cd-signals" data-cd-title="决策信号汇总"><div class="ui-card"><h2>决策信号汇总</h2></div></div>
+      <div id="cd-signals" data-cd-title="几种算法比一比"><div class="ui-card"><h2>几种算法比一比</h2></div></div>
       <div class="ui-card" id="cd-profile"><div class="ui-card__head"><h2 class="ui-card__title">公司简介与业务分布</h2></div></div>
     `
     expect(collectTocItems(root).map(i => i.label)).toEqual([
       '价格走势与情景价位',
-      '决策信号汇总',
+      '几种算法比一比',
       '公司简介与业务分布',
     ])
   })

@@ -451,7 +451,7 @@ export function scenarioModelConflict(input: {
     parts.push(`${vText}；${rText}`)
   }
   if (!parts.length) return undefined
-  return `两套情景相对现价方向不同——${parts.join('。')}。两套模型日期与方法不同，数值不合并；先核对假设与数据时点，再决定是否行动。`
+  return `两套估价说法相反——${parts.join('。')}。两套算的日期和方法不同，不能混在一起；先弄清为什么不一样，再决定要不要动。`
 }
 
 /** 公司页下方（决策信号汇总「三情景」、K 线图例与研究价位刻度、估值对账、三情景估值表）共用的一套情景价 */

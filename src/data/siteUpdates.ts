@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'ucond-refresh-2026-12-25',
+    date: '2026-12-25',
+    title: '又重看了十九家美国公司，都不够便宜；公司页的说明也换成了大白话',
+    description: '这十九家以前写着「条件关注」，多数价格是程序自动估的。按最新财报重看，都先不买。信用卡公司 SYF、化肥 CF、石油 APA 正赚着好年景的钱；加特纳、高知特、GoDaddy 怕被 AI 抢生意；达美、美联航要等油价回落；Caris 去掉补记的旧收入就不赚钱。离得最近的是高知特，要跌到约 48 美元，现在 60.64。公司页里「几种算法比一比」不再用术语，长的计算说明默认收起。',
+    href: '/research-notes/us/CTSH',
+  },
+  {
     id: 'plain-refresh-2026-12-25',
     date: '2026-12-25',
     title: '旧估价说「可以留意」的二十六家 A 股和港股重看完了：没有一家够便宜；ST联光不要碰',

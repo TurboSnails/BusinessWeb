@@ -108,7 +108,7 @@ describe('情景价位卡按专题笔记', () => {
   })
 })
 
-describe('决策信号汇总：研究评级', () => {
+describe('几种算法比一比：本站的看法', () => {
   it('ONC：结论显示笔记评级「高质量不追价」，依据写明观察档与不追价，方向中性', () => {
     const s = companySignals({ rating: '高质量不追价', ratingNote: '专题笔记 2026-12-06', today: '2026-12-06' }).signals[0]
     expect(s.verdict).toBe('高质量不追价')

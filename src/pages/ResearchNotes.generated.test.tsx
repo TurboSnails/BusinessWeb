@@ -197,7 +197,7 @@ describe('林奇分组、港股、导出', () => {
 
   it('详情页渲染林奇分类卡与护城河证据', async () => {
     renderAt('/research-notes/us/DUK')
-    await waitFor(() => expect(document.querySelector('#cd-lynch')?.textContent).toMatch(/林奇分类：/), { timeout: 8000 })
+    await waitFor(() => expect(document.querySelector('#cd-lynch')?.textContent).toMatch(/公司类型：/), { timeout: 8000 })
     expect(screen.getAllByText('定价权').length).toBeGreaterThan(0)
   })
 
@@ -233,7 +233,7 @@ describe('林奇分组、港股、导出', () => {
     // 完整来源：本轮报告定位到台积电一节，上一轮原件复核报告仍可打开
     expect(screen.getByRole('link', { name: '查看本轮完整报告与一手来源' }).getAttribute('href')).toMatch(/holdings-refresh-[\d-]+\/index\.html#adr-TSM$/)
     expect(screen.getByRole('link', { name: '上一轮复核报告（存档）' }).getAttribute('href')).toContain('adr-2026-10-07/TSM.html')
-    expect(screen.queryByText(/林奇分类：/)).toBeNull()
+    expect(document.querySelector('#cd-lynch')).toBeNull()
   })
 
   it('港股手工研究页：建设银行详情页有三情景与买入区，且不再标程序化', async () => {

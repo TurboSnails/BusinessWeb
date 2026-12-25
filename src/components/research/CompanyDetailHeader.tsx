@@ -478,7 +478,7 @@ export function CompanyValuationBasis(props: CompanyDetailHeaderProps): JSX.Elem
   const { note, metaDates, freshness, freshnessNotice, valuationRoles = [] } = props
   const { bundle, oneSet, researchLabel, twoSets, timing, noteEmpty } = headerModel(props)
   const other = twoSets && (
-    <p className="cd-meta-line cd-scenarios__other" data-research-source={researchLabel}>下方决策信号汇总、K 线图例与研究价位刻度用{researchLabel}，数值与本卡不同，两套各自保留。</p>
+    <p className="cd-meta-line cd-scenarios__other" data-research-source={researchLabel}>下方「几种算法比一比」、K 线图例与研究价位刻度用{researchLabel}，数值与本卡不同，两套各自保留。</p>
   )
   return (
     <section id="cd-valuation-roles" className="cd-basis" data-cd-title="几套估值怎么看" aria-label="估值依据与日期">

@@ -64,10 +64,10 @@ export function valuationRoles(input: {
   const head = { label: bundle.sourceLabel, base: bundleBase && bundle.triple.base?.display, gap: gapText(pointOf(bundleBase), bundle.price), value: pointOf(bundleBase) }
   if (bundle.source === 'note') {
     out.push({ key: 'note', role: freshness.kind === 'stale' ? 'expired' : 'adopted', ...head,
-      note: !bundleBase ? '只给评级，不给情景价' : freshness.kind === 'stale' ? '笔记早于最近财报，只作参考，不计入信号方向' : '页首、决策信号和 K 线都用这套' })
+      note: !bundleBase ? '只给评级，不给情景价' : freshness.kind === 'stale' ? '笔记早于最近财报，只作参考，不算数' : '页首、上面的比较和 K 线都用这套' })
   } else if (bundle.source === 'valuation') {
     out.push({ key: 'valuation', role: heroIsResearch ? 'reference' : researchOutdated ? 'check' : 'adopted', ...head,
-      ...(bundle.oneSet ? { oneSet: true, note: `页首、决策信号和 K 线都用这套；${valuationNote(valuation, researchOutdated)}`.replace('；页首情景卡用这套', '') } : { note: valuationNote(valuation, researchOutdated) }) })
+      ...(bundle.oneSet ? { oneSet: true, note: `页首、上面的比较和 K 线都用这套；${valuationNote(valuation, researchOutdated)}`.replace('；页首情景卡用这套', '') } : { note: valuationNote(valuation, researchOutdated) }) })
   } else if (bundle.source === 'valuation-unreliable') {
     out.push({ key: 'valuation', role: 'pending', ...head, note: (bundle.unreliableReasons ?? []).map(r => r.short).join('；') || '估值输入待核' })
   }
@@ -79,7 +79,7 @@ export function valuationRoles(input: {
     out[heroIsResearch ? 'unshift' : 'push']({
       key: 'research', role: researchOutdated ? 'expired' : only ? 'adopted' : 'reference',
       label: page.label, base: research.display, gap: gapText(researchValue, price), value: researchValue,
-      note: researchOutdated ? '没有纳入最近财报；只作参考，不计入信号方向' : `${only ? '页首、' : ''}决策信号和 K 线按它计算`,
+      note: researchOutdated ? '没有纳入最近财报；只作参考，不算数' : `${only ? '页首、' : ''}上面的比较和 K 线按它算`,
     })
   }
 
@@ -89,7 +89,7 @@ export function valuationRoles(input: {
     out.push({
       key: 'dcf', role: mine ? 'own' : excluded ? 'excluded' : 'reference', label: mine ? '本人 DCF' : '自动 DCF',
       base: formatMoneyAmount(dcf.price, dcf.currency), gap: gapText(dcf.price, dcf.current), value: !currency || dcf.currency === currency ? dcf.price : undefined,
-      note: mine ? `你保存的结果${dcf.savedAt ? `（${dcf.savedAt.slice(0, 10)}）` : ''}` : excluded ? `${excluded.short}，不计入决策信号` : '只按过去的现金流外推，计入决策信号',
+      note: mine ? `你保存的结果${dcf.savedAt ? `（${dcf.savedAt.slice(0, 10)}）` : ''}` : excluded ? `${excluded.short}，不算数` : '只按过去的现金流往后推',
     })
   }
   return out

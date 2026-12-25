@@ -20,7 +20,7 @@ describe('reconcileValuations', () => {
     expect(rec.summary).toContain('高于现价')
     expect(rec.summary).toContain('低于现价')
     expect(rec.summary).toContain('方向相反')
-    expect(GRADE_LABEL.conflict).toBe('估值方向相反')
+    expect(GRADE_LABEL.conflict).toBe('有的说贵、有的说便宜')
   })
 
   it('同侧且离散度 ≤ 1.3 → consistent，给加权合成；同族只计权优先来源', () => {
