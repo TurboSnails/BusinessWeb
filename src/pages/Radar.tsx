@@ -334,7 +334,7 @@ export default function Radar(): JSX.Element {
   return (
     <Page className="radar-page">
       <PageTitle>机会雷达</PageTitle>
-      <div className="hold-height radar-fresh" style={hold(63, 40)}><PageDataFreshness datasets={[
+      <div className="hold-height radar-fresh" style={hold(40, 40)}><PageDataFreshness datasets={[
         { label: '股价', freshness: fresh.lib.freshness, error: fresh.lib.error },
         { label: '市盈率', freshness: fresh.lynch.freshness, error: fresh.lynch.error },
       ]} /></div>
