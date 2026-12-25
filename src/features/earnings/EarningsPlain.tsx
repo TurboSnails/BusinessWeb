@@ -16,10 +16,10 @@ function firstOf(events: EarningsItem[]): string | null {
   const first = sorted[0]
   if (!first) return null
   const sameDay = sorted.filter(e => e.date === first.date)
-  const names = [...new Set(sameDay.map(e => e.name))]
+  const names = [...new Set(sameDay.map(e => e.name.replace(/-[A-Z]$/, '')))] // 「星座品牌-A」这种股份类别尾巴不念出来，也免得拆成两行
   const namesText = names.join('、')
   const shown = names.length > 3 || (names.length > 1 && namesText.length > 22) ? `${names[0]}等 ${names.length} 家` : namesText
-  return `${shown}。${sameDay.every(e => e.confirmed) ? '' : '日期待确认。预计 '}${dayCn(first.date)}公布`
+  return `${shown}，${sameDay.every(e => e.confirmed) ? '' : '日期待确认，预计 '}${dayCn(first.date)}公布`
 }
 
 /** 结论：这周还有没有财报要发，不受下面筛选影响。周末看的是下一周 */

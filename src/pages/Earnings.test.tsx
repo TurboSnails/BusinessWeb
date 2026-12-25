@@ -72,7 +72,7 @@ describe('财报日历页', () => {
     ] })))
     renderPage()
     const line = await screen.findByText(/最近的一批是/)
-    expect(screen.getByTestId('earnings-plain').textContent).toContain('接下来是甲公司、乙公司。日期待确认。预计 12 月 8 日公布。')
+    expect(screen.getByTestId('earnings-plain').textContent).toContain('接下来是甲公司、乙公司，日期待确认，预计 12 月 8 日公布。')
     expect(line.textContent).toBe('最近的一批是 12/8（周二）：甲公司、乙公司。')
     expect(screen.queryByRole('region', { name: '本周最受关注' })).toBeNull()
   })
@@ -204,7 +204,7 @@ describe('财报日历结论卡', () => {
   it('这周有要发的：家数和最早一家；不受下面筛选影响', async () => {
     vi.stubGlobal('fetch', okFetch(calendar()))
     renderPage()
-    expect((await card()).textContent).toMatch(/本周有 \d+ 家要发财报。最早的是英伟达。11 月 \d+ 日公布/)
+    expect((await card()).textContent).toMatch(/本周有 \d+ 家要发财报。最早的是英伟达，11 月 \d+ 日公布/)
     const before = (await card()).textContent
     fireEvent.change(screen.getByRole('searchbox', { name: '搜索公司名称或代码' }), { target: { value: 'zzz' } })
     expect((await card()).textContent).toBe(before)
@@ -217,8 +217,8 @@ describe('财报日历结论卡', () => {
     vi.stubGlobal('fetch', okFetch(calendar({ items: [item({ code: 'AAA', name: '甲公司', date: '2026-12-08' }),
       item({ code: holding.code, name: holding.name, date: '2026-12-09' })] })))
     renderPage()
-    expect((await card()).textContent).toContain('本站收录的公司中，本周已没有待公布的财报。接下来是甲公司。12 月 8 日公布。')
-    expect((await card()).textContent).toContain(`本站模拟持仓中，最早公布的是${holding.name}。12 月 9 日公布`)
+    expect((await card()).textContent).toContain('本站收录的公司中，本周已没有待公布的财报。接下来是甲公司，12 月 8 日公布。')
+    expect((await card()).textContent).toContain(`本站模拟持仓中，最早公布的是${holding.name}，12 月 9 日公布`)
   })
 
   it('没有任何日程：不编日期；读不到便宜价时不显示那一行', async () => {
