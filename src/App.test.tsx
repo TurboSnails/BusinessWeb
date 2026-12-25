@@ -23,17 +23,19 @@ describe('App 路由拆分', () => {
       'TradingPhilosophy', 'SectorRotation', 'InvestmentPlan2026', 'Pulse', 'Monitor',
       'ResearchNotes', 'CompanyDetail', 'Valuation', 'FirstBook', 'LimitUpAnalysis',
       'InvestmentStrategy', 'GridCalculator', 'IndustryLandscape',
-      'InvestHub', 'AiStudio', 'LifeLab',
+      'InvestHub', 'AiStudio', 'LifeLab', 'Home',
     ]) {
-      expect(appSource, page).toMatch(new RegExp(`const ${page} = lazy\\(\\(\\) => import\\('\\./pages/${page}'\\)\\)`))
+      // 同一个 lazy 里可以先开始取数据、取图；它后面第一个 import 必须是这一页
+      const start = appSource.indexOf(`const ${page} = lazy(() => `)
+      expect(start, page).toBeGreaterThan(-1)
+      expect(appSource.slice(start).match(/import\('([^']+)'\)/)?.[1]).toBe(`./pages/${page}`)
       expect(appSource, page).not.toMatch(new RegExp(`^import ${page} from`, 'm'))
     }
   })
 
-  it('首页与 404 保持同步加载，避免首屏闪烁', () => {
-    for (const page of ['Home', 'NotFound']) {
-      expect(appSource, page).toMatch(new RegExp(`^import ${page} from`, 'm'))
-    }
+  it('404 保持同步加载；首页单独成包（别的页面不用等它），进首页时页面和配图同时取', () => {
+    expect(appSource).toMatch(/^import NotFound from/m)
+    expect(appSource).toMatch(/const Home = lazy\(\(\) => \{\s*preloadHomeArtwork\(\)\s*return import\('\.\/pages\/Home'\)/)
   })
 
   it.each([
