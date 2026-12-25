@@ -3,7 +3,8 @@ import { cheapUsRows } from './priorityCheapUsRows.ts'
 import { cheapCnRows } from './priorityCheapCnRows.ts'
 import { leftUsRows } from './priorityLeftUsRows.ts'
 import { nextRows } from './priorityNextRows.ts'
+import { nearRows } from './priorityNearRows.ts'
 import type { HoldingStudy } from './holdings'
 
-/** 电脑粗算看着离便宜价 10% 以内的美国公司三十六家（priorityCheapUsA.ts 到 priorityCheapUsF.ts），A 股公司二十七家（priorityCheapCnG.ts 起）；还写着「条件关注」的最后十家美国公司（priorityLeftUsK.ts、priorityLeftUsL.ts）；粗算看着不远的另外十四家和建滔两家、华虹两地（priorityNextM.ts 到 priorityNextQ.ts） */
-export const laterRows: readonly HoldingStudy[] = [...cheapUsRows, ...cheapCnRows, ...leftUsRows, ...nextRows]
+/** 电脑粗算看着离便宜价 10% 以内的美国公司三十六家（priorityCheapUsA.ts 到 priorityCheapUsF.ts），A 股公司二十七家（priorityCheapCnG.ts 起）；还写着「条件关注」的最后十家美国公司（priorityLeftUsK.ts、priorityLeftUsL.ts）；粗算看着不远的另外十四家和建滔两家、华虹两地（priorityNextM.ts 到 priorityNextQ.ts）；粗算看着只差一两成的十九家（priorityNearR.ts 到 priorityNearV.ts） */
+export const laterRows: readonly HoldingStudy[] = [...cheapUsRows, ...cheapCnRows, ...leftUsRows, ...nextRows, ...nearRows]

@@ -194,6 +194,19 @@ function CardMetrics({ r, muted }: { r: RadarRow; muted: boolean }): JSX.Element
   )
 }
 
+/** 按最新财报看过、还不便宜的：只摆看过以后的便宜价。电脑粗算的「空间」正好相反，收进下面的折叠里 */
+function ReviewedMetrics({ g }: { g: ReviewedGate }): JSX.Element | null {
+  if (g.price === undefined || g.gap === undefined) return null
+  const avoid = /^(回避|等待证据)/.test(g.rating) || g.gap <= 0
+  return (
+    <dl className="radar-card__metrics">
+      <Metric k="现价">{money(g.price, g.currency ?? '')}</Metric>
+      {!avoid && <Metric k="便宜价">{money(g.gate, g.currency ?? '')}</Metric>}
+      {!avoid && <Metric k="还要再跌">{Math.max(1, Math.round(g.gap * 100))}%</Metric>}
+    </dl>
+  )
+}
+
 function CheckLine({ c }: { c: Check }): JSX.Element {
   const mark = c.pass === true ? '✓' : c.pass === false ? '✗' : '?'
   const pts = c.points ? `（${c.points > 0 ? '+' : ''}${c.points}）` : ''
@@ -212,6 +225,9 @@ function LaneCards({ lane, rows, inPool, toggle, reviewOf, first }: { lane: Lane
         // 关键标记：计分项与加减分里实际起作用的（通过且有分值）；必要条件在榜上一定都通过，收进「全部检查」
         const flags = [...r.checks, ...r.overlay].filter(c => c.pass === true && c.points !== 0)
         const all = [...r.gates, ...r.checks, ...r.overlay]
+        const g = reviewOf(r)
+        const pricey = isPricey(g)
+        const chips = flags.length > 0 && <div className="radar-signals radar-card__flags">{flags.map(c => <CheckChip key={c.id} c={c} />)}</div>
         return (
           <li key={r.key} className="radar-card">
             <div className="radar-card__head">
@@ -225,11 +241,11 @@ function LaneCards({ lane, rows, inPool, toggle, reviewOf, first }: { lane: Lane
               {r.item.c} · {MARKET_NAME[r.item.m]} · {r.lynch.t} · {LANE[lane].title}{r.item.ind ? ` · ${r.item.ind}` : ''}
               <span className="radar-card__score">得分 <b>{r.score}</b></span>
             </p>
-            <NewerReview review={reviewOf(r)} after="" />
-            <CardMetrics r={r} muted={isPricey(reviewOf(r))} />
-            {flags.length > 0 && <div className="radar-signals radar-card__flags">{flags.map(c => <CheckChip key={c.id} c={c} />)}</div>}
+            <NewerReview review={g} after="" />
+            {pricey ? <ReviewedMetrics g={g!} /> : <><CardMetrics r={r} muted={false} />{chips}</>}
             <details className="radar-card__checks">
-              <summary>全部检查与依据（{all.length} 项）</summary>
+              <summary>{pricey ? '电脑当初为什么挑它' : '全部检查与依据'}（{all.length} 项）</summary>
+              {pricey && <><CardMetrics r={r} muted />{chips}</>}
               <ul>{all.map(c => <CheckLine key={c.id} c={c} />)}</ul>
               <p className="radar-muted"><Dates r={r} /></p>
             </details>

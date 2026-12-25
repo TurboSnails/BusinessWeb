@@ -390,7 +390,7 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
         <div className="rf-hero__body cd-hero__body">
           <div className="cd-hero__left">
             <div className="cd-hero__name">
-              <CompanyIcon market={market} code={code} large />
+              <CompanyIcon market={market} code={code} name={name} large />
               <div>
                 <h1 className="rf-title">{name}</h1>
                 <p className="rf-sub">{[code, MARKET_LABEL[market], sector, region, theme].filter(Boolean).join(' · ')}</p>

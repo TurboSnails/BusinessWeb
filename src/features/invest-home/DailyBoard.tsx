@@ -85,8 +85,9 @@ function Row({ to, title, note, dot, label }: { to: string; title: string; note:
   </Link></li>
 }
 
-/** 「添加关注公司」只是可选入口，不与要关注的事混在一起 */
-const badge = (task: Task) => task.tone === 'info' && task.to === '/candidates'
+/** 「添加关注公司」只是可选入口，不与要关注的事混在一起，也不算进件数 */
+const optional = (task: Task) => task.tone === 'info' && task.to === '/candidates'
+const badge = (task: Task) => optional(task)
   ? { dot: 'rf-dot', label: '可选' } : { dot: DOT[task.tone], label: TASK_LABEL[task.tone] }
 
 function CandidateRow({ items }: { items: CandidateItem[] }) {
@@ -105,12 +106,13 @@ export function DailyBoard({ tasks, checking, nextReview, rules, candidates, onR
   children?: ReactNode
 }) {
   const hero = dailyHero({ tasks, checking, nextReview, rules })
-  const count = hero.rest.length + (candidates.length ? 1 : 0)
+  const rows = hero.rest.length + (candidates.length ? 1 : 0)
+  const count = rows - hero.rest.filter(optional).length
   return <>
     <Hero hero={hero} rules={rules}/>
     <section className="rf-section rf-panel" aria-label="今日投资事项">
       <div className="rf-panel__bar"><h2>另外留意</h2><p className="rf-sub">{count > 0 && `${count} 件 · `}模拟组合与本机记录 · 本机金额不显示</p></div>
-      {count ? <ul>
+      {rows ? <ul>
         {hero.rest.map(task => <Row key={task.title} to={task.to} title={task.title} note={task.note} {...badge(task)}/>)}
         {candidates.length > 0 && <CandidateRow items={candidates}/>}
       </ul> : <p className="rf-row">没有其他事项。</p>}

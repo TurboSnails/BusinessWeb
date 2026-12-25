@@ -12,8 +12,14 @@ export function companyIconKey(market: string, code: string): string | null {
   return available.has(key) ? key : null
 }
 
-/** 公司图标：优先用公司官网的图标，没有或加载失败时显示浅灰底的代码。旁边已有公司名，读屏跳过。 */
-export function CompanyIcon({ market, code, label, large = false }: { market: string; code: string; label?: string; large?: boolean }): JSX.Element {
+/** 没有图标时用的两个字：中文名取开头两个字，「中国」打头的往后取，免得都一样；没有中文名返回 undefined */
+export function iconLabel(name: string | undefined): string | undefined {
+  const han = /^[\u4e00-\u9fff]{2,}/.exec((name ?? '').trim())?.[0]
+  return han?.replace(/^中国(?=..)/, '').slice(0, 2)
+}
+
+/** 公司图标：优先用公司官网的图标，没有或加载失败时显示公司名的两个字，没有中文名才显示代码。旁边已有公司名，读屏跳过。 */
+export function CompanyIcon({ market, code, name, label = iconLabel(name), large = false }: { market: string; code: string; name?: string; label?: string; large?: boolean }): JSX.Element {
   const key = companyIconKey(market, code)
   const [failed, setFailed] = useState<string | null>(null)
   const size = large ? 54 : 42

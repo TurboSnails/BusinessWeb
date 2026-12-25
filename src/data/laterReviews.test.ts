@@ -13,6 +13,8 @@ import { LEFT_US_REPORT, LEFT_US_REVIEW_DATE } from './coverage202612/priorityLe
 import { leftUsRows } from './coverage202612/priorityLeftUsRows'
 import { NEXT_REPORT, NEXT_REVIEW_DATE } from './coverage202612/priorityNext'
 import { nextRows } from './coverage202612/priorityNextRows'
+import { NEAR_REPORT, NEAR_REVIEW_DATE } from './coverage202612/priorityNear'
+import { nearRows } from './coverage202612/priorityNearRows'
 import type { HoldingStudy } from './coverage202612/holdings'
 import { studyValuation } from './coverage202612/valuation'
 import { researchDateOf } from '../features/signals/reportFreshness'
@@ -84,6 +86,19 @@ const BATCHES: Batch[] = [
       'hk:01347': [1.51, 0.66, 0.77, 2.5], 'cn:688347': [1.69, 1.83, 4.15],
     },
     noOld: ['adr:FUTU', 'cn:002444', 'cn:603899'],
+    cheap: [],
+  },
+  {
+    name: '看着只差一两成的十九家', rows: nearRows, report: NEAR_REPORT, date: NEAR_REVIEW_DATE,
+    // 银河娱乐 2022 年亏损不列；深圳能源已扣永续债利息；云南白药已去掉上海医药的一次性收益
+    yearEnd: {
+      'us:ERIE': [43.6, 39.3, 35.9, 23.4], 'us:TROW': [13.6, 14.2, 12.1, 10.5], 'hk:06862': [80.0, 15.9, 16.9, 17.2], 'hk:01929': [24.9, 17.3, 15.3, 20.7],
+      'cn:600660': [19.6, 17.7, 21.9, 18.4], 'hk:03606': [16.2, 16.3, 18.4, 17.2], 'hk:00027': [28.0, 16.5, 15.7], 'hk:00322': [26.1, 15.7, 14.4, 14.1],
+      'cn:000155': [39.9, 25.7, 28.3, 44.3], 'cn:000027': [20.6, 21.7, 30.4, 24.8], 'cn:600486': [16.7, 17.0, 20.2, 22.1], 'cn:600298': [35.3, 27.6, 26.8, 27.9],
+      'cn:601688': [10.7, 9.8, 17.6, 13.1], 'cn:002736': [14.3, 12.8, 13.2, 12.2], 'cn:002673': [65.2, 24.6, 26.3, 20.3], 'cn:601990': [45.2, 43.6, 32.0, 32.2],
+      'cn:000538': [32.6, 23.7, 24.1, 23.2], 'cn:601607': [15.3, 17.2, 19.2, 22.2], 'cn:000786': [16.5, 11.3, 14.4, 15.3], 'cn:000425': [14.1, 14.4, 16.3, 20.8],
+    },
+    noOld: ['cn:601688', 'cn:002736', 'cn:002673', 'cn:601990', 'cn:000786'],
     cheap: [],
   },
 ]

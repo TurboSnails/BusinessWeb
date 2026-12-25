@@ -1,6 +1,6 @@
 import { Bot, Bell, CalendarDays, Car, ChevronRight, Columns3, Cpu, Dna, Microscope, Search, Sparkles } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { CompanyIcon } from '../../components/CompanyIcon'
+import { CompanyIcon, iconLabel } from '../../components/CompanyIcon'
 import { MID_TERM_THEMES as themes } from '../../data/midTermThemes'
 import { localDay } from '../../utils/date'
 import { newerReview, reachedNow, REVIEW_DAY, review, reviewLabel } from './review'
@@ -138,7 +138,7 @@ export default function TopicDesk() {
           <span>{event.what}<small>{outcomeOf(theme.id, event.what)?.so ?? event.watch}</small></span><ChevronRight size={16} aria-hidden="true" />
         </Link>)}</div>
       </section>) : <div className="rf-panel topic-list">{matches.map(({ theme, company: c, item, newer }) => <Link className="topic-result topic-result--company" key={theme.id + c.code} to={theme.path + '#' + companyAnchor(c.code)}>
-        <CompanyIcon market={marketOf(c)} code={c.code.split(' / ')[0]} label={c.code.split(' / ')[0].replace('.HK', '')} />
+        <CompanyIcon market={marketOf(c)} code={c.code.split(' / ')[0]} label={iconLabel(c.name) ?? c.code.split(' / ')[0].replace('.HK', '')} />
         <span><strong>{c.name}</strong><small>{c.code}</small></span>
         <span data-rating={item.group}>{item.changed && c.rating + ' → '}{item.rating}
           <small>{theme.title} · {item.primary && item.primary.currency + ' ' + item.primary.value + ' · ' + item.primary.date}</small>

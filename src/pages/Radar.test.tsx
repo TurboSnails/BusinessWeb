@@ -143,6 +143,28 @@ describe('机会雷达页：最上面的结论与手机先露几家', () => {
     expect(screen.getByTestId('radar-plain').textContent).toContain('其中按最新财报仔细看过、还不够便宜的1 家')
   })
 
+  it('手机卡片：看过、还不便宜的只摆便宜价和还要再跌多少，电脑粗算的数收进折叠；回避的不写便宜价', async () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('max-width: 640px'), media: q, addEventListener: () => {}, removeEventListener: () => {} }))
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      const q = { price: 30, priceDate: '2026-12-23', currency: 'CNY' }
+      const refs = { items: { 'cn:000001': { n: '稳价', r: '观察', w: { d: '2026-12-25', g: 24 }, q }, 'cn:000002': { n: '快增', r: '回避', w: { d: '2026-12-25', g: 10 }, q } } }
+      const body = url.includes('dcf-prefill') ? lib : url.includes('lynch.json') ? lynch : url.includes('company-refs') ? refs : null
+      return new Response(body ? JSON.stringify(body) : '', { status: body ? 200 : 404 })
+    }))
+    render(<MemoryRouter><Radar /></MemoryRouter>)
+    await screen.findByRole('link', { name: '12 月 25 日新结论' })
+    const cardOf = (label: string) => within(screen.getByRole('list', { name: label })).getAllByRole('listitem')[0]
+    const visible = (card: HTMLElement) => [...card.querySelectorAll('dt')].filter(x => !x.closest('details')).map(x => x.textContent)
+    const card = cardOf('价值回归公司列表')
+    expect(visible(card)).toEqual(['现价', '便宜价', '还要再跌'])
+    expect(card.querySelector('dl')!.textContent).toContain('20%')
+    const fold = within(card).getByText(/电脑当初为什么挑它/).closest('details')!
+    expect(fold.open).toBe(false)
+    expect(fold.textContent).toContain('粗算合理价')
+    fireEvent.click(screen.getByRole('button', { name: /快速增长/ }))
+    expect(visible(cardOf('快速增长公司列表'))).toEqual(['现价'])
+  })
+
   it('名单里每一家都看过、都还不便宜：标题直接说结论，列出最近的和先不碰的；换市场时家数跟着变', async () => {
     vi.stubGlobal('fetch', vi.fn(async (url: string) => {
       const q = { price: 30, priceDate: '2026-12-23', currency: 'CNY' }
