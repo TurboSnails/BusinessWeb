@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>监管调查与相对抗跌</title><style>
+*{box-sizing:border-box}body{max-width:1140px;margin:auto;padding:4vw;background:#f6f5ee;color:#172e38;font:15px/1.65 system-ui;font-variant-numeric:tabular-nums}header,a{color:#0a6960}h1{font-size:clamp(24px,4vw,36px);line-height:1.3;margin:.4em 0}p{max-width:54em}label{display:inline-grid;font-size:13px;margin:0 10px 10px 0}select,input{font:inherit;color:inherit;padding:8px;background:white;font-size:15px;border:1px solid #a2b9b4;border-radius:5px;max-width:92vw}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:2px;margin:12px 0}article{padding:12px 14px;background:white}strong{display:block;font-size:21px}small{color:#526574}.grid{overflow:auto;max-height:57vh;margin-top:12px}table{background:white;white-space:nowrap;border-collapse:collapse;font-size:14px;width:100%}th,td{border-bottom:1px solid #e6eded;padding:9px 11px;text-align:right}th{position:sticky;top:0;background:#183742;color:white}td:first-child{text-align:left}tr:hover{background:#edf7f5}.loss{color:#b3451d}.gain{color:#0b705f}button{background:none;cursor:pointer;border:none;color:inherit;text-decoration:underline;font-size:14px}footer{margin:15px 0}</style>
+<header>L-218　/　沪深调查公告　·　2010 至 2023 年</header>
+<h1>利空出现后，股价真的扛住了吗？</h1>
+<p>先看相对抗跌组，再剔除第三方转述和午间、盘后标注的消息。表格会同步重算结果。点击代码可在线打开原公告。</p>
+<label>事前分组<select id="rule"><option value="R">相对抗跌</option><option value="A">全部</option><option value="W">弱于股票池</option><option value="G">低开后收回至少一半</option><option value="F">低开后未收回一半</option><option value="U">抗跌且无关联词</option></select></label>
+<label>来源<select id="source"><option value="">全部来源</option><option value="direct">去第三方转述</option><option value="relay">仅看第三方转述</option></select></label>
+<label>公告时间标签<select id="phase"><option value="">全部时点</option><option value="exclude">去午间和盘后</option><option value="earlier">前一非交易日区间或早间</option><option value="after">仅午间和盘后</option><option value="unknown">仅同日时刻不明</option></select></label>
+<label>剔除最佳信号日<select id="cut"><option value="0">不剔除</option><option value="3">三个</option><option value="10">十个</option></select></label>
+<label>股票代码<input id="search" type="search" placeholder="例如 002210"></label>
+<section id="cards"></section>
+<small>卡片按信号日等权。净收益从信号次日开盘开始算。近邻净差单位为百分点，只计有同日相似股票的信号。时点和来源筛选仅作归因，时刻标签不保证等于首次公开时间。</small>
+<div class="grid"><table><thead><tr><th>代码 ↗</th><th>标注时间</th><th>时点</th><th>来源</th><th>信号日</th><th>低开或高开</th><th>当日涨跌</th><th>买入日</th><th><button id="sort">十日净收益 ↕</button></th><th>近邻净差</th><th>模拟成交</th><th>标题</th></tr></thead><tbody id="rows"></tbody></table></div>
+<footer><small>同日指公告北京时间日期与信号日一致。若日期为非交易日，信号日顺延。标注日同日凌晨一点前归入时刻不明。净值账户另有限价、整手与持仓约束，未在这里重算。六组均未通过观察门槛。</small></footer>
+<script>
+const data=DATASET,el=k=>document.getElementById(k),value=k=>el(k).value,avg=x=>x.length?x.reduce((a,b)=>a+b,0)/x.length:null;
+const fmt=(n,u='%')=>n===null?'—':(n>0?'+':'')+(100*n).toFixed(3)+u;
+let order=1;
+function draw(){
+const days=new Map(),k=value('rule'),s=value('source'),p=value('phase');
+for(let r of data){
+ if(!r[k]||!r.code.includes(value('search').trim())||(s&&r.external!==(s==='relay')))continue;
+ let late=['late','in_session'].includes(r.label);
+ if((p==='after'&&!late)||(p==='exclude'&&late)||(p==='earlier'&&!['early','prior'].includes(r.label))||(p==='unknown'&&r.label!=='unknown'))continue;
+ if(!days.has(r.day))days.set(r.day,[]);
+ days.get(r.day).push(r)
+}
+let score=g=>avg(g.map(r=>r.net)),groups=[...days.values()].sort((a,b)=>score(b)-score(a)).slice(+value('cut')),rows=groups.flat().sort((a,b)=>order*(b.net-a.net)),metric=f=>avg(groups.map(g=>avg(g.map(r=>r[f]).filter(v=>v!==null))).filter(v=>v!==null));
+el('cards').innerHTML=[['机会 / 日期',rows.length+' / '+groups.length],['信号日涨跌',fmt(metric('ret'))],['十日净均',fmt(metric('net'))],['有近邻的机会',rows.filter(r=>r.diff!==null).length],['近邻净差',fmt(metric('diff'),'')]].map(([x,y])=>'<article>'+x+'<strong>'+y+'</strong></article>').join('');
+el('rows').replaceChildren();
+for(let r of rows){
+ let tr=document.createElement('tr'),a=document.createElement('a');a.href='https://static.cninfo.com.cn/'+r.path;a.target='_blank';a.rel='noopener';a.textContent=r.code;tr.insertCell().append(a);
+ let when={early:'早间',unknown:'时刻不明',prior:'非交易日',late:'盘后',in_session:'午间'}[r.label];
+ [r.date+' '+r.clock,when,r.external?'第三方转述':'其余',r.day,fmt(r.gap),fmt(r.ret),r.buy,fmt(r.net),fmt(r.diff,''),['按期或顺延','未买入','滞留估值'][r.status],r.title].forEach((v,i)=>{let c=tr.insertCell();c.textContent=v;if(i===7)c.className=r.net<0?'loss':'gain'});el('rows').append(tr)
+}}
+for(let f of document.querySelectorAll('select,input'))f.oninput=draw;
+el('sort').onclick=()=>{order*=-1;draw()};draw();
+</script></html>

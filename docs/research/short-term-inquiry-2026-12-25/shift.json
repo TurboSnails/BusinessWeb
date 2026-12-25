@@ -1,0 +1,22 @@
+{
+  "in_session": {
+    "n": 6,
+    "today": 1,
+    "known": 6,
+    "tomorrow": 2,
+    "kept": 0,
+    "overnight": -0.012117309895610884,
+    "today_ret": -0.02002831176082731,
+    "lost": 1
+  },
+  "late": {
+    "n": 30,
+    "today": 11,
+    "known": 27,
+    "tomorrow": 6,
+    "kept": 3,
+    "overnight": -0.0453610997177194,
+    "today_ret": 0.0021087235966210575,
+    "lost": 6
+  }
+}
