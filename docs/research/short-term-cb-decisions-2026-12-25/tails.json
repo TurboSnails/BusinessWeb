@@ -1,0 +1,182 @@
+[
+  {
+    "id": "1208027672",
+    "code": "123029",
+    "kind": "R",
+    "path": "finalpage/2020-07-13/1208027672.PDF",
+    "sha256": "d4879274603f6fb8d9aa093649ee70e5b8e1893c1f6a44bd183381e23eedfd21",
+    "mentions": 3,
+    "found": true
+  },
+  {
+    "id": "1208094057",
+    "code": "113554",
+    "kind": "R",
+    "path": "finalpage/2020-07-29/1208094057.PDF",
+    "sha256": "443b03ee3e4fe9af1b43adedf0c55209a9cddf7163dc6b5629c649dd1b89ecc6",
+    "mentions": 5,
+    "found": true
+  },
+  {
+    "id": "1209022116",
+    "code": "113580",
+    "kind": "R",
+    "path": "finalpage/2020-12-31/1209022116.PDF",
+    "sha256": "633db2855a436226f4a96ced1351964f780000b719c3d7bac19f4a00b7e67e1e",
+    "mentions": 4,
+    "found": true
+  },
+  {
+    "id": "1209168772",
+    "code": "123018",
+    "kind": "R",
+    "path": "finalpage/2021-01-23/1209168772.PDF",
+    "sha256": "81eb5878b76ffb03ef8dfa20051033117680ef140c1a37da565c336114655c09",
+    "mentions": 4,
+    "found": true
+  },
+  {
+    "id": "1209811743",
+    "code": "123027",
+    "kind": "R",
+    "path": "finalpage/2021-04-27/1209811743.PDF",
+    "sha256": "2d3c1471d4b2521495cb9ced87d46fd499e7d7a408eb4d065188b2cdd29c10e3",
+    "mentions": 5,
+    "found": true
+  },
+  {
+    "id": "1210122042",
+    "code": "123029",
+    "kind": "R",
+    "path": "finalpage/2021-05-28/1210122042.PDF",
+    "sha256": "5fef4100ec82dcfcd8435df778a212b519d59bb229b4a720ba4ec3773c0a67ea",
+    "mentions": 6,
+    "found": true
+  },
+  {
+    "id": "1210238235",
+    "code": "110074",
+    "kind": "R",
+    "path": "finalpage/2021-06-16/1210238235.PDF",
+    "sha256": "9da40d0923ad6ac87a41b544c55bd9cfea7dba65659cad98e5391a3f86e0787c",
+    "mentions": 4,
+    "found": true
+  },
+  {
+    "id": "1210384415",
+    "code": "123047",
+    "kind": "R",
+    "path": "finalpage/2021-07-01/1210384415.PDF",
+    "sha256": "c74bfb82e35ee338233a5c765598f1037ac6cd54f6f2632f77c38f0713cecef1",
+    "mentions": 6,
+    "found": true
+  },
+  {
+    "id": "1210541728",
+    "code": "128093",
+    "kind": "R",
+    "path": "finalpage/2021-07-22/1210541728.PDF",
+    "sha256": "41e3a7f05a85b0df8d1ab3b1e38fc35cab363867a9be4ce9592bf3c4af8e21ad",
+    "mentions": 6,
+    "found": true
+  },
+  {
+    "id": "1210550154",
+    "code": "123031",
+    "kind": "R",
+    "path": "finalpage/2021-07-23/1210550154.PDF",
+    "sha256": "c2ec68365500471935b2d4fa5f807cdadecd6aef9999554f96258b64ecc66598",
+    "mentions": 4,
+    "found": true
+  },
+  {
+    "id": "1211063642",
+    "code": "128093",
+    "kind": "R",
+    "path": "finalpage/2021-09-16/1211063642.PDF",
+    "sha256": "dec95e3c28333b3b681b64b7945e7227d6260108d6436ab0c0a205c60548c1e9",
+    "mentions": 3,
+    "found": true
+  },
+  {
+    "id": "1211125648",
+    "code": "123084",
+    "kind": "R",
+    "path": "finalpage/2021-09-22/1211125648.PDF",
+    "sha256": "e0ea2fdbe51d67bc2ccc1ca03432247554fb4d97c99c450e0036e2fa8a92395c",
+    "mentions": 4,
+    "found": true
+  },
+  {
+    "id": "1211130076",
+    "code": "127030",
+    "kind": "R",
+    "path": "finalpage/2021-09-23/1211130076.PDF",
+    "sha256": "cf5505a8c416a9ea6177242bed43823d2fa889199b69e9ea8230e14d415673b6",
+    "mentions": 4,
+    "found": true
+  },
+  {
+    "id": "1211337780",
+    "code": "123028",
+    "kind": "R",
+    "path": "finalpage/2021-10-20/1211337780.PDF",
+    "sha256": "5a7db2a3c0710880ad0ebfc113f893d85c8b918c905b631dff862aaea1426394",
+    "mentions": 6,
+    "found": true
+  },
+  {
+    "id": "1216943726",
+    "code": "118021",
+    "kind": "R",
+    "path": "finalpage/2023-05-31/1216943726.PDF",
+    "sha256": "435e19f85e8d9338bcf83b5dbb2575aba41e45b45827456933734b5b78958403",
+    "mentions": 4,
+    "found": true
+  },
+  {
+    "id": "1224236908",
+    "code": "113601",
+    "kind": "R",
+    "path": "finalpage/2025-07-22/1224236908.PDF",
+    "sha256": "53b106447ccd226391abfba3ca5644141cf0296084d9891a02ee5d7e1db35dbd",
+    "mentions": 6,
+    "found": true
+  },
+  {
+    "id": "1224948985",
+    "code": "118013",
+    "kind": "R",
+    "path": "finalpage/2026-01-24/1224948985.PDF",
+    "sha256": "d4bb27eaf5e8f220af89a1e1ba337aa92c61c9c05a3dac8ad8ef6081e70cd28f",
+    "mentions": 5,
+    "found": true
+  },
+  {
+    "id": "1225382603",
+    "code": "123245",
+    "kind": "R",
+    "path": "finalpage/2026-06-23/1225382603.PDF",
+    "sha256": "0e629441cdb4a4dc61dbe8ff97d7420abbf3d08ad0cbef1316676df45463144f",
+    "mentions": 6,
+    "found": true
+  },
+  {
+    "id": "1225416941",
+    "code": "118062",
+    "kind": "R",
+    "path": "finalpage/2026-07-10/1225416941.PDF",
+    "sha256": "8edbc340037368f02bba687cbcb40eb39f557edaf9887c6a2f403e10280f74bb",
+    "mentions": 7,
+    "found": true
+  },
+  {
+    "id": "1225606357",
+    "code": "127070",
+    "kind": "R",
+    "path": "finalpage/2026-10-16/1225606357.PDF",
+    "sha256": "6a9103a36863baec87aaaeda9f9edb8c43048dd94e1ed1183277741b9ab009b3",
+    "mentions": 3,
+    "found": true
+  }
+]

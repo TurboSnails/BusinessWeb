@@ -1,0 +1,84 @@
+<!doctype html><html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>公告后的转债收益 · L-209</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f6f2;color:#17313b;max-width:1000px;margin:0 auto;padding:24px 4% 48px;font:15px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(24px,4.5vw,36px);line-height:1.3;margin:.4em 0}h2{font-size:18px;margin:.3em 0}p{margin:.45em 0}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}header{color:#126954;font-size:14px;font-weight:650}header span{color:#9a481e;background:#fae8d6;border-radius:7px;padding:4px 9px}
+section{background:white;border-radius:15px;border:1px solid #d5dfdc;padding:19px;margin:16px 0}
+small,label,.hint{font-size:13px;color:#51666d}select,button,input{font:inherit;background:white;border:1px solid #a8baba;color:#17313b;padding:7px;border-radius:7px;max-width:100%}input{width:8em}button,select{cursor:pointer}button:disabled{opacity:.55;cursor:default}
+#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:13px}
+b{display:block;font-size:22px}canvas{display:block;width:100%;height:205px;touch-action:pan-y}
+#focus{padding:11px;background:#f1f5f3;border-radius:9px;margin:13px 0}
+table{font-size:13px;white-space:nowrap;width:100%;border-collapse:collapse;text-align:right}td,th{padding:8px;border-bottom:1px solid #dde4e4}th{font-weight:500}th:first-child,td:first-child{text-align:left;padding-left:2px}a,.gain{color:#006656}.loss{color:#a04421}
+@media(max-width:650px){body{padding:18px 12px}section{padding:12px}#cards{grid-template-columns:1fr 1fr}canvas{height:180px}header{font-size:12px}}
+</style>
+<header>L-209　/　转债公告回测<span>六条均未过线</span></header>
+<h1>公告公布后，还能赚到多少？</h1>
+<p>按巨潮公告日期与时间，买入首个假定可交易的开盘，持有一或五个交易日。上限为信号前收的 105%。开盘跳空不计为利润。</p>
+<section>
+<div class="row">
+<label>公告类型　<select id="group"><option value="R">不提前赎回</option><option value="P">提议下修转股价</option><option value="N">不下修转股价</option></select></label>
+<label>持有期　<select id="hold"><option value="5">五个交易日</option><option value="1">一个交易日</option></select></label>
+</div>
+<p id="event"></p>
+<div class="hint">上方为原规则的事件统计，先同日等权，再跨日等权。跳空只含有报价的券，净收益包含未成交记零的机会。</div>
+</section>
+<section>
+<div class="row"><h2>百万元账户 · 万元</h2><label>交易条件　<select id="mode"><option value="primary">单边 0.15%</option><option value="double">单边 0.30%</option><option value="strict">完全跳过公告标称日</option><option value="late">买卖均推迟一天</option></select></label></div>
+<div id="cards"></div>
+<canvas id="plot" role="img" aria-label="原账户与压力情形的每日收盘资产"></canvas>
+<div id="cursor" class="hint"></div>
+<p class="hint">绿色为所选情形，切换后灰线保留原模拟。2018 年初至 2026 年 11 月 27 日，每单预留十万元，闲钱零息，按原限价执行。历史日线无法证明开盘撮合，零点标记也无法证明原文已可见。</p>
+</section>
+<section>
+<h2>原规则的利润集中在哪里？</h2>
+<div class="hint">下方固定原账户和手数，不随上方费用或时点切换。按入场日汇总后移除最高盈利日，未重新分配现金。</div>
+<div id="focus"></div>
+<div class="row">
+<label>券码　<input id="code" inputmode="numeric" placeholder="全部" maxlength="6"></label>
+<label>排序　<select id="sort"><option value="gain">盈利最高</option><option value="loss">亏损最大</option><option value="time">最新入场</option></select></label></div>
+<div style="overflow:auto"><table><thead><tr><th>券码</th><th>买入</th><th>卖出或估值</th><th>跳空</th><th>净损益 / 元</th><th>公告</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="row" style="margin-top:12px"><button id="prev">上一页</button><small id="page"></small><button id="next">下一页</button></div>
+</section>
+<small>只展示账户实际买入的模拟记录。可横向滑动查看公告链接，打开原文需要联网。未能卖出的仓位按零回收。所有权重、压力和排名均为历史研究。</small>
+<script>
+const [days,data]=/*DATA*/null,$=id=>document.getElementById(id),pc=v=>(v*100).toFixed(2)+'%',amt=v=>(v/10000).toFixed(2);
+let d,a,page=0;
+function chart(i){
+ const c=$('plot'),w=c.clientWidth,h=c.clientHeight,p=window.devicePixelRatio||1;
+ c.width=w*p;c.height=h*p;const g=c.getContext('2d');g.scale(p,p);
+ const base=d.cases.primary.nav,nav=a.nav,lo=Math.floor((Math.min(...base,...nav)-1)/10)*10,hi=Math.ceil((Math.max(...base,...nav)+1)/10)*10;
+ const X=j=>32+(w-40)*j/(days.length-1),Y=v=>10+(h-34)*(hi-v)/(hi-lo);
+ g.font='11px system-ui';g.fillStyle='#4b646c';
+ for(let v=lo;v<=hi;v+=hi-lo>70?20:10){g.fillText(v,2,Y(v)+3);g.beginPath();g.strokeStyle='#dce3e3';g.moveTo(30,Y(v));g.lineTo(w-8,Y(v));g.stroke()}
+ days.forEach((day,j)=>{if(!j||day.slice(0,4)!==days[j-1].slice(0,4))if(w>460||Number(day.slice(0,4))%2===0)g.fillText(day.slice(0,4),X(j)-11,h-5)});
+ for(const [series,color,width] of [[base,'#a4b3ba',1.3],[nav,'#087565',1.9]]){
+ g.beginPath();series.forEach((v,j)=>g.lineTo(X(j),Y(v)));g.strokeStyle=color;g.lineWidth=width;g.stroke()}
+ i=i??days.length-1;g.beginPath();g.arc(X(i),Y(nav[i]),4,0,Math.PI*2);g.fillStyle='#143444';g.fill();
+ $('cursor').textContent=days[i]+'　收盘 '+nav[i].toFixed(2)+' 万元　·　沿曲线查看';
+}
+function rows(){
+ const s=$('sort').value,q=$('code').value.trim();
+ const x=d.orders.filter(v=>v[0].includes(q)).sort((u,v)=>s==='gain'?v[3]-u[3]:s==='loss'?u[3]-v[3]:v[1].localeCompare(u[1]));
+ const n=Math.ceil(x.length/10);
+ $('rows').innerHTML=x.slice(10*page,10*page+10).map(v=>'<tr><td>'+v[0]+'</td><td>'+v[1]+'</td><td>'+v[2]+'</td><td>'+v[4].toFixed(2)+'%</td><td class="'+(v[3]>=0?'gain':'loss')+'">'+v[3].toFixed(2)+'</td><td><a href="https://static.cninfo.com.cn/'+v[5]+'" target="_blank" rel="noopener noreferrer">原文</a></td></tr>').join('');
+ $('prev').disabled=page===0;$('next').disabled=page+1>=n;$('page').textContent=n?(page+1)+' / '+n+' 页　共 '+x.length+' 笔':'没有匹配的成交';
+}
+function mode(){
+ a=d.cases[$('mode').value];
+ $('cards').innerHTML=[['净损益 · 万元',amt(a.profit)],['年化收益',pc(a.ann)],['最大收盘回撤',pc(a.dd)],['成交笔数',a.n]].map(([label,val])=>'<div><small>'+label+'</small><b>'+val+'</b></div>').join('');chart();
+}
+function all(){
+ d=data[$('group').value+$('hold').value];page=0;$('code').value='';
+ $('event').textContent=d.days+' 个入场日，'+d.n+' 次机会。平均跳空 '+pc(d.gap)+'，买入后净均 '+pc(d.net)+'。';
+ const t={};d.orders.forEach(v=>t[v[1]]=(t[v[1]]||0)+v[3]);const best=Object.values(t).sort((x,y)=>y-x);
+ const left=n=>amt(d.cases.primary.profit-best.slice(0,n).reduce((s,v)=>s+v,0));
+ $('focus').textContent='原账户 '+amt(d.cases.primary.profit)+' 万元，去掉盈利最高的 10 个入场日剩 '+left(10)+' 万元，去掉 20 日剩 '+left(20)+' 万元。';
+ mode();rows();
+}
+$('mode').onchange=mode;$('group').onchange=$('hold').onchange=all;$('sort').onchange=$('code').oninput=()=>{page=0;rows()};
+$('prev').onclick=()=>{page--;rows()};$('next').onclick=()=>{page++;rows()};window.onresize=()=>chart();
+$('plot').onpointermove=e=>chart(Math.round((days.length-1)*Math.min(1,Math.max(0,(e.offsetX-32)/(e.target.clientWidth-40)))));
+all();
+</script></html>
