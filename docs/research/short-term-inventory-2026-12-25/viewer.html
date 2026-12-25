@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一次退出如何改变 107 笔交易的结果</title>
+<style>
+*{box-sizing:border-box}body{max-width:970px;margin:auto;padding:34px 20px;background:#f7f6f2;color:#183149;font:15px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{letter-spacing:.09em;font-weight:650;color:#206461}h1{font-size:clamp(24px,4vw,35px);line-height:1.35;margin:10px 0}h2{font-size:17px;margin:0 0 6px}p{color:#495f71;margin:6px 0 16px}article{background:white;border-radius:14px;padding:22px;border:1px solid #dde0dd;margin:15px 0}
+button{flex:1;font:inherit;background:#f0f2f2;color:#314a5a;border:1px solid transparent;padding:10px 4px;border-radius:8px;cursor:pointer}button[aria-pressed=true]{background:#15374f;color:white}button:focus-visible{outline:3px solid #d99147}
+nav,.numbers{display:flex;gap:9px}.numbers{flex-wrap:wrap;margin:16px 0}.numbers div{flex:1;min-width:145px}strong{display:block;font-size:clamp(22px,3.3vw,30px);line-height:1.4}
+small{font-size:13px;color:#516878}.pos{color:#006c60}.neg{color:#b74818}#path{width:100%;height:268px;display:block}#caption{min-height:45px}
+table{width:100%;border-collapse:collapse;text-align:right}td,th{padding:7px 0;border-bottom:1px solid #e6eaeb;font-size:14px}td:first-child,th:first-child{text-align:left}th{font-weight:550;color:#52697b}
+.legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:13px}.legend span:before{display:inline-block;content:"";width:22px;border-top:3px solid #006f6a;margin-right:6px;vertical-align:middle}.legend span:last-child:before{border-top:2px dashed #9baab3}
+@media(max-width:560px){body{padding:18px 10px}article{padding:14px}.numbers div{min-width:120px}button{font-size:14px}th,td{font-size:13px}#path{height:230px}}
+</style>
+<header>宽基 ETF · 做 T 成交复盘</header>
+<h1>一笔延迟卖出，改变了 107 笔的盈亏</h1>
+<p>2015 年 7 月 7 日，模拟账户早盘加买创业板 ETF 443 手，用去 97,531.40 元，另付 50 元佣金。下午计划卖出同等数量的旧份额，卖出窗口内最低价始终比前收低 10%。</p>
+<article>
+<h2>跌停附近，卖单能成交吗？</h2>
+<nav aria-label="成交假设"><button aria-pressed="true">触及保护线就不卖</button><button aria-pressed="false">假设能分批排到</button></nav>
+<div aria-live="polite">
+<div class="numbers"><div><small>卖清日</small><strong id="exit"></strong></div><div><small>这笔净损益 · 元</small><strong id="one"></strong></div><div><small>107 笔合计 · 元</small><strong id="all"></strong></div></div>
+<p id="caption"></p></div>
+<h2>这笔交易每天收盘时的累计净损益</h2>
+<div class="legend"><span>所选情形</span><span>另一种情形</span></div>
+<svg id="path" role="img" aria-label="两种退出情形下的损益，单位为元。数值见下表"></svg>
+<table><thead><tr><th>日期</th><th>卖出手数</th><th>余量</th><th>累计净损益</th></tr></thead><tbody id="details"></tbody></table>
+</article>
+<p>两种情形都保留相同买单、每分钟 5% 的成交量上限和分单规则。其余 106 笔结果相同。结清后曲线保持不变。未卖份额按收盘估值，已扣发生的佣金。这里只看做 T 带来的增量，底仓价值另计。</p>
+<small>2015 年 5 月至 2026 年 8 月的事后成交敏感性核查。分钟记录不含个人订单的排队位置，两种情形都不能证明实际可成交价格或数量。</small>
+<script>
+const data={"paths": [[{"date": "2015-07-07", "sold": 0, "held": 443, "mark": 2097, "pnl": -4684.3}, {"date": "2015-07-08", "sold": 0, "held": 443, "mark": 1899, "pnl": -13455.7}, {"date": "2015-07-09", "sold": 13, "held": 430, "mark": 2089, "pnl": -5058.7}, {"date": "2015-07-10", "sold": 264, "held": 166, "mark": 2298, "pnl": 3877.03}, {"date": "2015-07-13", "sold": 43, "held": 123, "mark": 2528, "pnl": 7665.03}, {"date": "2015-07-14", "sold": 123, "held": 0, "mark": 2657, "pnl": 8366.13}], [{"date": "2015-07-07", "sold": 357, "held": 86, "mark": 2097, "pnl": -4729.71}, {"date": "2015-07-08", "sold": 86, "held": 0, "mark": 1899, "pnl": -6585.71}, {"date": "2015-07-09", "sold": 0, "held": 0, "mark": 2089, "pnl": -6585.71}, {"date": "2015-07-10", "sold": 0, "held": 0, "mark": 2298, "pnl": -6585.71}, {"date": "2015-07-13", "sold": 0, "held": 0, "mark": 2528, "pnl": -6585.71}, {"date": "2015-07-14", "sold": 0, "held": 0, "mark": 2657, "pnl": -6585.71}]], "total": [13008.07, -1943.77], "lots": 443, "buy": 97531.4, "fee": 50.0};
+const $=x=>document.getElementById(x), money=x=>x.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2,signDisplay:'always'}), cls=v=>v<0?'neg':'pos';
+let choice=0;
+function plot(){
+ const svg=$('path'),w=svg.clientWidth,h=svg.clientHeight, x=i=>56+i*(w-80)/5,y=p=>12+(10000-p)*(h-46)/25000;
+ let g='';
+ for(let v=-15000;v<=10000;v+=5000) g+='<path stroke="'+(v===0?'#687c8a':'#e2e7eb')+'" d="M55 '+y(v)+'H'+(w-12)+'"/><text x="48" y="'+(y(v)+4)+'" text-anchor="end">'+v.toLocaleString()+'</text>';
+ data.paths[0].forEach((t,i)=>{g+='<text x="'+x(i)+'" y="'+(h-8)+'" text-anchor="middle">7/'+Number(t.date.slice(-2))+'</text>'});
+ for(let j of [1-choice,choice]){
+ const pts=data.paths[j].map((r,i)=>[x(i),y(r.pnl)]);
+ g+='<polyline points="'+pts.join(' ')+'" stroke="'+(j===choice?'#006f6a':'#9baab3')+'" stroke-width="'+(j===choice?3:2)+'" stroke-dasharray="'+(j===choice?'none':'5 4')+'" fill="none"/>';
+ if(j===choice)for(const [cx,cy] of pts)g+='<circle cx="'+cx+'" cy="'+cy+'" r="4" fill="#006f6a" stroke="white"/>';
+ }
+ svg.innerHTML='<g font-size="12" fill="#4c6576">'+g+'</g>'
+}
+function render(){
+ const path=data.paths[choice],last=path.find(r=>!r.held);
+ document.querySelectorAll('button').forEach((e,i)=>e.setAttribute('aria-pressed',i===choice))
+ $('exit').textContent='7 月 '+Number(last.date.slice(-2))+' 日'
+ for(const [id,v] of [['one',last.pnl],['all',data.total[choice]]]){$(id).textContent=money(v);$(id).className=cls(v)}
+ $('caption').textContent=choice?'假定触及保护线时也能成交，首日卖出 357 手，次日卖完剩下的 86 手。这笔亏损抵消了其余 106 笔的净收益。':'前两天没有卖出。次日收盘浮亏超过 1.3 万元，之后市场反弹，直至第六个交易日才全部卖完。'
+ $('details').innerHTML=path.map(r=>'<tr><td>7/'+Number(r.date.slice(-2))+'</td><td>'+r.sold+'</td><td>'+r.held+'</td><td class="'+cls(r.pnl)+'">'+money(r.pnl)+'</td></tr>').join('')
+ plot()
+}
+document.querySelectorAll('button').forEach((el,i)=>el.onclick=()=>{choice=i;render()})
+window.addEventListener('resize',plot);render()
+</script></html>

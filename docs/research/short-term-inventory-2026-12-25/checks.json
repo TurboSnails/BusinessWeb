@@ -1,0 +1,21 @@
+{
+  "mean": {
+    "target": 510.39252336448595,
+    "inventory": 667.7289719626168,
+    "capped": 496.7570093457944,
+    "volume": 496.7570093457944,
+    "lots": 479.1869158878505,
+    "budget_gross": 0.003530633294585083,
+    "inventory_gross": 0.0034912685207413334,
+    "volume_gross": 0.0034912685207413334,
+    "actual_gross": 0.0022023364485981313,
+    "actual_net": 0.0012157074766355137,
+    "no_inventory_limit_net": 0.0012552682242990656,
+    "lost_size": 0.001328296845986952,
+    "lost_price": 0.0012889320721432029,
+    "extra_if_unlimited": 3.956074766355139e-05
+  },
+  "volume_hits": 0,
+  "price_hits": 10,
+  "inventory_hits": 16
+}
