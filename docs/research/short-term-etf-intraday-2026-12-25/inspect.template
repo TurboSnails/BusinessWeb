@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>早盘量价与跨日收益｜L-200</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f4f4ef;margin:0;color:#152f3b;font:16px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:790px;margin:auto;padding:32px 20px}
+header{color:#18655b;font-size:13px;letter-spacing:.1em;font-weight:650}
+h1{font-size:clamp(22px,4vw,31px);margin:6px 0}
+p,footer,label{font-size:14px;color:#435c65;margin:6px 0 14px}
+article{background:white;padding:22px;border-radius:10px;border:1px solid #d6dcd8;margin:14px 0}
+section{display:flex;gap:22px;align-items:center}
+label{display:block;flex:1;margin:0}
+select{display:block;width:100%;background:white;padding:9px;border:1px solid #98aca9;border-radius:5px;color:#163644;font-size:15px;margin-top:5px}
+input{width:100%;accent-color:#0a7167}
+#result{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+strong{font-size:32px;font-weight:650}small{font-size:14px}output{font-weight:650;color:#095b54}
+.row{display:grid;grid-template-columns:105px auto 74px;gap:10px;align-items:center;height:40px;font-size:15px}.row:last-child{font-weight:bold;border-top:1px solid #dadfdb}
+.track{position:relative;height:30px;background:linear-gradient(90deg,transparent calc(50% - .5px),#9ba9ad calc(50% - .5px),#9ba9ad calc(50% + .5px),transparent calc(50% + .5px))}
+.track i{position:absolute;height:12px;top:9px;border-radius:2px}
+.row b{text-align:right}table{border-collapse:collapse;text-align:right;width:100%;font-size:14px}
+th,td{padding:7px 1px;border-bottom:1px solid #e1e6e3}td:first-child,th:first-child{text-align:left}
+h2{font-size:17px;margin:20px 0 6px}
+@media(max-width:520px){main{padding:18px 10px}section{display:block}label{margin:10px 0}article{padding:14px 10px}table{font-size:13px}.row{font-size:14px;grid-template-columns:87px auto 60px;gap:6px}}
+</style>
+<main>
+<header>沪深宽基 ETF　/　2022 — 2026　/　L-200</header>
+<h1>上午的信号能撑过一晚吗？</h1>
+<p>10:30 观察量价，13:00 买入，下一交易日 10:30 卖出。下方为每个信号日的平均贡献，单位为基点，100 基点等于 1%。</p>
+<section>
+<label>早盘信号<select id="rule">
+<option value="U+">放量上涨 · 买五只</option><option value="U-">缩量上涨 · 买五只</option>
+<option value="D+">放量下跌 · 买五只</option><option value="D-">缩量下跌 · 买五只</option>
+<option value="W">分化 · 买最强</option><option value="L">分化 · 买最弱</option>
+</select></label>
+<label>每边总成本　<output id="feeText"></output><input type="range" id="fee" min="0" max="20" step="1" value="10"></label>
+</section>
+<article>
+<div id="result" aria-live="polite"></div>
+<div id="bars"></div>
+<h2>各年信号日表现</h2>
+<table><thead><tr><th>信号年</th><th>天数</th><th>毛均</th><th>净均</th><th>盈利日</th></tr></thead><tbody id="years"></tbody></table>
+</article>
+<footer>首尾年份不完整。价格用分时记录，跨除息日计入应收分红，未买到的份额收益为零。滑块仅改变每笔费用，不改变交易集合或重排资金。默认每边 10 基点。结果来自已使用的历史，不能直接推断实盘表现。</footer>
+</main>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id);
+const fmt=x=>(x<0?'−':'+')+Math.abs(10000*x).toFixed(2);
+const avg=(rows,i)=>rows.reduce((s,r)=>s+r[i],0)/rows.length;
+const positive=rows=>(100*rows.filter(r=>r[7]>0).length/rows.length).toFixed(1)+'%';
+function draw(){
+const f=Number(el('fee').value)/10000;
+el('feeText').textContent=el('fee').value+' 基点';
+const r=data[el('rule').value].map(a=>[...a,((a[4]+a[5]-a[6])*(1-f)+a[6])/(1+f)-a[5]]);
+const gross=avg(r,4),net=avg(r,7);
+el('result').innerHTML='<small>净均</small><strong>'+fmt(net)+'</strong><small>基点　·　'+r.length+' 天　·　盈利日 '+positive(r)+'</small>';
+const bars=[['当日午后',avg(r,1)],['隔夜含分红',avg(r,2)],['次日早盘',avg(r,3)],['双边费用',net-gross],['净收益',net]];
+const top=Math.max(...bars.map(([k,x])=>Math.abs(x)));
+el('bars').innerHTML=bars.map(([k,x])=>'<div class="row">'+k+'<div class="track"><i style="width:'+Math.abs(x)/top*49+'%;'+(x<0?'right:50%;background:#bc522c':'left:50%;background:#147769')+'"></i></div><b>'+fmt(x)+'</b></div>').join('');
+el('years').innerHTML=[...new Set(r.map(a=>a[0].slice(0,4)))].map(y=>{const b=r.filter(a=>a[0].startsWith(y));return '<tr><td>'+y+'</td><td>'+b.length+'</td><td>'+fmt(avg(b,4))+'</td><td>'+fmt(avg(b,7))+'</td><td>'+positive(b)+'</td></tr>'}).join('');
+}
+el('rule').onchange=el('fee').oninput=draw;draw();
+</script></html>

@@ -1,0 +1,62 @@
+{
+  "510300": {
+    "open_diff": 0,
+    "close_diff": 83,
+    "outside": 0,
+    "overlap": 605,
+    "diff_open": 0,
+    "diff_signal": 0,
+    "diff_buy": 0,
+    "diff_late": 0,
+    "diff_sell": 0,
+    "diff_vol": 1
+  },
+  "510500": {
+    "open_diff": 0,
+    "close_diff": 306,
+    "outside": 0,
+    "overlap": 605,
+    "diff_open": 0,
+    "diff_signal": 0,
+    "diff_buy": 0,
+    "diff_late": 0,
+    "diff_sell": 0,
+    "diff_vol": 1
+  },
+  "512100": {
+    "open_diff": 0,
+    "close_diff": 152,
+    "outside": 0,
+    "overlap": 605,
+    "diff_open": 0,
+    "diff_signal": 0,
+    "diff_buy": 0,
+    "diff_late": 0,
+    "diff_sell": 0,
+    "diff_vol": 1
+  },
+  "159915": {
+    "open_diff": 0,
+    "close_diff": 3,
+    "outside": 0,
+    "overlap": 605,
+    "diff_open": 0,
+    "diff_signal": 0,
+    "diff_buy": 0,
+    "diff_late": 0,
+    "diff_sell": 0,
+    "diff_vol": 1
+  },
+  "159901": {
+    "open_diff": 3,
+    "close_diff": 8,
+    "outside": 0,
+    "overlap": 605,
+    "diff_open": 0,
+    "diff_signal": 0,
+    "diff_buy": 0,
+    "diff_late": 0,
+    "diff_sell": 0,
+    "diff_vol": 1
+  }
+}
