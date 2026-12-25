@@ -5,7 +5,7 @@ from fetch185 import HERE,CACHE,keep
 
 def included(r):
     return bool(keep(r['title']) and re.match('^(60|68|00|30)[0-9]{4}$',r['code']) and
-                not re.search('B股|H股|境外|已取消|更新|撤销|作废',r['title'],re.I))
+                not re.search('B股|H股|境外|已取消|更新|撤销|作废|首次出售|首次卖出|首次减持',r['title'],re.I))
 
 def chosen(key):
     return int(hashlib.sha256(key.encode()).hexdigest()[:2],16)<32
@@ -23,8 +23,7 @@ def clean(a):
     return float(a.replace(',','').replace('万',''))*(10000 if a.endswith('万') else 1)
 
 def check(t,notice):
-    nums=r'(?<![\d.,])([\d][\d,]*(?:\.\d+)?万?)'
-    nums=nums.replace('.,','.')
+    nums=r'(?<![\d.])([\d][\d,]*(?:\.\d+)?万?)'
     times=[]
     for m in re.finditer(r'(20\d\d)年(\d{1,2})月(\d{1,2})日',t):
         d=date(*map(int,m.groups()))
