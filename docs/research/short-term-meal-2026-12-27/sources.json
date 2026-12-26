@@ -1,0 +1,38 @@
+{
+ "sf": {
+  "url": "https://stock2.finance.sina.com.cn/futures/api/jsonp.php/var%20test=/GlobalFuturesService.getGlobalFuturesDailyKLine?symbol=S",
+  "sha256": "d445be394e12f921ee9d48fe0fbbf43c6417a6b2fbc29738791eff1976ede480"
+ },
+ "sm": {
+  "url": "https://stock2.finance.sina.com.cn/futures/api/jsonp.php/var%20test=/GlobalFuturesService.getGlobalFuturesDailyKLine?symbol=SM",
+  "sha256": "c0acd9d116a80f23c5a5fccbed416b7c64865414b3b5716cb46b5c587e6c636b"
+ },
+ "sina": {
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz159985&scale=240&ma=no&datalen=5000",
+  "sha256": "a012d95fb2d16f4697f6bbea4ec13a5b1d10f1f90cf890bf3fab4d918578914e"
+ },
+ "h": {
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz159985&scale=60&ma=no&datalen=5000",
+  "sha256": "f8cd194887b18f399cf9040a5fa2bcf86d00ffe91dd3436c05630c093ff984eb"
+ },
+ "tx2019": {
+  "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz159985,day,2019-01-01,2020-12-31,640,",
+  "sha256": "b50812f762217ebcec7afe6f36670ff66f2d9fb11f0513bcd3e16bdb8635b6cb"
+ },
+ "tx2021": {
+  "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz159985,day,2021-01-01,2022-12-31,640,",
+  "sha256": "d548733aa7b9df175820b37d0f8c36e87794f10654abfb6935bee09a2ed08423"
+ },
+ "tx2023": {
+  "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz159985,day,2023-01-01,2024-12-31,640,",
+  "sha256": "1a8248cdb24dc33b9247b68cefbf369bd0f1f395d743b831e5f9d4836fe48466"
+ },
+ "tx2025": {
+  "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz159985,day,2025-01-01,2026-12-31,640,",
+  "sha256": "1d6b851b39bf52e170afd59f4214aec3440fe4b8acde4fbc81571e0d3d52ce19"
+ },
+ "actions": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159985.html",
+  "sha256": "47fca3327ec4db8beb318c94ce5f1b8165a3e26d8c2df0015bb0fd62eec43b43"
+ }
+}

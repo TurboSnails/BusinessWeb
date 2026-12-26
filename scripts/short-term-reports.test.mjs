@@ -15,6 +15,9 @@ test('两站的短线报告、交互图与仓库附件都有对应目标', () =>
   assert.match(latest, /L-263/)
   assert.match(latest, /href="short-term-north-holdings-2026-12-26\/viewer.html"/)
   assert.match(pages.get('research/short-term/short-term-north-holdings-2026-12-26/viewer.html'), /href="RESULTS.html"/)
+  const review = pages.get('research/short-term/short-term-review-2026-12-27.html')
+  assert.match(review, /href="short-term-meal-2026-12-27\/viewer.html"/)
+  assert.match(pages.get('research/short-term/short-term-meal-2026-12-27/viewer.html'), /href="RESULTS.html"/)
   const tracked = new Set(execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8', maxBuffer: 20_000_000 }).split('\0'))
   const repo = /^\/TurboSnails\/BusinessWeb\/(blob|tree)\/main\/(.+)$/
   for (const [name, html] of pages) {
