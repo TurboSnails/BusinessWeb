@@ -1,0 +1,78 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阴缩阳放和股东户数｜沪深历史研究</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5ef;color:#152e2e;font:16px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:910px;margin:auto;padding:3vw}header{border-top:5px solid #175c5c;padding:22px 0}h1{font:700 clamp(29px,5vw,43px)/1.3 serif}h1,h2,p{margin:0 0 14px}h2{font-size:21px}section{background:white;border:1px solid #dce1df;border-radius:12px;margin-bottom:24px;padding:clamp(14px,3vw,28px)}
+small{display:block;color:#486059;margin-bottom:12px;font-size:14px}a{color:#175c5c}label{display:block;max-width:100%;font-size:14px}select{display:block;border:1px solid #a4b7b2;background:white;border-radius:5px;color:#153636;font:16px system-ui,sans-serif;padding:9px;max-width:100%;margin:5px 0 16px}.flex{display:flex;gap:0 20px;flex-wrap:wrap}
+.meter{position:relative;background:#e8eeeb;border-radius:4px;height:17px;margin:4px 0 14px;overflow:hidden}.meter span{display:block;height:100%;background:#126364}#peer{background:#ba8232}b{float:right}
+#diff,#perf{font-size:18px;border-left:3px solid #ba8232;padding-left:12px;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;text-align:right}td,th{border-bottom:1px solid #e7eee9;padding:5px 1px}td:first-child,th:first-child{text-align:left}svg{width:100%;display:block;max-height:230px}
+input{width:100%;accent-color:#126364}#nav{text-align:center}button,input,select{cursor:pointer}
+@media(max-width:500px){table{font-size:13px}.flex label,select{width:100%}}
+</style>
+<main><header><small>沪深个股　·　2015 — 2023 年旧史　·　L-241</small>
+<h1>量价形态能看出股东户数减少吗？</h1>
+<p>先比较相似走势下的股东户数，再看数据公开之后的交易表现。股东人数变化无法识别买卖双方的身份。</p><small>来源缺少研究期内已有行情并退市的全部 146 只沪深股票。结果仅代表有记录的股票，可能有幸存者偏差。</small></header>
+<section>
+<h2>01　股东户数下降的比例</h2>
+<div class="flex">
+<label>在哪一天看十日形态<select id="edge"><option value="s">期末看，形态与持股变化同期</option><option value="b">期初看，形态先于持股变化</option></select></label>
+<label>股东统计区间<select id="sample"><option value="all">相隔 10 至 16 个交易日</option><option value="exact">恰好 10 个交易日</option><option value="nonquarter">两端均非季末</option><option value="visible">非季末，五个交易日内可见</option></select></label></div>
+<small id="n"></small>
+阴缩阳放组<b id="hitNum"></b><div class="meter"><span id="hit"></span></div>
+相似走势对照组<b id="peerNum"></b><div class="meter"><span id="peer"></span></div>
+<div id="diff" aria-live="polite"></div>
+<small>条形从 0 到 100%。对照要求同一起止交易日、十日涨幅差在 2 个百分点以内、阳线数相差不超过一根、流通市值相差不超过一档。先对每个命中取对照平均，再对命中等权。区间考虑同日聚集和 30 个交易日内的相关性。</small>
+<details><summary>十日阴缩阳放的定义</summary>收盘高于开盘为阳线，低于为阴线。近十日阴阳各至少三根，至少三分之二的阳线比前一天放量、三分之二的阴线比前一天缩量，阳线均量至少为阴线的 1.3 倍。</details>
+</section>
+<section>
+<h2>02　等披露后再买，收益有多少？</h2>
+<p>每期至少 20 家公司。把每只股票的户数对数变化减去涨幅最相近的十家公司的中位数。排序最低的四分之一为相对集中组，最高的四分之一为相对分散组。</p>
+<div class="flex"><label>筛选条件<select id="rule"><option value="C">相对集中</option><option value="F">相对分散</option><option value="W">相对集中，股价表现较强</option><option value="L">相对集中，股价表现较弱</option><option value="P">相对集中，期末阴缩阳放</option><option value="Q">相对分散，期末阴缩阳放</option></select></label>
+<label>每笔收益的计算方式<select id="cost"><option value="net">常规成本</option><option value="gross">不计成本</option><option value="stress">双倍滑点</option><option value="late_net">晚一天买卖，常规成本</option></select></label></div>
+<div id="perf" aria-live="polite"></div>
+<table><thead><tr><th>年份</th><th>可比日</th><th>持有十日均值</th></tr></thead><tbody id="years"></tbody></table>
+<small>统计日后第五个交易日收盘筛选，再下一开盘买入。上表按入场前的决策日等权，非年收益。价格强弱按统计期涨幅是否超过同批中位数区分。</small>
+</section>
+<section><h2>03　同一筛选条件的百万元账户</h2>
+<label>账户只使用常规费率<select id="lag"><option value="0">原定开盘</option><option value="1">延迟一个交易日</option></select></label>
+<p id="summary"></p>
+<svg id="plot" role="img" aria-label="百万元模拟账户净值曲线，虚线为初始本金" viewBox="0 0 700 180" preserveAspectRatio="none"></svg>
+<input id="cursor" type="range" min="0" aria-label="查看账户日期">
+<div id="nav"></div>
+<small>上下限随账户自动调整，虚线为初始本金。每天至多五只，单股预算上限 2%，未用现金无息。未验证逐笔成交，没有独立样本外确认。</small>
+</section>
+<a href="RESULTS.md">报告与限制</a>　<a href="PLAN.md">事前方案</a>　<a href="CHECK.md">复核方法</a>
+</main><script>
+const data=__DATA__,get=id=>document.getElementById(id)
+const num=(x,n=2)=>x==null?'—':x.toLocaleString('zh-CN',{minimumFractionDigits:n,maximumFractionDigits:n})
+const pct=x=>x==null?'—':num(x*100)+'%'
+const pp=x=>x==null?'—':num(x*100)
+function mechanism(){
+ const d=data.mech[get('edge').value][get('sample').value]
+ get('n').textContent='命中 '+num(d.pattern.n,0)+' 次，成功匹配 '+num(d.n,0)+' 次，覆盖 '+num(d.codes,0)+' 只股票。'
+ for(const [id,x] of [['hit',d.hit],['peer',d.control]]){
+ get(id).style.width=(x||0)*100+'%';get(id+'Num').textContent=pct(x)
+ }
+ get('diff').textContent=d.n?'两组相差 '+pp(d.diff)+' 个百分点，近似 95% 区间为 '+pp(d.lo)+' 至 '+pp(d.hi)+' 个百分点。改为每只股票等权，差异为 '+pp(d.code_avg)+' 个百分点。':'没有足够的配对记录。'
+}
+function returns(){
+ const d=data.rules[get('rule').value],f=get('cost').value
+ get('perf').textContent=num(d.n,0)+' 条可比信号，分布在 '+d.dates+' 个交易日。持有十日均值 '+pct(d.means[f])+'。'
+ get('years').innerHTML=Object.entries(d.years).map(([yr,x])=>'<tr><td>'+yr+'</td><td>'+d.dates_by_year[yr]+'</td><td>'+pct(x[f])+'</td></tr>').join('')
+}
+function account(){
+ const d=data.rules[get('rule').value],lag=+get('lag').value,a=d.account[lag],v=d.nav.map(x=>x[lag])
+ get('summary').textContent='累计盈亏 '+num(a.net_profit,0)+' 元，最大回撤 '+pct(a.maxdd)+'，平均仓位 '+pct(a.mean_exposure)+'。'
+ const lo=Math.min(...v),hi=Math.max(...v),y=n=>170-(n-lo)/(hi-lo||1)*160,x=i=>700*i/(v.length-1)
+ const i=+get('cursor').value
+ get('plot').innerHTML='<path d="M0 '+y(1e6)+' H700" stroke="#9a671d" stroke-dasharray="7 4"/><polyline fill="none" stroke="#126364" stroke-width="2" points="'+v.map((n,j)=>x(j).toFixed(2)+','+y(n).toFixed(2)).join(' ')+'"/><path d="M'+x(i)+' 0 V180" stroke="#577a78"/><circle cx="'+x(i)+'" cy="'+y(v[i])+'" r="5" fill="#ad6e15"/>'
+ get('nav').textContent=data.cal[i]+'　净值 '+num(v[i],0)+' 元'
+}
+get('cursor').max=data.cal.length-1
+get('cursor').value=get('cursor').max
+get('rule').onchange=()=>{returns();account()};get('cursor').oninput=get('lag').onchange=account
+get('edge').onchange=get('sample').onchange=mechanism;get('cost').onchange=returns
+mechanism();returns();account()
+</script></html>

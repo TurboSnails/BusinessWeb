@@ -3,26 +3,27 @@
 import gzip
 import hashlib
 import json
-from pathlib import Path
 import time
 from concurrent.futures import ThreadPoolExecutor
-import requests
+from pathlib import Path
+
 import pandas as pd
+import requests
 
 HERE = Path(__file__).resolve().parent
 CACHE = Path("/tmp/L241/counts")
 URL = "https://datacenter-web.eastmoney.com/api/data/v1/get"
 FIELDS = "SECURITY_CODE,END_DATE,HOLD_NOTICE_DATE,HOLDER_NUM,PRE_HOLDER_NUM,PRE_END_DATE,TOTAL_A_SHARES"
-Q = dict(
-    reportName="RPT_HOLDERNUM_DET",
-    columns=FIELDS,
-    filter="(END_DATE>='2014-01-01')(END_DATE<='2023-08-11')(HOLD_NOTICE_DATE<='2023-08-11')",
-    source="WEB",
-    client="WEB",
-    pageSize=500,
-    sortColumns="END_DATE,SECURITY_CODE",
-    sortTypes="1,1",
-)
+Q = {
+    "reportName": "RPT_HOLDERNUM_DET",
+    "columns": FIELDS,
+    "filter": "(END_DATE>='2014-01-01')(END_DATE<='2023-08-11')(HOLD_NOTICE_DATE<='2023-08-11')",
+    "source": "WEB",
+    "client": "WEB",
+    "pageSize": 500,
+    "sortColumns": "END_DATE,SECURITY_CODE",
+    "sortTypes": "1,1",
+}
 
 
 def page(i):
@@ -77,7 +78,8 @@ def fetch():
     )
     (HERE / "source.json").write_text(
         json.dumps(
-            dict(url=URL, query=Q, n=len(rows), pages=[h for r, h in blocks]), indent=2
+            {"url": URL, "query": Q, "n": len(rows), "pages": [h for r, h in blocks]},
+            indent=2,
         )
         + "\n"
     )
