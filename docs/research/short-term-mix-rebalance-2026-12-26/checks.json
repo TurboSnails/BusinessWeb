@@ -1,0 +1,12 @@
+{
+  "SPY": {
+    "days": 6100,
+    "cash": 98,
+    "vendor_difference": 1
+  },
+  "IEF": {
+    "days": 6100,
+    "cash": 291,
+    "vendor_difference": 6
+  }
+}

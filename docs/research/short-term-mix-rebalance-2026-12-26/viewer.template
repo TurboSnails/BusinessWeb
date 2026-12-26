@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>股债偏离与两日交易</title><style>
+*{box-sizing:border-box}body{max-width:980px;margin:auto;padding:30px 18px 48px;background:#f5f4f0;color:#162f3b;font:16px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p{margin:4px 0 10px}h1{font-size:clamp(24px,5vw,38px);letter-spacing:-.04em}h2{font-size:19px}header,small,p{color:#496473}header{font-size:13px;letter-spacing:.13em}section{background:white;border:1px solid #e6e5df;margin:20px 0;padding:20px;border-radius:14px}
+label{display:inline-block;font-size:14px;margin:0 8px 6px 0}select{border:1px solid #98abb0;background:white;color:inherit;padding:8px;border-radius:6px;font:inherit;max-width:100%}
+#metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}#metrics div{padding-top:10px;border-top:2px solid #c0cfcf}b{font-weight:600;font-size:clamp(16px,3vw,26px);display:block}svg{width:100%;display:block}circle{cursor:pointer}#detail{padding:12px 14px;background:#f2f6f6;border-radius:7px;line-height:1.9}span{font-weight:600}.eq{color:#0e7583}.bond{color:#ab511a}@media(max-width:560px){body{padding:20px 10px}section{padding:12px}small{font-size:12px}#metrics{gap:6px}}
+</style>
+<header>L-249　/　美股与美国国债　/　2002 — 2026</header>
+<h1>偏得越远，调仓收益越高吗？</h1>
+<p>组合从 60% 股票与 40% 债券起步。期末买入欠配的一边，或在新一期买入原先超配的一边。每笔从开盘持有到第二天收盘。</p>
+<section><label>规则 <select id="rule"><option value="MF">月末买欠配</option><option value="MR">月初买原超配</option><option value="QF">季末买欠配</option><option value="QR">季初买原超配</option></select></label>
+<label>对照 <select id="ctrl"><option value="10">同期 60/40</option><option value="11">买相反资产</option><option value="12">提前五天</option></select></label>
+<label>分段 <select id="stage"><option value="all">全部</option><option value="early">2015 年以前</option><option value="later">2015 年起</option></select></label>
+<div id="metrics"></div>
+<small>纵轴为扣费后减对照毛收益，单位为百分点。点选查看当次交易。</small>
+<svg id="chart" role="img" aria-label="股票权重偏离与相对收益的散点图"></svg>
+<div><small><span class="eq">● SPY 股票</span>　<span class="bond">● IEF 国债</span>　横轴为股票权重偏离 60% 的百分点，负值为欠配。</small></div></section>
+<section><h2>逐期复盘</h2><label>按信号所属期 <select id="ticket"></select></label>
+<div id="detail"></div></section>
+<small>每边扣 5 基点，买不到记零。信号期指原组合的调仓月份，跨月交易仍归到上一期。现金无息，未计个人税费。历史反复使用，未验证实际订单。</small>
+<script>
+const data=__DATA__,el=id=>document.getElementById(id),val=id=>el(id).value
+const avg=x=>x.reduce((a,b)=>a+b,0)/x.length,num=(x,s=2)=>(x>0?'+':'')+x.toFixed(s)
+let rows=[]
+function plot(){
+ const g=+val('ctrl'),w=el('chart').clientWidth||300,h=365,pad=32,maxX=Math.max(1,Math.ceil(Math.max(...rows.map(r=>Math.abs(r[5])*100)))),maxY=Math.max(1,Math.ceil(Math.max(...rows.map(r=>Math.abs(r[9]-r[g])*100))))
+ const X=x=>pad+(w-2*pad)*(.5+x/(2*maxX)),Y=y=>h/2-10-(h-66)*y/(2*maxY)
+ let s=''
+ for(const t of [-1,-.5,0,.5,1]){
+ const x=X(t*maxX),y=Y(t*maxY),color=t?'#e3e9eb':'#7e969c'
+ s+='<path stroke="'+color+'" d="M'+pad+' '+y+'H'+(w-pad)+' M'+x+' '+Y(-maxY)+' V'+Y(maxY)+'"/><text x="2" y="'+(y+4)+'">'+(t*maxY)+'</text><text text-anchor="middle" x="'+x+'" y="'+(h-15)+'">'+(t*maxX)+'</text>'
+ }
+ rows.forEach((r,i)=>{s+='<circle data-i="'+i+'" cx="'+X(r[5]*100)+'" cy="'+Y((r[9]-r[g])*100)+'" r="4" fill="'+(r[4]?(r[2]==='SPY'?'#0e7583':'#bd5411'):'#60696e')+'" opacity=".62"><title>'+r[0]+' '+r[2]+' '+num((r[9]-r[g])*100)+'</title></circle>'})
+ el('chart').innerHTML='<g fill="#496473" font-size="12">'+s+'<circle id="spot" r="8" fill="none" stroke="#17263f" stroke-width="2" pointer-events="none"/></g>'
+ show()
+}
+function show(){
+ const i=Number(val('ticket')),r=rows[i],c=document.querySelector('[data-i="'+i+'"]'),g=+val('ctrl')
+ for(const a of ['cx','cy'])el('spot').setAttribute(a,c.getAttribute(a))
+ el('detail').innerHTML=r[1]+' 收盘　SPY 权重 '+((.6+r[5])*100).toFixed(2)+'%<br>本期截至信号日，股票 '+num(r[6]*100)+'%，国债 '+num(r[7]*100)+'%<br>'+(r[4]?r[3]+' 开盘买 '+r[2]+'，'+r[4]+' 收盘卖出':'飓风休市，计划订单未成交')+'<br>净收益 '+num(r[9]*100,3)+'%　减对照 '+num((r[9]-r[g])*100,3)+' 个百分点'
+}
+function update(){
+ const g=+val('ctrl')
+ rows=data[val('rule')].filter(r=>val('stage')==='all'||(r[0]<'2015')===(val('stage')==='early'))
+ const metrics=[['期数',rows.length],['净均 · 基点',num(avg(rows.map(r=>r[9]))*10000)],['减对照 · 基点',num(avg(rows.map(r=>r[9]-r[g]))*10000)]]
+ el('metrics').innerHTML=metrics.map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')
+ el('ticket').replaceChildren(...rows.map((r,i)=>new Option(r[0]+' · '+r[2],i)).reverse());plot()
+}
+el('chart').onclick=e=>{if(e.target.hasAttribute('data-i')){el('ticket').value=e.target.dataset.i;show()}}
+for(const id of ['rule','ctrl','stage'])el(id).onchange=update
+el('ticket').onchange=show;addEventListener('resize',plot);update()
+</script></html>
