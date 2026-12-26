@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>转股价下修后五日 · 公告核查</title>
+<style>
+body{margin:4vw auto;padding:0 18px;max-width:1040px;background:#faf9f5;color:#172e36;font:16px/1.65 system-ui,sans-serif}
+h1{font:600 clamp(27px,4vw,40px)/1.25 serif;margin:14px 0}
+small,a{color:#14695e}button,input{font:inherit;border-radius:7px;padding:.45em .85em;border:1px solid #98ada9;background:white;margin:4px 2px;cursor:pointer}button[aria-pressed=true]{background:#154d4a;color:white}
+#stats{display:flex;flex-wrap:wrap;gap:1em;justify-content:space-between;padding:18px;background:#e7efeb;margin:18px 0}
+b{display:block;font-size:1.4rem}table{border-collapse:collapse;width:100%;white-space:nowrap;background:white}td,th{padding:.5em .9em;text-align:right;border-bottom:1px solid #e5e4df}
+th{background:#e7efeb;position:sticky;top:0}tr:hover{background:#f6f0da}
+input{max-width:170px}#list{max-height:60vh;overflow:auto}#count{margin-left:12px}
+</style>
+<small>沪深可转债　 /　 2018 – 2026　 /　 L-253</small>
+<h1>转股价下修后，还剩多少收益？</h1>
+<p>等公告日结束，下一交易日按前收的 105% 限价买入，五个交易日后开盘卖。单边费用 0.15%。每个入场日等权。</p>
+<button value="F">全部</button><button value="H">降幅 ≥ 20%</button><button value="S">降幅 &lt; 20%</button>
+<div id="stats" aria-live="polite"></div>
+<p>“买前”从公告日前一交易日收盘算到拟买入开盘，已包含最后一夜跳空。“差值”为五日净收益减去同所五只相似券的毛收益，单位为百分点。未买按零计。</p>
+<label>查明细 <input type="search" placeholder="债券代码或入场日期"></label><span id="count"></span>
+<div id="list"><table><thead><tr><th>入场日</th><th>债券 / 公告</th><th>旧价 → 新价</th><th>买前</th><th>跳空</th><th>五日净</th><th>差值</th><th>模拟</th><th>时间核对</th></tr></thead><tbody></tbody></table></div>
+<p>明细检索不改变上方整组统计。点击代码打开巨潮原文。时间核对仅指第二索引记录早于入场日 09:15。复用历史，未验证竞价成交。</p>
+<script>
+const [summary,rows]=__DATA__;
+const el=s=>document.querySelector(s),fmt=(v,end='%')=>v===''||v===null?'—':(v>0?'+':'')+(100*v).toFixed(3)+end;
+let rule='F';
+function render(){
+ const s=summary[rule],key=el('input').value.trim();
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.value===rule));
+ el('#stats').innerHTML=[['机会 / 天',s.n+' / '+s.days],['买前涨跌',fmt(s.reprice.before.value)],['五日净均',fmt(s.net)],['相对差值',fmt(s.B.diff,'')],['双费净均',fmt(s.double)]].map(([x,y])=>'<div>'+x+'<b>'+y+'</b></div>').join('');
+ const shown=rows.filter(r=>(rule==='F'||r[0]===rule)&&(r[1].includes(key)||r[2].includes(key)));
+ el('#count').textContent=shown.length+' 条';
+ el('tbody').innerHTML=shown.map(([kind,d,k,o,n,status,b,g,r,x,path,time])=>'<tr>'+[d,'<a href="https://static.cninfo.com.cn/'+path+'" target="_blank" rel="noopener">'+k+'</a>',o+' → '+n,fmt(b),fmt(g),fmt(r),fmt(x,''),{exit:'卖出',unresolved:'未退出',limit:'超限',missing:'缺价'}[status],time==='early'?'已核':'未核'].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{rule=b.value;render()});el('input').oninput=render;render();
+</script></html>
