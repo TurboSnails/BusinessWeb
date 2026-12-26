@@ -38,6 +38,7 @@ def sources():
 
 def get(v):
     from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
 
     file = CACHE / (v["id"] + ".txt")
     if file.exists():
@@ -48,7 +49,7 @@ def get(v):
         doc = PdfReader(p)
         raw = "".join(page.extract_text() for page in doc.pages[:12])
         file.write_text(re.sub(r"\s+", "", raw))
-    except Exception as ex:
+    except (PyPdfError, ValueError, OSError, KeyError) as ex:
         print(v["id"], str(ex), flush=True)
 
 
