@@ -1,0 +1,1575 @@
+{
+  "all-normal-15-100-keep": {
+    "N": {
+      "leaders": {
+        "2022-04": 53105.06175500002,
+        "2020-06": 52676.71295500001,
+        "2022-10": 33506.00256000005
+      },
+      "less1": 155621.6851349963,
+      "less3": 69438.96961999626,
+      "year": {
+        "2020": 59465.42930499997,
+        "2021": 19105.42119000008,
+        "2022": 122807.69690500014,
+        "2023": -26857.617745000156,
+        "2024": -80210.4637550001,
+        "2025": 50994.22462000002,
+        "2026": 63422.05636999995
+      },
+      "changed": {
+        "M": -398129.85202000034,
+        "R": -78070.31010499923
+      },
+      "worst": "2021-07",
+      "dropped": {
+        "2020-04": {
+          "positive": 39,
+          "windows": 0
+        },
+        "2020-05": {
+          "positive": 40,
+          "windows": 1
+        },
+        "2020-06": {
+          "positive": 38,
+          "windows": 2
+        },
+        "2020-07": {
+          "positive": 39,
+          "windows": 3
+        },
+        "2020-08": {
+          "positive": 39,
+          "windows": 4
+        },
+        "2020-09": {
+          "positive": 38,
+          "windows": 5
+        },
+        "2020-10": {
+          "positive": 39,
+          "windows": 6
+        },
+        "2020-11": {
+          "positive": 36,
+          "windows": 7
+        },
+        "2020-12": {
+          "positive": 38,
+          "windows": 8
+        },
+        "2021-01": {
+          "positive": 39,
+          "windows": 9
+        },
+        "2021-02": {
+          "positive": 39,
+          "windows": 10
+        },
+        "2021-03": {
+          "positive": 32,
+          "windows": 11
+        },
+        "2021-04": {
+          "positive": 42,
+          "windows": 12
+        },
+        "2021-05": {
+          "positive": 40,
+          "windows": 12
+        },
+        "2021-06": {
+          "positive": 38,
+          "windows": 12
+        },
+        "2021-07": {
+          "positive": 31,
+          "windows": 12
+        },
+        "2021-08": {
+          "positive": 34,
+          "windows": 12
+        },
+        "2021-09": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2021-10": {
+          "positive": 38,
+          "windows": 12
+        },
+        "2021-11": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2021-12": {
+          "positive": 38,
+          "windows": 12
+        },
+        "2022-01": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2022-02": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2022-03": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2022-04": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2022-05": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2022-06": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2022-07": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2022-08": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2022-09": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2022-10": {
+          "positive": 37,
+          "windows": 12
+        },
+        "2022-11": {
+          "positive": 40,
+          "windows": 12
+        },
+        "2022-12": {
+          "positive": 41,
+          "windows": 12
+        },
+        "2023-01": {
+          "positive": 38,
+          "windows": 12
+        },
+        "2023-02": {
+          "positive": 38,
+          "windows": 12
+        },
+        "2023-03": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2023-04": {
+          "positive": 43,
+          "windows": 12
+        },
+        "2023-05": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2023-06": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2023-07": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2023-08": {
+          "positive": 42,
+          "windows": 12
+        },
+        "2023-09": {
+          "positive": 43,
+          "windows": 12
+        },
+        "2023-10": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2023-11": {
+          "positive": 43,
+          "windows": 12
+        },
+        "2023-12": {
+          "positive": 38,
+          "windows": 12
+        },
+        "2024-01": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2024-02": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2024-03": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2024-04": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2024-05": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2024-06": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2024-07": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2024-08": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2024-09": {
+          "positive": 43,
+          "windows": 12
+        },
+        "2024-10": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2024-11": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2024-12": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2025-01": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2025-02": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2025-03": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2025-04": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2025-05": {
+          "positive": 40,
+          "windows": 12
+        },
+        "2025-06": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2025-07": {
+          "positive": 38,
+          "windows": 12
+        },
+        "2025-08": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2025-09": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2025-10": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2025-11": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2025-12": {
+          "positive": 39,
+          "windows": 11
+        },
+        "2026-01": {
+          "positive": 39,
+          "windows": 10
+        },
+        "2026-02": {
+          "positive": 39,
+          "windows": 9
+        },
+        "2026-03": {
+          "positive": 39,
+          "windows": 8
+        },
+        "2026-04": {
+          "positive": 39,
+          "windows": 7
+        },
+        "2026-05": {
+          "positive": 39,
+          "windows": 6
+        },
+        "2026-06": {
+          "positive": 39,
+          "windows": 5
+        },
+        "2026-07": {
+          "positive": 39,
+          "windows": 4
+        },
+        "2026-08": {
+          "positive": 39,
+          "windows": 3
+        },
+        "2026-09": {
+          "positive": 39,
+          "windows": 2
+        },
+        "2026-10": {
+          "positive": 39,
+          "windows": 1
+        },
+        "2026-11": {
+          "positive": 39,
+          "windows": 0
+        }
+      }
+    },
+    "M": {
+      "leaders": {
+        "2024-09": 95404.35071000003,
+        "2023-05": 57267.77944,
+        "2026-08": 52162.8385
+      },
+      "less1": 249437.42808499828,
+      "less3": 140006.81014499828,
+      "year": {
+        "2020": 2275.5247899999667,
+        "2021": 27065.28618999981,
+        "2022": -37828.73677000006,
+        "2023": 115447.20693999997,
+        "2024": 73324.17594999993,
+        "2025": 40748.76626499997,
+        "2026": 123809.55543
+      },
+      "changed": {
+        "N": -36770.82759000035,
+        "R": 38862.987090000184
+      },
+      "worst": "2024-09",
+      "dropped": {
+        "2020-04": {
+          "positive": 48,
+          "windows": 0
+        },
+        "2020-05": {
+          "positive": 48,
+          "windows": 1
+        },
+        "2020-06": {
+          "positive": 48,
+          "windows": 2
+        },
+        "2020-07": {
+          "positive": 48,
+          "windows": 3
+        },
+        "2020-08": {
+          "positive": 48,
+          "windows": 4
+        },
+        "2020-09": {
+          "positive": 48,
+          "windows": 5
+        },
+        "2020-10": {
+          "positive": 48,
+          "windows": 6
+        },
+        "2020-11": {
+          "positive": 48,
+          "windows": 7
+        },
+        "2020-12": {
+          "positive": 48,
+          "windows": 8
+        },
+        "2021-01": {
+          "positive": 45,
+          "windows": 9
+        },
+        "2021-02": {
+          "positive": 48,
+          "windows": 10
+        },
+        "2021-03": {
+          "positive": 48,
+          "windows": 11
+        },
+        "2021-04": {
+          "positive": 50,
+          "windows": 12
+        },
+        "2021-05": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2021-06": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2021-07": {
+          "positive": 49,
+          "windows": 12
+        },
+        "2021-08": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2021-09": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2021-10": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2021-11": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2021-12": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2022-01": {
+          "positive": 49,
+          "windows": 12
+        },
+        "2022-02": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2022-03": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2022-04": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2022-05": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2022-06": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2022-07": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2022-08": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2022-09": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2022-10": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2022-11": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2022-12": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2023-01": {
+          "positive": 47,
+          "windows": 12
+        },
+        "2023-02": {
+          "positive": 47,
+          "windows": 12
+        },
+        "2023-03": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2023-04": {
+          "positive": 47,
+          "windows": 12
+        },
+        "2023-05": {
+          "positive": 47,
+          "windows": 12
+        },
+        "2023-06": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2023-07": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2023-08": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2023-09": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2023-10": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2023-11": {
+          "positive": 43,
+          "windows": 12
+        },
+        "2023-12": {
+          "positive": 49,
+          "windows": 12
+        },
+        "2024-01": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2024-02": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2024-03": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2024-04": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2024-05": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2024-06": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2024-07": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2024-08": {
+          "positive": 49,
+          "windows": 12
+        },
+        "2024-09": {
+          "positive": 40,
+          "windows": 12
+        },
+        "2024-10": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2024-11": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2024-12": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2025-01": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2025-02": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2025-03": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2025-04": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2025-05": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2025-06": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2025-07": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2025-08": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2025-09": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2025-10": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2025-11": {
+          "positive": 48,
+          "windows": 12
+        },
+        "2025-12": {
+          "positive": 48,
+          "windows": 11
+        },
+        "2026-01": {
+          "positive": 48,
+          "windows": 10
+        },
+        "2026-02": {
+          "positive": 48,
+          "windows": 9
+        },
+        "2026-03": {
+          "positive": 48,
+          "windows": 8
+        },
+        "2026-04": {
+          "positive": 48,
+          "windows": 7
+        },
+        "2026-05": {
+          "positive": 48,
+          "windows": 6
+        },
+        "2026-06": {
+          "positive": 48,
+          "windows": 5
+        },
+        "2026-07": {
+          "positive": 48,
+          "windows": 4
+        },
+        "2026-08": {
+          "positive": 48,
+          "windows": 3
+        },
+        "2026-09": {
+          "positive": 48,
+          "windows": 2
+        },
+        "2026-10": {
+          "positive": 48,
+          "windows": 1
+        },
+        "2026-11": {
+          "positive": 48,
+          "windows": 0
+        }
+      }
+    },
+    "R": {
+      "leaders": {
+        "2021-07": 186369.60577999998,
+        "2020-12": 121039.96386000002,
+        "2026-04": 99335.46666
+      },
+      "less1": 788102.9526649964,
+      "less3": 567727.5221449963,
+      "year": {
+        "2020": 195777.34862499996,
+        "2021": 364596.06198000006,
+        "2022": 43313.14491500001,
+        "2023": 47695.40214499993,
+        "2024": -20672.08849500012,
+        "2025": 245016.89509000006,
+        "2026": 98745.79418500008
+      },
+      "changed": {
+        "N": 31438.283305000048,
+        "M": -845.3018099999754
+      },
+      "worst": "2021-10",
+      "dropped": {
+        "2020-04": {
+          "positive": 41,
+          "windows": 0
+        },
+        "2020-05": {
+          "positive": 41,
+          "windows": 1
+        },
+        "2020-06": {
+          "positive": 41,
+          "windows": 2
+        },
+        "2020-07": {
+          "positive": 41,
+          "windows": 3
+        },
+        "2020-08": {
+          "positive": 41,
+          "windows": 4
+        },
+        "2020-09": {
+          "positive": 41,
+          "windows": 5
+        },
+        "2020-10": {
+          "positive": 41,
+          "windows": 6
+        },
+        "2020-11": {
+          "positive": 41,
+          "windows": 7
+        },
+        "2020-12": {
+          "positive": 41,
+          "windows": 8
+        },
+        "2021-01": {
+          "positive": 41,
+          "windows": 9
+        },
+        "2021-02": {
+          "positive": 41,
+          "windows": 10
+        },
+        "2021-03": {
+          "positive": 41,
+          "windows": 11
+        },
+        "2021-04": {
+          "positive": 41,
+          "windows": 12
+        },
+        "2021-05": {
+          "positive": 41,
+          "windows": 12
+        },
+        "2021-06": {
+          "positive": 41,
+          "windows": 12
+        },
+        "2021-07": {
+          "positive": 41,
+          "windows": 12
+        },
+        "2021-08": {
+          "positive": 41,
+          "windows": 12
+        },
+        "2021-09": {
+          "positive": 41,
+          "windows": 12
+        },
+        "2021-10": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2021-11": {
+          "positive": 41,
+          "windows": 12
+        },
+        "2021-12": {
+          "positive": 42,
+          "windows": 12
+        },
+        "2022-01": {
+          "positive": 41,
+          "windows": 12
+        },
+        "2022-02": {
+          "positive": 42,
+          "windows": 12
+        },
+        "2022-03": {
+          "positive": 42,
+          "windows": 12
+        },
+        "2022-04": {
+          "positive": 44,
+          "windows": 12
+        },
+        "2022-05": {
+          "positive": 40,
+          "windows": 12
+        },
+        "2022-06": {
+          "positive": 40,
+          "windows": 12
+        },
+        "2022-07": {
+          "positive": 42,
+          "windows": 12
+        },
+        "2022-08": {
+          "positive": 42,
+          "windows": 12
+        },
+        "2022-09": {
+          "positive": 41,
+          "windows": 12
+        },
+        "2022-10": {
+          "positive": 41,
+          "windows": 12
+        },
+        "2022-11": {
+          "positive": 42,
+          "windows": 12
+        },
+        "2022-12": {
+          "positive": 43,
+          "windows": 12
+        },
+        "2023-01": {
+          "positive": 41,
+          "windows": 12
+        },
+        "2023-02": {
+          "positive": 45,
+          "windows": 12
+        },
+        "2023-03": {
+          "positive": 43,
+          "windows": 12
+        },
+        "2023-04": {
+          "positive": 41,
+          "windows": 12
+        },
+        "2023-05": {
+          "positive": 40,
+          "windows": 12
+        },
+        "2023-06": {
+          "positive": 40,
+          "windows": 12
+        },
+        "2023-07": {
+          "positive": 41,
+          "windows": 12
+        },
+        "2023-08": {
+          "positive": 42,
+          "windows": 12
+        },
+        "2023-09": {
+          "positive": 41,
+          "windows": 12
+        },
+        "2023-10": {
+          "positive": 40,
+          "windows": 12
+        },
+        "2023-11": {
+          "positive": 40,
+          "windows": 12
+        },
+        "2023-12": {
+          "positive": 43,
+          "windows": 12
+        },
+        "2024-01": {
+          "positive": 40,
+          "windows": 12
+        },
+        "2024-02": {
+          "positive": 40,
+          "windows": 12
+        },
+        "2024-03": {
+          "positive": 41,
+          "windows": 12
+        },
+        "2024-04": {
+          "positive": 41,
+          "windows": 12
+        },
+        "2024-05": {
+          "positive": 44,
+          "windows": 12
+        },
+        "2024-06": {
+          "positive": 43,
+          "windows": 12
+        },
+        "2024-07": {
+          "positive": 44,
+          "windows": 12
+        },
+        "2024-08": {
+          "positive": 41,
+          "windows": 12
+        },
+        "2024-09": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2024-10": {
+          "positive": 44,
+          "windows": 12
+        },
+        "2024-11": {
+          "positive": 42,
+          "windows": 12
+        },
+        "2024-12": {
+          "positive": 39,
+          "windows": 12
+        },
+        "2025-01": {
+          "positive": 41,
+          "windows": 12
+        },
+        "2025-02": {
+          "positive": 40,
+          "windows": 12
+        },
+        "2025-03": {
+          "positive": 40,
+          "windows": 12
+        },
+        "2025-04": {
+          "positive": 41,
+          "windows": 12
+        },
+        "2025-05": {
+          "positive": 41,
+          "windows": 12
+        },
+        "2025-06": {
+          "positive": 41,
+          "windows": 12
+        },
+        "2025-07": {
+          "positive": 41,
+          "windows": 12
+        },
+        "2025-08": {
+          "positive": 41,
+          "windows": 12
+        },
+        "2025-09": {
+          "positive": 41,
+          "windows": 12
+        },
+        "2025-10": {
+          "positive": 41,
+          "windows": 12
+        },
+        "2025-11": {
+          "positive": 41,
+          "windows": 12
+        },
+        "2025-12": {
+          "positive": 41,
+          "windows": 11
+        },
+        "2026-01": {
+          "positive": 41,
+          "windows": 10
+        },
+        "2026-02": {
+          "positive": 41,
+          "windows": 9
+        },
+        "2026-03": {
+          "positive": 41,
+          "windows": 8
+        },
+        "2026-04": {
+          "positive": 41,
+          "windows": 7
+        },
+        "2026-05": {
+          "positive": 41,
+          "windows": 6
+        },
+        "2026-06": {
+          "positive": 41,
+          "windows": 5
+        },
+        "2026-07": {
+          "positive": 41,
+          "windows": 4
+        },
+        "2026-08": {
+          "positive": 41,
+          "windows": 3
+        },
+        "2026-09": {
+          "positive": 41,
+          "windows": 2
+        },
+        "2026-10": {
+          "positive": 41,
+          "windows": 1
+        },
+        "2026-11": {
+          "positive": 41,
+          "windows": 0
+        }
+      }
+    }
+  },
+  "hour-strict-30-100-keep": {
+    "N": {
+      "leaders": {
+        "2026-07": 33436.26539000003,
+        "2023-12": 28533.33279,
+        "2025-07": 24587.86135000008
+      },
+      "less1": 8380.692179997262,
+      "less3": -44740.50196000282,
+      "year": {
+        "2023": -2225.603099999935,
+        "2024": -59994.40581999997,
+        "2025": 49760.61825000025,
+        "2026": 54276.34823999998
+      },
+      "changed": {
+        "M": -128473.13475000052,
+        "R": 377.2489599999826
+      },
+      "worst": "2025-01",
+      "dropped": {
+        "2023-09": {
+          "positive": 15,
+          "windows": 0
+        },
+        "2023-10": {
+          "positive": 15,
+          "windows": 1
+        },
+        "2023-11": {
+          "positive": 15,
+          "windows": 2
+        },
+        "2023-12": {
+          "positive": 15,
+          "windows": 3
+        },
+        "2024-01": {
+          "positive": 16,
+          "windows": 4
+        },
+        "2024-02": {
+          "positive": 15,
+          "windows": 5
+        },
+        "2024-03": {
+          "positive": 15,
+          "windows": 6
+        },
+        "2024-04": {
+          "positive": 15,
+          "windows": 7
+        },
+        "2024-05": {
+          "positive": 15,
+          "windows": 8
+        },
+        "2024-06": {
+          "positive": 15,
+          "windows": 9
+        },
+        "2024-07": {
+          "positive": 15,
+          "windows": 10
+        },
+        "2024-08": {
+          "positive": 16,
+          "windows": 11
+        },
+        "2024-09": {
+          "positive": 20,
+          "windows": 12
+        },
+        "2024-10": {
+          "positive": 15,
+          "windows": 12
+        },
+        "2024-11": {
+          "positive": 15,
+          "windows": 12
+        },
+        "2024-12": {
+          "positive": 15,
+          "windows": 12
+        },
+        "2025-01": {
+          "positive": 14,
+          "windows": 12
+        },
+        "2025-02": {
+          "positive": 15,
+          "windows": 12
+        },
+        "2025-03": {
+          "positive": 15,
+          "windows": 12
+        },
+        "2025-04": {
+          "positive": 14,
+          "windows": 12
+        },
+        "2025-05": {
+          "positive": 15,
+          "windows": 12
+        },
+        "2025-06": {
+          "positive": 15,
+          "windows": 12
+        },
+        "2025-07": {
+          "positive": 14,
+          "windows": 12
+        },
+        "2025-08": {
+          "positive": 15,
+          "windows": 12
+        },
+        "2025-09": {
+          "positive": 15,
+          "windows": 12
+        },
+        "2025-10": {
+          "positive": 15,
+          "windows": 12
+        },
+        "2025-11": {
+          "positive": 15,
+          "windows": 12
+        },
+        "2025-12": {
+          "positive": 15,
+          "windows": 11
+        },
+        "2026-01": {
+          "positive": 15,
+          "windows": 10
+        },
+        "2026-02": {
+          "positive": 15,
+          "windows": 9
+        },
+        "2026-03": {
+          "positive": 15,
+          "windows": 8
+        },
+        "2026-04": {
+          "positive": 15,
+          "windows": 7
+        },
+        "2026-05": {
+          "positive": 15,
+          "windows": 6
+        },
+        "2026-06": {
+          "positive": 15,
+          "windows": 5
+        },
+        "2026-07": {
+          "positive": 15,
+          "windows": 4
+        },
+        "2026-08": {
+          "positive": 15,
+          "windows": 3
+        },
+        "2026-09": {
+          "positive": 15,
+          "windows": 2
+        },
+        "2026-10": {
+          "positive": 15,
+          "windows": 1
+        },
+        "2026-11": {
+          "positive": 15,
+          "windows": 0
+        }
+      }
+    },
+    "M": {
+      "leaders": {
+        "2023-11": 50630.02313000006,
+        "2024-09": 45372.491659999985,
+        "2025-12": 22005.906560000018
+      },
+      "less1": 95094.60801000013,
+      "less3": 27716.209790000124,
+      "year": {
+        "2023": 16457.48554000014,
+        "2024": 48052.01768000002,
+        "2025": 40858.86982999995,
+        "2026": 40356.25809000025
+      },
+      "changed": {
+        "N": 10937.523769999912,
+        "R": -1649.316760000016
+      },
+      "worst": "2024-09",
+      "dropped": {
+        "2023-09": {
+          "positive": 26,
+          "windows": 0
+        },
+        "2023-10": {
+          "positive": 26,
+          "windows": 1
+        },
+        "2023-11": {
+          "positive": 26,
+          "windows": 2
+        },
+        "2023-12": {
+          "positive": 26,
+          "windows": 3
+        },
+        "2024-01": {
+          "positive": 26,
+          "windows": 4
+        },
+        "2024-02": {
+          "positive": 26,
+          "windows": 5
+        },
+        "2024-03": {
+          "positive": 26,
+          "windows": 6
+        },
+        "2024-04": {
+          "positive": 26,
+          "windows": 7
+        },
+        "2024-05": {
+          "positive": 26,
+          "windows": 8
+        },
+        "2024-06": {
+          "positive": 26,
+          "windows": 9
+        },
+        "2024-07": {
+          "positive": 26,
+          "windows": 10
+        },
+        "2024-08": {
+          "positive": 26,
+          "windows": 11
+        },
+        "2024-09": {
+          "positive": 22,
+          "windows": 12
+        },
+        "2024-10": {
+          "positive": 26,
+          "windows": 12
+        },
+        "2024-11": {
+          "positive": 26,
+          "windows": 12
+        },
+        "2024-12": {
+          "positive": 26,
+          "windows": 12
+        },
+        "2025-01": {
+          "positive": 26,
+          "windows": 12
+        },
+        "2025-02": {
+          "positive": 26,
+          "windows": 12
+        },
+        "2025-03": {
+          "positive": 26,
+          "windows": 12
+        },
+        "2025-04": {
+          "positive": 26,
+          "windows": 12
+        },
+        "2025-05": {
+          "positive": 26,
+          "windows": 12
+        },
+        "2025-06": {
+          "positive": 26,
+          "windows": 12
+        },
+        "2025-07": {
+          "positive": 26,
+          "windows": 12
+        },
+        "2025-08": {
+          "positive": 26,
+          "windows": 12
+        },
+        "2025-09": {
+          "positive": 26,
+          "windows": 12
+        },
+        "2025-10": {
+          "positive": 26,
+          "windows": 12
+        },
+        "2025-11": {
+          "positive": 26,
+          "windows": 12
+        },
+        "2025-12": {
+          "positive": 26,
+          "windows": 11
+        },
+        "2026-01": {
+          "positive": 26,
+          "windows": 10
+        },
+        "2026-02": {
+          "positive": 26,
+          "windows": 9
+        },
+        "2026-03": {
+          "positive": 26,
+          "windows": 8
+        },
+        "2026-04": {
+          "positive": 26,
+          "windows": 7
+        },
+        "2026-05": {
+          "positive": 26,
+          "windows": 6
+        },
+        "2026-06": {
+          "positive": 26,
+          "windows": 5
+        },
+        "2026-07": {
+          "positive": 26,
+          "windows": 4
+        },
+        "2026-08": {
+          "positive": 26,
+          "windows": 3
+        },
+        "2026-09": {
+          "positive": 26,
+          "windows": 2
+        },
+        "2026-10": {
+          "positive": 26,
+          "windows": 1
+        },
+        "2026-11": {
+          "positive": 26,
+          "windows": 0
+        }
+      }
+    },
+    "R": {
+      "leaders": {
+        "2025-12": 72574.69956000002,
+        "2026-11": 57137.71665000002,
+        "2025-04": 29825.27856000008
+      },
+      "less1": 8254.857100001376,
+      "less3": -78708.13810999872,
+      "year": {
+        "2023": -27333.112639999832,
+        "2024": -75411.39395999942,
+        "2025": 159277.06330000097,
+        "2026": 24296.99996000054
+      },
+      "changed": {
+        "N": 0.0,
+        "M": -11697.27554000006
+      },
+      "worst": "2025-12",
+      "dropped": {
+        "2023-09": {
+          "positive": 17,
+          "windows": 0
+        },
+        "2023-10": {
+          "positive": 17,
+          "windows": 1
+        },
+        "2023-11": {
+          "positive": 17,
+          "windows": 2
+        },
+        "2023-12": {
+          "positive": 17,
+          "windows": 3
+        },
+        "2024-01": {
+          "positive": 17,
+          "windows": 4
+        },
+        "2024-02": {
+          "positive": 17,
+          "windows": 5
+        },
+        "2024-03": {
+          "positive": 17,
+          "windows": 6
+        },
+        "2024-04": {
+          "positive": 17,
+          "windows": 7
+        },
+        "2024-05": {
+          "positive": 17,
+          "windows": 8
+        },
+        "2024-06": {
+          "positive": 17,
+          "windows": 9
+        },
+        "2024-07": {
+          "positive": 18,
+          "windows": 10
+        },
+        "2024-08": {
+          "positive": 17,
+          "windows": 11
+        },
+        "2024-09": {
+          "positive": 17,
+          "windows": 12
+        },
+        "2024-10": {
+          "positive": 17,
+          "windows": 12
+        },
+        "2024-11": {
+          "positive": 18,
+          "windows": 12
+        },
+        "2024-12": {
+          "positive": 17,
+          "windows": 12
+        },
+        "2025-01": {
+          "positive": 17,
+          "windows": 12
+        },
+        "2025-02": {
+          "positive": 16,
+          "windows": 12
+        },
+        "2025-03": {
+          "positive": 16,
+          "windows": 12
+        },
+        "2025-04": {
+          "positive": 16,
+          "windows": 12
+        },
+        "2025-05": {
+          "positive": 17,
+          "windows": 12
+        },
+        "2025-06": {
+          "positive": 16,
+          "windows": 12
+        },
+        "2025-07": {
+          "positive": 17,
+          "windows": 12
+        },
+        "2025-08": {
+          "positive": 17,
+          "windows": 12
+        },
+        "2025-09": {
+          "positive": 17,
+          "windows": 12
+        },
+        "2025-10": {
+          "positive": 17,
+          "windows": 12
+        },
+        "2025-11": {
+          "positive": 17,
+          "windows": 12
+        },
+        "2025-12": {
+          "positive": 14,
+          "windows": 11
+        },
+        "2026-01": {
+          "positive": 17,
+          "windows": 10
+        },
+        "2026-02": {
+          "positive": 17,
+          "windows": 9
+        },
+        "2026-03": {
+          "positive": 17,
+          "windows": 8
+        },
+        "2026-04": {
+          "positive": 17,
+          "windows": 7
+        },
+        "2026-05": {
+          "positive": 17,
+          "windows": 6
+        },
+        "2026-06": {
+          "positive": 17,
+          "windows": 5
+        },
+        "2026-07": {
+          "positive": 17,
+          "windows": 4
+        },
+        "2026-08": {
+          "positive": 17,
+          "windows": 3
+        },
+        "2026-09": {
+          "positive": 17,
+          "windows": 2
+        },
+        "2026-10": {
+          "positive": 17,
+          "windows": 1
+        },
+        "2026-11": {
+          "positive": 17,
+          "windows": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三类转债订单共用现金</title>
+<style>
+*{box-sizing:border-box}body{max-width:1030px;margin:auto;padding:4vw;background:#f6f5f0;color:#142d3a;font:15px/1.65 system-ui;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(23px,4vw,36px);margin:4px 0 6px}p,small,label,footer{color:#496170}header{color:#785325;letter-spacing:2px;font-size:13px}main{padding:clamp(10px,2vw,22px);background:#fff;border:1px solid #d6dedf;margin:18px 0;border-radius:10px}
+select{border:1px solid #b9c7cd;background:white;color:#142d3a;padding:9px;max-width:100%;font:inherit;border-radius:6px;min-width:0}
+nav,section{display:flex;flex-wrap:wrap;gap:10px}nav label{display:grid;gap:3px;min-width:0}section div{flex:1 1 135px}b{display:block;font-size:21px;font-weight:600}
+svg{width:100%;height:230px;display:block;margin-top:14px}#hint{background:#f2f5f5;padding:7px;font-size:14px}#hint span{display:inline-block;margin-right:12px}
+input{width:100%;accent-color:#00665d}table{width:100%;text-align:right;border-collapse:collapse;font-size:clamp(12px,1.8vw,15px)}
+td,th{padding:6px 2px;border-bottom:1px solid #dfe5e5}th{font-weight:500}tr :first-child{text-align:left}tr.current{background:#e4f4ef}tr.alt{background:#fff0df}
+h2{font-size:17px;margin:12px 0 6px}.green{color:#00665d}.brown{color:#a15413}@media(max-width:575px){nav label:first-child{width:100%}select{font-size:13px}section div{flex-basis:110px}b{font-size:18px}}
+</style>
+<header>可转债执行审计　 /　 L-251</header>
+<h1>把三类订单放进同一个账户</h1>
+<p>N 上市初期持有十日　 M 上市当月末持有五日　 R 不提前赎回公告后持有五日</p>
+<nav><label>执行情景<select id="scenario"></select></label><label>考察哪一类的贡献<select id="leg"><option value="M">M 月末五日</option><option value="N">N 新券十日</option><option value="R">R 不赎回五日</option></select></label></nav>
+<main>
+<section id="stats"></section>
+<svg role="img" aria-label="三类合账和拿掉一类后每日收盘权益，单位万元"></svg><div id="hint"></div>
+<input type="range" min="0" id="day" aria-label="选择交易日">
+<div id="explain"></div>
+<h2>相同本金下的七个账户</h2>
+<table><thead><tr><th>账户</th><th>成交</th><th>净利 / 万</th><th>年化</th><th>回撤</th></tr></thead><tbody></tbody></table>
+</main>
+<footer>每笔预留 10 万元，当天卖款次日可用。较小本金对应更高的单券权重。近期从 2023-09-18 重启，严格时点跳过公告标称日，小时情景以第二段首价模拟，缺报时在该端用开盘价。剔除缺报含事后信息。重抽区间只用于描述。各组均未经独立验证。</footer>
+<script>
+const [results,paths,inc]=__DATA__;
+const el=id=>document.getElementById(id),sel=el('scenario'),slider=el('day'),svg=document.querySelector('svg'),wan=x=>(x/1e4).toFixed(2),pct=x=>(100*x).toFixed(2)+'%',num=x=>Math.round(x).toLocaleString("zh-CN")
+for(const key of Object.keys(results)){
+const [mode,t,bp,cap,flag]=key.split('-')
+const label=[{all:'全期',new:'近期',hour:'近期晚一小时'}[mode],t==='normal'?'原时点':'严格',bp+'基点',cap+'万',flag==='clean'?'剔除缺报':''].filter(Boolean).join(' · ')
+sel.add(new Option(label,key))}
+let cur,alt,coord
+function update(){
+let k=sel.value,l=el('leg').value
+cur=paths[k];alt='NMR'.replace(l,'')
+let g=results[k],x=g.NMR,a=inc[k][l],c=a.ci[0]
+slider.max=cur.days.length-1;slider.value=slider.max
+el('stats').innerHTML=[['合账净利',wan(x.pnl)+' 万'],['合账年化',pct(x.cagr)],['最大收盘回撤',pct(x.dd)],['加入 '+l+' 后净增',wan(a.diff)+' 万']].map(([u,v])=>'<div><small>'+u+'</small><b>'+v+'</b></div>').join('')
+el('explain').innerHTML='<p>'+l+' 自身赚亏 '+num(a.self)+' 元，其他订单变化 '+num(a.other)+' 元。按入场月平均，合账比 '+alt+' 多 '+num(a.mean[0])+' 元，95% 描述区间为 '+num(c[0])+' 到 '+num(c[1])+' 元。</p>'
+document.querySelector('tbody').innerHTML=Object.entries(g).map(([b,r])=>'<tr class="'+(b==='NMR'?'current':b===alt?'alt':'')+'"><td>'+b+'</td><td>'+r.counts.fill+'</td><td>'+wan(r.pnl)+'</td><td>'+pct(r.cagr)+'</td><td>'+pct(r.dd)+'</td></tr>').join('')
+draw()}
+function draw(){
+let w=svg.clientWidth,nav=cur.nav,a=nav.NMR,b=nav[alt],lo=Math.min(...a,...b),hi=Math.max(...a,...b)
+coord=i=>48+(w-58)*i/(a.length-1)
+let y=v=>10+193*(hi-v)/(hi-lo),s=''
+for(let i=0;i<=4;i++){let z=lo+i*(hi-lo)/4;s+='<path stroke="#dce5e3" d="M48 '+y(z)+' H'+w+'"/><text x="0" y="'+(y(z)+4)+'" fill="#48616e" font-size="11">'+(z/10000).toFixed(1)+'万</text>'}
+for(let [arr,col] of [[b,'#a15413'],[a,'#00665d']])s+='<path fill="none" stroke="'+col+'" stroke-width="1.7" d="M'+arr.map((v,i)=>coord(i).toFixed(2)+' '+y(v).toFixed(2)).join(' L')+'"/>'
+svg.innerHTML=s+'<path id="line" stroke="#435765" stroke-dasharray="3 2"/><text x="48" y="225" font-size="11">'+cur.days[0]+'</text><text x="'+(w-10)+'" y="225" text-anchor="end" font-size="11">'+cur.days.at(-1)+'</text>';detail()}
+function detail(){
+let i=Number(slider.value);el('line').setAttribute('d','M'+coord(i)+' 6 V207')
+el('hint').innerHTML='<span>'+cur.days[i]+'</span><span class="green">NMR '+num(cur.nav.NMR[i])+' 元</span><span class="brown">'+alt+' '+num(cur.nav[alt][i])+' 元</span>'}
+svg.onpointermove=e=>{slider.value=Math.round((e.clientX-svg.getBoundingClientRect().left-48)*(cur.days.length-1)/(svg.clientWidth-58));detail()}
+slider.oninput=detail;sel.onchange=el('leg').onchange=update;window.onresize=draw;update()
+</script></html>
