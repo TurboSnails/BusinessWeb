@@ -1,0 +1,12 @@
+url,sha256
+https://query1.finance.yahoo.com/v8/finance/chart/2800.HK?interval=1d&period1=1483142400&period2=1795910400&events=div%2Csplits,58823f181d7c8bf216706f97459284bf121754e5e692280ae4a4e4bf462f3492
+"https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=hk02800,day,2017-01-01,2017-12-31,640",b7f7b6efb5e3c348e11628c1942793c03d4fcec7d429af0a88e35dbaa24318d2
+"https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=hk02800,day,2018-01-01,2018-12-31,640",e013d1a42219f143540a374749f92393450613a37ddcb90429136371123ac7f5
+"https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=hk02800,day,2019-01-01,2019-12-31,640",e2750200f132ba1d980c1c1537ec239fe5e9845f2684f5f79f6f3fd00f2ddf19
+"https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=hk02800,day,2020-01-01,2020-12-31,640",933035aa7a0ce0a5b43958591ddc3bff48279566ba8195447d8aded586d6fc67
+"https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=hk02800,day,2021-01-01,2021-12-31,640",b22ce151e8b78708bf46d20f320e59bd4397274081d38aaac168a27af1827649
+"https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=hk02800,day,2022-01-01,2022-12-31,640",3b3eade8dede0151cf6550b8cf0d1a57b62258ee7e44ffa1889d86cff515f251
+"https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=hk02800,day,2023-01-01,2023-12-31,640",613024440b152fdc5dcb813e5c1cff121ef4b230a607709583db3c31229e7339
+"https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=hk02800,day,2024-01-01,2024-12-31,640",daff8573b4bd2ae75188d934cfc60cfbffa83ca8b75a3effb59b392fe21fd5b7
+"https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=hk02800,day,2025-01-01,2025-12-31,640",c7a4dd00454499e4291cbe53d4a3048fc6455c6c13460f29db87ba58669b7e99
+"https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=hk02800,day,2026-01-01,2026-12-31,640",0195606bd36eeb36774a13d59fdf8b47642577a4c44e89a71742baa12df33cdf
