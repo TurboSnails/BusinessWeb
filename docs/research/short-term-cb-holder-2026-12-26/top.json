@@ -1,0 +1,57 @@
+[
+  {
+    "id": "1224887290",
+    "code": "123256",
+    "name": "恒帅转债",
+    "entry": "2025-12-22",
+    "path": "finalpage/2025-12-19/1224887290.PDF",
+    "net": 0.12308028246987535,
+    "bond_code": true,
+    "mentions": 2,
+    "sha256": "e93cc203bf204fc71fa5a399fed11ba5c76839d5b8fa70399abb1ffcc8d8b22f"
+  },
+  {
+    "id": "1221256948",
+    "code": "123240",
+    "name": "楚天转债",
+    "entry": "2024-09-23",
+    "path": "finalpage/2024-09-21/1221256948.PDF",
+    "net": 0.11354492338462019,
+    "bond_code": true,
+    "mentions": 6,
+    "sha256": "02cd3ae2db33b5165152948d60e452a5c6aedb2230971def728a517bd20cdf49"
+  },
+  {
+    "id": "1219790794",
+    "code": "113658",
+    "name": "密卫转债",
+    "entry": "2024-04-26",
+    "path": "finalpage/2024-04-25/1219790794.PDF",
+    "net": 0.10839459779135319,
+    "bond_code": true,
+    "mentions": 8,
+    "sha256": "1b8763ec6d5d6b88e23cc089eb37f2666367d682f1af4c1d6d3a922beb97d99c"
+  },
+  {
+    "id": "1215013584",
+    "code": "127057",
+    "name": "盘龙转债",
+    "entry": "2022-11-04",
+    "path": "finalpage/2022-11-03/1215013584.PDF",
+    "net": 0.107238405291326,
+    "bond_code": true,
+    "mentions": 13,
+    "sha256": "bcf1aab9c13289d53ba49a08a1a98d7cf4588e50444b09642b37094dc7e945b8"
+  },
+  {
+    "id": "1224949763",
+    "code": "111023",
+    "name": "利柏转债",
+    "entry": "2026-01-28",
+    "path": "finalpage/2026-01-27/1224949763.PDF",
+    "net": 0.08191977278906615,
+    "bond_code": true,
+    "mentions": 12,
+    "sha256": "68db3e92a9b0f650eb3bd451a6003c0741c7530805014dea51b8b1f8158aa8fb"
+  }
+]

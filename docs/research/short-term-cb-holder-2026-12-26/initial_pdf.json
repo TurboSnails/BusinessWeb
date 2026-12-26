@@ -1,0 +1,502 @@
+[
+  {
+    "id": "1206545545",
+    "path": "finalpage/2019-08-20/1206545545.PDF",
+    "sha256": "677ec57097268c9a4937531a7db463384ef8f84fda3d8983f5c1beb4a32a0d3f",
+    "code": "113535",
+    "name": "大业转债",
+    "code_found": false,
+    "name_found": true,
+    "mentions": 7
+  },
+  {
+    "id": "1204375510",
+    "path": "finalpage/2018-01-31/1204375510.PDF",
+    "sha256": "205372937f12b80b41bedc2443fec7313efb8612cdbdc0c20ac5f2106416983e",
+    "code": "113015",
+    "name": "隆基转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 13
+  },
+  {
+    "id": "1205462194",
+    "path": "finalpage/2018-09-22/1205462194.PDF",
+    "sha256": "4c374d5ff0e7b3424b00bb609fda41b37157942bca70cbba020eba4456ba02fd",
+    "code": "128021",
+    "name": "兄弟转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 6
+  },
+  {
+    "id": "1209162168",
+    "path": "finalpage/2021-01-21/1209162168.PDF",
+    "sha256": "84a6241204c5e72cbdf99987f8c9ea3734d5e7fa31bfc88e8789b7573f1f3ad3",
+    "code": "123082",
+    "name": "北陆转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 7
+  },
+  {
+    "id": "1209330351",
+    "path": "finalpage/2021-03-04/1209330351.PDF",
+    "sha256": "d5d6e24acf2236be03b7a72aad859ac09619318e81fe82e1cf18d14d636ad7de",
+    "code": "128131",
+    "name": "崇达转2",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 7
+  },
+  {
+    "id": "1206972479",
+    "path": "finalpage/2019-10-11/1206972479.PDF",
+    "sha256": "0a5910e564a843b53c58e04c271c0c53b43c832effae3f3b35da33da56744fb8",
+    "code": "113528",
+    "name": "长城转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 10
+  },
+  {
+    "id": "1208994896",
+    "path": "finalpage/2020-12-26/1208994896.PDF",
+    "sha256": "f188d52cd2ffa4d7c681cf9be84e0fa8db259d904d8d228d3cbc19f0f7636359",
+    "code": "128139",
+    "name": "祥鑫转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 11
+  },
+  {
+    "id": "1208049653",
+    "path": "finalpage/2020-07-21/1208049653.PDF",
+    "sha256": "5fd6a9f3b6b19e76de5834174a5a4667d706b390dd87eb8532ce5903760f3d2f",
+    "code": "128106",
+    "name": "华统转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 11
+  },
+  {
+    "id": "1216403317",
+    "path": "finalpage/2023-04-14/1216403317.PDF",
+    "sha256": "d06e4986eef2e39150980c912af1202a5d78dbb6cc17f04f5823463b6e754fa9",
+    "code": "127052",
+    "name": "西子转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 14
+  },
+  {
+    "id": "1207172776",
+    "path": "finalpage/2019-12-18/1207172776.PDF",
+    "sha256": "06a98a71c804b5cd2ae590ce71ffa599a35cc904c831528697a37feb5175c1b8",
+    "code": "128081",
+    "name": "海亮转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 10
+  },
+  {
+    "id": "1214525515",
+    "path": "finalpage/2022-09-03/1214525515.PDF",
+    "sha256": "d73d9e8ba33e759db44ba2a7cecd5420bb97f339681f68f2ada4f5f12c06a444",
+    "code": "113626",
+    "name": "伯特转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 7
+  },
+  {
+    "id": "1222534761",
+    "path": "finalpage/2025-02-14/1222534761.PDF",
+    "sha256": "1daf0729e2301aa231df436de25797f54cea0fb5d280d577c944886251616df7",
+    "code": "113687",
+    "name": "振华转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 16
+  },
+  {
+    "id": "1208800801",
+    "path": "finalpage/2020-11-26/1208800801.PDF",
+    "sha256": "3e68369f207df6f655034e9d3fc75ca046d77f447da2426ce442d90ddded90b1",
+    "code": "123075",
+    "name": "贝斯转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 7
+  },
+  {
+    "id": "1208875262",
+    "path": "finalpage/2020-12-10/1208875262.PDF",
+    "sha256": "6ac6da7fa97d2f0f3d420f46e58f821338b51e7914cf1b44ff4b94ebdae820c1",
+    "code": "113041",
+    "name": "紫金转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 7
+  },
+  {
+    "id": "1215803222",
+    "path": "finalpage/2023-02-09/1215803222.PDF",
+    "sha256": "a2221240da8a52b123d5b989912e9c9a798846eeef317756e2ed015e9cd9e497",
+    "code": "127063",
+    "name": "贵轮转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 9
+  },
+  {
+    "id": "1216027469",
+    "path": "finalpage/2023-03-02/1216027469.PDF",
+    "sha256": "9a7e443c06c33b1daa88a7434888d82f9033c7e7ddc12bb14dc03b1ba0846549",
+    "code": "118010",
+    "name": "洁特转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 9
+  },
+  {
+    "id": "1215525883",
+    "path": "finalpage/2023-01-05/1215525883.PDF",
+    "sha256": "c504b5da0844ea9a799a5baf9023a6c80538aeb61e6845bf0b712a9ced3e947b",
+    "code": "111002",
+    "name": "特纸转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 14
+  },
+  {
+    "id": "1213790990",
+    "path": "finalpage/2022-06-23/1213790990.PDF",
+    "sha256": "9d10422e61281fae2e4e552d3f55af757bb96acfedb79b0bb7f7bbc5c01afe02",
+    "code": "127048",
+    "name": "中大转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 7
+  },
+  {
+    "id": "1217629080",
+    "path": "finalpage/2023-08-25/1217629080.PDF",
+    "sha256": "0e818ab5f11b29cf0563b8f2d20e63750b948f0db2e465d386d503c0218979b2",
+    "code": "127078",
+    "name": "优彩转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 13
+  },
+  {
+    "id": "1207315546",
+    "path": "finalpage/2020-02-21/1207315546.PDF",
+    "sha256": "250d93da952befd72048dbd2fdc4f83584b1beb6cdd40cfadeeee0616f3570fb",
+    "code": "113544",
+    "name": "桃李转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 18
+  },
+  {
+    "id": "1207152942",
+    "path": "finalpage/2019-12-10/1207152942.PDF",
+    "sha256": "b97b5d213618a11b654d9d291b5486b3c811c49824c7f555380dc9a11bfb0796",
+    "code": "123035",
+    "name": "利德转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 7
+  },
+  {
+    "id": "1204921912",
+    "path": "finalpage/2018-05-09/1204921912.PDF",
+    "sha256": "10fe62b3af23581fb6fafc63e46ba52fa449421fdb91d0dfe287cdf44ecf43e6",
+    "code": "128015",
+    "name": "久其转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 3
+  },
+  {
+    "id": "1205968286",
+    "path": "finalpage/2019-03-30/1205968286.PDF",
+    "sha256": "5dc597ea952941095462408541992f35df7dd570848e3604237c0e97a26722e0",
+    "code": "110052",
+    "name": "贵广转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 8
+  },
+  {
+    "id": "1206467484",
+    "path": "finalpage/2019-07-23/1206467484.PDF",
+    "sha256": "4c0fab55abafc81cf69c424638b55a89280ec7bde14958e30d3ba2d943e642be",
+    "code": "128019",
+    "name": "久立转2",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 9
+  },
+  {
+    "id": "1206169101",
+    "path": "finalpage/2019-04-30/1206169101.PDF",
+    "sha256": "11ec974bb354ee0a2be4f655079c0aa98d9a78ef4f89507b6beed908ff35c04e",
+    "code": "113529",
+    "name": "绝味转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 11
+  },
+  {
+    "id": "1212540102",
+    "path": "finalpage/2022-03-10/1212540102.PDF",
+    "sha256": "5748ded09b3def83f08b143dbf899c883b67db07f64f487b471b98b661109fa9",
+    "code": "123073",
+    "name": "同和转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 10
+  },
+  {
+    "id": "1205876144",
+    "path": "finalpage/2019-03-06/1205876144.PDF",
+    "sha256": "39adae972aabb4b281718b4c8b56fdeb69679ef1cdae197a0e4c2ff8baba37db",
+    "code": "128033",
+    "name": "迪龙转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 13
+  },
+  {
+    "id": "1213309585",
+    "path": "finalpage/2022-05-11/1213309585.PDF",
+    "sha256": "7fdf960924792bd3e281addf3e2067cac48b1721165628e2505dc608f7cfc79a",
+    "code": "127043",
+    "name": "川恒转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 9
+  },
+  {
+    "id": "1209300070",
+    "path": "finalpage/2021-02-25/1209300070.PDF",
+    "sha256": "e4310e0f166fd74fca54aadbeff40e641cefccfd393a8e42e47ebac135e94adf",
+    "code": "123098",
+    "name": "一品转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 10
+  },
+  {
+    "id": "1206921399",
+    "path": "finalpage/2019-09-16/1206921399.PDF",
+    "sha256": "202a5732f6f80b9d6f92011809047206e5559a5ad0dd3db0d88f6a3cf4fa880f",
+    "code": "128073",
+    "name": "哈尔转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 7
+  },
+  {
+    "id": "1207264984",
+    "path": "finalpage/2020-01-20/1207264984.PDF",
+    "sha256": "4cd554c7043bfb57a4d22c0dbd72e00cfd6a51d188425c0b0a1a3cd2c8698dba",
+    "code": "128091",
+    "name": "新天转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 9
+  },
+  {
+    "id": "1219955847",
+    "path": "finalpage/2024-04-30/1219955847.PDF",
+    "sha256": "58b451694039d2e9285e45335cef0e2cb760502da0f83466612604033f092df8",
+    "code": "123209",
+    "name": "聚隆转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 10
+  },
+  {
+    "id": "1208714349",
+    "path": "finalpage/2020-11-09/1208714349.PDF",
+    "sha256": "58f1ed34ea8fb0454aaf0864a593f25c0aa8ea5f6247244094d7d885e7f4d6df",
+    "code": "123070",
+    "name": "鹏辉转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 2
+  },
+  {
+    "id": "1217052948",
+    "path": "finalpage/2023-06-14/1217052948.PDF",
+    "sha256": "d90f425c69de0667badf55bdff507d971af08e6ea5fc065d9ed23f9b31ce7035",
+    "code": "127065",
+    "name": "瑞鹄转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 13
+  },
+  {
+    "id": "1211146238",
+    "path": "finalpage/2021-09-24/1211146238.PDF",
+    "sha256": "f723f6e74ebf75a7321850a1916395161c72676127c1926353c4f7fb115ba9c2",
+    "code": "123099",
+    "name": "普利转退",
+    "code_found": true,
+    "name_found": false,
+    "mentions": 5
+  },
+  {
+    "id": "1204973338",
+    "path": "finalpage/2018-05-19/1204973338.PDF",
+    "sha256": "2e323e617bce5f1032d8e1178d2fc13be00637a763ec45da26b5987ce3a3da40",
+    "code": "113015",
+    "name": "隆基转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 13
+  },
+  {
+    "id": "1207299743",
+    "path": "finalpage/2020-02-11/1207299743.PDF",
+    "sha256": "f94e90904b9d7dd9cbfee2bcf0278bd2b99e2bd2aa94a5968d4b5b4f8863413a",
+    "code": "113556",
+    "name": "至纯转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 10
+  },
+  {
+    "id": "1212392801",
+    "path": "finalpage/2022-02-18/1212392801.PDF",
+    "sha256": "90222337600eaa90eaeb1aadc37e542e62fac1ed324ca06a092c531c75c0d2a8",
+    "code": "113036",
+    "name": "宁建转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 9
+  },
+  {
+    "id": "1221290235",
+    "path": "finalpage/2024-09-26/1221290235.PDF",
+    "sha256": "5014119866c2afef11948da7f2a5505b5780323c6bb930fbf9f06836485ae777",
+    "code": "113676",
+    "name": "荣23转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 8
+  },
+  {
+    "id": "1222922402",
+    "path": "finalpage/2025-03-28/1222922402.PDF",
+    "sha256": "c901d2cf9a2c2a01dd294b9d7032bef10390422ae18b021a510f3cd8393104d4",
+    "code": "113652",
+    "name": "伟22转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 7
+  },
+  {
+    "id": "1204787964",
+    "path": "finalpage/2018-04-26/1204787964.PDF",
+    "sha256": "63f7723d3d6327e67fd97a7cab5855381b4454ff36d2c384afc5c16b3dc47bbf",
+    "code": "110039",
+    "name": "宝信转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 1
+  },
+  {
+    "id": "1207728669",
+    "path": "finalpage/2020-05-11/1207728669.PDF",
+    "sha256": "45216b8c77c40c7a9b8dad81774686b21c8c71295add0eca211328fc9620e4ae",
+    "code": "128098",
+    "name": "康弘转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 10
+  },
+  {
+    "id": "1207794807",
+    "path": "finalpage/2020-05-14/1207794807.PDF",
+    "sha256": "d7bb70f42c2688af722e1b084618f6eb10de344993c69046fa37e5872a846999",
+    "code": "123049",
+    "name": "维尔转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 10
+  },
+  {
+    "id": "1205891550",
+    "path": "finalpage/2019-03-11/1205891550.PDF",
+    "sha256": "6f229db74a7602faaa7324811aec57abfd49fd48d3686174e492837ed92d7ba3",
+    "code": "123018",
+    "name": "溢利转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 9
+  },
+  {
+    "id": "1209186462",
+    "path": "finalpage/2021-01-26/1209186462.PDF",
+    "sha256": "5aa1c3c9711df7577db30d88d642e44374374fa6429cab90209616cd9c9269e1",
+    "code": "127027",
+    "name": "能化转债",
+    "code_found": true,
+    "name_found": false,
+    "mentions": 9
+  },
+  {
+    "id": "1214065670",
+    "path": "finalpage/2022-07-19/1214065670.PDF",
+    "sha256": "ca5a20982f7c6aa4419a9935da93b7df618072b7ccbb25032f38ff29a914a5bc",
+    "code": "113631",
+    "name": "皖天转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 12
+  },
+  {
+    "id": "1207467668",
+    "path": "finalpage/2020-04-09/1207467668.PDF",
+    "sha256": "9e0ead6174a1023610d972e30853b4a73d0bc21c0a3d69ef832cf84e57cab941",
+    "code": "113566",
+    "name": "翔港转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 2
+  },
+  {
+    "id": "1208012181",
+    "path": "finalpage/2020-07-08/1208012181.PDF",
+    "sha256": "c1832fd6fd38151a58791ba037dd4bee6c216998da96d49b19454389a89735e8",
+    "code": "113585",
+    "name": "寿仙转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 12
+  },
+  {
+    "id": "1212158629",
+    "path": "finalpage/2022-01-13/1212158629.PDF",
+    "sha256": "30af472a456001ab1738c875f0b6ac63cd4bb4fa57c1ae5fc0316688ec47233c",
+    "code": "113049",
+    "name": "长汽转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 16
+  },
+  {
+    "id": "1207076693",
+    "path": "finalpage/2019-11-11/1207076693.PDF",
+    "sha256": "2053e64cf3430258fac67230ae21ca032140f5af039e0465c0fc8b8adf97e9bd",
+    "code": "128076",
+    "name": "金轮转债",
+    "code_found": true,
+    "name_found": true,
+    "mentions": 7
+  }
+]
