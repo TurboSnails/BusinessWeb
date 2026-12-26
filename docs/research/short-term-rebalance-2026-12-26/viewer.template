@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>沪深 300 与中证 500 调样 · 逐批核对</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f5f1;color:#183646;font:16px/1.55 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}main{max-width:920px;margin:auto;padding:32px 22px}small,p,footer{color:#445961}h1{font-size:clamp(22px,4.5vw,32px);margin:6px 0}p{margin:8px 0}nav{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:20px 0}label{font-size:14px}select{display:block;padding:7px 5px;font:inherit;border:1px solid #9fadb1;background:white;color:inherit;border-radius:4px}aside{display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid #1a5966;background:#fff;padding:12px;gap:10px}b{display:block;font-size:22px}table{width:100%;border-collapse:collapse;font-size:14px;background:white}th,td{text-align:right;padding:6px;border-bottom:1px solid #e6eaed}th{background:#dfe8e8}td:first-child,th:first-child{text-align:left}a{color:#195671}i{display:block;position:relative;height:13px;background:linear-gradient(90deg,#f4f4f4 49.8%,#a4afb4 49.8% 50.2%,#f4f4f4 50.2%)}em{position:absolute;height:100%}.red{color:#a24020}.green{color:#00755f}td:last-child{width:22%}footer{font-size:13px;margin:16px 0}#note{font-size:14px}@media(max-width:680px){main{padding:15px 10px}body{font-size:14px}aside{grid-template-columns:repeat(2,1fr)}td,th{font-size:12px;padding:6px 3px}td:last-child,th:last-child,.eff{display:none}select{font-size:13px}nav{gap:7px}}
+</style>
+<main>
+<small>短线研究　/　L-221　 ·　公告批次等权</small>
+<h1>调样后五天，名单比对照多赚多少？</h1>
+<p>调入股在公告日之后首个交易日开盘买，调出股从新名单生效首日开盘买。均在五个交易日后的开盘卖出，受限时按模型处理。</p>
+<nav>
+<label>指数<select id="index"><option value="500">中证 500</option><option value="300">沪深 300</option></select></label>
+<label>方向<select id="side"><option value="I">调入</option><option value="O">调出</option></select></label>
+<label>对照<select id="ref"><option value="A">相似股 · 毛</option><option value="B">备选股 · 毛</option><option value="diff">同指数 ETF · 净</option></select></label>
+<label>历史来源<select id="filter"><option value="all">全部记录</option><option value="strict">去掉附件日期存疑批次</option></select></label>
+</nav>
+<section aria-live="polite">
+<aside><div>目标五日净均<b id="avg"></b></div><div>对照五日均值<b id="base"></b></div><div>平均差 · 百分点<b id="excess"></b></div><div>领先批次<b id="wins"></b></div></aside>
+<p id="note"></p>
+<table><thead><tr><th>公告日 ↗</th><th>买入日</th><th class="eff">生效日</th><th>只数</th><th>净 %</th><th>差值</th><th>落后　｜　领先</th></tr></thead><tbody></tbody></table>
+</section>
+<footer>点击公告日期可联网查看中证原公告数据。星号标记仅依赖晚日期或无法定日的表格。剔除后仍无法验证公告首发版本。相似股按流通市值、涨幅和成交额匹配，备选股按该指数公告名单。差值为目标净收益减去对照收益，单位为百分点。ETF 对照为事后核查，仅列 2015 年 5 月后可比窗口。日线不能确认真实竞价成交，旧史无独立留出。</footer>
+</main>
+<script>
+const rows=DATA_HERE, el=k=>document.getElementById(k),fmt=x=>(x>0?'+':'')+(x*100).toFixed(3);
+function draw(){
+const key=el('index').value+el('side').value,ref=el('ref').value;
+const z=rows.filter(r=>r.rule===key&&r[ref]!==null&&(el('filter').value==='all'||!r.uncertain));
+const mean=k=>z.reduce((s,r)=>s+r[k],0)/z.length;
+el('avg').textContent=fmt(mean('net'))+'%';el('base').textContent=fmt(mean('net')-mean(ref))+'%';el('excess').textContent=fmt(mean(ref));el('wins').textContent=z.filter(r=>r[ref]>0).length+' / '+z.length;
+el('note').textContent='共 '+z.reduce((s,r)=>s+r.n,0)+' 个入池信号。表格按公告日期从近到远排列，条形长度按当前最大绝对差值缩放。';
+const max=Math.max(...z.map(r=>Math.abs(r[ref])));
+document.querySelector('tbody').innerHTML=z.reverse().map(r=>{
+const x=r[ref],w=Math.abs(x)/max*50,style='background:'+(x<0?'#ac4a26':'#0b7c70')+';left:'+(x<0?50-w:50)+'%;width:'+w+'%';
+return '<tr><td><a rel="noreferrer" target="_blank" href="'+r.url+'">'+r.announced+'</a>'+(r.uncertain?'*':'')+'</td><td>'+r.entry+'</td><td class="eff">'+r.effective+'</td><td>'+r.n+'</td><td>'+fmt(r.net)+'</td><td class="'+(x<0?'red':'green')+'">'+fmt(x)+'</td><td><i><em style="'+style+'"></em></i></td></tr>'}).join('')
+}
+document.querySelectorAll('select').forEach(s=>s.onchange=draw);draw()
+</script>
+</html>
