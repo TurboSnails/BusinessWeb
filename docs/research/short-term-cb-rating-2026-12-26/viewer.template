@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>评级之后的五天 · 转债研究</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.6 system-ui,sans-serif;margin:0 auto;max-width:1020px;padding:30px 18px 70px;color:#17333c;background:#f5f4ef;font-variant-numeric:tabular-nums}small,p,.eyebrow{color:#4c626a}h1{letter-spacing:-.03em;font-size:clamp(28px,5vw,40px);margin:5px 0}h2{font-size:19px;margin:6px 0}p{margin:4px 0 16px}.eyebrow{font-size:13px;letter-spacing:.12em}section{background:white;border:1px solid #e2e6e5;border-radius:14px;margin:16px 0;padding:clamp(12px,3vw,25px)}select{background:white;border-radius:6px;font:inherit;padding:8px;color:inherit;border:1px solid #8b9b9f;max-width:100%}label{display:inline-block;font-size:14px;margin:5px 10px 5px 0}#metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 0}b{font-size:clamp(20px,3vw,28px);display:block}#metrics div{border-top:2px solid #849fa3;padding-top:7px}svg{width:100%;display:block}a{color:#095a77;text-underline-offset:4px}#detail{background:#f1f6f6;padding:12px;border-radius:6px;margin-top:12px;line-height:1.9}#legend{margin:12px 0 2px;font-size:14px}#legend span{display:inline-block;margin-right:15px}.swatch{width:.8em;height:.8em;display:inline-block;border-radius:.1em;margin-right:5px}#message{font-size:14px;color:#4c626a}@media(max-width:560px){#metrics{grid-template-columns:repeat(2,1fr)}body{padding:18px 12px}section{padding:12px}}
+</style>
+<header class="eyebrow">L-248　/　可转债公告研究　/　2018 — 2026</header>
+<h1>评级之后的五天</h1>
+<p>跳过结果公告当天，下一交易日开盘尝试买入。切换评级方向，比较新交易与同日五只相似券。</p>
+<section><label>评级结果 <select id="rule"><option value="D">下调</option><option value="U">上调</option><option value="N">维持</option><option value="L">维持且不高于面值</option><option value="W">维持且前期偏弱</option></select></label>
+<label>对照 <select id="peer"><option value="B">同所四项匹配</option><option value="A">转股价值相近</option></select></label>
+<div id="metrics"></div>
+<div id="legend"><span><i class="swatch" style="background:#087970"></i>事件净均</span><span><i class="swatch" style="background:#b25b22"></i>减对照毛收益</span></div>
+<svg role="img" aria-label="各年五日净收益及其与对照的差值，按入场日等权" id="bars"></svg>
+<p id="message"></p>
+<small>按入场日等权。每边 0.15%，买不到记零。上图两组值分别以百分比和百分点表示。年内没有样本的列以短线标记。末年公告截至 10 月。</small></section>
+<section>
+<h2>查一笔模拟交易</h2>
+<label>排列 <select id="order"><option value="date">日期从近到远</option><option value="best">净收益从高到低</option><option value="worst">净收益从低到高</option></select></label>
+<label>入场日及代码 <select id="pick"></select></label>
+<div id="detail"></div>
+</section>
+<small>百万模拟账户每单预留十万元。限前收的 105%，持有期间不加仓，卖款次日可用。图表与账户分母不同。结果公告可能晚于评级报告，索引时间与日线均不保证可交易。评级变化无法识别具体卖方。</small>
+<script>
+const data=__DATA__,el=id=>document.getElementById(id),val=id=>el(id).value,fmt=(x,d=3)=>(x>0?'+':'')+(100*x).toFixed(d),money=x=>Math.round(x).toLocaleString('zh-CN'),price=x=>x==null?'—':x.toFixed(3);
+let current=[]
+function draw(){
+ const [r]=data[val('rule')],g=val('peer'),a=r[g]
+ const metric=[['机会 / 日期',r.n+' / '+r.days],['净均',fmt(r.net)+'%'],['差值 · 百分点',fmt(a.diff)],['扣占款后 · 元',money(r.accounts.primary.after)]]
+ el('metrics').innerHTML=metric.map(([label,v])=>'<div><small>'+label+'</small><b>'+v+'</b></div>').join('')
+ const chart=el('bars'),w=chart.clientWidth||310,h=242,step=(w-45)/9,years=Array.from({length:9},(_,i)=>2018+i),b=Object.values(r.years).flatMap(x=>[x.net,x[g]]),max=Math.max(.5,Math.ceil(Math.max(0,...b)*100)),min=Math.min(-.5,Math.floor(Math.min(0,...b)*100)),Y=x=>15+185*(max-x)/(max-min)
+ let html=[min,0,max].map(v=>'<text x="0" y="'+(Y(v)+4)+'">'+v+'</text><path d="M37 '+Y(v)+'H'+w+'" stroke="'+(v===0?'#6b878c':'#d8e2e1')+'"/>').join('')
+ years.forEach((y,i)=>{
+  const mid=41+(i+.5)*step,year=r.years[y]
+  html+='<text x="'+mid+'" y="225" text-anchor="middle">'+(w>520?y:y%100)+'</text>'
+  if(!year){html+='<text text-anchor="middle" x="'+mid+'" y="92">—</text>';return}
+  ;[year.net,year[g]].forEach((f,j)=>{
+  const top=Math.min(Y(0),Y(100*f)),height=Math.max(1,Math.abs(Y(0)-Y(f*100)))
+  html+='<rect x="'+(mid+(j?1:-step*.35-1))+'" width="'+step*.35+'" y="'+top+'" height="'+height+'" rx="1.5" fill="'+(j?'#b25b22':'#087970')+'"><title>'+y+' 年 · '+year.days+' 天 · '+(j?'差值 ':'净均 ')+fmt(f)+'</title></rect>'
+  })
+ })
+ chart.innerHTML='<g fill="#42595f" font-size="12">'+html+'</g>'
+ el('message').textContent=(a.ci?'差值的 95% 描述区间为 '+fmt(a.ci[0])+' 至 '+fmt(a.ci[1])+' 个百分点。':'日期过少，未作推断。')+'去掉差值最高十日后'+(a.trim==null?'没有剩余日期。':'为 '+fmt(a.trim)+' 个百分点。')+(r.watch?'达到观察门槛，仍需验证。':'未达到观察门槛。')
+}
+function ticket(){
+ const [d,k,date,path,old,now,status,buy,sell,net,A,B,pnl,why,end]=current[Number(val('pick'))]
+ const labels={early:'时间可核对',late:'索引晚于开盘',missing:'未匹配',no_time:'无时刻',ambiguous:'匹配不唯一'}
+ const miss={cash:'资金不足',holding:'已有持仓',limit:'价格受限',missing:'缺开盘价'}
+ const oldLabel=old||((['N','W','L'].includes(val('rule')))?'维持':'前值未列')
+ el('detail').innerHTML='<strong>'+k+'　'+oldLabel+' → '+(now||'未列')+'</strong>　<a href="https://static.cninfo.com.cn/'+path+'" target="_blank" rel="noreferrer">公告原文 ↗</a><br>'+date+' 标注或文件日 · '+labels[status]+'<br>'+d+' 买价 '+price(buy)+(end?'　'+end+' 卖价 '+price(sell):'　未买到')+'<br>净收益 '+fmt(net)+'%　相对对照 '+fmt(net-(val('peer')==='A'?A:B))+' 个百分点<br>模拟账户 '+(pnl===null?miss[why]:money(pnl)+' 元')
+}
+function update(){
+ current=data[val('rule')][1].slice().sort((a,b)=>val('order')==='date'?b[0].localeCompare(a[0]):(val('order')==='best'?-1:1)*(a[9]-b[9]))
+ el('pick').replaceChildren(...current.map((r,i)=>new Option(r[0]+' · '+r[1],i)));draw();ticket()
+}
+for(const id of ['rule','order','peer'])el(id).onchange=update
+el('pick').onchange=ticket;addEventListener('resize',draw);update()
+</script></html>
