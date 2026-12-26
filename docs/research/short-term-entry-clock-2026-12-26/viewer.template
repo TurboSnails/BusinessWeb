@@ -1,0 +1,63 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>财报高开和解禁交易｜开盘还是等五分钟？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#1c343d;font:16px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:910px;margin:auto;padding:4vw}header{border-top:4px solid #194d65;padding:24px 0}h1,h2,p{margin:0 0 14px}h1{font:700 clamp(29px,5vw,44px)/1.4 serif}h2{font-size:21px}a{color:#175d73}section{border:1px solid #d6e0e5;border-radius:10px;padding:clamp(14px,3vw,26px);background:white;margin-bottom:20px}small{display:block;color:#50636b;font-size:14px;margin:8px 0}
+select{display:block;font:inherit;padding:8px;background:white;color:inherit;border:1px solid #93aeb9;border-radius:6px;margin:3px 0 16px;max-width:100%}
+.grid{display:flex;flex-wrap:wrap;gap:0 23px}label{max-width:100%;font-size:14px}
+table{width:100%;border-collapse:collapse;text-align:right}td,th{border-bottom:1px solid #e1e8ec;padding:7px 0}td:first-child,th:first-child{text-align:left}#result,#detail{border-left:3px solid #b76925;padding-left:12px;margin:12px 0}svg{width:100%;display:block}#pick{width:100%}
+@media(max-width:545px){table{font-size:13px}.grid label,select{width:100%}}
+</style><main>
+<header><small>沪深个股　·　2020 年至 2023 年 8 月信号　·　五分钟行情</small>
+<h1>开盘买，还是等五分钟看清走势？</h1>
+<p>先看 09:30 至 09:35 的首段，留五分钟处理，09:40 至 09:45 模拟买入。延后组统一按该段成交均价估算。十个交易日后才尝试卖出。</p></header>
+<section><div class="grid">
+<label>事件名单<select id="book"><option value="G">财报高开</option><option value="E">财报高开且利润改善</option><option value="U">首发原股东解禁</option></select></label>
+<label>延后方案<select id="rule"><option value="N">全部延后</option><option value="S">首五分钟走强</option><option value="R">下探后收复参考价</option></select></label></div>
+<div id="result"></div>
+<table><thead><tr><th>账户</th><th>成交数</th><th>累计盈亏（元）</th><th>最大回撤</th></tr></thead><tbody id="table"></tbody></table>
+<small>账户本金一百万元，单股最多 2%。上方平均收益按每份两万元、原订单分母计算，没买记零，每个决策日等权。首段走强要求收盘高于开盘、首段均价和前收参考价。下探收复要求首段最低低于参考价、收盘回到参考价或更高，且高于首段均价。</small>
+</section>
+<section><h2>从原始名单看一笔交易</h2>
+<label>买入日、股票代码与模拟结果<select id="pick"></select></label>
+<svg id="plot" viewBox="0 0 630 246" role="img" aria-label="买入日首小时五分钟开高低收"></svg>
+<small>红色收阳，绿色收阴。蓝底为观察段，黄底为成交估算段。虚线为当日开盘，图中只展示首小时。选择订单不会改变汇总。</small>
+<div id="detail" aria-live="polite"></div><p id="pnl"></p>
+<small>五分钟均价不能保证成交。整段最高价超限时主表不买，真实下单可能部分成交。量能上限为该段成交股数 1%，再向下取整手。已读历史，无独立验证。</small>
+</section><a href="RESULTS.md">报告与压力测试</a>　<a href="PLAN.md">事前方案</a>　<a href="CHECK.md">成交核查</a>
+</main><script>
+const d=__DATA__,get=id=>document.getElementById(id),pct=v=>(v*100).toFixed(3)+'%',price=v=>v==null?'缺失':v.toFixed(3),money=v=>Math.round(v).toLocaleString('zh-CN')
+const state={no_signal:'未触发',missing:'数据不足',above:'超过限价',uncertain:'跨限价未计成交',size:'不足起买量',partial:'参与率限量',full:'预计可买'}
+let options,k
+function form(){
+ const b=get('book').value;k=get('rule').value
+ const r=d.tests[b+k],ref=k==='N'?'开盘':'全部延后'
+ get('result').textContent=r.orders+' 个原订单，触发 '+r.signals+' 次，等额模拟买入 '+r.fills+' 次。十日净均 '+pct(r.net)+'，比'+ref+'方案相差 '+(100*r.mean).toFixed(3)+' 个百分点。'
+ get('table').innerHTML=[['O','开盘'],['N','全部延后'],['S','走强'],['R','收复']].map(([c,name])=>{let a=d.accounts[b+c];return '<tr'+(c===k?' style="background:#e2f0f3"':'')+'><td>'+name+'</td><td>'+a.counts.bought+'</td><td>'+money(a.nav-1e6)+'</td><td>'+pct(a.dd)+'</td></tr>'}).join('')
+ const old=get('pick').value
+ options=d.rows.filter(a=>a.book===b)
+ get('pick').replaceChildren(...options.map((a,i)=>new Option(a.buy+'　'+a.code+'　'+state[a[k+'_state']],i)))
+ get('pick').value=old!==''&&+old<options.length?old:'0'
+ draw()
+}
+function draw(){
+ const r=options[+get('pick').value],bars=d.bars[r.code+'_'+r.buy],num=bars.flat().filter(n=>n!=null)
+ if(r.op)num.push(r.op)
+ const lo=Math.min(...num),hi=Math.max(...num),y=v=>hi===lo?108:201-181*(v-lo)/(hi-lo)
+ let svg='<rect x="69" width="44" height="218" fill="#deedf4"/><rect x="161" width="44" height="218" fill="#fae9cd"/>'
+ if(r.op)svg+='<path stroke="#79919d" stroke-dasharray="5 4" d="M64 '+y(r.op)+'H625"/>'
+ if(num.length)svg+='<g font-size="16"><text x="1" y="19">'+hi.toFixed(2)+'</text><text x="1" y="214">'+lo.toFixed(2)+'</text></g>'
+ bars.forEach((a,i)=>{
+ const x=91+i*46
+ if(i%3===2)svg+='<text x="'+x+'" y="239" text-anchor="middle" font-size="17">'+['09:45','10:00','10:15','10:30'][Math.floor(i/3)]+'</text>'
+ if(!a)return
+ let [o,h,l,c]=a,col=c>o?'#b34332':c<o?'#16725a':'#536e78'
+ svg+='<g fill="'+col+'"><title>开 '+o+' 高 '+h+' 低 '+l+' 收 '+c+'</title><path stroke="'+col+'" stroke-width="2" d="M'+x+' '+y(h)+'V'+y(l)+'"/><rect x="'+(x-11)+'" y="'+Math.min(y(o),y(c))+'" width="22" height="'+Math.max(2,Math.abs(y(o)-y(c)))+'"/></g>'
+ })
+ get('plot').innerHTML=svg
+ get('detail').textContent='参考价 '+price(r.ref)+' 元，开盘 '+price(r.op)+' 元。首五分钟收盘 '+price(r.c5)+' 元，均价 '+price(r.vwap5)+' 元。09:40 之后五分钟均价 '+price(r.x_vwap)+' 元，限价 '+price(r.cap)+' 元。'
+ get('pnl').textContent='原开盘方案 '+r.O_qty+' 股，盈亏 '+money(r.O_main*20000)+' 元。所选延后方案 '+r[k+'_qty']+' 股，盈亏 '+money(r[k+'_main']*20000)+' 元。'
+}
+get('book').onchange=()=>{get('pick').value='';form()};get('rule').onchange=form;get('pick').onchange=draw;form()
+</script></html>
