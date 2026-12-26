@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新券十日 · 限价单复盘</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:970px;padding:28px 16px 54px;background:#f5f5f1;color:#132d36;font:16px/1.6 system-ui;font-variant-numeric:tabular-nums}
+h1,h2,p{margin:.3em 0}h1{font-size:clamp(24px,5vw,38px);letter-spacing:-.03em}h2{font-size:20px}header,small,p{color:#51636b}header{letter-spacing:.1em;font-size:13px}section{background:white;padding:clamp(12px,3vw,24px);border-radius:14px;margin:20px 0}label{display:inline-block;font-size:14px;margin:5px 8px 5px 0}select{font:inherit;border:1px solid #bdccce;border-radius:6px;background:#fff;padding:7px;color:inherit;max-width:100%}
+table{border-collapse:collapse;font-size:clamp(12px,2vw,15px);width:100%;text-align:right;white-space:nowrap}td,th{padding:8px 4px;border-bottom:1px solid #e4ebeb}th{font-weight:500;color:#51636b}td:first-child,th:first-child{text-align:left}svg{display:block;width:100%}.scroll{overflow:auto}#detail{color:#132d36}b{font-weight:650}#stats{font-size:16px;margin:10px 0}
+</style>
+<header>转债研究　/　L-247　　2023.09 — 2026.11</header>
+<h1>限价单晚一小时，差在哪？</h1><p>上市第三天买入，十个交易日后卖出。每单预留十万元，初始一百万元，闲钱不计息。</p>
+<section><h2>模拟账户净值 · 万元</h2>
+<label>样本 <select id="sample"><option value="clean">121 只分时完整</option><option value="all">123 只，缺报用开盘</option></select></label>
+<label>单边成本 <select id="fee"><option value="15">0.15%</option><option value="30">0.30%</option></select></label>
+<svg id="chart" role="img" aria-label="三种成交方式的每日收盘账户净值"></svg>
+<div class="scroll"><table><thead><tr><th>成交方式</th><th>笔数</th><th>净利 / 万</th><th>年化</th><th>最大回撤</th></tr></thead><tbody id="summary"></tbody></table></div>
+<p id="stats"></p><small>挂全天按开盘尝试，超价后若最低价严格低于限价则按限价补入。晚一小时按第二段首价模拟买卖。两者均无法核实真实成交。</small></section>
+<section><h2>逐笔看限价和盈亏</h2>
+<label>查看 <select id="filter"><option value="skip">开盘超价</option><option value="lost">延后错过</option><option value="any">全部委托</option></select></label>
+<label>买入日及券号 <select id="pick"></select></label>
+<p id="detail"></p>
+<div class="scroll"><table><thead><tr><th>成交方式</th><th>买价</th><th>卖价</th><th>净利 / 元</th></tr></thead><tbody id="trade"></tbody></table></div>
+</section>
+<small>只展示新券账户。与老券的比较另需五只对照都具备报价，因此完整配对只有 114 组。历史已反复使用，未构成独立验证。</small>
+<script>
+const [nav,prices,orders,books]=__DATA__;
+const el=id=>document.getElementById(id),val=id=>el(id).value,modes=['open','rest','hour'],names=['开盘','挂全天','晚一小时'],colors=['#3154ac','#c46015','#008570'],percent=x=>(x*100).toFixed(2)+'%',money=x=>Math.round(x).toLocaleString('zh-CN'),px=x=>x?Number(x).toFixed(3):'—'
+let items=[]
+function graph(){
+ const w=el('chart').clientWidth||310,h=230,X=i=>40+(w-48)*i/(series[0].length-1),Y=x=>h-25-(x-85)*((h-36)/45)
+ const series=modes.map(m=>nav[val('sample')+val('fee')+m])
+ let s=[90,100,110,120,130].map(v=>'<path d="M37 '+Y(v)+' H'+w+'" stroke="#dde6e5"/><text x="2" y="'+(Y(v)+4)+'">'+v+'</text>').join('')
+ s+=series.map((a,j)=>'<polyline fill="none" stroke="'+colors[j]+'" stroke-width="1.7" points="'+a.map((v,i)=>X(i)+','+Y(v)).join(' ')+'"/>').join('')
+ el('chart').innerHTML='<g fill="#526775" font-size="12">'+s+'<text x="40" y="226">2023.09</text><text text-anchor="end" x="'+(w-6)+'" y="226">2026.11</text></g>'
+}
+const nameCell=i=>'<td style="color:'+colors[i]+'"><b>'+names[i]+'</b></td>'
+function ticket(){
+ const t=items[val('pick')],p=prices[t.code]
+ el('detail').textContent='限价 '+px(p.cap)+'　开盘 '+px(p.opening)+'　最低 '+px(p.low)+'　晚一小时 '+px(p.hour)+(p.hour_status==='missing'?'（分时未通过核查，按开盘回填）':'')
+ el('trade').innerHTML=modes.map((m,i)=>{const j=p[m+'_status']==='missing'?'open':m;return '<tr>'+nameCell(i)+'<td>'+px(p[j+'_buy'])+'</td><td>'+px(p[j+'_sell'])+'</td><td>'+(t[m]?money(t[m]):'未买入')+'</td></tr>'}).join('')
+}
+function update(){
+ const fee=val('fee'),scope=val('sample'),b=modes.map(m=>books[fee][scope+'_'+m])
+ el('summary').innerHTML=b.map((x,i)=>'<tr>'+nameCell(i)+'<td>'+x.trades+'</td><td>'+(x.profit/10000).toFixed(2)+'</td><td>'+percent(x.cagr)+'</td><td>'+percent(x.drawdown)+'</td></tr>').join('')
+ const q=b[2];el('stats').textContent='晚一小时比开盘少赚 '+money(b[0].profit-q.profit)+' 元。错过 '+q.lost+' 笔少赚 '+money(-q.lost_effect)+' 元，新增 '+q.added+' 笔亏 '+money(-q.added_effect)+' 元，两边都成交的订单合计多赚 '+money(q.price_effect)+' 元。'
+ items=orders.filter(x=>x.bps===fee&&(scope==='all'||prices[x.code].hour_status!=='missing')&&(val('filter')==='any'||(val('filter')==='skip'?!x.open:x.open&&!x.hour)))
+ el('pick').replaceChildren(...items.map((x,i)=>new Option(prices[x.code].entry+' · '+x.code,i)))
+ ticket();graph()
+}
+for(const id of ['sample','fee','filter'])el(id).onchange=update
+el('pick').onchange=ticket;addEventListener('resize',graph);update()
+</script></html>
