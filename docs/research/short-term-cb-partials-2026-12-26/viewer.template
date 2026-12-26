@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分批成交与资金占用</title>
+<style>
+body{font:16px/1.65 system-ui,sans-serif;color:#172e35;background:#faf9f5;padding:0 14px;margin:4vw auto;max-width:1000px}
+small,.teal{color:#116556}.orange{color:#a54522}
+h1{font:600 clamp(24px,4vw,38px)/1.25 serif;margin:14px 0}h2{font-size:18px}
+select,input{font:inherit;border:1px solid #8ea9a6;background:white;padding:6px;color:inherit;border-radius:6px;max-width:100%}
+#metrics,.controls{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:16px 0}
+#metrics{background:#e3efea;padding:18px}b{display:block;font-size:1.29em;font-variant-numeric:tabular-nums}
+svg{display:block;width:100%;background:white;touch-action:pan-y}#hover{min-height:2em}
+table{border-collapse:collapse;width:100%;background:white;white-space:nowrap;font-size:.9rem}
+td,th{padding:.5em .8em;text-align:right;border-bottom:1px solid #e5e4df}
+th{background:#e3efea;position:sticky;top:0}tr:hover{background:#fff3cf}
+#list{max-height:42vh;overflow:auto}#code{max-width:140px}
+</style>
+<small>可转债 · 成交容量审计 · L-255</small>
+<h1>卖单跨日后，哪类交易还能增加收益？</h1>
+<p>从 100 万元起步，每单预留 10 万元。比较三类合账与去掉一类后重新分配现金的结果。每边扣 0.30%，闲钱无息。各段按当段成交量限制手数。</p>
+<div class="controls"><label>起点 / 分时 / 参与率 <select id="case"></select></label>
+<label>比较拿掉哪一类 <select id="omit"><option value="M">月末新券五日</option><option value="N">新券十日</option><option value="R">不提前赎回</option></select></label></div>
+<div id="metrics" aria-live="polite"></div>
+<strong class="teal">━ 三类合账</strong>　<strong class="orange">━ 拿掉所选交易</strong>　万元
+<svg role="img" aria-label="两账户每日收盘权益"></svg>
+<div id="hover"></div><p id="note"></p>
+<h2>三类合账的模拟成交</h2>
+<div class="controls"><label>筛选 <select id="filter"><option value="all">全部成交</option><option value="partial">部分买入</option><option value="delay">卖出跨日</option></select></label>
+<label>债券代码 <input type="search" id="code"></label><span id="count"></span></div>
+<div id="list"><table><thead><tr><th>转债</th><th>交易</th><th>入场</th><th>成交 / 计划张数</th><th>拟退出</th><th>实际退出</th><th>延后天数</th><th>卖出段数</th><th>净利（元）</th></tr></thead><tbody></tbody></table></div>
+<p>入场按 10:30 至 11:30 的分时模拟，卖不完继续到下一时段。成交价格取分段开高低收均值，成交量无法证明实际撮合。筛选仅改变明细。历史重复使用，未验证未来收益。</p>
+<script>
+const data=__DATA__,el=s=>document.querySelector(s),num=v=>Math.round(v).toLocaleString('zh-CN'),pct=v=>(v*100).toFixed(2)+'%',svg=el('svg');
+for(const key of Object.keys(data)){
+ const [date,scale,div]=key.split('_');
+ el('#case').add(new Option(date+' / '+scale+'分 / '+(+div?100/div+'%':'不限量'),key))
+}
+el('#case').value='2023-09-18_60_100';
+function list(){
+ const mode=el('#filter').value,key=el('#code').value.trim();
+ const rows=data[el('#case').value].tickets.filter(r=>r[0].includes(key)&&(mode==='all'||(mode==='partial'?r[4]<r[3]:r[7]>0))).sort((a,b)=>b[7]-a[7]||b[1].localeCompare(a[1]));
+ el('#count').textContent=rows.length+' 笔';
+ el('tbody').innerHTML=rows.map(([k,d,leg,w,q,t,end,n,profit,sales])=>'<tr>'+[k,{N:'新券',M:'月末',R:'不赎回'}[leg],d,q+' / '+w,t,end,n,sales,num(profit)].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+}
+function render(){
+ const z=data[el('#case').value],a=z.stats.NMR,leg=el('#omit').value,b='NMR'.replace(leg,''),add=a.increment[leg],ac=z.paths.NMR,bc=z.paths[b];
+ el('#metrics').innerHTML=[['合账净利润',num(a.profit)+' 元'],['最大收盘回撤',pct(a.dd)],['所选交易的增量',num(add)+' 元'],['部分买入 / 跨日卖出',a.partial+' / '+a.delay+' 笔']].map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('');
+ const W=Math.max(310,svg.clientWidth),H=240,left=46,right=W-13,x=j=>left+(right-left)*j/(ac.length-1),hi=Math.ceil(Math.max(...ac,...bc)/50000)*50000,lo=Math.floor(Math.min(...ac,...bc)/50000)*50000,y=v=>H-20-(H-40)*(v-lo)/(hi-lo);
+ svg.setAttribute('viewBox','0 0 '+W+' '+H);
+ svg.setAttribute('height',H);
+ const axes=Array.from({length:5},(_,i)=>lo+(hi-lo)*i/4).map(v=>'<path stroke="#e8e8e6" d="M'+left+' '+y(v)+'H'+right+'"/><text x="4" y="'+(y(v)+4)+'" font-size="12">'+(v/10000).toFixed(1)+'</text>').join('');
+ const line=(seq,color)=>'<polyline fill="none" stroke="'+color+'" stroke-width="1.8" points="'+seq.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>';
+ svg.innerHTML=axes+line(bc,'#b7562d')+line(ac,'#116556')+'<line id="mark" y1="10" y2="230" stroke="#73868c" stroke-dasharray="3,4"/>';
+ function show(j){for(const p of ['x1','x2'])el('#mark').setAttribute(p,x(j));el('#hover').textContent=z.days[j]+'　合账 '+num(ac[j])+' 元　去掉后 '+num(bc[j])+' 元'}
+ svg.onpointermove=e=>show(Math.round(Math.min(1,Math.max(0,(e.clientX-svg.getBoundingClientRect().left-left)/(right-left)))*(ac.length-1)));show(ac.length-1);
+ el('#note').textContent='所选交易自身贡献 '+num(a.legs[leg]||0)+' 元，其他交易因占用资金和同券冲突变化 '+num(add-(a.legs[leg]||0))+' 元。固定成交量和顺序，若每段买在高点或限价、卖在低点，合账盈亏为 '+num(a.adverse)+' 元。';
+ list();
+}
+el('#code').oninput=list;el('#filter').onchange=list;el('#case').onchange=el('#omit').onchange=window.onresize=render;render();
+</script></html>

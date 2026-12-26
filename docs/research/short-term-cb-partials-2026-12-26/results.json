@@ -1,0 +1,1204 @@
+{
+  "2023-09-18_60_0": {
+    "NMR": {
+      "counts": {
+        "fill": 383,
+        "occupied": 72,
+        "cash": 16,
+        "miss": 116
+      },
+      "profit": 379675.79195,
+      "cagr": 0.10607663684695856,
+      "dd": -0.13735125376069757,
+      "invested": 0.2821689027970509,
+      "legs": {
+        "R": 103433.93005,
+        "N": 155945.02144,
+        "M": 120296.84046
+      },
+      "trim5": 166257.48307,
+      "adverse": -207164.488,
+      "partial": 0,
+      "afternoon": 0,
+      "delay": 0,
+      "max_delay": 0,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 3,
+      "bad_qc_profit": 8380.26444,
+      "increment": {
+        "N": 46583.95244999998,
+        "M": 131390.10395,
+        "R": 99496.02697999997
+      }
+    },
+    "NR": {
+      "counts": {
+        "fill": 334,
+        "miss": 110,
+        "cash": 4
+      },
+      "profit": 248285.688,
+      "cagr": 0.07193980722942239,
+      "dd": -0.14536146617048318,
+      "invested": 0.2734162335551759,
+      "legs": {
+        "R": 104696.77805,
+        "N": 143588.90995
+      },
+      "trim5": 59078.75503,
+      "adverse": -259738.73275,
+      "partial": 0,
+      "afternoon": 0,
+      "delay": 0,
+      "max_delay": 0,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 3,
+      "bad_qc_profit": 8380.26444
+    },
+    "NM": {
+      "counts": {
+        "fill": 169,
+        "occupied": 73,
+        "miss": 16,
+        "cash": 5
+      },
+      "profit": 280179.76497,
+      "cagr": 0.08044502398040998,
+      "dd": -0.09056014254051814,
+      "invested": 0.15854249618422733,
+      "legs": {
+        "N": 157679.00404,
+        "M": 122500.76093
+      },
+      "trim5": 104496.82275,
+      "adverse": 58496.38927,
+      "partial": 0,
+      "afternoon": 0,
+      "delay": 0,
+      "max_delay": 0,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 1,
+      "bad_qc_profit": 1514.2188
+    },
+    "MR": {
+      "counts": {
+        "fill": 338,
+        "cash": 16,
+        "miss": 109
+      },
+      "profit": 333091.8395,
+      "cagr": 0.0942397078564503,
+      "dd": -0.12532709555224764,
+      "invested": 0.19118716161821486,
+      "legs": {
+        "R": 103139.46767,
+        "M": 229952.37183
+      },
+      "trim5": 39763.99708,
+      "adverse": -196529.65753,
+      "partial": 0,
+      "afternoon": 0,
+      "delay": 0,
+      "max_delay": 0,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 2,
+      "bad_qc_profit": 6866.04564
+    }
+  },
+  "2023-09-18_60_100": {
+    "NMR": {
+      "counts": {
+        "fill": 385,
+        "occupied": 72,
+        "miss": 115,
+        "cash": 15
+      },
+      "profit": 375039.72539,
+      "cagr": 0.10491103219636955,
+      "dd": -0.13502827294390918,
+      "invested": 0.28046463713050873,
+      "legs": {
+        "R": 104952.6547,
+        "N": 155275.33654,
+        "M": 114811.73415
+      },
+      "trim5": 161621.41651,
+      "adverse": -211891.29014,
+      "partial": 14,
+      "afternoon": 59,
+      "delay": 7,
+      "max_delay": 1,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 3,
+      "bad_qc_profit": 8384.20259,
+      "increment": {
+        "N": 43386.224010000005,
+        "M": 122965.82347999999,
+        "R": 101014.75162999996
+      }
+    },
+    "NR": {
+      "counts": {
+        "fill": 334,
+        "miss": 110,
+        "cash": 4
+      },
+      "profit": 252073.90191,
+      "cagr": 0.0729577668589445,
+      "dd": -0.1431298649643794,
+      "invested": 0.2716042748877067,
+      "legs": {
+        "R": 108956.3935,
+        "N": 143117.50841
+      },
+      "trim5": 62866.96894,
+      "adverse": -255993.5891,
+      "partial": 6,
+      "afternoon": 54,
+      "delay": 7,
+      "max_delay": 1,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 3,
+      "bad_qc_profit": 8384.20259
+    },
+    "NM": {
+      "counts": {
+        "fill": 169,
+        "occupied": 73,
+        "miss": 16,
+        "cash": 5
+      },
+      "profit": 274024.97376,
+      "cagr": 0.07881514625446329,
+      "dd": -0.0906088388152968,
+      "invested": 0.15703008907130678,
+      "legs": {
+        "N": 157009.31914,
+        "M": 117015.65462
+      },
+      "trim5": 98342.03154,
+      "adverse": 54009.87038,
+      "partial": 8,
+      "afternoon": 43,
+      "delay": 7,
+      "max_delay": 1,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 1,
+      "bad_qc_profit": 1518.15695
+    },
+    "MR": {
+      "counts": {
+        "fill": 340,
+        "miss": 110,
+        "cash": 13
+      },
+      "profit": 331653.50138,
+      "cagr": 0.09386973826303424,
+      "dd": -0.1225574013161288,
+      "invested": 0.18483143725671644,
+      "legs": {
+        "R": 108840.38654,
+        "M": 222813.11484
+      },
+      "trim5": 38377.34197,
+      "adverse": -194498.47955,
+      "partial": 28,
+      "afternoon": 37,
+      "delay": 1,
+      "max_delay": 1,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 2,
+      "bad_qc_profit": 6866.04564
+    }
+  },
+  "2023-09-18_60_1000": {
+    "NMR": {
+      "counts": {
+        "fill": 386,
+        "occupied": 78,
+        "miss": 116,
+        "cash": 7
+      },
+      "profit": 245328.21384,
+      "cagr": 0.07114360629809124,
+      "dd": -0.11347552683446083,
+      "invested": 0.17616936312657752,
+      "legs": {
+        "R": 81716.18533,
+        "N": 132998.38029,
+        "M": 30613.64822
+      },
+      "trim5": 75435.88966,
+      "adverse": -172344.21363,
+      "partial": 269,
+      "afternoon": 249,
+      "delay": 95,
+      "max_delay": 5,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 4,
+      "bad_qc_profit": -2142.96369,
+      "increment": {
+        "N": 51787.7861,
+        "M": 41227.0533,
+        "R": 81716.18533000001
+      }
+    },
+    "NR": {
+      "counts": {
+        "fill": 337,
+        "miss": 111
+      },
+      "profit": 204101.16054,
+      "cagr": 0.05990688066604921,
+      "dd": -0.0946512965123053,
+      "invested": 0.16273568767383984,
+      "legs": {
+        "R": 81716.18533,
+        "N": 122384.97521
+      },
+      "trim5": 44292.94715,
+      "adverse": -155776.62949,
+      "partial": 243,
+      "afternoon": 221,
+      "delay": 87,
+      "max_delay": 5,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 5,
+      "bad_qc_profit": -3758.31906
+    },
+    "NM": {
+      "counts": {
+        "fill": 164,
+        "occupied": 78,
+        "miss": 15,
+        "cash": 6
+      },
+      "profit": 163612.02851,
+      "cagr": 0.048611092510888465,
+      "dd": -0.06496445689100283,
+      "invested": 0.0983989720473854,
+      "legs": {
+        "N": 132998.38029,
+        "M": 30613.64822
+      },
+      "trim5": 24594.62353,
+      "adverse": 729.72343,
+      "partial": 110,
+      "afternoon": 130,
+      "delay": 68,
+      "max_delay": 5,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 2,
+      "bad_qc_profit": -4195.4577
+    },
+    "MR": {
+      "counts": {
+        "fill": 341,
+        "miss": 110,
+        "cash": 12
+      },
+      "profit": 193540.42774,
+      "cagr": 0.05698607342864914,
+      "dd": -0.0833255649123048,
+      "invested": 0.10833973182509633,
+      "legs": {
+        "R": 81716.18533,
+        "M": 111824.24241
+      },
+      "trim5": 6987.06739,
+      "adverse": -150020.0636,
+      "partial": 252,
+      "afternoon": 187,
+      "delay": 46,
+      "max_delay": 2,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 2,
+      "bad_qc_profit": 2052.49401
+    }
+  },
+  "2025-09-15_60_100": {
+    "NMR": {
+      "counts": {
+        "miss": 63,
+        "fill": 140,
+        "occupied": 20,
+        "cash": 8
+      },
+      "profit": 263775.82162,
+      "cagr": 0.21557865664457587,
+      "dd": -0.0643105857931725,
+      "invested": 0.2427151286769062,
+      "legs": {
+        "R": 66490.39338,
+        "M": 71295.06884,
+        "N": 125990.3594
+      },
+      "trim5": 78821.90123,
+      "adverse": 19026.92017,
+      "partial": 1,
+      "afternoon": 6,
+      "delay": 0,
+      "max_delay": 0,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 1,
+      "bad_qc_profit": 48.5676,
+      "increment": {
+        "N": 79838.66212,
+        "M": 76755.70543,
+        "R": 64756.410780000006
+      }
+    },
+    "NR": {
+      "counts": {
+        "miss": 62,
+        "fill": 114
+      },
+      "profit": 187020.11619,
+      "cagr": 0.15369470129656748,
+      "dd": -0.0660841556209878,
+      "invested": 0.22018971457787545,
+      "legs": {
+        "R": 66490.39338,
+        "N": 120529.72281
+      },
+      "trim5": 2066.1958,
+      "adverse": -21244.40668,
+      "partial": 0,
+      "afternoon": 5,
+      "delay": 0,
+      "max_delay": 0,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 1,
+      "bad_qc_profit": 48.5676
+    },
+    "NM": {
+      "counts": {
+        "fill": 59,
+        "miss": 10,
+        "occupied": 20,
+        "cash": 6
+      },
+      "profit": 199019.41084,
+      "cagr": 0.1634119054867016,
+      "dd": -0.035918742651055324,
+      "invested": 0.12941899692159117,
+      "legs": {
+        "M": 71295.06884,
+        "N": 127724.342
+      },
+      "trim5": 74309.84976,
+      "adverse": 112486.61979,
+      "partial": 1,
+      "afternoon": 5,
+      "delay": 0,
+      "max_delay": 0,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 0,
+      "bad_qc_profit": 0.0
+    },
+    "MR": {
+      "counts": {
+        "miss": 56,
+        "fill": 126,
+        "cash": 9
+      },
+      "profit": 183937.1595,
+      "cagr": 0.15119544890576608,
+      "dd": -0.05362090314052104,
+      "invested": 0.18852155926571854,
+      "legs": {
+        "R": 66490.39338,
+        "M": 117446.76612
+      },
+      "trim5": -2504.86618,
+      "adverse": -36063.30697,
+      "partial": 2,
+      "afternoon": 3,
+      "delay": 0,
+      "max_delay": 0,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 1,
+      "bad_qc_profit": 48.5676
+    }
+  },
+  "2025-09-15_60_1000": {
+    "NMR": {
+      "counts": {
+        "miss": 63,
+        "fill": 139,
+        "occupied": 21,
+        "cash": 8
+      },
+      "profit": 183450.64959,
+      "cagr": 0.1508009525092351,
+      "dd": -0.07063519348436653,
+      "invested": 0.1939348962404704,
+      "legs": {
+        "R": 44517.42258,
+        "M": 31819.18506,
+        "N": 107114.04195
+      },
+      "trim5": 34469.14148,
+      "adverse": -13293.91401,
+      "partial": 74,
+      "afternoon": 87,
+      "delay": 25,
+      "max_delay": 2,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 1,
+      "bad_qc_profit": 47.35341,
+      "increment": {
+        "N": 57726.82164999998,
+        "M": 38096.86876999997,
+        "R": 41454.23028999998
+      }
+    },
+    "NR": {
+      "counts": {
+        "miss": 62,
+        "fill": 114
+      },
+      "profit": 145353.78082,
+      "cagr": 0.11982464067103793,
+      "dd": -0.06476970507676061,
+      "invested": 0.1756735064431684,
+      "legs": {
+        "R": 44517.42258,
+        "N": 100836.35824
+      },
+      "trim5": -3627.72729,
+      "adverse": -22864.56957,
+      "partial": 63,
+      "afternoon": 70,
+      "delay": 24,
+      "max_delay": 2,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 1,
+      "bad_qc_profit": 47.35341
+    },
+    "NM": {
+      "counts": {
+        "fill": 58,
+        "miss": 9,
+        "occupied": 21,
+        "cash": 7
+      },
+      "profit": 141996.4193,
+      "cagr": 0.1170866597368263,
+      "dd": -0.04080148330908395,
+      "invested": 0.10847215032573164,
+      "legs": {
+        "M": 34882.37735,
+        "N": 107114.04195
+      },
+      "trim5": 31465.92625,
+      "adverse": 67219.2428,
+      "partial": 27,
+      "afternoon": 47,
+      "delay": 19,
+      "max_delay": 2,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 0,
+      "bad_qc_profit": 0.0
+    },
+    "MR": {
+      "counts": {
+        "miss": 56,
+        "fill": 125,
+        "cash": 10
+      },
+      "profit": 125723.82794,
+      "cagr": 0.10379707383392756,
+      "dd": -0.05374355171057166,
+      "invested": 0.13211057049727687,
+      "legs": {
+        "R": 44517.42258,
+        "M": 81206.40536
+      },
+      "trim5": -24611.05838,
+      "adverse": -42078.76345,
+      "partial": 74,
+      "afternoon": 68,
+      "delay": 10,
+      "max_delay": 1,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 1,
+      "bad_qc_profit": 47.35341
+    }
+  },
+  "2026-07-27_60_100": {
+    "NMR": {
+      "counts": {
+        "fill": 36,
+        "miss": 6,
+        "cash": 10,
+        "occupied": 6
+      },
+      "profit": 80239.41514,
+      "cagr": 0.2575871952507842,
+      "dd": -0.07361522401729348,
+      "invested": 0.23906187952622016,
+      "legs": {
+        "M": 16172.01456,
+        "R": 33364.79821,
+        "N": 30702.60237
+      },
+      "trim5": -42518.48105,
+      "adverse": 11179.88792,
+      "partial": 0,
+      "afternoon": 1,
+      "delay": 0,
+      "max_delay": 0,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 1,
+      "bad_qc_profit": 48.5676,
+      "increment": {
+        "N": -17890.63027000001,
+        "M": 14647.715159999992,
+        "R": 25765.349369999996
+      }
+    },
+    "NR": {
+      "counts": {
+        "miss": 5,
+        "fill": 22
+      },
+      "profit": 65591.69998,
+      "cagr": 0.20762279848181242,
+      "dd": -0.07315743130007513,
+      "invested": 0.17475658196594862,
+      "legs": {
+        "R": 33364.79821,
+        "N": 32226.90177
+      },
+      "trim5": -30784.90095,
+      "adverse": 15723.97292,
+      "partial": 0,
+      "afternoon": 0,
+      "delay": 0,
+      "max_delay": 0,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 1,
+      "bad_qc_profit": 48.5676
+    },
+    "NM": {
+      "counts": {
+        "fill": 25,
+        "miss": 2,
+        "cash": 9,
+        "occupied": 6
+      },
+      "profit": 54474.06577,
+      "cagr": 0.17059157688826954,
+      "dd": -0.03628399494198653,
+      "invested": 0.17975594250520205,
+      "legs": {
+        "M": 23771.4634,
+        "N": 30702.60237
+      },
+      "trim5": -24443.72921,
+      "adverse": 17767.64888,
+      "partial": 0,
+      "afternoon": 1,
+      "delay": 0,
+      "max_delay": 0,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 0,
+      "bad_qc_profit": 0.0
+    },
+    "MR": {
+      "counts": {
+        "fill": 33,
+        "miss": 5,
+        "cash": 9
+      },
+      "profit": 98130.04541,
+      "cagr": 0.3204497489888489,
+      "dd": -0.056584223527431976,
+      "invested": 0.18139297605350646,
+      "legs": {
+        "M": 64765.2472,
+        "R": 33364.79821
+      },
+      "trim5": -35299.1777,
+      "adverse": 33295.24749,
+      "partial": 0,
+      "afternoon": 1,
+      "delay": 0,
+      "max_delay": 0,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 1,
+      "bad_qc_profit": 48.5676
+    }
+  },
+  "2026-07-27_60_1000": {
+    "NMR": {
+      "counts": {
+        "fill": 37,
+        "miss": 6,
+        "cash": 9,
+        "occupied": 6
+      },
+      "profit": 70482.47282,
+      "cagr": 0.22415628561065026,
+      "dd": -0.07801928157159066,
+      "invested": 0.2169322043645385,
+      "legs": {
+        "M": 1647.18868,
+        "R": 36939.50149,
+        "N": 31895.78265
+      },
+      "trim5": -38708.41355,
+      "adverse": 6408.48052,
+      "partial": 15,
+      "afternoon": 26,
+      "delay": 7,
+      "max_delay": 1,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 1,
+      "bad_qc_profit": 47.35341,
+      "increment": {
+        "N": -12912.527119999999,
+        "M": 2901.7900999999983,
+        "R": 29685.652729999994
+      }
+    },
+    "NR": {
+      "counts": {
+        "miss": 5,
+        "fill": 22
+      },
+      "profit": 67580.68272,
+      "cagr": 0.21432866070026946,
+      "dd": -0.06869937764826228,
+      "invested": 0.16457812852564055,
+      "legs": {
+        "R": 36939.50149,
+        "N": 30641.18123
+      },
+      "trim5": -26469.51657,
+      "adverse": 21273.51945,
+      "partial": 8,
+      "afternoon": 14,
+      "delay": 7,
+      "max_delay": 1,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 1,
+      "bad_qc_profit": 47.35341
+    },
+    "NM": {
+      "counts": {
+        "fill": 26,
+        "miss": 2,
+        "cash": 8,
+        "occupied": 6
+      },
+      "profit": 40796.82009,
+      "cagr": 0.12607786075733274,
+      "dd": -0.04459375506175245,
+      "invested": 0.16632273353768745,
+      "legs": {
+        "M": 8901.03744,
+        "N": 31895.78265
+      },
+      "trim5": -25954.28616,
+      "adverse": 5494.88852,
+      "partial": 9,
+      "afternoon": 22,
+      "delay": 7,
+      "max_delay": 1,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 0,
+      "bad_qc_profit": 0.0
+    },
+    "MR": {
+      "counts": {
+        "fill": 33,
+        "miss": 5,
+        "cash": 9
+      },
+      "profit": 83394.99994,
+      "cagr": 0.26852755884979507,
+      "dd": -0.05587168612032545,
+      "invested": 0.13904221218765467,
+      "legs": {
+        "M": 46455.49845,
+        "R": 36939.50149
+      },
+      "trim5": -33542.57187,
+      "adverse": 25869.83484,
+      "partial": 17,
+      "afternoon": 21,
+      "delay": 1,
+      "max_delay": 1,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 1,
+      "bad_qc_profit": 47.35341
+    }
+  },
+  "2025-09-15_15_100": {
+    "NMR": {
+      "counts": {
+        "miss": 51,
+        "fill": 147,
+        "occupied": 24,
+        "cash": 9
+      },
+      "profit": 283194.32868,
+      "cagr": 0.23113450560554716,
+      "dd": -0.0682270963941265,
+      "invested": 0.25971964349321175,
+      "legs": {
+        "R": 77374.69625,
+        "M": 68015.45613,
+        "N": 137804.1763
+      },
+      "trim5": 87490.3403,
+      "adverse": 141082.02686,
+      "partial": 1,
+      "afternoon": 6,
+      "delay": 0,
+      "max_delay": 0,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 1,
+      "bad_qc_profit": -523.0008,
+      "increment": {
+        "N": 71837.25763999997,
+        "M": 72762.90929999997,
+        "R": 79007.71607999998
+      }
+    },
+    "NR": {
+      "counts": {
+        "miss": 51,
+        "fill": 124,
+        "cash": 1
+      },
+      "profit": 210431.41938,
+      "cagr": 0.17263854047917748,
+      "dd": -0.0654541867500964,
+      "invested": 0.24152001515909974,
+      "legs": {
+        "R": 77374.69625,
+        "N": 133056.72313
+      },
+      "trim5": 14727.431,
+      "adverse": 87963.51161,
+      "partial": 0,
+      "afternoon": 6,
+      "delay": 0,
+      "max_delay": 0,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 1,
+      "bad_qc_profit": -523.0008
+    },
+    "NM": {
+      "counts": {
+        "fill": 61,
+        "occupied": 24,
+        "miss": 4,
+        "cash": 6
+      },
+      "profit": 204186.6126,
+      "cagr": 0.1675913986840607,
+      "dd": -0.034193505646921474,
+      "invested": 0.1390134690804333,
+      "legs": {
+        "M": 66382.4363,
+        "N": 137804.1763
+      },
+      "trim5": 78953.83384,
+      "adverse": 152746.40861,
+      "partial": 1,
+      "afternoon": 4,
+      "delay": 0,
+      "max_delay": 0,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 0,
+      "bad_qc_profit": 0.0
+    },
+    "MR": {
+      "counts": {
+        "miss": 49,
+        "fill": 133,
+        "cash": 9
+      },
+      "profit": 211357.07104,
+      "cagr": 0.1733862968117228,
+      "dd": -0.051762235465504736,
+      "invested": 0.1972646394127754,
+      "legs": {
+        "R": 80460.85394,
+        "M": 130896.2171
+      },
+      "trim5": 12377.56117,
+      "adverse": 84865.94709,
+      "partial": 2,
+      "afternoon": 4,
+      "delay": 0,
+      "max_delay": 0,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 1,
+      "bad_qc_profit": -523.0008
+    }
+  },
+  "2025-09-15_15_1000": {
+    "NMR": {
+      "counts": {
+        "miss": 51,
+        "fill": 148,
+        "occupied": 25,
+        "cash": 7
+      },
+      "profit": 187820.83388,
+      "cagr": 0.1543436405318086,
+      "dd": -0.07106428498729722,
+      "invested": 0.20411432612256467,
+      "legs": {
+        "R": 55882.33113,
+        "M": 24542.74913,
+        "N": 107395.75362
+      },
+      "trim5": 32976.29903,
+      "adverse": 72938.68565,
+      "partial": 83,
+      "afternoon": 89,
+      "delay": 34,
+      "max_delay": 4,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 1,
+      "bad_qc_profit": -438.04268,
+      "increment": {
+        "N": 47609.07799999998,
+        "M": 31167.715919999988,
+        "R": 55882.33112999998
+      }
+    },
+    "NR": {
+      "counts": {
+        "miss": 51,
+        "fill": 125
+      },
+      "profit": 156653.11796,
+      "cagr": 0.12902966291639117,
+      "dd": -0.06233952559551603,
+      "invested": 0.18559570085845092,
+      "legs": {
+        "R": 55882.33113,
+        "N": 100770.78683
+      },
+      "trim5": 1808.58311,
+      "adverse": 58163.88151,
+      "partial": 74,
+      "afternoon": 74,
+      "delay": 31,
+      "max_delay": 4,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 1,
+      "bad_qc_profit": -438.04268
+    },
+    "NM": {
+      "counts": {
+        "fill": 60,
+        "occupied": 25,
+        "miss": 3,
+        "cash": 7
+      },
+      "profit": 131938.50275,
+      "cagr": 0.10887624875620161,
+      "dd": -0.043509838567087455,
+      "invested": 0.11474314635015755,
+      "legs": {
+        "M": 24542.74913,
+        "N": 107395.75362
+      },
+      "trim5": 21590.4739,
+      "adverse": 86945.99808,
+      "partial": 29,
+      "afternoon": 47,
+      "delay": 23,
+      "max_delay": 4,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 0,
+      "bad_qc_profit": 0.0
+    },
+    "MR": {
+      "counts": {
+        "miss": 50,
+        "fill": 131,
+        "cash": 10
+      },
+      "profit": 140211.75588,
+      "cagr": 0.11563069467187037,
+      "dd": -0.05035712573754114,
+      "invested": 0.13527257810765236,
+      "legs": {
+        "R": 55882.33113,
+        "M": 84329.42475
+      },
+      "trim5": -18473.91713,
+      "adverse": 44721.71642,
+      "partial": 79,
+      "afternoon": 71,
+      "delay": 20,
+      "max_delay": 2,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 1,
+      "bad_qc_profit": -438.04268
+    }
+  },
+  "2026-07-27_5_100": {
+    "NMR": {
+      "counts": {
+        "fill": 36,
+        "miss": 5,
+        "cash": 11,
+        "occupied": 6
+      },
+      "profit": 85758.55495,
+      "cagr": 0.2767631842656699,
+      "dd": -0.07556721492726926,
+      "invested": 0.24510937170504443,
+      "legs": {
+        "M": 20740.7025,
+        "N": 22018.83623,
+        "R": 42999.01622
+      },
+      "trim5": -49971.80898,
+      "adverse": 64426.42081,
+      "partial": 0,
+      "afternoon": 1,
+      "delay": 0,
+      "max_delay": 0,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 1,
+      "bad_qc_profit": -235.6476,
+      "increment": {
+        "N": -27275.8811,
+        "M": 20776.571880000003,
+        "R": 36423.25172000001
+      }
+    },
+    "NR": {
+      "counts": {
+        "fill": 23,
+        "miss": 4
+      },
+      "profit": 64981.98307,
+      "cagr": 0.2055720656023554,
+      "dd": -0.07617438423111256,
+      "invested": 0.18724146211673387,
+      "legs": {
+        "N": 24357.86766,
+        "R": 40624.11541
+      },
+      "trim5": -41449.53111,
+      "adverse": 49901.80342,
+      "partial": 0,
+      "afternoon": 0,
+      "delay": 0,
+      "max_delay": 0,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 1,
+      "bad_qc_profit": -235.6476
+    },
+    "NM": {
+      "counts": {
+        "fill": 26,
+        "miss": 1,
+        "cash": 9,
+        "occupied": 6
+      },
+      "profit": 49335.30323,
+      "cagr": 0.1537327537789901,
+      "dd": -0.03848020997538826,
+      "invested": 0.19151586521901204,
+      "legs": {
+        "M": 27316.467,
+        "N": 22018.83623
+      },
+      "trim5": -32227.70318,
+      "adverse": 36707.82831,
+      "partial": 0,
+      "afternoon": 1,
+      "delay": 0,
+      "max_delay": 0,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 0,
+      "bad_qc_profit": 0.0
+    },
+    "MR": {
+      "counts": {
+        "fill": 33,
+        "miss": 5,
+        "cash": 9
+      },
+      "profit": 113034.43605,
+      "cagr": 0.37438326452557513,
+      "dd": -0.05496103259849949,
+      "invested": 0.18057968114343884,
+      "legs": {
+        "M": 72410.32064,
+        "R": 40624.11541
+      },
+      "trim5": -36447.69632,
+      "adverse": 92037.9728,
+      "partial": 0,
+      "afternoon": 1,
+      "delay": 0,
+      "max_delay": 0,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 1,
+      "bad_qc_profit": -235.6476
+    }
+  },
+  "2026-07-27_5_1000": {
+    "NMR": {
+      "counts": {
+        "fill": 39,
+        "miss": 5,
+        "cash": 8,
+        "occupied": 6
+      },
+      "profit": 77595.09108,
+      "cagr": 0.24846770554598052,
+      "dd": -0.077397896949147,
+      "invested": 0.22744394721460218,
+      "legs": {
+        "M": 4800.13077,
+        "N": 23970.4273,
+        "R": 48824.53301
+      },
+      "trim5": -43363.06512,
+      "adverse": 55942.28002,
+      "partial": 18,
+      "afternoon": 29,
+      "delay": 14,
+      "max_delay": 2,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 1,
+      "bad_qc_profit": -290.41136,
+      "increment": {
+        "N": -15965.250660000005,
+        "M": 7062.5988399999915,
+        "R": 48824.53301
+      }
+    },
+    "NR": {
+      "counts": {
+        "fill": 23,
+        "miss": 4
+      },
+      "profit": 70532.49224,
+      "cagr": 0.22432614949616858,
+      "dd": -0.06597044214756331,
+      "invested": 0.17288278662252163,
+      "legs": {
+        "N": 21707.95923,
+        "R": 48824.53301
+      },
+      "trim5": -30047.13824,
+      "adverse": 55546.22119,
+      "partial": 10,
+      "afternoon": 15,
+      "delay": 9,
+      "max_delay": 2,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 1,
+      "bad_qc_profit": -290.41136
+    },
+    "NM": {
+      "counts": {
+        "fill": 27,
+        "miss": 1,
+        "cash": 8,
+        "occupied": 6
+      },
+      "profit": 28770.55807,
+      "cagr": 0.08787755315808621,
+      "dd": -0.04974561862753957,
+      "invested": 0.1753218385418336,
+      "legs": {
+        "M": 4800.13077,
+        "N": 23970.4273
+      },
+      "trim5": -36217.13837,
+      "adverse": 15820.87534,
+      "partial": 12,
+      "afternoon": 24,
+      "delay": 12,
+      "max_delay": 2,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 0,
+      "bad_qc_profit": 0.0
+    },
+    "MR": {
+      "counts": {
+        "fill": 33,
+        "miss": 5,
+        "cash": 9
+      },
+      "profit": 93560.34174,
+      "cagr": 0.3041994894872009,
+      "dd": -0.05154838565283648,
+      "invested": 0.13080362135070697,
+      "legs": {
+        "M": 44735.80873,
+        "R": 48824.53301
+      },
+      "trim5": -31657.39698,
+      "adverse": 75062.05707,
+      "partial": 18,
+      "afternoon": 22,
+      "delay": 10,
+      "max_delay": 1,
+      "residual": 0.0,
+      "unresolved": 0,
+      "bad_qc": 1,
+      "bad_qc_profit": -290.41136
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "verified": {
+    "accounts": 44,
+    "days": 15248,
+    "orders": 8751
+  },
+  "cross": {
+    "5": {
+      "dates": 636,
+      "both": 635,
+      "diff_open": 0,
+      "diff_close": 0,
+      "diff_volume": 0
+    },
+    "15": {
+      "dates": 2537,
+      "both": 2528,
+      "diff_open": 0,
+      "diff_close": 0,
+      "diff_volume": 0
+    }
+  },
+  "bridge": {
+    "100": {
+      "common": 383,
+      "removed": 0,
+      "added": 2,
+      "lost": 0.0,
+      "gained": -2968.20344,
+      "quantity": -1150.8288900000002,
+      "exit": -517.0342299999998
+    },
+    "1000": {
+      "common": 377,
+      "removed": 6,
+      "added": 9,
+      "lost": -44163.51127,
+      "gained": -6243.55803,
+      "quantity": -69416.09317,
+      "exit": -14524.41564
+    }
+  }
+}
