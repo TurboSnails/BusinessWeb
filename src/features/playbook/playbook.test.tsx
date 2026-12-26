@@ -106,7 +106,10 @@ describe('投资分析流程页', () => {
   it('先说结论；七块默认收起、各有一句大白话；锚点指到某一步时打开外层和那一步', () => {
     const first = render(<MemoryRouter><Playbook /></MemoryRouter>)
     const use = STRATEGIES.filter(s => s.tier === 'use').length
-    expect(screen.getByTestId('pb-plain').textContent).toContain(`${use} 种`)
+    const summary = screen.getByTestId('pb-plain')
+    expect(within(summary).getByRole('link', { name: '入门自测' }).getAttribute('href')).toBe('/invest/start#start-assessment')
+    expect(summary.textContent).toContain('先做入门自测，再看指数基金。')
+    expect(summary.textContent).toContain(`${use} 种`)
     const folds = [...document.querySelectorAll<HTMLDetailsElement>('section.pf-wrap > details')]
     expect(folds).toHaveLength(7)
     expect(folds.some(d => d.open)).toBe(false)

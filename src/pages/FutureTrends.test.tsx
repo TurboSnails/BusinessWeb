@@ -3,10 +3,11 @@ import { describe, expect, it, vi } from 'vitest'
 import FutureTrends from './FutureTrends'
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import FutureTrendsPool from './FutureTrendsPool'
+import { coreVerdict } from './FutureTrendsCore'
 import { POOL } from '../data/futureTrendsPool'
 import { CORE } from '../data/futureTrendsCore'
 import { RESEARCH_BY_KEY } from '../data/futureTrendsResearch'
-import { poolBucket } from '../data/futureTrendsPresentation'
+import { dateLabel, poolBucket, presentation, priceLabel } from '../data/futureTrendsPresentation'
 import { TRENDS } from '../data/futureTrends'
 import * as gates from '../features/research/reviewedGates'
 
@@ -91,7 +92,7 @@ describe('主题研究（原未来趋势）', () => {
     expect(screen.queryByTestId('ft-plain')).toBeNull()
     view.unmount()
     render(<MemoryRouter initialEntries={['/candidates?tab=research&view=4']}><FutureTrendsPool /></MemoryRouter>)
-    expect(screen.getByTestId('ft-plain').textContent).toMatch(/现在有 \d+ 家公司过了价格测算这一关/)
+    expect(screen.getByTestId('ft-plain').textContent).toMatch(/没有一家够便宜|有 \d+ 家公司，涨的够跌的 2 倍/)
     const unfold = screen.getAllByRole('button', { name: /^看理由和隐忧/ })[0]
     fireEvent.click(unfold)
     expect(unfold.getAttribute('aria-expanded')).toBe('true')
@@ -102,7 +103,7 @@ describe('主题研究（原未来趋势）', () => {
 
   it('研究筛出：旧研究过关、后来按新财报重看还不够便宜的，不算过关，并写出新结论', () => {
     const page = () => render(<MemoryRouter initialEntries={['/candidates?tab=research']}><FutureTrendsPool /></MemoryRouter>)
-    const passed = () => Number(/现在有 (\d+) 家/.exec(screen.getByTestId('ft-plain').textContent!)![1])
+    const passed = () => Number(/入围池满足情景门槛 (\d+) 家/.exec(document.body.textContent!)![1])
     const view = page()
     const before = passed()
     view.unmount()
@@ -144,7 +145,7 @@ describe('主题研究（原未来趋势）', () => {
     const tabs = screen.getAllByRole('tab')
     expect(tabs[0].textContent).toBe('核心')
     fireEvent.click(screen.getByRole('tab', { name: '核心' }))
-    expect(screen.getByRole('heading', { name: /^核心：先看这 6 家/ })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: '优先跟踪' })).toBeTruthy()
     expect(screen.getAllByRole('table').reduce((n,t) => n+t.querySelectorAll('tbody tr').length,0)).toBe(8)
     expect(screen.getByText(/当前情景估值均为待复核草稿/)).toBeTruthy()
     expect(screen.getByText(/最近核验行情的日期为/)).toBeTruthy()
@@ -250,8 +251,19 @@ describe('主题研究：先说结论，其余收起', () => {
   it('核心页签写明不是买入信号，名单来历默认收着', () => {
     open('/future-trends')
     const card = screen.getByTestId('ft-core-plain').textContent
-    expect(card).toContain('先跟踪 6 家，备选 2 家')
-    expect(card).toContain('不是买入信号')
+    const lead = screen.getByText(/这份名单用来跟踪公司/)
+    const count = (priority: number) => CORE.filter(x => presentation(x.research).priority === priority).length
+    expect(lead.textContent).toBe(`这份名单用来跟踪公司。先看 ${count(1)} 家，另有 ${count(2)} 家备选。上了名单不等于可以买，看下面这句。`)
+    expect(card).toContain('最近一次核对报价')
+    for (const { research: r } of CORE.filter(x => x.research.price !== null)) {
+      const row = screen.getByRole('button', { name: '看理由和隐忧 ' + r.name }).closest('tr')!
+      expect(row.querySelector('.ft-brief')?.textContent).toContain(`${dateLabel(r.priceDate.slice(0, 10))} 报价：${priceLabel(r.price, r.currency)}`)
+    }
+    const dates = screen.getByText('名单和报价是哪天的')
+    expect(dates.closest('details')?.open).toBe(false)
+    fireEvent.click(dates)
+    expect(dates.closest('details')?.open).toBe(true)
+    expect(within(dates.parentElement!).getByRole('note').textContent).toMatch(/核验日期.*行情日期.*原研究日期/)
     expect(folds().map(d => d.open)).toEqual([false])
     fireEvent.click(folds()[0].querySelector('summary')!)
     expect(folds()[0].open).toBe(true)
@@ -265,12 +277,29 @@ describe('主题研究：先说结论，其余收起', () => {
     const r = CORE.map(x => x.research).find(x => (x.ratio ?? 0) >= 2 && gates.refKeysOf(x.code).length)
     if (!r) return // 当天的旧估价里没有一家到 2 倍，就没有要改口的
     const [market, code] = gates.refKeysOf(r.code)[0].split(':')
-    const spy = vi.spyOn(gates, 'useReviewedGates').mockReturnValue([{ key: `${market}:${code}`, market, code, name: r.name, rating: '条件关注', date: '2026-12-24', gate: 90, price: 100, priceDate: '2026-12-23', currency: 'CNY', gap: 0.1 }])
+    const spy = vi.spyOn(gates, 'useReviewedGateState').mockReturnValue([{ key: `${market}:${code}`, market, code, name: r.name, rating: '条件关注', date: '2026-12-24', gate: 90, price: 100, priceDate: '2026-12-23', currency: 'CNY', gap: 0.1 }])
     open('/future-trends')
     expect(parseInt(twice()) || 0).toBe(before - 1)
     expect(screen.getByTestId('ft-core-plain').textContent).toContain('后来按最新财报重看过的1 家，以新结论为准')
     expect(screen.getByRole('link', { name: '12 月 24 日新结论' }).closest('small')!.textContent).toContain('先不买')
+    // 同一行不再摆旧的比值和旧条件价
+    const row = screen.getByRole('link', { name: '12 月 24 日新结论' }).closest('tr')!
+    expect(row.textContent).not.toContain('2:1 条件价')
+    expect(row.textContent).not.toContain(`${r.ratio!.toFixed(2)} : 1`)
+    expect(row.textContent).toContain('旧的算法不算数了')
+    expect(screen.getByTestId('ft-core-plain').querySelector('h3')!.textContent!.replace(/\s/g, '')).toBe(`${CORE.length}家里1家现在不急着买，${CORE.length - 1}家还没重看。`)
     spy.mockRestore()
+  })
+
+  it('核心页大标题按新结论算：每一家都还不便宜，才说都不急着买', () => {
+    const codes = ['600519', '000858']
+    const review = (code: string, gap: number, date = '2026-12-24'): gates.ReviewedGate => ({ key: `cn:${code}`, market: 'cn', code, name: code, rating: '观察', date, gate: 1, gap })
+    expect(coreVerdict(codes, codes.map(c => review(c, 0.2)))).toBe('2 家现在都不急着买。')
+    expect(coreVerdict(codes, [review(codes[0], 0.2), review(codes[1], 0)])).toBe('2 家里 1 家现在不急着买，1 家到了便宜价。')
+    expect(coreVerdict(codes, [review(codes[0], 0.2), review(codes[1], 0.2, '2026-01-01')])).toBe('2 家里 1 家现在不急着买，1 家还没重看。')
+    expect(coreVerdict(codes, [])).toBe('2 家公司都还没按最新财报重看过。')
+    expect(coreVerdict(codes, null)).toContain('没读到')
+    expect(coreVerdict(codes, undefined)).toContain('正在读')
   })
 
   it('赛道页签：结论写环节和公司数，每个环节收着且原锚点还在', () => {

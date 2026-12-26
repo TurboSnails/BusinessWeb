@@ -9,6 +9,7 @@ import { Callout, EmptyState, Page, PageDataFreshness, Segmented, TableWrap } fr
 import { PageTitle } from '../components/ui/PageTabs'
 import MoodChart from '../features/market-mood/MoodChart'
 import MoodFold from '../features/market-mood/MoodFold'
+import { glueNumbers } from '../utils/plainWrap'
 import { amountChange, money, moodRows, riseFall, SHORT_TERM_ACTION } from '../features/market-mood/plain'
 import ThsTabs, { THS_DISCLAIMER } from '../features/ths-tabs/ThsTabs'
 import { asThsMood, METHOD, PART_LABELS, previousDay, SKIPPED, zoneTone, type ThsDay, type ThsLatest, type ThsMood as ThsMoodData } from '../features/ths-mood/model'
@@ -60,7 +61,7 @@ function Emotion({ m }: { m: ThsMoodData }): JSX.Element {
   const v = e.value ?? 0
   const t = zoneTone(e.zone)
   const plain = e.value === null ? '情绪分当天算不出来。'
-    : `情绪分 ${num(e.value)}（满分 100），${HEAT[t]}${e.state ? `，${STATE_WORD[e.state]}` : ''}。`
+    : `情绪分 ${num(e.value)}（满分 100），${HEAT[t]}${e.state ? `，${STATE_WORD[e.state]}` : ''}。这是本页自己的算法，和市场情绪页不是一个分。`
   return (
     <MoodFold id="ths-emotion" title="投资者情绪" plain={plain} actions={<RangeSwitch value={range} onChange={setRange} label="情绪指数时间范围" />}>
       <div className="ths-emo">
@@ -103,7 +104,7 @@ function Overview({ l, prev }: { l: ThsLatest; prev: ThsDay | null }): JSX.Eleme
   const zdAll = l.zt + l.dt || 1
   const chg = l.amount !== null && l.amountPrev !== null ? l.amount - l.amountPrev : null
   return (
-    <PlainFold id="ths-overview" title="成交额和涨跌停" plain={`成交 ${l.amount === null ? '没取到' : money(l.amount)}，涨停 ${l.zt} 家、跌停 ${l.dt} 家。`}>
+    <PlainFold id="ths-overview" title="成交额和涨跌停" plain={glueNumbers(`${l.amount === null ? '沪深成交额没取到' : `沪深两市共成交 ${money(l.amount)}`}。涨停 ${l.zt} 家、跌停 ${l.dt} 家。`)}>
     <section className="ths-overview" aria-label="市场概况">
       <div className="ths-overview__cell">
         <span className="ths-overview__label">沪深成交额</span>
@@ -365,8 +366,8 @@ function Body({ m }: { m: ThsMoodData }): JSX.Element {
     <>
       <PageDataFreshness checkedAt={m.generatedAt} dataDates={[l.date]} note="收盘后更新" />
       <PlainCard testId="ths-plain" title={heat ? `短线情绪${heat}` : '短线情绪这次算不出来'} action={SHORT_TERM_ACTION}
-        rows={moodRows({ up: l.up, down: l.down, zt: l.zt, dt: l.dt, amount: l.amount, change: amountChange(l.amount, l.amountPrev) })}
-        note={`${l.date} 收盘后的数字。${l.emotionInfo.value === null ? '' : `情绪分 ${num(l.emotionInfo.value)}，满分 100，越高越热。`}`} />
+        rows={moodRows({ up: l.up, down: l.down, zt: l.zt, dt: l.dt, amount: l.amount, scope: '沪深两市', change: amountChange(l.amount, l.amountPrev) })}
+        note={`${l.date} 收盘后的数字。${l.emotionInfo.value === null ? '' : `情绪分 ${num(l.emotionInfo.value)}，满分 100，越高越热。这是本页自己的算法，和市场情绪页不是一个分。`}`} />
       <div className="mm-folds">
       <Overview l={l} prev={prev} />
       <Emotion m={m} />

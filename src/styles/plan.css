@@ -290,7 +290,7 @@
 .plan-field-error {
   display: block;
   margin-top: 4px;
-  font-size: 0.72rem;
+  font-size: .75rem;
   line-height: 1.3;
   color: var(--up-ink, var(--system-red));
   white-space: normal;

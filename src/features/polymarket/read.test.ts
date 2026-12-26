@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { PolyEvent, PolyMarket } from './model'
-import { answerOf, isSettled, outcomeName, pts, trendText } from './read'
+import { answerOf, isSettled, outcomeName, pts, shortAnswer, trendText } from './read'
 
 const m = (label: string, price: number, extra: Partial<PolyMarket> = {}): PolyMarket => ({
   id: label, slug: label, question: label, groupItemTitle: label, label, outcomes: [], price,
@@ -16,10 +16,10 @@ describe('outcomeName', () => {
   const name = (label: string, shape: PolyEvent['shape'] = 'exclusive', title = 'T', extra: Partial<PolyMarket> = {}) =>
     outcomeName(m(label, 0.1, extra), { shape, title })
   it('译出常见合约标签', () => {
-    expect(name('25 bps increase')).toBe('加息 25 基点')
-    expect(name('50+ bps decrease')).toBe('降息 50 基点及以上')
+    expect(name('25 bps increase')).toBe('加息 0.25 个百分点')
+    expect(name('50+ bps decrease')).toBe('降息 0.5 个百分点及以上')
     expect(name('No change')).toBe('利率不变')
-    expect(name('1 (25 bps)')).toBe('1 次（25 基点）')
+    expect(name('1 (25 bps)')).toBe('1 次（0.25 个百分点）')
     expect(name('0 (0 bps)')).toBe('0 次')
     expect(name('3', 'exclusive', 'How many Fed rate cuts in 2027?')).toBe('3 次')
     expect(name('<$4.00T')).toBe('低于 4 万亿美元')
@@ -45,7 +45,12 @@ describe('answerOf', () => {
       .toBe('最可能的结果：Apple（44%），其次是 NVIDIA（23%）。')
     const ladder = ev('ladder', [m('Above 3%', 0.8), m('Above 4%', 0.45), m('Above 5%', 0.1)])
     expect(answerOf(ladder).text).toBe('最接近五五开的一档：高于 4%，概率 45%。')
-    expect(answerOf(ev('ladder', [m('Above 6%', 0.01), m('Above 8%', 0.004)])).text).toMatch(/都不到 5%/)
+    const low = ev('ladder', [m('Above 6%', 0.01), m('Above 8%', 0.004)])
+    expect(answerOf(low).text).toBe('这里问的是能否达到所列水平。每个水平的市场估计概率都低于 5%。')
+    expect(shortAnswer(low)).toBe('高于 6%：几乎没人押（不到 5%）')
+    expect(shortAnswer(ev('ladder', [m('Above 4.5%', 0.007), m('Above 10%', 0.012)]))).toBe('高于 4.5%：几乎没人押（不到 5%）')
+    expect(shortAnswer(ev('ladder', [m('Above 6%', 0.99), m('Above 8%', 0.04)]))).not.toContain('几乎没人押')
+    expect(shortAnswer(ev('ladder', [m('Above 6%', 0.05)]))).not.toContain('几乎没人押')
   })
 })
 

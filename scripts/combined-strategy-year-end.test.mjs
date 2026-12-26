@@ -31,6 +31,7 @@ const days = ['2026-12-23', '2026-12-24', '2026-12-28', '2026-12-29', '2026-12-3
 const clocks = [
   ['2026-12-31T15:30:00-05:00', 5, false], ['2026-12-31T20:00:00-05:00', 5, false],
   ['2026-12-31T23:30:00-05:00', 6, false], ['2027-01-01T12:00:00-05:00', 6, true],
+  ['2027-01-02T12:00:00+08:00', 6, true], ['2027-01-03T12:00:00+08:00', 6, true],
   ['2027-01-04T21:00:00-05:00', 7, true], ['2027-01-05T21:00:00-05:00', 8, true],
 ]
 
@@ -45,7 +46,7 @@ function quotes(count, close) {
 }
 
 for (const [close, expected, w] of [[7318, 'neutral', 0.7], [8100, 'lean-offense', 0.85]]) {
-  test('跨年六个时刻：月均价、正式档位和三份前推配置 ' + expected, () => {
+  test('跨年各个时刻：月均价、正式档位和三份前推配置 ' + expected, () => {
     let live = initialLive
     let shadow = { ...prior, readings: [initialReading], latest: initialReading, months: [] }
     let turb = null

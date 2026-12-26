@@ -21,7 +21,7 @@ const NAV: ReadonlyArray<[string, string]> = [
 
 /**
  * 月中 → 月末出名单 → 下一交易日换仓；只在状态明确对应某一步时点亮「你在这里」。
- * 窗口刚过、漏记、待确认、数据未就绪时不点亮，避免和「今天要做什么」说法冲突。
+ * 漏记、待确认、数据未就绪时不点亮，避免和「今天要做什么」说法冲突。
  */
 export function stageOf(key: State['key'], ready: boolean, today = '', execDate = ''): 0 | 1 | 2 | null {
   if (!ready) return null
@@ -29,7 +29,7 @@ export function stageOf(key: State['key'], ready: boolean, today = '', execDate 
   // 成交日当天还在等名单：既不是「月末出名单」也还不能换仓，不点亮
   if (key === 'waiting-list' && today && today === execDate) return null
   if (key === 'before-close' || key === 'waiting-list') return 1
-  if (key === 'list-ready' || key === 'rebalance-today') return 2
+  if (key === 'list-ready' || key === 'rebalance-today' || key === 'switching') return 2
   return null
 }
 
@@ -37,7 +37,7 @@ const MONTH_STEPS = ['平时', '月末出名单', '下一个交易日换仓']
 
 export function MonthProgress({ state, ready, today }: { state: State; ready: boolean; today: string }) {
   const stage = stageOf(state.key, ready, today, state.schedule?.execDate)
-  const days = state.days ?? (state.schedule && stage !== null ? tradingDaysBetween('cn', today, state.schedule.execDate) : 0)
+  const days = state.days ?? (state.schedule && stage !== null && state.key !== 'switching' ? tradingDaysBetween('cn', today, state.schedule.execDate) : 0)
   return (
     <div className="cg-month-progress">
       <ol className="cg-steps" role="list" aria-label="每个月的节奏">
@@ -141,7 +141,7 @@ export function Principle({ example }: { example: Ranking | null }) {
 
 export function Rules() {
   return (
-    <PlainFold id="cg-rules" title="买卖规则，就这几条" plain="每月底挑 20 只、每只放一样多的钱，下一个交易日换，中间不动。">
+    <PlainFold id="cg-rules" title="买卖规则，就这几条" plain="每月底挑 20 只、每只放一样多的钱，下一个交易日开始换，中间不动。">
     <div className="cg-stack">
       <p className="cg-eyebrow">交易策略</p>
       <ol className="cg-rules" role="list">
@@ -228,7 +228,7 @@ export function YearlyChart() {
           </li>
         ))}
       </ol>
-      <p className="cg-meta">竖线是 0%，往右是赚、往左是亏。落后的两年：2018 年熊市、2023 年低价券信用事件多。2026 年只到 11 月 27 日，和指数相差不到 0.5 个百分点，算接近。</p>
+      <p className="cg-meta">逐年数字是更正前那次回测的。竖线是 0%，往右是赚、往左是亏。落后的两年：2018 年熊市、2023 年低价券信用事件多。2026 年只到 11 月 27 日，和指数相差不到 0.5 个百分点，算接近。</p>
     </figure>
   )
 }

@@ -8,6 +8,7 @@ import PlainFold, { openAround } from '../components/PlainFold'
 import { Page, TableWrap } from '../components/ui'
 import { useMonthTodo } from '../features/investment-plan/components/OwnerRulesCard'
 import { ADVICE, LESSONS, OUTSIDE, PRIORITY, REGIMES, TWO_PATHS } from '../features/playbook/content'
+import { GATES } from '../features/playbook/gates'
 import { GateCheck } from '../features/playbook/GateCheck'
 import { PAPER_CHECKED, PAPERS, shortCite } from '../features/playbook/papers'
 import { StageList } from '../features/playbook/StageList'
@@ -69,7 +70,7 @@ export default function Playbook(): JSX.Element {
         <p className="pb-lead">买之前怎么想、买多少、什么时候卖，一共九步。</p>
       </header>
       <PlainCard testId="pb-plain" title="没有稳赢的办法，先管住亏钱和乱动"
-        action={<>不想研究公司，就只买指数基金，每月看一次<Link to="/invest/strategy">综合策略</Link>。想自己挑公司，先答完 <a href="#pb-gates">13 个问题</a>，有一个答不上就先不买。</>}
+        action={<>不想研究公司？先做<Link to="/invest/start#start-assessment">入门自测</Link>，再看指数基金。每月看一次<Link to="/invest/strategy">综合策略</Link>。想自己挑公司，先答完 <a href="#pb-gates"><span className="nowrap-unit">{GATES.length} 个</span>问题</a>。有一个答不上就先不买。</>}
         rows={[
           { id: 'use', label: '试过 160 多种做法，现在能用的', word: `${use} 种`, tone: 'mid' },
           { id: 'good', label: '它们多半的好处', word: '熊市拖得久时少跌一点', tone: 'good' },

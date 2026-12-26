@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { buildPlateRanking, plateDaysOf, type PlateDay } from './rankMatrix'
 import type { LimitUpConcept, LimitUpStock } from '../../types'
 
-const stock = (code: string): LimitUpStock => ({ code, name: code, currentPrice: 1, changePercent: 10, limitUpTime: '09:30:00', marketCap: 1, consecutiveDays: 1 })
+const stock = (code: string): LimitUpStock => ({ code, name: code, currentPrice: 1, changePercent: 10, limitUpTime: '09:30:00', marketCap: 1, boards: 1, spanDays: 1 })
 const concept = (name: string, changePercent: number, codes: string[]): LimitUpConcept => ({ name, stockCount: codes.length, changePercent, stocks: codes.map(stock) })
 const day = (...c: LimitUpConcept[]) => plateDaysOf(c)
 

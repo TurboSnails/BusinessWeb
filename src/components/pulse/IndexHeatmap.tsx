@@ -1,5 +1,6 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { CSI500_CONSTITUENTS } from '../../data/csi500'
+import { monthDay } from '../../utils/monthDay'
+import React, { useCallback, useEffect, useId, useRef, useState } from 'react'
+import { CSI500_ASOF, CSI500_CONSTITUENTS } from '../../data/csi500'
 import { HK_INDEX_NAMES } from '../../data/hsi'
 import { fetchHeatmapQuotes } from '../../services/heatmapQuotes'
 import { errorText } from '../../utils/errorText'
@@ -128,6 +129,10 @@ export function layoutBySector(stocks: HeatmapStock[], w: number, h: number): Se
   })
 }
 
+/** 行业标题栏放不下涨跌幅时整个不写，免得数字被切掉一半（12px 粗体：汉字 12px、数字约 7.6px，左右留白 8px、间隔 6px） */
+export const headerFitsPct = ({ name, change, rect }: Pick<SectorBlock, 'name' | 'change' | 'rect'>): boolean =>
+  rect.w >= name.length * 12 + 6 + ((change > 0 ? 1 : 0) + change.toFixed(2).length + 1) * 7.6 + 8
+
 // ============ 颜色：A股/港股红涨绿跌、美股绿涨红跌，0% 为中性灰，±5% 饱和 ============
 const COLOR_CAP = 5
 function mix(a: [number, number, number], b: [number, number, number], t: number): string {
@@ -141,8 +146,13 @@ function blockColor(change: number | null, greenUp = false): string {
   const neutral: [number, number, number] = [226, 232, 240]
   return change >= 0 ? mix(neutral, greenUp ? GREEN : RED, t) : mix(neutral, greenUp ? RED : GREEN, t)
 }
-// 背景够深时用白字，否则用深色字
-const labelColor = (change: number | null): string => (Math.abs(change || 0) >= COLOR_CAP * 0.45 ? '#ffffff' : '#1f2937')
+// 白字、深色字哪个和底色反差大就用哪个：绿底一直用深色字，红底够深才换白字
+export function labelColor(background: string): string {
+  const [r, g, b] = (background.match(/\d+/g) ?? []).map(v => { const c = Number(v) / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4 })
+  const light = background.startsWith('rgb') ? 0.2126 * r + 0.7152 * g + 0.0722 * b : 1
+  // 深色字的亮度约 0.022
+  return 1.05 / (light + 0.05) > (light + 0.05) / 0.072 ? '#ffffff' : '#1f2937'
+}
 
 export function heatmapTextLayout(name: string, pctText: string, rect: Pick<Rect, 'w' | 'h'>): { fontSize: number; showLabel: boolean; showPct: boolean } {
   // 汉字占一个字宽，字母约 0.68 个，涨跌幅里的数字和符号约 0.65 个；放不下时先缩小到 12px，再放不下才隐藏
@@ -176,7 +186,7 @@ interface IndexConfig {
 export const INDEX_CONFIG: Record<IndexMarket, IndexConfig> = {
   spx: { label: '标普500', scanner: 'america', symbolset: 'SYML:SP;SPX', names: [], currency: '$', padCode: 0, source: '成分股为 TradingView 实时指数成分', greenUp: true, timeZone: 'America/New_York', timeLabel: '美东时间' },
   ndx: { label: '纳斯达克100', scanner: 'america', symbolset: 'SYML:NASDAQ;NDX', names: [], currency: '$', padCode: 0, source: '成分股为 TradingView 实时指数成分', greenUp: true, timeZone: 'America/New_York', timeLabel: '美东时间' },
-  csi500: { label: '中证500', scanner: 'china', list: CSI500_CONSTITUENTS, names: CSI500_CONSTITUENTS, currency: '¥', padCode: 6, source: '成分股快照 2026-09-30（中证指数公司，每半年调样）' },
+  csi500: { label: '中证500', scanner: 'china', list: CSI500_CONSTITUENTS, names: CSI500_CONSTITUENTS, currency: '¥', padCode: 6, source: `中证指数公司名单，截至 ${CSI500_ASOF}` },
   hsi: { label: '恒生指数', scanner: 'hongkong', symbolset: 'SYML:HSI;HSI', names: HK_INDEX_NAMES, currency: 'HK$', padCode: 5, source: '成分股为 TradingView 实时指数成分' },
   hstech: { label: '恒生科技指数', scanner: 'hongkong', symbolset: 'SYML:HSI;HSTECH', names: HK_INDEX_NAMES, currency: 'HK$', padCode: 5, source: '成分股为 TradingView 实时指数成分' },
 }
@@ -227,12 +237,13 @@ interface Props {
 const LEGEND = [-COLOR_CAP, -COLOR_CAP / 2, 0, COLOR_CAP / 2, COLOR_CAP]
 
 export default function IndexHeatmap({ market, tick, active, onStocks }: Props): JSX.Element {
+  const tooltipId = useId()
   const cfg = INDEX_CONFIG[market]
   const [stocks, setStocks] = useState<HeatmapStock[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [updatedAt, setUpdatedAt] = useState('')
-  const [hover, setHover] = useState<{ stock: HeatmapStock; px: number; py: number } | null>(null)
+  const [hover, setHover] = useState<{ ticker: string; px: number; py: number; selected: boolean } | null>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const requestRef = useRef(0)
   const onStocksRef = useRef(onStocks)
@@ -275,6 +286,7 @@ export default function IndexHeatmap({ market, tick, active, onStocks }: Props):
   }, [])
 
   const valid = stocks.filter(s => s.marketCap)
+  const detail = hover && valid.find(s => s.ticker === hover.ticker)
   const blocks = layoutBySector(valid, size.w, size.h)
   const ups = valid.filter(s => (s.change || 0) > 0).length
   const downs = valid.filter(s => (s.change || 0) < 0).length
@@ -287,6 +299,9 @@ export default function IndexHeatmap({ market, tick, active, onStocks }: Props):
   const downLight = greenUp ? '#fca5a5' : '#86efac'
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: cfg.timeZone ?? 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
   const previousSession = times.some(time => time.slice(0, 10) < today)
+  const first = times[0]?.slice(0, 16)
+  const last = times.at(-1)?.slice(0, 16)
+  const dayTime = (t: string) => `${t.slice(0, 4)} 年 ${monthDay(t)} ${t.slice(11)}`
   const missing = valid.filter(s => !s.quoteTime).length
 
   return (
@@ -304,12 +319,11 @@ export default function IndexHeatmap({ market, tick, active, onStocks }: Props):
               <span className="ihm__legend-label">{v > 0 ? `+${v}` : v}%</span>
             </span>
           ))}
-          {updatedAt && <span className="ihm__fetched">获取于 {updatedAt}</span>}
         </span>
       </div>
 
-      {times.length > 0 && <div className={previousSession ? 'ihm__time is-stale' : 'ihm__time'}>
-        行情时间（{cfg.timeLabel ?? '北京时间'}）：{times[0]}{times[0] !== times[times.length - 1] ? ` ～ ${times[times.length - 1]}` : ''}
+      {first && last && <div className={previousSession ? 'ihm__time is-stale' : 'ihm__time'}>
+        图中行情：{cfg.timeLabel ?? '北京时间'} {dayTime(first)}{first !== last && `–${first.slice(0, 10) === last.slice(0, 10) ? last.slice(11) : dayTime(last)}`}
         {previousSession && ' · 含历史交易日行情，休市或尚未更新'}
         {missing > 0 && ` · ${missing} 只暂无报价`}
       </div>}
@@ -336,28 +350,37 @@ export default function IndexHeatmap({ market, tick, active, onStocks }: Props):
                 fontSize: '12px', fontWeight: 700, color: '#f9fafb', pointerEvents: 'none',
               }}>
                 <span>{block.name}</span>
-                <span style={{ fontWeight: 500, color: block.change > 0 ? upLight : block.change < 0 ? downLight : '#d1d5db' }}>
+                {headerFitsPct(block) && <span style={{ fontWeight: 500, color: block.change > 0 ? upLight : block.change < 0 ? downLight : '#d1d5db' }}>
                   {block.change > 0 ? '+' : ''}{block.change.toFixed(2)}%
-                </span>
+                </span>}
               </div>
             )}
             {block.stocks.map(({ stock, rect }) => {
               const pct = stock.change
-              const textColor = labelColor(pct)
+              const background = blockColor(pct, greenUp)
+              const textColor = labelColor(background)
               const pctText = pct !== null ? `${pct > 0 ? '+' : ''}${pct.toFixed(2)}%` : '--'
               const { fontSize, showLabel, showPct } = heatmapTextLayout(stock.name, pctText, rect)
               return (
-                <div
+                <button type="button" className="ihm__tile"
                   key={stock.ticker}
+                  aria-label={`${stock.name}（${stock.code}）`}
+                  aria-expanded={detail?.ticker === stock.ticker}
+                  aria-describedby={detail?.ticker === stock.ticker ? tooltipId : undefined}
                   title={`${stock.name}（${stock.code}）`}
-                  onMouseMove={(e) => {
+                  onClick={() => setHover(prev => prev?.selected && prev.ticker === stock.ticker ? null : {
+                    ticker: stock.ticker, px: rect.x + rect.w / 2, py: rect.y + rect.h / 2, selected: true,
+                  })}
+                  onBlur={() => setHover(null)}
+                  onPointerMove={(e) => {
+                    if (e.pointerType !== 'mouse') return
                     const box = containerRef.current?.getBoundingClientRect()
-                    if (box) setHover({ stock, px: e.clientX - box.left, py: e.clientY - box.top })
+                    if (box) setHover({ ticker: stock.ticker, selected: false, px: e.clientX - box.left, py: e.clientY - box.top })
                   }}
-                  onMouseLeave={() => setHover(null)}
+                  onPointerLeave={e => { if (e.pointerType === 'mouse') setHover(null) }}
                   style={{
                     position: 'absolute', left: rect.x + 0.5, top: rect.y + 0.5, width: Math.max(0, rect.w - 1), height: Math.max(0, rect.h - 1), boxShadow: 'inset 0 0 0 0.5px rgba(255,255,255,0.55)',
-                    background: blockColor(pct, greenUp), overflow: 'hidden', cursor: 'default',
+                    background, overflow: 'hidden',
                     display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
                     transition: active ? 'background 0.6s' : undefined,
                   }}
@@ -372,31 +395,32 @@ export default function IndexHeatmap({ market, tick, active, onStocks }: Props):
                       {pctText}
                     </span>
                   )}
-                </div>
+                </button>
               )
             })}
           </React.Fragment>
         ))}
 
         {/* 悬浮提示 */}
-        {hover && (
-          <div style={{
+        {hover && detail && (
+          <div role="tooltip" id={tooltipId} style={{
             position: 'absolute',
             left: Math.max(4, Math.min(hover.px + 12, size.w - 190)),
             top: Math.max(Math.min(hover.py - 10, size.h - 110), 8),
             background: 'rgba(17,24,39,0.92)', color: 'white', padding: '8px 10px', borderRadius: '6px', fontSize: '0.75rem',
             pointerEvents: 'none', zIndex: 10, lineHeight: 1.7, whiteSpace: 'nowrap',
           }}>
-            <div style={{ fontWeight: 700 }}>{hover.stock.name} <span style={{ opacity: 0.7 }}>{hover.stock.code}</span></div>
-            <div style={{ opacity: 0.8 }}>{SECTOR_CN[hover.stock.sector] || hover.stock.sector || '—'}</div>
-            <div>价格：{hover.stock.close !== null ? `${cfg.currency}${hover.stock.close.toFixed(2)}` : '--'}</div>
-            <div>涨跌：<span style={{ color: (hover.stock.change || 0) >= 0 ? upLight : downLight }}>{hover.stock.change !== null ? `${hover.stock.change > 0 ? '+' : ''}${hover.stock.change.toFixed(2)}%` : '--'}</span></div>
-            <div>市值：{hover.stock.marketCap ? `${cfg.currency}${(hover.stock.marketCap / 1e8).toFixed(0)}亿` : '--'}</div>
+            <div style={{ fontWeight: 700 }}>{detail.name} <span style={{ opacity: 0.7 }}>{detail.code}</span></div>
+            <div style={{ opacity: 0.8 }}>{SECTOR_CN[detail.sector] || detail.sector || '—'}</div>
+            <div>价格：{detail.close !== null ? `${cfg.currency}${detail.close.toFixed(2)}` : '--'}</div>
+            <div>涨跌：<span style={{ color: (detail.change || 0) >= 0 ? upLight : downLight }}>{detail.change !== null ? `${detail.change > 0 ? '+' : ''}${detail.change.toFixed(2)}%` : '--'}</span></div>
+            <div>市值：{detail.marketCap ? `${cfg.currency}${(detail.marketCap / 1e8).toFixed(0)}亿` : '--'}</div>
           </div>
         )}
       </div>
       <div className="ihm__foot">
         报价 腾讯行情（以行情时间为准） · 行业/市值 TradingView · {cfg.source} · {greenUp ? '绿涨红跌' : '红涨绿跌'} · 方块面积 = 市值
+        {first && updatedAt && ` · 网页取数时间（北京）${updatedAt}`}
       </div>
     </div>
   )

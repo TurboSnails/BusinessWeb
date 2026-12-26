@@ -1,12 +1,13 @@
 /**
  * 中线题材：持有窗口约 6–15 个月、未来几个季度有可验证催化剂的主题。投资首页「中线题材」分组的两张卡各对应一页。
  * 每页是跟踪清单和入口，完整资料在别的页面：
- * - AI 主题：分层观点、公司评级、事件日历直接读 AI Token 页的投资建议数据（investView），不另写一份；
+ * - AI 主题：分层看法、事件日历直接读 AI Token 页的投资建议数据（investView），不另写一份；公司是 12-05 那次研究的八家，原样留档在 investArchive；
  * - 定制抗癌：数字取自精准肿瘤研究笔记（docs/research/precision-oncology-2026-12-05.md），改数字先改笔记再同步这里。
  * - 智能驾驶、智能机器人、中国半导体突破、创新药出海：数字取自 docs/research/ 下 2026-12-06 的四份研究笔记，
  *   并按各自的 .verify.md 复核处理：复核「无法核实」的数字要么不用，要么在页面上标「未核实」。改数字先改笔记再同步这里。
  */
-import { CALENDAR, COMPANIES, INVEST_AS_OF, LAYERS, detailHref } from '../features/ai-token-economics/investView'
+import { CALENDAR, INVEST_AS_OF, LAYERS, detailHref } from '../features/ai-token-economics/investView'
+import { ARCHIVED_COMPANIES } from '../features/ai-token-economics/investArchive'
 
 /** 产业格局某个页签的某一章（章名是 JSON 顶层节点标题的第一行） */
 export const landscapeChapter = (tab: string, chapter: string): string =>
@@ -60,9 +61,6 @@ export interface MidTermTheme {
 }
 
 const AI_PAGE = '/invest/ai-token-economics'
-const names = (rating: string): string[] => COMPANIES.filter((c) => c.rating === rating).map((c) => c.name)
-const recheck = COMPANIES.filter((c) => c.note === '优先重估').map((c) => c.name)
-
 // 期限：12-21 送交总统，10 天不算星期日，截止 2027-01-01。条文见 mid-term/outcomes.ts 的出处
 const CHIP_BILL = { when: '2027-01-01', what: '特朗普决定签不签芯片出口管制法案（S.6088）的期限', added: '2026-12-24' }
 
@@ -74,9 +72,9 @@ const aiTheme: MidTermTheme = {
   window: '6–15 个月',
   asOf: `${INVEST_AS_OF.date}（价格 ${INVEST_AS_OF.priceDate}，Ramp ${INVEST_AS_OF.rampWeek} 当周）`,
   thesis:
-    'AI 资本开支仍在加速：四大云三季度资本开支 2087 亿美元、同比 +84%，2026 年指引合计约 7300 亿，2027 年都说继续增加。钱先流到芯片、代工与设备（偏多）；模型公司在降价与算力成本下偏空，新兴算力云的回收依赖融资与少数亏损客户（偏空）；大型云、数据中间层、AI 应用中性。',
+    '四大云公司还在猛花钱：第三季度花了 2,087 亿美元，比去年同季多 84%，都说 2027 年继续加。钱先到设计芯片、造芯片和造机器的公司手里，这两层看好。做大模型的公司一边降价、一边背着巨额算力账单，借钱出租算力的新公司靠融资撑着，这两层不看好。其余五层一般。生意看好不等于现在能买：这些公司的股价都还没便宜。',
   directions: [
-    { label: '分层观点与公司评级', to: `${AI_PAGE}?tab=invest`, desc: '9 层产业链的偏多 / 中性 / 偏空，36 家公司的评级、赔率、什么情况算看错（三方研究、Claude 裁决）' },
+    { label: '九层怎么看，每家公司怎么看', to: `${AI_PAGE}?tab=invest`, desc: '九个环节哪个好哪个差、为什么；每家公司离便宜价还差多少、什么情况算看错。12 月 26 日按最新财报重看过' },
     { label: 'Token 用量与价格', to: `${AI_PAGE}?tab=price`, desc: 'Ramp 企业 Token 花费、同口径单价、GPU 租价' },
     { label: '大型云与资本开支', to: `${AI_PAGE}?tab=cloud`, desc: 'AWS、Azure、Google Cloud 增速、利润率与积压订单' },
     { label: '模型公司', to: `${AI_PAGE}?tab=labs`, desc: 'OpenAI、Anthropic 收入、利润与算力成本' },
@@ -89,26 +87,27 @@ const aiTheme: MidTermTheme = {
   ],
   layers: LAYERS.map((l) => ({ name: l.name, stance: l.stance, reason: l.reasons[0]?.text ?? '', flip: l.flip })),
   catalysts: [
-    ...CALENDAR.map((c) => ({ when: c.when, what: c.what, watch: c.changes })),
+    ...CALENDAR.filter((c) => !c.added).map((c) => ({ when: c.when, what: c.what, watch: c.changes })),
     { ...CHIP_BILL, watch: '一旦生效，最强的 AI 芯片不能卖给中国，其他受管的要先拿许可；到期不签也会自动生效；否决了，要看国会来不来得及在 1 月 3 日换届前推翻' },
+    ...CALENDAR.filter((c) => c.added).map((c) => ({ when: c.when, what: c.what, watch: c.changes, added: c.added })),
   ],
   indicators: [
     '四大云资本开支指引（2026 年合计约 7300 亿美元），2027 年措辞是否仍是「继续增加」',
-    'H100 新兴云租价（2026-10 约 2.88 美元 / 小时），回到 2.00 美元以下说明算力不再稀缺',
-    'Ramp 企业 Token 花费与用量（最新一期花费 −10.6%）：花费恢复正增长是模型与应用层上修的前提',
-    'OpenAI 年化收入（约 500 亿美元，两个月持平）与 Anthropic 上市后首份季报的环比增速和利润率',
-    'Azure 增速是否守住 40%、各家 RPO 是否环比下降',
+    'H100 新兴云租价（Silicon Data 指数，2026-12 约 3.12 美元 / 小时），回到 2.00 美元以下说明算力不再稀缺',
+    '企业用 AI 的用量和花费（12 月 18 日那周：四周里用量多 10.4%，花的钱只多 0.6%）：用得多、花得没多，说明还在降价',
+    'OpenAI 一年收入（约 500 亿美元，两个月没涨）；Anthropic 上市后第一份季报里，收入比上季多不多三成、利润率回没回升',
+    '微软云的增速守不守得住 40%；大云公司手里的订单会不会变少（甲骨文最近一季少了 260 亿美元，剩 6,380 亿）',
   ],
-  companies: COMPANIES.filter((c) => c.rating === '持有' || c.rating === '回避' || c.note === '优先重估').map((c) => ({
+  companies: ARCHIVED_COMPANIES.map((c) => ({
     name: c.name,
     code: c.code,
     rating: c.note ? `${c.rating}（${c.note}）` : c.rating,
     note: c.reason,
     to: detailHref(c),
   })),
-  valuation: `${COMPANIES.length} 家公司里没有「买入」；评「持有」的是 ${names('持有').join('、')}。${recheck.join('、')} 赔率看起来超过 2:1，但来自未认证初稿或周期高位盈利，列为优先重估；${names('回避').join('、')} 回避。每家的最新价赔率在 AI Token 页「投资建议」页签按每日报价实时计算。`,
+  valuation: '下面八家的评级和旧情景价是 12 月 5 日那次研究的留档，旧估价已经不算数。现在每家公司都按最新财报重算过，没有一家便宜到值得冒险买。现价和便宜价差多少，看 AI Token 页的「投资建议」。',
   invalidation: LAYERS.filter((l) => ['chip', 'cloud', 'app'].includes(l.id)).map((l) => `${l.name}：${l.flip}`),
-  source: 'AI Token 页「投资建议」页签（2026-12-05，Codex、Kimi、Cursor 三方独立研究，Claude 裁决）',
+  source: 'AI Token 页「投资建议」页签（2026-12-05 第一次写，2026-12-26 按最新财报和新闻重看）',
 }
 
 const oncologyTheme: MidTermTheme = {
@@ -123,7 +122,7 @@ const oncologyTheme: MidTermTheme = {
   directions: [
     { label: 'MRD 复发监测', to: oncologyChapter('MRD 复发监测'), desc: '术后查血看有没有残留，单次约 $1,000–1,300；Natera Q3 肿瘤检测量 +60.9%，雅培、Tempus、Guardant、BillionToOne 相继进场' },
     { label: '肿瘤数据与 AI', to: oncologyChapter('数据与 AI'), desc: '临床—基因组数据授权给药企，Tempus 数据业务 +33%、毛利率约 72%；新抗原预测是个体化疫苗的核心算法' },
-    { label: '个体化疗法', to: oncologyChapter('个体化疗法'), desc: 'intismeran III 期顶线达标、上市申请预计 2026 年底；BioNTech 结直肠癌二期终止；TIL、CAR-T' },
+    { label: '个体化疗法', to: oncologyChapter('个体化疗法'), desc: 'intismeran 三期试验成功，美国药监局 12-22 已受理上市申请，2027-06-28 前给结果；BioNTech 结直肠癌二期终止；TIL、CAR-T' },
     { label: '早筛', to: oncologyChapter('早筛'), desc: 'Shield、Cologuard 结直肠癌早筛；GRAIL 多癌早筛等 FDA 结论' },
     { label: '中国市场', to: oncologyChapter('中国市场'), desc: '上市状态一览；国内尚无获批 MRD 与多癌早筛产品；CAR-T 首次进入基本医保' },
   ],
@@ -140,12 +139,13 @@ const oncologyTheme: MidTermTheme = {
     { when: '待公告', what: 'GRAIL Galleri PMA 结论', watch: '多癌早筛能否进入医保路径（二元事件）' },
     { when: '2027-02 下旬', what: 'Natera / Tempus / Guardant / Caris Q4 财报与 2027 指引', watch: 'Signatera 量与 ASP；Tempus 数据授权回款与首次含 Personalis 的指引；Caris 经营现金流是否回正' },
     { when: '待公告', what: 'Ninth Circuit 对 Guardant v. Natera 的判决', watch: '$2.925 亿赔偿与禁令范围' },
+    { when: '2027-06-28', what: '美国药监局决定批不批定制抗癌疫苗（莫德纳和默沙东，代号 intismeran）', added: '2026-12-26', watch: '批了，每个用药的人都要先测基因，之后还要抽血跟踪，检测公司会多一点生意；不批或者推迟，莫德纳的股价会受大影响，因为现在的价格押的就是它' },
   ],
   indicators: [
     'Signatera 检测量增速（Q3 +60.9%），跌破 25% 是警戒线；实收 ASP（约 $1,290）是否开始下降',
     'Medicare（MolDX）新增覆盖的癌种与场景',
     'Tempus 数据及应用收入增速（Q3 +33%）与已签订单的回款',
-    'intismeran 上市申请与 FDA 时间表',
+    'intismeran 能不能上市（美国药监局 2027-06-28 前决定）',
     '有没有竞争者主动降价 20% 以上换量',
   ],
   companies: [
@@ -232,7 +232,7 @@ const adasTheme: MidTermTheme = {
     { name: '经纬恒润', code: '688326', rating: '回避', note: '仍在亏损、经营现金流为负；现价高于基准价，门槛 ≤38 元', to: '/research-notes/cn/688326' },
   ],
   valuation:
-    '现价下没有一只达到 2:1。最接近的是 Mobileye、小马（各 1.3:1）、Momenta（1.1:1）、伯特利、禾赛（各 1.0:1）；特斯拉现价已接近乐观价。研究笔记的仓位建议：现在整个主题 0–1%，至少两只到门槛价后再分批提高到 ≤3%；任何情况下守住站内规则「卫星合计 ≤5%、单只 ≤1.5%」，Robotaxi 公司单只 ≤0.5%。这组股票年化波动 60–80%、彼此高度相关，2008 级别危机里还可能从现价再跌 60–80%，按 5% 满配组合会多跌约 3–4 个百分点。',
+    '现价下没有一只达到 2:1。最接近的是 Mobileye、小马（各 1.3:1）、Momenta（1.1:1）、伯特利、禾赛（各 1.0:1）；特斯拉现价已接近乐观价。研究笔记的仓位建议：现在都不够便宜，先不买。至少两只到门槛价后再分批买，合计 ≤3%；任何情况下守住站内规则「卫星合计 ≤5%、单只 ≤1.5%」，Robotaxi 公司单只 ≤0.5%。这组股票年化波动 60–80%、彼此高度相关，2008 级别危机里还可能从现价再跌 60–80%，按 5% 满配组合会多跌约 3–4 个百分点。',
   invalidation: [
     '出现致死的 Robotaxi 事故，并导致全国性或全州性停运超过三个月',
     '中国乘用车零售连续两个季度同比跌幅超过 15%，价格战传导到供应商年降超过 10%',
@@ -250,7 +250,7 @@ const roboticsTheme: MidTermTheme = {
   window: '6–15 个月',
   asOf: AS_OF_1206,
   thesis:
-    '这个主题处在「量产爬坡第一年、商业化验证前夜」：出货是真的，2026 年上半年全球人形机器人出货约 2.5 万台、同比 +432%，中国占 77.9%（IDC，转引）；但钱还没流到零部件公司的利润表里。特斯拉 Optimus 产线 10 月开始早期生产，对外交付要等 2027 年底；大部分人形概念股的人形收入占比在 0–1%，股价却按 40–300 倍 PE 定价。A 股已经提前计入，港股已挤掉大部分泡沫：同一家公司的 H 股只有 A 股价格的 27–52%。被低估的是工业机器人周期，中国 1–10 月产量同比 +32.3%，驱动力是 AI 数据中心和半导体资本开支，不是人形。15 家覆盖标的现价都不到 2:1，你现在最多拿 1–2%。',
+    '这个主题处在「量产爬坡第一年、商业化验证前夜」：出货是真的，2026 年上半年全球人形机器人出货约 2.5 万台、同比 +432%，中国占 77.9%（IDC，转引）；但钱还没流到零部件公司的利润表里。特斯拉 Optimus 产线 10 月开始早期生产，对外交付要等 2027 年底；大部分人形概念股的人形收入占比在 0–1%，股价却按 40–300 倍 PE 定价。A 股已经提前计入，港股已挤掉大部分泡沫：同一家公司的 H 股只有 A 股价格的 27–52%。被低估的是工业机器人周期，中国 1–10 月产量同比 +32.3%，驱动力是 AI 数据中心和半导体资本开支，不是人形。15 家现在都不够便宜，先不买。',
   directions: [
     { label: '人形与工业机器人整机', to: landscapeChapter('robot', '中游：机器人本体'), desc: '优必选 2026H1 卖出 921 台全尺寸人形，宇树已盈利；工业机器人订单在回升' },
     { label: '核心零部件', to: landscapeChapter('robot', '上游：核心零部件'), desc: '丝杠、谐波减速器、执行器、电机：只有拿到头部整机定点的少数几家有收入，恒立已向美国客户交付丝杠' },
@@ -307,7 +307,7 @@ const roboticsTheme: MidTermTheme = {
     { name: '人形概念股组', code: '鸣志、兆威、北特等 8 家', rating: '回避', note: '公司公告已说明人形收入可以忽略，股价却按人形期权定价；不逐个估值' },
   ],
   valuation:
-    '15 家覆盖标的里，没有一家在现价同时满足「悲观价 < 现价 < 基准价」和 2:1。最接近的是三花智控 H 股（0.69:1，门槛 HK$18.0）和极智嘉（不计现金 1.05:1，门槛 HK$5.1）；宇树、绿的谐波现价接近或高于乐观价，回避。研究笔记的仓位建议：现价最多拿 1–2%，只在 2:1 门槛处买；拿满需要悲观价附近的价格加上可核实的交付证据，并始终守住站内规则「卫星合计 ≤5%、单只 ≤1.5%」。2008 级别压力按 −80% 计，宽基同期约 −50% 到 −55%，满配 5% 组合回撤约多出 1.25 个百分点。失效条件任意两条成立，就不再配置。',
+    '15 家覆盖标的里，没有一家在现价同时满足「悲观价 < 现价 < 基准价」和 2:1。最接近的是三花智控 H 股（0.69:1，门槛 HK$18.0）和极智嘉（不计现金 1.05:1，门槛 HK$5.1）；宇树、绿的谐波现价接近或高于乐观价，回避。研究笔记的仓位建议：现在都不够便宜，先不买。只在 2:1 门槛处买；拿满需要悲观价附近的价格加上可核实的交付证据，并始终守住站内规则「卫星合计 ≤5%、单只 ≤1.5%」。2008 级别压力按 −80% 计，宽基同期约 −50% 到 −55%，满配 5% 组合回撤约多出 1.25 个百分点。失效条件任意两条成立，就不再配置。',
   invalidation: [
     '特斯拉把 Optimus 对外交付推迟到 2028 年以后',
     '2027 年上半年全球人形出货同比增速低于 100%',
@@ -407,11 +407,11 @@ const biotechGlobalTheme: MidTermTheme = {
   window: '6–15 个月',
   asOf: AS_OF_1206,
   thesis:
-    '出海已经从「卖期权」走到「交作业」，第一份成绩单好坏参半。授权交易还在加速，但首付款只占总金额的一小部分，其余要靠海外临床兑现里程碑。11 月的两件事正好对应两种结局：FDA 拒绝依沃西单抗（康方 / Summit）在 EGFR 突变肺癌的上市申请，理由是总生存期没有统计学显著改善；11-30 公布的全球多中心 III 期 HARMONi-3 鳞癌队列在 PFS 上击败 K 药加化疗（HR 0.70），默沙东 / 科伦博泰的 sac-TMT 在子宫内膜癌拿到 OS 获益、获优先审评。结论：只有中国数据的资产会被 FDA 打折，带非中国患者的全球 III 期才算硬通货。钱流向已在美国放量的自主出海公司（百济）、握有首付款和大药企背书的平台药企（恒瑞），以及受政策影响最大的 CXO。13 家里没有一家现价到 2:1 门槛，你在 2026-12-18 BIOSECURE 名单公布前不必追价。',
+    '出海已经从「卖期权」走到「交作业」，第一份成绩单好坏参半。授权交易还在加速，但首付款只占总金额的一小部分，其余要靠海外临床兑现里程碑。11 月的两件事正好对应两种结局：FDA 拒绝依沃西单抗（康方 / Summit）在 EGFR 突变肺癌的上市申请，理由是总生存期没有统计学显著改善；11-30 公布的全球多中心 III 期 HARMONi-3 鳞癌队列在 PFS 上击败 K 药加化疗（HR 0.70），默沙东 / 科伦博泰的 sac-TMT 在子宫内膜癌拿到 OS 获益、获优先审评。结论：只有中国数据的资产会被 FDA 打折，带非中国患者的全球 III 期才算硬通货。钱流向已在美国放量的自主出海公司（百济）、握有首付款和大药企背书的平台药企（恒瑞），以及受政策影响最大的 CXO。13 家里没有一家够便宜。美国那份限制名单本该 12 月 18 日公布，到 12 月 26 日还没出来。出来之前先不买。',
   directions: [
     { label: '出海模式', to: landscapeChapter('drug', '商业化与支付'), desc: '授权还是自主出海：首付款是真钱，里程碑是期权；百济 Q3 泽布替尼美国单季约 10 亿美元，全年营收指引 69–70 亿美元' },
     { label: '肿瘤：ADC 与双抗', to: landscapeChapter('drug', '治疗领域与技术平台'), desc: 'HARMONi-3 鳞癌队列 PFS HR 0.70；sac-TMT 子宫内膜癌美国审批截止 2027-06-15' },
-    { label: 'CXO 与 BIOSECURE', to: landscapeChapter('drug', 'CXO与研发服务'), desc: 'OMB 首批「受关注生物技术公司」名单须在 2026-12-18 前公布，是单一最大的政策节点' },
+    { label: 'CXO 与 BIOSECURE', to: landscapeChapter('drug', 'CXO与研发服务'), desc: '美国那份限制名单本该 12 月 18 日公布，到 12 月 26 日还没出来。出来之前先不买' },
     { label: '代表公司', to: landscapeChapter('drug', '代表公司'), desc: '国内与海外创新药公司一览' },
     { label: '约束与风险', to: landscapeChapter('drug', '约束与风险'), desc: '临床失败、靶点同质化、医保降价、美国政策限制、里程碑不等于确定收入' },
     { label: '主题研究 · 创新药公司', to: '/future-trends?tab=biotech', desc: '主题研究表：研究模型 10-09；选股名单/笔记门槛 12-04～12-06；页面行情列以研究索引为准（约 12-16）。模型价/评级已撤回，表内非排序结论；评级与门槛以本页为准' },
@@ -456,12 +456,12 @@ const biotechGlobalTheme: MidTermTheme = {
     { name: '和黄医药', code: 'HCM', rating: '观察（现金托底，增长弱）', note: '呋喹替尼授权武田；赔率 0.17:1，门槛 ≤US$12.5' },
     { name: '传奇生物', code: 'LEGN', rating: '条件关注', note: '赔率约 1.0:1，门槛 ≤US$17.2；还要等 Q4 Carvykti 美国销售环比重新增长（笔记称 Q3 环比持平，未核实）' },
     { name: '再鼎医药', code: 'ZLAB', rating: '高风险观察', note: '引进模式，与出海主题关系弱，仍亏损；赔率 0.03:1，门槛 ≤US$16.7' },
-    { name: '药明生物（CXO 参考）', code: '2269.HK', rating: '事件观察（12-18 名单前不动）', note: '悲观价假设被列入 OMB 名单；门槛 ≤HK$25.1', to: '/research-notes/hk/02269' },
-    { name: '广发港股创新药 ETF', code: '513120', rating: '观察', note: '跟踪中证香港创新药指数，规模 233.2 亿元（2026-09-30）；12-18 名单之后才考虑，买前查一次持仓' },
+    { name: '药明生物（CXO 参考）', code: '2269.HK', rating: '事件观察（名单出来前不动）', note: '悲观价假设被列入 OMB 名单；门槛 ≤HK$25.1', to: '/research-notes/hk/02269' },
+    { name: '广发港股创新药 ETF', code: '513120', rating: '观察', note: '跟踪中证香港创新药指数，规模 233.2 亿元（2026-09-30）；美国那份限制名单公布后才考虑，买前查一次持仓' },
     { name: '银华港股创新药 ETF', code: '159567', rating: '观察（备选）', note: '跟踪国证港股通创新药指数，规模 74.1 亿元（2026-09-30）' },
   ],
   valuation:
-    '13 家里没有一家现价到 2:1 研究门槛。最接近的是传奇生物（US$19.28，门槛 US$17.2，约 1.0:1），其次是恒瑞 H 股（HK$45.04，门槛 HK$39.6）和石药（HK$8.485，门槛 HK$6.9）；百济神州质量最好，但现价高于基准价。研究笔记的仓位建议：主题合计 ≤3%（站内卫星上限 5%，笔记主动压低），单只 ≤1.5%，2026-12-18 OMB 名单公布前不开新仓。2008 级别危机的最差回撤按 −75% 到 −80% 计（港股流动性冲击叠加生物科技融资冻结）：3% 权重组合约多跌 0.7 个百分点，5% 约多跌 1.2 个百分点。失效条件满足任一条，主题从「观察」降为「回避」。',
+    '13 家里没有一家现价到 2:1 研究门槛。最接近的是传奇生物（US$19.28，门槛 US$17.2，约 1.0:1），其次是恒瑞 H 股（HK$45.04，门槛 HK$39.6）和石药（HK$8.485，门槛 HK$6.9）；百济神州质量最好，但现价高于基准价。研究笔记的仓位建议：主题合计 ≤3%（站内卫星上限 5%，笔记主动压低），单只 ≤1.5%。美国那份限制名单本该 12 月 18 日公布，到 12 月 26 日还没出来。出来之前先不买。2008 级别危机的最差回撤按 −75% 到 −80% 计（港股流动性冲击叠加生物科技融资冻结）：3% 权重组合约多跌 0.7 个百分点，5% 约多跌 1.2 个百分点。失效条件满足任一条，主题从「观察」降为「回避」。',
   invalidation: [
     'OMB 名单或 COINS 终稿把中国创新药公司本身或授权交易纳入限制',
     'FDA 再出现一次以「数据主要来自中国」为主要理由的拒信，且对象是全球 III 期资产',

@@ -19,6 +19,7 @@ export const forwardSchema = z.object({
     code, name: z.string(), last: price, rankClose: price, ended: z.object({ lb: date, kind: z.string() }).nullable(),
   })),
   periods: z.array(z.object({ rankDate: date, execDate: date })),
+  ended: z.array(z.tuple([code, date]).rest(z.unknown())).optional(),
   prices: z.array(z.tuple([date, z.record(code, price)])).optional(),
   summary: z.object({
     from: date.optional(), days: z.number().optional(), months: z.number().optional(),

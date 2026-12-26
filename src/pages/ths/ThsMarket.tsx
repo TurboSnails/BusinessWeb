@@ -1,7 +1,10 @@
 // 同花顺 · 市场（/ths-mood/market）：对照同花顺「市场」分析页的估值、资金供需、利率与风格模块，公开数据盘后更新。
+import { aboutYi } from '../../utils/aboutYi'
+import { daysBetween } from '../../../scripts/lib/trading-calendar.mjs'
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PlainCard, { type PlainRow } from '../../components/PlainCard'
+import { glueNumbers } from '../../utils/plainWrap'
 import PlainFold from '../../components/PlainFold'
 import { EmptyState, LoadError, Page, Segmented, TableWrap } from '../../components/ui'
 import { PageTitle } from '../../components/ui/PageTabs'
@@ -14,7 +17,13 @@ import '../../styles/market-mood.css'
 import '../../styles/ths-market.css'
 
 const ym = (d: string): string => `${d.slice(2, 4)}/${Number(d.slice(5, 7))}`
-const mmd = (m: string): string => `${m.slice(2, 4)}年${Number(m.slice(5, 7))}月`
+const mmd = (m: string): string => `${m.slice(0, 4)} 年 ${Number(m.slice(5, 7))} 月`
+/** 某个月实际统计到哪天：当月只到数据日，过去的月份到月末 */
+function monthSpan(month: string, asOf: string): string {
+  const [y, m] = month.split('-').map(Number)
+  const end = asOf.startsWith(month) ? Number(asOf.slice(8, 10)) : new Date(Date.UTC(y, m, 0)).getUTCDate()
+  return `${m} 月 1 日到 ${end} 日`
+}
 
 /** 周采样历史的经验分位值，用作危险/机会参考线（近似，仅示意）。 */
 function quantile(values: number[], q: number): number | null {
@@ -94,8 +103,8 @@ function SupplyCard({ data }: { data: ThsMarketData }): JSX.Element {
   const h = holder[holder.length - 1], f = financing[financing.length - 1], n = funds[funds.length - 1]
   const raised = [f.ipo, f.seo, f.cb].every(v => v === null) ? null : (f.ipo ?? 0) + (f.seo ?? 0) + (f.cb ?? 0)
   return <>
-    <PlainFold id="ths-market-lift" title="限售解禁" plain={lift.total === null ? '解禁是以前不能卖的股票可以卖了。金额暂时算不出来。' : `未来 30 天有 ${yi(lift.total)}元的股票解禁（以前不能卖的可以卖了）。`}>
-    <h3 className="tm-sub">未来 30 日限售解禁（{lift.from} 至 {lift.to}）合计 {yi(lift.total)}</h3>
+    <PlainFold id="ths-market-lift" title="限售解禁" plain={glueNumbers(`未来 ${daysBetween(data.asOf, lift.to)} 天，原本限售的股票将陆续可以出售。${lift.total === null ? '金额暂时算不出来。' : `按最新收盘价估算，价值${aboutYi(lift.total)}元。`}`)}>
+    <h3 className="tm-sub">未来 30 日限售解禁（{lift.from} 至 {lift.to}）合计{aboutYi(lift.total)}元</h3>
     {lift.weeks.length ? <TableWrap label="限售解禁按周汇总">
       <table className="mm-table">
         <thead><tr>{['周', '解禁市值', '涉及公司', '缺价批次'].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
@@ -105,7 +114,7 @@ function SupplyCard({ data }: { data: ThsMarketData }): JSX.Element {
     <p className="mm-method">{METHOD.lift}</p>
     </PlainFold>
 
-    <PlainFold id="ths-market-holder" title="大股东买卖" plain={h.net === null ? `${mmd(h.month)}的金额暂时算不出来。` : `${mmd(h.month)}（增持是买、减持是卖）：${h.net < 0 ? '卖的比买的多' : '买的比卖的多'} ${yi(Math.abs(h.net))}元。`}>
+    <PlainFold id="ths-market-holder" title="大股东买卖" plain={h.net === null ? `${monthSpan(h.month, data.asOf)}的金额暂时算不出来。` : `${monthSpan(h.month, data.asOf)}（增持是买、减持是卖）：${h.net < 0 ? '卖的比买的多' : '买的比卖的多'} ${yi(Math.abs(h.net))}元。和近 30 天的数不一样。`}>
     <h3 className="tm-sub">重要股东增减持（月度净额）</h3>
     <MoodChart label="重要股东增减持月度净额" kind="bar" colorBy="sign" points={holder.map(m => ({ date: `${m.month}-01`, value: m.net }))} format={v => `${v.toFixed(2)} 亿`} tick={ym} />
     <MoreRows total={holder.length} unit="个月"><TableWrap label="重要股东增减持月度汇总">

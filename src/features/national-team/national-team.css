@@ -30,10 +30,15 @@
 .nt-tag--new { margin-left: 6px; background: var(--accent-warm-soft); color: var(--warm-ink); }
 
 /* 条形榜 */
-.nt-bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
-.nt-bars li { display: grid; grid-template-columns: minmax(84px, 120px) minmax(0, 1fr) 84px 64px 52px; align-items: center; gap: 10px; min-height: 36px; font-size: 0.9rem; }
+.nt-bars { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.nt-bars th, .nt-bars td { height: 36px; padding: 2px 5px; text-align: right; white-space: nowrap; }
+.nt-bars thead th { font-size: .8rem; color: var(--text-secondary); font-weight: 500; }
+.nt-bars th:first-child { width: 7.5rem; text-align: left; }
+.nt-bars th:nth-child(2) { width: 6rem; }
+.nt-bars th:nth-child(3) { width: 5.5rem; }
+.nt-bars th:nth-child(4) { width: 4rem; }
 .nt-bars__name { text-align: left; }
-.nt-bars__track { height: 10px; border-radius: var(--radius-full); background: var(--bg-secondary); overflow: hidden; }
+.nt-bars__track { display: block; height: 10px; border-radius: var(--radius-full); background: var(--bg-secondary); overflow: hidden; }
 .nt-bars__track i { display: block; height: 100%; border-radius: var(--radius-full); background: var(--accent); }
 .nt-bars__val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
 .nt-bars__aux { text-align: right; font-size: 0.82rem; }
@@ -119,8 +124,9 @@
 .nt-guide ul { margin: 8px 0 0; padding-left: 20px; }
 
 @media (max-width: 720px) {
-  .nt-bars li { grid-template-columns: 76px minmax(0, 1fr) 70px 52px; }
-  .nt-bars__aux:last-child { display: none; }
+  .nt-bars :is(td, th):last-child { display: none; }
+  .nt-bars :is(td, th) { padding-inline: 2px; font-size: .8rem; }
+  .nt-bars th:first-child { white-space: normal; }
   .nt-rank button { grid-template-columns: minmax(0, 1fr) auto; }
   .nt-rank__ind, .nt-rank__a { display: none; }
   .nt-filters input[type='search'] { width: 100%; }

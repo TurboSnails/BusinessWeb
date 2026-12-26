@@ -3,7 +3,7 @@ import { useCandidateCounts } from '../features/invest-home/useCandidateCounts'
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  ArrowRight, ArrowUpRight, ChevronRight, MoonStar, BookMarked, CalendarDays, ChartPie, Coins, Compass, NotebookPen, BookOpen, LayoutGrid, ChartSpline,
+  ArrowRight, ChevronRight, MoonStar, BookMarked, CalendarDays, NotebookPen, BookOpen, LayoutGrid,
   Building2, Calculator, ChartLine, ChartColumnDecreasing, Flower2, Grid3x3, ListChecks, Network, Search, Thermometer,
   type LucideIcon,
 } from 'lucide-react'
@@ -16,15 +16,24 @@ import { RATING_REVIEW_HREF } from '../features/signals/rating-review-anchor'
 import { localToday } from '../features/invest-start/checks'
 import { PlanSummaryCard } from '../features/investment-plan/components/PlanSummaryCard'
 import { usePlan } from '../features/investment-plan/usePlan'
+import investArt from '../assets/section-invest.webp'
+import aiArt from '../assets/section-ai.webp'
+import lifeArt from '../assets/section-life.webp'
+import blogArt from '../assets/section-blog.webp'
+import bookCover from '../assets/home-book.webp'
 import '../styles/home.css'
 import '../styles/investment-plan.css'
 import { Page, Seal, Signature, InkHero, SectionHead } from '../components/ui'
-import { useMonthTodo } from '../features/investment-plan/components/OwnerRulesCard'
-import { RECENT_STUDIES, recentStudyHref, type RecentStudy } from '../data/recentStudies'
+import { useNearViewport } from '../hooks/useNearViewport'
+import { RECENT_STUDIES, type RecentStudy } from '../data/recentStudies'
 import { publishedPosts } from '../features/blog/catalog'
 import { cnDate, greeting, solarTerm, termLabel } from '../utils/almanac'
+import { homeScene } from '../utils/homeArtwork'
 import { hold } from '../utils/hold'
 
+const sectionArt = { invest: investArt, ai: aiArt, life: lifeArt, blog: blogArt }
+
+const MonthRuleRows = React.lazy(() => import('../features/invest-home/MonthRuleRows'))
 const HomeToday = React.lazy(()=>import('../features/invest-home/HomeToday').then(m=>({default:m.HomeToday})))
 
 const TOOL_ICONS: Record<string, LucideIcon> = {
@@ -40,16 +49,6 @@ const TOOL_ICONS: Record<string, LucideIcon> = {
   '/first-book': BookMarked,
 }
 
-/** 「这个月，规则这样说」只放规则名和要做的事；规则名去掉序号圈 */
-const ruleName = (rule: string): string => rule.replace(/^[①②③④⑤]\s*/, '')
-
-const RULE_ICONS = {
-  'rule-posture': ChartPie,
-  'rule-cbond': Coins,
-  'rule-refill': ChartSpline,
-  'rule-broad': Compass,
-}
-
 const SEAL_TEXT: Record<RecentStudy['status'], string> = { pass: '通过', partial: '部分成立', fail: '不通过', note: '记录' }
 
 const cnMonth = (iso: string): string => {
@@ -60,39 +59,22 @@ const cnMonth = (iso: string): string => {
 const mmdd = (iso: string): string => `${Number(iso.slice(5, 7))} 月 ${Number(iso.slice(8, 10))} 日`
 
 function MonthRules(): JSX.Element {
-  const rows = useMonthTodo()
+  const marker = React.useRef<HTMLElement>(null)
+  const near = useNearViewport(marker)
   return (
-    <section className="ss-section home-rules" aria-labelledby="home-rules-title">
+    <section ref={marker} className="ss-section home-rules hold-height" style={hold(370, 235)} aria-labelledby="home-rules-title">
       <SectionHead
         title={<><CalendarDays aria-hidden="true" />这个月，规则这样说</>}
         titleId="home-rules-title"
         aside="这是我自己的月度检查清单。"
         more={<Link to="/invest/my-rules" aria-label="查看规则，了解每条规则的读数和代价">查看规则 <ArrowRight size={16} aria-hidden="true" /></Link>}
       />
-      <ol className="home-rules__list ui-tones">
-        {rows.map(row => {
-          const Icon = RULE_ICONS[row.id]
-          return (
-            <li key={row.id} className="home-rule">
-              <h3>
-                <span className="home-rule__icon" aria-hidden="true"><Icon size={21} /></span>
-                <Link to={`/invest/my-rules#${row.id}`}>
-                  {ruleName(row.rule)}
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </Link>
-                {row.verifying && <span className="home-rule__stage" title="前推或影子运行尚未到判定期，读数照常列出，按自己的判断决定是否执行">验证中</span>}
-              </h3>
-              <p>{row.todo}</p>
-              {row.todo === '不用动' && <small>{row.reading}</small>}
-            </li>
-          )
-        })}
-      </ol>
+      {near && <React.Suspense fallback={null}><MonthRuleRows /></React.Suspense>}
     </section>
   )
 }
 
-function RecentStudies(): JSX.Element {
+function RecentStudies({ year }: { year: number }): JSX.Element {
   return (
     <section className="home-studies" aria-labelledby="home-study-title">
       <SectionHead
@@ -103,8 +85,8 @@ function RecentStudies(): JSX.Element {
       <ul className="home-studies__list">
         {RECENT_STUDIES.map(s => (
           <li key={s.id}>
-            <Link to={recentStudyHref(s)} className="home-study">
-              <time dateTime={s.date}>{mmdd(s.date)}</time>
+            <Link to={s.href} className="home-study">
+              <time dateTime={s.date}>{Number(s.date.slice(0, 4)) !== year && s.date.slice(0, 4) + ' 年 '}{mmdd(s.date)}</time>
               <Seal tone={s.status}>{SEAL_TEXT[s.status]}</Seal>
               <span>{s.title}</span>
               <ChevronRight size={17} aria-hidden="true" />
@@ -144,7 +126,7 @@ function HomeTools(): JSX.Element {
 }
 
 /** 构建时打包的文章（在线文章要登录后在博客页读取，首页不等它） */
-function RecentPosts(): JSX.Element | null {
+function RecentPosts({ year }: { year: number }): JSX.Element | null {
   const posts = publishedPosts().slice(0, 3)
   if (posts.length === 0) return null
   return (
@@ -159,7 +141,7 @@ function RecentPosts(): JSX.Element | null {
           <Link key={p.slug} to={`/blog/${p.slug}`} className={`ss-post${i === 0 ? ' ss-post--lead' : ''}`}>
             <time className="ss-day" dateTime={p.publishedAt.slice(0, 10)}>
               <b>{String(Number(p.publishedAt.slice(8, 10))).padStart(2, '0')}</b>
-              {cnMonth(p.publishedAt)}
+              {Number(p.publishedAt.slice(0, 4)) !== year && p.publishedAt.slice(0, 4) + ' 年 '}{cnMonth(p.publishedAt)}
             </time>
             <span>
               <h3>{p.title}</h3>
@@ -206,8 +188,8 @@ export default function Home(): JSX.Element {
       document.removeEventListener('visibilitychange', refresh)
     }
   }, [now])
-  const night = now.getHours() < 5 || now.getHours() >= 19
-  const DateIcon = night ? MoonStar : CalendarDays
+  const scene = homeScene(now.getHours())
+  const DateIcon = scene === 'night' ? MoonStar : CalendarDays
   const { snapshot: planSnap } = usePlan()
   const today = localToday()
   const hasPlan =
@@ -218,7 +200,7 @@ export default function Home(): JSX.Element {
     <Page className="home">
       {/* 卷首 */}
       <InkHero
-        artwork={night ? 'night' : 'desk'}
+        artwork={scene}
         title={hi.hello}
         date={<><DateIcon size={16} aria-hidden="true" />{cnDate(now)} · {termLabel(solarTerm(now))}</>}
         line={hi.line}
@@ -239,7 +221,7 @@ export default function Home(): JSX.Element {
       <nav aria-label="浏览栏目" className="home-doors">
         {SECTIONS.map(d => (
           <Link key={d.path} to={d.path} className="ss-card ss-door">
-            <span className={`ss-door__art ss-door__art--${d.art}`} aria-hidden="true" />
+            <img className="ss-door__art" src={sectionArt[d.art]} alt="" width={300} height={200} loading="lazy" />
             <span><b>{d.label}</b><small>{d.short}</small></span>
             <ChevronRight size={17} aria-hidden="true" />
           </Link>
@@ -257,12 +239,12 @@ export default function Home(): JSX.Element {
       <MonthRules />
 
       <div className="ss-section home-workbench">
-        <RecentStudies />
+        <RecentStudies year={now.getFullYear()} />
         <HomeTools />
       </div>
 
       {/* 写在路上 */}
-      <RecentPosts />
+      <RecentPosts year={now.getFullYear()} />
 
       {/* 最近访问、我的记录 */}
       {recent.length > 0 && (
@@ -296,7 +278,7 @@ export default function Home(): JSX.Element {
 
       {/* 书 */}
       <section className="ss-book ss-section" aria-labelledby="home-book-title">
-        <Link to="/first-book" className="ss-book__cover" aria-label="《正念投资》书籍介绍" />
+        <Link to="/first-book" className="ss-book__cover" aria-label="《正念投资》书籍介绍"><img src={bookCover} width={480} height={320} loading="lazy" alt="" /></Link>
         <div>
           <small>我写的一本书</small>
           <h2 id="home-book-title">《正念投资》</h2>

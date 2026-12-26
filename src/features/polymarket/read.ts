@@ -45,9 +45,9 @@ export function outcomeName(m: PolyMarket, ev: Pick<PolyEvent, 'shape' | 'title'
   if ((x = raw.match(/^Below\s+(.+)$/i))) return '低于 ' + x[1]
   if (/^no change$/i.test(raw)) return '利率不变'
   if ((x = raw.match(/^(\d+)(\+)?\s*bps\s+(increase|decrease|hike|cut)$/i))) {
-    return (/increase|hike/i.test(x[3]) ? '加息 ' : '降息 ') + x[1] + ' 基点' + (x[2] ? '及以上' : '')
+    return (/increase|hike/i.test(x[3]) ? '加息 ' : '降息 ') + Number(x[1]) / 100 + ' 个百分点' + (x[2] ? '及以上' : '')
   }
-  if ((x = raw.match(/^(\d+)\s*\((\d+)\s*bps\)$/i))) return x[2] === '0' ? `${x[1]} 次` : `${x[1]} 次（${x[2]} 基点）`
+  if ((x = raw.match(/^(\d+)\s*\((\d+)\s*bps\)$/i))) return x[2] === '0' ? `${x[1]} 次` : `${x[1]} 次（${Number(x[2]) / 100} 个百分点）`
   if (/rate cuts/i.test(ev.title) && (x = raw.match(/^(\d+)(\+)?$/))) return `${x[1]} 次${x[2] ? '及以上' : ''}`
   if ((x = raw.match(/^<\s*(\$[\d,.]+)T$/i))) return '低于 ' + trillion(x[1])
   if ((x = raw.match(/^>\s*(\$[\d,.]+)T$/i))) return '高于 ' + trillion(x[1])
@@ -57,6 +57,9 @@ export function outcomeName(m: PolyMarket, ev: Pick<PolyEvent, 'shape' | 'title'
   if (ev.shape === 'ladder' && /^[\d.]+%$/.test(raw)) return '达到 ' + raw
   return raw
 }
+
+const LOW_PROBABILITY = 0.05
+const lowPercent = `${LOW_PROBABILITY * 100}%`
 
 export type Answer = {
   /** 一句话：市场现在押的是什么 */
@@ -85,9 +88,11 @@ export function answerOf(ev: PolyEvent): Answer {
     return { text: `最可能的结果：${outcomeName(a, ev)}（${prob(a.price)}）${second}。`, market: a, name: outcomeName(a, ev) }
   }
   const top = Math.max(...ms.map(m => m.price ?? 0))
-  if (top < 0.05) {
+  if (top < LOW_PROBABILITY) {
     const most = ms.reduce((x, y) => ((y.price ?? 0) > (x.price ?? 0) ? y : x))
-    return { text: `每一档的概率都不到 5%，市场认为这些情形基本不会发生。`, market: most, name: outcomeName(most, ev) }
+    const question = ev.shape === 'deadline' ? '这里问的是能否赶在各个日期前发生。' : '这里问的是能否达到所列水平。'
+    const scope = ms.length < ev.markets.length ? '有报价的各项' : ev.shape === 'deadline' ? '每个日期' : '每个水平'
+    return { text: `${question}${scope}的市场估计概率都低于 ${lowPercent}。`, market: most, name: outcomeName(most, ev) }
   }
   const pivot = ms.reduce((x, y) => (Math.abs((y.price ?? 0) - 0.5) < Math.abs((x.price ?? 0) - 0.5) ? y : x))
   const lead = ev.shape === 'deadline' ? '最接近五五开的时间点' : '最接近五五开的一档'
@@ -99,7 +104,13 @@ export function shortAnswer(ev: PolyEvent): string {
   const { market, name } = answerOf(ev)
   if (!market) return '暂时没有报价'
   if (ev.shape === 'binary') return `会发生的概率 ${prob(market.price)}`
-  if ((ev.shape === 'ladder' || ev.shape === 'deadline') && (market.price ?? 0) < 0.05) return '基本不会发生'
+  if ((ev.shape === 'ladder' || ev.shape === 'deadline') && ev.markets.every(m => m.price == null || m.price < LOW_PROBABILITY)) {
+    // 点名是哪一档：只写「都低于 5%」容易读成「通胀低于 5%」。
+    // 「高于 X」这类台阶点最容易到的第一档，别的点概率最高的那一档
+    const quoted = ev.markets.filter(m => m.price != null)
+    const rising = ev.shape === 'ladder' && quoted.every(m => /^(Above\s|[\d.]+%$)/.test(m.label ?? ''))
+    return `${rising ? outcomeName(quoted[0], ev) : name}：几乎没人押（不到 ${lowPercent}）`
+  }
   return `${name} ${prob(market.price)}`
 }
 

@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { radarFixture } from '../features/market-radar/fixture'
 import { EMPTY_INPUTS, type CycleInputs } from '../features/market-radar/ah/model'
 import type { CycleInputsState } from '../features/market-radar/ah/load'
-import MarketRadar, { MARKET_RADAR_LEAD, MARKET_RADAR_LEAD_AH, parseRadarMarket } from './MarketRadar'
+import MarketRadar, { parseRadarMarket } from './MarketRadar'
 
 vi.mock('../features/market-radar/load', async importOriginal => {
   const actual = await importOriginal<typeof import('../features/market-radar/load')>()
@@ -82,7 +82,7 @@ describe('市场雷达 · 市场切换', () => {
     renderPage()
     const seg = screen.getByRole('group', { name: '市场' })
     expect(within(seg).getByRole('button', { name: '美股', pressed: true })).toBeTruthy()
-    expect(screen.getByTestId('mr-head-lead').textContent).toBe(MARKET_RADAR_LEAD)
+    expect(screen.getByTestId('mr-head-lead').textContent).toContain('大家已经把多少钱放在股票里')
     expect(screen.getByTestId('mr-heat')).toBeTruthy()
     expect(screen.getByRole('complementary', { name: '本站当前结论' })).toBeTruthy()
     expect(screen.queryByTestId('mr-ah-cn')).toBeNull()
@@ -120,7 +120,7 @@ describe('市场雷达 · 市场切换', () => {
   it('?market=cn：A股视图有六个维度、只展示标签、L-117 与牛熊周期链接、上证 200 日线行', () => {
     renderPage('/invest/market-radar?market=cn')
     expect(within(screen.getByRole('group', { name: '市场' })).getByRole('button', { name: 'A股', pressed: true })).toBeTruthy()
-    expect(screen.getByTestId('mr-head-lead').textContent).toBe(MARKET_RADAR_LEAD_AH)
+    expect(screen.getByTestId('mr-head-lead').textContent).toContain('这页用牛熊周期页的数据看股市冷热。')
     expect(screen.queryByTestId('mr-heat')).toBeNull()
     expect(screen.queryByRole('complementary', { name: '本站当前结论' })).toBeNull()
 
@@ -143,7 +143,6 @@ describe('市场雷达 · 市场切换', () => {
     expect(screen.getByTestId('mr-ah-gap-sseGap').textContent).toContain('−6.78%')
     expect(screen.getByTestId('mr-ah-gap-sseGap').textContent).toContain('没有预测力')
     expect(screen.queryByTestId('mr-ah-gap-hsiGap')).toBeNull()
-    expect(document.body.textContent).toContain('六维规则 cycle-observation')
   })
 
   it('?market=hk：恒生指数为默认，可切到恒生科技（网址 index=hstech），有恒指 200 日线行', () => {

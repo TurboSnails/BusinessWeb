@@ -53,7 +53,7 @@
   .up-star[aria-pressed='true'] { color: #f59e0b; }
   .up-grid { font-size: 12px; font-weight: 500; color: var(--accent-ink); text-decoration: none; }
   .up-grid:hover { text-decoration: underline; }
-  .up-review { border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--bg-card)); border-radius: 999px; padding: 0 8px; background: var(--accent-soft); color: var(--accent-ink); font-family: var(--font-sans); font-size: 11px; font-weight: 500; line-height: 18px; cursor: pointer; text-decoration: none; }
+  .up-review { border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--bg-card)); border-radius: 999px; padding: 0 8px; background: var(--accent-soft); color: var(--accent-ink); font-family: var(--font-sans); font-size: .75rem; font-weight: 500; line-height: 18px; cursor: pointer; text-decoration: none; }
   .up-review:hover { border-color: var(--accent); background: var(--accent-soft); }
   .up-review.in { border-color: var(--border-subtle); background: var(--bg-secondary); color: var(--text-secondary); }
   .up-review-note { margin: 8px 0 0; border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--bg-card)); border-radius: 8px; padding: 8px 12px; background: var(--accent-soft); color: var(--accent-ink); font-size: 13px; line-height: 1.6; }
@@ -72,7 +72,7 @@
   .up-btn { border: 1px solid var(--system-gray3); border-radius: 8px; padding: 7px 16px; background: var(--bg-card); color: var(--text-primary); font-size: 13px; cursor: pointer; }
   .up-btn.primary { border-color: var(--accent); background: var(--accent); color: #fff; }
   .up-btn.primary:hover { background: var(--accent-ink); }
-  .up-tag { display: inline-block; margin-right: 4px; border: 1px solid var(--border-subtle); border-radius: 999px; padding: 1px 8px; font-family: var(--font-sans); font-size: 11px; font-weight: 500; color: var(--text-secondary); background: var(--bg-card); }
+  .up-tag { display: inline-block; margin-right: 4px; border: 1px solid var(--border-subtle); border-radius: 999px; padding: 1px 8px; font-family: var(--font-sans); font-size: .75rem; font-weight: 500; color: var(--text-secondary); background: var(--bg-card); }
   .up-tag.retr { border-color: #fecaca; background: #fef2f2; color: #b91c1c; }
   .up-tag.new { border-color: #bbf7d0; background: #f0fdf4; color: #15803d; }
   .up-tag.entered { border-color: #bae6fd; background: #f0f9ff; color: #0369a1; }

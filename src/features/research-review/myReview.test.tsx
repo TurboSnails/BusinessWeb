@@ -7,7 +7,7 @@ import ResearchReview from '../../pages/ResearchReview'
 import { buildReviewRows, readLocalCandidates } from './myReview'
 import { CANDIDATES_KEY } from '../candidates/store'
 import { INVEST_GROUPS, investSearchExtras } from '../../data/siteMap'
-import { OWNER_EXPOSURE_AS_OF, REVIEW_AS_OF } from './reviewData'
+import { OWNER_EXPOSURE_AS_OF, PROGRESS, REVIEW_AS_OF } from './reviewData'
 import ownerAllocation from '../investment-plan/ownerAllocation.json'
 import type { CandidateItem, DecisionRecord } from '../candidates/validation'
 
@@ -113,6 +113,8 @@ describe('整页', () => {
     render(<MemoryRouter><ResearchReview /></MemoryRouter>)
     const mine = screen.getByRole('heading', { level: 2, name: '我的决策复盘' })
     const archive = screen.getAllByRole('note').find(n => n.textContent?.includes('存档快照'))!
+    const progress = screen.getByRole('heading', { name: `作者的 ${PROGRESS.length} 项研究进度` })
+    expect(mine.compareDocumentPosition(progress) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(mine.compareDocumentPosition(archive) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(screen.getByRole('heading', { level: 2, name: '三、建议顺序' })).toBeTruthy()
   })
@@ -127,11 +129,15 @@ describe('可发现性与日期口径', () => {
     const extras = investSearchExtras('/invest/review', '')
     for (const w of ['改进清单', '待办', '决策复盘', '证伪条件', '复查日']) expect(extras).toContain(w)
   })
-  it('副标题提到我的决策复盘与证伪条件', () => {
+  it.each([{ items: [] }, { items: [item('AAPL')] }])('没有写过决定时作者进度在前 %#', ({ items }) => {
+    localStorage.setItem(CANDIDATES_KEY, JSON.stringify(items))
     render(<MemoryRouter><ResearchReview /></MemoryRouter>)
-    const sub = document.body.textContent ?? ''
-    expect(sub).toContain('我的决策复盘')
-    expect(sub).toContain('证伪条件')
+    const headings = screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent)
+    expect(headings.slice(0, 2)).toEqual([`作者的 ${PROGRESS.length} 项研究进度`, '我的决策复盘'])
+  })
+  it('副标题说明没有记录时的阅读顺序', () => {
+    render(<MemoryRouter><ResearchReview /></MemoryRouter>)
+    expect(screen.getByText('先看作者的研究进度，再看这台设备上的复盘记录。')).toBeTruthy()
   })
   it('集中度读数的时点来自模拟组合数据，不等于作者存档日，页面分别标注', () => {
     expect(OWNER_EXPOSURE_AS_OF).toBe(ownerAllocation.asOf.slice(0, 10))

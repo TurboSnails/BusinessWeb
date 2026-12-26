@@ -84,19 +84,19 @@ export function verifyRows(rows:Row[],sources:Sources,today:string,demo=false) {
   return map
 }
 
-export function useReports(rows:Row[],today:string,demo:boolean) {
+export function useReports(rows:Row[],today:string,demo:boolean,enabled = true) {
   const [loaded,setLoaded] = useState<Sources>()
   const [nonce,setNonce] = useState(0)
   const active = !demo && rows.length>0
   useEffect(()=>{
-    if (!active) return
+    if (!active || !enabled) return
     const controller = new AbortController()
     setLoaded(undefined)
     fetchSources(controller.signal,true).then(data=>{
       if (!controller.signal.aborted) setLoaded(data)
     })
     return ()=>controller.abort()
-  },[active,nonce,today])
+  },[active,enabled,nonce,today])
   const reports = useMemo(()=>verifyRows(rows,loaded??{},today,demo),[rows,loaded,today,demo])
   return {reports, loading:active && !loaded, retry:()=>setNonce(x=>x+1),
     problem: active && loaded ? [!loaded.financial && '财务历史',!loaded.earnings && '财报披露'].filter(Boolean).join('、') : ''}

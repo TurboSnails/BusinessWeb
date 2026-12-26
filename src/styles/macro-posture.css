@@ -398,7 +398,7 @@
   position: relative;
   height: 1.1rem;
   margin-top: 4px;
-  font-size: 0.72rem;
+  font-size: .75rem;
   color: var(--text-tertiary, var(--text-secondary));
   font-variant-numeric: tabular-nums;
 }
@@ -1709,7 +1709,7 @@
 
 .mp-market__hint {
   display: block;
-  font-size: 0.72rem;
+  font-size: .75rem;
   font-weight: 500;
   color: var(--text-tertiary, var(--text-secondary));
 }
@@ -2009,7 +2009,7 @@
 .mp-simulator { border-top: 1px solid var(--border-subtle); padding: 14px 0; }
 .mp-simulator h3 { margin: 0 0 10px; font-size: 1rem; }
 .mp-simulator h3 small { font-size: .81rem; font-weight: 400; color: var(--text-secondary); }
-.mp-simulator button small { font-size: .72rem; }
+.mp-simulator button small { font-size: .75rem; }
 .mp-tier-strip { grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; list-style: none; padding: 0; }
 .mp-tier-strip button {
   display: flex;

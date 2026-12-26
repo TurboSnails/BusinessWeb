@@ -56,7 +56,7 @@ describe('companySignals', () => {
     expect(dcf(-0.05).direction).toBe(0)
     expect(dcf(0.25, { credibility: 'low' }).direction).toBeNull()
     expect(dcf(0.25, { credibility: 'low' }).detail).toContain('模型可信度低')
-    expect(byId(companySignals({ rating: '观察', dcf: { price: null, mos: null, status: 'financial' }, today: '2026-10-20' }), 'dcf').verdict).toBe('银行保险不这么算')
+    expect(byId(companySignals({ rating: '观察', dcf: { price: null, mos: null, status: 'financial' }, today: '2026-10-20' }), 'dcf').verdict).toBe('这种算法不适合它')
     expect(byId(companySignals({ rating: '观察', dcf: { price: null, mos: null, status: 'outlier' }, today: '2026-10-20' }), 'dcf')).toMatchObject({ verdict: '算出来离谱，不用', direction: null })
   })
 
@@ -110,7 +110,7 @@ describe('companySignals', () => {
     expect(notes({ rating: '优先关注' })).not.toMatch(/都看着不错|没有互相打架/)
     const lynch = (attention: string) => ({ lynch: { type: '稳健型', attention } })
     expect(notes({ rating: '观察', ...lynch('中') })).toContain('都说一般')
-    expect(notes({ rating: '观察', ...lynch('高') })).toContain('只有「公司类型」看着不错，其余都说一般')
+    expect(notes({ rating: '观察', ...lynch('高') })).toContain('只有「公司类型」看着不错，其余算数的都说一般')
     expect(notes({ rating: '优先关注', ...lynch('高') })).toContain('都看着不错')
   })
 

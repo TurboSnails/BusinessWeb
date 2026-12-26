@@ -4,12 +4,17 @@
 // 用法：node scripts/signal-ledger.mjs [YYYY-MM-DD]（默认今天，上海时间）
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
+import { isTradingDay, MARKETS } from './lib/trading-calendar.mjs'
 import { datasetPayload } from './lib/dataset-envelope.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const date = process.argv[2] ?? new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai' }).format(new Date())
 if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error(`Invalid date: ${date}`)
+if (!Object.keys(MARKETS).some(market => isTradingDay(market, date))) {
+  console.log(`${date} 三地休市，保留上一期信号台账。`)
+  process.exit(0)
+}
 const read = async (name) => JSON.parse(await readFile(`${root}/${name}`, 'utf8'))
 const venueOf = (market) => (market === 'cn' ? 'cn' : market === 'hk' ? 'hk' : 'us')
 
@@ -34,9 +39,10 @@ try {
   const radar = radarLedgerMap(buildRadar(lib.items, auto, datasetPayload(await read('public/data/lynch.json'))))
   const snapshot = ledgerMod.buildSnapshot({ companies, dcf: auto, radar })
 
+  if (!Object.keys(snapshot).length) throw new Error('没有行情，保留原台账')
   const file = `public/data/signal-ledger-${date.slice(0, 4)}.json`
   let previous = null
-  try { previous = await read(file) } catch { /* 新的一年 */ }
+  try { previous = await read(file) } catch (error) { if (error.code !== 'ENOENT') throw error }
   if (previous && !ledgerMod.validLedger(previous)) throw new Error(`${file} 结构无效，拒绝覆盖`)
   const next = ledgerMod.mergeSnapshot(previous, date, snapshot, RADAR_VERSION)
   // 统一外壳与 snapshots 并列（数据日 = 最新一期），内容没变就不动文件

@@ -151,13 +151,14 @@ function EtfCard({ m }: { m: KplPlates }): JSX.Element {
   )
 }
 
+const STRENGTH_MAX = 100
 function StrengthBar({ v }: { v: number | null }): JSX.Element {
   if (v === null) return <span className="kp-muted">—</span>
   return (
     <span className="kp-strength">
       <svg viewBox="0 0 40 6" preserveAspectRatio="none" aria-hidden="true">
         <rect className="kp-strength__track" x="0" y="0" width="40" height="6" rx="3" />
-        <rect className={`kp-strength__fill${v >= 70 ? ' is-hot' : v <= 30 ? ' is-cold' : ''}`} x="0" y="0" width={Math.max(1, (v / 100) * 40)} height="6" rx="3" />
+        <rect className={`kp-strength__fill${v >= 70 ? ' is-hot' : v <= 30 ? ' is-cold' : ''}`} x="0" y="0" width={Math.max(1, (v / STRENGTH_MAX) * 40)} height="6" rx="3" />
       </svg>
       <b>{v}</b>
     </span>
@@ -394,13 +395,13 @@ function Card0({ m }: { m: KplPlates }): JSX.Element {
   const strong = topBy(m.industry, b => b.strength)
   const c = m.dist?.counts
   return (
-    <PlainCard testId="kpl-plain" title={s.zt ? `${dayLabel(m.asOf)}涨停 ${s.zt} 家${top ? `，${top.name}最多` : ''}` : `${dayLabel(m.asOf)}没有股票涨停`}
+    <PlainCard testId="kpl-plain" title={s.zt ? `${dayLabel(m.asOf)}有 ${s.zt} 家涨停。${top ? `${top.name}行业的涨停家数最多。` : ''}` : `${dayLabel(m.asOf)}没有股票涨停`}
       action="只看不买。别因为哪个板块涨停多就追着买，这些数没有检验过能赚钱。"
       rows={[
         { id: 'dt', label: '跌停', word: c?.dt == null ? '当天没取到' : `${c.dt} 家`, tone: c?.dt == null ? 'missing' : 'mid' },
         { id: 'zb', label: '涨停后没封住', word: c?.zb == null ? '当天没取到' : `${c.zb} 家`, tone: c?.zb == null ? 'missing' : 'mid' },
         { id: 'up', label: '上涨的行业', word: `${s.industries} 个里有 ${s.upIndustries} 个`, tone: 'mid' },
-        { id: 'strong', label: '最强的行业', word: strong ? `${strong.name}，${pct(strong.pct)}` : '当天没算出来', tone: strong ? 'mid' : 'missing' },
+        { id: 'strong', label: '本站行业评分第一', word: strong ? `${strong.name}，${num(strong.strength)} 分（满分 ${STRENGTH_MAX}）。${strong.pct == null ? '当天涨跌没取到。' : strong.pct === 0 ? '当天持平。' : `当天${strong.pct > 0 ? '涨' : '跌'} ${num(Math.abs(strong.pct), 2)}%。`}` : '当天没算出来', tone: strong ? 'mid' : 'missing' },
       ]} />
   )
 }

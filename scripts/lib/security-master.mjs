@@ -71,7 +71,7 @@ const latestRefreshDir = root => {
 }
 
 /** 读构建所需的仓库文件；缺失的可选输入给空值 */
-export function loadMasterInputs(root) {
+export function loadMasterInputs(root, { ledgerKeys } = {}) {
   const read = (rel, fallback) => {
     const file = join(root, rel)
     // 统一外壳：cn/hk/us/adr、lynch 的载荷在 data 里；对象文件外壳与原字段并列，旧格式原样
@@ -80,7 +80,10 @@ export function loadMasterInputs(root) {
   const text = (rel, fallback = '') => (existsSync(join(root, rel)) ? readFileSync(join(root, rel), 'utf8') : fallback)
   const refresh = latestRefreshDir(root)
   const lists = Object.fromEntries(['cn', 'hk', 'us', 'adr'].map(m => [m, listItems(read(`public/data/${m}.json`, []))]))
-  const ledger = read('public/data/signal-ledger-2026.json', { snapshots: {} })
+  const dataFiles = readdirSync(join(root, 'public/data'))
+  const ledgerFiles = dataFiles.filter(name => /^signal-ledger-\d{4}\.json$/.test(name)).sort()
+  const historicalKeys = () => ledgerFiles.flatMap(name =>
+    Object.values(read('public/data/' + name).snapshots ?? {}).flatMap(snapshot => Object.keys(snapshot)))
   return {
     companyIndex: read('public/data/company-index.json', { items: [] }).items ?? [],
     lists,
@@ -100,10 +103,10 @@ export function loadMasterInputs(root) {
     refreshDir: refresh ? refresh.slice(root.length + 1) : null,
     indexHistory: read('public/data/index-history.json', { indexes: {} }).indexes ?? {},
     jixingRows: read('public/data/jixing-table.json', { rows: [] }).rows ?? [],
-    jixingHistCodes: readdirSync(join(root, 'public/data')).map(f => /^jixing-table-hist-([0-9A-Z]+)\.json$/.exec(f)?.[1]).filter(Boolean).sort(),
+    jixingHistCodes: dataFiles.map(f => /^jixing-table-hist-([0-9A-Z]+)\.json$/.exec(f)?.[1]).filter(Boolean).sort(),
     etfCatalog: read('public/data/index-etf-catalog.json', { relations: [] }).relations ?? [],
     prefillItems: (read('public/data/dcf-prefill.json', { items: [] }).items ?? []).map(r => ({ m: r.m, c: r.c, n: r.n })),
-    ledgerKeys: [...new Set(Object.values(ledger.snapshots ?? {}).flatMap(s => Object.keys(s)))].sort(),
+    ledgerKeys: ledgerKeys ?? [...new Set(historicalKeys())].sort(),
   }
 }
 
@@ -150,7 +153,7 @@ export function buildSecurityMaster(input) {
     const rec = ensure(hit.id, {})
     if (!rec.name && row.n) rec.name = String(row.n).trim()
     if (!rec.legacyKeys.includes(key)) rec.legacyKeys.push(key)
-    for (const m of hit.memberships) if (!rec.indexMemberships.includes(m)) rec.indexMemberships.push(m)
+    // 旧研究页的分组保留在 legacyKeys，指数归属由下面的当期名单填写。
   }
 
   // 1b. 研究池外、但数据里跟踪的证券：DCF 预填库（指数成分 + 研究公司）与各指数成分。origin 记来源，legacyKeys 为空
@@ -327,7 +330,7 @@ export function buildSecurityMaster(input) {
       `${input.refreshDir ?? 'public/research/data-refresh-*'}/tencent-quotes.json、yahoo-quote-batch.json（行情名与英文简称别名）`,
       'public/data/index-history.json、jixing-table*.json、index-etf-catalog.json（指数）',
       'public/data/dcf-prefill.json（DCF 预填库跟踪的指数成分）',
-      'public/data/signal-ledger-2026.json（历史代码）',
+      'public/data/signal-ledger-YYYY.json（各年历史代码）',
     ],
     counts: {
       total: list.length,

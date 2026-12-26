@@ -725,8 +725,9 @@ export async function main(argv = process.argv.slice(2)) {
   }
   const yahooAsOf = yf?.fetchedAt ? zoned(yf.fetchedAt, 'Asia/Shanghai').day : today
   if (yf) {
-    if (yf.calendar?.ok) ok('yahoo', { fetchedAt: yf.fetchedAt ?? nowIso, version: yf.yfinance ?? null, tickers: Object.keys(yf.tickers ?? {}).length })
-    else fail('yahoo', new Error(yf.calendar?.error || '财报日历不可用'))
+    const calendarReady = yf.calendar?.ok && yf.calendar.scanned !== 0
+    if (calendarReady) ok('yahoo', { fetchedAt: yf.fetchedAt ?? nowIso, version: yf.yfinance ?? null, tickers: Object.keys(yf.tickers ?? {}).length })
+    else fail('yahoo', new Error(yf.calendar?.error || '没有收到财报日程，保留上次记录'))
     const seen = new Set()
     const rows = [...(yf.calendar?.rows ?? []), ...(yf.calendar?.extraRows ?? []).map(r => ({ ...r, extra: true }))]
     for (const row of rows.sort((a, b) => String(a.start).localeCompare(String(b.start)))) {
@@ -747,7 +748,7 @@ export async function main(argv = process.argv.slice(2)) {
       items.push(t && !t.errors?.length ? item : fillFromPrevious(item, prevByKey.get(k)))
     }
     // 上次的美股条目这次日历里没有：逐只数据证明那天仍是财报日就保留（原日期、原时段），重算预期 / 结果
-    if (yf.calendar?.ok) {
+    if (calendarReady) {
       for (const p of prevItems) {
         if (p.dateSource !== 'yahoo' || !['us', 'ndx', 'adr'].includes(p.market) || p.date < window.start || p.date > window.end) continue
         const k = keyOf(p.market, p.code)

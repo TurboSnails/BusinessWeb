@@ -1,7 +1,7 @@
 // 同一组到达时间与档位走五个实际界面。只替换 HTTP 响应，组件仍走正常的加载与校验路径。
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { cleanup, render, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, expect, it, vi } from 'vitest'
 import DailyDecision from '../../pages/DailyDecision'
@@ -12,6 +12,9 @@ import { resetCombinedStrategyCache } from '../combined-strategy/load'
 import { resetCompositeCache } from '../macro-posture/composite/load'
 import { OWNER_ENTRY } from '../investment-plan/ownerPortfolio'
 import { resetDataJsonCache } from '../../utils/dataJson'
+import ConclusionCard from '../macro-posture/composite/ConclusionCard'
+import type { CompositeFile } from '../macro-posture/composite/types'
+import { HomeToday } from './HomeToday'
 import { HomeHero } from './HomeHero'
 
 const read = (file: string) => JSON.parse(readFileSync(resolve(__dirname, '../../../public/data', file + '.json'), 'utf8'))
@@ -22,6 +25,8 @@ const stages = [
   // 定档按 UTC 日期进入一月就冻结，纽约此时还是 12 月 31 日晚上
   { now: '2026-12-31T23:45:00-05:00', close: '2026-12-31', frozen: true },
   { now: '2027-01-01T12:00:00-05:00', close: '2026-12-31', frozen: true },
+  { now: '2027-01-02T12:00:00+08:00', close: '2026-12-31', frozen: true },
+  { now: '2027-01-03T12:00:00+08:00', close: '2026-12-31', frozen: true },
   { now: '2027-01-04T21:00:00-05:00', close: '2027-01-04', frozen: true },
   { now: '2027-01-05T21:00:00-05:00', close: '2027-01-05', frozen: true },
 ]
@@ -49,7 +54,7 @@ function responses(stage: typeof stages[number], target: number) {
   const official = { month, tier: pending ? null : final, previousTier: 'lean-offense' }
   Object.assign(strategy, { asOf: close, generatedAt })
   Object.assign(strategy.current, { macroTier: pending ? tier : final, equityShare: (pending ? target : effective) / 100,
-    official, nextReview: frozen ? '2027-01-29' : '2026-12-31', instruction: pending ? '上月底正式档位待确认，暂不给出仓位。' : '' })
+    official, nextReview: generatedAt.startsWith('2027') ? '2027-01-29' : '2026-12-31', instruction: pending ? '上月底正式档位待确认，暂不给出仓位。' : '' })
   Object.assign(macro, { asOf: close, generatedAt })
   macro.current.asOf = close
   macro.current.final = { tier: final, equityShare: effective / 100 }
@@ -90,6 +95,9 @@ for (const target of [70, 85]) {
     vi.stubGlobal('fetch', responses(stage, target))
     const mount = (ui: JSX.Element) => render(<MemoryRouter>{ui}</MemoryRouter>).container
     const home = mount(<HomeHero />)
+    const front = mount(<HomeToday />)
+    const postureFile: CompositeFile = await (await fetch('/data/macro-posture.json')).json()
+    const posture = mount(<ConclusionCard data={postureFile} />)
     const daily = mount(<DailyDecision />)
     const rules = mount(<MyRules />)
     const strategy = mount(<CombinedStrategy />)
@@ -99,6 +107,14 @@ for (const target of [70, 85]) {
     const pending = close === '2026-12-31' && !frozen
     const official = frozen ? target : 85
     await waitFor(() => {
+      // 档位可以先于持仓显示，后面的断言核对完整的今日事项。
+      expect(front.querySelector('.dc-answer')?.textContent).toBeTruthy()
+      expect(front.querySelector('.dc-answer')?.textContent).toBe(home.querySelector('h2')?.textContent)
+      expect(posture.querySelector('.mp-position')?.getAttribute('data-tier')).toBe(
+        pending ? 'none' : frozen && target === 70 ? 'neutral' : 'lean-offense',
+      )
+      expect(home.querySelector('.hh-today')?.getAttribute('data-state')).not.toBe('checking')
+      expect(daily.querySelector('.rf-hero')?.getAttribute('data-state')).not.toBe('checking')
       expect(localPlan.textContent).toContain('建立你的投资计划')
       expect(rules.querySelector('.rules-list')?.getAttribute('aria-busy')).toBe('false')
       expect(home.querySelector('.hh-official')?.textContent).toMatch(pending ? /12 月底的还没出来/ : new RegExp('目标 ' + official + '%'))
@@ -111,20 +127,22 @@ for (const target of [70, 85]) {
     const rule = rules.querySelector('.rules-list li:first-child')!.textContent!
     expect(rule).toContain(pending ? '等结果' : official + '%')
     const allocation = rules.querySelector('[data-testid="ip-owner-plan-table"] tr:nth-child(2) td:last-child')!.textContent!
-    if (close.startsWith('2027-01')) expect(allocation).toContain('2027 年 1 月：标普 500 ' + (target === 70 ? 28 : 34) + '%')
+    expect(rules.querySelector('.rules-plan-mobile details:nth-child(2)')?.textContent).toContain(allocation)
+    if (close.startsWith('2027-01')) expect(allocation).toMatch(new RegExp('这 40% 现在：' + (target === 70 ? 28 : 34) + '% 买标普 500.*2027 年 1 月配置'))
     else if (stage.now.startsWith('2027')) expect(allocation).toContain('2027 年 1 月配置还没公布')
-    else expect(allocation).toContain('2026 年 12 月：标普 500 34%')
+    else expect(allocation).toMatch(/这 40% 现在：34% 买标普 500.*2026 年 12 月配置/)
     if (frozen && target === 70) {
       expect(home.querySelector('h2')?.textContent).toContain('已从 85% 改为 70%')
       expect(daily.textContent).toContain('已从 85% 改为 70%')
     }
     if (pending) {
+      expect(strategy.querySelector('.cs-review-day')?.textContent).toMatch(/2026-12-31.*1 月 2 日中午/)
       expect(rule).toContain('先不用调，1 月 2 日中午再看')
       expect(daily.textContent).toContain('先不变，1 月 2 日中午再看')
     }
     if (pending || stage.now.includes('T20:00')) for (const el of [home, daily]) {
       expect(el.textContent).toContain('12 月底的结果还没出来')
-      expect(el.textContent).toContain('下次看：1 月 2 日中午')
+      expect(el.textContent).toContain('股票比例 1 月 2 日中午再看')
     }
     if (stage.now.includes('T20:00')) {
       for (const el of [home, daily, rules]) expect(el.textContent).toContain('等待 2026-12-31 收盘数据')
@@ -147,7 +165,41 @@ it('一月仍只收到十二月的策略文件，宽限期内也不显示本月�
   vi.useFakeTimers({ toFake: ['Date'] })
   vi.setSystemTime(new Date('2027-01-01T12:00:00-05:00'))
   vi.stubGlobal('fetch', responses(stages[0], 85))
+  const card = render(<MemoryRouter><ConclusionCard data={read('macro-posture') as CompositeFile} /></MemoryRouter>)
+  await waitFor(() => expect(card.getByTestId('mp-plain').textContent).toContain('这个月的股票比例还没定'))
+  expect(card.getByTestId('verdict-bar').getAttribute('data-tier')).toBe('none')
+  card.unmount()
   const { findByTestId } = render(<MemoryRouter><CombinedStrategy /></MemoryRouter>)
   expect((await findByTestId('cs-instruction')).textContent).toContain('等待')
   expect((await findByTestId('mp-equity-cap-implied')).textContent).toBe('暂不换算')
+})
+
+it.each(['03', '04'])('一月 %s 日仍未定档时不再提示将于二日出结果', async day => {
+  vi.useFakeTimers({ toFake: ['Date'] })
+  vi.setSystemTime(new Date('2027-01-' + day + 'T00:01:00+08:00'))
+  vi.stubGlobal('fetch', responses(stages[2], 85))
+  const { container, findByTestId } = render(<MemoryRouter><CombinedStrategy /></MemoryRouter>)
+  await findByTestId('cs-instruction')
+  expect(container.querySelector('.cs-review-day')?.textContent).toContain('2026-12-31')
+  expect(container.querySelector('.cs-review-day')?.textContent).not.toContain('能看到结果')
+  expect(!!container.querySelector('.cs-outdated')).toBe(day === '04')
+})
+
+it('在金额表勾好按月份额，重开每日页就按当期记录给出换档金额', async () => {
+  const stage = stages.at(-1)!
+  vi.useFakeTimers({ toFake: ['Date'] })
+  vi.setSystemTime(new Date(stage.now))
+  vi.stubGlobal('fetch', responses(stage, 70))
+  const rules = render(<MemoryRouter><MyRules /></MemoryRouter>)
+  try {
+    fireEvent.change(rules.getByLabelText('一共打算投'), { target: { value: '50' } })
+    fireEvent.click(rules.getByLabelText('按月那份标普买好了'))
+    rules.unmount()
+    const daily = render(<MemoryRouter><DailyDecision /></MemoryRouter>)
+    await waitFor(() => expect(daily.container.textContent).toContain('按月那份标普从 17 万调到 14 万：卖掉约 3 万标普基金，钱转到货币基金。'))
+    expect(daily.container.textContent).toContain('前 5 笔买好了 1 笔。')
+    expect(daily.container.textContent).not.toContain('还没开始买。')
+  } finally {
+    localStorage.clear()
+  }
 })

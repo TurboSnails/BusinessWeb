@@ -33,7 +33,7 @@ describe('我的策略页', () => {
     expect(row.todo).toContain('先放货币基金，等每只下一次买入信号再买')
     const bear = monthTodo({ suggested: 85, tierLabel: '偏进攻', refill: READING, broad: { ...broad, hs300Bull: false } })[3]
     expect(bear.reading).toBe('熊市（先不买新的）；4 只里该拿着 3 只（沪深 300、中证 500、中证 1000）')
-    expect(bear.todo).toBe('现在算熊市，先不买新的：想开始就等牛市里下一次买入信号；已经拿着的 3 只，出现卖出信号再卖')
+    expect(bear.todo).toBe('现在算熊市，先不买新的：想开始就等牛市里下一次买入信号')
     const unknown = monthTodo({ suggested: null, tierLabel: null, refill: null, broad: { ...broad, hs300Bull: null } })[3]
     expect(unknown).toMatchObject({ reading: '市场状态待核实', todo: '等待市场状态更新' })
     const fresh = { ...broad, items: [...broad.items.slice(0, 3), { ...broad.items[3], pending: 'buy' as const }] }
@@ -56,21 +56,25 @@ describe('我的策略页', () => {
     ])
     expect(headings).toEqual(['这个月要做什么', '这笔钱怎么分', '只在境内买：每一笔买多少', '加仓前检查清单', '每条规则怎么用'])
     expect(within(screen.getByRole('region', { name: '这个月要做什么' })).getAllByRole('listitem')).toHaveLength(4)
-    expect(screen.getByRole('link', { name: '我的持仓' }).getAttribute('href')).toBe('/invest/my-plan')
+    expect(screen.getByRole('link', { name: '作者的模拟持仓' }).getAttribute('href')).toBe('/invest/my-plan')
   })
 
   it('这笔钱怎么分：40 / 40 / 10 / 5 / 5 合计 100%；按月调整的那 40% 按本月读数拆开；最坏情况和没算的费用写明', () => {
     expect(OWNER_PLAN.map(p => p.pct)).toEqual([40, 40, 10, 5, 5])
     expect(OWNER_PLAN.reduce((sum, p) => sum + p.pct, 0)).toBe(100)
-    expect(refillSplit(READING.next.R2)).toBe('标普 500 34%、DBMF、KMLM 各 3%')
-    expect(refillSplit({ eq: 0.5, mf: 0.15, cash: 0.35 })).toBe('标普 500 20%、DBMF、KMLM 各 3%、现金 14%')
+    expect(refillSplit(READING.next.R2)).toBe('34% 买标普 500，3% 买 DBMF，3% 买 KMLM（后两个是管理期货基金）')
+    expect(refillSplit({ eq: 0.5, mf: 0.15, cash: 0.35 })).toBe('20% 买标普 500，3% 买 DBMF，3% 买 KMLM（后两个是管理期货基金），14% 留作现金')
     // 扣真实成本后四个窗口都过线；没有 A 股、转债超额时只有 2006 年起过
     expect(PLAN_WINDOWS.map(w => planPass(w.realCost))).toEqual([true, true, true, true])
     expect(PLAN_WINDOWS.map(w => planPass(w.noExcess))).toEqual([true, false, false, false])
     render(<MemoryRouter><MyRules /></MemoryRouter>)
     const plan = within(screen.getByTestId('ip-owner-plan'))
     expect(within(plan.getByTestId('ip-owner-plan-table')).getAllByRole('row')).toHaveLength(OWNER_PLAN.length + 1)
-    expect(plan.getByText(/约跌 37%–40%/)).toBeTruthy()
+    const parts = [...document.querySelectorAll<HTMLDetailsElement>('.rules-plan-mobile > details')]
+    expect(parts.map(d => d.querySelector('summary')?.textContent)).toEqual(OWNER_PLAN.map(part => part.name + part.pct + '%'))
+    expect(parts.every(d => !d.open)).toBe(true)
+    expect(parts[1].textContent).toContain('等本月读数')
+    expect(plan.getByText(/可能亏约 37% 到 40%/)).toBeTruthy()
     expect(plan.getByText(/三个主候选都没过/)).toBeTruthy()
     expect(plan.getByText(/还没有按它下单/)).toBeTruthy()
     expect(plan.getByRole('link', { name: '美股，按月调整' }).getAttribute('href')).toBe('/#rule-refill')

@@ -1,5 +1,5 @@
 import React from 'react'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import CompanyCombined from './CompanyCombined'
@@ -31,6 +31,22 @@ describe('综合分类公司并集', () => {
     expect(screen.getByRole('link', { name: '丙公司 003' })).toBeTruthy()
     expect(screen.getByRole('link', { name: '美股甲 001' })).toBeTruthy()
     expect(screen.queryByRole('link', { name: '甲公司 001' })).toBeNull()
+  })
+
+  it('点公司名会记住从哪个列表来的，返回时回得去', () => {
+    const onLeave = vi.fn()
+    const Where = (): JSX.Element => <p>来自 {(useLocation().state as { from?: string } | null)?.from}</p>
+    render(
+      <MemoryRouter>
+        <Routes>
+          <Route path="/" element={<CompanyCombined companies={[a]} lynch={lynch} ratingOf={x => x.rating} loading={false} listUrl="/research-notes?tab=companies&m=cn" onLeave={onLeave} />} />
+          <Route path="/research-notes/:m/:c" element={<Where />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+    fireEvent.click(screen.getByRole('link', { name: '甲公司 001' }))
+    expect(onLeave).toHaveBeenCalledOnce()
+    expect(screen.getByText('来自 /research-notes?tab=companies&m=cn')).toBeTruthy()
   })
 
   it('林奇类型可选「数据不足」，同类关注度可选「待定」', () => {

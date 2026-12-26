@@ -25,8 +25,9 @@ describe('便宜线', () => {
   it('先给结论：几个便宜、几个贵；离便宜近的排在前面，点一下反过来', async () => {
     renderPage()
     const table = await screen.findByRole('table')
-    expect(screen.getByRole('heading', { name: '3 个指数里，1 个便宜，1 个贵' })).toBeTruthy()
-    expect(screen.getByTestId('jx-plain').textContent).toContain('沪深300（再跌 15%）')
+    expect(screen.getByRole('heading', { name: '3 个指数里，1 个便宜，1 个贵（按 11 月 17 日收盘算）' })).toBeTruthy()
+    expect(screen.getByTestId('jx-plain').textContent).toContain('沪深300（估值再降 15%）')
+    expect(within(table).getByRole('columnheader', { name: '估值还要降多少' })).toBeTruthy()
     const order = () => within(table).getAllByRole('rowheader').map(h => h.querySelector('a')!.textContent)
     expect(order()).toEqual(['中证银行', '沪深300', '养老产业'])
     expect(within(table).queryByText(/-15/)).toBeNull()

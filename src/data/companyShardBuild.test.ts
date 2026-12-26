@@ -56,9 +56,9 @@ describe('详情分片 resolved 与运行时详情页合并逐字段一致', () 
   })
 
   it('传 codes 只算这些代码，结果与整市场一致（dev 中间件走这条）', async () => {
-    const one = await buildResolvedCompanies('cn', readJson, ['000001'])
-    expect([...one.keys()]).toEqual(['000001'])
-    expect(JSON.stringify(one.get('000001'))).toBe(JSON.stringify(full.cn!.get('000001')))
-    expect(one.get('000001')?.researchReport).toMatch(/^research\/cn-finance-property-industrial-/)
+    const one = await buildResolvedCompanies('cn', readJson, ['000002'])
+    expect([...one.keys()]).toEqual(['000002'])
+    expect(JSON.stringify(one.get('000002'))).toBe(JSON.stringify(full.cn!.get('000002')))
+    expect(one.get('000002')?.researchReport).toMatch(/^research\/cn-finance-property-industrial-/)
   })
 })

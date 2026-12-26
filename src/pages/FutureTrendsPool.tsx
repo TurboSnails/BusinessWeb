@@ -67,10 +67,10 @@ export default function FutureTrendsPool({ loading = false, action, filter, tool
   const showAll = all || !!search || onPage.length <= FIRST_ROWS
   const moreFiltersOn = sort !== 'priority' || (params.get('dcf') ?? 'all') !== 'all'
   return <div className="ft">
-    <PlainCard testId="ft-plain" title={buyableInPool ? `现在有 ${buyableInPool} 家公司过了价格测算这一关` : '现在没有公司过价格测算这一关'}
-      action="只当研究线索：点开公司核对风险和报价日期，不要照着买。"
+    <PlainCard testId="ft-plain" title={twoToOne.length ? `有 ${twoToOne.length} 家公司，涨的够跌的 2 倍` : '没有一家够便宜'}
+      action={<>{!twoToOne.length && buyableInPool > 0 && `有 ${buyableInPool} 家接近一点，但${passed.every(e => (e.research.ratio ?? 0) < 1) ? '能涨的还没有能跌的多' : '涨的还不够跌的 2 倍'}。`}只当研究线索，不要照着买。点开公司看风险。</>}
       rows={[
-        { id: 'two', label: '其中估出的上涨空间是下跌空间 2 倍以上', word: twoToOne.length ? `${twoToOne.length} 家` : '没有', tone: 'mid' },
+        { id: 'two', label: '涨的空间够跌的 2 倍', word: twoToOne.length ? `${twoToOne.length} 家` : '没有', tone: 'mid' },
         ...(superseded.length ? [{ id: 'newer', label: '以前过关、按新财报重看后不够便宜的', word: `${superseded.length} 家`, tone: 'bad' as const }] : []),
         { id: 'watch', label: '一共在观察', word: `${RESEARCH_INDEX.length} 家`, tone: 'mid' },
       ]}

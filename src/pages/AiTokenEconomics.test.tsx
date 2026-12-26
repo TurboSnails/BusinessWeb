@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import AiTokenEconomics from './AiTokenEconomics'
 import { SAVED_SNAPSHOTS, impliedPriceChange, naiveSpendChange, pickLatest } from '../features/ai-token-economics/data'
 import InvestTab from '../features/ai-token-economics/tabs/InvestTab'
-import { INVEST_AS_OF } from '../features/ai-token-economics/investView'
+import { COMPANIES, INVEST_AS_OF } from '../features/ai-token-economics/investView'
 
 // 页面显示最新一期；预期值从同一份快照算，每周新增数据不用改测试
 const latest = pickLatest(SAVED_SNAPSHOTS)
@@ -33,7 +33,7 @@ describe('AI 降价与利润页', () => {
 
   it('页首简短说明口径，完整来源在页底「数据与方法」', () => {
     const { container } = renderPage()
-    expect(screen.getByRole('note').textContent).toContain('花费按标价估算')
+    expect(screen.getByRole('note').textContent).toContain('只来自美国一批公司')
     const method = container.querySelector('.ate-method')!
     expect(method.textContent).toContain('由脚本直接解析自 Ramp AI Index')
     expect(method.textContent).toContain('总额')
@@ -169,57 +169,63 @@ describe('AI 降价与利润页', () => {
     expect(screen.queryByRole('heading', { name: '四个问题的答案' })).toBeNull()
   })
 
-  it('投资建议页签：分层卡、公司表筛选、英伟达说明与作者持仓对照', () => {
+  const refs = (items: Record<string, unknown>) => vi.stubGlobal('fetch', vi.fn(async (url: string) => String(url).includes('company-refs.json')
+    ? new Response(JSON.stringify({ items }), { status: 200, headers: { 'content-type': 'application/json' } })
+    : new Response('{}', { status: 404 })))
+  const ref = (n: string, price: number, g: number, r = '观察') => ({ n, r, w: { d: '2026-12-24', g }, q: { price, priceDate: '2026-12-24', currency: 'USD' } })
+
+  it('投资建议页签：先说结论；九层、公司、日子、模拟组合都收在下面', () => {
     const { container } = renderPage('invest')
     expect(tabByName('投资建议').getAttribute('aria-selected')).toBe('true')
-    expect(container.querySelectorAll('.ate-inv__layer')).toHaveLength(9)
+    const card = screen.getByTestId('ate-invest-plain')
+    expect(card.textContent).toContain('手里已经有的，不用因为这页去卖。')
+    expect(card.textContent).toContain('生意看好设计芯片、造芯片和造机器')
+    expect(card.textContent).toContain('生意不看好出租算力的新公司、做大模型的公司')
+    expect(container.querySelectorAll('.ate-lay')).toHaveLength(9)
     expect(container.textContent).not.toMatch(/NaN|undefined|Infinity/)
-    const rows = () => container.querySelectorAll('.ate-inv-table tbody tr').length
-    const total = rows()
-    expect(total).toBeGreaterThanOrEqual(35)
-    fireEvent.click(screen.getByRole('button', { name: '只看模拟持仓' }))
-    expect(rows()).toBe(6)
-    expect(container.querySelector('.ate-inv-table')?.textContent).toContain('模拟目标 6%')
-    fireEvent.click(screen.getByRole('button', { name: '只看模拟持仓' }))
-    fireEvent.click(screen.getByRole('button', { name: '芯片设计 / IP' }))
-    expect([...container.querySelectorAll('.ate-inv-table tbody th')].map(th => th.querySelector('.ate-inv__code')?.textContent)).toEqual(['NVDA', 'AMD', 'AVGO', 'MRVL', 'ARM', 'QCOM', 'CBRS'])
-    fireEvent.click(screen.getByRole('button', { name: /^回避/ }))
-    expect(screen.getByText('没有符合条件的公司，换一个筛选。')).toBeTruthy()
-    expect(screen.getByRole('link', { name: 'SEC 原件' }).getAttribute('href')).toContain('sec.gov')
-    expect(screen.getByRole('heading', { name: /三方分歧与裁决/ })).toBeTruthy()
-    expect(container.querySelector('#ate-inv-owner')?.parentElement?.textContent).toContain('同属半导体，目标合计 35%')
+    const names = () => [...container.querySelectorAll('.ate-co .ate-co__name')].map(x => x.textContent)
+    expect(names()).toHaveLength(COMPANIES.length)
+    fireEvent.click(screen.getByRole('button', { name: '模拟组合里有的' }))
+    expect(names().sort()).toEqual(['Cerebras', 'Marvell', '博通', '台积电', '微软', '谷歌母公司'].sort())
+    fireEvent.click(screen.getByRole('button', { name: '内存' }))
+    expect(names()).toEqual(['美光'])
+    expect(document.getElementById('ate-inv-owner')!.textContent).toContain('作者的模拟组合是按更早的看法配的，别照着买。')
+    // 日期表和 AI 主题题材页同一张：1 月 1 日的芯片法案排在 1 月 5 日前面，不写法案编号
+    const cal = document.getElementById('ate-inv-cal')!.textContent!
+    expect(cal).toContain('美国总统决定签不签芯片出口管制法案的期限')
+    expect(cal).not.toContain('S.6088的期限')
+    expect(document.getElementById('ate-inv-owner')!.textContent).toContain('加起来 35%')
+    for (const id of ['ate-lay-fab', 'ate-lay-memory']) expect(document.getElementById(id)).toBeTruthy()
   })
 
-  it('投资建议：Ramp 出了比观点日更新的一期时，提示观点未复核并显示新读数', () => {
+  it('投资建议：Ramp 出了比观点日更新的一期时，提示看法还没按它重看', () => {
     const at = { ...latest, weekEnding: INVEST_AS_OF.rampWeek }
     const { container, unmount } = render(<MemoryRouter><InvestTab snapshot={at} /></MemoryRouter>)
     expect(container.querySelector('.ate-inv__stale')).toBeNull()
     unmount()
     const newer = { ...latest, weekEnding: addDays(INVEST_AS_OF.rampWeek, 7) }
     const { container: c2 } = render(<MemoryRouter><InvestTab snapshot={newer} /></MemoryRouter>)
-    expect(c2.querySelector('.ate-inv__stale')?.textContent).toContain(`Ramp 最新一期是 ${newer.weekEnding} 当周`)
+    expect(c2.querySelector('.ate-inv__stale')?.textContent).toContain(`又出了新的一期（${newer.weekEnding} 那一周）`)
   })
 
-  it('投资建议：公司名链接到个股详情页；按站内最新报价重算，状态变了标「需复核」', async () => {
-    const refs = { items: { 'us:MSFT': { r: '条件关注（旧页）', q: { price: 470, priceDate: '2026-12-08' } }, 'us:NVDA': { r: '条件关注', q: { price: 130, priceDate: '2026-12-08' } } } }
-    vi.stubGlobal('fetch', vi.fn(async (url: string) => String(url).includes('company-refs.json')
-      ? new Response(JSON.stringify(refs), { status: 200, headers: { 'content-type': 'application/json' } })
-      : new Response('{}', { status: 404 })))
+  it('投资建议：按最新报价算还差多少，近的排前面；一家都没到就说先不买', async () => {
+    refs({ 'us:MSFT': ref('微软', 470, 388.53), 'us:NVDA': ref('英伟达', 130, 122.6), 'us:INTC': ref('英特尔', 40, 38, '回避') })
     const { container } = render(<MemoryRouter><InvestTab snapshot={latest} /></MemoryRouter>)
-    expect(screen.getByRole('link', { name: 'NVDA 英伟达 个股详情' }).getAttribute('href')).toBe('/research-notes/us/NVDA')
-    expect(screen.getByRole('link', { name: 'TSM 台积电 个股详情' }).getAttribute('href')).toBe('/research-notes/adr/TSM')
-    expect(screen.getByRole('link', { name: 'CBRS Cerebras 个股详情' }).getAttribute('href')).toBe('/research-notes/adr/CBRS')
-    const msftRow = () => [...container.querySelectorAll('.ate-inv-table tbody tr')].find(r => r.textContent?.includes('MSFT'))!
-    // 加载前用观点日价格：恰好 2:1
-    expect(msftRow().textContent).toContain('R 2.00:1')
-    await waitFor(() => expect(msftRow().textContent).toContain('2026-12-08'))
-    expect(msftRow().textContent).toContain('R 1.29:1')
-    expect(msftRow().textContent).toContain('自 2026-12-04 +4.4%')
-    expect(msftRow().textContent).toContain('研究库：条件关注（旧页）')
-    expect(msftRow().textContent).toContain('与观点日的状态不同，需复核')
-    const live = container.querySelector('.ate-inv__live')!.textContent!
-    expect(live).toMatch(/状态与观点日不同、需复核：微软/)
-    expect(live).not.toMatch(/赔率达到 2:1：[^。]*微软/)
+    expect(await screen.findByRole('heading', { name: 'AI 公司里，还没有一家够便宜' })).toBeTruthy()
+    // 英特尔离得更近，但结论是「不碰」，不当成「离便宜最近」
+    expect(screen.getByTestId('ate-invest-plain').textContent).toContain('离便宜最近英伟达，还要跌 6%')
+    const rows = [...container.querySelectorAll('.ate-co')]
+    expect(rows.slice(0, 3).map(r => r.getAttribute('data-state'))).toEqual(['avoid', 'near', 'wait'])
+    expect(rows[1].textContent).toContain('现价 130 美元，便宜价 122.6，还要跌 6%')
+    expect(screen.getByRole('link', { name: '英伟达，看公司页' }).getAttribute('href')).toBe('/research-notes/us/NVDA')
+    expect(screen.getByRole('link', { name: '台积电，看公司页' }).getAttribute('href')).toBe('/research-notes/adr/TSM')
+  })
+
+  it('投资建议：跌到便宜价的写在标题里，但先核对再说；结论是「不碰」的不算', async () => {
+    refs({ 'us:MSFT': ref('微软', 380, 388.53), 'us:INTC': ref('英特尔', 19, 19.5, '回避') })
+    render(<MemoryRouter><InvestTab snapshot={latest} /></MemoryRouter>)
+    expect(await screen.findByRole('heading', { name: '微软跌到便宜价了，先核对再说' })).toBeTruthy()
+    expect(screen.getByTestId('ate-invest-plain').textContent).toContain('先别急着买')
   })
 
   it('总览：四问答案卡与各维度读数，维度名是可跳转的真链接', () => {

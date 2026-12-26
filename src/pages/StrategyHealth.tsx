@@ -39,7 +39,7 @@ function useReadings() {
 }
 
 /** 平时只露出这几个筛选，其余收进「更多筛选」 */
-const MAIN=new Set<string>(['all','paired','waiting','behind'])
+const MAIN=new Set<string>(['all','paired','reference','waiting','behind'])
 
 function Board({rows}:{rows:Health[]}) {
   const [params,setParams]=useSearchParams()
@@ -52,10 +52,14 @@ function Board({rows}:{rows:Health[]}) {
   const active=selected===null ? (matches.find(r=>r.warnings.length) ?? (matches.length===1 ? matches[0] : undefined))?.record.id : selected
   const fresh=rows.filter(currentPair)
   const alerts=rows.filter(r=>r.warnings.length)
+  // 有数字但算法和正式检验不一样的，单独数，三个数加起来等于总数
+  const others=rows.filter(r=>r.metrics && !currentPair(r)), blank=rows.length-fresh.length-others.length
+  const hidden=rows.filter(r=>!r.problem && r.path?.mode==='restricted').length
   const recovering=fresh.filter(r=>r.metrics?.drawdown.days)
   const failures=rows.filter(r=>r.failed)
   const invalid=rows.filter(r=>r.problem)
   const review=rows.filter(r=>r.review)
+  const noAlerts=fresh.length > 0 && !failures.length && !review.length && !alerts.length
   // 「全部」里还没成绩、也没出问题的另收一栏，不和有成绩的混在一起
   const quiet=group[0]==='all' && !search ? matches.filter(r=>!r.metrics && !r.problem && !r.review) : []
   // 出了问题的排最前，其次是自己方案里在用的，其余保持原来的顺序
@@ -76,8 +80,8 @@ function Board({rows}:{rows:Health[]}) {
   return <>
     <section className="sh-overview" aria-label="总的情况">
       <strong>{failures.length ? failures.map(r=>plainOf(r.record).title).join('、')+'：已判定没用' :
-        review.length ? '有策略到了该复查的日子' : alerts.length ? alerts.length+' 个策略表现变差，要复查' : fresh.length ? '没有策略被判定失效' : '暂时没有成绩可比'}</strong>
-      <p>{fresh.length ? `${fresh.length} 个策略有成绩可比，${recovering.length ? `其中 ${recovering.length} 个还没涨回之前的高点` : '都在各自的高点'}。记录还短，短期落后不算失效。` : '现在看不出哪个落后。短期落后不算失效。'}{invalid.length ? invalid.length+' 个数据没对上。' : ''}</p>
+        review.length ? '有策略到了该复查的日子' : alerts.length ? alerts.length+' 个策略表现变差，要复查' : fresh.length ? <><span className="nowrap-unit">{rows.length} 个</span>策略中，<span className="nowrap-unit">{fresh.length} 个</span>有正式成绩{others.length ? <>，<span className="nowrap-unit">{others.length} 个</span>只作参考</> : ''}{blank > 0 ? <>，<span className="nowrap-unit">{blank} 个</span>还没有成绩</> : ''}</> : '暂时没有成绩可比'}</strong>
+      <p>{noAlerts ? <>有正式成绩的 <span className="nowrap-unit">{fresh.length} 个</span>，暂时都没触发复查提醒。{hidden > 0 && <>还没有成绩的里面，<span className="nowrap-unit">{hidden} 个</span>先不公布。</>}</> : fresh.length ? `${fresh.length} 个策略有成绩可比，${recovering.length ? `其中 ${recovering.length} 个还没涨回之前的高点` : '都在各自的高点'}。记录还短，短期落后不算失效。` : '现在看不出哪个落后。短期落后不算失效。'}{invalid.length ? <><span className="nowrap-unit">{invalid.length} 个</span>数据没对上。</> : ''}</p>
       <nav aria-label="监测筛选">{main.map(tab)}
         <details key={group[0]} open={!MAIN.has(group[0])}><summary>更多筛选</summary><div>{more.map(tab)}</div></details>
       </nav>
@@ -99,7 +103,7 @@ function Board({rows}:{rows:Health[]}) {
     {matches.length ? <>
       {shown.map(card)}
       {quiet.length>0 && <details key={'quiet'+quiet.some(r=>r.record.id===active)} className="sh-quiet" open={!shown.length || quiet.some(r=>r.record.id===active)}>
-        <summary>还没有成绩的 {quiet.length} 个</summary>
+        <summary>还没有成绩的 {quiet.length} 个{quiet.some(r=>r.path?.mode==='restricted') ? '（含先不公布的）' : ''}</summary>
         <div>{quiet.map(card)}</div>
       </details>}
     </> :

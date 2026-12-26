@@ -1,6 +1,6 @@
 /* 美股数据中心每日快照面板（内部交易、评级变动、热门股）；表格与卡片化沿用 us-data-center.css 的 .usdc-table */
 .usdc-daily-symbol { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.usdc-daily-lib, .usdc-daily-tag { display: inline-flex; align-items: center; min-height: 20px; padding: 0 6px; border-radius: 10px; font-size: .66rem; font-weight: 600; line-height: 1; white-space: nowrap; }
+.usdc-daily-lib, .usdc-daily-tag { display: inline-flex; align-items: center; min-height: 20px; padding: 0 6px; border-radius: 10px; font-size: .75rem; font-weight: 600; line-height: 1; white-space: nowrap; }
 .usdc-daily-lib { background: var(--accent-soft); color: var(--accent-ink); }
 .usdc-daily-tag { margin-left: 6px; background: color-mix(in srgb, var(--usdc-up) 14%, var(--bg-card)); color: var(--usdc-up); }
 .usdc-daily-tag--muted { background: var(--bg-secondary); color: var(--text-secondary); }

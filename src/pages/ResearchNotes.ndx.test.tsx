@@ -50,7 +50,8 @@ describe('纳指100：单独分类', () => {
       expect(c.scenarios?.map(s => s.name)).toEqual(['悲观', '基准', '乐观'])
       expect(c.discipline?.zone && c.discipline.invalid).toBeTruthy()
       expect(c.bullBear?.verdict).toBeTruthy()
-      expect((c.segments || []).length).toBeGreaterThanOrEqual(3)
+      // Astera 只公布一块业务的收入，Strategy 只有比特币和软件两块
+      expect((c.segments || []).length, c.code).toBeGreaterThanOrEqual(({ ALAB: 1, MSTR: 2 } as Record<string, number>)[c.code] ?? 3)
       expect((c.risk || []).length).toBeGreaterThanOrEqual(3)
       // ALNY 12-25 按第三季度重看过，缺的数写在关键数字「没有查到」一行
       expect(c.pitfalls?.some(x => x.includes('[MISSING]')) || c.metrics.some(([k]) => k === '没有查到'), c.code).toBe(true)
@@ -78,29 +79,32 @@ describe('纳指100：单独分类', () => {
       const price = num((c.metrics.find(([k]) => k === '价格锚点')?.[1] ?? '').match(/US\$([0-9.]+)/)?.[1] ?? '')
       const [bear, base] = (c.scenarios || []).map(s => num(scenarioPriceText(s.price).replace('US$', '')))
       const pStar = (base + 2 * bear) / 3
-      const stated = num((c.ratioNote ?? '').match(/约 US\$([0-9.]+)/)?.[1] ?? '')
+      // 现价已经高过基准价的，盈亏比说明里不写门槛，写在「多便宜才考虑」里
+      const stated = num((c.ratioNote ?? '').match(/约 US\$([0-9.]+)/)?.[1] ?? (c.discipline?.zone ?? '').match(/^约 ([0-9.]+) 美元/)?.[1] ?? '')
       expect(Math.abs(stated - pStar), c.code).toBeLessThan(0.1)
       // 现价未达到 2:1 门槛的评级不得是优先关注/买入
-      if (price > pStar) expect(c.rating).toMatch(/^(观察|回避)/)
+      if (price > pStar) expect(c.rating).toMatch(/^(观察|回避|等待证据)/)
     }
   })
 
-  it('纳指100的QQQ持仓代理包含101只证券、100家公司，全部可解析到研究页', async () => {
+  it('纳指 100 使用调整后的 101 只证券，新入且没有研究页的公司单列', async () => {
     expect(NDX_CODES).toHaveLength(101)
     expect(new Set(NDX_CODES).size).toBe(101)
     expect(new Set(NDX_CODES.map(code => code === 'GOOG' ? 'GOOGL' : code)).size).toBe(100)
     const [us, adr] = await Promise.all([loadCompanies('us'), loadCompanies('adr')])
     const known = new Set([...us, ...adr, ...ndxCompanies].map(c => c.code))
-    expect(NDX_CODES.filter(c => !known.has(c))).toEqual([])
+    expect(NDX_CODES.filter(c => !known.has(c))).toEqual(['MDLN'])
+    expect(NDX_CODES).not.toContain('ALNY')
+    expect(NDX_CODES).toContain('GM')
   })
 
-  it('页签单独存在，列表显示101只权益证券并标明持仓代理来源', async () => {
+  it('页签列出已研究的当期成分并说明缺页', async () => {
     renderAt('/research-notes?tab=category&m=ndx')
-    await waitFor(() => expect(screen.getAllByText(/Alnylam/).length).toBeGreaterThan(0), { timeout: 8000 })
+    await waitFor(() => expect(screen.getAllByText(/Astera/).length).toBeGreaterThan(0), { timeout: 8000 })
     expect(screen.getByRole('button', { name: '纳指100' })).toBeTruthy()
-    expect(screen.getAllByText('纳指新增').length).toBe(9)
+    expect(screen.getAllByText('纳指新增').length).toBe(7)
     expect(screen.getAllByText('同属标普500').length).toBeGreaterThan(40)
-    expect(screen.getAllByRole('button', { name: /^全部 101$/ }).length).toBeGreaterThan(0)
+    expect(screen.getAllByRole('button', { name: /^全部 100$/ }).length).toBeGreaterThan(0)
     cleanup()
     // HONA 2026-06-29 已进标普500：手工研究页归 us 分组（不再另存 ndx:HONA，security-master 里只有一条 US.HONA），纳指页签按代码引用
     const us = await loadCompanies('us')
@@ -130,10 +134,10 @@ describe('纳指100：单独分类', () => {
     } finally { spy.mockRestore() }
   })
 
-  it('新增公司详情页可打开，标注纳指100，且显示三情景与免责边界', async () => {
+  it('调出公司的研究页仍可打开，保留三情景并更新归属', async () => {
     renderAt('/research-notes/ndx/ALNY')
     await waitFor(() => expect(screen.getAllByText(/多便宜才考虑/).length).toBeGreaterThan(0), { timeout: 8000 })
-    expect(screen.getAllByText(/ALNY · 纳指100/).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/ALNY · 美股/).length).toBeGreaterThan(0)
     expect(screen.queryByText('程序化研究页')).toBeNull()
     expect(screen.getAllByText(/Bear/).length).toBeGreaterThan(0)
   })

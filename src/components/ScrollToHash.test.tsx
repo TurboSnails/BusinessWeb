@@ -3,6 +3,7 @@ import { act, cleanup, fireEvent, render, waitFor } from '@testing-library/react
 import { MemoryRouter, Route, Routes, useNavigate } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import PlainFold from './PlainFold'
+import { resetScrollMemoryForTests } from './ScrollManager'
 import ScrollToHash from './ScrollToHash'
 
 afterEach(() => {
@@ -54,6 +55,25 @@ describe('ScrollToHash', () => {
       view.unmount()
     }
     Element.prototype.scrollIntoView = original
+  })
+
+  it('返回或刷新时恢复原来的位置，但收起的块仍会打开', () => {
+    sessionStorage.setItem('scroll-positions:v1', JSON.stringify({ default: { y: 900, path: '/x', t: 1 } }))
+    resetScrollMemoryForTests()
+    const jump = vi.fn()
+    const original = Element.prototype.scrollIntoView
+    Element.prototype.scrollIntoView = jump
+    render(
+      <MemoryRouter initialEntries={[{ pathname: '/x', hash: '#a', key: 'default' }]}>
+        <PlainFold id="a" title="甲" plain="一句话。"><p>内容</p></PlainFold>
+        <ScrollToHash />
+      </MemoryRouter>,
+    )
+    expect(document.querySelector<HTMLDetailsElement>('#a > details')!.open).toBe(true)
+    expect(jump).not.toHaveBeenCalled()
+    Element.prototype.scrollIntoView = original
+    sessionStorage.clear()
+    resetScrollMemoryForTests()
   })
 
   it('点同一页的 #锚点 每次都先打开那一块，不只第一次；网址没变也管用', () => {

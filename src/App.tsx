@@ -15,10 +15,29 @@ import NotFound from './pages/NotFound'
 import StaticPageRedirect from './components/StaticPageRedirect'
 import LegacyRedirect from './components/LegacyRedirect'
 import { TRAIN_REVIEW_PATH } from './data/notesLinks'
-import Home from './pages/Home'
+import { preloadHomeArtwork } from './utils/homeArtwork'
+import { loadDataJson } from './utils/dataJson'
+import { resolveInvestTarget } from './data/siteMap'
+
+const Home = lazy(() => {
+  preloadHomeArtwork()
+  return import('./pages/Home')
+})
+
+// 与路由 JS 同时开始，页面的正式校验、重试与共享缓存仍由原读取器负责。
+function preloadDecisionRules() {
+  for (const name of ['combined-strategy.json', 'macro-posture-daily.json', 'macro-posture.json']) {
+    void loadDataJson(name, { priority: 'high', timeoutMs: name === 'macro-posture-daily.json' ? 20000 : 15000 }).catch(() => {})
+  }
+}
 
 // 重页面按路由拆包：首屏只下载首页和几个小页面，其余进入时再加载
-const InvestHub = lazy(() => import('./pages/InvestHub'))
+const InvestHub = lazy(() => {
+  const query = new URLSearchParams(window.location.search)
+  const anchor = window.location.hash.replace(/^#invest-/, '')
+  if (!query.get('q')?.trim() && resolveInvestTarget(query.get('section'), anchor === 'annex-title' ? 'verify' : anchor).desk.id === 'plan') preloadDecisionRules()
+  return import('./pages/InvestHub')
+})
 const AiStudio = lazy(() => import('./pages/AiStudio'))
 const LifeLab = lazy(() => import('./pages/LifeLab'))
 const About = lazy(() => import('./pages/About'))
@@ -84,7 +103,12 @@ const MidTermTheme = lazy(() => import('./pages/MidTermTheme'))
 const ShortTermTheme = lazy(() => import('./pages/ShortTermTheme'))
 const Dcf = lazy(() => import('./pages/Dcf'))
 const Candidates = lazy(() => import('./pages/Candidates'))
-const Radar = lazy(() => import('./pages/Radar'))
+const Radar = lazy(() => {
+  for (const file of ['dcf-prefill.json', 'lynch.json', 'company-refs.json', 'market-cycle-report.json']) {
+    void loadDataJson(file).catch(() => {})
+  }
+  return import('./pages/Radar')
+})
 const Earnings = lazy(() => import('./pages/Earnings'))
 const EtfTimingLab = lazy(() => import('./pages/EtfTimingLab'))
 const PortfolioRebalanceLab = lazy(() => import('./pages/PortfolioRebalanceLab'))
@@ -120,7 +144,10 @@ const StartHere = lazy(() => import('./pages/StartHere'))
 const MyPlan = lazy(() => import('./pages/MyPlan'))
 const InvestmentReturns = lazy(() => import('./pages/InvestmentReturns'))
 const StrategyHealth = lazy(() => import('./pages/StrategyHealth'))
-const DailyDecision = lazy(() => import('./pages/DailyDecision'))
+const DailyDecision = lazy(() => {
+  preloadDecisionRules()
+  return import('./pages/DailyDecision')
+})
 const PortfolioRisk = lazy(() => import('./pages/PortfolioRisk'))
 const DecisionQuality = lazy(() => import('./pages/DecisionQuality'))
 const InvestmentDashboard = lazy(() => import('./pages/InvestmentDashboard'))

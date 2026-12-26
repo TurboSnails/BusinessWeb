@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { afterEach, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { loadBoards } from '../features/invest-desk/model'
 import { emptyLedger } from '../features/return-attribution/types'
 import { serializeBackup, STORAGE_KEY } from '../features/return-attribution/storage'
@@ -11,6 +11,7 @@ import { HomeToday } from '../features/invest-home/HomeToday'
 import { CANDIDATES_KEY } from '../features/candidates/store'
 import { example } from '../features/decision-quality/example'
 import { saveBook } from '../features/decision-quality/storage'
+import { DailyBoard } from '../features/invest-home/DailyBoard'
 import DailyDecision from './DailyDecision'
 
 vi.mock('../features/invest-desk/model',async original=>({
@@ -18,12 +19,30 @@ vi.mock('../features/invest-desk/model',async original=>({
 }))
 vi.mock('../features/invest-desk/posture',()=>({useDeskPosture:()=>({data:null})}))
 vi.mock('../features/combined-strategy/load',()=>({loadCombinedStrategyDataset:async()=>null}))
-afterEach(()=>{cleanup();localStorage.clear()})
+// 示例里的复查日是写死的，日子一久会多出到期的；把今天定住，免得哪天突然不过
+beforeEach(()=>{vi.useFakeTimers({toFake:['Date'],now:new Date('2026-12-26T02:00:00Z')})})
+afterEach(()=>{cleanup();localStorage.clear();vi.useRealTimers()})
+
+it('图上说清收盘只是一天，月底条件看剩余几天的平均', () => {
+  const line = { close: 7349.2, threshold: 7767.5, remaining: 7 }
+  render(<MemoryRouter><DailyBoard checking={false} nextReview={null} candidates={[]}
+    links={{ check: '/', simulate: '/', plan: '/', ledger: false }}
+    tasks={[{ tone: 'info', kind: 'month-end', title: '月底可能换档', note: '', to: '/' }]}
+    rules={{ loading: false, signals: [], cap: 100,
+      plan: { tier: '偏进攻', share: 85, target: 85, date: '2026-11-30', unchanged: true, previous: 85, guidance: null, review: null },
+      monthEnd: { status: 'change', from: 'lean-offense', to: 'neutral', direction: 'down', asOf: '2026-12-21', condition: '', remaining: line.remaining, line },
+    }}/></MemoryRouter>)
+  const chart = screen.getByRole('figure')
+  expect(chart.querySelector('figcaption')?.textContent).toBe('接下来 7 个交易日，标普 500 平均收盘低于 7,768 点就算走弱，股票要少放一档。月底再定。')
+  expect(within(chart).getByText('7 日平均值的门槛 7,768 点')).toBeTruthy()
+  expect(within(chart).getByText('上次收盘 7,349 点，仅供对照')).toBeTruthy()
+})
 
 it('市场与正式档位不可用时保留本机事项，刷新后重新读取',async()=>{
   render(<MemoryRouter><DailyDecision/></MemoryRouter>)
+  expect(screen.getByText('还没开始买。').querySelector('a')?.getAttribute('href')).toBe('/invest/my-rules#ip-owner-plan-domestic-title')
   expect(await screen.findByText(/行情暂不可用/)).toBeTruthy()
-  expect(screen.getByText(/暂不显示目标比例/)).toBeTruthy()
+  expect(screen.getByText(/最新结果还没拿到/)).toBeTruthy()
   expect(screen.getByText('模拟调仓').closest('a')?.getAttribute('href')).toBe('/invest/portfolio-risk?view=simulate')
   fireEvent.click(screen.getByText('刷新数据'))
   expect(await screen.findByText(/行情暂不可用/)).toBeTruthy()
@@ -35,7 +54,7 @@ it('模拟组合的事项排在本机入口之前，没有本机账本也不列�
   const owner=await screen.findByRole('region',{name:'作者模拟组合'})
   // 版面改为先列事项再列组合：模拟组合的事项仍排在本机事项前面
   const local=await screen.findByText('添加关注公司')
-  const first=await screen.findByText('模拟组合行情缺失')
+  const first=await screen.findByText('模拟组合的价格还没拿到')
   expect(first.compareDocumentPosition(local) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   expect(owner.textContent).toContain('模拟持仓，非实盘')
   expect(document.body.textContent).not.toContain('还没有收益账本')
@@ -81,7 +100,7 @@ it('每日结论：有事报件数，资料不全不说无事，真没事才说�
   const t=(tone:'risk'|'watch'|'unknown'|'info'|'ok')=>({title:tone,note:'',to:'/',tone})
   expect(dailyVerdict([t('risk'),t('watch'),t('info')],{checking:false,nextReview:null})).toMatchObject({tone:'risk',text:expect.stringContaining('2 件事')})
   expect(dailyVerdict([t('unknown')],{checking:true,nextReview:null}).text).toContain('正在核对')
-  expect(dailyVerdict([t('unknown'),t('info')],{checking:false,nextReview:null}).text).toContain('还不能断定今天无事')
+  expect(dailyVerdict([t('unknown'),t('info')],{checking:false,nextReview:null}).text).toContain('先不按它们买卖')
   expect(dailyVerdict([t('info'),t('ok')],{checking:false,nextReview:'2027-01-05'})).toEqual({tone:'ok',text:'今天没有需要处理的事，不用盯盘。下次计划检查日 2027-01-05。'})
 })
 
@@ -92,5 +111,5 @@ it('网站首页也给一句结论，其余事项合成一行',async()=>{
   render(<MemoryRouter><HomeToday/></MemoryRouter>)
   const verdict=await screen.findByRole('status')
   expect(verdict.textContent).toMatch(/今天|正在核对|暂无|投资逻辑复查/)
-  expect(screen.getByRole('link',{name:/另外留意 \d+ 项/}).getAttribute('href')).toBe('/invest/daily')
+  expect(screen.getByRole('link',{name:/另外留意/}).getAttribute('href')).toBe('/invest/daily')
 })

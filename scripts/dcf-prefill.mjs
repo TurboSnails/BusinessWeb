@@ -77,6 +77,8 @@ export async function loadUniverse() {
   for (const code of universes.hstech?.codes ?? []) add('hk', String(code).padStart(5, '0'), '恒生科技')
   for (const code of parseNdxCodes(await readFile(join(ROOT, 'src/data/ndx100.ts'), 'utf8'))) add('us', code, '纳指100')
   for (const c of parseCompanyLines(await readFile(join(ROOT, 'src/data/companyCore.ts'), 'utf8'))) add(c.market, c.code, '研究公司', c.name)
+  // 调出纳指 100 的公司仍留在公司库，继续取数，否则公司页的现金流估值会没了（2026-12 的 ALNY、CRWV）
+  for (const c of JSON.parse(await readFile(join(ROOT, 'public/data/company-index.json'), 'utf8')).items) if (c.m === 'ndx') add('us', c.c, '研究公司', c.n)
   return [...items.values()]
 }
 
@@ -729,7 +731,7 @@ export async function run({ fetchImpl = fetch, now = new Date(), timeLimitMs = N
       const gap = c?.years && stmtCcy && stmtCcy !== quoteCcy[u.market] && !conv ? `${stmtCcy}/${quoteCcy[u.market]}` : null
       if (gap) fxGaps.set(gap, [...(fxGaps.get(gap) ?? []), u.code])
       if (old) {
-        const base = gap ? carryWithFxGap(old, gap) : old
+        const base = { ...(gap ? carryWithFxGap(old, gap) : old), g: u.groups }
         items.push(q ? { ...base, px: q.price, pxDate: q.date, pxLive: undefined, pxTime: undefined, pxSrc: undefined, ...liveFields(q), ...(sharesOf(u, q, null) ? { shares: sharesOf(u, q, null) } : {}) } : base); carried++
       }
       continue

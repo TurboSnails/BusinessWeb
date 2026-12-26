@@ -126,7 +126,8 @@ export type LimitUpStock = {
   changePercent: number  // 涨幅
   limitUpTime: string    // 涨停时间 (HH:mm:ss)
   marketCap: number      // 流通市值（亿元）
-  consecutiveDays: number // 连续涨停天数
+  boards: number // 「N天M板」里的 M；数据源留空（首次涨停）时为 0
+  spanDays: number | null // 「N天M板」里的 N；没给为 null。N 等于 M 才算连着涨停
   description?: string   // 涨停原因描述
 }
 

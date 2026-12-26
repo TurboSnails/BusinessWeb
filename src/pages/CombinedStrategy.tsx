@@ -33,7 +33,6 @@ function SpecEntry(): JSX.Element {
 
 export default function CombinedStrategy(): JSX.Element {
   const { retry, ...state } = useCombinedStrategy()
-  const spec = currentSpec()
 
   return (
     <Page className="cs-page">
@@ -52,9 +51,7 @@ export default function CombinedStrategy(): JSX.Element {
       <TrioNav />
       <footer className="cs-footer" role="note">
         <p>
-          {state.status === 'ready' ? `规则版本 ${state.data.ruleVersion}` : '规则版本 fusion-v1'}
-          {' · '}
-          <Link to="/invest/strategy/spec" data-testid="cs-footer-spec">策略说明书 v{spec.version}</Link>
+          <Link to="/invest/strategy/spec" data-testid="cs-footer-spec">看完整规则（策略说明书）</Link>
         </p>
         <p>{COMBINED_STRATEGY_FOOTER}</p>
       </footer>

@@ -37,9 +37,9 @@ export default function TriggersPanel({ embedded = false }: { embedded?: boolean
           {distance.down ? (
             <div className="cs-triggers__block cs-triggers__block--down" data-testid="cs-triggers-down">
               <h3 className="cs-triggers__heading">
-                会降一档（到{tierLabel(distance.down.tier)}，仓位 {formatSharePct(tierDef(file, distance.down.tier)?.equityShare) ?? '—'}）
+                月底满足什么条件，股票比例才会降到 {formatSharePct(tierDef(file, distance.down.tier)?.equityShare) ?? '—'}？
               </h3>
-              <p>{visibleText(distance.down.text)}</p>
+              <p>{tierLabel(distance.down.tier)}档：{visibleText(distance.down.text)}</p>
               {distance.tactical ? (
                 <p className="cs-triggers__tactical" data-testid="cs-triggers-tactical">
                   <strong>本月均线</strong>：{visibleText(distance.tactical)}
@@ -51,9 +51,9 @@ export default function TriggersPanel({ embedded = false }: { embedded?: boolean
           {distance.up ? (
             <div className="cs-triggers__block cs-triggers__block--up" data-testid="cs-triggers-up">
               <h3 className="cs-triggers__heading">
-                会升一档（到{tierLabel(distance.up.tier)}，仓位 {formatSharePct(tierDef(file, distance.up.tier)?.equityShare) ?? '—'}）
+                月底满足什么条件，股票比例才会升到 {formatSharePct(tierDef(file, distance.up.tier)?.equityShare) ?? '—'}？
               </h3>
-              <p>{visibleText(distance.up.text)}</p>
+              <p>{tierLabel(distance.up.tier)}档：{visibleText(distance.up.text)}</p>
             </div>
           ) : null}
           </div>

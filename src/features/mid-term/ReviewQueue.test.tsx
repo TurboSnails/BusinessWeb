@@ -61,5 +61,5 @@ it('公司库后来重算过的，以新结论为准：不再算「价格达线�
   }, snapshot)
   openDesk('companies')
   expect(await screen.findByRole('button', { name: '价格达线 1' })).toBeTruthy()
-  expect(screen.getByText('12-22 新结论：约 424 美元才算便宜')).toBeTruthy()
+  expect(screen.getByText('12 月 22 日新结论：先不买，约 424 美元才算便宜')).toBeTruthy()
 })

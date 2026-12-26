@@ -104,7 +104,7 @@ export function heroScenario(input: HeroScenarioInput): HeroScenario {
       ratio: between ? (basePoint - price) / (price - bearPoint) : null,
       threshold: (basePoint + 2 * bearPoint) / 3,
       drop: 1 - (basePoint + 2 * bearPoint) / 3 / price,
-      ...(between ? {} : { note: price >= basePoint ? '现价已经到了正常价，往上没有空间' : '现价已经低于最坏价，要重新估' }),
+      ...(between ? {} : { note: price >= basePoint ? '现价已经到了正常价，往上没有空间' : '现价已到或低于悲观价，要重新估' }),
     },
   }
 }

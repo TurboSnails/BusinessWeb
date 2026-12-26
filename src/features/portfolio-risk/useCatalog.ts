@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { loadDataJson } from '../../utils/dataJson'
 import { extendCatalog } from './linked'
-import domestic from '../../../data-raw/portfolio-risk/domestic.json'
 import { buildCatalog } from './catalog'
 import type { Catalog } from './types'
 
@@ -14,9 +13,11 @@ export function useCatalog(enabled=true) {
     if (!enabled) return
     const controller = new AbortController()
     const options = {signal:controller.signal, fresh:attempt>0, timeoutMs:15000}
-    Promise.all(['tech-etf-compare.json','company-index.json'].map(name=>
-      loadDataJson(name,options).catch(()=>null)
-    )).then(([funds,index])=>{
+    Promise.all([
+      loadDataJson('tech-etf-compare.json',options).catch(()=>null),
+      loadDataJson('company-index.json',options).catch(()=>null),
+      import('../../../data-raw/portfolio-risk/domestic.json'),
+    ]).then(([funds,index,{default: domestic}])=>{
       if (controller.signal.aborted) return
       const usable = (body:unknown) => body && typeof body==='object' &&
         !['error','failed','unavailable'].includes(String(Reflect.get(body,'status'))) ? body : null

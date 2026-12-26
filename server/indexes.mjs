@@ -3,6 +3,8 @@
 // 指数自己的 PE 没有免费接口，所以对有成分股名单的指数（NDX、SOX），逐只拉成分股的 Forward / 滚动 PE 和市值，
 // 用市值加权的调和平均汇总成指数 PE，每次更新写入当月一个点，历史从第一次运行起逐月积累。
 // 没有成分股名单的指数，Forward PE 仍可手动录入（npm run index:fpe）。
+import cnLists from '../src/data/csi-members.json' with { type: 'json' }
+import { NDX_SNAPSHOT } from './ndxMembers.mjs'
 import { CSI300_MEMBERS, CSI500_MEMBERS, CHINEXT_MEMBERS } from './indexMembersCn.mjs'
 import { SPX_MEMBERS, SPX_ASOF, SPX_SOURCE, SPX_SECTORS } from './sp500Members.mjs'
 import { MAP_SYMBOLS, buildMaps } from './usMaps.mjs'
@@ -12,16 +14,51 @@ import { latestReadySession } from '../scripts/lib/trading-calendar.mjs'
 const TIMEOUT_MS = 12000
 const UA = { 'User-Agent': 'Mozilla/5.0' }
 
-// NDX采用2026-10-09 Invesco官方QQQ权益持仓代理，2026-10-13核验；101只证券去掉GOOG重复股类后为100家公司。不是Nasdaq官方权重导出；SOX仍取主要成分。
-export const NDX_MEMBERS = ["AAPL", "ABNB", "ADBE", "ADI", "ADP", "ADSK", "AEP", "ALAB", "ALNY", "AMAT", "AMD", "AMGN", "AMZN", "APP", "ARM", "ASML", "AVGO", "AXON", "BKNG", "BKR", "CCEP", "CDNS", "CEG", "CMCSA", "COST", "CPRT", "CRWD", "CRWV", "CSCO", "CSX", "CTAS", "DASH", "DDOG", "DXCM", "EXC", "FANG", "FAST", "FER", "FTNT", "GEHC", "GILD", "GOOGL", "HON", "HONA", "IDXX", "INTC", "INTU", "ISRG", "KDP", "KLAC", "LIN", "LITE", "LRCX", "MAR", "MCHP", "MDLZ", "MELI", "META", "MNST", "MPWR", "MRNA", "MRVL", "MSFT", "MSTR", "MU", "NBIS", "NFLX", "NVDA", "NXPI", "ODFL", "ORLY", "PANW", "PAYX", "PCAR", "PDD", "PEP", "PLTR", "PYPL", "QCOM", "REGN", "RKLB", "ROP", "ROST", "SBUX", "SHOP", "SNDK", "SNPS", "SPCX", "STX", "TER", "TMUS", "TRI", "TSLA", "TTWO", "TXN", "VRTX", "WDAY", "WDC", "WMT", "XEL"]
+// 名单按证券列全，汇总市值时再合并同一家公司的两类股票。
+export const NDX_MEMBERS = NDX_SNAPSHOT.symbols
 export const SOX_MEMBERS = ['NVDA', 'AVGO', 'AMD', 'TSM', 'ASML', 'QCOM', 'TXN', 'INTC', 'MU', 'AMAT', 'LRCX', 'KLAC', 'ADI', 'MRVL', 'NXPI', 'MCHP', 'ON', 'TER', 'MPWR', 'ARM', 'SWKS', 'QRVO', 'ENTG']
 export { SPX_MEMBERS, SPX_ASOF, SPX_SOURCE }
-// 外部参考序列：Siblis Research 免费 API，只有月末/季末快照（不到 10 个点）；口径与本站成分股汇总不同，图上单独标注
-// 没有长历史的指数：Siblis Research 免费 API，只有半年一个点（8 个月末/季末快照）。
-// 指数一致的（恒生、上证）再用每日价格估算成逐日序列
-const SIBLIS = {
-  hsi: { ticker: 'HSI', source: 'Siblis Research（免费版：8 个月末/季末快照）', estimate: true },
-  sse: { ticker: 'SSE', source: 'Siblis Research（免费版：8 个月末/季末快照）', estimate: true },
+const SIBLIS = { hsi: 'HSI', sse: 'SSE' }
+const SIBLIS_TABLE = 'https://siblisresearch.com/data/pe-ratios-by-country/'
+
+export function siblisMonthEnd(html) {
+  const date = html.match(/"temporalCoverage"\s*:\s*"[^"]+\/(\d{4}-\d{2}-\d{2})"/)?.[1]
+  const table = [...html.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/gi)].map(m => m[1])
+    .find(t => t.includes('Trailing P/E') && t.includes('Forward P/E'))
+  if (!date || !table) throw new Error('Siblis 月表缺日期或表头')
+  const month = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(date))
+  const header = table.match(/<thead>([\s\S]*?)<\/thead>/i)?.[1] ?? ''
+  const forwardMonth = header.match(/<th[^>]*class="n sep"[^>]*>([^<]*)<\/th>/)?.[1].trim()
+  if (forwardMonth !== month) throw new Error('Siblis 月表日期与预测列不符')
+  const rows = [...table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].map(m => m[1])
+  const result = {}
+  for (const [key, index] of [['hsi', 'Hang Seng Index'], ['sse', 'SSE Composite Index']]) {
+    const row = rows.find(r => r.includes(`<em>${index}</em>`))
+    const value = Number(row?.match(/<td class="n now sep">\s*<span[^>]*>([\d.]+)<\/span>/)?.[1])
+    if (!(value > 0)) throw new Error(`Siblis 月表缺 ${index} 预测值`)
+    result[key] = [date, value]
+  }
+  return result
+}
+
+export async function refreshSiblisRefs(out, previous, warnings) {
+  const keys = Object.keys(SIBLIS).filter(key => out[key] && !previous?.indexes?.[key]?.ref?.manual)
+  if (!keys.length) return
+  let monthly
+  try {
+    const res = await fetch(SIBLIS_TABLE, { signal: AbortSignal.timeout(TIMEOUT_MS) })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    monthly = siblisMonthEnd(await res.text())
+  } catch (e) { warnings.push(`Siblis 月表：${e.message}`) }
+  for (const key of keys) {
+    const points = new Map(previous?.indexes?.[key]?.ref?.points)
+    try {
+      const history = await fetchSiblis(SIBLIS[key])
+      for (const [day, value] of history) points.set(day, value)
+    } catch (e) { warnings.push(e.message) }
+    if (monthly) points.set(...monthly[key])
+    if (points.size) out[key].ref = { source: 'Siblis Research', points: [...points].sort(([a], [b]) => a.localeCompare(b)) }
+  }
 }
 async function fetchSiblis(ticker) {
   const res = await fetch(`https://siblisresearch.supabase.co/functions/v1/free-data-api/v1/${ticker}/pe-forward`, { signal: AbortSignal.timeout(TIMEOUT_MS) })
@@ -131,7 +168,7 @@ export async function fetchHistoryOfMarket(key) {
 
 /** 美股成分股 GICS 一级行业：标普 500 取公开成分表；纳指 100 里不在标普 500 的公司手工补齐（按其 GICS 分类） */
 const EXTRA_SECTORS = {
-  ALAB: 'Information Technology', ALNY: 'Health Care', ARM: 'Information Technology', ASML: 'Information Technology',
+  ANT: 'Information Technology', MDLN: 'Health Care', ALAB: 'Information Technology', ALNY: 'Health Care', ARM: 'Information Technology', ASML: 'Information Technology',
   CCEP: 'Consumer Staples', CRWV: 'Information Technology', FER: 'Industrials', MELI: 'Consumer Discretionary',
   MSTR: 'Information Technology', NBIS: 'Information Technology', PDD: 'Consumer Discretionary', RKLB: 'Industrials',
   SHOP: 'Information Technology', SPCX: 'Industrials', TRI: 'Industrials', TSM: 'Information Technology',
@@ -152,7 +189,7 @@ export const INDEXES = [
   { key: 'ndx', symbol: '^NDX', name: '纳斯达克 100', group: '美股', note: '科技与成长权重最高；本站 NDX 公司库的对应指数',
     links: [{ label: 'Finviz 估值热力图', url: 'https://finviz.com/map?t=sec_ndx&st=fpe' }] },
   { key: 'sox', symbol: '^SOX', name: '费城半导体 SOX', group: '美股', note: '半导体周期的温度计，波动是纳指的两倍以上' },
-  { key: 'spx', symbol: '^GSPC', name: '标普 500', group: '美股', note: `美股大盘基准；Forward PE 由成分代理名单汇总（asOf ${SPX_ASOF}；${SPX_SOURCE}）`,
+  { key: 'spx', symbol: '^GSPC', name: '标普 500', group: '美股', note: '美股大盘基准。市盈率按成分股汇总。',
     links: [{ label: 'Finviz 估值热力图', url: 'https://finviz.com/map?st=fpe' }] },
   { key: 'rsp', symbol: '^SPXEW', name: '标普 500 等权重 SPW', group: '美股', note: '500 家各占相同权重（彭博代码 SPW），不被大科技股拉着走；没有可用的 Forward PE 历史，只看价格位置',
     links: [{ label: '彭博 SPW 行情（含 Forward PE 图）', url: 'https://www.bloomberg.com/quote/SPW:IND' }, { label: 'Yahoo ^SPXEW', url: 'https://finance.yahoo.com/quote/%5ESPXEW' }] },
@@ -386,6 +423,29 @@ export async function fetchQuotes(symbols) {
   return out
 }
 
+const membership = {
+  spx: { asOf: SPX_ASOF, source: SPX_SOURCE },
+  ndx: { asOf: NDX_SNAPSHOT.asOf, source: NDX_SNAPSHOT.source },
+  csi300: { asOf: cnLists.asOf, source: cnLists.csi300.source },
+  csi500: { asOf: cnLists.asOf, source: cnLists.csi500.source },
+}
+
+export function aggregateMembers(key, quotes, date) {
+  const list = MEMBERS[key]
+  const priced = list.map(code => quotes.get(code)).filter(Boolean)
+  const members = dedupeShareClasses(priced).sort((a, b) => b.mcap - a.mcap)
+  const fwd = weightedPe(members, 'fwd'), ttm = weightedPe(members, 'ttm')
+  if (!fwd) return null
+  return {
+    members: members.map(m => ({ ...m, mcap: round(m.mcap / 1e9, 1), fwd: m.fwd && round(m.fwd, 1),
+      ttm: m.ttm && round(m.ttm, 1), ...memberExtra(key, m.code) })),
+    agg: { date, fwd: round(fwd.pe, 1), fwdCovered: round(fwd.covered, 3), fwdCount: fwd.count,
+      fwdLosers: fwd.losers, ttm: ttm && round(ttm.pe, 1), ttmCovered: ttm && round(ttm.covered, 3),
+      medianFwd: round(medianOf(members, 'fwd'), 1), total: list.length, got: members.length,
+      ...(membership[key] && { membership: membership[key], quoted: priced.length }) },
+  }
+}
+
 /** 拉取全部指数；某项失败时沿用 previous 里的旧数据并记入 warnings */
 export async function buildIndexSnapshot(previous = null, now = new Date()) {
   const warnings = []
@@ -410,13 +470,11 @@ export async function buildIndexSnapshot(previous = null, now = new Date()) {
     const quotes = await fetchQuotes(symbols)
     for (const key of Object.keys(MEMBERS)) {
       if (!out[key]) continue
-      const members = dedupeShareClasses(MEMBERS[key].map(c => quotes.get(c)).filter(Boolean)).sort((a, b) => b.mcap - a.mcap)
-      const fwd = weightedPe(members, 'fwd'), ttm = weightedPe(members, 'ttm')
-      if (!fwd) { warnings.push(`${out[key].name}：成分股没有拿到 Forward PE`); continue }
-      const date = new Date().toISOString().slice(0, 10)
-      out[key].members = members.map(m => ({ ...m, mcap: round(m.mcap / 1e9, 1), fwd: m.fwd && round(m.fwd, 1), ttm: m.ttm && round(m.ttm, 1), ...memberExtra(key, m.code) }))
-      out[key].agg = { date, fwd: round(fwd.pe, 1), fwdCovered: round(fwd.covered, 3), fwdCount: fwd.count, fwdLosers: fwd.losers, ttm: ttm && round(ttm.pe, 1), ttmCovered: ttm && round(ttm.covered, 3), medianFwd: round(medianOf(members, 'fwd'), 1), total: MEMBERS[key].length, got: members.length }
-      setFpe({ indexes: out }, key, round(fwd.pe, 1), date, 'members')
+      const date = now.toISOString().slice(0, 10)
+      const result = aggregateMembers(key, quotes, date)
+      if (!result) { warnings.push(`${out[key].name}：成分股没有拿到 Forward PE`); continue }
+      Object.assign(out[key], result)
+      setFpe({ indexes: out }, key, result.agg.fwd, date, 'members')
     }
   } catch (e) {
     warnings.push(`成分股 PE：${e instanceof Error ? e.message : '拉取失败'}，沿用旧数据`)
@@ -484,19 +542,16 @@ export async function buildIndexSnapshot(previous = null, now = new Date()) {
     try { out[key].ref = { source: CSINDEX_SOURCE, points: await fetchCsindexPe(code), kind: 'trailing' } }
     catch (e) { warnings.push(`${out[key].name} 参考序列：${e instanceof Error ? e.message : '拉取失败'}${previous?.indexes?.[key]?.ref ? '，沿用旧数据' : ''}`); out[key].ref = previous?.indexes?.[key]?.ref }
   }
-  for (const [key, cfg] of Object.entries(SIBLIS)) {
+  await refreshSiblisRefs(out, previous, warnings)
+  for (const key of Object.keys(SIBLIS)) {
     if (!out[key]) continue
-    // 手动导入的长历史（npm run index:ref-import）优先，不被免费 8 点快照覆盖
     if (previous?.indexes?.[key]?.ref?.manual) { out[key].ref = previous.indexes[key].ref; continue }
     try {
-      out[key].ref = { source: cfg.source, points: await fetchSiblis(cfg.ticker), ...(cfg.estimate ? {} : { proxy: true }) }
-      if (cfg.estimate) {
-        const closed = indexClosedDay(out[key].symbol, now)
-        out[key].daily = (await fetchDaily(out[key].symbol)).filter(r => r[0] <= closed)
-      }
+      const closed = indexClosedDay(out[key].symbol, now)
+      out[key].daily = (await fetchDaily(out[key].symbol)).filter(r => r[0] <= closed)
     } catch (e) {
-      warnings.push(`${out[key].name} 参考序列：${e instanceof Error ? e.message : '拉取失败'}${previous?.indexes?.[key]?.ref ? '，沿用旧数据' : ''}`)
-      out[key].ref = previous?.indexes?.[key]?.ref; out[key].daily = previous?.indexes?.[key]?.daily
+      warnings.push(`${out[key].name} 日收盘价：${e.message}`)
+      out[key].daily = previous?.indexes?.[key]?.daily
     }
   }
   // 保持 INDEXES 的顺序

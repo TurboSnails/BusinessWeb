@@ -20,16 +20,16 @@ const rec = (code: string, day: Ma, week: Ma, extra: Partial<EtfTechRecord> = {}
 })
 
 describe('trendOf：周线定方向，日线做确认', () => {
-  it('周线多头且日线不是空头 → 上升趋势', () => {
+  it('周线多头且日线不是空头 → 往上', () => {
     expect(trendOf(rec('1', '多头', '多头')).status).toBe('up')
-    expect(trendOf(rec('1', '震荡', '多头'))).toMatchObject({ status: 'up', label: '上升趋势', hint: null })
+    expect(trendOf(rec('1', '震荡', '多头'))).toMatchObject({ status: 'up', label: '往上', hint: null })
   })
-  it('周线空头且日线不是多头 → 下降趋势', () => {
+  it('周线空头且日线不是多头 → 往下', () => {
     expect(trendOf(rec('1', '空头', '空头')).status).toBe('down')
-    expect(trendOf(rec('1', '震荡', '空头'))).toMatchObject({ status: 'down', label: '下降趋势' })
+    expect(trendOf(rec('1', '震荡', '空头'))).toMatchObject({ status: 'down', label: '往下' })
   })
-  it('日线与周线方向相反或周线震荡 → 震荡，并给出短期提示', () => {
-    expect(trendOf(rec('1', '空头', '多头'))).toMatchObject({ status: 'sideways', label: '震荡', hint: '短期回调' })
+  it('日线与周线方向相反或周线震荡 → 没方向，并给出短期提示', () => {
+    expect(trendOf(rec('1', '空头', '多头'))).toMatchObject({ status: 'sideways', label: '没方向', hint: '短期回调' })
     expect(trendOf(rec('1', '多头', '空头'))).toMatchObject({ status: 'sideways', hint: '短期反弹' })
     expect(trendOf(rec('1', '多头', '震荡'))).toMatchObject({ status: 'sideways', hint: '短期转强' })
     expect(trendOf(rec('1', '空头', '震荡'))).toMatchObject({ status: 'sideways', hint: '短期转弱' })

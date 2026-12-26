@@ -59,19 +59,20 @@ const inPlan = (item: VerifiedItem): boolean => planUse(item.rank).inPlan
 /** 页面最上面的大白话结论：数字和名称都按页面数据数出来 */
 function VerifiedPlainCard(): JSX.Element {
   const names = (g: VfGroup): string => VERIFIED.filter(x => x.obj.group === g).map(x => x.label).join('、') || '没有'
-  const used = VERIFIED.filter(inPlan).map(x => `「${x.label}」`).join('、')
-  const usedUnproven = VERIFIED.filter(x => inPlan(x) && x.obj.group === 'watch').map(x => `「${x.label}」`).join('、')
+  const used = VERIFIED.filter(inPlan).map(x =>
+    `作者的方案已经在用「${x.label}」。${x.obj.group === 'watch' ? '证据还不够，所以继续记录效果。' : ''}`,
+  ).join('')
   return (
     <PlainCard
       testId="verified-summary"
       title={`${VERIFIED.length} 项通过了当初的检验，按现在的标准 ${groupCount('keep')} 项还值得看、${groupCount('watch')} 项证据不够、${groupCount('skip')} 项不建议照做`}
-      action={used ? `真正用上的只有${used}；其他的不用照着做。` : '一项都没用上，不用照着做。'}
+      action={`${used || '作者的方案还没用这些做法。'}你看这页不用操作。`}
       rows={[
         { id: 'keep', label: '还值得看', word: names('keep'), tone: 'good' },
         { id: 'watch', label: '证据不够，再等等', word: names('watch'), tone: 'mid' },
         { id: 'skip', label: '不建议照做', word: names('skip'), tone: 'bad' },
       ]}
-      note={`${usedUnproven ? `${usedUnproven}证据也还不够，但已经在你的方案里用着：一边用，一边记账，不用另外做什么。` : ''}历史成绩不代表以后，不构成买卖建议。`}
+      note="历史成绩不代表以后，不构成买卖建议。"
     />
   )
 }

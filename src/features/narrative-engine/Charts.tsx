@@ -1,5 +1,6 @@
 // 叙事引擎的小图：相对强弱迷你线、0–100 分条、担忧强度 52 周线、机会组合净值曲线
 import React from 'react'
+import { SCORE_MAX } from './model'
 import { responsiveHeight, useElementWidth } from '../../hooks/useElementWidth'
 
 /** 迷你线：无文字，viewBox 拉伸即可 */
@@ -24,7 +25,7 @@ export function Sparkline({ values, label }: { values: (number | null)[]; label:
 export function ScoreBar({ value, signed = false, label }: { value: number | null; signed?: boolean; label: string }): JSX.Element {
   const v = value ?? 0
   const x = signed ? (v >= 0 ? 50 : 50 + v / 2) : 0
-  const width = signed ? Math.abs(v) / 2 : Math.max(0, Math.min(100, v))
+  const width = signed ? Math.abs(v) / 2 : Math.max(0, Math.min(SCORE_MAX, v))
   const cls = signed ? (v >= 0 ? 'is-pos' : 'is-neg') : v >= 70 ? 'is-high' : v >= 40 ? 'is-mid' : 'is-low'
   return (
     <svg className="ne-bar" width="100%" height="8" role="img" aria-label={`${label} ${value ?? '—'}`}>
@@ -40,7 +41,7 @@ export function IntensityLine({ values, label }: { values: (number | null)[]; la
   const [ref, width] = useElementWidth<HTMLDivElement>(320)
   const h = 56
   const n = values.length - 1 || 1
-  const pts = values.map((v, k) => (v === null ? null : [(k / n) * width, h - (v / 100) * (h - 6) - 3] as const))
+  const pts = values.map((v, k) => (v === null ? null : [(k / n) * width, h - (v / SCORE_MAX) * (h - 6) - 3] as const))
   let d = ''
   pts.forEach((p, k) => { if (p) d += `${d && pts[k - 1] ? 'L' : 'M'}${p[0].toFixed(1)},${p[1].toFixed(1)} ` })
   if (!d) return null

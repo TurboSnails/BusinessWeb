@@ -1,4 +1,5 @@
 // 投资首页首屏：左边今天最重要的一件事，右边作者模拟持仓；其余事项折叠在下面一行。取舍全部来自 dailyHero。
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronRight, ClipboardCheck } from 'lucide-react'
 import { OWNER_LINES } from '../investment-plan/ownerPortfolio'
@@ -8,8 +9,10 @@ import { riskUrl } from '../portfolio-risk/healthModel'
 import { useDailyTasks } from './DailyTasks'
 import { dailyHero, TASK_LABEL, type DailyHero, type Task } from './dailyHero'
 import type { OwnerBook } from './ownerModel'
+import { NextDates } from './NextDates'
 import { useDailyOwner } from './useDailyOwner'
 import { hold } from '../../utils/hold'
+import { glueNumbers } from '../../utils/plainWrap'
 import { useLocalDay } from './useLocalDay'
 
 const DOT: Record<Task['tone'], string> = {
@@ -27,7 +30,7 @@ function Change({ label, profit }: { label: string; profit: Profit | null }) {
 export function HoldingsSummary({ book, value }: { book: OwnerBook; value: number | null }) {
   const ready = book.status === 'ready'
   const [whole, cents] = value === null ? [] : usd(value, 2).split('.')
-  return <section className={book.status === 'loading' ? 'hh-book hold-height' : 'hh-book'} style={hold(179, 206)} aria-label="作者模拟持仓概况">
+  return <section className="hh-book hold-height" style={hold(179, 206)} aria-label="作者模拟持仓概况">
     <p className="rf-sub">{`作者模拟持仓，非实盘${ready ? ' · ' + book.label : ''}`}</p>
     {!ready || value === null
       ? <p role="status" className="hh-gap">{book.status === 'loading' ? '正在读取行情…'
@@ -39,22 +42,22 @@ export function HoldingsSummary({ book, value }: { book: OwnerBook; value: numbe
       <div className="rf-metric"><dt className="rf-sub">持有</dt><dd><b>{OWNER_LINES.length} 只</b></dd></div>
     </dl>
     {ready && !!book.days && book.days < 250 && <p className="rf-sub">只记了 {book.days} 个交易日，看不出好坏。</p>}
-    <Link className="rf-link" to="/invest/my-plan">查看持仓<ChevronRight size={15} aria-hidden="true"/></Link>
+    <Link className="rf-link" to="/invest/my-plan">作者的模拟持仓<ChevronRight size={15} aria-hidden="true"/></Link>
   </section>
 }
 
 export function TodayFocus({ hero }: { hero: DailyHero }) {
-  // 今天不用动：依据收起来，只留结论；有事、核对中或资料不全时照常摊开
+  // 核对期间只显示进度。今天不用动时收起依据，有事或资料不全时摊开。
   const quiet = hero.state === 'wait' || hero.state === 'clear'
-  const basis = <>
+  const basis = hero.state !== 'checking' && <>
     {hero.why.map(text => <p key={text} className="rf-sub">{text}</p>)}
     {hero.official && <p className="rf-sub hh-official">{hero.official}</p>}
     {hero.notes.length > 0 && <p className="rf-sub">{hero.notes.join('')}</p>}
   </>
-  return <section className={hero.state === 'checking' ? 'hh-today hold-height' : 'hh-today'} style={hold(230, 206)} data-state={hero.state} aria-label="今天最重要的事">
+  return <section className="hh-today" data-state={hero.state} aria-label="今天最重要的事">
     <div role="status">
       {hero.lead && <p className="rf-tag">{hero.lead}</p>}
-      <h2 className="rf-hero__title">{hero.title}</h2>
+      <h2 className="rf-hero__title">{glueNumbers(hero.title)}</h2>
     </div>
     {hero.body.map(text => <p key={text} className="rf-hero__text">{here(text)}</p>)}
     {quiet && hero.official ? <details className="rf-why"><summary>为什么这么说</summary>{basis}</details> : basis}
@@ -65,9 +68,12 @@ export function TodayFocus({ hero }: { hero: DailyHero }) {
   </section>
 }
 
-function Today({ day }: { day: string }) {
-  const { owner, book, value } = useDailyOwner(day, { lazyMarkets: true })
-  const { tasks, checking, nextReview, primary, result, retry } = useDailyTasks(false, owner)
+function Today({ day, onDecisionReady }: { day: string; onDecisionReady?: () => void }) {
+  const { owner, dates, book, value, rulesReady } = useDailyOwner(day, { lazyMarkets: true })
+  const { tasks, checking, nextReview, primary, result, retry } = useDailyTasks(true, owner)
+  useEffect(() => {
+    if (rulesReady && !checking) onDecisionReady?.()
+  }, [rulesReady, checking, onDecisionReady])
   const hero = dailyHero({ tasks, checking, nextReview, rules: owner.rules })
   const { rest } = hero
   return <>
@@ -75,11 +81,12 @@ function Today({ day }: { day: string }) {
       <TodayFocus hero={hero}/>
       <HoldingsSummary book={book} value={value}/>
     </div></div>
+    <NextDates dates={dates} starting={hero.starting}/>
     <details className="rf-panel rf-fold hh-rest">
       <summary>
         <span className="rf-mono"><ClipboardCheck className="rf-icon" aria-hidden="true"/></span>
-        <span><strong>另外留意{rest.length ? ` ${rest.length} 项` : ''}</strong>
-          <small className="rf-sub">{rest.length ? rest.map(t => t.title).join('；') : '没有其他事项'}</small></span>
+        <span><strong>另外留意</strong>
+          <small className="rf-sub">{rest.length ? rest.map(t => t.title).join('；') : checking ? '正在核对今天的事项…' : '没有其他事项'}</small></span>
         <ChevronRight className="rf-chevron" size={16} aria-hidden="true"/>
       </summary>
       {rest.length > 0 && <ul>{rest.map(task => <li key={task.title}><Link className="rf-row hh-item" to={task.to}>
@@ -90,14 +97,14 @@ function Today({ day }: { day: string }) {
       <p className="rf-row hh-links">
         <Link className="rf-link" to={riskUrl(primary, 'check')}>组合智能体检</Link>
         <Link className="rf-link" to={riskUrl(primary, 'simulate')}>模拟调仓</Link>
-        <Link className="rf-link" to="/invest/daily">查看市场与策略</Link>
+        <Link className="rf-link" to="/invest/daily">完整清单看每日决策</Link>
         {result?.problem && <button type="button" className="rf-link" onClick={retry}>重试穿透数据</button>}
       </p>
     </details>
   </>
 }
 
-export function HomeHero() {
+export function HomeHero({ onDecisionReady }: { onDecisionReady?: () => void }) {
   const day = useLocalDay()
-  return <Today key={day} day={day}/>
+  return <Today key={day} day={day} onDecisionReady={onDecisionReady}/>
 }

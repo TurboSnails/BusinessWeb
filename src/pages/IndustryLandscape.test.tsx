@@ -297,6 +297,6 @@ describe('产业格局', () => {
 describe('产业格局开头一句', () => {
   it('说明这页干什么、别照着买', () => {
     renderPage()
-    expect(screen.getByTestId('industry-plain').textContent).toContain('别照着买：产业增长不等于公司盈利或股价回报')
+    expect(screen.getByTestId('industry-plain').textContent).toContain('想了解哪个行业，就选它查公司。今天不用照着买卖。')
   })
 })

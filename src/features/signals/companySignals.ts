@@ -89,7 +89,7 @@ function scenarioSignal(input: SignalInput): Signal {
 function dcfSignal(dcf: DcfSummary | undefined): Signal {
   const source = dcf?.source === 'mine' ? '本人 DCF' : '自动 DCF'
   if (!dcf || dcf.price == null || dcf.mos == null || !Number.isFinite(dcf.mos)) {
-    const why = dcf?.status === 'financial' ? '银行保险不这么算' : dcf?.status === 'negativeFcf' ? '还在往外花钱，算不了' : dcf?.status === 'outlier' ? '算出来离谱，不用' : '没有数'
+    const why = dcf?.status === 'financial' ? '这种算法不适合它' : dcf?.status === 'negativeFcf' ? '还在往外花钱，算不了' : dcf?.status === 'outlier' ? '算出来离谱，不用' : '没有数'
     const model = dcf?.status === 'financial' && dcf.model ? `改用 PB-ROE：合理价 ${dcf.currency ?? ''} ${dcf.model.fair.toFixed(2)}（不计入 DCF 判断）`.replace(/\s+/g, ' ') : null
     return { id: 'dcf', label: SIGNAL_NAMES.dcf, verdict: why, detail: model ?? '想自己算，点页首「DCF 估值」', direction: null }
   }
@@ -154,7 +154,7 @@ export function companySignals(input: SignalInput): SignalSummary {
   if (usable.length < 2) notes.push(`能用的太少：${usable.length ? `只有「${usable[0]}」这一项算数` : '没有一项算数'}，比不出什么。`)
   else if (conflicts.length) return { signals, conflicts, notes }
   else if (!leaning.length) notes.push('几种算法都说一般，不算便宜也不算贵。')
-  else if (leaning.length === 1) notes.push(`只有「${leaning[0]}」${positive.length ? '看着不错' : '说要小心'}，其余都说一般，没有互相打架。`)
+  else if (leaning.length === 1) notes.push(`只有「${leaning[0]}」${positive.length ? '看着不错' : '说要小心'}，其余${usable.length < signals.length ? '算数的' : ''}都说一般，没有互相打架。`)
   else notes.push(positive.length ? '说得上好坏的几项都看着不错，没有互相打架；买之前还是要看数据新不新。' : '说得上好坏的几项都说要小心，没有互相打架。')
   return { signals, conflicts, notes }
 }

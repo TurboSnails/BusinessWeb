@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCombinedStrategy } from '../../combined-strategy/load'
-import { awaitingOfficial, beijingToday, officialFreshness } from '../../combined-strategy/freshness'
+import { awaitingOfficial, confirmedOfficialMonth } from '../../combined-strategy/freshness'
 import { resolveExecutable, tierLabel as officialLabel } from '../../combined-strategy/labels'
 import {
   CONFIDENCE_LABEL,
@@ -33,7 +33,7 @@ function tierLabel(tiers: CompositeFile['tiers'], id: TierId | null | undefined)
 function activeOfficial(strategy: ReturnType<typeof useCombinedStrategy>) {
   if (strategy.status !== 'ready' || strategy.freshness?.stale || strategy.freshness?.partial) return null
   const { official } = strategy.data.current
-  if (!official?.tier || !official.month || officialFreshness(official.month, beijingToday()).stale) return null
+  if (!official?.tier || !confirmedOfficialMonth(official, nyClock(new Date()).date)) return null
   return official
 }
 
@@ -270,7 +270,7 @@ export default function ConclusionCard({ data }: { data: CompositeFile }): JSX.E
   const holdShare = executable && executable.kind !== 'fallback' ? executable.holdShare : null
   const plain = plainPosture(holdShare == null ? null : Math.round(capInput.cap * holdShare), executable?.kind === 'adjust',
     official ? monthEndOutlook(data, official.tier) : null, capInput.cap,
-    strategy.status === 'ready' ? awaitingOfficial(strategy.data.current.official, nyClock(new Date()).date, beijingToday())?.ready : null)
+    strategy.status === 'ready' ? awaitingOfficial(strategy.data.current.official)?.ready : null)
   const implied = current.final.equityShare == null || !share ? null : Math.round(capInput.cap * current.final.equityShare)
 
   return (
@@ -283,7 +283,7 @@ export default function ConclusionCard({ data }: { data: CompositeFile }): JSX.E
         <OfficialPosition official={official} strategy={strategy} cap={capInput.cap} />
         <article className="mp-position mp-position--estimate" data-tier={tier ?? 'none'}>
           <div className="mp-position__head">
-            <strong>月中预估</strong>
+            <strong>按今天已有数据算</strong>
             <span>仅供观察</span>
           </div>
           <div className="mp-position__value" aria-live="polite">
@@ -300,6 +300,7 @@ export default function ConclusionCard({ data }: { data: CompositeFile }): JSX.E
           <p data-testid="mp-estimate-note">
             {share && <span data-testid="mp-share">上限的 {share} · </span>}正式定档在月末
           </p>
+          <p data-testid="mp-estimate-trend-note">这个数没算月底均线那一条。</p>
           {tierMeta?.actions?.length ? (
             <details className="mp-expand" data-testid="mp-tier-actions">
               <summary>这一档怎么配</summary>

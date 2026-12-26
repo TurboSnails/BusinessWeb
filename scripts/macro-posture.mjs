@@ -219,6 +219,16 @@ export async function collectCore(asOf, fetcher, {
     const dividend = lastShillerDividendMonth(csv)
     onSnapshot(`${SNAPSHOT_DISCLOSURE}快照价格到 ${lastCsv}${filled}；股息到 ${dividend}，之后沿用该值（最多 ${DIVIDEND_CARRY_MONTHS} 个月）。`)
   }
+  // 月表返回成功也可能晚一期。只有上月每个交易日的收盘都已到齐，才按现有日均价口径补这一个月。
+  const lastPriceMonth = out.price.at(-1)?.[0].slice(0, 7)
+  if (lastPriceMonth === monthEnd(completeThrough, -1).slice(0, 7)) {
+    const closes = [...readDailyRows(dailyDirectory), ...(out.SP500 ?? []), ...extraCloses]
+    const [average] = monthlyAveragesFromDaily(closes, lastPriceMonth, completeThrough, 0)
+    if (average) {
+      out.price.push([average[0] + '-01', average[1]])
+      warn(`标普月表尚未更新，${average[0]} 月均价按全月日收盘计算。`)
+    }
+  }
   const corrected = applyPriceCorrections(out.price, out.yield)
   return { ...out, price: corrected.price, yield: corrected.yield }
 }
@@ -268,9 +278,9 @@ export function mergeSpxCloses(fred, market, through, warn) {
   }
 }
 
-async function readPreviousBacktest(output) {
+async function readPreviousFile(output) {
   try {
-    return JSON.parse(await readFile(output, 'utf8'))?.backtest
+    return JSON.parse(await readFile(output, 'utf8'))
   } catch (error) {
     if (error.code !== 'ENOENT') throw error
     return undefined
@@ -317,15 +327,13 @@ export async function refreshMacroPostureWithStats({
   const spx = mergeSpxCloses(raw.SP500, local[MARKET_SLICES], marketDate, warn)
   const observations = { ...raw, SP500: spx.rows }
   const panel = makePanel(observations)
-  const currentPanel = makePanel({ ...observations, price: currentPrice ?? raw.price }, { mode: 'current' })
-  const previous = await readPreviousBacktest(output)
-  const previousRecessionMarks = raw.USREC.length ? undefined : previousRecessions(previous)
-  const { outer, failedSources } = buildOuter(local, currentPanel, today, spx.url)
+  const previousFile = await readPreviousFile(output)
+  const previous = previousFile?.backtest
+  const priorPce = previousFile?.current?.pillars.flatMap(p => p.components).find(c => c.id === 'corePce')
   const loaded = await loadVintages(backtestMonthEnds(today), {
     fetcher, directory: vintageDirectory, now, includeHours: true,
   }).catch(error => {
     warn(error.message)
-    failedSources.push(VINTAGE_SOURCE)
     return { vintages: undefined, requests: 0, incomplete: [] }
   })
   const { requests, incomplete = [] } = loaded
@@ -334,6 +342,20 @@ export async function refreshMacroPostureWithStats({
     Object.values(cache).some(entry => entry && entry.fallback !== 'revised' &&
       (Array.isArray(entry) || entry.rows)))
     ? loaded.vintages : undefined
+  const historyLoaded = vintages && loadHistory && historyDirectory
+    ? await loadVintageHistory({ directory: historyDirectory, seed: vintages, fetcher, now }).catch(error => {
+      warn(`历史版本库更新失败：${error.message}`)
+      return undefined
+    })
+    : undefined
+  if (historyLoaded?.incomplete?.length) warn(`历史版本库未完整更新：${historyLoaded.incomplete.map(row => row.id).join('、')}`)
+  const pceVintages = historyLoaded?.history?.PCEPILFE ?? (historyDirectory ? await readFile(resolve(historyDirectory, 'PCEPILFE.json'), 'utf8')
+    .then(JSON.parse).catch(() => ({})) : {})
+  const currentPanel = makePanel({ ...observations, price: currentPrice ?? raw.price }, {
+    mode: 'current', collectedOn: today, pceVintages, priorPce,
+  })
+  const previousRecessionMarks = raw.USREC.length ? undefined : previousRecessions(previous)
+  const { outer, failedSources } = buildOuter(local, currentPanel, today, spx.url)
   if ((!vintages || incomplete.length) && !failedSources.includes(VINTAGE_SOURCE)) {
     failedSources.push(VINTAGE_SOURCE)
   }
@@ -347,7 +369,7 @@ export async function refreshMacroPostureWithStats({
   const incompleteLine = vintages ? incompleteVintagesDisclosure(incomplete) : null
   if (incompleteLine) backtest.disclosures.push(incompleteLine)
   if (snapshotNote) backtest.disclosures.push(snapshotNote)
-  for (const [id, name] of Object.entries(OPTIONAL_FRED)) if (!raw[id].length) failedSources.push(name)
+  for (const [id, name] of Object.entries(OPTIONAL_FRED)) if (!observations[id].length) failedSources.push(name)
   // 月末正式定档只在实时版本与宏观序列都完整时冻结进前推记录；否则留到下次运行。
   const tierInputsComplete = vintages && !incomplete.length &&
     !failedSources.includes(VINTAGE_SOURCE) && !failedSources.includes(OPTIONAL_FRED.SP500)
@@ -360,7 +382,10 @@ export async function refreshMacroPostureWithStats({
     failedSources.push(`标普 ${closeDay} 月末收盘`)
   }
   const asOf = [...FRED_IDS.filter(id => id !== 'USREC'), 'price']
-    .map(id => valueAt(currentPanel[id], today)?.availableOn)
+    .map(id => {
+      const point = valueAt(currentPanel[id], today)
+      return id === 'PCEPILFE' ? point?.releasedOn ?? point?.observedOn : point?.availableOn
+    })
     .concat(outer.map(item => item.observedOn)).filter(Boolean).sort().at(-1) ?? today
   const currentFrame = panelAt(currentPanel, today, marketDate, spx.source)
   const current = buildCurrent(asOf, currentFrame, historical, outer)
@@ -375,13 +400,6 @@ export async function refreshMacroPostureWithStats({
   // 统一外壳（inline）：外壳字段与原字段并列；数据日取 current.asOf，有来源失败时记 partial。
   // 载荷用按小数位取整后的 serialized；除生成时间外内容没变就不动文件
   writeDatasetFile(output, serialized)
-  const historyLoaded = vintages && loadHistory && historyDirectory
-    ? await loadVintageHistory({ directory: historyDirectory, seed: vintages, fetcher, now }).catch(error => {
-      warn(`历史版本库更新失败：${error.message}`)
-      return undefined
-    })
-    : undefined
-  if (historyLoaded?.incomplete?.length) warn(`历史版本库未完整更新：${historyLoaded.incomplete.map(row => row.id).join('、')}`)
   // 每日档位单独成文件；失败只告警，不影响上面已写好的主数据。
   const daily = await refreshDaily({
     recent: spx.rows, panel, currentFrame, timeline: backtest.timeline, history: historyLoaded?.history,

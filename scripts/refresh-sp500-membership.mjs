@@ -8,6 +8,10 @@ import { datasetPayload } from './lib/dataset-envelope.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import { fileURLToPath } from 'node:url'
 
+// 手工对照指数公司的公告后才更新这个日期。抓取公开 CSV 不会延后复核提醒。
+const SPX_REVIEWED = '2026-12-24'
+const REVIEW_SOURCE = 'https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20261204-1485929/1485929_shuffle546-december2026.pdf'
+
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const TODAY = process.env.SP500_ASOF || new Date().toISOString().slice(0, 10)
 const CONSTITUENTS_CSV = 'https://raw.githubusercontent.com/datasets/s-and-p-500-companies/master/data/constituents.csv'
@@ -26,16 +30,17 @@ const membersModuleOut = join(ROOT, 'server/sp500Members.mjs')
 const snapshotOut = join(ROOT, `public/data/sp500-review-snapshot-${TODAY}.json`)
 
 async function fetchText(url) {
-  const res = await fetch(url, { headers: { 'user-agent': 'BusinessWeb/sp500-refresh' }, signal: AbortSignal.timeout(30000) })
+  const res = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(30000) })
   if (!res.ok) throw new Error(`HTTP ${res.status} ${url}`)
   return res.text()
 }
 
-function parseCsv(text) {
+export function parseCsv(text) {
   const lines = text.trim().split(/\r?\n/)
   const header = lines.shift().split(',')
   const symIdx = header.findIndex(h => /^symbol$/i.test(h.trim()))
   const nameIdx = header.findIndex(h => /^security$/i.test(h.trim()))
+  const cikIdx = header.findIndex(h => /^CIK$/i.test(h.trim()))
   const sectorIdx = header.findIndex(h => /gics sector/i.test(h.trim()))
   if (symIdx < 0) throw new Error('constituents.csv 缺少 Symbol 列')
   const rows = []
@@ -54,6 +59,7 @@ function parseCsv(text) {
     if (!symbol || !/^[A-Z][A-Z0-9.-]*$/.test(symbol)) continue
     rows.push({
       symbol,
+      issuer: cols[cikIdx]?.trim() || symbol,
       name: nameIdx >= 0 ? cols[nameIdx]?.trim() : undefined,
       sector: sectorIdx >= 0 ? cols[sectorIdx]?.trim() : undefined,
     })
@@ -151,7 +157,8 @@ async function main() {
     source: CONSTITUENTS_SOURCE,
     sourceUrl: CONSTITUENTS_CSV,
     securityCount: rows.length,
-    companyCount: rows.length,
+    companyCount: new Set(rows.map(r => r.issuer)).size,
+    officialReview: { date: SPX_REVIEWED, source: REVIEW_SOURCE },
     reason: '公开维护的维基衍生成分表，用作标普500研究代理名单；不是 S&P Dow Jones Indices 官方权重导出。',
     symbols: rows.map(r => r.symbol).sort(),
     rows,
@@ -168,13 +175,16 @@ async function main() {
     sourceNote: membersDoc.source,
     evidence: `research/sp500-membership-${TODAY}/sp500-constituents-${TODAY}.json`,
     securityCount: membersDoc.securityCount,
+    companyCount: membersDoc.companyCount,
+    officialReview: membersDoc.officialReview,
     symbols: membersDoc.symbols,
   })
 
   const symbolsLiteral = membersDoc.symbols.map(s => JSON.stringify(s)).join(', ')
   await writeFile(membersModuleOut, `// 由 scripts/refresh-sp500-membership.mjs 生成；勿手改。asOf=${TODAY}
+export const SPX_REVIEWED = ${JSON.stringify(SPX_REVIEWED)}
 export const SPX_ASOF = ${JSON.stringify(TODAY)}
-export const SPX_SOURCE = ${JSON.stringify(membersDoc.source)}
+export const SPX_SOURCE = ${JSON.stringify(TODAY === SPX_REVIEWED ? REVIEW_SOURCE : membersDoc.sourceUrl)}
 export const SPX_MEMBERS = [${symbolsLiteral}]
 /** GICS 一级行业（同一公开成分表的 GICS Sector 列），给估值热力图分组 */
 export const SPX_SECTORS = ${JSON.stringify(Object.fromEntries(rows.filter(r => r.sector).map(r => [r.symbol, r.sector]).sort((a, b) => a[0].localeCompare(b[0]))))}
@@ -226,4 +236,4 @@ export const SPX_SECTORS = ${JSON.stringify(Object.fromEntries(rows.filter(r => 
   }, null, 2))
 }
 
-main().catch(e => { console.error(e); process.exit(1) })
+if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch(e => { console.error(e); process.exit(1) })

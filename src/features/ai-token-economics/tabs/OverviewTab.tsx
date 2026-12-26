@@ -40,6 +40,7 @@ export default function OverviewTab({ snapshot, history, lead }: { snapshot: Sna
   const s0 = history[0], sPrev = history[history.length - 2] ?? history[0]
   const implied = impliedPriceChange(snapshot.tokenSpend, snapshot.tokenUsage)
   const sd = pointsOf('GPU 租价', 'Silicon Data H100 neocloud SDH100RT'), sd0 = sd[0], sd1 = sd[sd.length - 1]
+  const semi = latestOf('GPU 租价', 'SemiAnalysis H100 现货合约综合指数')!
   const aws = latestOf('AWS', '季度收入')!, gcp = latestOf('Google Cloud', '季度收入')!, oci = latestOf('Oracle OCI', '季度收入')!
   const cw = latestOf('CoreWeave', '季度收入')!, nb = latestOf('Nebius', '季度收入')!, ali = latestOf('阿里云', '季度收入')!
   const awsY = pointNear('AWS', '季度收入', '2025-09-30')!, gcpY = pointNear('Google Cloud', '季度收入', '2025-09-30')!
@@ -65,7 +66,7 @@ export default function OverviewTab({ snapshot, history, lead }: { snapshot: Sna
       id: 'price', q: 'Token 价格', tab: 'price', asOf: `Ramp ${snapshot.weekEnding}；GPU ${sd1.date.slice(0, 7)}`,
       a: snapshot.tokenSpend < 0 ? '单价跌得比用量涨得快，企业花费最新一期下降' : '单价在跌，花费仍在增长但慢于用量',
       evidence: <>Ramp 同口径单价 {pctSigned(implied, 1)}、估算花费 {pctSigned(snapshot.tokenSpend, 1)}（最新一期对比 4 周前）；Anthropic 称降价使三季度收入少了约 6 亿美元。</>,
-      caveat: <>单价下降包含客户换用便宜型号，花费按标价估算；成本端反而在涨：H100 租价 {sd0.date.slice(0, 7)} ${sd0.value.toFixed(2)} → ${sd1.value.toFixed(2)} 每小时。</>,
+      caveat: <>单价下降包含客户换用便宜型号，花费按标价估算；成本端反而在涨：Silicon Data 指数的 H100 每小时租价，{sd0.date.slice(0, 7)} ${sd0.value.toFixed(2)} → {sd1.date.slice(0, 7)} ${sd1.value.toFixed(2)}。</>,
     },
     {
       id: 'cloud', q: 'AI 云增速还在不在', tab: 'cloud', asOf: `${aws.period}`,
@@ -86,7 +87,7 @@ export default function OverviewTab({ snapshot, history, lead }: { snapshot: Sna
     { dim: 'OpenRouter 开发者渠道', tab: 'openrouter', now: `每周 ${(orLast.tokens / 1e12).toFixed(0)} 万亿 Token；中国开发商 ${orOrigin.china.toFixed(1)}%`, before: `一年前每周 ${(orYear.tokens / 1e12).toFixed(1)} 万亿`, dir: '高增长' },
     { dim: 'Claude vs OpenAI（企业）', tab: 'rivals', now: `Ramp 花费份额 ${(snapshot.spendShare.anthropic.now * 100).toFixed(1)}% : ${(snapshot.spendShare.openai.now * 100).toFixed(1)}%`, before: `4 周前 ${(snapshot.spendShare.anthropic.prev * 100).toFixed(1)}% : ${(snapshot.spendShare.openai.prev * 100).toFixed(1)}%`, dir: '分化' },
     { dim: 'Token 单价', tab: 'price', now: `同口径 ${pctSigned(implied, 1)}`, before: `花费 ${pctSigned(snapshot.tokenSpend, 1)}、用量 ${pctSigned(snapshot.tokenUsage, 1)}`, dir: '下降' },
-    { dim: 'GPU 租价', tab: 'price', section: 'ate-compute', now: `H100 $${sd1.value.toFixed(2)} / 小时（${sd1.date.slice(0, 7)}）`, before: `${sd0.date.slice(0, 7)} $${sd0.value.toFixed(2)}`, dir: '上涨' },
+    { dim: 'GPU 租价', tab: 'price', section: 'ate-compute', now: `H100 每小时 $${sd1.value.toFixed(2)}（Silicon Data 指数，${sd1.date.slice(0, 7)}）；$${semi.value.toFixed(2)}（SemiAnalysis 指数，${semi.date.slice(0, 7)}）`, before: `Silicon Data ${sd0.date.slice(0, 7)} $${sd0.value.toFixed(2)}`, dir: '上涨' },
     { dim: '推理平台', tab: 'middle', seg: 'inference', now: `Fireworks 年化 ${yi(fwNow.value)}美元以上（${fwNow.date.slice(0, 7)}）`, before: `${fw0.date.slice(0, 7)} 约 ${yi(fw0.value)}`, dir: '高增长' },
     { dim: '数据平台', tab: 'middle', seg: 'data', now: `Snowflake 产品收入 ${pctSigned(yoyOf(snow))}；毛利率 ${gmNow.value}%`, before: `一年前 ${pctSigned(yoyOf(snowY))}；毛利率 ${gmY.value}%`, dir: '上升' },
     { dim: 'AI 云', tab: 'cloud', now: `AWS ${pctSigned(yoyOf(aws))}、Azure +${az.value}%、Google Cloud ${pctSigned(yoyOf(gcp))}`, before: `一年前 ${pctSigned(yoyOf(awsY))}、+${azY?.value}%、${pctSigned(yoyOf(gcpY))}`, dir: '上升' },

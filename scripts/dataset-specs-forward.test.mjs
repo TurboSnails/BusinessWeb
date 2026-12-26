@@ -237,6 +237,15 @@ test('前推月度小结：每月一份按冻结快照登记，索引按月判�
   assert.equal(index.generatedAt, index.months[0].generatedAt)
 })
 
+test('转债前推：指数收盘来得比转债晚时，数据日写账算到的那天，不写转债收盘的那天', () => {
+  for (const file of ['cbond-forward/l093.json', 'cbond-bsdl-forward/l139.json']) {
+    const asOf = body => envelopeFor(file, { ...body, generatedAt: GEN }).asOf
+    const prices = [['2026-12-24', {}], ['2026-12-25', {}]]
+    assert.equal(asOf({ prices, daily: [['2026-12-23', 1, 1], ['2026-12-24', 1, 1]] }), '2026-12-24')
+    assert.equal(asOf({ prices, daily: [], rankings: [] }), '2026-12-25')
+  }
+})
+
 test('生产脚本有行情抓取失败时可以覆盖为 partial', () => {
   const env = envelopeFor('sector-rotation-shadow.json', { since: '2026-12', current: null, rows: [], generatedAt: GEN }, { status: 'partial' })
   assert.equal(env.status, 'partial')

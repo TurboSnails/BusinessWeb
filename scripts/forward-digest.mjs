@@ -163,6 +163,7 @@ export function buildDigest({ mod, loaded, now, month }) {
       if (/漏记/.test(n)) push('warn', 'missed', record, n)
     }
     for (const r of record.reviews) {
+      if (r.done) continue // 判定已经做完，不再催
       const rMonth = r.date.slice(0, 7)
       const recentlyPassed = r.date.length === 10 && r.date <= today && dayDiff(r.date, today) <= 31
       if (rMonth === ym || recentlyPassed) {

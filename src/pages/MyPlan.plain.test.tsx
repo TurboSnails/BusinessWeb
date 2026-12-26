@@ -22,7 +22,7 @@ describe('MyPlan 大白话结论', () => {
     const card = screen.getByTestId('mp-plain')
     expect(card.textContent).toMatch(/模拟组合到现在赚了 \d+\.\d\d%，比只买纳指基金（QQQ）多 \d+\.\d\d 个百分点/)
     expect(card.textContent).toContain('不用做任何事')
-    expect(document.querySelector('#ip-holdings-summary > details:not([open]) > summary')!.textContent).toContain('今天帮忙最多的是')
+    expect(document.querySelector('#ip-holdings-summary > details:not([open]) > summary')!.textContent).toContain('当天帮忙最多的是')
   })
 
   it.each([['还没有报价', ownerMarks(OWNER_ENTRY, {}, null)], ['报价读取失败', undefined]])('%s：不下结论', (_, marks) => {

@@ -2,8 +2,9 @@ import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import PlainFold from '../../components/PlainFold'
 import { TableWrap } from '../../components/ui'
+import { monthDay } from '../../utils/monthDay'
 import { FEES } from './allocation'
-import { beijingDate, beijingTime, covered, type guideState } from './model'
+import { beijingDate, beijingTime, covered, GUIDE_CLOSE, urgentName, type guideState } from './model'
 import type { Backtest, Bond, BondAlert, Forward } from './types'
 
 const weekdays = '日一二三四五六'
@@ -16,30 +17,61 @@ export function timeLabel(instant: Date) {
   return `${dateLabel(beijingDate(instant))} ${beijing.slice(11, 16)}`
 }
 
-export function TodayAction({ state, hasNotice = false }: { state: ReturnType<typeof guideState>; hasNotice?: boolean }) {
-  const { key, schedule } = state
-  const notice = hasNotice && <> 有转债发了公告，先<a href="#cg-urgent">看公告提醒</a>。</>
-  if (!schedule) return <span>交易日历待确认。先保留现有仓位，等交易日确认后再核对下期安排。{notice}</span>
-  const r = dateLabel(schedule.rankDate)
-  const e = dateLabel(schedule.execDate)
-  const messages = {
-    'before-close': `今天（${r}）是月末最后一个交易日，收盘后出新名单；${e} 15:00 前换仓。`,
-    'waiting-list': `新名单还没出来，先等。只有在 ${e} 15:00 前出了名单才换；到点还没有，这个月就不换，继续拿上期的。`,
-    'list-ready': `新名单出来了。${e} 15:00 前把仓位换好就行，不着急，先看看下面的清单。`,
-    'rebalance-today': `今天是换仓日（${e}），15:00 前做完。先卖后买，照下面的清单一只一只来。`,
-    'window-passed': `本期调仓窗口已过（${e}）。如果你还没调仓，之后再做已偏离规则，回测未覆盖。`,
-    'missed': `${r} 的记录漏记，按规则继续持有上期，本期不调仓。`,
-    'late': `${e} 15:00 已过，记录待确认。本期先不调仓，请稍后再看。`,
-    'holding': `这个月不用换仓。下次 ${r} 收盘后出名单，${e} 15:00 前换仓。`,
-    'unconfirmed': '交易日历待确认。',
-  }
-  return <span data-state={key}>{messages[key]}{notice}</span>
+const weekStart = (date: string) => {
+  const day = new Date(`${date}T00:00:00Z`)
+  return day.getTime() - ((day.getUTCDay() + 6) % 7) * 86_400_000
+}
+function dayLabel(date: string, today: string) {
+  if (date === today) return `今天（${monthDay(date)}）`
+  const next = weekStart(date) - weekStart(today) === 7 * 86_400_000
+  return `${monthDay(date)}（${next ? '下' : ''}周${weekdays[new Date(`${date}T00:00:00Z`).getUTCDay()]}）`
 }
 
-const alertNames = { redeem: '已公告强赎', maturity: '到期赎回', credit: '信用风险', delist: '退市风险' }
+/** 强赎的券还来得及转股时，说清不转会怎样；过了最后转股日不再出现 */
+function redeemWarning({ kind, lastTradeDate: trade, lastConvertDate: convert, redeemPrice }: BondAlert, now: Date, last?: { price: number | null; priceDate: string | null }) {
+  if (kind !== 'redeem' || !convert || beijingDate(now) > convert || now.getTime() >= beijingTime(convert, GUIDE_CLOSE)) return null
+  const stopped = trade && now.getTime() >= beijingTime(trade, GUIDE_CLOSE)
+  const loss = redeemPrice == null ? '不转会亏钱，先问券商。' : <>不转只能拿回每张 {number.format(redeemPrice)} 元。
+    {stopped && last?.price && last.priceDate && last.priceDate >= trade && `停止交易前是每张 ${last.price} 元（${monthDay(trade)}）。`}
+    怎么转股，问券商。没买过就不用管。</>
+  return <>{dayLabel(convert, beijingDate(now))}收盘前要转成股票。{loss}</>
+}
 
-export function urgentName(alert: BondAlert) {
-  return alert.kind ? alertNames[alert.kind] : '已公告风险'
+export function noticeSummary(alert: BondAlert, now: Date, last?: { price: number | null; priceDate: string | null }) {
+  const { lastTradeDate: trade, lastConvertDate: convert } = alert
+  const holder = `若你持有${alert.name}，`
+  if (alert.dateSource === 'rule' || !trade || !covered(trade)) {
+    return { title: holder + '先核对公告。', detail: '请向券商核对办理期限。' }
+  }
+  const tradePassed = now.getTime() >= beijingTime(trade, GUIDE_CLOSE)
+  const title = holder + (tradePassed ? '卖出期限已过。' : `最后卖出日是 ${monthDay(trade)}。`)
+  if (!convert || !covered(convert)) return { title, detail: '请向券商核对后续安排。' }
+  const convertPassed = now.getTime() >= beijingTime(convert, GUIDE_CLOSE)
+  const warning = redeemWarning(alert, now, last)
+  return {
+    title: tradePassed && convertPassed ? holder + '卖出和转股期限都已过。' : title,
+    detail: warning ?? <>最后转股日是 <span className="nowrap-unit">{monthDay(convert)}</span>。{convertPassed ? '请向券商核对后续安排。' : '请向券商核对能否转股。'}</>,
+  }
+}
+
+export function TodayAction({ state }: { state: ReturnType<typeof guideState> }) {
+  const { key, schedule } = state
+  if (!schedule) return <span>交易日历待确认。先保留现有仓位，等交易日确认后再核对下期安排。</span>
+  const r = dateLabel(schedule.rankDate)
+  const e = dateLabel(schedule.execDate)
+  const last = state.end ? `${monthDay(state.end)}收盘（${GUIDE_CLOSE}）前` : `${monthDay(schedule.execDate)} ${GUIDE_CLOSE} 前`
+  const messages = {
+    'before-close': `今天（${r}）是月末最后一个交易日，收盘后出新名单；${e} 开始换仓，最晚 ${last}换完。`,
+    'waiting-list': `新名单还没出来，先等。只有在 ${e} 15:00 前出了名单才换；到点还没有，这个月就不换，继续拿上期的。`,
+    'list-ready': `新名单出来了。${e} 开始换，最晚 ${last}换完，先看看下面的清单。`,
+    'rebalance-today': `今天（${e}）开始换仓，最晚 ${last}换完。先卖后买，照下面的清单一只一只来。`,
+    'switching': `还没换完的，最晚 ${last}换完；已经换完就不用动。`,
+    'missed': `${r} 的记录漏记，按规则继续持有上期，本期不调仓。`,
+    'late': `${e} 15:00 已过，记录待确认。本期先不调仓，请稍后再看。`,
+    'holding': `这个月不用换仓。下次 ${r} 收盘后出名单，${e} 开始换，最晚 ${last}换完。`,
+    'unconfirmed': '交易日历待确认。',
+  }
+  return <span data-state={key}>{messages[key]}</span>
 }
 
 export function RiskAlert({ code, alert, now }: { code: string; alert: BondAlert; now: Date }) {
@@ -78,6 +110,8 @@ export function RiskAlert({ code, alert, now }: { code: string; alert: BondAlert
 }
 
 export type ChecklistRow = Bond & {
+  /** 已停止交易的券：最后交易日 */
+  stoppedOn?: string
   label: string
   tone?: 'danger' | 'warning' | 'action'
   shares?: number
@@ -127,8 +161,8 @@ function ChecklistItems({ rows }: { rows: ChecklistRow[] }) {
           <li key={row.code}>
             <div className="cg-identity"><strong>{row.name}</strong><CopyCode code={row.code} /></div>
             <dl className="cg-quote">
-              <dt>{row.priceDate && row.price ? `${dateLabel(row.priceDate)}收盘参考` : '收盘参考'}</dt>
-              <dd>{row.price && row.priceDate ? `${row.price.toFixed(3)} 元/张` : '待确认'}</dd>
+              <dt>{row.stoppedOn ? `${monthDay(row.stoppedOn)}停止交易` : row.priceDate && row.price ? `${dateLabel(row.priceDate)}收盘参考` : '收盘参考'}</dt>
+              <dd>{row.price && row.priceDate && (!row.stoppedOn || row.priceDate >= row.stoppedOn) ? `${row.stoppedOn ? '最后价格 ' : ''}${row.price.toFixed(3)} 元/张` : '待确认'}</dd>
             </dl>
             <div className="cg-order">
               <span className="cg-tag" data-tone={row.tone}>{row.label}</span>
@@ -161,10 +195,10 @@ const FORWARD = '/invest/strategy-lab#lab-cbond-double-low-forward'
 
 export function ResearchNotes({ summary, backtest, chart }: { summary: Forward['summary']; backtest: Backtest | null; chart?: ReactNode }) {
   return (
-    <PlainFold id="cg-record" title="过去 9 年的成绩" plain="回测每年约 12.40%，中途最多跌过 22.53%；还在观察中。">
+    <PlainFold id="cg-record" title="过去 9 年的成绩" plain="回测每年约 12.2%，中途最多跌过 22.6%；还在观察中。">
     <div className="cg-stack">
       <p className="cg-eyebrow">这套方法靠谱吗</p>
-      <p>2018 年 1 月到 2026 年 11 月，这段回测的总收益折合每年 <strong>12.40%</strong>，各年有涨有跌；从高点到低点最多跌了 <strong>22.53%</strong>（2022 年 2 月到 2024 年 6 月）。同期中证转债指数折合每年 4.78%，最多跌 21.85%。全期最深跌幅和指数接近，部分是因为指数 2026 年自己也跌得深；只看到 2025 年底，指数最深只跌了 16.99%。2026 年 12 月从头重测，入选资格改用当时已公告的日期，每年是 12.22%；分两三天换完，实际大约 11%。</p>
+      <p>2018 年 1 月到 2026 年 11 月，这段回测的总收益折合每年 <strong>12.2%</strong>，各年有涨有跌；从高点到低点最多跌了 <strong>22.6%</strong>（在 2022 到 2024 年）。同期中证转债指数折合每年 4.78%，最多跌 21.85%。全期最深跌幅和指数接近，部分是因为指数 2026 年自己也跌得深；只看到 2025 年底，指数最深只跌了 16.99%。这两个数 2026 年 12 月更正过（原来写 12.40%、22.53%）：挑债时改为只用当时已经公告的日期。分两三天换完，实际每年大约 11%。</p>
       {chart}
       <p>研究的结论是「部分成立」：多数年份赚得比指数多，但 2020 年秋到 2021 年初那段双低一度跌了约 21%，指数跌得很少；单看回测前半段，两边各自的最大跌幅差了约 8.4 个百分点，超过了事先定的 6 个。所以从 2026 年 11 月底开始，用新行情记一本模拟账（不是真下单），预计 2029 年 12 月第一次检验，结果不确定就再记两年；漏记太多时只公布记录、不下结论。</p>
       {summary && <p>模拟账{summary.from ? `从 ${dateLabel(summary.from)}收盘算起` : ''}记到 {dateLabel(summary.through)}{summary.days ? `，已走过 ${summary.days} 个交易日` : ''}：双低 {pct(summary.strategy.total)}，中证转债 {pct(summary.hold.total)}。{(summary.months ?? 0) < 12 ? '时间还太短，说明不了什么。' : ''}</p>}
@@ -183,12 +217,12 @@ function BacktestResults({ data }: { data: Backtest }) {
   const examples = data.scenarios.filter(s => s.method === 'A' && s.fee === 'w1min1')
   return (
     <div className="cg-backtest">
-      <p>{dateLabel(data.period.from)} 至 {dateLabel(data.period.to)}。下面的「分数仓」是假设能按金额精确买、不受一手 10 张限制的理想情况：年化 {percent(data.baseline.annual)}，最大回撤 {percent(data.baseline.maxDrawdown)}；中证转债 {percent(data.index.annual)}、{percent(data.index.maxDrawdown)}。</p>
+      <p>{dateLabel(data.period.from)} 至 {dateLabel(data.period.to)}。这组对照是更正前算的。下面的「分数仓」是假设能按金额精确买、不受一手 10 张限制的理想情况：年化 {percent(data.baseline.annual)}，最大回撤 {percent(data.baseline.maxDrawdown)}；中证转债 {percent(data.index.annual)}、{percent(data.index.maxDrawdown)}。</p>
       {examples.length > 0 && <ul>{examples.map(s => (
         <li key={s.capital}>{money(s.capital * 100)} 每期拉回等权，按万 1 最低 1 元计算，年化 {percent(s.annual)}，平均现金占比 {percent(s.avgCashShare)}，比理想情况 {difference(s.gapVsBaseline)}。</li>
       ))}</ul>}
       <p>{SMALL_BUDGET_NOTE}</p>
-      <p>10 万元及以上的年化超过原来的 12.40%，主要来自更低的佣金假设。整手本身会留下现金。</p>
+      <p>10 万元及以上的年化超过这组的理想情况，主要来自更低的佣金假设。整手本身会留下现金。</p>
       <details className="cg-details">
         <summary>查看其他佣金与做法的对照</summary>
         <TableWrap label="不同资金和佣金下的整手回测">

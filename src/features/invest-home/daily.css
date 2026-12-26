@@ -40,6 +40,9 @@
 .dc-verdict[data-tone=risk] { border-left-color: #c0432f; }
 .dc-verdict[data-tone=watch] { border-left-color: var(--tone-warn-mark); }
 .dc-verdict[data-tone=ok] { border-left-color: var(--tone-good-mark); }
+/* 核对时已按成品高度占位：入口先放在底部，结果出来后不再往下跳 */
+.dc-local.hold-height { display: flex; flex-direction: column; }
+.dc-local.hold-height > .dc-verdict { margin-bottom: auto; }
 .home .dc-local { padding-block: 16px; }
 @media(max-width:767px) {
   .dc-title h2 { font-size: 16px; }

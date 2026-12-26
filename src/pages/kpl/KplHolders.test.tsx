@@ -103,6 +103,8 @@ describe('开盘啦 · 持仓两融页', () => {
     stub(holdersFixture())
     renderPage()
     const card = await screen.findByTestId('hd-verdict')
+    expect(card.textContent).toContain('只算个股（不含基金），借钱买股还没还的2.10 万亿元')
+    expect(card.textContent).toContain('1200 只股票的投资者借得比还得多。2600 只还得比借得多。')
     expect(card.textContent).toContain('融资（借钱买股票）整体在还钱，净还 240.00 亿元')
     expect(card.textContent).toContain('不是买入信号')
     expect(document.querySelector('#hd-margin details')?.hasAttribute('open')).toBe(true)

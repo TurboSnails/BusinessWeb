@@ -210,6 +210,15 @@ describe('风险预算读数 · 取数', () => {
     }) as unknown as typeof fetch
   }
 
+  it.each(['2027-01-02T12:00:00+08:00', '2027-01-04T00:01:00+08:00'])('跨年等定档时不沿用旧目标算损失 %s', async clock => {
+    const data = combinedStrategyFixture()
+    data.current.official = { month: '2026-11', tier: 'lean-offense', previousTier: 'lean-offense' }
+    render(<MemoryRouter><RiskBudgetBlock macro={macroSnap()} now={new Date(clock)} fetcher={async () => Response.json(data)} /></MemoryRouter>)
+    await waitFor(() => expect(screen.getByTestId('rb-loss').textContent).toContain('暂不换算'))
+    expect(screen.queryByTestId('rb-loss-formula')).toBeNull()
+    expect(screen.getByTestId('rb-loss').textContent?.includes('定档未生成')).toBe(clock.startsWith('2027-01-04'))
+  })
+
   it('读综合策略档位与本地上限，本机没有计划时给链接；只读、不写计划存储', async () => {
     localStorage.setItem('mp-equity-cap', '60')
     const storage = memoryStorage()

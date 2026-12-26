@@ -69,7 +69,7 @@ export default function MacroCalendar(): JSX.Element {
   const days = useMemo(() => calendar ? groupDays(calendar.items, filter, today) : [], [calendar, filter, today])
   const { near, far } = splitNear(days, today)
   const ahead = calendar ? topAhead(calendar.items, today) : []
-  const lastDay = calendar ? [calendar.window.to, ...calendar.items.map(item => item.day)].sort().at(-1)! : ''
+  const lastManual = calendar?.items.filter(item => item.manual).map(item => item.day).sort().at(-1)
   const staleHours = calendar ? Math.floor((Date.now() - Date.parse(calendar.fetchedAt)) / 3_600_000) : 0
 
   return <Page className="mc-page">
@@ -77,7 +77,7 @@ export default function MacroCalendar(): JSX.Element {
       <h1>宏观数据日历</h1>
       <p className="mc-hero__intro">主要经济体的经济数据公布，以及央行议息、统计发布会这类宏观事件。时间都是北京时间。公布值以官方发布为准，不构成投资建议。</p>
       {calendar && <div className="mc-hero__meta">
-        <span>{shortDay(calendar.window.from)}–{shortDay(lastDay)} · 每天更新两次 · 最近更新 {beijingParts(calendar.fetchedAt).dateTime} · 来源华尔街见闻</span>
+        <span>数据日程 {calendar.window.from} 至 {calendar.window.to}{lastManual && lastManual > calendar.window.to && ` · 央行日程至 ${lastManual}`} · 每天更新两次 · 最近更新 {beijingParts(calendar.fetchedAt).dateTime} · 来源华尔街见闻</span>
         <nav className="mc-hero__links" aria-label="其他事件入口">
           <Link to="/earnings">财报日历 →</Link>
           <Link to="/invest/news">财经热点 →</Link>

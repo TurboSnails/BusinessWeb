@@ -76,7 +76,7 @@ function PopularityCard({ d }: { d: Data }): JSX.Element {
   const rows: Array<PopRow | PopTopRow> = view === 'top' ? p.top : p.surge
   const shown = all ? rows : rows.slice(0, PAGE)
   return (
-    <MoodFold id="kb-rank-pop" title="人气榜" defaultOpen plain={p.top.length ? `${dayLabel(p.date)}看的人最多：${p.top.slice(0, 3).map(r => r.name ?? r.code).join('、')}。` : '这次榜单是空的。'}
+    <MoodFold id="kb-rank-pop" title="人气榜" defaultOpen plain={p.top.length ? `${dayLabel(p.date)}，股吧人气前三名：${p.top.slice(0, 3).map(r => r.name ?? r.code).join('、')}。` : '这次榜单是空的。'}
       description={<>东方财富股吧人气口径，不是开盘啦人气值 · 快照 {p.takenAt} · 对比 {p.prevDate || '上一交易日'}</>}
       actions={<Segmented items={[{ id: 'top', label: '人气前 100' }, { id: 'surge', label: '飙升榜' }]} value={view} onChange={v => { setView(v); setAll(false) }} label="人气榜视图" />}>
       {rows.length ? (
@@ -355,10 +355,10 @@ function RankPlain({ d }: { d: Data }): JSX.Element {
   const row = (id: string, label: string, word: string | null): { id: string; label: string; word: string; tone: 'mid' | 'missing' } => ({ id, label, word: word ?? '这次没取到', tone: word ? 'mid' : 'missing' })
   return (
     <PlainCard testId="kpl-plain"
-      title={p && first ? `${dayLabel(p.date)}看的人最多的是${first.name ?? first.code}${first.pct === null ? '' : `，当天${first.pct >= 0 ? '涨' : '跌'} ${Math.abs(first.pct).toFixed(2)}%`}` : '这次没有人气榜数据'}
+      title={p && first ? `${dayLabel(p.date)}，${first.name ?? first.code}在东方财富股吧人气榜排第一。${first.pct === null ? '' : first.pct === 0 ? '当天持平。' : `当天${first.pct > 0 ? '涨' : '跌'} ${Math.abs(first.pct).toFixed(2)}%。`}` : '这次没有人气榜数据'}
       action={hasSt ? '只看不买。热门不等于能买；名字带 ST 的是交易所提示有风险的股票，别碰。' : '只看不买。热门不等于能买，这些榜没有检验过能赚钱。'}
       rows={[
-        row('pop', '人气前三', p?.top.length ? p.top.slice(0, 3).map(r => r.name ?? r.code).join('、') : null),
+        row('pop', '股吧人气前三名', p?.top.length ? p.top.slice(0, 3).map(r => r.name ?? r.code).join('、') : null),
         row('gain', '5 天涨最多', gain ? `${gain.name ?? gain.code}，${pct(gain.value)}` : null),
         row('flow', '5 天钱流进最多', flow && fin(flow.net5) && flow.net5 > 0 ? `${flow.name}（行业）` : null),
         row('inst', '大机构 5 天买最多', buy ? buy.name ?? buy.code : null),

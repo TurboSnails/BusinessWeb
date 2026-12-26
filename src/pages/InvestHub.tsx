@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useNavigationType } from 'react-router-dom'
 import {
   Activity, Archive, ArrowLeftRight, Banknote, BookOpen, Bot, BriefcaseBusiness,
@@ -63,7 +63,6 @@ const entryIcons: Record<string, LucideIcon> = {
 interface HubItem extends SearchablePage { short?: string }
 
 const entryTitle = (link: HubLink) => {
-  if (link.path === '/invest/my-plan') return '作者模拟持仓'
   if (link.path === '/invest/my-rules') return '作者的策略'
   if (link.path === '/research-notes') return '公司库与个股查询'
   return link.label
@@ -146,6 +145,8 @@ export default function InvestHub(): JSX.Element {
   const navType = useNavigationType()
   const params = new URLSearchParams(search)
   const query = params.get('q') ?? ''
+  const [decisionReady, setDecisionReady] = useState(false)
+  const onDecisionReady = useCallback(() => setDecisionReady(true), [])
   const [candidates, setCandidates] = useState(readLocalCandidates)
   const mine = candidates.status === 'ok' ? candidates.items.length : 0
   useEffect(() => {
@@ -268,7 +269,7 @@ export default function InvestHub(): JSX.Element {
           {query && <button type="button" aria-label="清空搜索" onClick={() => filter('')}><X size={16} aria-hidden="true" /></button>}
         </div>
       </div>
-      {desk.id === 'plan' && !results && <HomeHero />}
+      {desk.id === 'plan' && !results && <HomeHero onDecisionReady={onDecisionReady} />}
       <nav className="rf-panel inv-rail ui-tones" aria-label="投资分类">
         {INVEST_DESKS.map(d => {
           const Icon = DESK_ICONS[d.id]
@@ -344,7 +345,7 @@ export default function InvestHub(): JSX.Element {
             </section>
           ) : <>
             {desk.id === 'plan' && <div id="invest-mandate">
-              <HomeMarket><PersonalOverview candidates={candidates} /></HomeMarket>
+              <HomeMarket enabled={decisionReady}><PersonalOverview candidates={candidates} enabled={decisionReady} /></HomeMarket>
             </div>}
             {desk.groups.map(group => {
               if (group.id === 'personal' || group.id === 'mandate') return null

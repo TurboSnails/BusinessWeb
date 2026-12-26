@@ -42,6 +42,7 @@ import { researchDateText, STALE_LABEL } from '../features/signals/reportFreshne
 import { useReportDates } from '../features/signals/useReportDates'
 import { cheapOnes, isCheap, libraryPlain } from '../features/signals/libraryPlain'
 import { NearCheapCard } from '../features/research/ReviewNotes'
+import OtherMarketHits, { matchesQuery } from './ResearchNotes.otherMarkets'
 import { byGap, useReviewedGates, type ReviewedGate } from '../features/research/reviewedGates'
 import PlainCard from '../components/PlainCard'
 import { hold } from '../utils/hold'
@@ -60,6 +61,7 @@ import ResearchNotice from '../components/research/ResearchNotice'
 import LynchMetrics from '../components/research/LynchMetrics'
 import InvestmentPageToc from '../components/InvestmentPageToc'
 import ResearchMethod from '../features/research-method/ResearchMethod'
+import { SPX_MEMBERS } from '../../server/sp500Members.mjs'
 import { NDX_CODES, NDX_ASOF } from '../data/ndx100'
 import { Callout, Page, PageDataFreshness, Stat, TableWrap } from '../components/ui'
 import '../styles/research.css'
@@ -267,11 +269,11 @@ export default function ResearchNotes(): JSX.Element {
   )
 
   const usSectors = sectorsOf(usList)
-  // 纳指页签：101只权益证券（100家公司）=引用已有研究页+9家手工研究（market为ndx）。
+  // 保留全部研究页，纳指页签按当期成分筛选。
   // HONA 已进标普500：手工研究页归 us 分组（details/ndxToSp500.ts），纳指页签按代码引用标普页，不再另存 ndx:HONA。
   const ndxByCode = new Map<string, ListCompany>()
   for (const c of [...ndxNewList, ...usList, ...adrList]) if (!ndxByCode.has(c.code)) ndxByCode.set(c.code, c)
-  // 纳指新增的 9 家排在最前（便于复核），其余按成分名单顺序
+  // 自有研究页优先，其余按成分名单顺序
   const ndxAll = NDX_CODES.map(code => ndxByCode.get(code)).filter((c): c is ListCompany => !!c)
   const ndxList = [...ndxAll.filter(c => c.market === 'ndx'), ...ndxAll.filter(c => c.market !== 'ndx')]
   const ndxLoading = usLoading || adrLoading || ndxNewLoading
@@ -302,19 +304,15 @@ export default function ResearchNotes(): JSX.Element {
   const usConstituentAdds = usList.filter(c => c.batch.startsWith('补全·标普500成分')).map(c => c.code)
   const cnScreenCount = cnList.filter(c => researchStage(c) === 'screen').length
   const cnConstituentAdds = cnList.filter(c => c.batch.startsWith('补全·沪深300成分')).map(c => `${c.name} ${c.code}`)
-  const hkOfficialAsOf = '2026-11-27' // 与 public/data/market-cycle-universes.json 恒指/恒科官方快照日一致
-  const hkNote = `港股范围 = 恒指 + 恒科当期成分（恒生官方名单 ${hkOfficialAsOf}）∪ 主要 H 股龙头补充，共 ${hkList.length} 家；其中 ${hkScreenCount} 家为程序化初筛，尚无手工研究页。研究池不是纯官方指数口径，保留已调出成分与 H 股龙头补充。既有手工研究页数据来自东方财富：PE/PB/股息率直接取其已换算值（港股报告币种常与交易币种不同，不能自行用 EPS 除股价）；增速按财年窗口计算，并附最新中期利润同比。手工页曾按股票分析专家标准核读（aktools + 2026 中期业绩）；赣锋锂业、中国铝业、中国铁建、中国交建、中国建材、信义玻璃、信义光能等部分公司证据不全处标 [MISSING]。2026 年 12 月新增深度研究的公司按披露币种测算每股盈利或收入，人民币报表按列明的汇率假设折算为港元。多数已研究公司盈亏比低于 1:1，评级以观察为主，反映价格已含较高预期而非数据缺失。`
+  const hkNote = `港股范围 = 恒指 + 恒科当期成分（恒生指数公司每日公布成分）∪ 主要 H 股龙头补充，共 ${hkList.length} 家；其中 ${hkScreenCount} 家为程序化初筛，尚无手工研究页。研究池不是纯官方指数口径，保留已调出成分与 H 股龙头补充。既有手工研究页数据来自东方财富：PE/PB/股息率直接取其已换算值（港股报告币种常与交易币种不同，不能自行用 EPS 除股价）；增速按财年窗口计算，并附最新中期利润同比。手工页曾按股票分析专家标准核读（aktools + 2026 中期业绩）；赣锋锂业、中国铝业、中国铁建、中国交建、中国建材、信义玻璃、信义光能等部分公司证据不全处标 [MISSING]。2026 年 12 月新增深度研究的公司按披露币种测算每股盈利或收入，人民币报表按列明的汇率假设折算为港元。多数已研究公司盈亏比低于 1:1，评级以观察为主，反映价格已含较高预期而非数据缺失。`
   const usCoverageNote = `本地共 ${usList.length} 条研究记录，其中 ${usScreenCount} 条成熟度为「初筛」（程序化补全或没有可用情景价）${usConstituentAdds.length ? `；按当期成分补入 ${usConstituentAdds.length} 家：${usConstituentAdds.join('、')}` : ''}。研究池每周与公开成分名单比对（datasets/s-and-p-500-companies，维基同步，非标普官方权重），缺少成分只告警；名单内保留已调出的历史对照，所以记录数不等于今日成分公司数，也不等于深研完成数。标普500官方口径为500家公司，股份类别条数另计。补入成分的研究进度按公司标注，行情更新不会重新核准经营假设。2026-10 审计时原 294 条补全记录中 238 条明确缺少 FCF、2 条带财报滞后提示。全池完成旧模型审计，不等同于逐家一手公告深研；未经本轮公告复核的记录保留上轮结论用于检索。`
   const cnCoverageNote = `沪深市场没有名为「沪深500」的官方指数。本页的范围 = 沪深300（300 家大盘股）∪ 中证500（500 家中盘股）∪ 此前整理的产业链龙头中不在这两个指数内的补充公司，当前共 ${cnList.length} 家，其中 ${cnScreenCount} 家成熟度为「初筛」${cnConstituentAdds.length ? `（按中证官方成分补入的沪深300 成分：${cnConstituentAdds.join('、')}，研究进度见各公司页面）` : ''}。2026-10 整理时范围共 837 家、已覆盖 832 家（手工研究页 26 家 + 程序化页 806 家）；未覆盖 5 家：越秀资本（000987）、国盛证券（002670）、电投水电（600292）、永安期货（600927）——财务数据口径不适用本规则；九号公司（689009）——数据接口失败。A 股页面的业务描述取自同花顺主营介绍；沪深300 成分股补写了护城河、行业判断与公司特有风险的简述（初筛占位除外），中证500 成分股只有按中证行业分类的行业简述；评级用于筛选与排序。`
   const adrNote = '美股非标普研究池（2026-10-07 复核时66家）按地区分组覆盖：海外龙头30家、中概21家、新兴市场平台13家、新上市/热门2家；板块按 GICS 一级，地区分组见「地区」筛选；名单是研究池，不是官方指数。2026-10-07已逐家核读公司或监管财务原件，更新常规交易价快照、证券单位、财报期、一次性损益、旧结论修正与风险证伪。采用单模型多视角复核，15个批次每批3–5家。汇丰与道明银行有静态BV/ROE敏感性草案，全部66家均未完成两种独立估值认证；旧买入区、赔率及未经核实的美元EPS折算不作为当前结论。每家公司可打开本轮完整报告；缺证据标[MISSING]，不把缺证直接解释成经营恶化。'
   const ndxNote = (): string => {
-    const sp = ndxList.filter(c => c.market === 'us').length
-    const ad = ndxList.filter(c => c.market === 'adr').length
-    const nw = ndxList.filter(c => c.market === 'ndx').length
-    const alsoSp = ndxList.filter(c => c.market === 'ndx' && usList.some(u => u.code === c.code)).map(c => c.code)
-    return `纳指100 页签列出 ${ndxList.length} 只权益证券（GOOGL 与 GOOG 为同一公司两类股）：其中 ${sp} 只与标普500 重合、${ad} 只属于「美股非标普」，直接引用已有研究页；另有 ${nw} 家手工研究，市场标记为 ndx${alsoSp.length ? `（其中 ${alsoSp.join('、')} 已进标普500，标普500 页签另列程序化初筛条目，这里引用手工研究页）` : '，不计入标普500'}。${NDX_ASOF} 当前价格与采集时间逐家公司单列；原财务与模型不是本轮重新认证，估值仍为研究假设，不构成投资建议。`
+    const missing = NDX_CODES.filter(code => !ndxByCode.has(code))
+    return `${NDX_ASOF} 已有 ${ndxList.length} 只可查看公司研究。${missing.length ? '暂缺研究页：' + missing.join('、') + '。' : ''}`
   }
-  const matched = secList.filter(c => matchValuationFilter(valuationF, c.valuation, c.marketRefresh) && (ratingF === '全部' || ratingOf(c) === ratingF) && (stageF === '全部' || researchStage(c) === stageF) && (reportF === 'all' || reportDates.status === 'loading' || reportKindOf(c) === reportF) && (!q.trim() || (c.name + c.code).toLowerCase().includes(q.trim().toLowerCase())))
+  const matched = secList.filter(c => matchValuationFilter(valuationF, c.valuation, c.marketRefresh) && (ratingF === '全部' || ratingOf(c) === ratingF) && (stageF === '全部' || researchStage(c) === stageF) && (reportF === 'all' || reportDates.status === 'loading' || reportKindOf(c) === reportF) && matchesQuery(c, q))
   const shownCompanies = oldOrder ? matched : byGap(matched, gateOf)
 
   // 导出：公司、代码、评级、结论（当前筛选 / 全部）
@@ -339,7 +337,7 @@ export default function ResearchNotes(): JSX.Element {
   const lynchShown = lynchBase
     .filter(c => {
       const l = lynchOf(c) as LynchInfo
-      return dcfOk(c) && (lType === '全部' || l.t === lType) && (lTier === '全部' || l.r === lTier) && (lMoat === '全部' || (l.m && l.m.l.startsWith(lMoat))) && (!q.trim() || (c.name + c.code).toLowerCase().includes(q.trim().toLowerCase()))
+      return dcfOk(c) && (lType === '全部' || l.t === lType) && (lTier === '全部' || l.r === lTier) && (lMoat === '全部' || (l.m && l.m.l.startsWith(lMoat))) && matchesQuery(c, q)
     })
     .sort((a, b) => {
       const la = lynchOf(a) as LynchInfo; const lb = lynchOf(b) as LynchInfo
@@ -366,6 +364,12 @@ export default function ResearchNotes(): JSX.Element {
     )
   }
   const chip = (on: boolean): string => (on ? 'ui-chip is-active' : 'ui-chip')
+  const listUrl = `/research-notes?${params.toString()}`
+  const rememberScroll = (): void => {
+    try {
+      sessionStorage.setItem('rn-scroll', JSON.stringify({ y: window.scrollY, key: listKeyOf(params), limit }))
+    } catch { /* ignore */ }
+  }
   // 慢加载时不要冒充「共 0 家 · 没有符合条件」（M2）
   const emptyHint = (n: number, pending: boolean = combinedLoading): React.ReactNode => {
     if (pending && n === 0) {
@@ -384,8 +388,11 @@ export default function ResearchNotes(): JSX.Element {
       )
     }
     if (n !== 0) return null
+    // 这个市场连名字都对不上，才去别的市场找（被其他筛选挡掉的不算）
+    const elsewhere = !!q.trim() && !progList.some(c => matchesQuery(c, q))
     return (
       <div className="rn-empty">
+        {elsewhere && <OtherMarketHits current={catMarket} q={q} from={listUrl} onOpen={rememberScroll} />}
         没有符合当前筛选条件的公司{progPartial ? '（部分公司数据暂不可用，结果可能不完整）' : ''}。
         <button type="button" onClick={resetFilters} className="tool-btn tool-btn--primary">清除筛选</button>
       </div>
@@ -573,20 +580,13 @@ export default function ResearchNotes(): JSX.Element {
           </div>
         </details>
         <div className="rn-result-bar">
-          <p className="rn-result-bar__count" aria-label={`${progPartial ? '已加载' : '共'} ${progList.length} 家${progPartial ? '（部分数据暂不可用）' : ''}，当前 ${shownCompanies.length} 家`}>
-            <span className="rn-result-bar__count-full">{progPartial ? '已加载' : '共'} {progList.length} 家{progPartial ? '（部分数据暂不可用）' : ''}，当前 {shownCompanies.length} 家</span>
-            <span className="rn-result-bar__count-short" aria-hidden="true">{shownCompanies.length} / {progList.length} 家</span>
+          <p className="rn-result-bar__count">
+            {progPartial ? `显示 ${shownCompanies.length} 家，已加载 ${progList.length} 家（部分数据暂不可用）`
+              : shownCompanies.length === progList.length ? `显示全部 ${progList.length} 家` : `显示 ${shownCompanies.length} 家，共 ${progList.length} 家`}
           </p>
-          <div className="rn-result-bar__actions rn-export-desktop">
-            {[[`导出当前筛选（${shownCompanies.length}）`, shownCompanies, `${catMarket}-${progSector}-${ratingF}`], [`导出该市场全部（${progList.length}）`, progList, `${catMarket}-全部`]].map(([label, list, name]) => (
-              <button type="button" key={label as string} onClick={() => { void exportJson(list as typeof progList, name as string) }} className="tool-btn rn-export-btn">
-                ⬇ {label as string} JSON
-              </button>
-            ))}
-          </div>
           <details className="rn-export-fold">
             <summary className="tool-btn rn-export-fold__sum summary-plain">
-              导出
+              导出名单
               <ChevronDown size={16} className="rn-chev" aria-hidden="true" />
             </summary>
             <div className="rn-export-fold__menu" role="group" aria-label="导出选项">
@@ -621,7 +621,7 @@ export default function ResearchNotes(): JSX.Element {
               {staleBadge(c)}
               {catMarket === 'ndx' && (
                 <span className={badge(c.market === 'ndx' ? 'blue' : 'gray', 'rn-badge-inline')}>
-                  {c.market === 'ndx' ? '纳指新增' : c.market === 'us' ? '同属标普500' : '美股非标普'}
+                  {c.market === 'ndx' ? '纳指新增' : SPX_MEMBERS.includes(c.code) ? '同属标普500' : '美股非标普'}
                 </span>
               )}
             </span>,
@@ -650,16 +650,11 @@ export default function ResearchNotes(): JSX.Element {
 
   const companyLink = (market: Market, code: string, label: string): React.ReactNode => {
     const exists = (market === 'us' ? usList : market === 'cn' ? cnList : market === 'adr' ? adrList : market === 'ndx' ? ndxNewList : hkList).some(c => c.code === code)
-    const listUrl = `/research-notes?${params.toString()}`
     return exists
       ? <Link
           to={`/research-notes/${market}/${encodeURIComponent(code)}`}
           state={{ from: listUrl }}
-          onClick={() => {
-            try {
-              sessionStorage.setItem('rn-scroll', JSON.stringify({ y: window.scrollY, key: listKeyOf(params), limit }))
-            } catch { /* ignore */ }
-          }}
+          onClick={rememberScroll}
           className="rn-link"
         >{label}</Link>
       : label
@@ -709,14 +704,14 @@ export default function ResearchNotes(): JSX.Element {
       )}
       {activeTab === 'companies' && view === 'list' && (
         combinedLoading || reportDates.status === 'loading'
-          ? <div className="plain-card hold-height" style={hold(351, 244)} role="status">正在数哪些公司的结论还新…</div>
-          : !progPartial && <PlainCard testId="rn-plain" {...libraryPlain(plainItems)}
+          ? <div className="plain-card hold-height" style={hold(382, 217)} role="status">正在数哪些公司的结论还新…</div>
+          : !progPartial && <PlainCard testId="rn-plain" {...libraryPlain(plainItems, marketLabel(catMarket).replace(/(\D)(\d)/, '$1 $2'))}
               note={<>
-                {cheapNow.length > 0 && <span className="rn-plain-cheap">按现有估价算便宜的：{cheapNow.map(({ c }) => <Link key={c.market + c.code} className="rn-link" to={`/research-notes/${c.market}/${encodeURIComponent(c.code)}`}>{c.name}</Link>)}</span>}
+                {cheapNow.length > 0 && <span className="rn-plain-cheap">按现有估价算便宜的：{cheapNow.map(({ c }) => <Link key={c.market + c.code} className="rn-link" to={`/research-notes/${c.market}/${encodeURIComponent(c.code)}`} state={{ from: listUrl }} onClick={rememberScroll}>{c.name}</Link>)}</span>}
                 股价每天会更新，评级不会跟着变。点公司名字，能看到结论是哪天写的。
               </>} />
       )}
-      {activeTab === 'companies' && view === 'list' && <NearCheapCard />}
+      {activeTab === 'companies' && view === 'list' && <NearCheapCard onOpen={rememberScroll} />}
       {activeTab === 'companies' && (
         <div className="rn-info-bar">
           {!combinedLoading && <PageDataFreshness
@@ -940,7 +935,7 @@ export default function ResearchNotes(): JSX.Element {
               <div>
                 {view === 'list' && renderProgress()}
                 {view === 'lynch' && renderLynch()}
-                {view === 'combined' && <CompanyCombined badgeOf={staleBadge} key={catMarket} companies={progList} lynch={lynch} ratingOf={ratingOf} loading={combinedLoading || lynchPending} isCandidate={isCand} onToggleCandidate={toggleCand} />}
+                {view === 'combined' && <CompanyCombined badgeOf={staleBadge} listUrl={listUrl} onLeave={rememberScroll} key={catMarket} companies={progList} lynch={lynch} ratingOf={ratingOf} loading={combinedLoading || lynchPending} isCandidate={isCand} onToggleCandidate={toggleCand} />}
                 {view === 'overview' && (<div>
                 <p className="rn-eyebrow">标普500 · 历史研究分组</p>
                 <div className="ui-card rn-card">
@@ -993,7 +988,7 @@ export default function ResearchNotes(): JSX.Element {
               <div>
                 {view === 'list' && (combinedLoading && !progList.length ? emptyHint(0) : renderProgress())}
                 {view === 'lynch' && renderLynch()}
-                {view === 'combined' && <CompanyCombined badgeOf={staleBadge} key={catMarket} companies={progList} lynch={lynch} ratingOf={ratingOf} loading={combinedLoading || lynchPending} isCandidate={isCand} onToggleCandidate={toggleCand} />}
+                {view === 'combined' && <CompanyCombined badgeOf={staleBadge} listUrl={listUrl} onLeave={rememberScroll} key={catMarket} companies={progList} lynch={lynch} ratingOf={ratingOf} loading={combinedLoading || lynchPending} isCandidate={isCand} onToggleCandidate={toggleCand} />}
                 {view === 'overview' && (<div>
                 <p className="rn-eyebrow">沪深产业链</p>
                 {cnChains.map(chain => (
@@ -1050,7 +1045,7 @@ export default function ResearchNotes(): JSX.Element {
               <div>
                 {view === 'list' && renderProgress()}
                 {view === 'lynch' && renderLynch()}
-                {view === 'combined' && <CompanyCombined badgeOf={staleBadge} key={catMarket} companies={progList} lynch={lynch} ratingOf={ratingOf} loading={combinedLoading || lynchPending} isCandidate={isCand} onToggleCandidate={toggleCand} />}
+                {view === 'combined' && <CompanyCombined badgeOf={staleBadge} listUrl={listUrl} onLeave={rememberScroll} key={catMarket} companies={progList} lynch={lynch} ratingOf={ratingOf} loading={combinedLoading || lynchPending} isCandidate={isCand} onToggleCandidate={toggleCand} />}
                 {view === 'overview' && (
                   <div className="ui-card rn-card">
                     <h3 className="rn-card-title">港股覆盖说明</h3>
@@ -1063,7 +1058,7 @@ export default function ResearchNotes(): JSX.Element {
               <div>
                 {view === 'list' && renderProgress()}
                 {view === 'lynch' && renderLynch()}
-                {view === 'combined' && <CompanyCombined badgeOf={staleBadge} key={catMarket} companies={progList} lynch={lynch} ratingOf={ratingOf} loading={combinedLoading || lynchPending} isCandidate={isCand} onToggleCandidate={toggleCand} />}
+                {view === 'combined' && <CompanyCombined badgeOf={staleBadge} listUrl={listUrl} onLeave={rememberScroll} key={catMarket} companies={progList} lynch={lynch} ratingOf={ratingOf} loading={combinedLoading || lynchPending} isCandidate={isCand} onToggleCandidate={toggleCand} />}
                 {view === 'overview' && (
                   <div className="ui-card rn-card">
                     <h3 className="rn-card-title">美股非标普 · 覆盖说明</h3>
@@ -1077,7 +1072,7 @@ export default function ResearchNotes(): JSX.Element {
               <div>
                 {view === 'list' && renderProgress()}
                 {view === 'lynch' && renderLynch()}
-                {view === 'combined' && <CompanyCombined badgeOf={staleBadge} key={catMarket} companies={progList} lynch={lynch} ratingOf={ratingOf} loading={combinedLoading || lynchPending} isCandidate={isCand} onToggleCandidate={toggleCand} />}
+                {view === 'combined' && <CompanyCombined badgeOf={staleBadge} listUrl={listUrl} onLeave={rememberScroll} key={catMarket} companies={progList} lynch={lynch} ratingOf={ratingOf} loading={combinedLoading || lynchPending} isCandidate={isCand} onToggleCandidate={toggleCand} />}
                 {view === 'overview' && (
                   <div className="ui-card rn-card">
                     <h3 className="rn-card-title">纳指100 · 覆盖说明</h3>

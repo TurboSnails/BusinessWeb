@@ -1,30 +1,45 @@
 // /invest/my-rules「这笔钱怎么分」：作者 2026-12-22 采用的分配方案。比例和历史数字在 ownerPlan.ts，③④的本月读数用页面已经取到的规则数据。
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { PLAN_CRASH_2008 } from '../../combined-strategy/labels'
 import { TableWrap } from '../../../components/ui'
 import { pp } from '../../strategy-lab/data/objective-rescore'
-import { OWNER_PLAN, OWNER_PLAN_AS_OF, PLAN_WINDOWS, planPass, refillSplit } from '../ownerPlan'
-import { refillGap, shouldHold, type useRuleReadings } from './OwnerRulesCard'
+import { MONTHLY_SHARE, OWNER_PLAN, OWNER_PLAN_AS_OF, PLAN_WINDOWS, planPass, refillSplit } from '../ownerPlan'
+import { shouldHold } from '../broadSignals'
+import { refillGap, type useRuleReadings } from './OwnerRulesCard'
 
 const level = ([cagr, mdd]: readonly [number, number]): string => `${cagr.toFixed(2)}% / −${Math.abs(mdd).toFixed(1)}%`
 const gap = (d: readonly [number, number]): string => `${pp(d[0])} / ${pp(d[1]).slice(0, -1)} ${planPass(d) ? '过' : '不过'}`
 
-export function OwnerPlanCard({ readings }: { readings: Pick<ReturnType<typeof useRuleReadings>, 'signals' | 'refill' | 'broad'> }): JSX.Element {
+export function OwnerPlanCard({ readings }: { readings: Pick<ReturnType<typeof useRuleReadings>, 'signals' | 'refill' | 'broad'> & { started?: boolean } }): JSX.Element {
   const { signals, refill, broad } = readings
   const stale = (id: string): boolean => signals.find(s => s.id === id)?.tone === 'muted'
   const gapText = refill?.next ? refillGap(refill) : null
+  const month = refill?.next?.t
+  const allocation = refill?.next ? refillSplit(refill.next.R2) : ''
   const now: Record<string, string> = {
-    'us-hold': '标普 500 40%',
-    'us-refill': gapText ? `${gapText}：${refillSplit(refill!.next!.R2)}` : refill?.next && !stale('rule-refill') ? `${refill.next.t.slice(0, 4)} 年 ${Number(refill.next.t.slice(5, 7))} 月：${refillSplit(refill.next.R2)}` : '等本月读数',
+    'us-hold': '一直持有标普 500',
+    'us-refill': gapText ? `${gapText}：${allocation}` : month && !stale('rule-refill')
+      ? `这 ${MONTHLY_SHARE}% 现在：${allocation}。${month.slice(0, 4)} 年 ${Number(month.slice(5))} 月配置。`
+      : '等本月读数',
     cbond: '按最近一次月末名单',
-    'cn-lowvol': '512890 5%',
+    'cn-lowvol': '一直持有',
     'cn-broad': broad && !stale('rule-broad') ? `${broad.asOf}：${broad.items.length} 只里按规则该拿着 ${broad.items.filter(shouldHold).length} 只` : '等最新信号',
   }
   return (
     <section className="ip-owner-plan" aria-labelledby="ip-owner-plan-title" data-testid="ip-owner-plan">
       <div className="rules-head"><h2 id="ip-owner-plan-title" className="ip-h2">这笔钱怎么分</h2></div>
-      <p className="ip-muted">{OWNER_PLAN_AS_OF} 采用，只管按策略管理的那部分钱，不涉及现有个股，也还没有按它下单。每年第一个交易日恢复一次比例。</p>
-      <TableWrap label="策略资金分配">
+      <p className="ip-muted">{OWNER_PLAN_AS_OF} 采用，只管按策略管理的那部分钱，不涉及现有个股{!readings.started && '，也还没有按它下单'}。每年第一个交易日把比例调回原样，第一次是 2028 年 1 月。</p>
+      <p className="rules-limit">按历史行情估算，遇到 2008 年那样的大跌，这套分法也可能亏约 {PLAN_CRASH_2008.low}% 到 {PLAN_CRASH_2008.high}%。2020 年那次急跌约亏 {Math.round(Math.abs(PLAN_WINDOWS[3].plan[1]))}%。最近十年每年比只买标普少约 2.5 个百分点。</p>
+      <div className="rules-plan-mobile" aria-label="策略资金分配">
+        {OWNER_PLAN.map(part => <details key={part.id}>
+          <summary><span>{part.name}</span><b>{part.pct}%</b></summary>
+          <p>怎么做：{part.how}</p>
+          <p>{part.id !== 'us-refill' && '现在：'}{now[part.id]}</p>
+          {part.rule && <Link to={`#${part.rule}`}>看规则</Link>}
+        </details>)}
+      </div>
+      <TableWrap label="策略资金分配" className="rules-plan-desktop">
         <table className="ip-table ip-stack-table" data-testid="ip-owner-plan-table">
           <thead><tr><th scope="col">部分</th><th scope="col" className="ip-num">比例</th><th scope="col">怎么做</th><th scope="col">现在</th></tr></thead>
           <tbody>{OWNER_PLAN.map(p => (
@@ -37,7 +52,6 @@ export function OwnerPlanCard({ readings }: { readings: Pick<ReturnType<typeof u
           ))}</tbody>
         </table>
       </TableWrap>
-      <p className="rules-limit">再来一次 2008 年，这套分法约跌 37%–40%；2020 年那种急跌约跌 27%，几乎挡不住。最近十年每年比只买标普少约 2.5 个百分点。</p>
       <details className="rules-plan-more">
         <summary>历史结果、为什么按月调整的只用一半、没算进去的费用</summary>
         <TableWrap label="方案历史结果">

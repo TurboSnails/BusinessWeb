@@ -46,7 +46,7 @@ export default function CapCalculator({
 
   return (
     <div className="cs-cap mp-equity-cap" data-testid="mp-equity-cap">
-      <p className="cs-cap__kicker">{outdated ? '历史档位换算' : '按月调整的钱里，股票占'}</p>
+      <h3 className="cs-cap__kicker">{outdated ? '历史档位换算' : '换算股票比例'}</h3>
       <p className="cs-cap__value" data-testid="mp-equity-cap-implied" aria-live="polite">
         {implied == null ? (
           <span className="cs-cap__na">暂不换算</span>

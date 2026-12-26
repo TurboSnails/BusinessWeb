@@ -57,12 +57,13 @@ describe('板块轮动结论卡', () => {
     stubPayload()
     await act(async () => { render(<SectorRotation />) })
     const card = await screen.findByTestId('sector-plain')
-    expect(card.textContent).toContain('今天涨得最多的是机器人；上榜板块涨的多')
+    expect(card.querySelector('time')?.textContent).toBe('9 月 30 日')
+    expect(card.textContent).toContain('在有股票涨停的概念板块里，机器人涨幅第一。')
     expect(card.textContent).toContain('1 个涨，0 个跌')
-    expect(card.textContent).toContain('别追')
+    expect(card.textContent).toContain('今天只回看行情，不用追买。')
     const note = screen.getByText('为什么别追、这张表怎么读').closest('details')!
     expect(note.open).toBe(false)
-    expect(note.textContent).toContain('仓位只放主动额度（第9章）')
+    expect(note.textContent).toContain('只用亏掉也不影响生活的一小部分钱')
   })
   it('没数据或请求失败：不出结论卡', async () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {})
@@ -71,5 +72,26 @@ describe('板块轮动结论卡', () => {
     await waitFor(() => expect(screen.getByText('暂无数据')).toBeTruthy(), { timeout: 4000 })
     expect(screen.queryByTestId('sector-plain')).toBeNull()
     vi.restoreAllMocks()
+  })
+})
+
+describe('板块页的结论和原因', () => {
+  it('板块排行最上面写最新一天涨停股最多的板块，说明收在折叠里', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date('2026-09-29T08:00:00Z'))
+    stubPayload()
+    window.location.hash = '#plate-ranking'
+    await act(async () => { render(<SectorRotation />) })
+    const card = await screen.findByTestId('plate-rank-plain')
+    expect(card.textContent).toContain('涨停股最多的板块是机器人（2 只）。')
+    expect(card.textContent).toContain('不用跟着买。哪个板块涨停多，没有检验过能赚钱。')
+    expect(screen.getByText(/近 20 个交易日出现涨停的概念板块/).closest('details')!.open).toBe(false)
+  })
+  it('轮动表写原因，板块名旁不再有看不懂的红圆点数字', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date('2026-09-30T08:00:00Z'))
+    stubPayload()
+    await act(async () => { render(<SectorRotation />) })
+    expect((await screen.findByTestId('sector-plain')).textContent).toContain('没有检验过能赚钱')
+    expect(document.querySelector('.sector-count')).toBeNull()
+    expect(document.querySelector('.sector-pick__name')!.textContent).toBe('机器人')
   })
 })

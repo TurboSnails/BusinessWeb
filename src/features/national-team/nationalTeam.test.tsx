@@ -99,6 +99,7 @@ describe('国家队持仓页面', () => {
   it('个股页：搜索、按机构筛选、展开详情看到完整十大流通股东', async () => {
     const target = stocks[0]
     renderAt('/invest/national-team?tab=stocks')
+    expect(await screen.findByRole('button', { name: /占总股本/ })).toBeTruthy()
     const search = await screen.findByPlaceholderText('代码或名称')
     fireEvent.change(search, { target: { value: target.c } })
     // 精确输入代码时自动展开详情（从总览榜单跳过来就是这样）
@@ -110,6 +111,14 @@ describe('国家队持仓页面', () => {
     // 筛选一个不存在的行业时给出空状态
     fireEvent.change(search, { target: { value: '不存在的公司名' } })
     expect(await screen.findByText('没有符合条件的个股。')).toBeTruthy()
+  })
+
+  it('双股类持有人能核对两地收盘与折算汇率', async () => {
+    const stock = stocks.find(s => s.holders.some(h => h.pricing))!
+    const p = stock.holders.find(h => h.pricing)!.pricing!
+    renderAt('/invest/national-team?tab=stocks')
+    fireEvent.change(await screen.findByPlaceholderText('代码或名称'), { target: { value: stock.c } })
+    expect((await screen.findByRole('link', { name: '查看报告' })).parentElement?.textContent).toContain(`每港元折 ${p.hkdCny} 元人民币`)
   })
 
   it('并列名次的十大流通股东也能展开且条目数完整', async () => {
@@ -164,11 +173,12 @@ describe('国家队结论卡', () => {
     renderAt()
     const card = await screen.findByTestId('nt-plain')
     const top = [...meta.groups].sort((a, b) => b.mv - a.mv)[0]
-    expect(card.textContent).toContain(`国家队持股市值 ${formatYuan(meta.totalMv)}`)
-    expect(card.textContent).toContain(meta.totalMv > meta.totalMvPrev! ? '比上一期多了' : '比上一期少了')
+    expect(card.textContent).toContain(`国家队手里的股票值 ${formatYuan(meta.totalMv)}元`)
+    expect(card.textContent).toContain(meta.totalMv > meta.totalMvPrev! ? '比上期多' : '比上期少')
     expect(card.textContent).toContain(`${top.id}，${formatYuan(top.mv)}`)
     expect(card.textContent).toContain('别照着买')
-    expect(card.textContent).toContain('市值变多不等于买入')
+    expect(card.textContent).toContain('股价涨了总值也会变多，光看这个数看不出买了多少。')
+    expect([...card.querySelectorAll('dt')].map(el => el.textContent)).toEqual(['持有最多的'])
   })
   it('读取失败：只给失败提示，不出结论卡', async () => {
     vi.resetModules()

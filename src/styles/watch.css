@@ -69,10 +69,10 @@
 }
 
 .watch-readings > div { padding: 8px 10px; border-radius: var(--radius-sm); background: var(--bg-primary); }
-.watch-readings dt { color: var(--text-secondary); font-size: 0.74rem; }
+.watch-readings dt { color: var(--text-secondary); font-size: .75rem; }
 .watch-readings dd { margin: 0; font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.watch-readings dd small { margin-left: 2px; color: var(--text-secondary); font-size: 0.72rem; font-weight: 400; }
-.watch-readings .watch-date { color: var(--text-tertiary); font-size: 0.7rem; font-weight: 400; }
+.watch-readings dd small { margin-left: 2px; color: var(--text-secondary); font-size: .75rem; font-weight: 400; }
+.watch-readings .watch-date { color: var(--text-tertiary); font-size: .75rem; font-weight: 400; }
 
 .watch-block.watch-more-data { padding-block: 4px; }
 .watch-more-data .watch-block { border: none; box-shadow: none; padding-inline: 0; }
@@ -125,7 +125,7 @@
 }
 
 .watch-stats > div { padding: 8px 10px; border-radius: var(--radius-sm); background: var(--bg-primary); }
-.watch-stats dt { color: var(--text-secondary); font-size: 0.74rem; }
+.watch-stats dt { color: var(--text-secondary); font-size: .75rem; }
 .watch-stats dd { margin: 0; font-size: 1.05rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 .watch-flows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }

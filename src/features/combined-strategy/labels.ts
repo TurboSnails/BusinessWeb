@@ -96,10 +96,13 @@ export type ExecutablePosition = {
   pendingImplied: number | null
 }
 
-export const SINGLE_RULE_NOTE = '这是只用这一条规则的历史；现在的资金分法遇到 2008 约跌 37%–40%。'
+export const PLAN_CRASH_2008 = { low: 37, high: 40 } as const
+export const SINGLE_RULE_NOTE = `这是只用这一条规则的历史；现在的资金分法遇到 2008 约跌 ${PLAN_CRASH_2008.low}%–${PLAN_CRASH_2008.high}%。`
 
 /** 全站同一口径：这个比例只用在按月调整的那部分钱上 */
 export const SCOPE_NOTE = '个股和一直持有的标普都不动。'
+/** 状态矩阵里的做法是按「手里有个股、不断有新钱」写的；方案里按月调整的只有标普基金和货币基金，页面上换成这句 */
+export const PLAN_ACTION = '比例没变就拿着，不因为贵就提前卖。比例变低，卖标普基金，钱转到货币基金；变高就反过来。不借钱买。'
 
 /**
  * 按 buildInstruction 三种情况组装可执行仓位文案（绝对值 + 乘式）。

@@ -6,12 +6,13 @@ import { usePriceData } from './usePriceData'
 const codes = OWNER_ENTRY ? Object.keys(OWNER_ENTRY.prices) : []
 const endpoint = (import.meta.env.VITE_API_BASE || '').replace(/\/$/, '') + '/api/market-data/owner-quotes'
 
-export function useOwnerMarks() {
-  const { book, status } = usePriceData(codes, !!OWNER_ENTRY)
+export function useOwnerMarks(enabled = true) {
+  const { book, status } = usePriceData(codes, enabled && !!OWNER_ENTRY)
   const [latest, setLatest] = useState<Quotes | null>(null)
   // 第一次实时行情请求结束前（成功或失败），以及日线未读完时，数字只是建仓价，标签要说清楚
   const [quoteSettled, setQuoteSettled] = useState(false)
   useEffect(() => {
+    if (!enabled) return
     if (!OWNER_ENTRY) return
     let active = true
     let pending = false
@@ -40,11 +41,12 @@ export function useOwnerMarks() {
       window.clearInterval(timer)
       document.removeEventListener('visibilitychange', refresh)
     }
-  }, [])
-  const loading = !latest && (status === 'idle' || status === 'loading' || !quoteSettled)
+  }, [enabled])
+  const historyPending = status === 'idle' || status === 'loading'
+  const loading = !latest && (historyPending || !quoteSettled)
   return useMemo(() => {
     if (!OWNER_ENTRY) return undefined
     const marks = ownerMarks(OWNER_ENTRY, book, latest)
-    return loading && !marks.hasMark ? { ...marks, label: '正在读取行情，暂按建仓价' } : marks
-  }, [book, latest, loading])
+    return { ...marks, historyPending, label: loading && !marks.hasMark ? '正在读取行情，暂按建仓价' : marks.label }
+  }, [book, latest, loading, historyPending])
 }

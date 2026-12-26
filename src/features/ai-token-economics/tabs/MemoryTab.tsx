@@ -141,7 +141,7 @@ export default function MemoryTab(): JSX.Element {
           <h2 id="ate-mem-more">再往下看</h2>
           <ul className="ate-mem-links">
             <li><Link to="/invest/us-data?tab=memory">美股数据中心 · 存储芯片价格</Link>：全部 23 个品类与完整表</li>
-            <li><TabLink tab="invest" section="ate-inv-memory">投资建议 · 存储层</TabLink>：内存涨价与云资本开支怎么连在一起</li>
+            <li><TabLink tab="invest" section="ate-lay-memory">投资建议 · 内存这一层</TabLink>：内存涨价与云资本开支怎么连在一起</li>
             <li><Link to="/research-notes/us/MU">美光（MU）研究</Link>：存储公司个股页</li>
           </ul>
           {data && (

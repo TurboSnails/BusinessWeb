@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { ArrowUpRight, ChartLine, ChevronRight, ShieldCheck } from 'lucide-react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { useNearViewport } from '../../hooks/useNearViewport'
+import { hold } from '../../utils/hold'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { localToday } from '../invest-start/checks'
-import { STRESS_SIGNAL } from '../macro/indicatorRegistry'
 import { tierLabel } from '../macro-posture/composite/timeline/dailyMath'
-import { change, deltaText, headings, loadBoards, number, regions, type Board } from './model'
+import { change, deltaText, headings, number, regions } from './marketMetrics'
+import type { Board } from './model'
+import { loadMarketBoards } from './loadMarketBoards'
 import { useDeskPosture } from './posture'
 import { marketFocus, signalOf, toneNames, type Tone } from './decision'
 import { stressPhase } from '../us-market/stressPhase'
@@ -26,13 +29,18 @@ const SHOWN = 2
 type Slot = { boards?: Board[]; failed?: boolean }
 
 /** children 放在仪表盘与仓位规则之间 */
-export function HomeMarket({ children }: { children?: ReactNode }) {
+export function HomeMarket({ children, enabled = true }: { children?: ReactNode; enabled?: boolean }) {
   const [params,setParams] = useSearchParams()
+  const panel = useRef<HTMLElement>(null)
+  const near = useNearViewport(panel)
+  const { hash } = useLocation()
+  const marketAnchor = hash.startsWith('#hm-') || hash === '#invest-mandate' || hash === '#invest-position-rules'
+  const active = enabled && (near || marketAnchor || params.has('market'))
   const market = regions.find(m=>m===params.get('market')) ?? 'us'
   const [day, setDay] = useState(() => localToday())
   const [attempt, setAttempt] = useState(0)
   const [slots, setSlots] = useState<Record<string, Slot>>({})
-  const posture = useDeskPosture(true, day, 0)
+  const posture = useDeskPosture(active, day, 0)
   const key = market + '|' + day
   // 换市场或换日后，之前打开的详情不再适用
   const [opened, setOpened] = useState<{ key: string; detail: DetailKey }>()
@@ -50,13 +58,13 @@ export function HomeMarket({ children }: { children?: ReactNode }) {
   // 只在没有缓存（或重试）时请求。切换市场会中止上一次请求，旧结果不会覆盖当前。
   const have = !!slots[key]?.boards && attempt === 0
   useEffect(() => {
-    if (have) return
+    if (!active || have) return
     const c = new AbortController()
-    loadBoards(market, day, c.signal, attempt > 0).then(boards => {
+    loadMarketBoards(market, day, c.signal, attempt > 0).then(boards => {
       if (!c.signal.aborted) setSlots(s => ({ ...s, [key]: { boards } }))
     }).catch(() => { if (!c.signal.aborted) setSlots(s => ({ ...s, [key]: { failed: true } })) })
     return () => c.abort()
-  }, [market, day, attempt, key, have])
+  }, [market, day, attempt, key, have, active])
 
   const slot = slots[key]
   const board = slot?.boards?.[0]
@@ -93,7 +101,7 @@ export function HomeMarket({ children }: { children?: ReactNode }) {
     ? tierTones[summary.final] : 'unknown'
 
   return <>
-    <section className="hm" aria-labelledby="hm-title">
+    <section ref={panel} className="hm" aria-labelledby="hm-title">
       <div className="rf-panel hm-panel">
         <header className="rf-panel__bar hm-head">
           <h2 id="hm-title"><Link to={'/invest/dashboard' + (market === 'us' ? '' : deskUrl(market))}>投资决策仪表盘<ChevronRight size={16} aria-hidden="true" /></Link></h2>
@@ -105,7 +113,7 @@ export function HomeMarket({ children }: { children?: ReactNode }) {
             </div>
           </div>
         </header>
-        <div className="hm-dims" id="hm-readings" role="tabpanel" aria-labelledby={'hm-tab-' + market} aria-busy={!slot}>
+        <div className="hm-dims hold-height" style={hold(300, 230)} id="hm-readings" role="tabpanel" aria-labelledby={'hm-tab-' + market} aria-busy={!slot}>
           {!slot && <p role="status" className="hm-note">正在读取{tabName[market]}六维读数…</p>}
           {(slot?.failed || empty) && <p role="alert" className="hm-note">暂时无法读取{tabName[market]}市场数据。
             <button type="button" aria-label="重试六维读数" onClick={() => setAttempt(n => n + 1)}>重试</button></p>}
@@ -129,18 +137,18 @@ export function HomeMarket({ children }: { children?: ReactNode }) {
             <Link to="/invest/macro-posture?market=us">宏观攻守 · 美国</Link>
             {summary && <time className="rf-sub">{summary.date}</time>}</div>
           {summary ? <p><Dot tone={tierTone} /><strong>{tierLabel(summary.final)}</strong>
-            <span className="rf-sub">{summary.official ? '月末正式' : '月中预估'}
+            <span className="rf-sub">{summary.official ? '月末正式' : '月中预估，月底可能变'}
               {summary.stale && ' · 待更新'}{summary.partial && ' · 部分缺失'}</span></p>
           : posture.data === null ? <p role="status"><span className="rf-sub">日线暂不可用。</span>
               <button type="button" aria-label="重试宏观攻守" onClick={posture.retry}>重试</button></p>
           : <p role="status"><span className="rf-sub">正在读取…</span></p>}
         </div>
-        <div className="rf-panel rf-panel--pad hm-card" role="group" aria-label={STRESS_SIGNAL.name}>
+        <div className="rf-panel rf-panel--pad hm-card" role="group" aria-label="全球市场有没有突然一起变差">
           <div className="rf-panel__head"><ChartLine className="rf-icon" aria-hidden="true" />
-            <Link to="/monitor?tab=us-market&view=stress">{STRESS_SIGNAL.name}</Link>
+            <Link to="/monitor?tab=us-market&view=stress">全球市场有没有突然一起变差</Link>
             {snap && desc && <time className="rf-sub">{snap.latest.date}</time>}</div>
           {snap && desc ? <p><Dot tone={stressTone} /><strong>{desc.status}</strong>
-            <span className="rf-sub">{desc.pct !== null && '分项触线占比 ' + desc.pct.toFixed(0) + '%'}{snap.stale && ' · 待更新'}{snap.partial && ' · 部分缺失'}</span></p>
+            <span className="rf-sub">{desc.pct !== null && `各国监测的项目里，${desc.pct.toFixed(0)}% 最近两周突然变差。`}这个提醒不改变本月股票比例。{snap.stale && ' · 待更新'}{snap.partial && ' · 部分缺失'}</span></p>
           : stressDone ? <p role="status"><span className="rf-sub">压力数据暂不可用，无法判断是否触发。</span>
               <button type="button" aria-label="重试压力信号" onClick={() => setAttempt(n => n + 1)}>重试</button></p>
           : <p role="status"><span className="rf-sub">正在读取…</span></p>}

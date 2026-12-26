@@ -1,3 +1,4 @@
+import { hold } from "../utils/hold";
 import { Page, PageDataFreshness, TableWrap } from '../components/ui'
 import { useEffect, useState } from "react";
 import { datasetErrorText, loadDataJson, loadDataset } from "../utils/dataJson";
@@ -427,8 +428,8 @@ export default function Dcf(): JSX.Element {
 
   return (
     <Page className="dcf-page">
-      <PageTitle>现金流折现估值（含 WACC）</PageTitle>
-      <PageDataFreshness datasets={[{ label: "预填库价格", freshness: libraryState.freshness, error: libraryState.error }]} />
+      <PageTitle>算算一家公司值多少钱</PageTitle>
+      <div className="hold-height" style={hold(40, 40)}><PageDataFreshness datasets={[{ label: "预填库价格", freshness: libraryState.freshness, error: libraryState.error }]} /></div>
       <div className="page-toolbar">
         <span className="page-toolbar__note">
           输入公司名，按它以后能赚到的现金估一个合理价。算出来的数是粗算，只当参考；公司页上如果有「新结论」，以新结论为准。

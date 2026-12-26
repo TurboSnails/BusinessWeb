@@ -108,8 +108,7 @@ function Question({ ev, asOf }: { ev: PolyEvent; asOf: string }) {
       </summary>
       <div className="pm-q__body">
       <div className="pm-q__source">
-        {ev.labelZh && <p className="pm-q__en" lang="en">{ev.title}</p>}
-        <a className="pm-q__link" href={ev.url} target="_blank" rel="noopener noreferrer" aria-label={`在 Polymarket 查看：${ev.labelZh ?? ev.title}`}>
+        <a className="pm-q__link" href={ev.url} target="_blank" rel="noopener noreferrer" title={ev.title} aria-label={`在 Polymarket 查看：${ev.labelZh ?? ev.title}`}>
           Polymarket <ArrowUpRight size={14} aria-hidden="true" />
         </a>
       </div>
@@ -134,7 +133,7 @@ function Summary({ data }: { data: PolymarketSentiment }) {
   const total = open.reduce((n, list) => n + list.length, 0)
   return (
     <PlainCard testId="pm-plain"
-      title={first ? `${first.labelZh ?? first.title}：市场押「${shortAnswer(first)}」` : '眼下没有还没定的问题'}
+      title={!first ? '眼下没有还没定的问题' : shortAnswer(first).includes('几乎没人押') ? `${first.labelZh ?? first.title}：${shortAnswer(first)}` : `${first.labelZh ?? first.title}：市场押「${shortAnswer(first)}」`}
       action="不用做什么。这是别人下注的看法，会变，也会错，不能照着买卖。"
       rows={rest.map(ev => ({ id: ev.slug, label: ev.labelZh ?? ev.title, word: shortAnswer(ev), tone: 'mid' as const }))}
       note={total ? `还没定的问题一共 ${total} 个，下面点开看。` : undefined} />

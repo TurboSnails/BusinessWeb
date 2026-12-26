@@ -8,7 +8,6 @@ import { SampleFootnote, StatusBadge, StatusLegend } from '../../features/jixing
 import { HowTo, JixingPlain } from '../../features/jixing-plain/JixingPlain'
 import { thresholdPlain } from '../../features/jixing-plain/plain'
 import MoreRows from '../../features/ths-plain/MoreRows'
-import { monthDay } from '../../utils/monthDay'
 import {
   GROUPS, METHOD, asJixingThreshold, fmtDist, fmtLine, fmtNum, fmtPct,
   type GroupFilter, type JixingThresholdData, type ThresholdRow,
@@ -56,13 +55,13 @@ export default function JixingThreshold(): JSX.Element {
       <PageTitle>今天几星 · 便宜线</PageTitle>
       <JixingTabs />
       <p className="mm-disclaimer">{JIXING_DISCLAIMER}</p>
-      {loading ? <p role="status">正在读取便宜线…</p> : error ? (
+      {loading ? <p role="status" className="hold-screen">正在读取便宜线…</p> : error ? (
         <LoadError reason="便宜线这份读数现在拿不到。" detail={error} onRetry={retry} />
       ) : !data ? (
         <EmptyState title="暂无便宜线数据">完整估值发布后才会生成便宜线。</EmptyState>
       ) : (
         <>
-        <JixingPlain plain={thresholdPlain(data.rows)} note={`每个指数和自己过去 10 年比：比七成时候都便宜，才算便宜。数据到 ${monthDay(data.asOf)}，每天收盘后更新一次。`} />
+        <JixingPlain closeDate={data.asOf} plain={thresholdPlain(data.rows)} note={`每个指数和自己过去 10 年比：比七成时候都便宜，才算便宜。`} />
         <Card title="离便宜还有多远" as="section" className="mm-card jt-card">
           <ul className="jx-links">
             <li><Link to="/jixing/table">估值表</Link></li>
@@ -80,7 +79,7 @@ export default function JixingThreshold(): JSX.Element {
               <table className="ui-table jt-table">
                 <thead>
                   <tr>
-                    {['指数', '贵不贵', '再跌多少才便宜', '现在几倍', '便宜线', '贵的线', '再涨多少才算贵', '百分位', '按什么算', '样本'].map(h => (
+                    {['指数', '贵不贵', '估值还要降多少', '现在几倍', '便宜线', '贵的线', '再涨多少才算贵', '百分位', '按什么算', '样本'].map(h => (
                       <th key={h} scope="col">{h}</th>
                     ))}
                   </tr>

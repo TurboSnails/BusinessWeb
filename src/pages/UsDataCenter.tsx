@@ -34,9 +34,17 @@ function CompactNav({ currentId, currentGroup, onSelect }: { currentId: string; 
 /** 美股数据中心：左侧功能清单（窄屏为「分组 + 组内功能」两级按钮），右侧显示所选功能；所选项写进地址 ?tab= */
 export default function UsDataCenter(): JSX.Element {
   const [params, setParams] = useSearchParams()
+  const [showMovers, setShowMovers] = useState(false)
   const requested = params.get('tab')
   const current = USDC_ITEMS.find(item => item.id === requested) ?? USDC_ITEMS.find(item => item.id === USDC_DEFAULT)!
   const currentGroup = GROUPS.find(group => group.items.includes(current))!
+  useEffect(() => {
+    if (!showMovers || current.id !== 'movers') return
+    const results = document.getElementById('usdc-movers-results')
+    results?.focus({ preventScroll: true })
+    results?.scrollIntoView?.({ block: 'start' })
+    setShowMovers(false)
+  }, [showMovers, current.id])
   const select = (id: string): void => {
     if (id === current.id) return
     setParams(previous => {
@@ -56,7 +64,10 @@ export default function UsDataCenter(): JSX.Element {
         {USDC_STARTERS.map(starter => {
           const item = USDC_ITEMS.find(entry => entry.id === starter.id)
           if (!item) return null
-          return <button key={starter.id} type="button" className="usdc-start__btn" aria-current={item.id === current.id ? 'page' : undefined} onClick={() => select(item.id)}>
+          return <button key={starter.id} type="button" className="usdc-start__btn" aria-current={item.id === current.id ? 'page' : undefined} onClick={() => {
+            select(item.id)
+            if (item.id === 'movers') setShowMovers(true)
+          }}>
             <span>{starter.question}</span><strong>{item.label}<ArrowRight size={14} aria-hidden="true" /></strong>
           </button>
         })}

@@ -86,9 +86,9 @@ describe('机会雷达页', () => {
     }))
     render(<MemoryRouter><Radar /></MemoryRouter>)
     const note = await screen.findByRole('note', { name: '数据更新时间' })
-    await vi.waitFor(() => expect(note.textContent).toContain('林奇分类 PE 2026-10-01'))
+    await vi.waitFor(() => expect(note.textContent).toContain('市盈率 2026-10-01'))
     expect(within(note).getByText('已过期')).toBeTruthy()
-    await vi.waitFor(() => expect(note.textContent).toContain('DCF 预填库价格 数据文件缺失'))
+    await vi.waitFor(() => expect(note.textContent).toContain('股价 数据文件缺失'))
   })
 
   it('市场与主线写进网址：从 ?market=&lane= 恢复，回到默认时删掉参数', async () => {
@@ -139,8 +139,36 @@ describe('机会雷达页：最上面的结论与手机先露几家', () => {
       return new Response(body ? JSON.stringify(body) : '', { status: body ? 200 : 404 })
     }))
     render(<MemoryRouter><Radar /></MemoryRouter>)
-    expect((await screen.findByRole('link', { name: '12 月 25 日新结论' })).closest('small')!.textContent).toContain('先不买，约 18 元才算便宜')
+    expect((await screen.findByRole('link', { name: '先不买，约 18.00 元才算便宜' })).getAttribute('href')).toBe('/research-notes/cn/000001')
+    const row = screen.getByText('看电脑初筛依据').closest('tr')!
+    expect(row.cells[2].textContent).toBe('30.00 元')
+    expect(row.cells[3].textContent).toContain('先不买，约 18.00 元才算便宜复核于 2026-12-25')
+    const details = row.querySelector('details')!
+    expect(details.open).toBe(false)
+    expect(details.textContent).toContain('可信度')
     expect(screen.getByTestId('radar-plain').textContent).toContain('其中按最新财报仔细看过、还不够便宜的1 家')
+  })
+
+  it('手机卡片：看过、还不便宜的只摆便宜价和还要再跌多少，电脑粗算的数收进折叠；回避的不写便宜价', async () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('max-width: 640px'), media: q, addEventListener: () => {}, removeEventListener: () => {} }))
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      const q = { price: 30, priceDate: '2026-12-23', currency: 'CNY' }
+      const refs = { items: { 'cn:000001': { n: '稳价', r: '观察', w: { d: '2026-12-25', g: 24 }, q }, 'cn:000002': { n: '快增', r: '回避', w: { d: '2026-12-25', g: 10 }, q } } }
+      const body = url.includes('dcf-prefill') ? lib : url.includes('lynch.json') ? lynch : url.includes('company-refs') ? refs : null
+      return new Response(body ? JSON.stringify(body) : '', { status: body ? 200 : 404 })
+    }))
+    render(<MemoryRouter><Radar /></MemoryRouter>)
+    await screen.findByRole('link', { name: '12 月 25 日新结论' })
+    const cardOf = (label: string) => within(screen.getByRole('list', { name: label })).getAllByRole('listitem')[0]
+    const visible = (card: HTMLElement) => [...card.querySelectorAll('dt')].filter(x => !x.closest('details')).map(x => x.textContent)
+    const card = cardOf('价值回归公司列表')
+    expect(visible(card)).toEqual(['现价', '便宜价', '还要再跌'])
+    expect(card.querySelector('dl')!.textContent).toContain('20%')
+    const fold = within(card).getByText(/电脑当初为什么挑它/).closest('details')!
+    expect(fold.open).toBe(false)
+    expect(fold.textContent).toContain('粗算合理价')
+    fireEvent.click(screen.getByRole('button', { name: /快速增长/ }))
+    expect(visible(cardOf('快速增长公司列表'))).toEqual(['现价'])
   })
 
   it('名单里每一家都看过、都还不便宜：标题直接说结论，列出最近的和先不碰的；换市场时家数跟着变', async () => {
@@ -154,7 +182,7 @@ describe('机会雷达页：最上面的结论与手机先露几家', () => {
     const card = await screen.findByTestId('radar-plain')
     await vi.waitFor(() => expect(card.textContent).toContain('电脑挑出 2 家，按最新财报看完，没有一家够便宜'))
     expect(card.textContent).toContain('先都不买')
-    expect(card.textContent).toContain('稳价再跌 20% 才便宜（24 元）')
+    expect(card.textContent).toContain('稳价再跌 20%（到 24 元）')
     expect(card.textContent).toContain('先不碰快增')
     expect(document.querySelector('.radar-table .radar-mos')).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: /港股/ }))

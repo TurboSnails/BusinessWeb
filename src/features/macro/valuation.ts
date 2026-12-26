@@ -4,7 +4,7 @@ import type { Tone } from './stages'
 import { lastYears, PE_PERCENTILE } from './indicatorRegistry'
 
 export interface Member { code: string; name: string; /** 市值，十亿美元 */ mcap: number; fwd: number | null; ttm: number | null; /** GICS 一级行业（仅美股指数） */ sector?: string }
-export interface IndexAgg { date: string; fwd: number; fwdCovered: number; fwdCount: number; /** 按负盈利计入的预期亏损股数（2026-12 起） */ fwdLosers?: number; ttm: number | null; ttmCovered?: number | null; medianFwd: number | null; total: number; got: number }
+export interface IndexAgg { date: string; membership?: { asOf: string; source: string }; quoted?: number; quoteNote?: string; fwd: number; fwdCovered: number; fwdCount: number; /** 按负盈利计入的预期亏损股数（2026-12 起） */ fwdLosers?: number; ttm: number | null; ttmCovered?: number | null; medianFwd: number | null; total: number; got: number }
 
 export interface IndexData {
   symbol: string
@@ -70,16 +70,19 @@ export function statsOf(ix: IndexData, est?: [string, number][]): IndexStats {
   // PE 分位、区间、中位数都按注册表的同一窗口（近 10 年），与今天几星、指数全景一致
   const f = lastYears([...monthlySeries(ix.ref?.points.length ? ix.ref.points : ix.fpe).values()].filter(p => p[0] <= new Date().toISOString().slice(0, 10)), PE_PERCENTILE.years)
   const fv = f.map(p => p[1]).sort((a, b) => a - b)
-  const last = f[f.length - 1]
+  const recorded = f.at(-1)
+  const live = ix.agg?.membership && !ix.ref?.points.length && (!recorded || ix.agg.date >= recorded[0])
+    ? [ix.agg.date, ix.agg.fwd] as const : undefined
+  const last = live ?? recorded
   return {
     drawdown: peak ? (Math.min(cur, peak[1]) / peak[1] - 1) * 100 : undefined,
     ret1y: ago ? (cur / ago[1] - 1) * 100 : undefined,
     pricePct: hasHistory(ten, 120) ? percentileOf(ten, cur) : undefined,
     peak: peak ? { date: peak[0], value: peak[1] } : undefined,
-    fpe: last && {
+    fpe: last && fv.length > 0 ? {
       value: last[1], date: last[0], pct: hasHistory(f) ? percentileOf(f, last[1]) : undefined, min: fv[0], max: fv[fv.length - 1],
       median: fv.length % 2 ? fv[(fv.length - 1) / 2] : (fv[fv.length / 2 - 1] + fv[fv.length / 2]) / 2, count: f.length, kind: ix.ref?.points.length && ix.ref.kind === 'trailing' ? 'trailing' : 'forward',
-    },
+    } : undefined,
   }
 }
 
@@ -133,10 +136,18 @@ export function mergeLive(old: IndexSnapshot, fresh: IndexSnapshot): IndexSnapsh
     const month = new Set(f.fpe.map(p => p[0].slice(0, 7)))
     const licensedHomRef = (s?: string) => !!s && s.includes('History of Market') && s.includes('12 个月一致预期 Forward PE')
     const keepOldRef = o?.ref && !licensedHomRef(o.ref.source) ? o.ref : undefined
+    let ref = f.ref ?? keepOldRef
+    if (['hsi', 'sse'].includes(k) && f.ref?.source.startsWith('Siblis')) {
+      if (keepOldRef?.manual) ref = keepOldRef
+      else if (keepOldRef?.source.startsWith('Siblis')) {
+        const points = new Map([...keepOldRef.points, ...f.ref.points])
+        ref = { ...f.ref, points: [...points].sort(([a], [b]) => a.localeCompare(b)) }
+      }
+    }
     indexes[k] = {
       ...f,
       fpe: [...(o?.fpe ?? []).filter(p => !month.has(p[0].slice(0, 7))), ...f.fpe].sort((a, b) => a[0].localeCompare(b[0])),
-      ref: f.ref ?? keepOldRef,
+      ref,
       refOwn: f.refOwn ?? o?.refOwn,
       members: f.members ?? o?.members,
       daily: f.daily ?? o?.daily,

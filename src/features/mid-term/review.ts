@@ -1,5 +1,5 @@
 import type { MidTermTheme, ThemeCompany } from '../../data/midTermThemes'
-import { COMPANIES } from '../ai-token-economics/investView'
+import { ARCHIVED_COMPANIES } from '../ai-token-economics/investArchive'
 import { ratingGroup } from '../research/rating'
 import { findReviewed, type ReviewedGate } from '../research/reviewedGates'
 import quotes from './quotes-2026-12-18.json'
@@ -15,7 +15,7 @@ const cn = (a: number,b: number,c: number): Scenario => ['CNY',a,b,c]
 // 按六份题材底稿的“Bear / Base / Bull”列转录。多地上市只用模型所对应的交易单位。
 // TSLA、GOOGL 等在不同题材的估值范围不同，不跨题材借用母公司估值。
 const inputs: Record<Id, Inputs> = {
-  ai: Object.fromEntries(COMPANIES.filter(c => c.bear && c.base).map(c => [c.code, ['USD', c.bear!, c.base!] as Scenario])),
+  ai: Object.fromEntries(ARCHIVED_COMPANIES.filter(c => c.bear && c.base).map(c => [c.code, ['USD', c.bear!, c.base!] as Scenario])),
   oncology: {
     NTRA: us(115,211,331), TEM: us(27,57,103), GH: us(46,94,187), CAI: us(12,23.9,36.3),
     BLLN: us(59,111,172), VCYT: us(18.7,30.4,41.6), ADPT: us(10.8,23.3,38.6), IOVA: us(2.7,6.7,11.7),
@@ -85,16 +85,16 @@ const decisions: Record<Id, Record<string, Assessment>> = {
     GOOGL: ['持有', '三季度云收入同比增长 103%。跟踪云利润率与算力折旧，缺少题材同口径情景价。', google],
   },
   oncology: {
-    NTRA: ['高质量不追价', '价格接近乐观情景，跟踪检测量增速与实际收费能否同时维持。'],
-    TEM: ['不追价', '报价超过原基准，需要数据授权收入和现金回款支持更高估值。'],
-    GH: ['不追价', '已接近乐观情景，等医保覆盖和检测毛利率验证。'],
+    NTRA: ['高质量不追价', '价格已很高。要看检测量和收费能不能都守住。'],
+    TEM: ['不追价', '价格比合理价高。要看卖数据的钱能不能收回来。'],
+    GH: ['不追价', '价格已很高。等医保付费和利润得到证实。'],
     CAI: ['条件关注', '三季度自由现金流为负 3,970 万美元。另需复核经营现金流能否转正，报价仍高于价格线。', 'https://www.carislifesciences.com/about/news-and-media/caris-life-sciences-reports-third-quarter-2026-financial-results-and-increases-2026-revenue-guidance/'],
     BLLN: ['观察', '跟踪 Northstar Clear 上市后的订单和实收价格，计划日期不能证明已放量。'],
-    VCYT: ['不追价', '已超过原基准，需剔除一次性影响后再判断现金流。'],
-    ADPT: ['不追价', '当前定价依赖更高的检测量和报销覆盖，等待下一季验证。'],
+    VCYT: ['不追价', '价格比合理价高。去掉一次性的钱再看现金。'],
+    ADPT: ['不追价', '现在的价要检测更多、医保多付。等下一季看。'],
     GRAL: ['事件观察', '等待 Galleri 审批和支付证据，二元结果不套用固定赔率。'],
-    IOVA: ['高风险观察', '基准上涨空间有限，核对治疗中心利用率和现金消耗。'],
-    MRNA: ['高风险观察', '个体化疫苗商业化取决于申报、产能和定价，旧平台估值不足以覆盖新适应症。'],
+    IOVA: ['高风险观察', '能涨的不多。要看治疗中心忙不忙、钱烧多快。'],
+    MRNA: ['高风险观察', '定制疫苗要看审批、产量和定价，现在算不准。'],
   },
   adas: {
     TSLA: ['不追价', '现价要求无人驾驶兑现额外利润，需核实许可与无安全员运营成本。'],
@@ -104,67 +104,67 @@ const decisions: Record<Id, Record<string, Assessment>> = {
     PONY: ['高风险观察', '三季度 Robotaxi 服务收入同比增长 165.4%，但仍需核对单车盈利及现金消耗。', 'https://ir.pony.ai/node/8801/pdf'],
     WRD: ['高风险观察', '车队扩张需要融资，跟踪季度现金消耗及海外单车收入。'],
     BIDU: ['观察', '萝卜快跑占比有限，核对订单恢复与牌照进展。'],
-    '9660.HK': ['不追价', '超过原基准，等待智驾芯片装车量转为毛利和现金回款。'],
-    '6880.HK': ['条件关注', '已进入原价格区间，但靠近悲观价。等解禁安排、第三方份额与经营盈利核实后重估。'],
-    HSAI: ['不追价', '三季度毛利率 41%，出货同比增长 65.3%。最新报价已越过原基准，等价格竞争与毛利率再验证。', 'https://investor.hesaitech.com/news-releases/news-release-details/hesai-group-reports-third-quarter-2026-unaudited-financial'],
-    '2498.HK': ['回避', '价格高于原基准，优先复核经营现金流缺口与激光雷达降价压力。'],
+    '9660.HK': ['不追价', '价格比合理价高。等芯片装车变成收到的钱。'],
+    '6880.HK': ['条件关注', '价格快到最差情况了。等解禁和经营赚钱查清。'],
+    HSAI: ['不追价', '出货一年多了 65.3%。可价格比合理价高，再看看。', 'https://investor.hesaitech.com/news-releases/news-release-details/hesai-group-reports-third-quarter-2026-unaudited-financial'],
+    '2498.HK': ['回避', '价格比合理价高。还缺现金，产品又在降价。'],
     XPEV: ['观察', '检查新车型毛利率和软件收入，增长尚不足以提供目标安全边际。'],
     '002920': ['观察', '跟踪存储成本转嫁与智能驾驶域控毛利率。'],
     '603596': ['条件关注', '等线控制动新项目转量产，并核对转增后的每股盈利。'],
-    '688326': ['回避', '收入转化为现金与盈利的证据不足，价格仍超过原基准。'],
+    '688326': ['回避', '还看不出能赚到现金。价格比合理价高。'],
   },
   robotics: {
     TSLA: ['事件观察', 'Optimus 需看到外部客户付费交付，暂不分摊整车估值。'],
-    SYM: ['不追价', 'FY26 第四季收入同比增长 26%，但现价超过原基准，需核对大客户订单及利润兑现。', 'https://ir.symbotic.com/static-files/1d378ad5-b290-427b-983e-86030712cad9'],
-    '9880.HK': ['高风险观察', '报价超过原基准，检查整机交付、应收账款和毛利率。'],
-    '688836': ['回避', '价格超过原乐观价，需核实量产成本与扣非利润。'],
-    '2432.HK': ['高风险观察', '现价要求协作机器人快速放量并改善亏损，关注现金消耗。'],
-    '2590.HK': ['条件关注', '仍按不计净现金的保守口径，等回款及净现金可用性确认。'],
-    '601689': ['不追价', '价格高于原基准，机器人新增利润需与汽车主业分开验证。'],
-    '2050.HK': ['条件关注（H 股）', 'H 股接近基准，需核实执行器收入。A 股仅列报价，不沿用港元模型。'],
-    '688017': ['回避', '价格接近原乐观情景，等减速器订单转收入和利润。'],
-    '002472': ['不追价', '已超过基准，核实齿轮主业盈利与机器人业务实际占比。'],
-    '300124': ['高质量不追价', '接近基准，跟踪工业自动化订单和经营现金流。'],
-    '601100': ['不追价', '价格超过原乐观价，需重估人形业务的实收收入。'],
-    '6954.T': ['不追价', '截至 9 月的半年销售额同比增长 16.2%，现价已超过原基准，复核工业机器人订单。', 'https://www.fanuc.co.jp/en/ir/announce/pdf/2026/financialresult202609_e.pdf'],
-    '6324.T': ['不追价', '接近原乐观情景，核实北美人形订单与产能利用率。'],
-    '6506.T': ['不追价', '超过原基准，等伺服和机器人订单带动利润率提升。'],
+    SYM: ['不追价', '最近一季收入多 26%。可价格比合理价高。', 'https://ir.symbotic.com/static-files/1d378ad5-b290-427b-983e-86030712cad9'],
+    '9880.HK': ['高风险观察', '价格比合理价高。要看交货、欠款和利润。'],
+    '688836': ['回避', '价格比最好情况还高。成本和利润要查清。'],
+    '2432.HK': ['高风险观察', '现在的价要求卖得快、亏得少。盯着钱烧多快。'],
+    '2590.HK': ['条件关注', '账上的现金先不算。等确认这笔钱能用。'],
+    '601689': ['不追价', '价格比合理价高。机器人赚的钱要单独看。'],
+    '2050.HK': ['条件关注（H 股）', '港股价接近合理价。要查机器人零件卖了多少。'],
+    '688017': ['回避', '价格已很高。等订单变成收入和利润。'],
+    '002472': ['不追价', '价格比合理价高。机器人生意占多少要查清。'],
+    '300124': ['高质量不追价', '价格接近合理价。要看订单和收到的现金。'],
+    '601100': ['不追价', '价格比最好情况还高。人形机器人收入要重算。'],
+    '6954.T': ['不追价', '半年销售多 16.2%。可价格比合理价高。', 'https://www.fanuc.co.jp/en/ir/announce/pdf/2026/financialresult202609_e.pdf'],
+    '6324.T': ['不追价', '价格已很高。要查美国订单和工厂忙不忙。'],
+    '6506.T': ['不追价', '价格比合理价高。等订单带来更多利润。'],
   },
   'cn-semis': {
     '0981.HK': ['条件关注', '三季度毛利率升至 29.9%，H 股仍未达线，等折旧压力与产能利用率验证。', smic],
     '688981': ['回避', '三季度毛利率改善，但 A 股价格超出原乐观情景，按人民币模型单独评估。', smic],
     '1347.HK': ['不追价', '价格高于基准，核对新增产能的利用率和成熟制程单价。'],
-    '002371': ['高质量不追价', '价格略高于基准，核实设备验收进度和经营现金流。'],
-    '688012': ['不追价', '超过基准，先分离投资收益与刻蚀设备主业利润。'],
-    '688072': ['不追价', '超过乐观情景，需按薄膜沉积主业重新核算每股盈利。'],
-    '688120': ['不追价', '核对抛光设备验收与毛利率，现价要求高于基准的增长。'],
+    '002371': ['高质量不追价', '价格略比合理价高。要看设备验收和现金。'],
+    '688012': ['不追价', '价格比合理价高。炒股赚的要和主业分开算。'],
+    '688072': ['不追价', '价格比最好情况还高。主业赚多少要重算。'],
+    '688120': ['不追价', '现在的价要求增长比预想快。要看验收和利润。'],
     '688256': ['高风险观察', '关注库存、预付款与回款是否匹配算力芯片收入。'],
-    '688041': ['不追价', '现价超过基准，核对服务器芯片交付和应收账款。'],
+    '688041': ['不追价', '价格比合理价高。要看芯片交货和欠款。'],
     '688825': ['不追价', '存储涨价的周期性强，需要中周期盈利，不能外推峰值利润。'],
-    '688795': ['高风险观察', '需核对实际解禁与减持披露，股价仍高于基准。'],
-    '688802': ['高风险观察', '扣非盈利与芯片交付仍需验证，现价超过基准。'],
-    '688019': ['高质量不追价', '接近基准，剔除非经常收益后复核材料主业增速。'],
-    '688126': ['不追价', '高于原乐观情景，等待硅片利用率和毛利率修复。'],
-    '301269': ['不追价', '估值依赖国产 EDA 的持续续费，核对合同转收入进度。'],
-    '600584': ['不追价', '价格超过基准，等先进封装增量利润和资本开支回报验证。'],
+    '688795': ['高风险观察', '价格比合理价高。大股东卖没卖要查。'],
+    '688802': ['高风险观察', '价格比合理价高。主业赚不赚钱还要看。'],
+    '688019': ['高质量不追价', '价格接近合理价。去掉一次性的钱再看增长。'],
+    '688126': ['不追价', '价格比最好情况还高。等工厂忙起来、利润回来。'],
+    '301269': ['不追价', '价格靠客户一直续费撑着。要看合同变成收入。'],
+    '600584': ['不追价', '价格比合理价高。等新投的钱赚回来。'],
     '588200': ['观察', '基金单价不能替代跟踪指数点位，需核实指数估值与持仓集中度。'],
     '588170': ['观察', '检查与其他芯片基金的持仓重合和折溢价。'],
     '3191.HK': ['观察', '复核基金规模、买卖价差和成交深度。'],
   },
   'biotech-global': {
-    ONC: ['高质量不追价', '按美股 ADS 估值，关注泽布替尼美国销售增速及经营利润率。'],
-    '1276.HK': ['观察（H 股）', '按原港元情景比较，核对授权首付款到账与海外临床进度。'],
-    '1801.HK': ['观察', '接近原基准，跟踪合作里程碑和国内销售回款。'],
-    '9926.HK': ['事件观察', '仅作粗略敏感性测算，等全球试验结果及监管反馈。'],
+    ONC: ['高质量不追价', '按美股价格看。盯着主打药在美国卖得快不快。'],
+    '1276.HK': ['观察（H 股）', '要看签约的钱到没到账、海外试验到哪了。'],
+    '1801.HK': ['观察', '价格接近合理价。要看合作进展和收到的钱。'],
+    '9926.HK': ['事件观察', '只是粗算。等全球试验结果和审批意见。'],
     SMMT: ['事件观察', '关键资产结果高度集中，等待全球试验及申报证据。'],
-    '6990.HK': ['不追价', '估值依赖海外合作方推进适应症，核实里程碑兑现。'],
-    '3692.HK': ['不追价', '报价超过原基准，需分离一次性授权收入。'],
+    '6990.HK': ['不追价', '价格靠国外伙伴把药做成。要看分成钱到没到。'],
+    '3692.HK': ['不追价', '价格比合理价高。一次性的钱要分开算。'],
     '1093.HK': ['观察', '核实授权现金流和存量药品降价压力。'],
     '688506': ['事件观察', '等待海外申报及全球试验数据，暂不计入未兑现的里程碑。'],
     HCM: ['观察', '半年收入接近上年同期，需确认呋喹替尼海外销售与授权现金流。', 'https://www.sec.gov/Archives/edgar/data/1648257/000110465926088458/hcm-20260730xex99d1.htm'],
     LEGN: ['条件关注', '三季度 CARVYKTI 全球销售同比增长 36%，美国增长 19%。需核实美国环比增长和利润分成。', 'https://www.sec.gov/Archives/edgar/data/1801198/000180119826000026/a991earningsreleaseq32026.htm'],
-    ZLAB: ['高风险观察', '高于基准，等待引进产品销售覆盖研发与商业化成本。'],
-    '2269.HK': ['等待证据', '尚未核实美国限制名单终稿及适用范围，暂停沿用原价格门槛。'],
+    ZLAB: ['高风险观察', '价格比合理价高。等卖药的钱盖过开销。'],
+    '2269.HK': ['等待证据', '美国那份限制名单还没出来。以前的价先不用。'],
     '513120': ['观察', '核对美国限制名单与成分股敞口，再判断政策影响。'],
     '159567': ['观察', '核对基金持仓与其他创新药基金的重复敞口及流动性。'],
   },
@@ -179,17 +179,37 @@ export function review(id: Id, c: ThemeCompany) {
   const [rating, reason, source] = decisions[id][code] ?? ['等待证据', '合并记录须逐家公司拆分，不能用一个价格或评级代表整组。']
   const group = rating === '等待证据' ? 'unrated' : ratingGroup(rating)
   const fragile = !!model && model.downside >= -0.05
-  const anchor = id === 'ai' ? COMPANIES.find(x => x.code === code)?.valuation : undefined
+  const anchor = id === 'ai' ? ARCHIVED_COMPANIES.find(x => x.code === code)?.valuation : undefined
   return { rating, reason, source, primary, others, model, group, fragile, anchor,
     changed: group !== ratingGroup(c.rating), reached: !fragile && !!model && model.ratio !== null && model.ratio >= 2 }
 }
 
 export type Review = ReturnType<typeof review>
-export function reviewLabel({ model, fragile }: Review) {
-  if (!model) return '暂无可比估值'
-  if (fragile && model.ratio !== null) return '接近悲观价，比例失真'
-  if (model.ratio === null) return model.state
-  return model.ratio.toFixed(2) + '∶1 · ' + model.state
+const CURRENCY: Record<string, string> = { CNY: '元', HKD: '港元', USD: '美元', JPY: '日元' }
+export const priceText = (value: number, currency: string) => `${value} ${CURRENCY[currency] ?? currency}`
+export function reviewLabel({ model, fragile, primary }: Review) {
+  if (!model || !primary) return '还没估出便宜价'
+  if (fragile && model.ratio !== null) return '价格贴近最差情况，便宜价算不准'
+  if (model.state === '跌至悲观价，模型待重估') return '比估的最差价还低，要重新算'
+  const line = priceText(Number(model.threshold.toFixed(2)), primary.currency)
+  return model.ratio !== null && model.ratio >= 2 ? `到便宜价了（约 ${line}），还要再查` : `跌到约 ${line}才算便宜`
+}
+
+/** 每天的报价比复核时新，就按新价重算旧模型 */
+export function atLatest(item: Review, latest?: Latest): Review {
+  const { primary, model } = item
+  const now = primary && latest?.[primary.code]
+  if (!primary || !model || !now || now.day <= primary.date) return item
+  const next = reprice(now.value, primary.currency, [primary.currency, model.bear, model.base, model.bull])
+  return next ? { ...item, model: next, fragile: next.downside >= -0.05 } : item
+}
+
+/** 有新结论的，评级和分组跟新结论走 */
+export function shownRating(item: Review, c: ThemeCompany, newer?: ReviewedGate) {
+  if (!newer) return { rating: item.rating, group: item.group, changed: item.changed }
+  const rating = newer.rating.replace(/（.*）/, '')
+  const group = rating === '等待证据' ? 'unrated' as const : ratingGroup(rating)
+  return { rating, group, changed: group !== ratingGroup(c.rating) }
 }
 
 type Latest = Record<string, { day: string; value: number }>

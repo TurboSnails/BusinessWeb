@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { ALERTS, FORWARD, NEXT } from './fixtures'
-import { alertCoverage, guideState, modelHoldings, rankingBonds, urgentAlerts } from './model'
+import { alertCoverage, bondWindowText, domesticBondList, nextBuyDay, guideState, modelHoldings, rankingBonds, urgentAlerts } from './model'
 
 const data = { ...FORWARD, rankings: [...FORWARD.rankings, NEXT] }
 const missed = { ...data, missedRankings: [NEXT.rankDate] }
@@ -12,7 +12,7 @@ describe('L-093 北京时间状态', () => {
     ['2026-12-31T09:00:00Z', 'list-ready', data],
     ['2027-01-02T10:00:00Z', 'list-ready', data],
     ['2027-01-04T06:59:59Z', 'rebalance-today', data],
-    ['2027-01-04T07:00:00Z', 'window-passed', data],
+    ['2027-01-04T07:00:00Z', 'switching', data],
     ['2027-01-04T07:00:00Z', 'late', FORWARD],
     ['2027-01-05T10:00:00Z', 'missed', missed],
     ['2026-12-05T10:00:00Z', 'holding', FORWARD],
@@ -79,4 +79,33 @@ describe('风险核查', () => {
     const coverage = { ...ALERTS.coverage, codes: ['127110', '123002', '123091'] }
     expect(alertCoverage({ ...ALERTS, coverage }, bonds, new Date('2026-12-07T08:41:00Z')).unknown).toEqual(new Set(['113001', '123002']))
   })
+})
+
+it('境内三日与指南首日共用月末起点，过了首日仍显示本期截止日', () => {
+  const window = '1 月 4 日开始，最晚 1 月 6 日收盘前买完'
+  for (const at of ['2026-12-26T09:00', '2027-01-04T15:00', '2027-01-06T14:59']) {
+    expect(bondWindowText(new Date(at + ':00+08:00'))).toBe(window)
+  }
+  expect(nextBuyDay(new Date('2026-12-31T14:59:00+08:00'))).toBe('2026-12-31')
+  expect(nextBuyDay(new Date('2026-12-31T15:00:00+08:00'))).toBe('2027-01-04')
+})
+
+it('名单与公告到齐才报数量，已公告和停止交易的都排除', () => {
+  const now = new Date('2026-12-07T08:41:00Z')
+  expect(domesticBondList(null, ALERTS, now).count).toBeNull()
+  expect(domesticBondList(FORWARD, null, now).count).toBeNull()
+  expect(domesticBondList(FORWARD, ALERTS, now)).toMatchObject({
+    count: 0, excluded: ['广核转债（127110）已公告提前收回，不要买。', '长海转债（123091）到期赎回，不要买。'],
+  })
+  const alerts = { ...ALERTS, bonds: { ...ALERTS.bonds, '127110': { name: '广核转债', status: 'clear' as const } } }
+  expect(domesticBondList(FORWARD, alerts, now).count).toBe(1)
+  const ended = { ...FORWARD, holdings: FORWARD.holdings.map(h => ({ ...h, ended: { kind: 'redeem', lb: '2026-12-04' } })) }
+  expect(domesticBondList(ended, alerts, now).excluded).toContain('广核转债（127110）已停止交易。')
+})
+
+it('本期名单未按时记录时，不能拿上期名单算本期可买数', () => {
+  const now = new Date('2027-01-05T09:00:00+08:00')
+  const currentAlerts = { ...ALERTS, asOf: '2027-01-04', checkedAt: '2027-01-04T09:00:00Z' }
+  expect(domesticBondList(FORWARD, currentAlerts, now).count).toBeNull()
+  expect(domesticBondList(data, currentAlerts, now)).toMatchObject({ preview: false, rank: NEXT.rankDate, count: 1 })
 })

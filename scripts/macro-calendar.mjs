@@ -86,7 +86,7 @@ export function parsePage(payload) {
   return payload.data.items.map(parseEntry).filter(Boolean)
 }
 
-// ---- 手动补录：美联储 FOMC、欧洲央行 ------------------------------------------------------
+// ---- 手动补录：美联储 FOMC、欧洲央行、日本央行 ------------------------------------------------------
 // 源站一般到会前几天才录入议息条目（录入后带利率上下限），这里按美联储官网日程先补上，源站有了同类条目就让位。
 // 2026-12-18 核对 https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm ：
 // 决议美东 14:00 公布、主席新闻发布会 14:30；纪要在决议后三周发布（官网原文 "released three weeks after the date of the policy decision"），
@@ -121,6 +121,20 @@ export const ECB_MEETINGS = [
   { start: '2027-12-15', end: '2027-12-16' },
 ]
 
+// 日本央行：2026-12-26 核对 https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm 。决议在会议第二天中午前后公布，没有固定钟点
+// （2026-12-18 那次源站记为北京 12:02）；行长发布会东京 15:30（同次源站记为北京 14:30，相符）。
+export const BOJ_SOURCE = 'https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm'
+export const BOJ_MEETINGS = [
+  { start: '2027-01-21', end: '2027-01-22' },
+  { start: '2027-03-17', end: '2027-03-18' },
+  { start: '2027-04-27', end: '2027-04-28' },
+  { start: '2027-06-10', end: '2027-06-11' },
+  { start: '2027-07-21', end: '2027-07-22' },
+  { start: '2027-09-21', end: '2027-09-22' },
+  { start: '2027-10-28', end: '2027-10-29' },
+  { start: '2027-12-16', end: '2027-12-17' },
+]
+
 const clocks = new Map()
 /** 某时区当地日期 + 时间 → ISO（自动处理夏令时）：逐个整点偏移试，当地日期和钟点都对上的那个。 */
 export function zonedToIso(day, time, timeZone) {
@@ -137,6 +151,7 @@ export function zonedToIso(day, time, timeZone) {
 
 export const easternToIso = (day, time) => zonedToIso(day, time, 'America/New_York')
 const frankfurtToIso = (day, time) => zonedToIso(day, time, 'Europe/Berlin')
+const tokyoToIso = (day, time) => zonedToIso(day, time, 'Asia/Tokyo')
 
 const addDays = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * DAY).toISOString().slice(0, 10)
 const md = day => `${Number(day.slice(5, 7))} 月 ${Number(day.slice(8, 10))} 日`
@@ -144,13 +159,14 @@ const md = day => `${Number(day.slice(5, 7))} 月 ${Number(day.slice(8, 10))} �
 const BANKS = {
   fomc: { country: '美国', region: 'us', url: FOMC_SOURCE },
   ecb: { country: '欧元区', region: 'eu', url: ECB_SOURCE },
+  boj: { country: '日本', region: 'jp', url: BOJ_SOURCE },
 }
 
-function manualEntry(bank, id, at, title, importance, note, match) {
+function manualEntry(bank, id, at, title, importance, note, match, timeKnown = true) {
   const { country, region, url } = BANKS[bank]
   return {
     item: {
-      id: `manual:${bank}:${id}`, kind: 'event', at, day: beijingDay(at), timeKnown: true, country, region,
+      id: `manual:${bank}:${id}`, kind: 'event', at, day: beijingDay(at), timeKnown, country, region,
       title, importance, unit: null, actual: null, forecast: null, previous: null, revised: null, url,
       manual: true, note,
     },
@@ -186,8 +202,17 @@ export function ecbEntries(meetings = ECB_MEETINGS) {
   ])
 }
 
+export function bojEntries(meetings = BOJ_MEETINGS) {
+  return meetings.flatMap(({ start, end }) => [
+    manualEntry('boj', `${end}:decision`, tokyoToIso(end, '12:00'), `日本央行公布利率决议（${rangeOf(start, end)}会议）`, 4,
+      '手动补录：日本央行官网日程。没有固定钟点，一般在北京时间中午前后', /日本央行.*利率决议|日本央行.*目标利率/, false),
+    manualEntry('boj', `${end}:press`, tokyoToIso(end, '15:30'), '日本央行行长召开货币政策新闻发布会', 4,
+      '手动补录：日本央行官网日程', /日本央行.*(新闻发布会|记者会)/),
+  ])
+}
+
 /** 窗口内（到未来 8 周）的手动条目；源站同一天已有同类条目时不补。 */
-export function manualItems(fetched, window, entries = [...fomcEntries(), ...ecbEntries()]) {
+export function manualItems(fetched, window, entries = [...fomcEntries(), ...ecbEntries(), ...bojEntries()]) {
   const until = addDays(window.to, MANUAL_FUTURE_DAYS - 35)
   return entries
     .filter(({ item }) => item.day >= window.from && item.day <= until)
@@ -216,6 +241,9 @@ export async function collect({ now = new Date(), request = createWscnClient(), 
     }
   }
   if (errors.length && !byId.size) throw new Error(`财经日历全部请求失败：${errors.join('；')}`)
+  if (!byId.size && previous?.items?.some(item => !item.manual && item.day >= window.from && item.day <= window.to)) {
+    throw new Error('日历源没有返回条目，保留上次日程')
+  }
   for (const item of manualItems([...byId.values()], window)) byId.set(item.id, item)
   return {
     fetchedAt: now.toISOString(),

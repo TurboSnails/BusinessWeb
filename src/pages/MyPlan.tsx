@@ -208,12 +208,12 @@ export default function MyPlan(): JSX.Element {
             </div>
             <nav aria-label="相关页面">
               <Link to="/invest/returns">我的收益归因</Link>
-              <Link to="/invest/my-plan">返回我的持仓 <ChevronRight size={15} /></Link>
+              <Link to="/invest/my-plan">作者的模拟持仓 <ChevronRight size={15} /></Link>
             </nav>
           </div>
         ) : <>
           <div>
-            <h1 className="rf-title">我的持仓</h1>
+            <h1 className="rf-title">作者的模拟持仓</h1>
             <p className="rf-sub">
               作者模拟组合 · 本金 {OWNER_CAPITAL_USD.toLocaleString('en-US')} 美元 · 按美东时间 {OWNER_ENTRY?.asOf ?? OWNER_START} 的报价模拟建仓 · 未执行真实交易，<span data-testid="ip-disclaimer">不构成投资建议，不承诺收益</span>
             </p>

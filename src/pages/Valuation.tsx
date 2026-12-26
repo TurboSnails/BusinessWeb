@@ -1,3 +1,4 @@
+import { hold } from "../utils/hold";
 import BridgeSetup from "../components/valuation/BridgeSetup";
 import NoCliHint, { noCliDetected } from "../components/valuation/NoCliHint";
 import { bridgeOutdated } from "../services/localBridge";
@@ -343,10 +344,11 @@ function ValuationWorkspace({ market, code }: { market: string; code: string }) 
     <Page className="valuation-page">
       <div className="valuation-shell">
         <PageTitle>公司估值工作台</PageTitle>
+        {!probed && !connected && <div className="plain-card hold-height" style={hold(245, 195)} role="status">正在准备…</div>}
         {probed && !connected && (
           <PlainCard testId="valuation-summary" rows={[]}
-            title="这页要在自己电脑上装一个服务才能用，一般不用管"
-            action={<>想估一家公司，用一键估算：输入名字，直接出合理价。<Link className="valuation-quick__go" to={dcfLinkFromValuationQuery(query, security)}>去一键估算 →</Link></>} />
+            title="输入公司名，就能粗算值多少钱"
+            action={<>输入公司名或代码。查得到财报时，可以估一个参考价。查不到，可以自己填数。想算得更细，要在自己电脑上装一个服务，一般用不着。<Link className="valuation-quick__go" to={dcfLinkFromValuationQuery(query, security)}>查公司并估算</Link></>} />
         )}
         <PlainFold id="valuation-start" title="开始一次估值" defaultOpen={connected || (!!bridge && bridge.kind !== "idle")}
           plain={connected ? "本地服务开着，在这里选公司。" : probed ? "装了本地服务的人，点开用。" : "正在看本地服务开没开。"}>

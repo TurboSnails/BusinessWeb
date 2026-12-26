@@ -87,10 +87,9 @@ describe('前推月度小结', () => {
     // 读取失败的记录不再重复报「中断」
     assert.equal(find(d, 'cbond-l093', 'broken').length, 0)
 
-    // 因子锁箱的复核日写的是 2026-12：本月到达
-    const due = find(d, 'factorlab-cn', 'review-due')
-    assert.equal(due.length, 1)
-    assert.match(due[0].text, /本月（2026-12）到达判定时点/)
+    // 因子锁箱 2026-12 的判定已经做完（done）：不再催
+    assert.equal(find(d, 'factorlab-cn', 'review-due').length, 0)
+    assert.equal(find(d, 'factorlab-hk', 'review-due').length, 0)
     // 下个月没有写定的复核日；12 月以外的复核日不提醒
     assert.equal(d.attention.filter(a => a.kind === 'review-soon').length, 0)
     assert.equal(find(d, 'etf-timing', 'review-due').length, 0)
@@ -112,6 +111,9 @@ describe('前推月度小结', () => {
 
     const past = buildDigest({ mod, loaded: {}, now: new Date('2029-12-20T04:00:00Z') })
     assert.match(find(past, 'cbond-l093', 'review-due')[0].text, /2029-12-03 的判定时点已到/)
+    // 只写到月份的复核日：当月就提醒
+    const month = buildDigest({ mod, loaded: {}, now: new Date('2027-12-10T04:00:00Z') })
+    assert.match(find(month, 'factorlab-cn', 'review-due')[0].text, /本月（2027-12）到达判定时点/)
   })
 
   it('写入幂等：同月重跑覆盖，index 去重并按月份倒序', async () => {

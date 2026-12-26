@@ -16,16 +16,16 @@ export interface Outcome {
 }
 
 /** 核对日：没有结果的事项写「到这一天没查到」 */
-export const OUTCOME_DAY = '2026-12-24'
+export const OUTCOME_DAY = '2026-12-26'
 
 const CHIP_BILL_EVENT = '特朗普决定签不签芯片出口管制法案（S.6088）的期限'
 const chipBillSources = [
-  { label: '美国广播公司 12-22', href: 'https://abcnews.com/Politics/trump-noncommittal-signing-chip-export-control-bill-congress/story?id=139132170' },
-  { label: '美国之音 12-23', href: 'https://www.voachinese.com/a/trump-warns-chip-export-bill-could-trigger-large-scale-trade-war-with-china-20261223/8239213.html' },
-  { label: '华尔街见闻 12-24', href: 'https://wallstreetcn.com/articles/3788826' },
+  { label: '半岛电视台 12-25', href: 'https://www.aljazeera.com/news/2026/12/25/trump-set-to-sign-bill-seeking-ai-chip-curbs-on-china-what-we-know' },
+  { label: '雅虎新闻 12-24', href: 'https://www.yahoo.com/news/politics/articles/trump-tells-nbc-sign-chip-211340925.html' },
+  { label: '中国商务部 12-25', href: 'https://www.mofcom.gov.cn/xwfb/xwfyrth/art/2026/art_4f1aca32e418439db04c76bdc83e97a6.html' },
   { label: '期限怎么算', href: 'https://casrai.org/news/us-china-truce-july-2027-bis-affiliates-rule' },
 ]
-const chipBillNews = '特朗普还没表态签不签，但口气偏向不签：12-22 说「再看看」，12-23 说「芯片市场正在崩盘」，这个法案很可能引发大规模贸易战。12-24 有预测市场把「否决」的可能性估到约 65%。到 1 月 1 日既不签也不否决，就自动生效。如果否决，国会要在 1 月 3 日换届前推翻，来不及就作废，得等新国会重新通过。'
+const chipBillNews = `特朗普 12-24 对美国 NBC 电视台说会签：「这个法案可能带来很多麻烦，但我会签」，还说不会否决。前两天他的口气还是偏向不签，所以也可能再变。哪天签，他和白宫都没说。到 ${OUTCOME_DAY}，还没查到已经签字的公告。到 1 月 1 日不签也不否决，法案一样会生效。中国商务部说，真的实施就会反制。`
 
 const outcomes: Record<MidTermTheme['id'], Record<string, Outcome>> = {
   ai: {
@@ -33,7 +33,7 @@ const outcomes: Record<MidTermTheme['id'], Record<string, Outcome>> = {
       day: '2026-12-24',
       early: true,
       text: chipBillNews,
-      so: '签和不签都有可能，先不押结果。12-22 芯片股大跌（费城半导体指数一天跌 5.5%），说明市场怕它生效；真否决了，短期压力会小一些，但新国会可能再来一次。评级不变。',
+      so: '多半会生效。12-22 芯片股大跌过一次（费城半导体指数一天跌 5.5%），说明市场怕它；真签字、中国出反制的那几天，股价还可能大起大落。评级不变，不用抢在前面买卖。',
       sources: chipBillSources,
     },
     '英伟达 10-Q 延展期截止（12b-25 规则：原截止日后 5 个日历日）': {
@@ -68,6 +68,18 @@ const outcomes: Record<MidTermTheme['id'], Record<string, Outcome>> = {
     },
   },
   oncology: {
+    'intismeran 上市申请是否提交；RESULTS Act 能否通过': {
+      day: '2026-12-22',
+      text: '两件都有结果。第一件：定制抗癌疫苗的上市申请，美国药监局 12-22 公布已受理，还给了加快审批，2027-06-28 前决定批不批。试验有 1,137 个做完手术的皮肤癌（黑色素瘤）病人。加了这个疫苗的，两年没复发的占 82.2%，没加的占 70.0%。能不能让人活得更久，还看不出来。第二件：原来盯的那个法案（RESULTS Act）没单独通过，但国会 12-20 通过了另一个医疗法案，把检验费降价推迟到 2028 年，12-22 已送交总统，还没查到签字。就算不签，也要到 2027-04-01 才开始降。',
+      so: '两件都是好消息。原来担心 2027 年 1 月 1 日就降检验费，这一关先过了。疫苗就算批了，检测公司也只多一点收入，利润表最先受益的是莫德纳和默沙东。评级不变，不因为这条新闻去买。',
+      sources: [
+        { label: 'OncLive 12-22', href: 'https://www.onclive.com/view/fda-grants-priority-review-to-intismeran-pembrolizumab-in-melanoma' },
+        { label: '审批日期', href: 'https://www.pharmaceutical-technology.com/news/priority-review-countdown-begins-for-moderna-and-msds-personalised-cancer-vaccine/' },
+        { label: '医疗法案内容', href: 'https://hooperlundy.com/congress-passes-bipartisan-health-care-package-addressing-medicare-payments-medicaid-medicare-advantage-and-health-care-transparency/' },
+        { label: '检验费推迟到哪天', href: 'https://synergiehealthcare.com/blog/medicare-lab-cuts-delayed-what-labs-should-budget-2027/' },
+        { label: '送交总统', href: 'https://watch.vote/congress/119/bills/119-hr-2290' },
+      ],
+    },
     'BillionToOne Northstar Clear MRD 上市': {
       day: '2026-12-15',
       text: '12-15 按时上市，只要抽一管血。公司自己的肠癌对照研究里，和需要肿瘤组织的方法 96% 一致。刚上市时还没有美国医保付费，公司预计 2027 年只带来少量收入。',
@@ -105,7 +117,7 @@ const outcomes: Record<MidTermTheme['id'], Record<string, Outcome>> = {
     },
     '美国国防法案表决（含 MATCH Act、Chip Security Act 等）': {
       day: '2026-12-21',
-      text: '国防法案卡住了，芯片条款被单独拿出来，变成 S.6088。两院都通过了（众议院 331 比 0），12-21 已送到特朗普那里，到 12-24 还没签。条文写明：关键设备（包括所有浸没式光刻机）对中国管制，被限制的工厂买不到；维修要先拿许可，不是一律禁止。荷兰、日本等国要在 150 天内跟上，最多再延 90 天。',
+      text: '国防法案卡住了，芯片条款被单独拿出来，变成 S.6088。两院都通过了（众议院 331 比 0），12-21 已送到特朗普那里；他 12-24 说会签，还没查到签字的公告。条文写明：关键设备（包括所有浸没式光刻机）对中国管制，被限制的工厂买不到；维修要先拿许可，不是一律禁止。荷兰、日本等国要在 150 天内跟上，最多再延 90 天。',
       so: '还没成为法律，原来写的「禁止维修」也没有出现，评级先不变。签字以后，最该看维修许可批不批、荷兰跟不跟。',
       sources: [
         { label: '法案全文', href: 'https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm' },
@@ -129,7 +141,7 @@ const outcomes: Record<MidTermTheme['id'], Record<string, Outcome>> = {
       day: '2026-12-24',
       early: true,
       text: chipBillNews,
-      so: '生效了，中芯、华虹、长鑫买设备会更难；否决了，这一关先过去，但新国会可能再来一次。两种都有可能，先不押结果，评级不变。',
+      so: '多半会生效。那样中芯、华虹、长鑫以后买设备会更难，修设备也要先拿许可。接下来看哪天签、荷兰和日本跟不跟、中国怎么反制。评级不变。',
       sources: chipBillSources,
     },
   },

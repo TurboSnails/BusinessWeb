@@ -11,7 +11,8 @@ const renderPage = (showPdf?: boolean) => render(<MemoryRouter><MyBooks showPdf=
 describe('我的书', () => {
   it('卡片左侧仍是进入网页版的链接', () => {
     renderPage()
-    const link = screen.getByRole('link', { name: /查看本书/ })
+    const link = screen.getByRole('link', { name: /选一条阅读路线/ })
+    expect(link.textContent).toContain('第一次读，进去选「省心起步」。')
     expect(link.getAttribute('href')).toBe('/first-book/slow-is-fast')
   })
 
@@ -52,6 +53,6 @@ describe('我的书', () => {
 
   it('隐藏 PDF 时网页版入口不受影响', () => {
     renderPage()
-    expect(screen.getByRole('link', { name: /查看本书/ }).getAttribute('href')).toBe('/first-book/slow-is-fast')
+    expect(screen.getByRole('link', { name: /选一条阅读路线/ }).getAttribute('href')).toBe('/first-book/slow-is-fast')
   })
 })

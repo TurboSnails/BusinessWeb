@@ -64,6 +64,9 @@ describe('blog route SEO', () => {
       })
     }
   })
+  it.each(['/lab/etf-watch-pool', '/lab/etf-macd-good', '/lab/etf-hs300-timing'])('%s 的浏览器标题标明存档', path => {
+    expect(resolveSeo(path).title).toContain('存档')
+  })
   it('ETF 清单页有独立标题而不是「页面不存在」', () => {
     expect(resolveSeo('/industry-etf')).toMatchObject({ known: true, title: 'ETF 与债券基金清单' })
   })

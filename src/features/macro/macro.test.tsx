@@ -20,7 +20,7 @@ beforeAll(() => {
   vi.stubGlobal('scrollTo', () => {})
   vi.stubGlobal('fetch', vi.fn(async (url: string) => ({ ok: true, json: async () => (String(url).includes('macro-cn') ? cnSnapshot : snapshot) }) as Response))
 })
-afterEach(() => cleanup())
+afterEach(() => { cleanup(); vi.useRealTimers() })
 const renderAt = (path = '/monitor') => render(<MemoryRouter initialEntries={[path]}><Monitor /></MemoryRouter>)
 
 describe('宏观指标规则', () => {
@@ -104,9 +104,13 @@ describe('宏观温度页面', () => {
   })
 
   it('默认显示温度总览：风险预算阶段、数据日期与使用原则', async () => {
+    // 按快照生成那天看：过几天没更新时会改成「数据要先核对」，那条在别处测
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date((snapshot as unknown as { generatedAt: string }).generatedAt) })
     renderAt()
     const hero = await screen.findByRole('region', { name: '风险预算阶段' })
-    expect(within(hero).getByRole('heading', { level: 2 }).textContent).toMatch(/出事/)
+    const title = within(hero).getByRole('heading', { level: 2 }).textContent
+    if (within(hero).queryByText(/阶段：预警/)) expect(title).toBe('美国市场出现预警，先暂停新买个股')
+    else expect(title).toMatch(/出事/)
     expect(hero.textContent).toMatch(/阶段：(常态|预警|防御|危机)/)
     expect(hero.textContent).toContain('要做什么：')
     expect(screen.getByText(/美国数据更新于/)).toBeTruthy()

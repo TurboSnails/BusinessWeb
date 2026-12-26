@@ -30,7 +30,8 @@ export type ComponentState = {
   unit: string             // '%' | '百分点' | '百分位' | '' …
   display: string          // 已格式化的大白话读数，如「0.00 个百分点（10 月）」
   observedOn: string | null   // 观测期
-  availableOn: string | null  // 按发布滞后推算的可得日
+  releasedOn?: string
+  availableOn: string | null
   stale: boolean
   score: ComponentScore | null
   rule: string             // 阈值规则全文

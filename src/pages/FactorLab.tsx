@@ -236,6 +236,12 @@ function Candidates({ data }: { data: FactorLabData }): JSX.Element | null {
   )
 }
 
+/** 这一轮的候选都确认过了：里面写的「打算怎么确认」要标明是当时的计划 */
+const roundSummary = (r: Round): string => {
+  const factors = Object.values(r.candidates ?? {}).flat()
+  return factors.length && factors.every(f => OUTCOMES[f]) ? (r.summary ?? '').replace(/写 L-\d+ 预注册/, '当时的计划：$&') : r.summary ?? ''
+}
+
 function Rounds({ rounds }: { rounds: Round[] }): JSX.Element {
   return (
     <PlainFold id="fl-rounds" title="每一轮试了什么" plain={`试了 ${rounds.length} 轮，大部分第一关就没过。`}>
@@ -262,7 +268,7 @@ function Rounds({ rounds }: { rounds: Round[] }): JSX.Element {
                   </span>
                 </summary>
                 <div className="fl-round__detail">
-                  {r.summary ? <p>{r.summary}</p> : <p>还没有结果。</p>}
+                  {r.summary ? <p>{roundSummary(r)}</p> : <p>还没有结果。</p>}
                   {hits.length ? <p>候选：{hits.join('、')}</p> : null}
                 </div>
               </details>

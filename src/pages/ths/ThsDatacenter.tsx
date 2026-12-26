@@ -1,9 +1,12 @@
 // 同花顺 · 数据中心（/ths-mood/datacenter）：功能对照同花顺 App 宫格「特色数据」里的列表类入口——打新日历与次新股、限售解禁、
 // 重要股东增减持、股权质押与商誉、股票回购、研报评级（东方财富研报中心公开列表）。数据：public/data/ths-tab-datacenter.json（scripts/ths-datacenter.mjs 盘后生成，
 // 来源东方财富数据中心公开报表与日 K）。只列客观数值与阈值说明，不做评级，不是买卖建议。
+import { aboutYi } from '../../utils/aboutYi'
+import { daysBetween } from '../../../scripts/lib/trading-calendar.mjs'
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PlainCard, { type PlainRow } from '../../components/PlainCard'
+import { monthDay } from '../../utils/monthDay'
 import PlainFold from '../../components/PlainFold'
 import { Callout, EmptyState, LoadError, Page, PageDataFreshness, Segmented, TableWrap } from '../../components/ui'
 import { PageTitle } from '../../components/ui/PageTabs'
@@ -101,7 +104,7 @@ function TopPanel({ d }: { d: Data }): JSX.Element {
       </div>
       <div className="dc-top__cell">
         <span className="dc-top__label">未来 30 日解禁市值</span>
-        <strong className="dc-top__value">{money(up.cap)}</strong>
+        <strong className="dc-top__value">{aboutCap(up.cap)}</strong>
         <span className="dc-top__sub">{up.count} 批次{up.capMissing ? ` · ${up.capMissing} 批没有股价，没算` : ''}</span>
       </div>
       <div className="dc-top__cell">
@@ -118,6 +121,8 @@ function TopPanel({ d }: { d: Data }): JSX.Element {
   )
 }
 
+const aboutCap = (yuan: number | null | undefined): string => aboutYi(yuan == null ? null : yuan / 1e8)
+
 /** 近 30 日增减持净额：没公布均价的按收盘价估算。只加有均价的会失真（2026-12-24：187 条卖出里 170 条没有均价）；旧文件没有估算时算不出来 */
 const holderNet = (h: Data['holders']): number | null => (h.est?.inc == null || h.est.dec == null ? null : h.est.inc - h.est.dec)
 
@@ -128,16 +133,21 @@ function Summary({ d }: { d: Data }): JSX.Element {
   const pledged = d.pledge.counts['50']
   const rows: PlainRow[] = [
     { id: 'peak', label: '解禁最多的一天', word: peak ? `${md(peak.date)}，${money(peak.cap)}元` : '没有', tone: 'mid' },
-    { id: 'holders', label: '近 30 天大股东', word: net === null ? '金额算不全' : `${net < 0 ? '卖的比买的多' : '买的比卖的多'} ${money(Math.abs(net))}元`, tone: 'mid' },
+    { id: 'holders', label: `大股东（${monthDay(d.holders.from)}到 ${monthDay(d.holders.to)}）`, word: net === null ? '金额算不全' : `${net < 0 ? '卖的比买的多' : '买的比卖的多'} ${money(Math.abs(net))}元`, tone: 'mid' },
     { id: 'broke', label: '新股跌破发行价的', word: s.brokeRate === null ? '—' : `${pct(s.brokeRate, false, 1)}（${s.brokeCount} / ${s.valid} 只）`, tone: 'mid' },
     { id: 'ipo', label: '等着申购的新股', word: `${waiting} 只`, tone: 'mid' },
     { id: 'pledge', label: '股份押出去超一半的', word: pledged === undefined ? '—' : `${pledged} 只`, tone: 'mid' },
   ]
+  const days = daysBetween(d.asOf, up.to)
+  const period = Number.isFinite(days) ? `未来 ${days} 天，` : ''
+  const estimate = up.cap === null ? '解禁金额暂时算不出来。'
+    : `按 ${monthDay(d.asOf)}收盘价估算。能估价的批次合计${aboutCap(up.cap)}元。`
+  const missing = up.capMissing ? `${up.cap === null ? '有' : '另有'} ${up.capMissing} 批缺少股价。` : ''
   return <PlainCard testId="ths-datacenter-summary"
-    title={up.cap === null ? '未来 30 天的解禁金额暂时算不出来' : `未来 30 天有 ${money(up.cap)}元股票解禁（可以开始卖了）`}
+    title={`${period}部分限售股票将可以出售。${estimate}${missing}`}
     action="手里有股票的，先点开「限售解禁」看它在不在名单里，再看质押和商誉。这些都不是买入信号。"
     rows={rows}
-    note={`解禁：以前不能卖的股票可以卖了。质押：股东把股票押出去借钱。大股东没公布成交价的，按收盘价估算。${up.capMissing ? `解禁里有 ${up.capMissing} 批没有股价，没算进去。` : ''}`} />
+    note="质押：股东把股票押出去借钱。大股东没公布成交价的，按收盘价估算。" />
 }
 
 /* ---------- 新股与次新 ---------- */
@@ -231,9 +241,9 @@ function LiftCard({ d }: { d: Data }): JSX.Element {
     { key: 'type', label: '限售类型', render: r => <span className="dc-type">{r.type}</span> },
   ]
   return (
-    <PlainFold id="ths-dc-lift" title="限售解禁" plain={`解禁是以前不能卖的股票可以卖了。未来 30 天 ${up.count} 批，${up.cap === null ? '金额算不出来' : `共 ${money(up.cap)}元`}。`}>
+    <PlainFold id="ths-dc-lift" title="限售解禁" plain={`解禁是以前不能卖的股票可以卖了。未来 30 天 ${up.count} 批，${up.cap === null ? '金额算不出来' : `共${aboutCap(up.cap)}元`}。`}>
       <Segmented items={[{ id: 'up', label: '未来 30 日' }, { id: 'past', label: '近 30 日已解禁' }]} value={view} onChange={setView} label="解禁区间" />
-      <p className="mm-method">{view === 'up' ? `${up.from} 至 ${up.to}：${up.count} 批次，合计 ${money(up.cap)}` : `${past.from} 至 ${past.to}：${past.count} 批次已解禁。T 日指解禁当天。`}</p>
+      <p className="mm-method">{view === 'up' ? `${up.from} 至 ${up.to}：${up.count} 批次，合计${aboutCap(up.cap)}元` : `${past.from} 至 ${past.to}：${past.count} 批次已解禁。T 日指解禁当天。`}</p>
       {view === 'up' && up.byDate.length > 0 && (
         <MoreRows total={up.byDate.length} unit="天">
           <ul className="dc-days" aria-label="按解禁日汇总">

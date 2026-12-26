@@ -35,22 +35,22 @@ export default function EtfOverview({ summary, status, onRetry, onPickGroup }: {
 
       <p className="etf-overview__lead">
         {counted} 只场内 ETF 里，
-        <strong className="etf-tone-up">{up} 只</strong>处在上升趋势，
-        <strong className="etf-tone-flat">{sideways} 只</strong>在震荡，
-        <strong className="etf-tone-down">{down} 只</strong>处在下降趋势{na > 0 ? `，${na} 只暂不判断` : ''}。
+        <strong className="etf-tone-up">{up} 只</strong>往上，
+        <strong className="etf-tone-flat">{sideways} 只</strong>没方向，
+        <strong className="etf-tone-down">{down} 只</strong>往下{na > 0 ? `，${na} 只暂不判断` : ''}。
         {summary.otherDates.length > 0 ? '按各自的数据日看，' : '最近一个交易日，'}{summary.todayUp} 只上涨、{summary.todayDown} 只下跌{summary.todayFlat > 0 ? `、${summary.todayFlat} 只持平` : ''}。
       </p>
 
-      <div className="etf-trendbar" role="img" aria-label={`上升趋势 ${up} 只，震荡 ${sideways} 只，下降趋势 ${down} 只`}>
+      <div className="etf-trendbar" role="img" aria-label={`往上 ${up} 只，没方向 ${sideways} 只，往下 ${down} 只`}>
         {up > 0 && <span className="etf-trendbar__seg etf-trendbar__seg--up" style={{ width: seg(up) }} />}
         {sideways > 0 && <span className="etf-trendbar__seg etf-trendbar__seg--sideways" style={{ width: seg(sideways) }} />}
         {down > 0 && <span className="etf-trendbar__seg etf-trendbar__seg--down" style={{ width: seg(down) }} />}
         {na > 0 && <span className="etf-trendbar__seg etf-trendbar__seg--na" style={{ width: seg(na) }} />}
       </div>
       <div className="etf-trendbar__legend" aria-hidden="true">
-        <span><i className="etf-dot etf-dot--up" />上升 {up}</span>
-        <span><i className="etf-dot etf-dot--sideways" />震荡 {sideways}</span>
-        <span><i className="etf-dot etf-dot--down" />下降 {down}</span>
+        <span><i className="etf-dot etf-dot--up" />往上 {up}</span>
+        <span><i className="etf-dot etf-dot--sideways" />没方向 {sideways}</span>
+        <span><i className="etf-dot etf-dot--down" />往下 {down}</span>
       </div>
 
       <div className="etf-overview__grid">
@@ -98,8 +98,8 @@ export function EtfHowToRead(): JSX.Element {
     <details className="etf-howto">
       <summary>怎么看这张表？（30 秒看懂走势标签和指标）</summary>
       <dl>
-        <dt>上升趋势 / 震荡 / 下降趋势</dt>
-        <dd>看周线定中期方向、日线做确认：周线的均线向上排开、日线没转弱，算<b className="etf-tone-up">上升趋势</b>；周线向下排开、日线没转强，算<b className="etf-tone-down">下降趋势</b>；其他都算<b className="etf-tone-flat">震荡</b>。旁边的「短期转强 / 短期回调」等是日线和周线不一致时的提示。点「为什么」能看到依据。</dd>
+        <dt>往上 / 没方向 / 往下</dt>
+        <dd>看周线定中期方向、日线做确认：周线的均线向上排开、日线没转弱，算<b className="etf-tone-up">往上</b>；周线向下排开、日线没转强，算<b className="etf-tone-down">往下</b>；其他都算<b className="etf-tone-flat">没方向</b>。旁边的「短期转强 / 短期回调」等是日线和周线不一致时的提示。点「为什么」能看到依据。</dd>
         <dt>均线、均线多头 / 空头</dt>
         <dd>均线就是最近 5 天、10 天、20 天收盘价的平均。价格在三条均线上面、短的均线在长的上面，叫「多头排列」，说明一直在涨；反过来叫「空头排列」，说明一直在跌；交错在一起就是震荡。</dd>
         <dt>MACD 偏多 / 偏空</dt>

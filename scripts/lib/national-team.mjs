@@ -1,6 +1,7 @@
 // 国家队持仓：东方财富「十大流通股东」采集与聚合（纯函数 + 网络层，便于测试）。
 // 口径：A 股个股，按报告期（季度末）。国家队 = 名称严格匹配的汇金/证金/社保等机构，
 // 不用「含某字」的宽松匹配（"证金"会误中"中证金融"类产品）。
+import { checkSplit, entryFor, needsClassPricing } from './national-team-prices.mjs'
 import { cnExchangeOf } from './security-id.mjs'
 
 export const GROUPS = [
@@ -22,6 +23,7 @@ const RULES = [
   ['证金公司', /^中国证券金融股份有限公司(转融通.*)?$/],
   ['社保基金', /^全国社保(基金)?[^-]{1,10}组合$/],
   ['社保基金', /^[^-]{2,20}-社保基金[^-]{1,10}组合$/],
+  ['社保基金', /^(社保基金理事会|社会保障基金理事会|全国社会保障基金理事会\(社保基金会\))$/],
   ['社保基金', /^全国社会保障基金理事会(转持.{0,4})?$/],
   ['养老基金', /^基本养老保险基金[^-]{1,10}组合$/],
   ['国新投资', /^国新投资有限公司$/],
@@ -90,7 +92,7 @@ export async function getJson(params, { retries = 4, timeoutMs = 30000, fetchImp
 
 const HOLDER_FIELDS = [
   'SECURITY_CODE', 'SECURITY_NAME_ABBR', 'HOLDER_NAME', 'HOLDER_RANK', 'HOLD_NUM',
-  'HOLD_RATIO', 'HOLDER_MARKET_CAP', 'HOLDER_NEWTYPE', 'END_DATE',
+  'SHARES_TYPE', 'HOLD_RATIO', 'HOLDER_MARKET_CAP', 'HOLDER_NEWTYPE', 'END_DATE',
 ].join(',')
 
 const num = v => {
@@ -151,7 +153,9 @@ export function summarizePeriod(end, rows) {
     codes.add(r.SECURITY_CODE)
     const group = classifyHolder(r.HOLDER_NAME)
     if (!group) continue
+    if (end >= '2026-06-30' && !r.SHARES_TYPE) throw new Error(`${end} ${r.SECURITY_CODE} 缺股份性质`)
     nt.push({
+      shareType: r.SHARES_TYPE,
       code: r.SECURITY_CODE, name: String(r.SECURITY_NAME_ABBR ?? '').trim(),
       holder: String(r.HOLDER_NAME).trim(), group, rank: num(r.HOLDER_RANK),
       num: num(r.HOLD_NUM), ratio: num(r.HOLD_RATIO), mv: num(r.HOLDER_MARKET_CAP),
@@ -242,14 +246,47 @@ const round = (v, d = 0) => {
   return Math.round(v * k) / k
 }
 
+// 各期都按代码与股东名匹配报告，旧表简称也指向同一个账户。
+// 只在聚合前换算一次，原始东财市值始终保留，离线重建不会重复折算。
+function pricePeriod(period, prices) {
+  const values = new Map()
+  const nt = period.nt.map(row => {
+    const split = entryFor(prices, row)
+    if (!split) {
+      if (needsClassPricing(row, period.end)) throw new Error(`${period.end} ${row.code} ${row.holder} 缺股类报价`)
+      return row
+    }
+    if (row.shareType && row.shareType !== 'A股,H股' && row.shareType !== 'H股,A股' && row.shareType !== 'H股') {
+      throw new Error(`${period.end} ${row.code} 股类与已核报告不符`)
+    }
+    const { aShares, hShares, aClose, hClose } = split
+    checkSplit(split, row, period.end)
+    for (const [value, field] of [[aClose, 'A 股收盘价'], [hClose, 'H 股收盘价'], [prices.hkdCny, '同日港元兑人民币汇率']]) {
+      if (!(Number.isFinite(value) && value > 0)) throw new Error(`${period.end} ${row.code} 请补${field}`)
+    }
+    const mv = aShares * aClose + hShares * hClose * prices.hkdCny
+    const num = aShares + hShares
+    const ratio = split.sourceShares == null ? row.ratio : round(num / split.totalShares * 100, 4)
+    const valued = { mv, num, ratio }
+    values.set(`${row.code}|${row.holder}`, valued)
+    return { ...row, ...valued, pricing: { aShares, hShares, aClose, hClose, hkdCny: prices.hkdCny, report: split.report } }
+  })
+  if (!values.size) return period
+  const top10 = { ...period.top10 }
+  for (const { code } of prices.holdings) {
+    if (top10[code]) top10[code] = top10[code].map(r => ({ ...r, ...values.get(`${code}|${r.holder}`) }))
+  }
+  return { ...period, nt, top10 }
+}
+
 /**
  * periods: [{end, coverage, nt, top10}]（升序）；industryMap: {code: {primary, all}}
  * 返回前端需要的全部产物。行业用「当前分类」套用到所有历史期（页面需注明）。
  */
-export function buildDataset(periods, industryMap, { generatedAt, includeExtended = true } = {}) {
+export function buildDataset(periods, industryMap, { generatedAt, includeExtended = true, pricing = {} } = {}) {
   const allowed = new Set(GROUPS.filter(g => includeExtended || g.core).map(g => g.id))
   const ends = matureEnds(periods)
-  const used = periods.filter(p => ends.includes(p.end))
+  const used = periods.filter(p => ends.includes(p.end)).map(p => pricePeriod(p, pricing[p.end]))
   if (!used.length) throw new Error('没有成熟的报告期')
   const idx = new Map(ends.map((e, i) => [e, i]))
 
@@ -301,7 +338,7 @@ export function buildDataset(periods, industryMap, { generatedAt, includeExtende
   const holdersByStock = {}
   for (const r of latest.nt) {
     if (!allowed.has(r.group)) continue
-    ;(holdersByStock[r.code] ??= []).push({ g: r.group, h: r.holder, num: round(r.num), ratio: round(r.ratio, 4), mv: round(r.mv) })
+    ;(holdersByStock[r.code] ??= []).push({ g: r.group, h: r.holder, num: round(r.num), ratio: round(r.ratio, 4), mv: round(r.mv), ...(r.pricing && { pricing: r.pricing }) })
   }
   for (const list of Object.values(holdersByStock)) list.sort((a, b) => b.mv - a.mv)
 
@@ -325,16 +362,15 @@ export function buildDataset(periods, industryMap, { generatedAt, includeExtende
   // 行业快照（本期）
   const indSnap = new Map()
   for (const s of snapshot) {
-    const cell = indSnap.get(s.ind) ?? { name: s.ind, n: 0, mv: 0, mvPrev: 0, rw: 0, newN: 0 }
+    const cell = indSnap.get(s.ind) ?? { name: s.ind, n: 0, mv: 0, rw: 0, newN: 0 }
     cell.n += 1
     cell.mv += s.mv
-    cell.mvPrev += s.mvPrev ?? 0
     cell.rw += s.ratio * s.mv
     if (s.isNew) cell.newN += 1
     indSnap.set(s.ind, cell)
   }
   const industries = [...indSnap.values()].map(c => ({
-    name: c.name, n: c.n, mv: round(c.mv), mvPrev: prev >= 0 ? round(c.mvPrev) : null,
+    name: c.name, n: c.n, mv: round(c.mv), mvPrev: prev >= 0 ? round(indSeries.get(c.name).mv[prev]) : null,
     ratio: c.mv ? round(c.rw / c.mv, 2) : 0, newN: c.newN,
   })).sort((a, b) => b.mv - a.mv)
 

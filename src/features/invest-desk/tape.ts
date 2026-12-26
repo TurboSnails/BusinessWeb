@@ -88,9 +88,9 @@ function volumeSurgeTape(raw: unknown, day: string): Tape | null {
     const change1d = finite(item.change1d)
     const volume = finite(item.volume)
     rows.push({
-      name: symbol,
-      value: compact(ratio) + '× 均量',
-      detail: name + ' · 日涨跌 ' + signedPct(change1d) + (volume === null ? '' : ' · 成交 ' + compact(volume, 0) + ' 股'),
+      name: name === symbol ? symbol : name + '（' + symbol + '）',
+      value: '成交是平时的 ' + (ratio >= 10 ? String(Math.round(ratio)) : compact(ratio)) + ' 倍',
+      detail: '只是看看，不用跟着买 · 日涨跌 ' + signedPct(change1d) + (volume === null ? '' : ' · 成交 ' + compact(volume, 0) + ' 股'),
     })
   }
   if (!rows.length) return null
@@ -101,8 +101,8 @@ function volumeSurgeTape(raw: unknown, day: string): Tape | null {
     title: '成交量异动',
     date: asOf,
     source: '美股数据中心 · 成交量激增（Yahoo 日线）',
-    note: '美股样本不限于 SPY 或 QQQ 成分。放量不代表净买入。' + scope
-      + (thr === null ? '' : '。门槛为相对 20 日均量 ≥ ' + thr + ' 倍')
+    note: '美股样本不限于 SPY 或 QQQ 成分。买卖变多不代表买的人比卖的人多。' + scope
+      + (thr === null ? '' : '。达到最近 20 天平均成交量的 ' + thr + ' 倍才列出')
       + '。按相对均量倍数列出前 ' + rows.length + ' 只。',
     to: '/invest/us-data?tab=volume-surge',
     rows,

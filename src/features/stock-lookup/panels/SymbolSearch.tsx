@@ -1,5 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from 'react'
 import type { StockLookupApi, SymbolHit } from '../types'
+import { bestByName, hasChinese, searchByName } from './companySearch'
 import { loadRecentSymbols, pushRecentSymbol, type RecentHit } from './recentSymbols'
 import { EXAMPLE_SYMBOLS, parseLookupSymbol } from './symbolParse'
 
@@ -18,6 +19,10 @@ export function SymbolSearch({ api, onSelect, showExamples }: SymbolSearchProps)
   const [active, setActive] = useState(-1)
   const [recent, setRecent] = useState<RecentHit[]>(() => loadRecentSymbols())
   const [searching, setSearching] = useState(false)
+  /** hits 属于哪次输入；回车只认和输入框一致的候选 */
+  const [hitsFor, setHitsFor] = useState('')
+  const latestRef = useRef('')
+  latestRef.current = q.trim()
   const abortRef = useRef<AbortController | null>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
 
@@ -32,20 +37,21 @@ export function SymbolSearch({ api, onSelect, showExamples }: SymbolSearchProps)
     const ac = new AbortController()
     abortRef.current = ac
     setSearching(true)
+    const show = (list: SymbolHit[], done: boolean): void => {
+      if (ac.signal.aborted) return
+      setHits(list)
+      setHitsFor(needle)
+      setOpen(true)
+      setActive(list.length ? 0 : -1)
+      if (done) setSearching(false)
+    }
     const timer = window.setTimeout(() => {
-      void api.search(needle, ac.signal).then(
-        list => {
-          if (ac.signal.aborted) return
-          setHits(list)
-          setOpen(true)
-          setActive(list.length ? 0 : -1)
-          setSearching(false)
-        },
-        () => {
-          if (ac.signal.aborted) return
-          setHits([])
-          setSearching(false)
-        },
+      const search = hasChinese(needle)
+        ? searchByName(api, needle, ac.signal, list => show(list, false))
+        : api.search(needle, ac.signal)
+      void search.then(
+        list => show(list, true),
+        () => show([], true),
       )
     }, 250)
     return () => {
@@ -93,13 +99,22 @@ export function SymbolSearch({ api, onSelect, showExamples }: SymbolSearchProps)
       return
     }
     if (e.key === 'Enter') {
+      // 中文输入法选字时的回车不算提交
+      if (e.nativeEvent.isComposing) return
       e.preventDefault()
-      if (open && active >= 0 && hits[active]) {
+      const raw = q.trim()
+      if (open && active >= 0 && hits[active] && hitsFor === raw) {
         commit(hits[active].symbol, hits[active].name)
         return
       }
-      const raw = q.trim()
       if (!raw) return
+      if (hasChinese(raw)) {
+        // 中文名不能当代码查；查不到时下面会显示「没找到」
+        void bestByName(api, raw).then(hit => {
+          if (hit && latestRef.current === raw) commit(hit.symbol, hit.name)
+        })
+        return
+      }
       const parsed = parseLookupSymbol(raw)
       commit(parsed?.symbol ?? raw)
     }
@@ -118,7 +133,7 @@ export function SymbolSearch({ api, onSelect, showExamples }: SymbolSearchProps)
           aria-expanded={open && hits.length > 0}
           aria-controls={listId}
           aria-activedescendant={active >= 0 ? `${listId}-opt-${active}` : undefined}
-          placeholder="例如 MRVL、hk00700、sh600519"
+          placeholder="例如 腾讯、茅台、MRVL"
           value={q}
           autoComplete="off"
           onChange={e => { setQ(e.target.value); setOpen(true) }}
@@ -145,6 +160,9 @@ export function SymbolSearch({ api, onSelect, showExamples }: SymbolSearchProps)
             </li>
           ))}
         </ul>
+      )}
+      {hasChinese(q) && !searching && hitsFor === q.trim() && hits.length === 0 && (
+        <p className="sl-muted" role="status">没找到，试试代码，例如 600519、hk00700、AAPL。</p>
       )}
       {showExamples && (
         <div className="sl-examples">

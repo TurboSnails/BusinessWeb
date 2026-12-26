@@ -81,7 +81,7 @@ describe('ChangePanel（什么时候会变）', () => {
     // 翻档条件复用 TriggersPanel，旧锚点 #cs-triggers 在这一块里
     const triggers = document.getElementById('cs-triggers')
     expect(triggers && screen.getByTestId('cs-change').contains(triggers)).toBe(true)
-    expect(screen.getByTestId('cs-triggers-down').textContent).toContain('会降一档')
+    expect(screen.getByTestId('cs-triggers-down').textContent).toContain('月底满足什么条件，股票比例才会降到 70%？')
 
     const items = screen.getByTestId('cs-change-timeline').querySelectorAll('li')
     const timeline = changeTimeline()

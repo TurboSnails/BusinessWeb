@@ -54,6 +54,14 @@ const valuation = {
 } as unknown as CompanyValuation
 
 describe('CompanyDetailHeader', () => {
+  it('公司页按当前名单显示两项归属，保留调出公司的研究页', () => {
+    const header = (code: string) => <MemoryRouter><CompanyDetailHeader {...base} market="ndx" code={code} /></MemoryRouter>
+    const view = render(header('GM'))
+    expect(view.container.querySelector('.rf-sub')?.textContent).toContain('标普 500 · 纳指 100')
+    view.rerender(header('ALNY'))
+    expect(view.container.querySelector('.rf-sub')?.textContent).not.toContain('纳指 100')
+  })
+
   it('无估值时用原研究情景：折溢价与刻度同一基准', () => {
     render(
       <MemoryRouter>

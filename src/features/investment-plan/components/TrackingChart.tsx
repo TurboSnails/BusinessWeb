@@ -27,6 +27,7 @@ export function TrackingChart({
   format,
   tickFormat,
   label,
+  legendTitle,
   compact = false,
 }: {
   dates: string[]
@@ -39,6 +40,7 @@ export function TrackingChart({
   /** 读屏用的整体描述 */
   label: string
   /** 铺在重点块里的矮版：横向到边，读数排在图前当图例，组合线下铺渐变 */
+  legendTitle?: string
   compact?: boolean
 }): JSX.Element {
   const fillId = 'ip-fill' + useId().replace(/:/g, '')
@@ -143,6 +145,7 @@ export function TrackingChart({
 
   const readoutLine = (
     <p className="ip-track-readout" aria-live="polite">
+      {legendTitle && <span className="hf-legend-title">{legendTitle}</span>}
       {active === null && <span className="ip-muted">最新：</span>}
       {readout}
     </p>

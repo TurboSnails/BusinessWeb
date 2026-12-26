@@ -17,7 +17,7 @@ describe('同花顺 · 技术选股页', () => {
     expect(await screen.findByText(/数据日期：2026-11-17/)).toBeTruthy()
     expect(screen.getByRole('tab', { name: '技术选股' }).getAttribute('aria-selected')).toBe('true')
     expect(screen.getByText(/与同花顺官方无关/)).toBeTruthy()
-    expect(screen.getAllByText('历史统计，不是买卖信号')).toHaveLength(2) // 顶部卡片和口径块各一处
+    expect(screen.getByText('历史统计，不是买卖信号')).toBeTruthy()
     expect(screen.getByText(/MA5 > MA10 > MA20 > MA60，且收盘价 > MA5/)).toBeTruthy()
     expect(screen.getByRole('img', { name: '均线多头排列 近 3 日命中家数' })).toBeTruthy()
     const table = screen.getAllByRole('region', { name: '均线多头排列 命中个股' })[0]
@@ -62,7 +62,9 @@ describe('同花顺 · 技术选股页', () => {
     const card = await screen.findByTestId('ths-screener-summary')
     const last = x.breadth.at(-1)!
     expect(card.textContent).toContain(`${last.up} 只涨，${last.down} 只跌`)
-    expect(card.textContent).toContain('历史统计，不是买卖信号')
+    expect(card.textContent).toContain('你不用按名单买卖')
+    expect(card.textContent).toContain('近期均价高于长期均价3 只')
+    expect(document.getElementById('ths-screener-presets')?.textContent).toContain('当天收盘价高于 5 天均价。依次看 5 天、10 天、20 天、60 天的均价。前一个都比后一个高。')
     cleanup()
     const y = screenerFixture(); y.breadth.at(-1)!.up = null
     stub(y); renderPage()

@@ -14,7 +14,7 @@ import type { AiLevel, AiPick } from '../data/futureTrendsAiPicks'
 import { CATALOG_UPDATED_AT, FUTURE_TRENDS_ASOF, TRENDS, trendCoverage, TrendCompany } from '../data/futureTrends'
 import { dateLabel, priceLabel } from '../data/futureTrendsPresentation'
 import { plainResearchText } from '../features/future-trends/companyPlain'
-import FutureTrendsCore from './FutureTrendsCore'
+import FutureTrendsCore, { CoreIntro } from './FutureTrendsCore'
 import FutureTrendsSolidState from './FutureTrendsSolidState'
 import { NewerReview } from '../features/research/ReviewNotes'
 import { findReviewed, useReviewedGates } from '../features/research/reviewedGates'
@@ -161,11 +161,13 @@ export default function FutureTrends(): JSX.Element {
     const rest = new URLSearchParams(searchParams); rest.delete('tab'); rest.set('tab', 'research')
     return <Navigate to={`/candidates?${rest}`} replace />
   }
+  const dates = <PageDataFreshness checkedAt={RESEARCH_INDEX.map(r => r.priceCheckedAt).filter(Boolean).sort().at(-1)} dataLabel="行情日期" dataDates={RESEARCH_INDEX.map(r => r.priceDate)} researchAsOf={RESEARCH_ASOF} note="候选研究池汇总；不同公司行情日期可能不同。" />
   return (
     <Page>
       <PageTitle>主题研究</PageTitle>
+      {id === CORE_ID && <CoreIntro />}
       <GroupedPageTabs label="主题研究赛道" value={id} onChange={setId} items={GROUPED_TABS} />
-      <PageDataFreshness checkedAt={RESEARCH_INDEX.map(r => r.priceCheckedAt).filter(Boolean).sort().at(-1)} dataLabel="行情日期" dataDates={RESEARCH_INDEX.map(r => r.priceDate)} researchAsOf={RESEARCH_ASOF} note="候选研究池汇总；不同公司行情日期可能不同。" />
+      {id === CORE_ID ? <details className="ft-method"><summary>名单和报价是哪天的</summary>{dates}</details> : dates}
       <div>
 
         {id === SOLID_ID ? <><RelatedLinks links={relatedForTrend(id)} /><FutureTrendsSolidState /></> : id === CORE_ID ? <FutureTrendsCore /> : (<>

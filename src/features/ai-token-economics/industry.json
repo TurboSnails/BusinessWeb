@@ -1928,6 +1928,17 @@
   },
   {
    "entity": "GPU 租价",
+   "metric": "SemiAnalysis H100 现货合约综合指数",
+   "date": "2026-12-25",
+   "value": 3.67,
+   "unit": "美元 / GPU 小时",
+   "sourceType": "第三方估算",
+   "outlet": "SemiAnalysis GPU index",
+   "url": "https://gpu-index.semianalysis.com/",
+   "note": "每日指数读数"
+  },
+  {
+   "entity": "GPU 租价",
    "metric": "Silicon Data B200 SDB200RT",
    "date": "2026-07-27",
    "value": 5.66,
@@ -2033,6 +2044,17 @@
    "outlet": "Silicon Data (via FourWeekMBA)",
    "url": "https://fourweekmba.com/ai-nvidia-h100-rent-hits-2-88-an-hour-up-44-since-december/",
    "note": "经 FourWeekMBA 转引 Silicon Data 官方博客/指数页；+44% 为 FourWeekMBA 自算"
+  },
+  {
+   "entity": "GPU 租价",
+   "metric": "Silicon Data H100 neocloud SDH100RT",
+   "date": "2026-12-25",
+   "value": 3.12,
+   "unit": "美元 / GPU 小时",
+   "sourceType": "第三方估算",
+   "outlet": "Silicon Data 指数页",
+   "url": "https://www.silicondata.com/products/silicon-index/h100",
+   "note": "同页常见问题另写 2.53，页面自相矛盾"
   },
   {
    "entity": "Gemini",
@@ -3455,6 +3477,19 @@
   },
   {
    "entity": "Oracle",
+   "metric": "RPO",
+   "date": "2026-11-30",
+   "value": 638.0,
+   "unit": "十亿美元",
+   "period": "2026Q4",
+   "yoy": 0.22,
+   "sourceType": "公司财报",
+   "outlet": "Oracle 8-K Exhibit 99.1 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+   "note": "原财季 FY27Q2（9–11 月），2026-12-14 公布"
+  },
+  {
+   "entity": "Oracle",
    "metric": "季度资本开支",
    "date": "2024-08-31",
    "value": 2.303,
@@ -3527,6 +3562,18 @@
    "outlet": "Oracle Investor Relations",
    "url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-Announces-Q1-Results-Driven-by-Triple-Digit-Growth-in-Cloud-Infrastructure-Revenues/",
    "note": "FY27Q1；扣除融资与客户预付后的净现金资本开支为 $18.0B（抓取摘要，非逐字）"
+  },
+  {
+   "entity": "Oracle",
+   "metric": "季度资本开支",
+   "date": "2026-11-30",
+   "value": 30.8,
+   "unit": "十亿美元",
+   "period": "2026Q4",
+   "sourceType": "公司财报",
+   "outlet": "Oracle 8-K Exhibit 99.1 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+   "note": "原财季 FY27Q2（9–11 月），2026-12-14 公布"
   },
   {
    "entity": "Oracle OCI",
@@ -3672,6 +3719,19 @@
    "note": "原财季 FY27Q1（Oracle 财年 6 月起算）"
   },
   {
+   "entity": "Oracle OCI",
+   "metric": "季度收入",
+   "date": "2026-11-30",
+   "value": 10.0,
+   "unit": "十亿美元",
+   "period": "2026Q4",
+   "yoy": 1.46,
+   "sourceType": "公司财报",
+   "outlet": "Oracle 8-K Exhibit 99.1 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+   "note": "原财季 FY27Q2（9–11 月），2026-12-14 公布"
+  },
+  {
    "entity": "Snowflake",
    "metric": "AI 收入年化",
    "date": "2025-10-31",
@@ -3722,7 +3782,7 @@
   {
    "entity": "Snowflake",
    "metric": "FY27 产品收入指引",
-   "date": "2027-01-31",
+   "date": "2026-12-02",
    "value": 6.232,
    "unit": "十亿美元",
    "kind": "guidance",
@@ -5508,6 +5568,13 @@
    "point": "毛利率：公司未披露。Sacra 估算约 50%、目标 60%（第三方估算，因租用 GPU）。",
    "url": "https://sacra.com/c/fireworks-ai/",
    "outlet": ""
+  },
+  {
+   "entity": "Oracle",
+   "date": "2026-12-14",
+   "point": "FY27Q2（9–11 月）：OCI(IaaS) 收入 100 亿美元、同比 +146%，RPO 6380 亿美元（比上季少 260 亿），自由现金流 −244 亿美元。",
+   "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+   "outlet": "Oracle 8-K Exhibit 99.1 (SEC)"
   },
   {
    "entity": "Oracle",

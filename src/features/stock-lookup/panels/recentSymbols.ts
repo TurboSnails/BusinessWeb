@@ -1,3 +1,5 @@
+import { hasChinese } from './companySearch'
+
 const KEY = 'stock-lookup-recent'
 const MAX = 8
 
@@ -13,7 +15,7 @@ export function loadRecentSymbols(): RecentHit[] {
     const parsed = JSON.parse(raw) as unknown
     if (!Array.isArray(parsed)) return []
     return parsed
-      .filter((x): x is RecentHit => !!x && typeof x === 'object' && typeof (x as RecentHit).symbol === 'string')
+      .filter((x): x is RecentHit => !!x && typeof x === 'object' && typeof (x as RecentHit).symbol === 'string' && !hasChinese((x as RecentHit).symbol))
       .slice(0, MAX)
   } catch {
     return []

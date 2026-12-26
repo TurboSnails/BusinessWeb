@@ -145,7 +145,7 @@
 .fq-research-badge {
   display: inline-block; margin-left: 4px; padding: 1px 6px; white-space: nowrap;
   border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);
-  font-size: .72rem; line-height: 1.5; color: var(--accent-ink); text-decoration: none;
+  font-size: .75rem; line-height: 1.5; color: var(--accent-ink); text-decoration: none;
   vertical-align: middle;
 }
 .fq-research-badge:hover { border-color: var(--accent-ink); text-decoration: none; }
@@ -154,7 +154,7 @@
 .fq-cell-factor { min-width: 88px; }
 .fq-cell-factor__raw { display: block; font-variant-numeric: tabular-nums; }
 .fq-cell-factor__pct { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
-.fq-cell-factor__pct small { color: var(--text-secondary); font-size: .72rem; white-space: nowrap; }
+.fq-cell-factor__pct small { color: var(--text-secondary); font-size: .75rem; white-space: nowrap; }
 .fq-pctbar { display: inline-block; flex-shrink: 0; vertical-align: middle; }
 .fq-pctbar__track { fill: var(--border-subtle); }
 .fq-pctbar__fill { fill: var(--accent-ink); }
@@ -193,6 +193,7 @@
 .fq-screen-foot li { padding: 4px 0; }
 
 @media (max-width: 640px) {
+  .fq-score small { display: block; margin-left: 0; }
   .fq-page h2 { font-size: 1.25rem; }
   .fq-methods, .fq-lynch, .fq-exposure__grid { grid-template-columns: 1fr; }
   .fq-book > summary, .fq-strategy > summary { padding: 16px; }

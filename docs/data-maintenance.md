@@ -25,6 +25,14 @@
 
 现有量化规则：公司价格超过 **7 个自然日**才触发提示，见 [priceAnchor.ts](../src/features/dcf/priceAnchor.ts)；宏观使用 [quality.ts](../src/features/macro/quality.ts) 的逐指标阈值。提示未超期也不等于价格实时可用。月度指标日期通常代表统计月份，季度指标代表报告期间；阈值越界只表示需要查新，不证明源已经发布下一期。交易日判断以市场日历和接口实际行情日期为准，不按自然日机械补档。
 
+## 2026-12-26 指数成分与宏观公布日
+
+收盘任务运行 `node scripts/check-index-members.mjs`。它逐只核对纳指、中证和恒生的官方名单，也检查研究页、筛选器、宽度和热力图的副本。标普整表用公开 CSV 交叉核对，每季另查标普公告，在 `scripts/refresh-sp500-membership.mjs` 更新人工核对日。官方文件暂时取不到，而且名单已过本季调整日时，任务报错。[纳指名单](https://indexes.nasdaqomx.com/index/weighting/ndx) · [标普调整公告](https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20261204-1485929/1485929_shuffle546-december2026.pdf) · [沪深 300](https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000300cons.xls) · [中证 500](https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000905cons.xls) · [恒生季度检讨](https://www.hsi.com.hk/content/dam/wpb/hsil/en_hk/press_releases/content/20261120T174500.pdf)
+
+只订正当前市盈率时，按代码准备同一天的市值、预期与滚动市盈率，调用 `server/indexes.mjs` 的 `aggregateMembers(key, quotes, date)`。核对返回的证券数、有报价数和有盈利预测的公司数，仅替换对应指数的 `agg` 和 `members`，在 `agg.quoteNote` 标明报价来源。这次美股取 12 月 24 日收盘，使用雅虎快照和 TradingView 市值，缺少的盈利预测取自雅虎公开页或 Finviz。A 股取 12 月 25 日 TradingView 收盘和东方财富 2027 年每股盈利预测。缺预测的公司仍显示在名单里。
+
+只订正宏观读数时，用 `buildRadarSeries` 的 `current` 和 `buildIndicators` 重算受影响的指标，核对收盘日。季度数据用美联储已公布的资产负债表和同期 GDP，历史回放沿用原来的季末滞后。VIX 和国债优先取 FRED，末尾的交易日用 Cboe 和财政部补齐。核心 PCE 的所属月写在 `observedOn`，用首次出现该月的 ALFRED 版本核对 `releasedOn`。暂缺版本时只记已看到该值的日期。[美联储季度表](https://www.federalreserve.gov/releases/z1/) · [美国国债曲线](https://home.treasury.gov/resource-center/data-chart-center/interest-rates) · [Cboe 日线](https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv) · [核心 PCE 发布版本](https://alfred.stlouisfed.org/series?seid=PCEPILFE)
+
 ## 2026-12-21 FRED 拦截默认 UA，宏观攻守快照停在 12-17
 
 - **现象**：`macro-snapshot.yml` 自 2026-12-18 22:45 UTC 起每次都「成功」，但日志里 FRED 全部 `HTTP 403`，`macro-posture.mjs` 只打 warning、不写文件，`macro-posture.json` 停在 asOf 12-17。页面上表现为宏观攻守的宽度（45.2%，12-16 读数）和标普收盘（12-17）都比仪表盘、市场快览晚一天，同一指标两种结论。
@@ -49,7 +57,7 @@
 
 - **起因**：`kpl-tabs.yml` 11-30 两次运行都是 success，但 `kpl-plates / funds / auction / stock` 停在 11-27（run 46384686962、46397675988：东财 push2 / push2his 在运行器上 `fetch failed`、`other side closed`、HTTP 502）。这些脚本失败时大多「保留上一份、退出码 0」（放弃本次），少数退出码 1 也只打 warning。按提交历史，11-09 以来 `kpl-funds`、`kpl-stock`、`kpl-auction` 只在 11-18、11-27 两天更新过；`jixing-table` 只有 11-17、11-27；`ths-tab-cbond / datacenter / industry` 也是隔几天才成功一次；11-25 `market-mood`、`ths-mood` 整天没写（东财股池只能查当天，已永久缺档）。
 - **工作流末尾按产物判定**：`kpl-tabs`、`ths-tabs`、`jixing-tabs`、`market-mood`、`ths-mood`、`cn-market` 六个工作流在提交、部署之后加一步 `node scripts/check-workflow-outputs.mjs <工作流>`：读各产物里的观测日期（不看退出码、不看 generatedAt），落后「应到交易日」超过允许天数、文件标 `status: partial`、读不到或缺日期时任务失败；已更新的页签照常提交。三个页签工作流把脚本失败记到 `$RUNNER_TEMP/failed-scripts.txt`，脚本失败但产物已是当天的（早些时候的运行写好了）只提示。
-- **应到交易日**：A 股交易日历（`scripts/lib/trading-calendar.mjs`）+ 每个工作流的 `readyAfter`（北京时间，取当天最后一次兜底排程：开盘啦 18:30、同花顺与今天几星 23:30、短线情绪 / 同花顺情绪 / 中国市场 17:30）。之前的运行只要求上一交易日，周末、长假运行自动回退到最近交易日，排程迟到到次日凌晨也照样按前一交易日判。允许落后：两融类 T+1（`kpl-holders`、`market-mood-margin`、`cn-market-data` 两融余额）、同花顺 ETF 资金流 T+1、几星信号各 1 天，其余 0。深交所份额不可达（`ths-tab-etf` `exchanges.szse.status`）是已知降级，只提示。
+- **应到交易日**：A 股交易日历（`scripts/lib/trading-calendar.mjs`）+ 每个工作流的 `readyAfter`（北京时间，取当天最后一次兜底排程：开盘啦 18:30、同花顺 23:30、今天几星 23:55、短线情绪 / 同花顺情绪 / 中国市场 17:30）。之前的运行只要求上一交易日，周末、长假运行自动回退到最近交易日，排程迟到到次日凌晨也照样按前一交易日判。允许落后：两融类 T+1（`kpl-holders`、`market-mood-margin`、`cn-market-data` 两融余额）、同花顺 ETF 资金流 T+1、几星信号各 1 天，其余 0。深交所份额不可达（`ths-tab-etf` `exchanges.szse.status`）是已知降级，只提示。
 - **巡检同一份清单**：清单与规则在 `scripts/lib/workflow-outputs.mjs`；`data-freshness-check.mjs` 新增「页签产物」组（`tabs.<工作流>.<文件>`），阈值 `cnTabs`：落后 > 1 个交易日（加各自 T+1 宽限）才告警——当天的失败由工作流自己标红，巡检兜「连续两天没更新」。`jixing-table`、`etf-flow` 已有专门条目，不重复。A 股 ETF 择时（`etf-timing.json`）早已由影子记录组 `shadow.etf.*` 覆盖，`etf-timing-shadow.yml` 快照不完整时也已在末尾判失败。
 - **宏观文件去重**：`macro-cn/us/hk.json` 此前由 `macro-snapshot.yml` 与 `market-cycle.yml`（「Refresh macro background independently」）各自重抓重写；两者同在 `market-data-publish` 并发组里串行，但 market-cycle 推送用 `-X theirs`，会把另一方刚写的版本盖回去。现只由 `macro-snapshot.yml` 生产（同一任务里的宏观攻守、市场雷达要读刚抓到的值），market-cycle 只读已提交版本（周期周报 `market-cycle-report.mjs` 读 macro-cn/us，最多晚一个交易日）。同理 `market-cycle.json` 原来两边都跑 `market-cycle-snapshot.mjs`，现只由 `market-cycle.yml`（`market-cycle-update.mjs` 每日两次）生产，macro-snapshot 里的下游脚本都不读它。本地全量刷新（`8f4f4048` 一类手动提交）仍可能改写宏观文件，属人工操作，不在此列。
 
@@ -131,6 +139,7 @@ PEP最新Q3、官方事件日历、8项ETF费用／规则及纳指QQQ持仓代�
 | 每次财报／重大公告后 | 正常化盈利、现金流、完全摊薄股本、共识、三情景、验证日历 | 数值与证据、情景、结论一致；不足保留 `[MISSING]` |
 | 季度／指数调样时 | 研究池全量检查、产品成分、国家队成熟期切换 | 保留新旧比较；国家队覆盖满足项目成熟度条件 |
 | 每半年及规则变更时 | ETF 费率／规则、交易费用、平台规则、税费说明 | 核对发行人／官方文件，记录核验日期；算例费率不冒充实际费率 |
+| 每年 12 月 | 重新抽样计算三个市场的历史下跌比例 | 手动生成 `reach-odds.json`，按实际收盘日检查，超过 380 个自然日提示过期。[做法与重跑命令](research/reach-odds-2026-12-26/README.md) |
 | 书稿正式发布时 | 网页正文、HTML、PDF、数据索引和版本号 | 出版物版本一致；历史回测保留原样 |
 
 ## 已有更新入口
@@ -153,6 +162,13 @@ PEP最新Q3、官方事件日历、8项ETF费用／规则及纳指QQQ持仓代�
 | 公司拆股、送转、分红、配股 | `node scripts/corporate-actions.mjs`（`company-refresh.yml` 每日运行）→ `public/data/corporate-actions.json`，同时写 `src/data/companySplits.json`（2026-09-01 起生效的拆股送转小表） | 公司页与名单把研究日之后、行情日之前生效的拆股自动折进情景价（`src/data/splitAdjust.ts`），并写「拆股折算」说明；美股、港股只认整数、整数分之一和半整数倍，分拆上市不算拆股。重做某家研究后按新股数写情景，研究日晚于拆股日就不会再折 |
 | 公司行情、供应商摘要、林奇PE | 本轮新增 `collect-market-mcp.py`／`collect-market-refresh.mjs` → `normalize-market-refresh.py` → `apply-companies`，完整命令见下文 | 原分类／增速／护城河与估值仍需逐公司复核；不以新报价认证旧模型 |
 | 数据新鲜度巡检（只读） | `node scripts/data-freshness-check.mjs [--md out.md] [--json out.json] [--now ISO] [--no-gh]`；单测 `node --test scripts/data-freshness-check.test.mjs`；每日 `data-freshness.yml` | 只读真实观测日期，不改数据；阈值与已知停更白名单（带原因、到期日、观测日锁定）写在脚本顶部 `THRESHOLDS`／`ALLOWLIST`。源恢复或白名单到期后会重新告警，不要靠延长到期日消警 |
+
+#### 国家队个股
+
+- 新一期运行 `node scripts/national-team-snapshot.mjs`。股数相同就沿用上期拆分。A 股价用原表市值除以原表股数，H 股用期末最后交易日的未复权收盘价，汇率取同一天。
+- 股数变了，在 `data-raw/national-team/share-class-prices.json` 的本期填股东名、代码、`aShares`、`hShares` 和报告链接。首次出现的股票还要填港股行情链接。交行旧表漏列的股数按报告补齐，保留原表股数 `sourceShares` 和公司总股本 `totalShares`。
+- 上期股东消失或本期只列 A 股，核实报告后在本期 `reviewedExits` 写下 `code`、`holder`、`report` 和原因。
+- 缺行情会停止发布。按日志补 `quoteDate`、`aClose`、`hClose` 或 `hkdCny` 并写下来源，再用 `node scripts/national-team-snapshot.mjs --rebuild --offline` 核对。
 
 已有 GitHub Actions：公司库行情与宏观快照工作日美股收盘后 **UTC 22:00**（`company-refresh.yml`／`macro-snapshot.yml`，由 Vercel Cron 准点触发，见下文「Vercel Cron 准点触发」）；DCF 预填库每日两次（`dcf-prefill.yml`）；每日分析工作日北京时间 **16 点、18 点**（Vercel Cron；GitHub 排程 15:35、17:10 兜底）；国家队每周一 **10:30**。配置见 [.github/workflows](../.github/workflows)。任务存在不等于已经成功运行。
 
@@ -230,7 +246,7 @@ uv run pytest -q tests/test_fq_site.py
 **规则（2026-12-01 起）**：
 1. **时间戳闸门** `scripts/data-commit-gate.mjs`：11 个高频数据工作流（`daily-analysis-snapshot`、`jixing-tabs`、`ths-tabs`、`kpl-tabs`、`market-mood`、`ths-mood`、`cn-market`、`dcf-prefill`、`etf-technical`、`etf-timing-shadow`、`market-cycle`）在 `git add` 之后、`git commit` 之前调用：暂存区里只有 `generatedAt`／`updatedAt`／`fetchedAt`／`checkedAt`／`capturedAt` 字符串变化、且旧时间戳不到 20 小时 → 退出码 10，`git reset` 后不提交、不派发 Pages（工作区文件保留，末尾的产物检查照常读）。旧时间戳满 20 小时仍提交一次（心跳），页面「N 天未更新」与巡检不会误报；新增/删除文件、非 JSON、解析失败、任何实质变化一律提交。巡检（`data-freshness-check.mjs`）与产物检查只看观测日期，阈值不变。
 2. **只接准点链路**：五个页签/情绪工作流的 `workflow_run` 只接 `workflow_dispatch`（Vercel Cron 准点派发，北京约 16:45、18:10）或手动触发的每日分析，不接它迟到的 GitHub 兜底排程（job `if:`）；`cn-market` 只接由准点链路或手动触发的短线情绪，短线情绪的兜底排程、push 运行、被跳过的运行都不再连带。各工作流自己的兜底排程不变；Vercel Cron 失灵时退化为只靠这些兜底（与此前迟到兜底的效果相同）。
-3. **兜底排程减半**：今天几星、同花顺页签删掉北京 20:30、22:30 两次，保留 18:30、23:30（23:30 与产物检查 `readyAfter` 对齐）。按实际迟到，保留的两次多在次日早上与中午跑，仍能接国证凌晨后发布的估值。
+3. **兜底排程减半**：今天几星、同花顺页签删掉北京 20:30、22:30 两次，均保留北京 18:30 的兜底。同花顺末次为 23:30，今天几星末次为 23:55，各自与产物检查 `readyAfter` 对齐。按实际迟到，保留的两次多在次日早上与中午跑，仍能接国证凌晨后发布的估值。
 
 **预计**（用上面两个工作日窗口逐条回放：闸门按提交内容判定，链路按触发它的运行与上游事件判定，排程按当天第 2、3 次兜底判定）：周五 67 → 43（闸门 −14、链路 −8、排程 −2），周一 74 → 56（闸门 −9、链路 −6、排程 −3）；周一剩下的约 20 次来自开发中的 push 重跑（`market-cycle`、`dcf-prefill`、页签脚本）。即**普通工作日机器人 ≈ 45 次、开发密集日 ≈ 55 次、周末 ≈ 13 次**，加人手推送（批量推则约 20–30 次）后低于 100。
 

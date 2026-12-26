@@ -10,7 +10,7 @@ import { applyFilter, asThsCbond, type BondRow } from '../../features/ths-cbond/
 
 const renderPage = () => render(<MemoryRouter initialEntries={['/ths-mood/cbond']}><ThsCbond /></MemoryRouter>)
 const stub = (body: unknown, status = 200) => vi.stubGlobal('fetch', vi.fn(async () => ({ ok: status === 200, status, json: async () => body })))
-afterEach(() => { cleanup(); vi.unstubAllGlobals() })
+afterEach(() => { cleanup(); vi.useRealTimers(); vi.unstubAllGlobals() })
 const seg = (group: string, name: RegExp) => within(screen.getByRole('group', { name: group })).getByRole('button', { name })
 const firstNames = (region: HTMLElement) => within(region).getAllByRole('row').slice(1).map(r => r.querySelector('th')?.textContent)
 
@@ -29,8 +29,15 @@ describe('同花顺 · 可转债页', () => {
 
   it('顶部卡片：涨跌只数由数据算；没数据写还没有；格式不对不出结论', async () => {
     const f = cbondFixture()
+    f.call[0].status = 'announced'
+    f.issues[1].applyDate = f.asOf
+    vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date(`${f.asOf}T04:00:00Z`))
     stub(f); renderPage()
-    expect((await screen.findByTestId('ths-cbond-summary')).textContent).toContain(`${f.summary.up} 只涨，${f.summary.down} 只跌`)
+    const card = await screen.findByTestId('ths-cbond-summary')
+    expect(card.textContent).toContain('以下转债已公告提前收回：强赎丁。')
+    expect(card.textContent).toContain('分别确认最后卖出日和最后转股日')
+    expect(card.textContent).toContain('新债申购日期上市癸：11 月 17 日；新债壬：11 月 19 日')
+    expect(card.textContent).toContain(`${f.summary.up} 只涨，${f.summary.down} 只跌`)
     cleanup()
     stub(null, 404); renderPage()
     expect((await screen.findByTestId('ths-cbond-summary')).textContent).toContain('还没有今天的数据')
@@ -38,6 +45,23 @@ describe('同花顺 · 可转债页', () => {
     stub({ version: 2 }); renderPage()
     await screen.findByText('数据文件格式不对')
     expect(screen.queryByTestId('ths-cbond-summary')).toBeNull()
+  })
+
+  it('「下一只」按打开页面的日子算：已经过了申购日的不再写', async () => {
+    const f = cbondFixture()
+    f.issues[1].applyDate = f.asOf
+    const [y, m, d] = f.asOf.split('-').map(Number)
+    vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date(y, m - 1, d + 1, 12))
+    stub(f); renderPage()
+    const card = await screen.findByTestId('ths-cbond-summary')
+    expect(card.textContent).toContain('新债申购日期新债壬：11 月 19 日')
+    expect(card.textContent).not.toContain('上市癸')
+    expect(screen.getByText(/下一只：新债壬/)).toBeTruthy()
+    cleanup()
+    vi.setSystemTime(new Date(y + 1, 0, 1, 12))
+    stub(f); renderPage()
+    expect((await screen.findByTestId('ths-cbond-summary')).textContent).toContain('新债申购日期没有')
+    expect(screen.getByText(/已公布的名单里，今天以后还没有要申购的/)).toBeTruthy()
   })
 
   it('分布切换：价格 / 溢价率 / 涨跌', async () => {

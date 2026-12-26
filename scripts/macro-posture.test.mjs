@@ -13,6 +13,8 @@ import {
   REALTIME_SINCE_DISCLOSURE, recessionCapture, transactionCosts, updateLive, VARIANT_IDS,
 } from './lib/macro-posture/backtest.mjs'
 import { addDays, FRED_SPX, makePanel, makeSeries, monthEnd, panelAt, valueAt } from './lib/macro-posture/panel.mjs'
+import { buildCurrent as buildCombinedCurrent } from './lib/combined-strategy/current.mjs'
+import { isTradingDay } from './lib/trading-calendar.mjs'
 import { remainingSessions } from './lib/macro-posture/calendar.mjs'
 import { buildOuter } from './lib/macro-posture/outer.mjs'
 import { formatDate, formatReading } from './lib/macro-posture/format.mjs'
@@ -946,7 +948,7 @@ test('refresh uses published observations now and preserves historical and live 
     for (const id of ['sahm', 'payrolls', 'indpro', 'hours', 'corePce', 'nfci']) {
       const day = id === 'corePce' ? '2026-09-01' : id === 'nfci' ? '2026-11-21' : '2026-10-01'
       assert.equal(current[id].observedOn, day, id)
-      assert.equal(current[id].availableOn, day, id)
+      assert.equal(current[id].availableOn, id === 'corePce' ? '2026-11-23' : day, id)
       assert.equal(current[id].stale, false, id)
     }
     assert.match(current.payrolls.display, /2026 年 10 月/)
@@ -1450,7 +1452,6 @@ test('shillerMonthly appends daily-close averages after the snapshot and carries
 
 test('monthlyAveragesFromDaily needs every trading day but one, and the last one, of each month', async () => {
   const { monthlyAveragesFromDaily } = await import('./macro-posture.mjs')
-  const { isTradingDay } = await import('./lib/trading-calendar.mjs')
   const days = month => {
     const out = []
     for (let d = `${month}-01`; d <= monthEnd(month); d = addDays(d, 1)) if (isTradingDay('us', d)) out.push(d)
@@ -1483,7 +1484,6 @@ test('applyPriceCorrections fixes the verified 1974-07 Shiller price and its yie
 
 test('collectCore falls back to the Shiller snapshot, fills later months from daily closes and discloses it', async () => {
   const { collectCore, FRED_IDS, SNAPSHOT_DISCLOSURE } = await import('./macro-posture.mjs')
-  const { isTradingDay } = await import('./lib/trading-calendar.mjs')
   const directory = await mkdtemp(join(tmpdir(), 'collect-core-'))
   try {
     const nov = []
@@ -1540,7 +1540,7 @@ test('跨年缺月末收盘或月均价时等待，齐备后才冻结', async ()
   let hasDecemberAverage = false
   const fetcher = async url => {
     const id = new URL(url).searchParams.get('id')
-    if (id === 'SP500') return new Response('observation_date,SP500\n2026-12-30,100')
+    if (id === 'SP500') return new Response('', { status: 503 })
     return (hasDecemberAverage || id ? full : throughNovember)(url)
   }
   try {
@@ -1549,6 +1549,9 @@ test('跨年缺月末收盘或月均价时等待，齐备后才冻结', async ()
     await writeFile(join(directory, 'macro-posture.json'), JSON.stringify({ backtest: { live: estimate } }))
     const options = { now, directory, fetcher, warn: () => {} }
     const status = file => file.backtest.live.rows.find(r => r.d === '2026-12').status
+    for (const clock of ['2026-12-31T15:59:00-05:00', '2026-12-31T16:01:00-05:00']) {
+      assert.equal(status(await refresh({ ...options, now: new Date(clock) })), 'estimate')
+    }
     const missingAverage = await refresh(options)
     assert.equal(status(missingAverage), 'estimate')
     assert.ok(missingAverage.failedSources.includes('标普 2026-12 月均价'))
@@ -1557,7 +1560,23 @@ test('跨年缺月末收盘或月均价时等待，齐备后才冻结', async ()
     assert.equal(status(missingClose), 'estimate')
     assert.ok(missingClose.failedSources.includes('标普 2026-12-31 月末收盘'))
     await writeFile(join(directory, 'us-market-slices.json'), JSON.stringify({ slices: [{ id: 'spx', symbol: '^GSPC', history: [['2026-12-31', 100]] }] }))
-    assert.equal(status(await refresh(options)), 'official')
+    // 已见过十二月月表后源站又退回十一月：单日不足以补齐，拒绝覆盖；全月收盘到齐后才发布。
+    hasDecemberAverage = false
+    await assert.rejects(refresh(options), /缺少 2026-12/)
+    assert.equal(status(JSON.parse(await readFile(join(directory, 'macro-posture.json'), 'utf8'))), 'estimate')
+    const history = Array.from({ length: 31 }, (_, i) => '2026-12-' + String(i + 1).padStart(2, '0'))
+      .filter(day => isTradingDay('us', day)).map(day => [day, 100])
+    await writeFile(join(directory, 'us-market-slices.json'), JSON.stringify({ slices: [{ id: 'spx', symbol: '^GSPC', history }] }))
+    for (const day of ['02', '03', '04', '05']) {
+      const clock = new Date('2027-01-' + day + 'T06:30:00+08:00')
+      const posture = await refresh({ ...options, now: clock })
+      assert.equal(status(posture), 'official')
+      const current = buildCombinedCurrent({ posture, matrix: [], today: clock.toISOString().slice(0, 10) })
+      assert.equal(current.official.month, '2026-12')
+      assert.equal(current.official.tier, posture.backtest.live.rows.find(row => row.d === '2026-12').final)
+      assert.ok(current.official.tier)
+      assert.equal(current.nextReview, '2027-01-29')
+    }
   } finally {
     await rm(directory, { recursive: true, force: true })
   }
@@ -1567,4 +1586,15 @@ test('缓存补回跨年迟到的收盘，保留已存在的所有行情', () =>
   const rows = [['2026-12-30', 100], ['2027-01-04', 105]]
   assert.deepEqual(extendDailyCache(rows, [['2026-12-30', 99], ['2026-12-31', 101]]),
     { rows: [rows[0], ['2026-12-31', 101], rows[1]], added: 1 })
+})
+
+test('核心 PCE 当前用首次发布该月的版本日，历史仍按原滞后', () => {
+  const rows = [['2026-11-01', 131.71]]
+  const releases = { '2026-12-23': rows, '2027-01-28': [['2026-11-01', 131.8]] }
+  const live = makePanel({ PCEPILFE: rows }, { mode: 'current', pceVintages: releases, collectedOn: '2026-12-25' })
+  assert.equal(live.PCEPILFE[0].observedOn, '2026-11-01')
+  assert.equal(live.PCEPILFE[0].availableOn, '2026-12-23')
+  const next = makePanel({ PCEPILFE: rows }, { mode: 'current', priorPce: live.PCEPILFE[0], collectedOn: '2026-12-26' })
+  assert.equal(next.PCEPILFE[0].releasedOn, '2026-12-23')
+  assert.equal(makePanel({ PCEPILFE: rows }).PCEPILFE[0].availableOn, '2027-01-31')
 })

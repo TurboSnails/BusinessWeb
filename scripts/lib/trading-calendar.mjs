@@ -90,13 +90,12 @@ export function holidayCoverageThrough(market) {
 
 /**
  * 本地日期进入某年 12 月、而下一年假期尚未录入时返回缺口（供巡检 warn）。
- * 例：2026-12 需要覆盖到 ≥2027；不在 12 月不报警，避免全年噪音。
+ * 例：2026-12 需要覆盖到 ≥2027；到了 1 月仍缺当年日历时继续提醒。
  */
 export function holidayCoverageGapFor({ market, localDate, through }) {
   const year = Number(localDate.slice(0, 4))
   const month = Number(localDate.slice(5, 7))
-  if (month < 12) return null
-  const need = year + 1
+  const need = month === 12 ? year + 1 : year
   if (through == null || through < need) return { market, localDate, through: through ?? null, need }
   return null
 }

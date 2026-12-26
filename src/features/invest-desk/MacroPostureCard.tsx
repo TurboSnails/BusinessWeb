@@ -44,7 +44,7 @@ export function MacroPostureCard(props: Props) {
           <div><small>周期档位</small><strong data-tier={summary.regime}>{tierLabel(summary.regime)}</strong></div>
         </div>
         <div className="idk-posture-date">
-          <div><time>{summary.date}</time> · {summary.official ? '月末正式定档' : '月中预估'}
+          <div><time>{summary.date}</time> · {summary.official ? '月末正式定档' : '月中预估，月底可能变'}
             {summary.stale && ' · 待更新'}{summary.partial && ' · 部分数据缺失'}</div>
           {!summary.official && <small>最近月末正式档　{previous ? previous.date+' · '+tierLabel(previous.final) : '暂无记录'}</small>}
         </div>

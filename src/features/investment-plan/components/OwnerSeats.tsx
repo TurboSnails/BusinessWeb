@@ -1,16 +1,16 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { CompanyIcon } from '../../../components/CompanyIcon'
 import { useListReturn } from '../../../hooks/useListReturn'
-import { sumProfit, type ProfitRow } from '../ownerProfit'
+import { sumProfit, type Profit, type ProfitRow } from '../ownerProfit'
 import { ProfitValue } from './ProfitValue'
-import { pct as profitPct, rfTone, usd } from './profitFormat'
+import { rfTone, usd } from './profitFormat'
 import type { OwnerMarks } from '../ownerMarks'
 import { Link, useLocation } from 'react-router-dom'
 import { ArrowUpRight, BarChart3, Binoculars, ChevronDown, ChevronRight, Search, Wallet, X, Percent } from 'lucide-react'
 import type { HoldingsTools } from './ModelTrackingView'
 import { OwnerFold } from './OwnerFold'
 import { CHINA_RESERVE, CHINA_OPTIONS, OBSERVATION_ROOM, OWNER_CAPITAL_USD, OWNER_CASH_USD, OWNER_CUTOFF, OWNER_LINES, OWNER_SLOTS, OWNER_TIER_LABEL } from '../ownerPortfolio'
-import { TIER_TARGET_PCT } from '../ownerKelly'
+import { SEAT_CAP_NOTE, TIER_TARGET_PCT } from '../ownerKelly'
 import { ASSET_CAP_PCT, SINGLE_CAP } from '../../plan/decisionLines'
 import { EXIT_MISSING, exitMissing, OWNER_THESES } from '../ownerTheses'
 import '../../../styles/owner-seats.css'
@@ -18,6 +18,17 @@ import '../../../styles/owner-seats.css'
 const money = (n: number) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: Math.round(n * 100) % 100 === 0 ? 0 : 2, maximumFractionDigits: 2 })
 const pct = (n: number) => (n * 100).toFixed(1) + '%'
 type Lookup = (code: string) => { href: string; title: string } | null
+
+function SeatProfit({ period, profit }: { period: '当天' | '累计'; profit: Profit | null }) {
+  if (!profit) return <small>{period}盈亏待更新</small>
+  if (profit.amount === 0) return <small>{period}持平</small>
+  const amount = Math.abs(profit.amount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+  return <span className={rfTone(profit.amount)}>
+    <span>{period}{profit.amount > 0 ? '赚了' : '亏了'} </span>
+    <b className="hf-profit-amount">{amount} 美元</b>
+    {period === '累计' && <span className="hf-profit-rate">（{Math.abs(profit.rate * 100).toFixed(2)}%）</span>}
+  </span>
+}
 
 function seatMetrics(codes: string[], target: number, holdings: ProfitRow[]) {
   const rows = holdings.filter(row => row.code && codes.includes(row.code))
@@ -121,8 +132,8 @@ export function DailyDrivers({ holdings, marks }: { holdings: ProfitRow[]; marks
   const zero = -bottom / span * 100
   const missing = seats.length - rows.length
   return (
-    <div className="rf-panel rf-panel--pad hf-drivers" role="group" aria-label="今天谁在拉动">
-      <h3 className="rf-panel__head"><BarChart3 className="rf-icon" aria-hidden="true" />今天谁在拉动
+    <div className="rf-panel rf-panel--pad hf-drivers" role="group" aria-label="当天谁在拉动">
+      <h3 className="rf-panel__head"><BarChart3 className="rf-icon" aria-hidden="true" />当天谁在拉动
         <span className="rf-sub">{marks?.hasMark && marks.asOf.slice(0, 10) + ' · '}美元</span></h3>
       {rows.length > 0 && <ul>{rows.map(r => {
         const width = Math.abs(r.amount) / span * 100
@@ -286,11 +297,10 @@ export function OwnerSeats({ linkFor, marks, holdings, tools }: { linkFor: Looku
             <small>{metrics.actualPct === null ? '—' : metrics.actualPct + '%'} · 目标 {s.target}% · <span>偏离 {metrics.drift === null ? '—' : difference(metrics.drift)}</span></small>
           </span>
           <span className="hf-seat__day">
-            <small>当日</small><b className={rfTone(metrics.daily?.amount)}>{metrics.daily ? (metrics.daily.amount > 0 ? '+' : '') + usd(metrics.daily.amount, 2) : '—'}</b>
+            <SeatProfit period="当天" profit={metrics.daily} />
           </span>
           <span className="hf-seat__total">
-            <b className={rfTone(metrics.cumulative?.amount)}>{metrics.cumulative ? (metrics.cumulative.amount > 0 ? '+' : '') + usd(metrics.cumulative.amount, 2) : '—'}</b>
-            <span className={'rf-pill ' + rfTone(metrics.cumulative?.amount)}>累计 {metrics.cumulative ? profitPct(metrics.cumulative.rate, 2) : '—'}</span>
+            <SeatProfit period="累计" profit={metrics.cumulative} />
           </span>
           <ChevronRight className="rf-chevron" aria-hidden="true" size={16} />
         </summary>
@@ -356,6 +366,7 @@ export function OwnerSeats({ linkFor, marks, holdings, tools }: { linkFor: Looku
           </button>
         </div>
       </div>
+      <p className="rf-sub hf-account">{SEAT_CAP_NOTE}</p>
       <AccountShare holdings={holdings} />
       <div id="ip-holdings-filter" className="hf-filter" tabIndex={-1} role="group" aria-label="筛选与显示方式">
         <div id="ip-holdings-more" className="rf-panel hf-panel" hidden={!more}>
@@ -431,7 +442,7 @@ export function OwnerSeats({ linkFor, marks, holdings, tools }: { linkFor: Looku
       <details className="ip-note">
         <summary>仓位目标与计算口径</summary>
         <p>每仓目标 · {tiers.map(({ tier: t }) => OWNER_TIER_LABEL[t] + ' ' + TIER_TARGET_PCT[t] + '%').join('　')}</p>
-        <p>同档每仓预算相同，代码旁的比例为组内分配。实际占比按各仓当前市值除以组合总市值计算，组合总市值含全部现金。目标偏差为实际占比减去目标占比，单位为百分点。各项占比独立四舍五入，合计可能略有出入。模拟持仓成本 <b>{money(OWNER_CAPITAL_USD - cash)}</b>，现金 <b>{money(cash)}</b>。扣除中概股预留后，可用现金 <b>{money(freeCash)}</b>，占本金 {(freeCash / OWNER_CAPITAL_USD * 100).toFixed(2)}%。</p>
+        <p>同档每仓预算相同，代码旁的比例为组内分配。实际占比按各仓当前市值除以组合总市值计算，组合总市值含全部现金。目标偏差为实际占比减去目标占比，单位为百分点。各项占比独立四舍五入，合计可能略有出入。模拟持仓成本 <b>{money(OWNER_CAPITAL_USD - cash)}</b>，现金 <b>{money(cash)}</b>。扣除中概股预留后，可用现金 <b>{money(freeCash)}</b>，占建仓时本金的 {(freeCash / OWNER_CAPITAL_USD * 100).toFixed(2)}%（页头那个比例是按现在的总钱数算的）。</p>
       </details>
     </section>
   )

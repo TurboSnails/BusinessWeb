@@ -400,7 +400,7 @@
   font: inherit;
   font-variant-numeric: tabular-nums;
 }
-.sl-ind__param-hint { color: var(--text-tertiary); font-size: .72rem; }
+.sl-ind__param-hint { color: var(--text-tertiary); font-size: .75rem; }
 .sl-ind__note { margin: 4px 0 0; color: var(--text-tertiary); font-size: .75rem; line-height: 1.6; }
 .sl-ind__adjusted { margin: 0; color: var(--warm-ink, var(--text-secondary)); font-size: .78rem; }
 .sl-ind__add { display: flex; flex-wrap: wrap; gap: 6px; }

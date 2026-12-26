@@ -33,7 +33,7 @@ type Loaded = { data: CombinedStrategyFile; freshness: DatasetFreshness | null }
 
 /** 同 loadCombinedStrategy，另带数据日与是否过期（统一外壳 + 交易日历）。文件缺失报「文件缺失」。 */
 export async function loadCombinedStrategyDataset(fetcher?: typeof fetch, fresh = false): Promise<Loaded> {
-  const { data, freshness } = await loadDataset<unknown>('combined-strategy.json', null, { fetcher, fresh, timeoutMs: TIMEOUT_MS })
+  const { data, freshness } = await loadDataset<unknown>('combined-strategy.json', null, { fetcher, fresh, priority: 'high', timeoutMs: TIMEOUT_MS })
   if (!isCombinedStrategy(data)) throw new Error('数据结构异常')
   return { data, freshness }
 }

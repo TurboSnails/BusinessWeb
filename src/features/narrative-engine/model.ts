@@ -1,4 +1,5 @@
 // 市场叙事引擎（/invest/narrative）的数据形状与文案。数据：public/data/narrative-engine.json（scripts/narrative-engine.mjs）
+export const SCORE_MAX = 100
 export type ThemeState = 'emerging' | 'validating' | 'expanding' | 'overheated' | 'declining' | 'ended' | 'dormant'
 export type GapKind = 'underGrowth' | 'overRisk' | 'overGrowth' | 'underRisk'
 export type WorryStatus = 'rising' | 'easing' | 'realized' | 'falsified' | 'steady'
@@ -93,7 +94,7 @@ export const kindLabel = (k: string, direction?: number | null): string => {
 export const SCORE_LABEL: { key: keyof Scores; label: string; hint: string }[] = [
   { key: 'potential', label: '潜力', hint: '13 周强度、持续性与「之前没涨过」的组合' },
   { key: 'heat', label: '热度', hint: '量能放大与 4 周强度' },
-  { key: 'support', label: '持续性', hint: '基本面支持度的 v1 代理：26 周里跑赢的周数占比与跑赢的平稳度' },
+  { key: 'support', label: '持续性', hint: '用涨势代替基本面：26 周里跑赢的周数占比与跑赢的平稳度' },
   { key: 'worry', label: '担忧', hint: '市场担忧程度：近期弱势、回撤与放量下跌' },
   { key: 'risk', label: '风险', hint: '实际风险程度：相对回撤与周波动' },
   { key: 'pricing', label: '定价', hint: '市场定价程度：52 周涨幅排名与偏离 26 周均值' },

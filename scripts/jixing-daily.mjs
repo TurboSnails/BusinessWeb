@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { isTradingDay, prevTradingDay } from './market-mood-lib.mjs'
 import { csiPerfUrl, num, validDate } from './ths-market-lib.mjs'
-import { buildIndex, diffDaily, resolveStar, snapshotRows } from './jixing-daily-lib.mjs'
+import { buildIndex, diffDaily, fillCloses, mergeCloses, missingCloses, resolveStar, snapshotRows } from './jixing-daily-lib.mjs'
 import { toEastmoneySecid } from './lib/security-id.mjs'
 import { createHostBreaker, fetchKlineFromUrl } from './lib/cn-quotes-ths.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
@@ -65,6 +65,7 @@ async function emClose(code, start, end) {
 }
 
 async function fetchCloses(codes, start, end) {
+  // start = 前一交易日，end = 数据日
   const result = {}
   const csi = codes.filter(c => !c.startsWith('399'))
   const cni = codes.filter(c => c.startsWith('399'))
@@ -82,6 +83,16 @@ async function fetchCloses(codes, start, end) {
         const map = await emClose(code, start, end)
         if (map.size) result[code] = Object.fromEntries(map)
       } catch (e) { console.log(`收盘 ${code} 失败：${e.message}`) }
+    }))
+  }
+  // 中证官网当天收盘常常晚更新：缺的换日 K（东财 → 腾讯 → 新浪）再取一次
+  const late = missingCloses(csi, result, [start, end])
+  for (let i = 0; i < late.length; i += 4) {
+    await Promise.all(late.slice(i, i + 4).map(async code => {
+      try {
+        const map = await emClose(code, start, end)
+        if (map.size) result[code] = mergeCloses(result[code], Object.fromEntries(map))
+      } catch (e) { console.log(`收盘 ${code} 备用来源失败：${e.message}`) }
     }))
   }
   return result
@@ -128,7 +139,7 @@ async function main() {
   // 前日快照：只认确切前一交易日 raw，不拿更早顶替
   let prevSnap = readJson(rawFile(prevAsOf))
   if (!prevSnap || prevSnap.asOf !== prevAsOf) prevSnap = null
-  void closesPrev // 抓取供日后补全；缺 raw 时不写 stub、不顶替
+  prevSnap = fillCloses(prevSnap, closesPrev) // 前一天的快照缺收盘时用本次取到的补上；缺整份快照时仍不写 stub
 
   const diff = diffDaily(todaySnap, prevSnap)
   const payload = {

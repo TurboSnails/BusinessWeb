@@ -9,7 +9,6 @@ import { SampleFootnote, StatusBadge, StatusLegend, VALUATION_STATUS } from '../
 import { asJixingTable, type ValuationRow } from '../../features/jixing-table/model'
 import { HowTo, JixingPlain } from '../../features/jixing-plain/JixingPlain'
 import { valuationPlain } from '../../features/jixing-plain/valuationPlain'
-import { monthDay } from '../../utils/monthDay'
 import { asJixingGlobal } from '../../features/jixing-global/model'
 import {
   MAP_GROUPS, METHOD, fmtPct, fromGlobalRow, fromTableRow, statusClass,
@@ -22,12 +21,13 @@ import '../../styles/jixing-map.css'
 
 function CellLink({ c }: { c: MapCell }): JSX.Element {
   const metric = c.basis === 'pb' ? 'PB' : 'PE'
-  const detail = `${metric} ${fmtPct(c.pct)} · ${c.status ? VALUATION_STATUS[c.status].label : '—'}`
+  const status = c.status ? { low: '便宜', normal: '一般', high: '贵' }[c.status] : '没数据'
+  const detail = `${metric} ${fmtPct(c.pct)} · ${status}`
   const label = `${c.name} ${detail}`
   return (
     <Link to={c.href} className={`jx-map-cell ${statusClass(c.status)}`} title={label} aria-label={label}>
       <strong>{c.name}</strong>
-      <span>{detail}</span>
+      <span className="jx-map-metric">{metric} {fmtPct(c.pct)} · </span><span>{status}</span>
     </Link>
   )
 }
@@ -115,13 +115,13 @@ export default function JixingMap(): JSX.Element {
       <PageTitle>今天几星 · 指数地图</PageTitle>
       <JixingTabs />
       <p className="mm-disclaimer">{JIXING_DISCLAIMER}</p>
-      {loading ? <p role="status">正在读取指数地图…</p> : error ? (
+      {loading ? <p role="status" className="hold-screen">正在读取指数地图…</p> : error ? (
         <LoadError reason="指数地图这份读数现在拿不到。" detail={error} onRetry={retry} />
       ) : !cells ? (
         <EmptyState title="暂无地图数据">估值表发布后可查看指数地图。</EmptyState>
       ) : (
         <>
-        {aShare && <JixingPlain plain={valuationPlain(aShare.rows)} note={`这是每个指数和它自己过去（最多 10 年）比。上面只数 A 股指数，港股、海外另算，看下面的地图。格子里的 PE 是股价比一年利润的倍数，PB 是股价比公司家底的倍数，百分数是比过去多少时候贵。数据到 ${monthDay(aShare.asOf)}，每天收盘后更新一次。`} />}
+        {aShare && <JixingPlain closeDate={aShare.asOf} plain={valuationPlain(aShare.rows)} rowsSummary="查看便宜和贵的指数排名" note="这里只数 A 股指数。" />}
         <Card title="指数地图" as="section" className="mm-card" description="点击格子跳到估值表或港股全球。">
           <Segmented label="分组" items={[...MAP_GROUPS]} value={group} onChange={setGroup} />
           <Segmented label="视图" items={[{ id: 'map', label: '地图' }, { id: 'table', label: '表格' }]} value={view} onChange={setView} />
@@ -175,6 +175,7 @@ export default function JixingMap(): JSX.Element {
             </>
           )}
           <HowTo>
+            <SampleFootnote>每个指数都和自己的过去比。PE 比的是股价和一年利润。PB 比的是股价和公司家底。百分数表示比过去多少时候贵。</SampleFootnote>
             <StatusLegend>{METHOD.status}</StatusLegend>
             <SampleFootnote>{METHOD.layout}</SampleFootnote>
           </HowTo>

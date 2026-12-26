@@ -82,6 +82,8 @@ describe('StockLookup 组装', () => {
   })
 
   it('新闻筛选计数与组合', async () => {
+    // 演示新闻日期固定，默认只看近 30 天
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-01T12:00:00+08:00') })
     mount('/research-notes?tab=lookup&s=MRVL')
     const heading = await screen.findByRole('heading', { name: '新闻中心' }, { timeout: 3000 })
     const news = heading.closest('section')!

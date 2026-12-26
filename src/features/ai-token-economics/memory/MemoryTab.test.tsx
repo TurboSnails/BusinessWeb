@@ -46,7 +46,7 @@ describe('内存价格页签', () => {
 
     expect(screen.getByRole('heading', { name: '怎么读这些数字' }).parentElement?.textContent).toMatch(/DDR5/)
     expect(screen.getByRole('link', { name: /美股数据中心/ }).getAttribute('href')).toBe('/invest/us-data?tab=memory')
-    expect(screen.getByRole('link', { name: /投资建议 · 存储层/ }).getAttribute('href')).toContain('tab=invest')
+    expect(screen.getByRole('link', { name: /投资建议 · 内存这一层/ }).getAttribute('href')).toContain('tab=invest')
     expect(screen.getByRole('link', { name: /美光/ }).getAttribute('href')).toBe('/research-notes/us/MU')
     expect(screen.getByText(/DRAMeXchange/)).toBeTruthy()
     expect(document.body.textContent).not.toMatch(/NaN|undefined|Infinity/)

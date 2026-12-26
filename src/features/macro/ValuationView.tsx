@@ -1,3 +1,4 @@
+import { monthDay } from '../../utils/monthDay'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronRight, RefreshCw } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -92,6 +93,10 @@ function Row({ id, ix, open, onToggle, official, showAgg = true }: { id: string;
             {ix.agg && ix.members && (
               <>
                 <h4>成分股 PE</h4>
+                {ix.agg.membership && <p className="macro-muted">
+                  按最近一年盈利计算为 {pe(ix.agg.ttm)}。名单截至 {ix.agg.membership.asOf}，共 {ix.agg.total} 只，有报价的 {ix.agg.quoted} 只。
+                  {ix.agg.quoteNote} <a href={ix.agg.membership.source}>查看名单来源</a>
+                </p>}
                 <p className="macro-muted">
                   指数 Forward PE {ix.agg.fwd.toFixed(1)}x 是 {ix.agg.fwdCount} 只成分股按市值加权的调和平均（相当于总市值 ÷ 总预期盈利，覆盖市值 {(ix.agg.fwdCovered * 100).toFixed(0)}%）；
                   {ix.agg.fwdLosers != null && <>预期亏损的 {ix.agg.fwdLosers} 只按负盈利计入、同一公司的多类股只计一次；</>}
@@ -150,7 +155,7 @@ export function ValuationView({ data: initial, onData, initialIndex }: { initial
   return (
     <div className="macro-stack">
       <div className="page-toolbar">
-        <span className="page-toolbar__note" role="status">{notice || `快照更新于 ${data.generatedAt.slice(0, 10)}，可刷新获取实时价格与成分股 PE`}</span>
+        <span className="page-toolbar__note" role="status">{notice || `这份汇总生成于 ${monthDay(data.generatedAt)}。可刷新价格和各家公司股价相当于每股利润的倍数。`}</span>
         <button type="button" className="tool-btn tool-btn--primary" onClick={() => void refresh()} disabled={busy}>
           <RefreshCw size={15} className={busy ? 'animate-spin' : ''} aria-hidden="true" />{busy ? '正在拉取…' : '刷新最新数据'}
         </button>
@@ -187,7 +192,12 @@ export function ValuationView({ data: initial, onData, initialIndex }: { initial
           <li>价格：{data.sourceNote.split('；')[0]}，月收盘；A股注册指数使用腾讯指数月线，具体观测日期见各指数展开说明。GitHub Action 每周六随宏观数据更新，抓取时间不代表每个字段的实际观测日期。</li>
           <li>NDX、SOX 的 PE：没有免费的指数 PE 接口，所以逐只取成分股的 Forward PE（未来 12 个月预期）和市值，按市值加权汇总。成分股名单是近似的，未与官方名单核对，权重也不是指数的实际权重，读数与官方或 FactSet 口径会有出入，适合和自己的历史比。历史从第一次更新起每月记一个点，满 24 个月才显示分位。</li>
           <li>标普 500、NDX、SOX 的外部历史线：只发布 <a href="https://historyofmarket.com/" target="_blank" rel="noreferrer">History of Market</a> 自算的 FY1/FY2 混合 Forward PE（日频按周取末值，CC BY 4.0，自 2026-08-05）。接口里的终端授权 `forward` 序列声明为 display only、禁止再分发，本站已撤下；此前依赖该序列的更早历史标为不可用，两段不拼接。</li>
-          <li>恒生、上证只有 Siblis Research 免费版的 8 个半年快照（2023-12 至 2026-06），再用每日价格估算成逐日线，图上标明是估算。想要 2008 年起的完整历史，请导出 CSV 后用 npm run index:ref-import 导入。</li>
+          {['hsi', 'sse'].map(key => {
+            const ix = data.indexes[key]
+            const ref = ix?.ref
+            if (!ref?.points.length || ref.manual || !ref.source.includes('Siblis')) return null
+            return <li key={key}>Siblis 的{ix.name}有 {ref.points.length} 次公开读数，截至 {ref.points.at(-1)?.[0]}。{ref.points.length >= 2 && ref.points.length <= 24 && '两次之间按收盘价估算。'}</li>
+          })}
           <li>其他指数没有成分股名单，Forward PE 可手动录入：<code>npm run index:fpe -- spx 22.5 2026-09</code>（指数代号：{Object.keys(data.indexes).join('、')}），来源自己定，同一指数固定一个来源。</li>
           <li>批量补录历史：准备 CSV（表头 <code>month,ndx,sox</code>，每行一个月，如 <code>2024-06,26.1,24.3</code>），运行 <code>npm run index:fpe-import -- 文件.csv</code>。</li>
           <li>局限：指数月线不含分红；分位只和自己的历史比，样本里的利率环境各不相同；不同来源的 Forward PE 口径（盈利预期的算法）不能混用。</li>

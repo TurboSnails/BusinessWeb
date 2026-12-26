@@ -10,6 +10,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
+import { addDays, hasHolidayCalendar, isTradingDay } from './lib/trading-calendar.mjs'
 import {
   ENGINE_VERSION, FAILURE_LABEL, GAP_RULES, HORIZONS, HORIZON_LABEL, LIFECYCLE_RULES, OPPORTUNITY_VARIANTS, SPLIT_DATE, STATES, STATE_LABEL,
   WORRIES, WORRY_STATUS_LABEL, buildPanel, calibrationTable, dailySeries, forwardMaxDrawdown, leadTimes, mean, median, portfolioStats,
@@ -58,13 +59,22 @@ export function trimPartialWeek(panel, minShare = 0.9) {
   return panel
 }
 
-/** 本周是否已收完：最后一根周线所在周早于北京时间今天所在周，或今天是周六 / 周日，或周五 16:00 之后 */
+/** 这一天之后，同一周里还有没有交易日（休市表没覆盖到的年份按没有算，沿用旧办法） */
+const moreSessionsThisWeek = (date) => {
+  if (!hasHolidayCalendar('cn', date)) return false
+  for (let d = addDays(date, 1); weekKey(d) === weekKey(date); d = addDays(d, 1)) if (isTradingDay('cn', d)) return true
+  return false
+}
+
+/**
+ * 最后一根周线那一周是否已收完：它必须停在那一周的最后一个交易日（抓取中断时会停在周三之类，不能当成走完），
+ * 并且今天已是下一周、周末，或当天 16:00 之后。
+ */
 export function lastWeekComplete(lastDate, now = new Date()) {
+  if (moreSessionsThisWeek(lastDate)) return false
   const bj = new Date(now.getTime() + 8 * 3600_000)
   const today = bj.toISOString().slice(0, 10)
-  const dow = bj.getUTCDay()
-  if (weekKey(lastDate) < weekKey(today)) return true
-  return dow === 6 || dow === 0 || (dow === 5 && bj.getUTCHours() >= 16 && lastDate === today)
+  return lastDate < today || bj.getUTCHours() >= 16
 }
 
 function pearson(a, b) {
@@ -183,7 +193,8 @@ function ledgerFiles() {
   return readdirSync(LEDGER).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort()
 }
 
-function resolveLedger(panel, macro, tracks, sectionAt) {
+/** lastDone：最后一个走完的周。没走完的那一周只有几天行情，不能拿来结算「未来 1 周」 */
+export function resolveLedger(panel, macro, tracks, sectionAt, lastDone) {
   const idxOf = new Map(panel.dates.map((d, k) => [weekKey(d), k]))
   const rows = []
   for (const f of ledgerFiles()) {
@@ -192,7 +203,7 @@ function resolveLedger(panel, macro, tracks, sectionAt) {
     for (const p of snap.predictions ?? []) {
       const q = { ...p, idx: i, verifyIdx: i === undefined ? Infinity : i + p.horizon }
       let outcome = null
-      if (i !== undefined && q.verifyIdx < panel.dates.length) {
+      if (i !== undefined && q.verifyIdx <= lastDone) {
         outcome = p.kind.startsWith('worry.') ? resolveWorry(q, macro, tracks) : resolveTheme(q, panel, sectionAt)
       }
       rows.push({ ...p, engine: snap.engine, frozenAt: snap.frozenAt, outcome })
@@ -277,7 +288,7 @@ export function build({ now = new Date(), freeze = true } = {}) {
       frozen = asOf
     }
   }
-  const ledger = resolveLedger(panel, macro, rp.tracks, sectionAt)
+  const ledger = resolveLedger(panel, macro, rp.tracks, sectionAt, complete ? i : i - 1)
   const ledgerResolved = ledger.filter(p => p.outcome)
 
   // 回测统计
@@ -311,7 +322,7 @@ export function build({ now = new Date(), freeze = true } = {}) {
   const headline = [
     `${STATE_LABEL.expanding} ${stateCounts.expanding} 个、${STATE_LABEL.overheated} ${stateCounts.overheated} 个、${STATE_LABEL.emerging} ${stateCounts.emerging} 个主题（共 ${rows.length} 个同花顺概念）`,
     topWorry ? `最强的宏观担忧是「${topWorry.label}」，处于过去 5 年第 ${topWorry.intensity} 百分位，${topWorry.statusLabel}` : null,
-    `${panel.trimmed ? `${asOf} 这周` : '本周'}中证全指 ${benchWeek >= 0 ? '+' : ''}${(benchWeek * 100).toFixed(1)}%${complete ? '' : '（本周未收完，读数随盘变化；预测在周末冻结）'}${panel.trimmed ? `（本周周线只出了 ${Math.round(panel.trimmed.coverage * 100)}%，先看上一个完整周）` : ''}`,
+    `${asOf} 这周中证全指 ${benchWeek >= 0 ? '+' : ''}${(benchWeek * 100).toFixed(1)}%${complete ? '' : '（本周未收完，读数随盘变化；预测在周末冻结）'}${panel.trimmed ? `（本周周线只出了 ${Math.round(panel.trimmed.coverage * 100)}%，先看上一个完整周）` : ''}`,
   ].filter(Boolean)
 
   const payload = {

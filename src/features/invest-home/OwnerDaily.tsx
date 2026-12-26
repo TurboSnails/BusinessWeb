@@ -1,3 +1,6 @@
+import { monthDay } from '../../utils/monthDay'
+import { SEAT_CAP_NOTE } from '../investment-plan/ownerKelly'
+import { DOMESTIC_TABLE } from '../investment-plan/domesticProgress'
 import { Link } from 'react-router-dom'
 import { ChevronRight, ListChecks, Wallet } from 'lucide-react'
 import { CompanyIcon } from '../../components/CompanyIcon'
@@ -5,7 +8,7 @@ import { tierReadyText } from '../combined-strategy/freshness'
 import type { officialPlan } from '../invest-desk/decision'
 import { pct, usd } from '../investment-plan/components/profitFormat'
 import type { Profit } from '../investment-plan/ownerProfit'
-import { EARNINGS_WINDOW, SEAT_CAP_PCT, signed, type Calendar, type OwnerBook, type Report, type Seat } from './ownerModel'
+import { EARNINGS_WINDOW, signed, type Calendar, type OwnerBook, type Report, type Seat } from './ownerModel'
 
 type Plan = ReturnType<typeof officialPlan>
 const NO_MARK = { loading: '正在读取行情…', missing: '行情暂缺，暂不判断。', stale: '行情已过期，暂不判断。' }
@@ -41,15 +44,17 @@ function Earnings({ calendar }: { calendar: Calendar }) {
   const { soon, next, unknown } = calendar
   return <>
     {soon.length ? <ul>{soon.map(r => <ReportRow key={r.code} report={r} note={r.days ? r.days + ' 天后' : '今天'}/>)}</ul>
-      : <p>没有已知日期的持仓财报。{next && `最近一次是${next.name}，${next.date}${next.estimate ? '（预计）' : ''}。`}</p>}
+      : <p>未来 {EARNINGS_WINDOW} 天内，已公布的日程里没有持仓公司发财报。{next && <>下一份是{next.name}的财报，{next.estimate && '预计'}在 <span className="nowrap-unit">{next.date.slice(0, 4)} 年 {monthDay(next.date)}</span>公布。</>}</p>}
     {unknown.length > 0 && <p>日期待公布：{unknown.join('、')}。</p>}
   </>
 }
 
-export function OwnerDaily({ book, calendar, reports, plan, loading = false, ready }: {
+export function OwnerDaily({ book, calendar, reports, plan, loading = false, ready, boughtCount = 0, heldCount = 0 }: {
   book: OwnerBook; calendar: Calendar; reports: Report[]; plan: Plan
   /** 正式档位还在读取 */
   loading?: boolean
+  /** 境内方案记了买好几笔、A 股四只拿着几只 */
+  boughtCount?: number; heldCount?: number
   /** 月底已收盘、结果还没出来：哪天能看到 */
   ready?: string
 }) {
@@ -59,7 +64,7 @@ export function OwnerDaily({ book, calendar, reports, plan, loading = false, rea
   return <div className="rf-grid2 dr-two">
     <section className="rf-panel rf-panel--pad" aria-label="作者模拟组合">
       <div className="rf-panel__head"><Wallet className="rf-icon" aria-hidden="true"/><h2>模拟组合</h2>
-        <Link className="rf-link dr-end" to="/invest/my-plan">我的持仓<ChevronRight size={15} aria-hidden="true"/></Link></div>
+        <Link className="rf-link dr-end" to="/invest/my-plan">作者的模拟持仓<ChevronRight size={15} aria-hidden="true"/></Link></div>
       <p className="rf-sub">作者模拟持仓，非实盘{book.label && ' · ' + book.label}</p>
       <dl className="dr-metrics">
         <ProfitCell label="当日盈亏" profit={book.daily}/>
@@ -67,15 +72,15 @@ export function OwnerDaily({ book, calendar, reports, plan, loading = false, rea
       </dl>
       <h3 className="rf-sub">偏离目标最多（百分点）</h3>
       {waiting ? <p>{waiting}</p> : <ul className="dr-positions">{seats.map(seat => <DriftBar key={seat.label} seat={seat} scale={scale}/>)}</ul>}
-      <h3 className="rf-sub">超过单仓上限 {SEAT_CAP_PCT}%</h3>
-      <p>{waiting ?? (book.over.length ? book.over.map(s => s.label).join('、') + '，占比见上方事项。' : '没有仓位超过上限。')}</p>
+      <h3 className="rf-sub">单个仓位是否触发提醒</h3>
+      <p>{waiting ?? (book.over.length ? book.over.map(s => s.label).join('、') + '已触发提醒。' : '目前没有触发提醒。')}{!waiting && SEAT_CAP_NOTE}</p>
     </section>
     <section className="rf-panel rf-panel--pad" aria-label="本月规则">
       <div className="rf-panel__head"><ListChecks className="rf-icon" aria-hidden="true"/><h2>本月规则</h2></div>
       <div className="dr-rule"><h3>美股股票比例</h3><p>{plan
         ? `按月调整的那部分钱，股票放 ${plan.target}%。月中不调${plan.review ? `，${tierReadyText(plan.review.slice(0, 7))}看新的` : ''}，个股不跟着动。`
         : loading ? '核对正式档位中…' : ready ? `月底的结果还没出来，先不变，${ready}再看。` : '正式档位暂缺，先不判断。'}</p></div>
-      <div className="dr-rule"><h3>可转债、A 股 ETF</h3><p>还没开始买，本月不用操作。</p></div>
+      <div className="dr-rule"><h3>境内方案买到哪了</h3><p>{boughtCount || heldCount ? `前 5 笔买好了 ${boughtCount} 笔。${heldCount ? `A 股四只拿着 ${heldCount} 只。` : ''}` : '还没开始买。'}<Link className="rf-link" to={DOMESTIC_TABLE}>看逐笔金额表</Link></p></div>
       <div className="dr-rule"><h3>未来 {EARNINGS_WINDOW} 天财报</h3><Earnings calendar={calendar}/></div>
       {reports.length > 0 && <div className="dr-rule"><h3>最近已披露</h3>
         <ul>{reports.map(r => <ReportRow key={r.code} report={r}/>)}</ul>

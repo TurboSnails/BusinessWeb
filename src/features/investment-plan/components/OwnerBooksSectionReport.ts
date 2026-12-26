@@ -6,16 +6,17 @@ import { buildTrack, parseEarningsTrack, type EarningsTrackFile, type TrackRow }
 
 export type EarningsTrackState = { status: 'loading' } | { status: 'error' } | { status: 'done'; file: EarningsTrackFile }
 
-export function useEarningsTrack(): EarningsTrackState {
+export function useEarningsTrack(enabled = true): EarningsTrackState {
   const [state, setState] = useState<EarningsTrackState>({ status: 'loading' })
   useEffect(() => {
+    if (!enabled) return
     let alive = true
     loadDataJson<unknown>('earnings-track.json').then(raw => {
       const parsed = parseEarningsTrack(datasetPayload(raw))
       if (alive) setState(parsed.success ? { status: 'done', file: parsed.data } : { status: 'error' })
     }).catch(() => { if (alive) setState({ status: 'error' }) })
     return () => { alive = false }
-  }, [])
+  }, [enabled])
   return state
 }
 

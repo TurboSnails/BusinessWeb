@@ -1,3 +1,4 @@
+import { hold } from '../utils/hold'
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PlainCard from '../components/PlainCard'
@@ -9,6 +10,8 @@ import {
   type EtfTiming, type ShadowItem, type ShadowLatest, type Research, type ResearchRow, type StrategyKey, type Verdict, type WindowStat,
 } from '../features/etf-timing/model'
 import { LONG_DOC, OOS_ASOF, OOS_DOC, OOS_ROWS, OOS_SPLITS, OOS_VERDICTS, SCRIPTS } from '../features/etf-timing/oos'
+import { monthDay } from '../utils/monthDay'
+import { glueNumbers } from '../utils/plainWrap'
 import { loadDataJson } from '../utils/dataJson'
 import '../styles/etf-timing.css'
 import { PlanChartLoader } from '../features/etf-signal-plans/PlanChartLoader'
@@ -44,18 +47,18 @@ const recentCount = (latest: ShadowLatest): number => latest.items.filter(i => i
 
 function Summary({ latest }: { latest: ShadowLatest }): JSX.Element {
   const bull = latest.timing.hs300Bull
-  const head = bull === null ? '择时数据缺失' : bull ? '现在：偏进攻，规则允许开新仓' : '现在：偏防守，规则不开新仓'
+  const state = bull === null ? '还不知道规则能否新增买入' : bull ? '规则允许新增买入' : '规则暂不新增买入'
+  const { n, hsHolding, missing } = latest.summary
+  const coverage = missing ? `另有 ${missing} 只缺数据。` : '数据已齐。'
   return (
-    <section className="et-summary" aria-label={head}>
-      <PlainCard title={head} tone={bull === false ? 'bad' : bull ? 'good' : 'missing'}
-        action="你不用做任何事。这页只记录规则怎么走，不是买卖指令。"
+    <section className="et-summary" aria-label="模拟买卖记录">
+      <PlainCard title="这页记录规则怎样模拟买卖。" tone={bull === false ? 'bad' : bull ? 'good' : 'missing'}
+        action={glueNumbers(`你不用操作。${monthDay(latest.asOf)}收盘后，${state}。`)}
         rows={[
-          { id: 'hold', label: '规则持有中', word: `${latest.summary.hsHolding} 只`, tone: 'mid' },
-          { id: 'flat', label: '空仓', word: `${latest.summary.n - latest.summary.hsHolding} 只（共 ${latest.summary.n} 只）`, tone: 'mid' },
+          { id: 'count', label: '名单', word: `共 ${n + missing} 只，已查到 ${n} 只。模拟持有 ${hsHolding} 只，未持有 ${n - hsHolding} 只。${coverage}`, tone: 'mid' },
           { id: 'recent', label: '近 7 天有变化', word: `${recentCount(latest)} 只`, tone: 'mid' },
           { id: 'proof', label: '这条规则灵不灵', word: '还没验证完', tone: 'mid' },
-        ]}
-        note={`影子记录截至 ${md(latest.asOf)}收盘。`} />
+        ]} />
     </section>
   )
 }
@@ -127,7 +130,7 @@ function ShadowSection({ latest }: { latest: ShadowLatest }): JSX.Element {
   const flat = latest.items.filter(i => !i.hs.holding && !recentSet.has(i.code)).sort(byCode)
   const { n, hsHolding } = latest.summary
   return (
-    <PlainFold id="et-shadow" title="当前名单" plain={`共 ${n} 只：${hsHolding} 只持有、${n - hsHolding} 只空仓，近 7 天有 ${recent.length} 只变了。`}>
+    <PlainFold id="et-shadow" title="当前名单" plain={glueNumbers(`已查到 ${n} 只。模拟持有 ${hsHolding} 只，未持有 ${n - hsHolding} 只。近 7 天有 ${recent.length} 只变了。`)}>
     <div className="et-stack">
       <p className="et-lead">冻结名单 {latest.summary.n + latest.summary.missing} 只场内基金（以 ETF 为主，名单版本 {latest.universeVersion ?? '—'}，不按表现增删），每个交易日收盘后记录一次。</p>
       <StatusGrid items={latest.items} asOf={latest.asOf} isRecent={isRecent} />
@@ -281,8 +284,8 @@ export default function EtfTimingLab({ now }: { now?: Date } = {}): JSX.Element 
   const data = load.state === 'ok' ? load.data : null
   return (
     <Page className="etf-timing-page">
-      <PageTitle>择时实验：择时＋只认金叉（观察中）</PageTitle>
-      {load.state === 'loading' && <p role="status" className="et-lead">正在加载实验数据…</p>}
+      <PageTitle>择时实验（还在观察）</PageTitle>
+      {load.state === 'loading' && <p role="status" className="et-lead hold-height" style={hold(317, 207)}>正在加载实验数据…</p>}
       {load.state === 'error' && <Callout tone="danger" title="实验数据暂时无法加载">{load.message}。请稍后刷新；数据在每个交易日收盘后自动生成。</Callout>}
       {data?.latest && <Summary latest={data.latest} />}
       {data?.latest && <ShadowWarnings latest={data.latest} now={clock} />}
@@ -294,7 +297,7 @@ export default function EtfTimingLab({ now }: { now?: Date } = {}): JSX.Element 
       }}>
         <span className="et-toc__group" role="group" aria-label="当前观察">
           <span className="et-toc__label" aria-hidden="true">当前观察</span>
-          <a href="#et-shadow">当前名单</a><a href="#et-y1">并行观察 Y1</a>
+          <a href="#et-shadow">当前名单</a><a href="#et-y1">朋友的规则</a>
         </span>
         <span className="et-toc__group" role="group" aria-label="历史验证">
           <span className="et-toc__label" aria-hidden="true">历史验证</span>
@@ -317,6 +320,7 @@ export default function EtfTimingLab({ now }: { now?: Date } = {}): JSX.Element 
           </ol>
         </div>
       </PlainFold>
+      {load.state === 'loading' && <div className="hold-screen" aria-hidden="true" />}
       {data && (
         <div className="et-part et-part--now" role="group" aria-labelledby="et-part-now">
           <p className="et-part__head"><strong id="et-part-now">当前观察</strong><span>影子记录，每个交易日收盘后更新；结果还在积累，不是定论</span></p>

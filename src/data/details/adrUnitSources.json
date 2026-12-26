@@ -518,6 +518,36 @@
    "checkedAt": "2026-12-22",
    "note": "美国本土公司普通股，不是存托凭证；证券单位写在 src/data/details/sofi.ts"
   },
+  "SNOW": {
+   "form": "direct",
+   "domestic": true,
+   "quote": "Common Stock, $0.0001 par value SNOW The New York Stock Exchange",
+   "source": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000051/snow-20261031.htm",
+   "sourceForm": "10-Q",
+   "sourceFiled": "2026-12-04",
+   "checkedAt": "2026-12-26",
+   "note": "美国本土公司普通股，不是存托凭证；证券单位写在 src/data/details/sofi.ts"
+  },
+  "MDB": {
+   "form": "direct",
+   "domestic": true,
+   "quote": "Common Stock, par value $0.001 per share MDB The Nasdaq Stock Market LLC (Nasdaq Global Market)",
+   "source": "https://www.sec.gov/Archives/edgar/data/1441816/000162828026076464/mdb-20261031.htm",
+   "sourceForm": "10-Q",
+   "sourceFiled": "2026-12-01",
+   "checkedAt": "2026-12-26",
+   "note": "美国本土公司普通股，不是存托凭证；证券单位写在 src/data/details/sofi.ts"
+  },
+  "ANT": {
+   "form": "direct",
+   "domestic": true,
+   "quote": "Class A Common Stock, par value $0.00001 per share ANT The Nasdaq Stock Market LLC",
+   "source": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm",
+   "sourceForm": "8-K",
+   "sourceFiled": "2026-11-25",
+   "checkedAt": "2026-12-26",
+   "note": "美国本土公司普通股，不是存托凭证；证券单位写在 src/data/details/sofi.ts"
+  },
   "SONY": {
    "form": "ADS",
    "ordinaryPerUnit": 1,

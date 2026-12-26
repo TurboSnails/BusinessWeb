@@ -3,17 +3,19 @@
 // 历史数字是人民币、日净值；realCost 已扣转债分几天成交和红利低波早年打新收益。
 export interface PlanPart { id: string; name: string; pct: number; how: string; rule?: string }
 
+export const CBOND_COUNT = 20
+export const CBOND_SWITCH_DAYS = 3
+export const CBOND_SCHEDULE = `每月最后一个交易日收盘后，定下最便宜的 ${CBOND_COUNT} 只。从下一个交易日开始换，最晚在第 ${CBOND_SWITCH_DAYS} 个交易日收盘前换完。`
 export const OWNER_PLAN_AS_OF = '2026-12-22'
-/** 是否已按这套分法买入。没买之前，换档只改计划数字，页面不提示操作；买入后改成 true */
-export const OWNER_PLAN_STARTED: boolean = false
-
 export const OWNER_PLAN: readonly PlanPart[] = [
   { id: 'us-hold', name: '标普 500，一直持有', pct: 40, how: '买指数基金，涨跌都不动。' },
   { id: 'us-refill', name: '美股，按月调整', pct: 40, how: '第①条定放多少股票，空出来的最多 15% 买管理期货；第③条说补仓时，股票补满。', rule: 'rule-refill' },
-  { id: 'cbond', name: '便宜的可转债', pct: 10, how: '每月买最便宜的 20 只；月底第二天开始换，最多 3 天换完。', rule: 'rule-cbond' },
-  { id: 'cn-lowvol', name: '红利低波 ETF（512890）', pct: 5, how: '一直持有。' },
+  { id: 'cbond', name: '便宜的可转债', pct: 10, how: CBOND_SCHEDULE, rule: 'rule-cbond' },
+  { id: 'cn-lowvol', name: '红利低波基金（512890）', pct: 5, how: '一直持有。' },
   { id: 'cn-broad', name: 'A 股四只指数基金', pct: 5, how: '按第④条的信号买卖，没买时放货币基金。', rule: 'rule-broad' },
 ]
+
+export const MONTHLY_SHARE = OWNER_PLAN.find(p => p.id === 'us-refill')!.pct
 
 /** 过线：年化多出的 > 回撤加深的，且年化最多少 1 个百分点。hold = 同市场同比例一直持有 */
 export interface PlanWindow { from: string; note: string; plan: [number, number]; hold: [number, number]; realCost: [number, number]; noExcess: [number, number] }
@@ -28,11 +30,10 @@ export const planPass = ([dR, dD]: readonly [number, number]): boolean => dR > d
 
 /** 按月调整的那 40% 本月拆成什么：股票 / 管理期货 / 现金（占整笔钱的 %） */
 export function refillSplit(w: { eq: number; mf: number; cash: number }): string {
-  const share = OWNER_PLAN.find(p => p.id === 'us-refill')!.pct
-  const fmt = (n: number): string => `${Number((n * share).toFixed(1))}%`
+  const fmt = (n: number): string => `${Number((n * MONTHLY_SHARE).toFixed(1))}%`
   return [
-    `标普 500 ${fmt(w.eq)}`,
-    w.mf > 0 ? `DBMF、KMLM 各 ${fmt(w.mf / 2)}` : '',
-    w.cash > 0 ? `现金 ${fmt(w.cash)}` : '',
-  ].filter(Boolean).join('、')
+    `${fmt(w.eq)} 买标普 500`,
+    w.mf > 0 ? `${fmt(w.mf / 2)} 买 DBMF，${fmt(w.mf / 2)} 买 KMLM（后两个是管理期货基金）` : '',
+    w.cash > 0 ? `${fmt(w.cash)} 留作现金` : '',
+  ].filter(Boolean).join('，')
 }

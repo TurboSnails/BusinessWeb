@@ -5,6 +5,7 @@ import { LoadError, Page } from '../components/ui'
 import { PageTitle } from '../components/ui/PageTabs'
 import { fetchIndexQuotes } from '../services/indexQuotes'
 import { RiskSummary } from '../features/macro/RiskSummary'
+import { riskAssessment } from '../features/macro/riskStage'
 import { useMacroSnapshot } from '../features/macro/useMacroSnapshot'
 import { loadDailyAnalysis, loadDailySnapshots } from '../features/daily-analysis/data'
 import type { DailySnapshot } from '../features/daily-analysis/types'
@@ -108,7 +109,7 @@ function MarketsBlock({ groups, loading, data }: {
   const mover = priced.length > 1 && !loading
     ? priced.sort((a, b) => Math.abs(b.changePercent) - Math.abs(a.changePercent))[0] : null
   return (
-    <section className={loading ? 'watch-block watch-markets hold-height' : 'watch-block watch-markets'} style={hold(306, 343)} aria-label="全球市场">
+    <section className={loading ? 'watch-block watch-markets hold-height' : 'watch-block watch-markets'} style={hold(327, 396)} aria-label="全球市场">
       <BlockHead title="三地指数" note="A 股、港股红涨绿跌 · 美股绿涨红跌" to="/pulse" link="热力图与走势" />
       <div className="watch-quotes">
         {markets.map(({ id, title, redUp, lead, state }) => <div key={id}>
@@ -251,6 +252,10 @@ export default function WatchBoard(): JSX.Element {
     else if (g.id === 'cn' && daily[0]?.indices.length) groups[g.id] = { rows: daily[0].indices.map(i => ({ symbol: i.code, name: i.name, price: i.price, changePercent: i.change })), source: 'daily', at: daily[0].dataDate.slice(5) }
     else if (cache[g.id]?.rows.length) groups[g.id] = { rows: cache[g.id].rows, source: 'cache', at: cache[g.id].at }
   }
+  const assessment = macro ? riskAssessment(macro) : undefined
+  // 宏观还在读时先给风险那块留最上面的位置，读完不再换顺序
+  const riskFirst = macro || macroError ? assessment?.valid && assessment.stage && assessment.stage.level > 0 : true
+  const markets = <MarketsBlock key="markets" groups={groups} loading={quotesLoading} data={daily[0]} />
   const busy = quotesLoading || dailyLoading
   return (
     <Page className="watch-page">
@@ -269,14 +274,15 @@ export default function WatchBoard(): JSX.Element {
       </div>
       <div className="watch-grid">
         <div className="watch-column">
-          <MarketsBlock groups={groups} loading={quotesLoading} data={daily[0]} />
+          {!riskFirst && markets}
           {macro ? <div>
-            <RiskSummary snap={macro} compact />
+            <RiskSummary snap={macro} assessment={assessment} compact />
             {macroLive === 'fallback' && <p className="watch-muted">宏观核验失败，沿用上次可用数据。</p>}
             {macroLive === 'loading' && <p className="watch-muted" role="status">正在核验宏观读数…</p>}
           </div> : macroError
             ? <LoadError reason="宏观数据这份读数现在拿不到。" onRetry={retryMacro} />
-            : <p className="watch-muted" role="status">正在加载宏观数据…</p>}
+            : <p className="watch-muted hold-height" style={hold(199, 200)} role="status">正在加载宏观数据…</p>}
+          {riskFirst && markets}
         </div>
         <div className="watch-column">
           <AShareBlock data={daily[0]} loading={dailyLoading} error={dailyError} onRetry={() => setTick(n => n + 1)} />

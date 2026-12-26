@@ -4,13 +4,13 @@
 import { tierReadyText } from '../combined-strategy/freshness'
 import type { officialPlan } from '../invest-desk/decision'
 import { MID_MONTH_NOTE, OFFSET_TITLE, PENDING_TEXT, type MonthEnd, type TriggerLine } from '../invest-desk/decisionMonthEnd'
-import { OWNER_PLAN_STARTED } from '../investment-plan/ownerPlan'
 
 export const TASK_LABEL = { risk: '超限', watch: '待复核', info: '关注', ok: '已核对', unknown: '待补充' }
 export type Task = {
   title: string; note: string; to: string; tone: keyof typeof TASK_LABEL
-  /** 页面别处另有固定位置的事项，用来避免同一信息出现两次 */
-  kind?: 'tier-change' | 'month-end' | 'offset' | 'no-plan' | 'month-gap' | 'calendar' | 'cheap'
+  details?: string[]
+  /** 单独展示或优先处理的事项 */
+  kind?: 'reduce' | 'tier-change' | 'month-end' | 'offset' | 'no-plan' | 'month-gap' | 'calendar' | 'cheap' | 'start' | 'start-now'
 }
 
 export type DailyRules = {
@@ -20,6 +20,7 @@ export type DailyRules = {
   monthEnd: MonthEnd | null
   /** 月底收盘了、定档结果还没出来：在等哪个月的、哪天能看到 */
   awaiting?: { month: string; ready: string } | null
+  monthlyBought?: boolean
   cap: number
   /** 模拟组合的股票目标（%） */
   /** 市场红色提醒的名称；null 表示还没读到，不能说没有 */
@@ -38,7 +39,7 @@ export function dailyVerdict(tasks: Task[], { checking, nextReview, signals = []
   const next = nextReview ? '下次计划检查日 ' + nextReview + '。' : ''
   if (act) return { tone: tasks.some(t => t.tone === 'risk') ? 'risk' : 'watch', text: '今天有 ' + act + ' 件事要先处理，按下面顺序逐项核对。' }
   if (checking) return { tone: 'unknown', text: '正在核对本机记录与持仓资料…' }
-  if (unknown) return { tone: 'unknown', text: '暂无到期事项，但有 ' + unknown + ' 项资料不全，还不能断定今天无事。' }
+  if (unknown) return { tone: 'unknown', text: `有 ${unknown} 项数据还没更新。更新以前，先不按它们买卖。` }
   return { tone: 'ok', text: '今天没有需要处理的事' + (signals && !signals.length ? '，不用盯盘。' : '。') + next }
 }
 
@@ -56,21 +57,25 @@ export type DailyHero = {
   /** 正式档位一行；没有规则数据的场合为 null */
   official: string | null
   notes: string[]
+  /** 正在说今天先买什么，「接下来几件事」不用再说 */
+  starting: boolean
   rest: Task[]
 }
 
-const NO_PLAN = '正式档位缺失、过期或与日线不一致，暂不显示目标比例。请核对综合策略。'
+const NO_PLAN = '股票比例的最新结果还没拿到。拿到以前先不变，不用操作。'
 const STRATEGY = '/invest/strategy'
+export const NOT_STARTED = '按方案买还没开始。'
 /** 换档只影响按月调整的那部分标普（规则③）；还没买入时连这部分也不用动 */
-export const TIER_SCOPE = OWNER_PLAN_STARTED
-  ? '只调按月调整的那部分标普，个股和一直持有的标普不动。'
-  : '这是计划里的股票比例，这笔钱还没开始买，所以没有东西要卖，个股也不动。'
+export const TIER_SCOPE = '方案里每月调一次的那份标普，你还没买，没有东西要卖。'
+
+/** 自己设过上限才说怎么乘；没设就是档位本身的比例 */
+const capText = (cap: number, share: number) => `你设的美股上限 ${cap}% × 档位 ${share}%`
 
 function officialText({ loading, plan, cap, awaiting }: DailyRules): string {
   if (loading) return '核对正式档位中…'
   if (!plan && awaiting) return `正式档位：${Number(awaiting.month.slice(5))} 月底的还没出来。`
   if (!plan) return NO_PLAN
-  return `正式档位：${plan.tier}，目标 ${plan.target}%（美股上限 ${cap}% × 档位比例 ${plan.share}%）· ${plan.date} 正式定档${plan.review ? ` · 下次看 ${tierReadyText(plan.review.slice(0, 7))}` : ''}`
+  return `正式档位：${plan.tier}，目标 ${plan.target}%${cap === 100 ? '' : `（${capText(cap, plan.share)}）`} · ${plan.date} 正式定档${plan.review ? ` · 下次看 ${tierReadyText(plan.review.slice(0, 7))}` : ''}`
 }
 
 /** 没有换档迹象时的月底状态；换档、抵消、读数缺失都另有事项承载 */
@@ -87,39 +92,43 @@ export function dailyHero({ tasks, checking, nextReview, rules }: {
 }): DailyHero {
   const plan = rules?.plan ?? null
   const monthEnd = plan ? rules!.monthEnd : null
+  const scope = rules?.monthlyBought ? '等月底定档，再调按月那份标普。' : TIER_SCOPE
   const month = quietMonth(monthEnd)
   // 复核日与正式档位那行相同时不再说一遍
   const verdict = dailyVerdict(tasks, { checking, nextReview: nextReview === plan?.review ? null : nextReview, signals: rules?.signals })
   const top = tasks[0]
   const acting = top?.tone === 'risk' || top?.tone === 'watch'
   // 规则读数没到齐前，除超限外不先占深色块，免得标题跳动
-  const waiting = !!rules && (rules.loading || !rules.monthEnd) && top?.tone !== 'risk'
+  const urgent = top?.tone === 'risk' || top?.kind === 'reduce'
+  const waiting = !!rules && (rules.loading || !rules.monthEnd) && !urgent
 
-  const capNote = '未设置上限时按 100% 计算。'
-  const build = (hero: Omit<DailyHero, 'official' | 'notes' | 'rest' | 'why'> & { why?: string[] }, shown: Task | null, notes: (string | null)[] = []): DailyHero => ({
+  const capNote = plan && rules!.cap !== 100 ? capText(rules!.cap, plan.share) + '。' : null
+  const build = (hero: Omit<DailyHero, 'official' | 'notes' | 'starting' | 'rest' | 'why'> & { why?: string[] }, shown: Task | null, notes: (string | null)[] = []): DailyHero => ({
     why: [], ...hero,
     official: !rules ? null : shown?.kind === 'no-plan' && !rules.awaiting ? '正式档位：待核对。' : officialText(rules),
-    notes: [...notes, plan && capNote].filter((n): n is string => !!n),
-    rest: tasks.filter(t => t !== shown && t.kind !== 'calendar' && !(t.kind === 'no-plan' && rules))
-      .map(t => t.kind === 'month-end' ? { ...t, note: t.note + TIER_SCOPE } : t),
+    notes: [...notes, capNote].filter((n): n is string => !!n),
+    starting: shown?.kind === 'start-now',
+    // 哪天能开始买，「接下来几件事」里有
+    rest: tasks.filter(t => t !== shown && t.kind !== 'calendar' && t.kind !== 'start' && t.kind !== 'start-now' && !(t.kind === 'no-plan' && rules))
+      .map(t => t.kind === 'month-end' ? { ...t, note: t.note + scope } : t),
   })
 
-  if (waiting || (checking && !acting)) return build({
-    state: 'checking', lead: '先核对，再下结论', title: '正在核对今天的事项…', body: [verdict.text], line: null, link: null,
+  if (waiting || (checking && !urgent)) return build({
+    state: 'checking', lead: '先核对，再下结论', title: '正在核对今天的事项…', body: ['正在核对本机记录与持仓资料…'], line: null, link: null,
   }, null, [month])
 
   if (acting) {
     const count = tasks.filter(t => t.tone === 'risk' || t.tone === 'watch').length
     const lead = `今天有 ${count} 件事要先处理${count > 1 ? '，先看这一件，其余见下方' : ''}`
     return build({
-      state: 'task', lead, title: top.title, body: [top.note], line: null, link: { to: top.to, label: '去核对' },
+      state: 'task', lead, title: top.title, body: top.note.split('\n'), why: top.details ?? [], line: null, link: { to: top.to, label: '去核对' },
     }, top, [month])
   }
 
   // 月底收盘到结果上线之间：缺的只是还没算出来，不是出了问题
   const gap = tasks.find(t => t.kind === 'no-plan' || t.kind === 'month-gap')
   if (gap && rules?.awaiting) return build({
-    state: 'wait', lead: `下次看：${rules.awaiting.ready}`, title: `${Number(rules.awaiting.month.slice(5))} 月底的结果还没出来`,
+    state: 'wait', lead: `股票比例 ${rules.awaiting.ready}再看`, title: `${Number(rules.awaiting.month.slice(5))} 月底的结果还没出来`,
     body: ['出来之前股票比例先不变，不用操作。'], why: gap.kind === 'month-gap' ? [gap.note] : [], line: null, link: null,
   }, gap)
 
@@ -134,11 +143,19 @@ export function dailyHero({ tasks, checking, nextReview, rules }: {
     link: { to: confirmed.to, label: '查看本月配置' },
   }, confirmed, [month])
 
+  // 今天就能买的那两样还没买：先说这件，不然大标题写「不用操作」、下面又说「今天可以先买」
+  const start = tasks.find(t => t.kind === 'start-now')
+  if (start) return build({
+    state: 'wait', lead: start.title.startsWith(NOT_STARTED) ? '按方案买还没开始' : '还差这一样没买', title: start.title.replace(NOT_STARTED, ''),
+    body: [start.note + '其余几样在等什么，表里也写了。', '买完在表里勾上「买好了」，这里就不再提。不想买就不用管。'],
+    line: null, link: { to: start.to, label: '看买多少' },
+  }, start, [month])
+
   // 月底可能换档：月中什么都不用做，先说这句，再说哪天看、会怎样
   const change = tasks.find(t => t.kind === 'month-end')
   if (change && monthEnd?.status === 'change') return build({
-    state: 'wait', lead: plan?.review ? `下次看：${tierReadyText(plan.review.slice(0, 7))}` : '下次看：月底美股收盘后', title: '今天不用操作',
-    body: [`${change.title}。${TIER_SCOPE}`], why: [monthEnd.condition], line: monthEnd.line ?? null, link: null,
+    state: 'wait', lead: plan?.review ? `股票比例 ${tierReadyText(plan.review.slice(0, 7))}再看` : '股票比例等月底美股收盘后再看', title: '今天不用操作',
+    body: [change.title + '。', scope], why: [monthEnd.condition], line: monthEnd.line ?? null, link: null,
   }, change, [`截至 ${monthEnd.asOf} 收盘。${MID_MONTH_NOTE}`])
 
   const cut = verdict.text.indexOf('。') + 1

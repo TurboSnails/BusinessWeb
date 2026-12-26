@@ -12,11 +12,11 @@ describe('熊市期权策略对比', () => {
   it('最上面先说结论和要做什么，各块收起、点开能看', () => {
     renderPage()
     const card = screen.getByTestId('bo-plain').textContent ?? ''
-    expect(card).toContain('没有哪种做法总是最好')
-    expect(card).toContain('要做什么')
+    expect(card).toContain('这里比较 4 种做法在 3 种假想行情里的表现。')
+    expect(card).toContain('今天不用照着下单。')
     expect(card).toContain('长期看涨权，赚 10.7%')
     expect(card).toContain('看涨权收租，赚 31.2%')
-    expect(card).toContain('卖保险，最多亏 5.6%')
+    expect(card).toContain('承诺跌到约定价就买入。这次模拟中，账户从高点一度下跌 5.6%。实际可能跌得更多。')
     const folds = [...document.querySelectorAll<HTMLDetailsElement>('details.pf-fold')]
     expect(folds).toHaveLength(8)
     expect(folds.every(d => !d.open)).toBe(true)

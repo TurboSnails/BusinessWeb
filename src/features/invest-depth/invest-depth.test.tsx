@@ -143,7 +143,7 @@ describe('AI Token：首屏顺序', () => {
     const more = container.querySelector<HTMLDetailsElement>('.ate-intro__more')!
     expect(more.open).toBe(false)
     expect(more.querySelector('summary')!.textContent).toBe('总览摘要')
-    expect(screen.getByRole('note').textContent).toContain('不构成买卖建议')
+    expect(screen.getByRole('note').textContent).toContain('不是买卖建议')
     unmount()
     const again = at('/invest/ai-token-economics', <AiTokenEconomics />)
     expect(again.container.querySelector('.ate-intro__more')).toBeNull()

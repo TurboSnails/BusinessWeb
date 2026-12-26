@@ -6,6 +6,7 @@ import { dirname, join } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import YAML from 'yaml'
+import { WORKFLOW_OUTPUTS } from './lib/workflow-outputs.mjs'
 import { SKIP_EXIT, diffJson, judgeStaged } from './data-commit-gate.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
@@ -97,8 +98,18 @@ test('页签/情绪工作流不再被「每日分析」的迟到兜底排程连�
   for (const part of ["github.event_name != 'workflow_run'", "workflow_run.event != 'schedule'", "workflow_run.event != 'push'", "workflow_run.conclusion != 'skipped'"]) assert.ok(cn.includes(part), part)
 })
 
-test('今天几星 / 同花顺页签的兜底排程保留北京 18:30、23:30 两次（23:30 与产物检查 readyAfter 对齐）', () => {
-  for (const name of ['jixing-tabs', 'ths-tabs']) {
-    assert.deepEqual(YAML.parse(wf(name)).on.schedule.map(s => s.cron), ['30 10 * * 1-5', '30 15 * * 1-5'], name)
+test('几星末次兜底等蛋卷晚间估值，两页签仍各跑两次', () => {
+  for (const [name, late] of [['jixing-tabs', '55 15'], ['ths-tabs', '30 15']]) {
+    assert.deepEqual(YAML.parse(wf(name)).on.schedule.map(s => s.cron), ['30 10 * * 1-5', `${late} * * 1-5`], name)
+    assert.equal(WORKFLOW_OUTPUTS[name].readyAfter, `23:${late.slice(0, 2)}`)
   }
+})
+
+test('国家队个股未通过核对时跳过提交和部署', () => {
+  const { steps } = job('national-team')
+  const fetch = steps.find(s => s.id === 'fetch')
+  assert.match(fetch.run, /national-team-snapshot\.mjs \|\| status=1/)
+  assert.match(fetch.run, /echo "stock_status=\$status" >> "\$GITHUB_OUTPUT"/)
+  assert.equal(steps.find(s => s.id === 'commit').if, "steps.fetch.outputs.stock_status == '0'")
+  assert.equal(steps.find(s => s.name === 'Deploy GitHub Pages').if, "steps.commit.outputs.changed == 'true'")
 })

@@ -1,0 +1,1525 @@
+{
+  "2016-03-31": {
+    "quoteDate": "2016-03-31",
+    "aQuoteDate": "2016-03-31",
+    "hkdCny": 0.83272,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 1877513451,
+        "hShares": 8433333332,
+        "sourceShares": 3283069006,
+        "totalShares": 74262726645,
+        "aClose": 5.57,
+        "hClose": 5.1,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-04-29/1202267771.PDF",
+        "basis": "原表含直接登记的 A 股和 H 股。加回香港结算代持的 7,027,777,777 股 H 股。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 195941976,
+        "hShares": 142590494651,
+        "aClose": 4.85,
+        "hClose": 4.95,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-04-30/1202284403.PDF",
+        "basis": "定期报告的前十大流通股东表。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2016-06-30": {
+    "quoteDate": "2016-06-30",
+    "aQuoteDate": "2016-06-30",
+    "hkdCny": 0.85425,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 1877513451,
+        "hShares": 8433333332,
+        "sourceShares": 3283069006,
+        "totalShares": 74262726645,
+        "aClose": 5.63,
+        "hClose": 4.89,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-08-26/1202620987.PDF",
+        "basis": "原表含直接登记的 A 股和 H 股。加回香港结算代持的 7,027,777,777 股 H 股。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 195941976,
+        "hShares": 142590494651,
+        "aClose": 4.75,
+        "hClose": 5.12,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-08-26/1202621454.PDF",
+        "basis": "定期报告的前十大流通股东表。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2016-09-30": {
+    "quoteDate": "2016-09-30",
+    "aQuoteDate": "2016-09-30",
+    "hkdCny": 0.85425,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 1877513451,
+        "hShares": 8433333332,
+        "sourceShares": 3283069006,
+        "totalShares": 74262726645,
+        "aClose": 5.53,
+        "hClose": 5.91,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-08-26/1202620987.PDF",
+        "basis": "推定。原表总股数与 2016-06-30、2016-12-31 两份报告一致，沿用相同拆分。原表含直接登记的 A 股和 H 股。加回香港结算代持的 7,027,777,777 股 H 股。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2017-03-29/1203217974.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 195941976,
+        "hShares": 142590494651,
+        "aClose": 5.18,
+        "hClose": 5.75,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-08-26/1202621454.PDF",
+        "basis": "推定。原表总股数与 2016-06-30、2023-09-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2023-10-27/1218166436.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2016-12-31": {
+    "quoteDate": "2016-12-30",
+    "aQuoteDate": "2016-12-30",
+    "hkdCny": 0.89582,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 1877513451,
+        "hShares": 8433333332,
+        "sourceShares": 3283069006,
+        "totalShares": 74262726645,
+        "aClose": 5.77,
+        "hClose": 5.61,
+        "report": "https://static.cninfo.com.cn/finalpage/2017-03-29/1203217974.PDF",
+        "basis": "原表含直接登记的 A 股和 H 股。加回香港结算代持的 7,027,777,777 股 H 股。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 195941976,
+        "hShares": 142590494651,
+        "aClose": 5.44,
+        "hClose": 5.97,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-08-26/1202621454.PDF",
+        "basis": "推定。原表总股数与 2016-06-30、2023-09-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2023-10-27/1218166436.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2017-03-31": {
+    "quoteDate": "2017-03-31",
+    "aQuoteDate": "2017-03-31",
+    "hkdCny": 0.8854,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 1877513451,
+        "hShares": 8433333332,
+        "sourceShares": 3283069006,
+        "totalShares": 74262726645,
+        "aClose": 6.23,
+        "hClose": 6.04,
+        "report": "https://static.cninfo.com.cn/finalpage/2017-04-29/1203442723.PDF",
+        "basis": "原表含直接登记的 A 股和 H 股。加回香港结算代持的 7,027,777,777 股 H 股。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 195941976,
+        "hShares": 142590494651,
+        "aClose": 5.94,
+        "hClose": 6.25,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-08-26/1202621454.PDF",
+        "basis": "推定。原表总股数与 2016-06-30、2023-09-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2023-10-27/1218166436.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2017-06-30": {
+    "quoteDate": "2017-06-30",
+    "aQuoteDate": "2017-06-30",
+    "hkdCny": 0.86838,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 1877513451,
+        "hShares": 8433333332,
+        "sourceShares": 3283069006,
+        "totalShares": 74262726645,
+        "aClose": 6.16,
+        "hClose": 5.51,
+        "report": "https://static.cninfo.com.cn/finalpage/2017-08-25/1203866136.PDF",
+        "basis": "原表含直接登记的 A 股和 H 股。加回香港结算代持的 7,027,777,777 股 H 股。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 195941976,
+        "hShares": 142590494651,
+        "aClose": 6.15,
+        "hClose": 6.05,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-08-26/1202621454.PDF",
+        "basis": "推定。原表总股数与 2016-06-30、2023-09-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2023-10-27/1218166436.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2017-09-30": {
+    "quoteDate": "2017-09-29",
+    "aQuoteDate": "2017-09-29",
+    "hkdCny": 0.85223,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 1877513451,
+        "hShares": 8433333332,
+        "sourceShares": 3283069006,
+        "totalShares": 74262726645,
+        "aClose": 6.32,
+        "hClose": 5.7,
+        "report": "https://static.cninfo.com.cn/finalpage/2017-10-28/1204089363.PDF",
+        "basis": "原表含直接登记的 A 股和 H 股。加回香港结算代持的 7,027,777,777 股 H 股。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 195941976,
+        "hShares": 142590494651,
+        "aClose": 6.97,
+        "hClose": 6.48,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-08-26/1202621454.PDF",
+        "basis": "推定。原表总股数与 2016-06-30、2023-09-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2023-10-27/1218166436.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2017-12-31": {
+    "quoteDate": "2017-12-29",
+    "aQuoteDate": "2017-12-29",
+    "hkdCny": 0.83462,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 1877513451,
+        "hShares": 8433333332,
+        "sourceShares": 3283069006,
+        "totalShares": 74262726645,
+        "aClose": 6.21,
+        "hClose": 5.8,
+        "report": "https://static.cninfo.com.cn/finalpage/2018-03-30/1204547754.PDF",
+        "basis": "原表含直接登记的 A 股和 H 股。加回香港结算代持的 7,027,777,777 股 H 股。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 195941976,
+        "hShares": 142590494651,
+        "aClose": 7.68,
+        "hClose": 7.2,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-08-26/1202621454.PDF",
+        "basis": "推定。原表总股数与 2016-06-30、2023-09-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2023-10-27/1218166436.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2018-03-31": {
+    "quoteDate": "2018-03-29",
+    "aQuoteDate": "2018-03-30",
+    "hkdCny": 0.8014,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 1877513451,
+        "hShares": 8433333332,
+        "sourceShares": 3283069006,
+        "totalShares": 74262726645,
+        "aClose": 6.18,
+        "hClose": 6.15,
+        "report": "https://static.cninfo.com.cn/finalpage/2018-04-28/1204830436.PDF",
+        "basis": "原表含直接登记的 A 股和 H 股。加回香港结算代持的 7,027,777,777 股 H 股。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 195941976,
+        "hShares": 142590494651,
+        "aClose": 7.75,
+        "hClose": 8.06,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-08-26/1202621454.PDF",
+        "basis": "推定。原表总股数与 2016-06-30、2023-09-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2023-10-27/1218166436.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2018-06-30": {
+    "quoteDate": "2018-06-29",
+    "aQuoteDate": "2018-06-29",
+    "hkdCny": 0.84339,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 1877513451,
+        "hShares": 8433333332,
+        "sourceShares": 3283069006,
+        "totalShares": 74262726645,
+        "aClose": 5.74,
+        "hClose": 6.01,
+        "report": "https://static.cninfo.com.cn/finalpage/2018-08-24/1205320808.PDF",
+        "basis": "原表含直接登记的 A 股和 H 股。加回香港结算代持的 7,027,777,777 股 H 股。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 195941976,
+        "hShares": 142590494651,
+        "aClose": 6.55,
+        "hClose": 7.25,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-08-26/1202621454.PDF",
+        "basis": "推定。原表总股数与 2016-06-30、2023-09-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2023-10-27/1218166436.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2018-09-30": {
+    "quoteDate": "2018-09-28",
+    "aQuoteDate": "2018-09-28",
+    "hkdCny": 0.8804,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 1877513451,
+        "hShares": 8433333332,
+        "sourceShares": 3283069006,
+        "totalShares": 74262726645,
+        "aClose": 5.84,
+        "hClose": 5.87,
+        "report": "https://static.cninfo.com.cn/finalpage/2018-10-27/1205547286.PDF",
+        "basis": "原表含直接登记的 A 股和 H 股。加回香港结算代持的 7,027,777,777 股 H 股。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 195941976,
+        "hShares": 142590494651,
+        "aClose": 7.24,
+        "hClose": 6.84,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-08-26/1202621454.PDF",
+        "basis": "推定。原表总股数与 2016-06-30、2023-09-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2023-10-27/1218166436.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2018-12-31": {
+    "quoteDate": "2018-12-31",
+    "aQuoteDate": "2018-12-28",
+    "hkdCny": 0.8775,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 1877513451,
+        "hShares": 8433333332,
+        "sourceShares": 3283069006,
+        "totalShares": 74262726645,
+        "aClose": 5.79,
+        "hClose": 6.11,
+        "report": "https://static.cninfo.com.cn/finalpage/2019-03-30/1205969225.PDF",
+        "basis": "原表含直接登记的 A 股和 H 股。加回香港结算代持的 7,027,777,777 股 H 股。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 195941976,
+        "hShares": 142590494651,
+        "aClose": 6.37,
+        "hClose": 6.46,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-08-26/1202621454.PDF",
+        "basis": "推定。原表总股数与 2016-06-30、2023-09-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2023-10-27/1218166436.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2019-03-31": {
+    "quoteDate": "2019-03-29",
+    "aQuoteDate": "2019-03-29",
+    "hkdCny": 0.85728,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 1877513451,
+        "hShares": 8433333332,
+        "sourceShares": 3283069006,
+        "totalShares": 74262726645,
+        "aClose": 6.24,
+        "hClose": 6.43,
+        "report": "https://static.cninfo.com.cn/finalpage/2019-04-30/1206169557.PDF",
+        "basis": "原表含直接登记的 A 股和 H 股。加回香港结算代持的 7,027,777,777 股 H 股。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 195941976,
+        "hShares": 142590494651,
+        "aClose": 6.95,
+        "hClose": 6.73,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-08-26/1202621454.PDF",
+        "basis": "推定。原表总股数与 2016-06-30、2023-09-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2023-10-27/1218166436.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2019-06-30": {
+    "quoteDate": "2019-06-28",
+    "aQuoteDate": "2019-06-28",
+    "hkdCny": 0.87883,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 1134886185,
+        "hShares": 8433333332,
+        "sourceShares": 2540441740,
+        "totalShares": 74262726645,
+        "aClose": 6.12,
+        "hClose": 5.93,
+        "report": "https://static.cninfo.com.cn/finalpage/2019-08-28/1206653786.PDF",
+        "basis": "原表含直接登记的 A 股和 H 股。加回香港结算代持的 7,027,777,777 股 H 股。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 195941976,
+        "hShares": 142590494651,
+        "aClose": 7.44,
+        "hClose": 6.73,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-08-26/1202621454.PDF",
+        "basis": "推定。原表总股数与 2016-06-30、2023-09-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2023-10-27/1218166436.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2019-09-30": {
+    "quoteDate": "2019-09-30",
+    "aQuoteDate": "2019-09-30",
+    "hkdCny": 0.90716,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "003816",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 0,
+        "hShares": 1014875000,
+        "aQuote": "https://query1.finance.yahoo.com/v8/finance/chart/003816.SZ",
+        "aClose": 4.2,
+        "hClose": 1.98,
+        "report": "https://static.cninfo.com.cn/finalpage/2019-10-31/1207047517.PDF",
+        "basis": "定期报告的前十大流通股东表。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/1816.HK"
+      },
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 1134886185,
+        "hShares": 8433333332,
+        "sourceShares": 2540441740,
+        "totalShares": 74262726645,
+        "aClose": 5.45,
+        "hClose": 5.12,
+        "report": "https://static.cninfo.com.cn/finalpage/2019-10-26/1207021225.PDF",
+        "basis": "原表含直接登记的 A 股和 H 股。加回香港结算代持的 7,027,777,777 股 H 股。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 195941976,
+        "hShares": 142590494651,
+        "aClose": 6.99,
+        "hClose": 5.98,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-08-26/1202621454.PDF",
+        "basis": "推定。原表总股数与 2016-06-30、2023-09-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2023-10-27/1218166436.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2019-12-31": {
+    "quoteDate": "2019-12-31",
+    "aQuoteDate": "2019-12-31",
+    "hkdCny": 0.896278,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "003816",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 0,
+        "hShares": 1014875000,
+        "aQuote": "https://query1.finance.yahoo.com/v8/finance/chart/003816.SZ",
+        "aClose": 3.6,
+        "hClose": 2.08,
+        "report": "https://static.cninfo.com.cn/finalpage/2019-10-31/1207047517.PDF",
+        "basis": "推定。原表总股数与 2019-09-30、2020-12-31 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2021-04-23/1209771425.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/1816.HK"
+      },
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 3105155568,
+        "hShares": 8433333332,
+        "sourceShares": 2540441740,
+        "totalShares": 74262726645,
+        "aClose": 5.63,
+        "hClose": 5.54,
+        "report": "https://static.cninfo.com.cn/finalpage/2020-03-28/1207418558.PDF",
+        "basis": "原表含直接登记的 A 股和 H 股。加回香港结算代持的 7,027,777,777 股 H 股。划转六户单列，另加 1,970,269,383 股 A 股。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 195941976,
+        "hShares": 142590494651,
+        "aClose": 7.23,
+        "hClose": 6.73,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-08-26/1202621454.PDF",
+        "basis": "推定。原表总股数与 2016-06-30、2023-09-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2023-10-27/1218166436.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2020-03-31": {
+    "quoteDate": "2020-03-31",
+    "aQuoteDate": "2020-03-31",
+    "hkdCny": 0.914183,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "003816",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 0,
+        "hShares": 1014875000,
+        "aQuote": "https://query1.finance.yahoo.com/v8/finance/chart/003816.SZ",
+        "aClose": 2.9,
+        "hClose": 1.78,
+        "report": "https://static.cninfo.com.cn/finalpage/2019-10-31/1207047517.PDF",
+        "basis": "推定。原表总股数与 2019-09-30、2020-12-31 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2021-04-23/1209771425.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/1816.HK"
+      },
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 3105155568,
+        "hShares": 8433333332,
+        "sourceShares": 2540441740,
+        "totalShares": 74262726645,
+        "aClose": 5.16,
+        "hClose": 4.75,
+        "report": "https://static.cninfo.com.cn/finalpage/2020-04-29/1207668858.PDF",
+        "basis": "原表含直接登记的 A 股和 H 股。加回香港结算代持的 7,027,777,777 股 H 股。划转六户单列，另加 1,970,269,383 股 A 股。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 195941976,
+        "hShares": 142590494651,
+        "aClose": 6.34,
+        "hClose": 6.34,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-08-26/1202621454.PDF",
+        "basis": "推定。原表总股数与 2016-06-30、2023-09-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2023-10-27/1218166436.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2020-06-30": {
+    "quoteDate": "2020-06-30",
+    "aQuoteDate": "2020-06-30",
+    "hkdCny": 0.912485,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "003816",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 0,
+        "hShares": 1014875000,
+        "aQuote": "https://query1.finance.yahoo.com/v8/finance/chart/003816.SZ",
+        "aClose": 2.96,
+        "hClose": 1.6,
+        "report": "https://static.cninfo.com.cn/finalpage/2019-10-31/1207047517.PDF",
+        "basis": "推定。原表总股数与 2019-09-30、2020-12-31 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2021-04-23/1209771425.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/1816.HK"
+      },
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 3105155568,
+        "hShares": 8433333332,
+        "sourceShares": 2540441740,
+        "totalShares": 74262726645,
+        "aClose": 5.13,
+        "hClose": 4.78,
+        "report": "https://static.cninfo.com.cn/finalpage/2020-08-29/1208327178.PDF",
+        "basis": "原表含直接登记的 A 股和 H 股。加回香港结算代持的 7,027,777,777 股 H 股。划转六户单列，另加 1,970,269,383 股 A 股。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 195941976,
+        "hShares": 142590494651,
+        "aClose": 6.31,
+        "hClose": 6.27,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-08-26/1202621454.PDF",
+        "basis": "推定。原表总股数与 2016-06-30、2023-09-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2023-10-27/1218166436.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2020-09-30": {
+    "quoteDate": "2020-09-30",
+    "aQuoteDate": "2020-09-30",
+    "hkdCny": 0.878511,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "003816",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 0,
+        "hShares": 1014875000,
+        "aQuote": "https://query1.finance.yahoo.com/v8/finance/chart/003816.SZ",
+        "aClose": 2.86,
+        "hClose": 1.59,
+        "report": "https://static.cninfo.com.cn/finalpage/2019-10-31/1207047517.PDF",
+        "basis": "推定。原表总股数与 2019-09-30、2020-12-31 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2021-04-23/1209771425.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/1816.HK"
+      },
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 3105155568,
+        "hShares": 8433333332,
+        "sourceShares": 2540441740,
+        "totalShares": 74262726645,
+        "aClose": 4.54,
+        "hClose": 3.72,
+        "report": "https://static.cninfo.com.cn/finalpage/2020-10-31/1208664967.PDF",
+        "basis": "原表含直接登记的 A 股和 H 股。加回香港结算代持的 7,027,777,777 股 H 股。划转六户单列，另加 1,970,269,383 股 A 股。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 195941976,
+        "hShares": 142590494651,
+        "aClose": 6.15,
+        "hClose": 5.02,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-08-26/1202621454.PDF",
+        "basis": "推定。原表总股数与 2016-06-30、2023-09-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2023-10-27/1218166436.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2020-12-31": {
+    "quoteDate": "2020-12-31",
+    "aQuoteDate": "2020-12-31",
+    "hkdCny": 0.840387,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "003816",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 0,
+        "hShares": 1014875000,
+        "aQuote": "https://query1.finance.yahoo.com/v8/finance/chart/003816.SZ",
+        "aClose": 2.82,
+        "hClose": 1.67,
+        "report": "https://static.cninfo.com.cn/finalpage/2021-04-23/1209771425.PDF",
+        "basis": "定期报告的前十大流通股东表。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/1816.HK"
+      },
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 3105155568,
+        "hShares": 8433333332,
+        "sourceShares": 4510711123,
+        "totalShares": 74262726645,
+        "aClose": 4.48,
+        "hClose": 4.1,
+        "report": "https://static.cninfo.com.cn/finalpage/2021-03-27/1209465385.PDF",
+        "basis": "原表含直接登记的 A 股和 H 股。加回香港结算代持的 7,027,777,777 股 H 股。原表已含划转六户。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 195941976,
+        "hShares": 142590494651,
+        "aClose": 6.28,
+        "hClose": 5.89,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-08-26/1202621454.PDF",
+        "basis": "推定。原表总股数与 2016-06-30、2023-09-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2023-10-27/1218166436.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2021-03-31": {
+    "quoteDate": "2021-03-31",
+    "aQuoteDate": "2021-03-31",
+    "hkdCny": 0.844205,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "003816",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 0,
+        "hShares": 773468000,
+        "aQuote": "https://query1.finance.yahoo.com/v8/finance/chart/003816.SZ",
+        "aClose": 2.84,
+        "hClose": 1.88,
+        "report": "https://static.cninfo.com.cn/finalpage/2021-04-23/1209771519.PDF",
+        "basis": "定期报告的前十大流通股东表。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/1816.HK"
+      },
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 3105155568,
+        "hShares": 8433333332,
+        "sourceShares": 4510711123,
+        "totalShares": 74262726645,
+        "aClose": 4.95,
+        "hClose": 4.95,
+        "report": "https://static.cninfo.com.cn/finalpage/2021-04-30/1209875631.PDF",
+        "basis": "原表含直接登记的 A 股和 H 股。加回香港结算代持的 7,027,777,777 股 H 股。原表已含划转六户。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 195941976,
+        "hShares": 142590494651,
+        "aClose": 7.35,
+        "hClose": 6.54,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-08-26/1202621454.PDF",
+        "basis": "推定。原表总股数与 2016-06-30、2023-09-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2023-10-27/1218166436.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2021-06-30": {
+    "quoteDate": "2021-06-30",
+    "aQuoteDate": "2021-06-30",
+    "hkdCny": 0.831488,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 3105155568,
+        "hShares": 8433333332,
+        "sourceShares": 4510711123,
+        "totalShares": 74262726645,
+        "aClose": 4.9,
+        "hClose": 5.22,
+        "report": "https://static.cninfo.com.cn/finalpage/2021-08-28/1210900920.PDF",
+        "basis": "原表含直接登记的 A 股和 H 股。加回香港结算代持的 7,027,777,777 股 H 股。原表已含划转六户。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 195941976,
+        "hShares": 142590494651,
+        "aClose": 6.65,
+        "hClose": 6.11,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-08-26/1202621454.PDF",
+        "basis": "推定。原表总股数与 2016-06-30、2023-09-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2023-10-27/1218166436.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ],
+    "reviewedExits": [
+      {
+        "code": "003816",
+        "holder": "全国社会保障基金理事会",
+        "report": "https://static.cninfo.com.cn/finalpage/2021-08-27/1210874812.PDF",
+        "basis": "本期十大流通股东表未单列该股东。"
+      }
+    ]
+  },
+  "2021-09-30": {
+    "quoteDate": "2021-09-30",
+    "aQuoteDate": "2021-09-30",
+    "hkdCny": 0.830081,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 3105155568,
+        "hShares": 8433333332,
+        "sourceShares": 4510711123,
+        "totalShares": 74262726645,
+        "aClose": 4.5,
+        "hClose": 4.62,
+        "report": "https://static.cninfo.com.cn/finalpage/2021-10-30/1211436039.PDF",
+        "basis": "原表含直接登记的 A 股和 H 股。加回香港结算代持的 7,027,777,777 股 H 股。原表已含划转六户。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 195941976,
+        "hShares": 142590494651,
+        "aClose": 5.97,
+        "hClose": 5.58,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-08-26/1202621454.PDF",
+        "basis": "推定。原表总股数与 2016-06-30、2023-09-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2023-10-27/1218166436.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2021-12-31": {
+    "quoteDate": "2021-12-31",
+    "aQuoteDate": "2021-12-31",
+    "hkdCny": 0.816152,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 3105155568,
+        "hShares": 8433333332,
+        "sourceShares": 4510711123,
+        "totalShares": 74262726645,
+        "aClose": 4.61,
+        "hClose": 4.71,
+        "report": "https://static.cninfo.com.cn/finalpage/2022-03-26/1212686685.PDF",
+        "basis": "原表含直接登记的 A 股和 H 股。加回香港结算代持的 7,027,777,777 股 H 股。原表已含划转六户。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601868",
+        "holder": "中国国新控股有限责任公司",
+        "aShares": 0,
+        "hShares": 633704000,
+        "aClose": 2.73,
+        "hClose": 1.32,
+        "report": "https://static.cninfo.com.cn/finalpage/2022-03-30/1212732060.PDF",
+        "basis": "定期报告的前十大流通股东表。这期 A 股尚未解禁。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3996.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 195941976,
+        "hShares": 142590494651,
+        "aClose": 5.86,
+        "hClose": 5.4,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-08-26/1202621454.PDF",
+        "basis": "推定。原表总股数与 2016-06-30、2023-09-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2023-10-27/1218166436.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2022-03-31": {
+    "quoteDate": "2022-03-31",
+    "aQuoteDate": "2022-03-31",
+    "hkdCny": 0.809845,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 3105155568,
+        "hShares": 8433333332,
+        "sourceShares": 4510711123,
+        "totalShares": 74262726645,
+        "aClose": 5.11,
+        "hClose": 5.62,
+        "report": "https://static.cninfo.com.cn/finalpage/2022-04-30/1213265099.PDF",
+        "basis": "原表含直接登记的 A 股和 H 股。加回香港结算代持的 7,027,777,777 股 H 股。原表已含划转六户。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 195941976,
+        "hShares": 142590494651,
+        "aClose": 6.29,
+        "hClose": 5.89,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-08-26/1202621454.PDF",
+        "basis": "推定。原表总股数与 2016-06-30、2023-09-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2023-10-27/1218166436.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ],
+    "reviewedExits": [
+      {
+        "code": "601868",
+        "holder": "中国国新控股有限责任公司",
+        "report": "https://static.cninfo.com.cn/finalpage/2022-04-30/1213265126.PDF",
+        "basis": "本期十大流通股东表未单列该股东。"
+      }
+    ]
+  },
+  "2022-06-30": {
+    "quoteDate": "2022-06-30",
+    "aQuoteDate": "2022-06-30",
+    "hkdCny": 0.852595,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 3105155568,
+        "hShares": 8433333332,
+        "sourceShares": 4510711123,
+        "totalShares": 74262726645,
+        "aClose": 4.98,
+        "hClose": 5.42,
+        "report": "https://static.cninfo.com.cn/finalpage/2022-08-27/1214425529.PDF",
+        "basis": "原表含直接登记的 A 股和 H 股。加回香港结算代持的 7,027,777,777 股 H 股。原表已含划转六户。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 195941976,
+        "hShares": 142590494651,
+        "aClose": 6.06,
+        "hClose": 5.27,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-08-26/1202621454.PDF",
+        "basis": "推定。原表总股数与 2016-06-30、2023-09-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2023-10-27/1218166436.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2022-09-30": {
+    "quoteDate": "2022-09-30",
+    "aQuoteDate": "2022-09-30",
+    "hkdCny": 0.906338,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 3105155568,
+        "hShares": 8433333332,
+        "sourceShares": 4510711123,
+        "totalShares": 74262726645,
+        "aClose": 4.62,
+        "hClose": 4.14,
+        "report": "https://static.cninfo.com.cn/finalpage/2022-10-29/1214962356.PDF",
+        "basis": "原表含直接登记的 A 股和 H 股。加回香港结算代持的 7,027,777,777 股 H 股。原表已含划转六户。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 195941976,
+        "hShares": 142590494651,
+        "aClose": 5.52,
+        "hClose": 4.54,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-08-26/1202621454.PDF",
+        "basis": "推定。原表总股数与 2016-06-30、2023-09-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2023-10-27/1218166436.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2022-12-31": {
+    "quoteDate": "2022-12-30",
+    "aQuoteDate": "2022-12-30",
+    "hkdCny": 0.89188,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 3105155568,
+        "hShares": 8433333332,
+        "aClose": 4.74,
+        "hClose": 4.49,
+        "report": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216276220.PDF",
+        "basis": "报告已合并香港结算代持的 H 股及划转六户的 A 股。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601868",
+        "holder": "中国国新控股有限责任公司",
+        "aShares": 2029378794,
+        "hShares": 633704000,
+        "aClose": 2.29,
+        "hClose": 0.91,
+        "report": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216283037.PDF",
+        "basis": "定期报告的前十大流通股东表。H 股由国新子公司持有，表内已合并。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3996.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 195941976,
+        "hShares": 142590494651,
+        "aClose": 5.63,
+        "hClose": 4.89,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-08-26/1202621454.PDF",
+        "basis": "推定。原表总股数与 2016-06-30、2023-09-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2023-10-27/1218166436.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2023-03-31": {
+    "quoteDate": "2023-03-31",
+    "aQuoteDate": "2023-03-31",
+    "hkdCny": 0.874245,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 3105155568,
+        "hShares": 8433333332,
+        "aClose": 5.11,
+        "hClose": 4.94,
+        "report": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216276220.PDF",
+        "basis": "推定。原表总股数与 2022-12-31、2026-03-31 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2026-04-30/1225262918.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 195941976,
+        "hShares": 142590494651,
+        "aClose": 5.94,
+        "hClose": 5.09,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-08-26/1202621454.PDF",
+        "basis": "推定。原表总股数与 2016-06-30、2023-09-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2023-10-27/1218166436.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ],
+    "reviewedExits": [
+      {
+        "code": "601868",
+        "holder": "中国国新控股有限责任公司",
+        "report": "https://static.cninfo.com.cn/finalpage/2023-04-28/1216665078.PDF",
+        "basis": "本期十大流通股东表只列国新的 A 股。"
+      }
+    ]
+  },
+  "2023-06-30": {
+    "quoteDate": "2023-06-30",
+    "aQuoteDate": "2023-06-30",
+    "hkdCny": 0.924113,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 3105155568,
+        "hShares": 8433333332,
+        "aClose": 5.8,
+        "hClose": 5.19,
+        "report": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216276220.PDF",
+        "basis": "推定。原表总股数与 2022-12-31、2026-03-31 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2026-04-30/1225262918.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 195941976,
+        "hShares": 142590494651,
+        "aClose": 6.26,
+        "hClose": 5.07,
+        "report": "https://static.cninfo.com.cn/finalpage/2016-08-26/1202621454.PDF",
+        "basis": "推定。原表总股数与 2016-06-30、2023-09-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2023-10-27/1218166436.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2023-09-30": {
+    "quoteDate": "2023-09-29",
+    "aQuoteDate": "2023-09-28",
+    "hkdCny": 0.914628,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 3105155568,
+        "hShares": 8433333332,
+        "aClose": 5.76,
+        "hClose": 4.74,
+        "report": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216276220.PDF",
+        "basis": "推定。原表总股数与 2022-12-31、2026-03-31 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2026-04-30/1225262918.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 195941976,
+        "hShares": 142590494651,
+        "aClose": 6.3,
+        "hClose": 4.42,
+        "report": "https://static.cninfo.com.cn/finalpage/2023-10-27/1218166436.PDF",
+        "basis": "定期报告的前十大流通股东表。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2023-12-31": {
+    "quoteDate": "2023-12-29",
+    "aQuoteDate": "2023-12-29",
+    "hkdCny": 0.903503,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 3105155568,
+        "hShares": 8433333332,
+        "aClose": 5.74,
+        "hClose": 4.87,
+        "report": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216276220.PDF",
+        "basis": "推定。原表总股数与 2022-12-31、2026-03-31 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2026-04-30/1225262918.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 267392944,
+        "hShares": 142590494651,
+        "aClose": 6.51,
+        "hClose": 4.65,
+        "report": "https://static.cninfo.com.cn/finalpage/2024-03-29/1219447696.PDF",
+        "basis": "定期报告的前十大流通股东表。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2024-03-31": {
+    "quoteDate": "2024-03-28",
+    "aQuoteDate": "2024-03-29",
+    "hkdCny": 0.908247,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 3105155568,
+        "hShares": 8433333332,
+        "aClose": 6.34,
+        "hClose": 5.14,
+        "report": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216276220.PDF",
+        "basis": "推定。原表总股数与 2022-12-31、2026-03-31 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2026-04-30/1225262918.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 267392944,
+        "hShares": 142590494651,
+        "aClose": 6.87,
+        "hClose": 4.72,
+        "report": "https://static.cninfo.com.cn/finalpage/2024-04-30/1219917068.PDF",
+        "basis": "定期报告的前十大流通股东表。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2024-06-30": {
+    "quoteDate": "2024-06-28",
+    "aQuoteDate": "2024-06-28",
+    "hkdCny": 0.930636,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 3105155568,
+        "hShares": 8433333332,
+        "aClose": 7.47,
+        "hClose": 6.13,
+        "report": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216276220.PDF",
+        "basis": "推定。原表总股数与 2022-12-31、2026-03-31 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2026-04-30/1225262918.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 267392944,
+        "hShares": 142590494651,
+        "aClose": 7.4,
+        "hClose": 5.77,
+        "report": "https://static.cninfo.com.cn/finalpage/2024-04-30/1219917068.PDF",
+        "basis": "推定。原表总股数与 2024-03-31、2026-06-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://e.ccb.com/chn/attachDir/2026/09/2026092917505955287.pdf",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2024-09-30": {
+    "quoteDate": "2024-09-30",
+    "aQuoteDate": "2024-09-30",
+    "hkdCny": 0.901817,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 3105155568,
+        "hShares": 8433333332,
+        "aClose": 7.4,
+        "hClose": 5.96,
+        "report": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216276220.PDF",
+        "basis": "推定。原表总股数与 2022-12-31、2026-03-31 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2026-04-30/1225262918.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 267392944,
+        "hShares": 142590494651,
+        "aClose": 7.93,
+        "hClose": 5.88,
+        "report": "https://static.cninfo.com.cn/finalpage/2024-04-30/1219917068.PDF",
+        "basis": "推定。原表总股数与 2024-03-31、2026-06-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://e.ccb.com/chn/attachDir/2026/09/2026092917505955287.pdf",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2024-12-31": {
+    "quoteDate": "2024-12-31",
+    "aQuoteDate": "2024-12-31",
+    "hkdCny": 0.940035,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 3105155568,
+        "hShares": 8433333332,
+        "aClose": 7.77,
+        "hClose": 6.39,
+        "report": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216276220.PDF",
+        "basis": "推定。原表总股数与 2022-12-31、2026-03-31 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2026-04-30/1225262918.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 267392944,
+        "hShares": 142590494651,
+        "aClose": 8.79,
+        "hClose": 6.49,
+        "report": "https://static.cninfo.com.cn/finalpage/2024-04-30/1219917068.PDF",
+        "basis": "推定。原表总股数与 2024-03-31、2026-06-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://e.ccb.com/chn/attachDir/2026/09/2026092917505955287.pdf",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2025-03-31": {
+    "quoteDate": "2025-03-31",
+    "aQuoteDate": "2025-03-31",
+    "hkdCny": 0.933672,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 3105155568,
+        "hShares": 8433333332,
+        "aClose": 7.45,
+        "hClose": 6.96,
+        "report": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216276220.PDF",
+        "basis": "推定。原表总股数与 2022-12-31、2026-03-31 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2026-04-30/1225262918.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 267392944,
+        "hShares": 142590494651,
+        "aClose": 8.83,
+        "hClose": 6.88,
+        "report": "https://static.cninfo.com.cn/finalpage/2024-04-30/1219917068.PDF",
+        "basis": "推定。原表总股数与 2024-03-31、2026-06-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://e.ccb.com/chn/attachDir/2026/09/2026092917505955287.pdf",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2025-06-30": {
+    "quoteDate": "2025-06-30",
+    "aQuoteDate": "2025-06-30",
+    "hkdCny": 0.913684,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 3105155568,
+        "hShares": 8433333332,
+        "aClose": 8.0,
+        "hClose": 7.3,
+        "report": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216276220.PDF",
+        "basis": "推定。原表总股数与 2022-12-31、2026-03-31 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2026-04-30/1225262918.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 267392944,
+        "hShares": 142590494651,
+        "aClose": 9.44,
+        "hClose": 7.92,
+        "report": "https://static.cninfo.com.cn/finalpage/2024-04-30/1219917068.PDF",
+        "basis": "推定。原表总股数与 2024-03-31、2026-06-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://e.ccb.com/chn/attachDir/2026/09/2026092917505955287.pdf",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2025-09-30": {
+    "quoteDate": "2025-09-30",
+    "aQuoteDate": "2025-09-30",
+    "hkdCny": 0.914731,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 3105155568,
+        "hShares": 8433333332,
+        "aClose": 6.72,
+        "hClose": 6.53,
+        "report": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216276220.PDF",
+        "basis": "推定。原表总股数与 2022-12-31、2026-03-31 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2026-04-30/1225262918.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 267392944,
+        "hShares": 142590494651,
+        "aClose": 8.61,
+        "hClose": 7.48,
+        "report": "https://static.cninfo.com.cn/finalpage/2024-04-30/1219917068.PDF",
+        "basis": "推定。原表总股数与 2024-03-31、2026-06-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://e.ccb.com/chn/attachDir/2026/09/2026092917505955287.pdf",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2025-12-31": {
+    "quoteDate": "2025-12-31",
+    "aQuoteDate": "2025-12-31",
+    "hkdCny": 0.89912,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 3105155568,
+        "hShares": 8433333332,
+        "aClose": 7.25,
+        "hClose": 6.44,
+        "report": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216276220.PDF",
+        "basis": "推定。原表总股数与 2022-12-31、2026-03-31 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://static.cninfo.com.cn/finalpage/2026-04-30/1225262918.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 267392944,
+        "hShares": 142590494651,
+        "aClose": 9.28,
+        "hClose": 7.67,
+        "report": "https://static.cninfo.com.cn/finalpage/2024-04-30/1219917068.PDF",
+        "basis": "推定。原表总股数与 2024-03-31、2026-06-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://e.ccb.com/chn/attachDir/2026/09/2026092917505955287.pdf",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2026-03-31": {
+    "quoteDate": "2026-03-31",
+    "aQuoteDate": "2026-03-31",
+    "hkdCny": 0.88206,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 3105155568,
+        "hShares": 8433333332,
+        "aClose": 7.0,
+        "hClose": 7.04,
+        "report": "https://static.cninfo.com.cn/finalpage/2026-04-30/1225262918.PDF",
+        "basis": "报告已合并香港结算代持的 H 股及划转六户的 A 股。",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      },
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 267392944,
+        "hShares": 142590494651,
+        "aClose": 9.65,
+        "hClose": 8.39,
+        "report": "https://static.cninfo.com.cn/finalpage/2024-04-30/1219917068.PDF",
+        "basis": "推定。原表总股数与 2024-03-31、2026-06-30 两份报告一致，沿用相同拆分。",
+        "throughReport": "https://e.ccb.com/chn/attachDir/2026/09/2026092917505955287.pdf",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      }
+    ]
+  },
+  "2026-06-30": {
+    "quoteDate": "2026-06-30",
+    "aQuoteDate": "2026-06-30",
+    "hkdCny": 0.866489,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 267392944,
+        "hShares": 142590494651,
+        "aClose": 9.63,
+        "hClose": 8.07,
+        "report": "https://e.ccb.com/chn/attachDir/2026/09/2026092917505955287.pdf",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      },
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 3105155568,
+        "hShares": 8433333332,
+        "aClose": 6.43,
+        "hClose": 6.74,
+        "report": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225530238.PDF",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      }
+    ]
+  },
+  "2026-09-30": {
+    "quoteDate": "2026-09-30",
+    "aQuoteDate": "2026-09-30",
+    "hkdCny": 0.854293,
+    "fxSource": "https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY%3DX",
+    "holdings": [
+      {
+        "code": "601939",
+        "holder": "中央汇金投资有限责任公司",
+        "aShares": 267392944,
+        "hShares": 142590494651,
+        "aClose": 11.06,
+        "hClose": 9.82,
+        "report": "https://www3.ccb.com/chn/attachDir/2026/10/2026103017431699519.pdf",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/0939.HK"
+      },
+      {
+        "code": "601328",
+        "holder": "全国社会保障基金理事会",
+        "aShares": 3105155568,
+        "hShares": 8433333332,
+        "aClose": 7.75,
+        "hClose": 8.36,
+        "report": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12685332",
+        "hQuote": "https://query1.finance.yahoo.com/v8/finance/chart/3328.HK"
+      }
+    ]
+  }
+}

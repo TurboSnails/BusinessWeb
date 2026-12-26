@@ -1040,7 +1040,7 @@
   border-radius: 4px;
   background: var(--mh-fill);
   color: var(--text-primary);
-  font-size: 0.72rem;
+  font-size: .75rem;
   line-height: 1;
 }
 
@@ -1164,7 +1164,7 @@
 }
 
 .mh-tag__glyph {
-  font-size: 0.72rem;
+  font-size: .75rem;
 }
 
 .mh-act-cell {
@@ -1354,7 +1354,7 @@
 }
 
 .mh-chip__glyph {
-  font-size: 0.72rem;
+  font-size: .75rem;
 }
 
 .mh-chip__count {
@@ -1868,7 +1868,7 @@
 
 .mh-mini__stats small {
   color: var(--text-tertiary);
-  font-size: 0.74rem;
+  font-size: .75rem;
 }
 
 .mh-mini__stats strong {

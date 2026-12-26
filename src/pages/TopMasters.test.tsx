@@ -134,9 +134,11 @@ describe('TopMasters 精选页', () => {
     expect(screen.getByRole('link', { name: '查看九位完整版' }).getAttribute('href'))
       .toBe('/invest/macro-masters')
 
-    const details = screen.getByText('为什么去掉三位').closest('details')!
+    const details = screen.getByText('这些投资人是怎么选的').closest('details')!
     expect(details.open).toBe(false)
-    fireEvent.click(within(details).getByText('为什么去掉三位'))
+    expect(details.textContent).toContain(TOP_CRITERIA)
+    expect(screen.getByText(/今天不用据此调整持股/)).toBeTruthy()
+    fireEvent.click(within(details).getByText('这些投资人是怎么选的'))
     expect(within(details).getByText(/马丁·茨威格/)).toBeTruthy()
     expect(within(details).getByText(/杰里米·格兰瑟姆/)).toBeTruthy()
     expect(within(details).getByText(/安德烈·科斯托拉尼/)).toBeTruthy()
@@ -215,13 +217,20 @@ describe('TopMasters 精选页', () => {
     mockOk()
     renderPage()
     const card = screen.getByTestId('tm-plain')
-    expect(card.querySelector('h3')!.textContent).toMatch(/4 位能对数据的大师/)
+    expect(card.querySelector('h3')!.textContent).toMatch(/4 套方法可以对照。\d 套提醒小心，\d 套偏乐观。\d 套没有明显倾向。/)
     expect(card.textContent).toContain('股票放多少，只看「我的策略」')
     const soros = document.querySelector('#tm-soros > details > summary')!
     expect(soros.textContent).toContain('现在：只讲方法，本站不替 TA 下结论。')
     expect(document.querySelectorAll('details.pf-fold[open]')).toHaveLength(0)
     fireEvent.click(within(screen.getByRole('navigation', { name: '页内导航' })).getByRole('link', { name: '乔治·索罗斯' }))
     expect(document.querySelector<HTMLDetailsElement>('#tm-soros > details')!.open).toBe(true)
+  })
+
+  it('方法缺数据时单列，不能算进可对照的数量', () => {
+    mockedUse.mockReturnValue({ state: 'ok', readings: {}, asOf: '2026-11-20' })
+    renderPage()
+    const card = screen.getByTestId('tm-plain')
+    expect(card.querySelector('h3')?.textContent).toBe('0 套方法可以对照。4 套缺数据。')
   })
 
   it('大白话结论：加载中和失败时不出结论', () => {

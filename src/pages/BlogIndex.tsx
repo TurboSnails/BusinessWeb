@@ -5,6 +5,7 @@ import { InkHero, Page } from '../components/ui'
 import { publishedPosts, type BlogEntry } from '../features/blog/catalog'
 import { blogCloudApi, useBlogOwner, type BlogCloudApi } from '../features/blog/cloud'
 import { useBlogPosts } from '../features/blog/useBlogPosts'
+import { glueNumbers } from '../utils/plainWrap'
 import OwnerBar from '../features/blog/OwnerBar'
 import '../styles/blog.css'
 
@@ -13,6 +14,16 @@ const CN_MONTHS = ['一月', '二月', '三月', '四月', '五月', '六月', '
 function dayMonth(date: string): { day: string; month: string } {
   const d = new Date(`${date}T00:00:00Z`)
   return { day: String(d.getUTCDate()).padStart(2, '0'), month: CN_MONTHS[d.getUTCMonth()] }
+}
+
+function listSummary(post: BlogEntry): string {
+  if (!post.tags.includes('周报')) return post.summary
+  const sentences = post.summary.match(/[^。！？]+[。！？]?/g) ?? []
+  const index = sentences.findIndex(line => line.startsWith('按月调整的那笔钱'))
+  if (index < 0) return post.summary
+  const [plan] = sentences.splice(index, 1)
+  const lead = plan.replace(/，(\d+ 月 \d+ 日中午前后)看结果。/, '。北京时间 $1，再看下个月的结果。')
+  return '按本站方案，' + lead + sentences.join('').replace(/，/g, '。')
 }
 
 export default function BlogIndex({ entries = publishedPosts(), cloudApi = blogCloudApi }: { entries?: BlogEntry[]; cloudApi?: BlogCloudApi }): JSX.Element {
@@ -44,8 +55,8 @@ export default function BlogIndex({ entries = publishedPosts(), cloudApi = blogC
       variant="sub" artwork="blog"
       className="ss-hero--blog"
       kicker={<p className="ss-hero__date blog-eyebrow-tap" onClick={tapEyebrow}>手记</p>}
-      title={<>把思考写下来，<br /><em>把日子过明白。</em></>}
-      line="关于投资的耐心、AI 的实践，和通往自由生活的每一步。"
+      title="这里按日期收录周报和文章。"
+      line="想看本周安排，先读最新周报摘要的第一句。"
     />
 
     {auth.owner ? <OwnerBar onLock={auth.forget} notice={cloudError} />
@@ -73,7 +84,7 @@ export default function BlogIndex({ entries = publishedPosts(), cloudApi = blogC
               <time className="ss-day" dateTime={post.publishedAt}><b>{dm.day}</b>{dm.month}</time>
               <span>
                 <Link to={`/blog/${post.slug}`}><h3>{post.title}</h3></Link>
-                <p>{post.summary}</p>
+                <p>{glueNumbers(listSummary(post))}</p>
                 <span className="ss-post__meta">
                   <span className="ss-post__cat">{post.category}</span>
                   {post.tags.map(tag => <span key={tag}>#{tag}</span>)}

@@ -4,7 +4,7 @@ import {
   Calibrator, buildPanel, crossSection, lifecycle, parseConceptDetail, parseConceptList, parseThsWeekly, pctRanks, replay,
   shrunk, toWeekly, weekKey, worryTrack, WORRIES, forwardMaxDrawdown, gapQuadrant, predictionStats,
 } from './lib/narrative-engine.mjs'
-import { lastWeekComplete } from './narrative-engine.mjs'
+import { lastWeekComplete, resolveLedger } from './narrative-engine.mjs'
 import { exact } from './lib/dataset-specs/narrative.mjs'
 
 test('parseThsWeekly: price 四元组还原收盘、年份按 sortYear 分配', () => {
@@ -181,6 +181,20 @@ test('lastWeekComplete', () => {
   assert.equal(lastWeekComplete('2026-12-14', new Date('2026-12-14T09:00:00Z')), false) // 周一盘后
   assert.equal(lastWeekComplete('2026-12-18', new Date('2026-12-18T09:00:00Z')), true) // 周五 17:00
   assert.equal(lastWeekComplete('2026-12-18', new Date('2026-12-18T06:00:00Z')), false) // 周五 14:00
+  // 抓取中断、数据停在周三：到了周六、下周一也不算走完
+  assert.equal(lastWeekComplete('2026-12-23', new Date('2026-12-26T01:00:00Z')), false)
+  assert.equal(lastWeekComplete('2026-12-23', new Date('2026-12-28T09:10:00Z')), false)
+  // 春节 2027-02-05（周五）起休市：周四就是那一周的最后一个交易日
+  assert.equal(lastWeekComplete('2027-02-04', new Date('2027-02-06T01:00:00Z')), true)
+  assert.equal(lastWeekComplete('2027-02-04', new Date('2027-02-04T06:00:00Z')), false)
+})
+
+test('台账：没走完的周不拿来结算「未来 1 周」', () => {
+  const week = '2026-12-18', dates = ['2026-12-11', '2026-12-18', '2026-12-23']
+  const run = lastDone => resolveLedger({ dates, concepts: [], bench: [1, 1, 1] }, {}, {}, () => null, lastDone).filter(p => p.week === week && p.horizon === 1)
+  const early = run(1)
+  assert.ok(early.length > 0)
+  assert.ok(early.every(p => p.outcome === null))
 })
 
 test('这周还没走完不算「部分未更新」；跨资产数据缺了或落后太久才算', () => {

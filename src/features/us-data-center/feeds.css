@@ -16,14 +16,14 @@
 .usdcf-item__title:visited { color: var(--text-secondary); }
 .usdcf-item__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 5px 0 0; color: var(--text-secondary); font-size: .76rem; }
 .usdcf-tickers { display: inline-flex; flex-wrap: wrap; gap: 4px; }
-.usdcf-ticker { display: inline-flex; align-items: center; min-height: 24px; padding: 0 7px; border-radius: 5px; background: var(--accent-soft); color: var(--accent-ink); font-size: .72rem; font-weight: 650; text-decoration: none; }
+.usdcf-ticker { display: inline-flex; align-items: center; min-height: 24px; padding: 0 7px; border-radius: 5px; background: var(--accent-soft); color: var(--accent-ink); font-size: .75rem; font-weight: 650; text-decoration: none; }
 .usdcf-ticker:hover { text-decoration: underline; }
 .usdcf-ticker--plain { background: var(--bg-primary); color: var(--text-secondary); font-weight: 500; }
 .usdcf-more { margin: 12px 0 4px; }
 .usdcf-foot { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--border-subtle); }
 
 .usdcf-flash__item { padding: 0; }
-.usdcf-flash__day { margin: 10px 0 2px; padding: 4px 0; color: var(--text-secondary); font-size: .74rem; font-weight: 700; letter-spacing: .04em; }
+.usdcf-flash__day { margin: 10px 0 2px; padding: 4px 0; color: var(--text-secondary); font-size: .75rem; font-weight: 700; letter-spacing: .04em; }
 .usdcf-flash__row { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border-subtle); }
 .usdcf-flash__row time { color: var(--text-secondary); font-size: .8rem; font-variant-numeric: tabular-nums; line-height: 1.6; }
 .usdcf-flash__text { min-width: 0; }
@@ -32,7 +32,7 @@
 .usdcf-flash__title a:hover { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
 .usdcf-flash__item.is-important .usdcf-flash__title a { color: var(--usdc-down); }
 .usdcf-flash__body { display: -webkit-box; margin: 4px 0 0; overflow: hidden; color: var(--text-secondary); font-size: .84rem; line-height: 1.65; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
-.usdcf-badge { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 4px; background: var(--accent-soft); color: var(--accent-ink); font-size: .7rem; font-weight: 700; line-height: 1.6; vertical-align: 1px; }
+.usdcf-badge { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 4px; background: var(--accent-soft); color: var(--accent-ink); font-size: .75rem; font-weight: 700; line-height: 1.6; vertical-align: 1px; }
 .usdcf-badge--hot { background: color-mix(in srgb, var(--usdc-down) 14%, var(--bg-card)); color: var(--usdc-down); }
 
 .usdcf-trend { margin: 4px 0 18px; }
@@ -40,7 +40,7 @@
 .usdcf-trend__head span { color: var(--text-secondary); font-size: .76rem; }
 .usdcf-trend__line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .usdcf-trend__dot { fill: var(--accent); }
-.usdcf-trend__note { margin: 4px 0 0; color: var(--text-secondary); font-size: .74rem; }
+.usdcf-trend__note { margin: 4px 0 0; color: var(--text-secondary); font-size: .75rem; }
 .usdcf-mem-groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
 .usdcf-mem-group { min-width: 0; }
 .usdcf-mem-group + .usdcf-mem-group { padding-top: 18px; border-top: 1px solid var(--border-subtle); }

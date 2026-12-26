@@ -28,7 +28,7 @@ describe('板块本地缓存', () => {
   it('拒绝错日期及损坏的视图缓存', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => Response.json(body)))
     await expect(loadSectorPayload('2026-09-29')).rejects.toThrow('日期')
-    sessionStorage.setItem('sector-rotation:view:v1', '{"sectorDataByDate":{"x":[{}]}}')
+    sessionStorage.setItem('sector-rotation:view:v2', '{"sectorDataByDate":{"x":[{}]}}')
     expect(readSectorView()).toBeNull()
   })
   it('视图恢复筛选条件和数据，但不将昨日视图当成今日视图', () => {
@@ -37,6 +37,15 @@ describe('板块本地缓存', () => {
     expect(readSectorView('2026-10-02')).toEqual(value)
     expect(readSectorView('2026-10-03')).toBeNull()
   })
+})
+it('只取涨停股（up_limit=1），旧缓存键里偏大的数不再读', async () => {
+  const stale = { code: 200, data: { plate_stock: [{ secu_name: '旧数', plate_stock_up_num: 56, stock_list: [] }] } }
+  sessionStorage.setItem('sector-rotation:raw:v1', JSON.stringify({ '2026-09-30': stale }))
+  sessionStorage.setItem('sector-rotation:view:v1', JSON.stringify({ day: '2026-10-02', selectedDates: ['2026-09-30'], sectorDataByDate: { '2026-09-30': [] }, plateRawDataByDate: {}, filterType: 'concept', topN: 10, sortBy: 'change' }))
+  const fetcher = vi.fn(async (_url: string) => Response.json(body)); vi.stubGlobal('fetch', fetcher)
+  expect(readSectorView('2026-10-02')).toBeNull()
+  expect(await loadSectorPayload('2026-09-30')).toEqual(body)
+  expect(fetcher.mock.calls[0][0]).toContain('up_limit=1')
 })
 it('存储配额用满后仍用内存缓存，返回页面不会重复请求', async () => {
   const storage = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new DOMException('full', 'QuotaExceededError') })

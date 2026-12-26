@@ -274,7 +274,7 @@ async function chart(symbol) {
   return (await get(`https://query2.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=3y&interval=1d`)).json()
 }
 
-async function ndxMembers(date) {
+export async function ndxMembers(date) {
   const response = await get(ndxEndpoint, {
     method: 'POST',
     headers: { referer: ndxSource, 'x-requested-with': 'XMLHttpRequest' },

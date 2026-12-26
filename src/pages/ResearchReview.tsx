@@ -1,5 +1,7 @@
 // /invest/review「复盘：还要补什么」：2026-12-08 作者问「作为专业投资人 / 研究者，还有哪些要补」，
 // 把两轮评估整理成独立新页（作者：「新创建一个新页，不要直接改动之前的」）。只读、不改任何规则或持仓。
+import { useState } from 'react'
+import { readLocalCandidates } from '../features/research-review/myReview'
 import { Link } from 'react-router-dom'
 import { ClipboardCheck } from 'lucide-react'
 import PageHero from '../components/PageHero'
@@ -36,12 +38,16 @@ function FindingCard({ f }: { f: Finding }): JSX.Element {
 
 export default function ResearchReview(): JSX.Element {
   const ex = ownerExposure()
+  const [local] = useState(readLocalCandidates)
+  const hasDecisions = local.status === 'ok' && local.items.some(item => item.decisions?.length)
+  const personal = <MyDecisionReview read={() => local} />
   return (
     <Page className="rr-page">
-      <PageHero icon={<ClipboardCheck size={22} />} title="复盘：还要补什么" subtitle="先看列过的 8 件事做到哪了，再看自己写过的决定哪天要回头看：当时的理由、证伪条件（什么情况算看错）和下次复查日。" />
+      <PageHero icon={<ClipboardCheck size={22} />} title="复盘：还要补什么" subtitle={hasDecisions ? "先看自己的决定哪天要复查，再看作者的研究进度。" : "先看作者的研究进度，再看这台设备上的复盘记录。"} />
 
+      {hasDecisions && personal}
       <section className="rr-section" aria-labelledby="rr-progress">
-        <h2 id="rr-progress" className="rr-h2">8 件事做到哪了</h2>
+        <h2 id="rr-progress" className="rr-h2">作者的 <span className="nowrap-unit">{PROGRESS.length} 项</span>研究进度</h2>
         <p className="rr-lead">{REVIEW_AS_OF} 列的清单，{PROGRESS_AS_OF} 核对：做完 {PROGRESS.filter(p => p.state === 'done').length} 件，做了一半 {PROGRESS.filter(p => p.state === 'part').length} 件，没做 {PROGRESS.filter(p => p.state === 'todo').length} 件。</p>
         <ul className="rr-progress" data-testid="rr-progress">
           {PROGRESS.map(p => (
@@ -53,7 +59,7 @@ export default function ResearchReview(): JSX.Element {
         </ul>
       </section>
 
-      <MyDecisionReview />
+      {!hasDecisions && personal}
 
       <details className="rr-old">
         <summary>{REVIEW_AS_OF} 的原文（旧的，留作对照）</summary>
@@ -75,7 +81,7 @@ export default function ResearchReview(): JSX.Element {
 
         <Callout tone="info" title="一句话">
           研究方法已经接近机构水平，缺的是研究结论到真实账户之间的那一段：税、持仓纪律、风险汇总，以及让研究重心跟着真钱走。
-          本页不改任何规则、持仓或研究结论；持仓见<Link to="/invest/my-plan">我的持仓</Link>，规则见<Link to="/invest/my-rules">我的策略</Link>，研究见<Link to="/invest/strategy-lab">研究中</Link>。
+          本页不改任何规则、持仓或研究结论；持仓见<Link to="/invest/my-plan">作者的模拟持仓</Link>，规则见<Link to="/invest/my-rules">我的策略</Link>，研究见<Link to="/invest/strategy-lab">研究中</Link>。
         </Callout>
 
         <section className="rr-section" aria-labelledby="rr-now">

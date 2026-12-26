@@ -1,5 +1,6 @@
 // 熊市期权策略对比（2026-12-07）：用户 Notion 笔记里 16 张幻灯片的综合整理，加本站核对与提醒。
 // 第二版：先问两个问题给出建议，行情可切换，术语点开有白话，口吻改成说话。
+import { glueNumbers } from '../utils/plainWrap'
 import React from 'react'
 import PlainCard from '../components/PlainCard'
 import PlainFold from '../components/PlainFold'
@@ -22,12 +23,15 @@ function rankOf(s: Scenario, id: PlanId | 'stock'): number | null {
 }
 
 const SCENARIO_PLAIN: Record<Scenario['id'], string> = { s1: '一个月内快速反弹', s2: '跌完磨两年', s3: '跌、假反弹、再跌' }
-const WINNER_PLAIN: Record<PlanId, string> = { dca: '分批买股', csp: '卖保险', leaps: '长期看涨权', pmcc: '看涨权收租' }
+const WINNER_PLAIN: Record<PlanId, string> = { dca: '分批买股', csp: '承诺跌到约定价就买入', leaps: '长期看涨权', pmcc: '看涨权收租' }
 
 /** 这个剧本里四种做法（不含满仓参照）数字最好的那个；剧本三是回撤，越浅越好 */
 function bestWord(s: Scenario): string {
   const best = (Object.entries(s.values) as Array<[PlanId | 'stock', number]>).filter((e): e is [PlanId, number] => e[0] !== 'stock').reduce((a, b) => (b[1] > a[1] ? b : a))
-  return `${WINNER_PLAIN[best[0]]}，${s.id === 's3' ? '最多亏' : '赚'} ${Math.abs(best[1]).toFixed(1)}%`
+  const percent = Math.abs(best[1]).toFixed(1) + '%'
+  return s.id === 's3'
+    ? `${WINNER_PLAIN[best[0]]}。这次模拟中，账户从高点一度下跌 ${percent}。实际可能跌得更多。`
+    : `${WINNER_PLAIN[best[0]]}，赚 ${percent}`
 }
 
 export default function BearMarketOptions(): JSX.Element {
@@ -35,13 +39,13 @@ export default function BearMarketOptions(): JSX.Element {
     <Page className="bo-page" title="熊市期权策略对比">
       <header className="bo-head">
         <p className="bo-kicker">笔记整理 · {SOURCE.organizedOn} · 来自一份 16 张幻灯片的 Notion 笔记</p>
-        <h2 className="bo-title">熊市里手上有 10 万美元，期权能帮上什么忙？</h2>
+        <h2 className="bo-title">{glueNumbers('熊市里手上有 10 万美元，期权能帮上什么忙？')}</h2>
       </header>
 
       <PlainCard
         testId="bo-plain"
-        title="没有哪种做法总是最好，只能当线索看"
-        action="不用照着下单。真想用，先按同样多的股票去比，再小仓位试。"
+        title={`这里比较 ${PLANS.length} 种做法在 ${SCENARIOS.length} 种假想行情里的表现。`}
+        action="今天不用照着下单。"
         rows={SCENARIOS.map(s => ({ id: s.id, label: SCENARIO_PLAIN[s.id], word: bestWord(s), tone: 'mid' as const }))}
         note="名次主要取决于实际拿了多少股票，不是哪种工具更聪明；这些数字全是模型推演，不是实盘。本页的做法不进综合策略。"
       />

@@ -7,7 +7,7 @@ import type { Board } from './model'
 
 const load = vi.hoisted(() => vi.fn())
 const posture = vi.hoisted(() => vi.fn())
-vi.mock('./model', async orig => ({ ...(await orig<typeof import('./model')>()), loadBoards: load }))
+vi.mock('./model', () => ({ loadBoards: load }))
 vi.mock('./posture', () => ({ useDeskPosture: posture }))
 import { HomeMarket } from './HomeMarket'
 
@@ -42,7 +42,7 @@ describe('HomeMarket', () => {
     expect(screen.getByRole('link', { name: /综合策略/ }).getAttribute('href')).toBe('/invest/strategy')
     expect(screen.getByRole('link', { name: /策略失效监测/ }).getAttribute('href')).toBe('/invest/strategy-health')
     expect(screen.getByRole('link', { name: /宏观攻守 · 美国/ }).getAttribute('href')).toBe('/invest/macro-posture?market=us')
-    expect(screen.getByRole('link', { name: /美银临界压力信号（复刻）/ }).getAttribute('href')).toContain('view=stress')
+    expect(screen.getByRole('link', { name: /全球市场有没有突然一起变差/ }).getAttribute('href')).toContain('view=stress')
     await expand()
     expect(screen.getAllByRole('listitem')).toHaveLength(6)
   })
@@ -107,6 +107,7 @@ describe('HomeMarket', () => {
     let slow!: (b: Board[]) => void
     load.mockImplementationOnce(() => new Promise(r => { slow = r }))
     mount()
+    await waitFor(() => expect(load).toHaveBeenCalled())
     fireEvent.click(screen.getByRole('tab', { name: 'QQQ' }))
     await waitFor(() => expect(screen.getByRole('list').getAttribute('aria-label')).toContain('QQQ'))
     slow([board('us', '旧SPY估值')])
@@ -124,7 +125,7 @@ describe('HomeMarket', () => {
     expect(retry).toHaveBeenCalled()
   })
 
-  it('压力信号缺失给重试并重新请求；有数据时显示复刻名与日期', async () => {
+  it('压力信号缺失给重试并重新请求；有数据时显示警报名称、比例与日期', async () => {
     mount()
     const retry = await screen.findByRole('button', { name: '重试压力信号' })
     const calls = load.mock.calls.length
@@ -136,7 +137,8 @@ describe('HomeMarket', () => {
     load.mockImplementation(async (m: Board['market']) => [board(m, 'x', '2026-12-17', { stress: { latest, lastHit: null, stale: false, partial: false, recent: [] } })])
     mount()
     await waitFor(() => expect(screen.getByText('2026-12-16')).toBeTruthy())
-    expect(screen.getByRole('link', { name: /美银临界压力信号（复刻）/ })).toBeTruthy()
+    expect(screen.getByRole('link', { name: /全球市场有没有突然一起变差/ })).toBeTruthy()
+    expect(screen.getByText(/各国监测的项目里，20% 最近两周突然变差。这个提醒不改变本月股票比例。/)).toBeTruthy()
   })
 
   it('六张卡片原地打开，关闭后可以继续选其他维度',async()=>{

@@ -13,7 +13,7 @@
     }
   ],
   "asOf": "2026-12-24",
-  "generatedAt": "2026-12-25T02:50:45.252Z",
+  "generatedAt": "2026-12-26T02:43:17.609Z",
   "frequency": "daily",
   "expectedLagDays": 5,
   "calendar": "days",
@@ -633,8 +633,8 @@
       "name": "比特币（美元计价）",
       "group": "highVol",
       "first": "2014-09-17",
-      "last": "2026-12-23",
-      "asOf": "2026-12-23",
+      "last": "2026-12-24",
+      "asOf": "2026-12-24",
       "status": "ok",
       "crossCheck": "unavailable",
       "dividendStatus": "none"

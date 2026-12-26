@@ -33,7 +33,7 @@ export default function IndustriesView({ industries, series, onIndustry }: {
               {th('n', '个股数')}
               {th('mv', '持仓市值')}
               {th('chg', '较上期')}
-              {th('ratio', '平均占流通')}
+              {th('ratio', '平均占总股本')}
               <th scope="col">走势</th>
             </tr>
           </thead>

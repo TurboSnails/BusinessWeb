@@ -18,6 +18,7 @@ import { useReviewedGates } from '../research/reviewedGates'
 import { cheapTask } from './cheapTask'
 import { DailyBoard } from './DailyBoard'
 import { dailyVerdict, type DailyRules, type Task } from './dailyHero'
+import type { NextDate } from './dateList'
 import './daily.css'
 
 export { dailyVerdict, type Task }
@@ -80,9 +81,10 @@ export function useDailyTasks(compact:boolean,owner?:OwnerSummary) {
     const noLedger=!book.error && !book.ledger.entries.length
     return {candidates,items,due,hasResearch,status,enabled,tick,ledger,noLedger}
   },[today,snapshot,tick])
-  const {result,refresh:retry}=useCatalog(local.enabled)
-  const upcoming=useUpcoming(local.items)
-  const gates=useReviewedGates()
+  const rulesReady = !owner?.rules || (!owner.rules.loading && !!owner.rules.monthEnd)
+  const {result,refresh:retry}=useCatalog(rulesReady && local.enabled)
+  const upcoming=useUpcoming(local.items, rulesReady)
+  const gates=useReviewedGates(rulesReady)
   const tasks=useMemo(()=>{
     const rows=[...owner?.tasks??[]]
     // 收益账本是可选的：没建就不算待办，也不算资料不全
@@ -104,17 +106,17 @@ export function useDailyTasks(compact:boolean,owner?:OwnerSummary) {
     if (items.length) rows.push({title:'未来 7 天财报',note:upcoming.loading?'正在核对…':upcoming.count===null?'财报日期待核对。':upcoming.count+' 家候选公司预计披露',to:'/candidates?earnings=7',tone:upcoming.count===null?'unknown':'info'})
     if (!items.length && candidates.status!=='unreadable' && !compact) rows.push({title:'添加关注公司',note:'加入候选池后显示复查日和近期财报。',to:'/candidates',tone:'info'})
     const order={risk:0,watch:1,unknown:2,info:3,ok:4}
-    return rows.sort((a,b)=>order[a.tone]-order[b.tone])
+    return rows.sort((a,b) => Number(b.kind === 'reduce') - Number(a.kind === 'reduce') || order[a.tone] - order[b.tone])
   },[today,local,snapshot,result,upcoming.count,upcoming.loading,compact,owner,gates])
   const primary=local.hasResearch && !local.ledger?'plan':'ledger'
-  const checking=(local.enabled && !result) || upcoming.loading || !!owner?.checking
+  const checking= (local.enabled && !result) || upcoming.loading || !!owner?.checking
   const nextReview=local.status?.review.next??owner?.nextReview??null
   return {tasks,checking,nextReview,local,primary,result,retry} as const
 }
 
-export function DailyTasks({owner,children}:{owner?:OwnerSummary;children?:ReactNode}) {
+export function DailyTasks({owner,dates,children}:{owner?:OwnerSummary;dates?:NextDate[]|null;children?:ReactNode}) {
   const {tasks,checking,nextReview,local,primary,result,retry}=useDailyTasks(false,owner)
-  return <DailyBoard tasks={tasks} checking={checking} nextReview={nextReview} rules={owner?.rules} candidates={local.items}
+  return <DailyBoard tasks={tasks} checking={checking} nextReview={nextReview} rules={owner?.rules} dates={dates} candidates={local.items}
     onRetry={result?.problem?retry:undefined} links={{check:riskUrl(primary,'check'),simulate:riskUrl(primary,'simulate'),plan:planLink,ledger:local.noLedger}}>
     {children}</DailyBoard>
 }

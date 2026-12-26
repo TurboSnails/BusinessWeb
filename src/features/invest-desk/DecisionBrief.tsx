@@ -2,9 +2,9 @@ import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, CircleCheck, CircleHelp, Crosshair, Info, OctagonAlert, TriangleAlert } from 'lucide-react'
 import { loadCombinedStrategyDataset } from '../combined-strategy/load'
-import { awaitingOfficial, beijingToday, tierReadyText } from '../combined-strategy/freshness'
+import { awaitingOfficial, tierReadyText } from '../combined-strategy/freshness'
 import { nyClock } from '../combined-strategy/qqqRisk'
-import { SCOPE_NOTE } from '../combined-strategy/labels'
+import { PLAN_ACTION, SCOPE_NOTE } from '../combined-strategy/labels'
 import { readEquityCap } from '../macro-posture/composite/useEquityCapInput'
 import { marketFocus, officialPlan, signalOf, toneNames, type Tone } from './decision'
 import { headings, type Board } from './model'
@@ -38,28 +38,28 @@ function UsPlan({ posture, refresh }: { posture?: PostureSnapshot | null; refres
   const plan = strategy && strategy.freshness?.stale === false && !strategy.freshness.partial && posture
     ? officialPlan(strategy.data, posture, nyClock(new Date()).date, cap) : null
   if (strategy === undefined || posture === undefined) return <p className="hold-height" style={hold(222, 200)}>正在核对美股正式档位…</p>
-  const awaiting = !plan && strategy ? awaitingOfficial(strategy.data.current.official, nyClock(new Date()).date, beijingToday()) : null
+  const awaiting = !plan && strategy ? awaitingOfficial(strategy.data.current.official) : null
   if (awaiting) return <div className="idk-focus" data-tone="neutral">
     <Signal tone="neutral">{Number(awaiting.month.slice(5))} 月底的结果还没出来</Signal>
     <p>股票比例先不变，不用操作。{awaiting.ready}再来看。</p>
   </div>
   if (!plan) return <div className="idk-focus" data-tone="unknown">
     <Signal tone="unknown">暂不提供仓位比例</Signal>
-    <p>正式档位缺失、过期或与日线不一致。请刷新并核对综合策略，暂不据此调仓。</p>
+    <p>最新结果还没拿到。拿到以前先不变，不用操作。</p>
   </div>
   const heat = plan.guidance?.label === '偏热' ? 'watch' : 'neutral'
   return <>
     <div className="idk-target">
       <strong>{plan.target}%</strong>
       <div><h2>{plan.unchanged ? '按原档位持有' : '按正式档位核对仓位'}</h2>
-        <small>美股上限 {cap}% × {plan.tier}档 {plan.share}%</small>
+        <small>{cap === 100 ? `${plan.tier}档` : `你设的美股上限 ${cap}% × ${plan.tier}档 ${plan.share}%`}</small>
       </div>
     </div>
-    <small>这是按月调整的那部分钱里的股票比例，{SCOPE_NOTE}未设置上限时按 100% 计算。</small>
+    <small>这是按月调整的那部分钱里的股票比例，{SCOPE_NOTE}</small>
     {plan.guidance
       ? <div className="idk-guidance" data-tone={heat}>
           <Signal tone={heat}>市场{plan.guidance.label}</Signal>
-          <p>{plan.guidance.action}</p>
+          <p>{PLAN_ACTION}</p>
         </div>
       : <p>对照实际仓位和月度计划，月中预估不触发调仓。</p>}
     <div className="idk-dates"><small>正式定档 {plan.date}</small>{plan.review && <small>下次看 {tierReadyText(plan.review.slice(0, 7))}</small>}</div>

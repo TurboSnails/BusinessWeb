@@ -2,6 +2,7 @@
 // 用法：
 //   node scripts/national-team-snapshot.mjs                 增量：补缺失报告期 + 重抓最近 2 期
 //   node scripts/national-team-snapshot.mjs --full          全部报告期重抓（默认 2016 起）
+//   node scripts/national-team-snapshot.mjs --rebuild --offline  只用本地股东、股类报价和行业分类
 //   node scripts/national-team-snapshot.mjs --start 2022-03-31
 //   node scripts/national-team-snapshot.mjs --rebuild       不联网抓十大，只用已有原始层重建（行业缺失仍会补抓）
 import { existsSync, readdirSync } from 'node:fs'
@@ -11,6 +12,7 @@ import {
   buildDataset, disclosureOpen, fetchIndustry, fetchPeriodRows, findUnclassified,
   matureEnds, quarterEnds, summarizePeriod,
 } from './lib/national-team.mjs'
+import { fetchClose, preparePricing } from './lib/national-team-prices.mjs'
 import { readJson, writeJsonIfChanged } from './lib/json-io.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
@@ -79,21 +81,11 @@ if (!periods.length) {
   console.error('没有任何原始数据，终止（不写盘）')
   process.exit(1)
 }
-// top10 只保留最新成熟期，控制仓库体积
-const mature = matureEnds(periods)
-const newest = mature[mature.length - 1]
-for (const p of periods) {
-  if (p.end !== newest && p.top10 && Object.keys(p.top10).length) {
-    p.top10 = {}
-    writeJson(join(PERIOD_DIR, `${p.end}.json`), p)
-  }
-}
-
 // 3) 行业分类（只补缺，失败不缓存）
 const industryMap = readJson(INDUSTRY_FILE, {})
 const codes = [...new Set(periods.flatMap(p => p.nt.map(r => r.code)))]
 const missing = codes.filter(c => !industryMap[c])
-if (missing.length) {
+if (missing.length && !(flag('--rebuild') && flag('--offline'))) {
   log(`补抓行业分类 ${missing.length} 只`)
   let done = 0
   let failed = 0
@@ -113,7 +105,27 @@ if (missing.length) {
 }
 
 // 4) 构建并写盘
-const data = buildDataset(periods, industryMap, { generatedAt: new Date(Date.now() + 8 * 3600 * 1000).toISOString().replace('Z', '+08:00') })
+const priceFile = join(RAW_DIR, 'share-class-prices.json')
+const mature = matureEnds(periods)
+const pricing = await preparePricing(periods.filter(p => mature.includes(p.end)), readJson(priceFile, {}),
+  flag('--offline') ? undefined : fetchClose)
+const data = buildDataset(periods, industryMap, { pricing, generatedAt: new Date(Date.now() + 8 * 3600 * 1000).toISOString().replace('Z', '+08:00') })
+// top10 只保留最新成熟期，控制仓库体积
+writeJson(priceFile, pricing, true)
+const newest = mature[mature.length - 1]
+for (const p of periods) {
+  if (p.end !== newest && p.top10 && Object.keys(p.top10).length) {
+    p.top10 = {}
+    writeJson(join(PERIOD_DIR, `${p.end}.json`), p)
+  }
+}
+
+const priorMeta = readJson(join(OUT_DIR, 'meta.json'), {})
+if (priorMeta.reportDate === data.meta.reportDate) {
+  for (const key of ['checkedAt', 'refreshNote']) {
+    if (priorMeta[key]) data.meta[key] = priorMeta[key]
+  }
+}
 // 统一外壳（scripts/lib/dataset-specs/cycle-reference.mjs）：数据日 = 最新报告期；stocks / industries / top10 / history
 // 是数组或「代码 → 记录」映射，载荷在 data。有报告期抓取失败时（沿用原始层旧数据）记 partial。
 // 除生成时间外内容没变就不动文件。

@@ -362,9 +362,11 @@ describe('方法说明指标', () => {
       })
     }
 
-    afterEach(() => vi.mocked(useMasterHoldings).mockReturnValue({ state: 'loading' }))
+    afterEach(() => { vi.mocked(useMasterHoldings).mockReturnValue({ state: 'loading' }); vi.useRealTimers() })
 
     it('德鲁肯米勒详情页显示持仓与仓位分布、日期、新鲜度与持仓页链接', () => {
+      // 「最新」按今天算，把今天定在这一季披露之后
+      vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-26T02:00:00Z') })
       state({ state: 'ok', readings: {}, asOf: '' })
       holdings()
       renderAt('druckenmiller')

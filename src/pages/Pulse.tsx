@@ -4,7 +4,8 @@ import type { DailyReview, NewsSource } from '../types'
 import { loadReviews, saveReviews, loadNewsSources, saveNewsSources, loadTombstones, saveTombstones } from '../utils/storage'
 import { loadSyncConfig, saveSyncConfig, clearSyncConfig, syncReviews, normalizeReview } from '../features/pulse/cloudSync'
 import { validReviewItem } from '../features/pulse/validation'
-import { getWeekday, getToday } from '../utils/date'
+import { marketDate } from '../../scripts/lib/trading-calendar.mjs'
+import { getWeekday } from '../utils/date'
 import { ReviewTable } from '../components/pulse/ReviewTable'
 import { NewsSourceSection } from '../components/pulse/NewsSourceSection'
 import HeatmapSection from '../components/pulse/HeatmapSection'
@@ -127,7 +128,7 @@ export default function Pulse({ view = 'market', notice }: { view?: 'market' | '
 
   // 新增今日数据
   const handleAddToday = () => {
-    setFormData({ date: getToday() })
+    setFormData({ date: marketDate('cn') })
     setEditDate('')
     setShowForm(true)
   }
@@ -143,7 +144,7 @@ export default function Pulse({ view = 'market', notice }: { view?: 'market' | '
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `pulse-backup-${new Date().toISOString().split('T')[0]}.json`
+    a.download = `pulse-backup-${marketDate('cn')}.json`
     document.body.appendChild(a)
     a.click()
     document.body.removeChild(a)

@@ -257,7 +257,8 @@ describe('KplPlates 大白话', () => {
     stub(platesFixture())
     renderPage()
     const card = await screen.findByTestId('kpl-plain')
-    expect(card.querySelector('h3')!.textContent).toMatch(/涨停 37 家/)
+    expect(card.querySelector('h3')!.textContent).toContain('有 37 家涨停。电子化学品Ⅱ行业的涨停家数最多。')
+    expect(card.textContent).toContain('本站行业评分第一电子化学品Ⅱ，63 分（满分 100）。当天涨 1.86%。')
     expect(card.textContent).toContain('只看不买')
 
     const folds = [...document.querySelectorAll<HTMLDetailsElement>('details.pf-fold')]

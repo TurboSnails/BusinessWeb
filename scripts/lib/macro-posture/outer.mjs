@@ -114,6 +114,11 @@ export function buildOuter(local, panel, asOf, spxUrl = FRED_SPX_URL) {
   const bond = local['us-equity-bond-spread']
   const get = obj => series(obj, asOf)
   const history = (obj, unit, high, low, neutral) => historicalReading(get(obj), unit, { high, low, neutral })
+  const latestVix = macro.vix?.latest
+  const localVix = get(market.vixDaily).at(-1)
+  const fromMacro = latestVix?.date <= asOf && latestVix.date >= (localVix?.[0] ?? '') && Number.isFinite(latestVix.value)
+  const vixPoint = fromMacro ? [latestVix.date, latestVix.value] : localVix
+  const vixSource = fromMacro ? (macro.vix.source ?? fred('VIXCLS')) : market.vixDaily?.source
   const hy = get(market.hyDaily)
   const cccHy = pairedSpread(get(masters.cccSpread), hy)
   const net = netLiquidity(get(market.fedAssets), get(market.treasuryCash), get(market.overnightRrp))
@@ -143,10 +148,8 @@ export function buildOuter(local, panel, asOf, spxUrl = FRED_SPX_URL) {
       Number.isFinite(breadth?.above200) && validDate(breadth.date) && breadth.date <= asOf
         ? warning([breadth.date, breadth.above200], '%', breadth.above200 < 50, '少于一半成分股站在长期均线上。', '至少一半成分股站在长期均线上。') : null,
     '修订偏差'),
-    b('标普波动率', 'vix', '市场波动', [JONES, MARKS], '波动率容易受短期事件影响，与信用压力有重叠。', market.vixDaily?.source, () => {
-      const point = get(market.vixDaily).at(-1)
-      return warning(point, '点', point?.[1] >= 30, '期权市场反映的波动预期达到 30 点。', '期权市场反映的波动预期低于 30 点。')
-    }, '与核心重复'),
+    b('标普波动率', 'vix', '市场波动', [JONES, MARKS], '波动率容易受短期事件影响，与信用压力有重叠。', vixSource, () =>
+      warning(vixPoint, '点', vixPoint?.[1] >= 30, '期权市场反映的波动预期达到 30 点。', '期权市场反映的波动预期低于 30 点。'), '与核心重复'),
     b('标普日线与 200 日均线', 'spx200', '市场趋势', [JONES], '这个预警与月均线表达的趋势风险有重叠。', spxUrl, () => {
       const point = valueAt(panel.SP500, asOf)
       if (!point) return null

@@ -87,6 +87,7 @@ describe('UsValuationHeatmap', () => {
     const svg = screen.getByRole('group', { name: /Forward PE 热力图（金融）/ })
     expect(within(svg).getAllByRole('button', { name: /：Forward PE/ }).map(b => b.getAttribute('aria-label')!.split(' ')[0])).toEqual(['JPM'])
     fireEvent.click(screen.getByRole('tab', { name: '纳指 100' }))
+    expect(screen.getByText(/名单取自纳斯达克/)).toBeTruthy()
     const ndx = screen.getByRole('group', { name: /纳指 100 Forward PE 热力图$/ })
     expect(within(ndx).getAllByRole('button', { name: /：Forward PE/ })).toHaveLength(2)
   })

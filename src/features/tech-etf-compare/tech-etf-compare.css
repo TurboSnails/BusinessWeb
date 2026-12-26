@@ -21,7 +21,7 @@
 .tec-note { margin: 6px 0; color: var(--text-secondary); font-size: .8rem; line-height: 1.6; }
 .tec-lead { margin: 0 0 12px; color: var(--text-secondary); font-size: .9rem; line-height: 1.7; }
 .tec-disclaimer { margin: 10px 0 0; color: var(--text-secondary); font-size: .8rem; }
-.tec-na { color: var(--text-secondary); opacity: .7; font-size: .74rem; }
+.tec-na { color: var(--text-secondary); opacity: .7; font-size: .75rem; }
 
 .tec-glance__list { display: grid; gap: 10px; margin: 0; padding-left: 1.2em; line-height: 1.75; }
 .tec-glance__list strong { color: var(--text-primary); }
@@ -33,12 +33,12 @@
 .tec-table__bar > * { min-width: 0; max-width: 100%; }
 .tec-table__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
 .tec-fund { display: flex; flex-direction: column; gap: 1px; }
-.tec-fund small { color: var(--text-secondary); font-size: .7rem; font-weight: 400; white-space: nowrap; }
+.tec-fund small { color: var(--text-secondary); font-size: .75rem; font-weight: 400; white-space: nowrap; }
 .tec-dt .usdc-dt__table th.tec-col-win, .tec-dt .usdc-dt__table td.tec-col-win { background-color: color-mix(in srgb, var(--accent) 6%, var(--bg-card)); }
 .tec-dt .usdc-dt__table td, .tec-dt .usdc-dt__table th { white-space: nowrap; }
 .tec-page [data-risk="over"] { color: var(--tec-risk); }
 .tec-page [data-stale="true"] { color: var(--tec-risk); }
-.tec-page td small { display: block; margin-top: 1px; color: var(--text-secondary); font-size: .72rem; font-weight: 400; }
+.tec-page td small { display: block; margin-top: 1px; color: var(--text-secondary); font-size: .75rem; font-weight: 400; }
 
 /* 选基金、区间 */
 .tec-growth { min-width: 0; }
@@ -63,7 +63,7 @@
 
 .tec-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 4px 0 8px; padding: 0; list-style: none; font-size: .8rem; font-variant-numeric: tabular-nums; }
 .tec-legend li { display: inline-flex; align-items: center; gap: 5px; }
-.tec-legend small { color: var(--text-secondary); font-size: .7rem; }
+.tec-legend small { color: var(--text-secondary); font-size: .75rem; }
 .tec-legend__dd { color: var(--text-secondary); }
 
 /* 图表 */
@@ -97,7 +97,7 @@
 /* 持仓 */
 .tec-matrix th, .tec-matrix td { white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; font-size: .78rem; }
 .tec-matrix th[scope="row"], .tec-matrix thead th:first-child { text-align: left; }
-.tec-matrix th[scope="row"] small { margin-left: 4px; color: var(--tec-risk); font-size: .7rem; font-weight: 400; }
+.tec-matrix th[scope="row"] small { margin-left: 4px; color: var(--tec-risk); font-size: .75rem; font-weight: 400; }
 .tec-matrix td[data-level="1"] { background: var(--tec-heat-1); }
 .tec-matrix td[data-level="2"] { background: var(--tec-heat-2); }
 .tec-matrix td[data-level="3"] { background: var(--tec-heat-3); }
@@ -127,7 +127,7 @@
 .tec-howto ol { display: grid; gap: 8px; margin: 0; padding-left: 1.3em; line-height: 1.75; }
 .tec-notes { display: grid; gap: 10px; margin: 0; }
 .tec-notes > div { padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: var(--bg-card); }
-.tec-notes dt small { display: block; margin-top: 2px; color: var(--text-secondary); font-size: .74rem; }
+.tec-notes dt small { display: block; margin-top: 2px; color: var(--text-secondary); font-size: .75rem; }
 .tec-notes dd { margin: 6px 0 0; color: var(--text-secondary); font-size: .84rem; line-height: 1.7; }
 .tec-method { margin: 28px 0 10px; font-size: .84rem; }
 .tec-method summary { min-height: 40px; padding: 8px 0; color: var(--accent-ink); cursor: pointer; }
@@ -135,7 +135,7 @@
 
 @media (max-width: 640px) {
   .tec-glance__list { font-size: .9rem; }
-  .tec-chart__tip { max-width: 62%; font-size: .72rem; }
+  .tec-chart__tip { max-width: 62%; font-size: .75rem; }
 }
 @media (pointer: coarse) {
   .tec-chip { min-height: 40px; }

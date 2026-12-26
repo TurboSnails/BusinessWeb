@@ -94,7 +94,7 @@
 }
 
 .macro-summary__current {
-  font-size: 0.7rem;
+  font-size: .75rem;
   font-weight: 700;
 }
 

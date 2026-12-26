@@ -186,6 +186,9 @@ describe('选股器', () => {
     expect(overlap.textContent).toContain('价值质量惊喜')
     expect(overlap.textContent).not.toMatch(/价值 \+价值 \+/)
     const table = within(screen.getByRole('region', { name: '选股结果表' })).getByRole('table')
+    expect(within(table).getByRole('button', { name: /排名分/ })).toBeTruthy()
+    expect(screen.getByText(/满分也不保证赚钱/)).toBeTruthy()
+    expect(table.querySelector('.fq-score')?.textContent).toMatch(/第 \d+ 名/)
     expect(table.textContent).toMatch(/95\.1/)
   })
 

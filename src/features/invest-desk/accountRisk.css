@@ -40,6 +40,3 @@
   .idk-account-list li > :last-child { grid-column: 1 / -1; text-align: left; }
   .idk-account-table :is(th, td) { font-size: 12px; }
 }
-@media (prefers-color-scheme: dark) {
-  .idk-account-grid > div { background: color-mix(in srgb, var(--accent-soft) 70%, transparent); }
-}

@@ -32,8 +32,8 @@
 .mc-title a:hover { color: var(--accent-ink); text-decoration: underline; }
 .mc-row--key .mc-title a, .mc-row--key .mc-title > span:not([class]) { font-weight: 650; }
 .mc-country { flex: 0 0 auto; color: var(--text-secondary); font-size: .75rem; }
-.mc-stars { color: var(--warm-ink); font-size: .6875rem; letter-spacing: 1px; }
-.mc-kind { padding: 0 var(--space-1); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: var(--text-secondary); font-size: .6875rem; }
+.mc-stars { color: var(--warm-ink); font-size: .75rem; letter-spacing: 1px; }
+.mc-kind { padding: 0 var(--space-1); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: var(--text-secondary); font-size: .75rem; }
 .mc-note { margin: 2px 0 0; color: var(--text-secondary); font-size: .75rem; line-height: 1.6; }
 .mc-values { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: var(--space-1) 0 0; color: var(--text-secondary); font-size: .8125rem; font-variant-numeric: tabular-nums; }
 .mc-values div { display: flex; gap: var(--space-1); }

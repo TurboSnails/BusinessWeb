@@ -2,26 +2,27 @@ import React, { useEffect, useState } from 'react'
 import { loadDataJson } from '../utils/dataJson'
 import { Link } from 'react-router-dom'
 import PlainCard from '../components/PlainCard'
+import { hold } from '../utils/hold'
 import MoreRows from '../features/ths-plain/MoreRows'
 import { Card, EmptyState, Page, PageToolbar, TableWrap } from '../components/ui'
+import { glueNumbers } from '../utils/plainWrap'
+import { monthDay } from '../utils/monthDay'
 import { fmtPct } from '../features/etf-watch-pool/model'
 import '../features/etf-flow/etf-flow.css'
 
 
 type Kind = 'macd-good' | 'hs300-timing'
 
-const META: Record<Kind, { path: string; title: string; file: string; note: string }> = {
+const META: Record<Kind, { title: string; file: string; note: string }> = {
   'macd-good': {
-    path: '/lab/etf-macd-good',
-    title: '创业板择时优选（实验）',
+    title: '创业板研究名单',
     file: 'etf-macd-good.json',
-    note: '按「创业板走强，且短线转强或站上 10 日线」这条规则，历史上每年表现较稳的 ETF。不进正式名单。',
+    note: '先看创业板有没有走强。再看基金最近有没有转强，或价格是否高于 10 日均价。名单只留下过去各年表现较稳的基金。',
   },
   'hs300-timing': {
-    path: '/lab/etf-hs300-timing',
-    title: '沪深300择时优选（实验）',
+    title: '沪深 300 研究名单',
     file: 'etf-hs300-timing.json',
-    note: '按「沪深300走强，且短线转强」这条规则，历史上每年表现较稳的 ETF。不进正式名单。',
+    note: '先看沪深 300 有没有走强。再看基金最近有没有转强。名单只留下过去各年表现较稳的基金。',
   },
 }
 
@@ -58,22 +59,23 @@ export default function EtfResearchListLab({ kind }: { kind: Kind }): JSX.Elemen
 
   return (
     <Page title={meta.title}>
-      <PlainCard
+      <div className={!data && !error ? 'hold-height' : undefined} style={hold(450, 231)}><PlainCard
         testId="etf-list-plain"
         tone="bad"
-        title="这张名单只是研究，别照着买"
-        action={<>别照着这张名单下单。什么时候买卖，只看<Link to="/invest/my-rules">「我的策略」</Link>。</>}
+        title={data?.asOf ? `${monthDay(data.asOf)}的${meta.title}。` : meta.title}
+        action={<>名单按过去行情挑出，用来研究何时买卖。名单已停止更新。你不用据此买卖。<Link to="/invest/my-rules">看作者怎样做模拟记录</Link>。</>}
         rows={data ? [
           { id: 'why', label: '怎么挑的', word: '用同一段历史挑的，看着会比实际好', tone: 'bad' },
           { id: 'stop', label: '更新', word: `停在 ${data.asOf}，不再更新`, tone: 'mid' },
           { id: 'count', label: '名单里有', word: `${data.items.length} 只基金`, tone: 'mid' },
         ] : []}
-        note="研究名单 · 不是投资建议。「年化」是按过去算平均每年赚多少，「最大回撤」是过去最深跌过多少，只供对照，以后不一定一样。"
-      />
-      <PageToolbar note={meta.note} />
+        note="「年化」是过去平均每年赚多少。「最大回撤」是从高点最多跌了多少。"
+      /></div>
+      <PageToolbar note={glueNumbers(meta.note)} />
       {error && <EmptyState title="无法加载">{error}</EmptyState>}
       {data && (
         <Card title={`${data.items.length} 只`} as="section" description={`${data.asOf} 挑出来的名单，之后不自动更新，表里的数字也停在那天。`}>
+          <p className="etf-flow__note etf-lab-swipe">向左滑动表格，看后面的比较结果。</p>
           <MoreRows total={data.items.length} unit="只">
           <TableWrap label={meta.title} stickyFirst>
             <table className="ui-table etf-lab-table">

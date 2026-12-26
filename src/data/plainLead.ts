@@ -91,19 +91,25 @@ export function plainLeadOf(c: Company): string | undefined {
 }
 
 /** 公司页股价下面那一行：先说买不买，再说差多少。c 要是公司库合并后的（plainLead 已经配好） */
-export function shortVerdictOf(c: Company): string | undefined {
+export function shortVerdictDetails(c: Company): { text: string; drop?: number } | undefined {
   const mr = c.marketRefresh
   if (!mr || !(mr.price > 0) || mr.tradability === 'unverified') return undefined
-  if (/^\*?ST/.test(c.name) || ratingBucket(c.rating) === '回避' || /^等待证据/.test(c.rating)) return '先不碰'
-  const say = (gate: number, rough: boolean): string => {
+  if (/^\*?ST/.test(c.name) || ratingBucket(c.rating) === '回避' || /^等待证据/.test(c.rating)) return { text: '先不碰' }
+  const say = (gate: number, rough: boolean) => {
     const at = `（${money(gate, mr.currency ?? '')}）`, drop = pct(1 - gate / mr.price)
-    if (mr.price <= gate) return rough ? `看着便宜，先查原因${at}` : `到便宜价了，先看最新消息${at}`
-    return `先不买 · ${rough ? '粗算' : ''}再跌${rough ? '约' : ''} ${drop}% 才便宜${at}`
+    if (mr.price <= gate) return { text: rough ? `看着便宜，先查原因${at}` : `到便宜价了，先看最新消息${at}` }
+    return { drop, text: `先不买 · ${rough ? '粗算' : ''}再跌${rough ? '约' : ''} ${drop}% 才便宜${at}` }
   }
   // 没有 plainLead 的，是按最新财报重看过、自己带三档价的
   const est = c.plainLead ? recentReviewOf(c) : lastEstimate(c, mr.currency)
   if (est) return say((est.base + 2 * ('bear' in est ? est.bear : est.low)) / 3, false)
   if (!c.plainLead) return undefined
   const gate = roughPriceOf(c)?.gate
-  return gate ? say(gate, true) : /^[^。，]+/.exec(c.plainLead)?.[0]
+  if (gate) return say(gate, true)
+  const text = /^[^。，]+/.exec(c.plainLead)?.[0]
+  return text ? { text } : undefined
+}
+
+export function shortVerdictOf(c: Company): string | undefined {
+  return shortVerdictDetails(c)?.text
 }

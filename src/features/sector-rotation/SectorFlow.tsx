@@ -1,7 +1,7 @@
 // 板块轮动 · 资金流向：净流入 / 净流出排行（金额与占成交额百分比）、单板块资金趋势、头部板块近 10 日排名趋势。
 // 数据：public/data/kpl-sector-flow.json（收盘后由 scripts/kpl-sector-flow.mjs 生成，口径见该脚本的 lib）。
 import React, { useEffect, useMemo, useState } from 'react'
-import { Callout, Card, EmptyState, LoadError, PageDataFreshness, Segmented, TableWrap } from '../../components/ui'
+import { Card, EmptyState, LoadError, PageDataFreshness, Segmented, TableWrap } from '../../components/ui'
 import MoodChart from '../market-mood/MoodChart'
 import { loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
@@ -10,6 +10,8 @@ import {
   type FlowKind, type SectorFlowData, type SortKey, type WindowRow,
 } from './flowModel'
 import { errorText } from '../../utils/errorText'
+import PlainCard from '../../components/PlainCard'
+import PlainFold from '../../components/PlainFold'
 
 const KIND_ITEMS: Array<{ id: FlowKind; label: string }> = [{ id: 'industry', label: '行业' }, { id: 'concept', label: '概念' }]
 const WINDOW_ITEMS = [{ id: '1', label: '当日' }, { id: '5', label: '5 日' }, { id: '10', label: '10 日' }, { id: '20', label: '20 日' }]
@@ -60,6 +62,18 @@ function RankTable({ title, rows, side, oneDay, selected, onSelect }: {
       </TableWrap>
     )}
   </Card>
+}
+
+/** 页顶结论：最新一天哪几个行业钱进得最多。固定看行业、当日、按金额，不随下面的切换变 */
+function Verdict({ data }: { data: SectorFlowData }): JSX.Element {
+  const top = rankings(windowRows(data.industry, 1, data.dates.length - 1), 'net', 3).inflow
+  return (
+    <PlainCard testId="sector-flow-plain" date={data.asOf}
+      title={top.length ? `钱进得最多的行业是${top[0].name}。` : '这一天没有哪个行业是钱进得多。'}
+      action="不用跟着买。钱进得多的板块，之后会不会涨，没有检验过能赚钱。"
+      rows={top.map((r, i) => ({ id: `top${i}`, label: `第 ${i + 1} 名 ${r.name}`, word: `多进了 ${yiText(r.net, false)}`, tone: 'mid' as const }))}
+      note="「多进了」是按买卖单估出来的，不是真的查到谁在买。" />
+  )
 }
 
 /** 单元格底色：占比绝对值越大越深，10% 封顶 */
@@ -118,11 +132,14 @@ export default function SectorFlow(): JSX.Element {
   const cur = current ? windowRows([current], span, end)[0] : null
 
   return <>
-    <Callout tone="muted" className="sector-gap">
-      净流入 = 流入资金 − 流出资金；占成交额 = 区间净流入 ÷ 区间成交额（新浪「净流入率」口径，按成交单方向估算，不代表能识别的机构资金）。
-      行业为证监会行业分类（覆盖约九成以上成交额），概念为新浪概念，同一只股票可属于多个概念，概念合计不等于全市场。
-      涨跌幅为成分股等权平均，多日按日复利。点板块名看它的资金趋势。不构成投资建议。
-    </Callout>
+    <Verdict data={data} />
+    <PlainFold id="sector-flow-how" title="这些数怎么算的" plain="钱进钱出是估出来的。">
+      <p className="limitup-note">
+        净流入 = 流入资金 − 流出资金；占成交额 = 区间净流入 ÷ 区间成交额（新浪「净流入率」口径，按成交单方向估算，不代表能识别的机构资金）。
+        行业为证监会行业分类（覆盖约九成以上成交额），概念为新浪概念，同一只股票可属于多个概念，概念合计不等于全市场。
+        涨跌幅为成分股等权平均，多日按日复利。点板块名看它的资金趋势。不构成投资建议。
+      </p>
+    </PlainFold>
     <PageDataFreshness checkedAt={data.generatedAt} dataDates={[data.asOf]} note="每个交易日收盘后更新" />
     <div className="sf-controls">
       <Segmented items={KIND_ITEMS} value={kind} onChange={setKind} label="板块分类" />

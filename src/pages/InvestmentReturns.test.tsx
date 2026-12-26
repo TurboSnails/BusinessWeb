@@ -25,7 +25,7 @@ describe('个人收益归因', () => {
 
   it('从入金、买入到估值可跨重载，阻止移除已使用的本金', () => {
     mount()
-    click('记一笔')
+    click('记第一笔转入的钱')
     change(/入金毛额/, '1000')
     click('保存')
     click('记一笔')
@@ -50,14 +50,14 @@ describe('个人收益归因', () => {
 
   it('另一页面写入后不会覆盖，并保护损坏的原文', () => {
     mount()
-    click('记一笔')
+    click('记第一笔转入的钱')
     change(/入金毛额/, '100')
     localStorage.setItem(STORAGE_KEY, 'broken')
     click('保存')
     expect(screen.getByRole('alert').textContent).toMatch(/冲突/)
     cleanup()
     mount()
-    expect(screen.queryByText('记一笔')).toBeNull()
+    expect(screen.queryByText('记第一笔转入的钱')).toBeNull()
     click('备份与恢复')
     expect(screen.getByText('下载异常账本原文')).toBeTruthy()
     expect(localStorage.getItem(STORAGE_KEY)).toBe('broken')
@@ -82,7 +82,8 @@ describe('个人收益归因', () => {
 
 it('空账本直达期初持仓，按证券查看原币成本和折合净收益', () => {
   mount()
-  click('录入期初持仓')
+  expect(screen.getByText(/从开始记账那天起/)).toBeTruthy()
+  click('记下我已有的股票或基金')
   expect(screen.getByLabelText(/期初市值/)).toBeTruthy()
   expect(localStorage.getItem(STORAGE_KEY)).toBeNull()
   cleanup()
@@ -164,7 +165,7 @@ it('期末市值缺失时保留净投入，不把缺失数据计作零', () => {
 
 it('买入预览含附带税费，取消后不写入本机', () => {
   mount()
-  click('记一笔')
+  click('记第一笔转入的钱')
   change(/^类型$/, 'buy')
   change(/^证券代码$/, 'abc')
   change(/^份额$/, '10')

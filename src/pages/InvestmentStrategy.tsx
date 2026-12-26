@@ -42,7 +42,7 @@ export default function InvestmentStrategy(): JSX.Element {
   }
 
   const sectionTitle: React.CSSProperties = {
-    fontSize: '11px',
+    fontSize: '12px',
     fontWeight: 600,
     color: 'var(--text-tertiary)',
     textTransform: 'uppercase',
@@ -220,7 +220,7 @@ export default function InvestmentStrategy(): JSX.Element {
                 { label: '政策信号', val: '降准 / 降息周期' },
               ].map(s => (
                 <div key={s.label} style={{ background: 'var(--bg-secondary)', borderRadius: 'var(--radius-md)', padding: '14px 16px' }}>
-                  <p style={{ fontSize: '11px', color: 'var(--text-secondary)', margin: '0 0 4px' }}>{s.label}</p>
+                  <p style={{ fontSize: '12px', color: 'var(--text-secondary)', margin: '0 0 4px' }}>{s.label}</p>
                   <p style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)', margin: 0 }}>{s.val}</p>
                 </div>
               ))}

@@ -13,6 +13,7 @@ import PlainFold from '../../components/PlainFold'
 import type { PlainRow } from '../../components/PlainCard'
 import { HowTo, JixingPlain } from '../../features/jixing-plain/JixingPlain'
 import type { Plain } from '../../features/jixing-plain/plain'
+import { glueNumbers } from '../../utils/plainWrap'
 import { monthDay } from '../../utils/monthDay'
 import { loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
@@ -32,21 +33,23 @@ function dailyPlain(report: JixingDailyReport): Plain {
   const moved = [cheaper.length ? `${cheaper.length} 个指数变便宜` : '', dearer.length ? `${dearer.length} 个指数变贵` : ''].filter(Boolean)
   const title = report.missingPrev ? `${day}缺前一天的数据，看不出有没有变`
     : moved.length ? `${day}和前一天比，${moved.join('，')}`
-      : `${day}和前一天比，没有变化：没有指数变便宜或变贵`
+      : `${day}：各指数贵不贵，和前一天一样`
   const withStatus = (codes: string[]): string => codes.map(code => {
     const row = report.rows.find(r => r.code === code)
     return row?.status ? `${row.name}（现在${STATUS_WORD[row.status]}）` : row?.name ?? code
   }).join('、')
   const priced = report.rows.filter(r => r.changePct !== null).sort((a, b) => b.changePct! - a.changePct!)
   const top = priced[0], bottom = priced[priced.length - 1]
+  // 有指数没取到价格时，涨跌最多只在有数的里面比，要说出来
+  const among = priced.length < report.rows.length ? `（只比有数的 ${priced.length} 个）` : ''
   const move = (r: typeof top): string => `${r.name} ${signed(r.changePct, 2)}%`
   const rows: PlainRow[] = []
   if (cheaper.length) rows.push({ id: 'cheaper', label: '变便宜的', word: withStatus(cheaper), tone: 'good' })
   if (dearer.length) rows.push({ id: 'dearer', label: '变贵的', word: withStatus(dearer), tone: 'bad' })
   // 涨跌按 A 股习惯：红涨绿跌（卡片里 bad 是红、good 是绿）
   rows.push(
-    { id: 'up', label: '当天涨最多', word: !top ? '没有数据' : top.changePct! > 0 ? move(top) : '没有上涨的', tone: top && top.changePct! > 0 ? 'bad' : 'mid' },
-    { id: 'down', label: '当天跌最多', word: !bottom ? '没有数据' : bottom.changePct! < 0 ? move(bottom) : '没有下跌的', tone: bottom && bottom.changePct! < 0 ? 'good' : 'mid' },
+    { id: 'up', label: `当天涨最多${among}`, word: !top ? '没有数据' : top.changePct! > 0 ? move(top) : '没有上涨的', tone: top && top.changePct! > 0 ? 'bad' : 'mid' },
+    { id: 'down', label: `当天跌最多${among}`, word: !bottom ? '没有数据' : bottom.changePct! < 0 ? move(bottom) : '没有下跌的', tone: bottom && bottom.changePct! < 0 ? 'good' : 'mid' },
     { id: 'counts', label: '便宜 / 一般 / 贵', word: `${report.counts.low} / ${report.counts.normal} / ${report.counts.high} 个`, tone: 'mid' },
   )
   return { title, rows, tone: cheaper.length && !dearer.length ? 'good' : dearer.length && !cheaper.length ? 'bad' : 'mid' }
@@ -127,7 +130,7 @@ export default function JixingDaily(): JSX.Element {
       <PageTitle>今天几星 · 指数日报</PageTitle>
       <JixingTabs />
       <p className="mm-disclaimer">{JIXING_DISCLAIMER}</p>
-      {loading ? <p role="status">正在读取指数日报…</p> : error ? (
+      {loading ? <p role="status" className="hold-screen">正在读取指数日报…</p> : error ? (
         <LoadError reason="指数日报这份读数现在拿不到。" detail={error} onRetry={retry} />
       ) : !index ? (
         <EmptyState title="暂无指数日报">交易日盘后生成；需估值表与星级已发布。</EmptyState>
@@ -151,11 +154,11 @@ export default function JixingDaily(): JSX.Element {
             <>
               <JixingPlain plain={dailyPlain(report)} note="变便宜、变贵指的是在「便宜、一般、贵」三档之间换了档。每个指数和它自己过去比，每个交易日收盘后生成。" />
               <PlainFold id="jx-daily-digest" title={`摘要 · ${report.asOf}`}
-                plain={`便宜 ${report.counts.low} 个、一般 ${report.counts.normal} 个、贵 ${report.counts.high} 个；整个市场 ${fmt(report.star, 1)} 星（星越多越便宜）。`}>
+                plain={glueNumbers(`便宜 ${report.counts.low} 个、一般 ${report.counts.normal} 个、贵 ${report.counts.high} 个。${report.star === null ? '这份日报没有当日星级。' : `整个市场 ${fmt(report.star, 1)} 星。星越多越便宜。`}`)}>
                 <p className="mm-method">{report.missingPrev ? (report.note ?? '缺前一交易日快照') : `较 ${report.prevDate}`}</p>
                 <ul className="jx-daily-summary">
-                  <li>{report.starBasis === 'neutral' ? '行业中性星级' : '中证全指口径星级'} <b>{fmt(report.star, 1)}</b>
-                    {report.starChange === null ? '' : `（较上一天 ${signed(report.starChange, 1)}）`}
+                  <li>{report.star === null ? '这份日报没有当日星级' : <>{report.starBasis === 'neutral' ? '行业中性星级' : '中证全指口径星级'} <b>{fmt(report.star, 1)}</b></>}
+                    {report.star === null || report.starChange === null ? '' : `（较上一天 ${signed(report.starChange, 1)}）`}
                     {report.star === null && report.starAsOf && report.starAsOf !== report.asOf && `，星级数据日 ${report.starAsOf}`}</li>
                   <li>低估 {report.counts.low} / 正常 {report.counts.normal} / 高估 {report.counts.high}
                     {report.countsDelta ? `（较上一天 ${signed(report.countsDelta.low, 0)} / ${signed(report.countsDelta.normal, 0)} / ${signed(report.countsDelta.high, 0)}）` : ''}</li>
@@ -182,7 +185,7 @@ export default function JixingDaily(): JSX.Element {
                         {(allRows ? report.rows : report.rows.slice(0, PREVIEW)).map(r => (
                           <tr key={r.code}>
                             <th scope="row"><Link to={`/jixing/table?code=${r.code}`}>{r.name}</Link></th>
-                            <td className="num">{signed(r.changePct, 2)}</td>
+                            <td className="num">{r.changePct !== null ? signed(r.changePct, 2) : r.close === null ? '当天没取到价格' : '前一天没取到价格'}</td>
                             <td className="num">{fmt(r.pe)}</td>
                             <td className="num">{signed(r.peDelta)}</td>
                             <td className="num">{r.pePct === null ? '—' : `${(r.pePct * 100).toFixed(1)}%`}</td>

@@ -11,23 +11,8 @@ import { fileURLToPath } from 'node:url'
 import { LIVE_SINCE } from './lib/macro-posture/backtest.mjs'
 import { DIVIDEND_CARRY_MONTHS, lastShillerDividendMonth, SNAPSHOT_DISCLOSURE } from './macro-posture.mjs'
 
-export const GRACE_DAYS = 3
-
-export function previousMonth(ym) {
-  const [y, m] = ym.split('-').map(Number)
-  return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, '0')}`
-}
-
-export function beijingToday(now = new Date()) {
-  return new Date(now.getTime() + 8 * 3600 * 1000).toISOString().slice(0, 10)
-}
-
-export function checkFreshness(officialMonth, today) {
-  const expected = previousMonth(today.slice(0, 7))
-  const day = Number(today.slice(8, 10))
-  if (day <= GRACE_DAYS) return { stale: false, expected }
-  return { stale: !officialMonth || officialMonth < expected, expected }
-}
+import { beijingToday, checkPublishedTier, GRACE_DAYS, previousMonth } from './lib/combined-strategy/tier-freshness.mjs'
+export { beijingToday, checkFreshness, checkPublishedTier, GRACE_DAYS, previousMonth } from './lib/combined-strategy/tier-freshness.mjs'
 
 /** 上个月（不早于前推记录起点）在 4 日后仍没有冻结行即为缺失。 */
 export function checkLedgerFrozen(liveRows, today) {
@@ -56,14 +41,14 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const read = path => JSON.parse(readFileSync(resolve(root, path), 'utf8'))
   const file = read('public/data/combined-strategy.json')
   const posture = read('public/data/macro-posture.json')
-  const official = file.current?.official?.month ?? null
+  const official = file.current?.official
   const today = beijingToday()
-  const { stale, expected } = checkFreshness(official, today)
+  const { stale, expected } = checkPublishedTier(official, today)
   if (stale) {
-    console.error(`::error::综合策略的正式定档还停在 ${official ?? '（无）'}，应为 ${expected}（今天 ${today}）。请检查 macro-posture.mjs / market-radar.mjs 的运行日志。`)
+    console.error(`::error::综合策略的正式定档还停在 ${official?.tier ? official.month : '（无）'}，应为 ${expected}（今天 ${today}）。请检查 macro-posture.mjs / market-radar.mjs 的运行日志。`)
     process.exitCode = 1
   } else {
-    console.log(`定档正常：正式定档 ${official}，今天 ${today}。`)
+    console.log(`正式定档 ${official?.tier ? official.month : '待更新'}，今天 ${today}。`)
   }
   const ledger = checkLedgerFrozen(posture.backtest?.live?.rows, today)
   if (ledger.missing) {

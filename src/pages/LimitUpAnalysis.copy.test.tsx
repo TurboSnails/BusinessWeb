@@ -48,7 +48,7 @@ describe('涨停复制反馈（L5）', () => {
         name: '医药', changePercent: 2, stockCount: 1,
         stocks: [{
           code: 'sz000710', name: '贝瑞基因', currentPrice: 10, changePercent: 10,
-          limitUpTime: '09:33:06', marketCap: 100, consecutiveDays: 2, description: '',
+          limitUpTime: '09:33:06', marketCap: 100, boards: 2, spanDays: 4, description: '',
         }],
       },
     ], true)

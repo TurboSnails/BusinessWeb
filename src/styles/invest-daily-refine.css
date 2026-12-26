@@ -11,7 +11,11 @@
 .dr-dot--ring { background: none; border: 2px solid var(--rf-gold); }
 .dr-dot--open { background: none; border: 1.5px solid var(--rf-text-small); }
 
-/* 重点块 */
+/* 预留在四格上方。390px 时标题一行、正文和图注各两行，另有 86px 的图。 */
+.dr-page .rf-hero__body { min-block-size: 192px; }
+@media (max-width: 900px) { .dr-page .rf-hero__body { min-block-size: 214px; } }
+@media (max-width: 640px) { .dr-page .rf-hero__body { min-block-size: 316px; } }
+@media (max-width: 480px) { .dr-page .rf-hero__body { min-block-size: 356px; } }
 .dr-focus__head { display: flex; flex-direction: column-reverse; align-items: flex-start; }
 .dr-page .rf-hero__title { margin: 6px 0 8px; color: inherit; }
 .rf-hero__text + .rf-hero__text { margin-top: 8px; }
@@ -65,3 +69,10 @@
   .dr-market > .rf-chevron { grid-area: 1 / 3; }
   .dr-retry { margin-inline: 16px; }
 }
+
+.dr-trigger .nowrap-unit { white-space: nowrap; }
+
+.dr-task-note { white-space:pre-line; }
+.dr-task-details { margin:0 16px 12px; font-size:.86rem; }
+.dr-task-details summary { cursor:pointer; color:var(--accent-ink); }
+.dr-task-details p { margin:4px 0; }

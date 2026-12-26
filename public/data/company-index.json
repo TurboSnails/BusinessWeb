@@ -1,4 +1,4 @@
-{"schemaVersion":1,"source":[{"id":"company-archive-cn","url":"data/cn.json","fetchedAt":null},{"id":"company-archive-hk","url":"data/hk.json","fetchedAt":null},{"id":"company-archive-us","url":"data/us.json","fetchedAt":null},{"id":"company-archive-adr","url":"data/adr.json","fetchedAt":null}],"asOf":"2026-12-24","asOfByMarket":{"cn":"2026-12-24","hk":"2026-12-24","us":"2026-12-24"},"generatedAt":"2026-12-24T23:14:12.579Z","frequency":"daily","expectedLagDays":3,"calendar":"us","units":{},"currency":null,"status":"complete","version":1,"count":1578,"items":[
+{"schemaVersion":1,"source":[{"id":"company-archive-cn","url":"data/cn.json","fetchedAt":null},{"id":"company-archive-hk","url":"data/hk.json","fetchedAt":null},{"id":"company-archive-us","url":"data/us.json","fetchedAt":null},{"id":"company-archive-adr","url":"data/adr.json","fetchedAt":null}],"asOf":"2026-12-25","asOfByMarket":{"cn":"2026-12-25","hk":"2026-12-24","us":"2026-12-24"},"generatedAt":"2026-12-25T22:30:25.055Z","frequency":"daily","expectedLagDays":3,"calendar":"us","units":{},"currency":null,"status":"complete","version":1,"count":1581,"items":[
 {"c":"MSFT","n":"微软","m":"us","s":"信息技术","p":"wr","q":"weiruan"},
 {"c":"NVDA","n":"英伟达","m":"us","s":"信息技术","p":"ywd","q":"yingweida"},
 {"c":"AVGO","n":"博通","m":"us","s":"信息技术","p":"bt","q":"botong"},
@@ -587,6 +587,9 @@
 {"c":"ONC","n":"百济神州（BeOne）","m":"adr","s":"医疗保健","p":"bjszbeone","q":"baijishenzhoubeone"},
 {"c":"SOFI","n":"SoFi（网上银行）","m":"adr","s":"金融","p":"sofiwsyh","q":"sofiwangshangyinhang"},
 {"c":"CBRS","n":"Cerebras（AI 芯片）","m":"adr","s":"信息技术","p":"cerebrasaixp","q":"cerebrasaixinpian"},
+{"c":"SNOW","n":"Snowflake（企业数据软件）","m":"adr","s":"信息技术","p":"snowflakeqysjrj","q":"snowflakeqiyeshujuruanjian"},
+{"c":"MDB","n":"MongoDB（数据库软件）","m":"adr","s":"信息技术","p":"mongodbsjkrj","q":"mongodbshujukuruanjian"},
+{"c":"ANT","n":"Anthropic（AI 大模型）","m":"adr","s":"信息技术","p":"anthropicaidmx","q":"anthropicaidamoxing"},
 {"c":"00001","n":"长和","m":"hk","s":"综合企业","p":"ch","q":"changhe"},
 {"c":"00002","n":"中电控股","m":"hk","s":"公用事业","p":"zdkg","q":"zhongdiankonggu"},
 {"c":"00003","n":"香港中华煤气","m":"hk","s":"公用事业","p":"xgzhmq","q":"xianggangzhonghuameiqi"},

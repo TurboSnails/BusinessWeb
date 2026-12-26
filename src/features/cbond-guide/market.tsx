@@ -163,7 +163,7 @@ function MarketReadings({ market: { latest, history } }: { market: Market }) {
       <div className="cg-market-meaning">
         <h3>对你意味着什么</h3>
         <p>溢价率比双低值更直接地回答「贵不贵」：它高，说明正股要先涨一大截，转债才会跟着涨；正股再跌时，转债有债底托着，通常跌得比股票少。所以溢价率高不等于马上要跌，更像是「涨起来会慢」。</p>
-        <p>能不能拿它决定什么时候买？研究里试过「双低值中位数高过历史 80% 分位就只投一半」，回测年化 12.7%、最大回撤 −19.7%，比照常满仓的 12.4%、−22.5% 好一点。但这是 15 种写法里挑出来最好看的之一，也没有用之后的新数据验证过，所以没写进规则。规则每月照常按名单换仓。担心市场偏贵，更稳的办法是少投一点本金，或者分几次、隔几个月再买进（下面问答里有具体做法）。</p>
+        <p>能不能拿它决定什么时候买？研究里试过「双低值中位数高过历史 80% 分位就只投一半」，回测每年比照常满仓只多约 0.3 个百分点、最大跌幅浅约 3 个百分点。但这是 15 种写法里挑出来最好看的之一，也没有用之后的新数据验证过，所以没写进规则。规则每月照常按名单换仓。担心市场偏贵，更稳的办法是少投一点本金，或者分几次、隔几个月再买进（下面问答里有具体做法）。</p>
       </div>
     </>
   )
@@ -171,7 +171,7 @@ function MarketReadings({ market: { latest, history } }: { market: Market }) {
 
 export function MarketPosition({ market, loading }: { market: Market | null; loading: boolean }) {
   const plain = market
-    ? `现在${valuation(market.latest.pctDoubleLow).label}：2018 年以来有 ${percent(market.latest.pctDoubleLow)} 的交易日不比现在贵。`
+    ? `现在${valuation(market.latest.pctDoubleLow).label}：按价格和溢价合起来的分数，2018 年以来有 ${percent(market.latest.pctDoubleLow)} 的交易日不比现在贵。`
     : loading ? '行情还在读取。' : '行情这会儿读不到，换仓安排不受影响。'
   return (
     <PlainFold className="cg-market" id="cg-market" title="转债市场现在在什么位置" plain={plain}>

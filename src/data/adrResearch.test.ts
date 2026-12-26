@@ -12,8 +12,8 @@ beforeAll(async () => {
   companies = await loadCompanies('adr')
 })
 const find = (code: string) => companies.find(c => c.code === code)!
-// SOFI（2026-10-07）、CBRS（2026-12-22）为单独补录，不在批量复核（66家）内
-const generated = () => companies.filter(c => c.code !== 'SOFI' && c.code !== 'CBRS')
+// SOFI（2026-10-07）、CBRS（2026-12-22）、SNOW / MDB / ANT（2026-12-26）为单独补录，不在批量复核（66家）内
+const generated = () => companies.filter(c => !['SOFI', 'CBRS', 'SNOW', 'MDB', 'ANT'].includes(c.code))
 const metric = (code: string, key: string) => find(code).metrics.find(([k]) => k === key)?.[1] ?? ''
 
 const REVIEWED: Record<string, string> = {
@@ -28,14 +28,18 @@ const REVIEWED: Record<string, string> = {
   TME: 'research/radar-refresh-2026-12-25/index.html#adr-TME',
   HSBC: 'research/blue-refresh-2026-12-25/index.html#adr-HSBC',
   FUTU: 'research/next-refresh-2026-12-25/index.html#adr-FUTU',
+  YUMC: 'research/mid-refresh-2026-12-26/index.html#adr-YUMC',
+  ARM: 'research/ai-chain-refresh-2026-12-26/index.html#adr-ARM',
+  ...Object.fromEntries(['BP', 'TTE', 'E', 'DEO'].map(code => [code, `research/wide-refresh-2026-12-26/index.html#adr-${code}`])),
   ...Object.fromEntries(['VALE', 'VIPS', 'MNSO', 'EDU', 'SE', 'PAGS', 'STNE'].map(code => [code, `research/lead-refresh-2026-12-25/index.html#adr-${code}`])),
+  ...Object.fromEntries(['UL', 'SHEL', 'MELI'].map(code => [code, `research/close-refresh-2026-12-26/index.html#adr-${code}`])),
 }
 
 describe('非标普全部分类的原件复核与运行时覆盖', () => {
   it('66家/4分类全部可打开本轮报告，旧detail层不覆盖', () => {
     const audit = read('audit.json')
-    expect(companies).toHaveLength(68)
-    expect(new Set(companies.map(c => c.code)).size).toBe(68)
+    expect(companies).toHaveLength(71)
+    expect(new Set(companies.map(c => c.code)).size).toBe(71)
     expect(audit.categories).toEqual({ 海外龙头: 30, 中概: 21, 新兴市场平台: 13, '新上市/热门': 2 })
     for (const row of audit.companies) {
       const company = find(row.code)
@@ -77,7 +81,7 @@ describe('非标普全部分类的原件复核与运行时覆盖', () => {
     expect(metric('ASML', '财报期')).toContain('2026-09-27') // 12-25 换成第三季度
     expect(metric('TD', '财报期')).toContain('2026-07-31')
     expect(metric('TAL', '财报期')).toContain('2026-08-31')
-    expect(metric('DEO', '财报期')).toContain('全年')
+    expect(metric('DEO', '财报期')).toContain('2026 财年') // 财年到 6 月底
     expect(metric('SHOP', '原件财务核读')).toContain('1,063m')
     expect(metric('VIPS', '上轮存档·原件财务核读（截至 2026-06-30）')).toContain('5.79bn') // 12-25 换成第三季度，旧数留档
     // 10-07 复核的「等待证据」在 2026-10-20 估值初稿中统一记为回避；其余公司不因供应商 EPS 为负而机械回避
@@ -94,7 +98,8 @@ describe('非标普全部分类的原件复核与运行时覆盖', () => {
     expect(find('SPCX').segments?.map(s => s.name)).toEqual(['Space', 'Connectivity', 'AI'])
     // 估值初稿覆盖层的结论格式为「评级（估值初稿，未认证）：{10-07 公司专属判断}；估值：…」，事实复核结论仍随 judgment 保留
     const audit = read('audit.json')
-    for (const code of ['BHP', 'RIO', 'UL', 'DEO', 'BTI', 'ONC']) expect(find(code).headline).toContain(audit.companies.find((r: { code: string }) => r.code === code).judgment)
+    // UL 12-26 换成第三季度，旧结论留档
+    for (const code of ['BHP', 'RIO', 'UL', 'BTI', 'ONC']) expect(code === 'UL' ? metric(code, '上轮结论存档') : find(code).headline).toContain(audit.companies.find((r: { code: string }) => r.code === code).judgment)
   })
 
   it('只发布两家银行的静态敏感性，不认证价格/赔率；每股单位不混用', () => {
@@ -123,20 +128,14 @@ describe('非标普全部分类的原件复核与运行时覆盖', () => {
     }
   })
 
-  it('SOFI 补录为完整版：一手来源、三情景与赔率可复算，页面与报告齐全', () => {
+  it('SOFI 10-07 补录的旧情景留档，旧报告和当时的算术仍可复核；12-26 起用新结论', () => {
     const sofi = find('SOFI')
     const evidence = read('../sofi-2026-10-07/evidence.json')
     expect(sofi.market).toBe('adr')
     expect(sofi.auto).toBe(false)
-    expect(sofi.rating).toBe('观察')
-    expect(sofi.scenarios?.map(s => s.name)).toEqual(['悲观', '基准', '乐观'])
-    expect(sofi.scenarios?.map(s => scenarioPriceText(s.price))).toEqual(['$8', '$19', '$28'])
-    expect(sofi.discipline?.zone).toContain('$11.7')
-    // 行情每日刷新：按当前价格锚点复算赔率，而不是锁定某一天的价格
-    const sofiPrice = Number(metric('SOFI', '价格锚点').match(/US\$([\d.]+)/)?.[1])
-    expect(sofiPrice).toBeGreaterThan(0)
-    if (sofiPrice > 8 && sofiPrice < 19) expect(sofi.ratioNote).toContain(((19 - sofiPrice) / (sofiPrice - 8)).toFixed(2) + ':1')
-    else expect(sofi.ratioNote).toContain('赔率不适用')
+    expect(sofi.rating).toBe('等待证据')
+    expect(metric('SOFI', '上轮评级存档')).toContain('观察')
+    expect(metric('SOFI', '上轮情景假设存档')).toMatch(/悲观.*\$8.*基准.*\$19.*乐观.*\$28/)
     expect(sofi.metrics.some(([k, v]) => k.startsWith('上轮') && v.includes('0.42:1'))).toBe(true)
     const { bear, base, bull } = evidence.scenarios
     expect(bear.price).toBeLessThan(evidence.priceAnchor.price)
@@ -147,8 +146,8 @@ describe('非标普全部分类的原件复核与运行时覆盖', () => {
     expect(bear.p + base.p + bull.p).toBeCloseTo(1, 10)
     expect(evidence.inputs.ttmEps.value).toBeCloseTo(0.39 - 0.14 + 0.24, 10)
     for (const f of evidence.filings.slice(0, 2)) expect(f.url).toContain('www.sec.gov/Archives/edgar/data/1818874/')
-    expect(sofi.researchReport).toBe('research/sofi-2026-10-07/SOFI.html')
-    expect(existsSync(resolve('public', sofi.researchReport!))).toBe(true)
+    expect(sofi.researchReport).toBe('research/wide-refresh-2026-12-26/index.html#adr-SOFI')
+    expect(existsSync(resolve('public/research/sofi-2026-10-07/SOFI.html'))).toBe(true)
     const report = readFileSync(resolve('public/research/sofi-2026-10-07/SOFI.md'), 'utf8')
     expect([...report.matchAll(/^## \d+ ·/gm)]).toHaveLength(15)
     expect(report).toContain('单模型多视角复核')

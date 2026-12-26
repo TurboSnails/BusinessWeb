@@ -5,7 +5,8 @@ import {
   ClipboardCheck, ExternalLink, FileSearch, Gauge, History, Info, Landmark, Layers, LineChart, ListChecks, MessagesSquare, Scale, ShieldAlert, ShieldCheck, Sprout, Table2, Target, TrendingUp, Users,
 } from 'lucide-react'
 import { loadCompanyListResult, useCompanyDetailCompanies, useCompanyDetailLynch, lynchFor, Market } from '../data/companies'
-import { shortVerdictOf } from '../data/plainLead'
+import { recentReviewOf } from '../data/recentReview'
+import { shortVerdictDetails } from '../data/plainLead'
 import { usePageSeo } from '../components/RouteSeo'
 import { ratingConflict } from '../features/research/rating'
 import { useThemeResearchRating } from '../features/research/companyRatings'
@@ -400,6 +401,9 @@ export default function CompanyDetail(): JSX.Element {
     bundle: headerBundle, valuation: company.valuation, page: pageScen, price,
     currency: quoteCurrency || company.marketRefresh?.currency, dcf: dcfSummary, freshness,
   })
+  const verdict = company.plainLead || !researchOutdated ? shortVerdictDetails(company) : undefined
+  const reviewedWait = !!verdict && /^(先不买|先不碰)/.test(verdict.text)
+    && (!!company.evidenceReview || !!company.reviewed || !!recentReviewOf(company))
   const headerProps: CompanyDetailHeaderProps = {
     market: company.market,
     name: company.name,
@@ -413,7 +417,8 @@ export default function CompanyDetail(): JSX.Element {
     ratingTone: tone,
     price,
     // 研究早于最近财报的，三档价也旧了，不拿来下结论（粗算和 12 月看过的除外）
-    verdict: company.plainLead || !researchOutdated ? shortVerdictOf(company) : undefined,
+    verdict: verdict?.text,
+    verdictDrop: verdict?.drop,
     unverified: company.marketRefresh?.tradability === 'unverified',
     currency: quoteCurrency || company.marketRefresh?.currency,
     scenarios: company.scenarios,
@@ -547,7 +552,7 @@ export default function CompanyDetail(): JSX.Element {
         </details>
       </section>
 
-      <SignalStrip signals={signals.signals} dcf={dcfSummary} outdated={outdated} caution={caution} conflicts={conflictCount} />
+      <SignalStrip reviewedWait={reviewedWait} signals={signals.signals} dcf={dcfSummary} outdated={outdated} caution={caution} conflicts={conflictCount} />
 
       <CompanyTabs value={tab} onChange={selectTab} />
       <div className="cd-layout">

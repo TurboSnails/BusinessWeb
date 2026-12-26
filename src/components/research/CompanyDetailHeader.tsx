@@ -1,18 +1,22 @@
 import React, { useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import { NDX_CODES } from '../../data/ndx100'
+import { SPX_MEMBERS } from '../../../server/sp500Members.mjs'
 import type { Company, Market } from '../../data/companies'
 import type { ScenarioPrice } from '../../data/scenarioPrice'
 import type { CompanyValuation } from '../../features/company-valuation/model'
 import type { NoteOverride } from '../../data/noteOverrides'
 import type { ReportFreshness } from '../../features/signals/reportFreshness'
 import { ChevronRight } from 'lucide-react'
+import { ReachOddsNote } from '../../features/research/ReachOddsNote'
 import CandidateButton from '../CandidateButton'
 import { CompanyIcon } from '../CompanyIcon'
-import { heroScenario, heroStatus, signedPct, splitPrice, splitRating, type HeroScenario } from './companyHero'
+import { glueNumbers } from '../../utils/plainWrap'
+import { currencyName, heroScenario, heroStatus, signedPct, splitPrice, splitRating, type HeroScenario } from './companyHero'
 import { ValuationRolesPanel } from './HeaderStatus'
 import type { ValuationRole } from './valuationRoles'
+import { canUseValuationPage, isOwnerHere } from './ownerAccess'
 import {
-  formatMoneyAmount,
   noteSourceLabel,
   oneSetLabel,
   pickScenarioTriple,
@@ -76,6 +80,7 @@ export type CompanyDetailHeaderProps = {
   /** 行情交易状态待核：不用旧报价 */
   unverified?: boolean
   /** 股价下面那一行：先不买 · 再跌 46% 才便宜（51.1 元） */
+  verdictDrop?: number
   verdict?: string
   /** 研究方式提示，如「程序化初筛」 */
   researchTag?: string
@@ -284,7 +289,14 @@ function MetaLine({ meta }: { meta?: CompanyDetailMetaDates }): JSX.Element | nu
   )
 }
 
-const MARKET_LABEL: Record<Market, string> = { us: '标普500', hk: '港股', adr: '美股非标普', ndx: '纳指100', cn: '沪深' }
+function marketOfCompany(market: Market, code: string): string {
+  if (market === 'cn') return '沪深'
+  if (market === 'hk') return '港股'
+  const groups = []
+  if (SPX_MEMBERS.includes(code.replace('-', '.'))) groups.push('标普 500')
+  if (NDX_CODES.includes(code)) groups.push('纳指 100')
+  return groups.join(' · ') || '美股非标普'
+}
 
 function headerModel(props: CompanyDetailHeaderProps) {
   const { price, currency, scenarios, scenRows, valuation, marketRefresh, note, companyRating, metaDates } = props
@@ -310,19 +322,23 @@ function headerModel(props: CompanyDetailHeaderProps) {
 
 const sourceName = (bundle: HeaderScenarioBundle): string => bundle.sourceLabel.split(' · ')[0]
 
-function Odds({ view, note, currency }: { view: HeroScenario; note?: NoteOverride; currency?: string }): JSX.Element | null {
+function Odds({ view, price, threshold, currency }: { view: HeroScenario; price?: number; threshold?: number | null; currency?: string }): JSX.Element | null {
   const o = view.odds
-  if (!o) return null
+  if (!o || price === undefined) return null
+  const money = (v: number) => `${fmtNum(v)} ${currency === 'CNY' ? '元' : currencyName(currency ?? '')}`.trim()
+  const gate = money(threshold ?? o.threshold)
   const tone = (v: number): string | undefined => (Math.abs(v) < 0.0005 ? undefined : v > 0 ? 'rf-up' : 'rf-down')
   return (
     <>
       <dl className="cd-odds">
-        <div className="rf-metric rf-metric--lg"><dt className="rf-sub">离正常价</dt><dd><b className={tone(o.toBase)}>{signedPct(o.toBase)}</b></dd></div>
-        <div className="rf-metric rf-metric--lg"><dt className="rf-sub">离最坏价</dt><dd><b className={tone(o.toBear)}>{signedPct(o.toBear)}</b></dd></div>
-        <div className="rf-metric rf-metric--lg"><dt className="rf-sub">往上是往下的</dt><dd><b>{o.ratio === null ? '—' : `${o.ratio.toFixed(o.ratio < 0.1 ? 2 : 1)} 倍`}</b></dd></div>
+        <div className="rf-metric rf-metric--lg"><dt className="rf-sub">{o.toBase >= 0 ? '涨到正常价' : '跌到正常价'}</dt><dd><b className={tone(o.toBase)}>{signedPct(o.toBase)}</b></dd></div>
+        <div className="rf-metric rf-metric--lg"><dt className="rf-sub">{o.toBear <= 0 ? '跌到悲观价' : '涨到悲观价'}</dt><dd><b className={tone(o.toBear)}>{signedPct(o.toBear)}</b></dd></div>
+        <div className="rf-metric rf-metric--lg"><dt className="rf-sub">涨的空间是跌的</dt><dd><b>{o.ratio === null ? '—' : `${o.ratio.toFixed(o.ratio < 0.1 ? 2 : 1)} 倍`}</b></dd></div>
       </dl>
       <p className="rf-sub">
-        {o.note && `${o.note}。`}便宜价{note?.rating && note.bar ? ` ${note.bar}` : `约 ${formatMoneyAmount(Number(o.threshold.toFixed(2)), currency)}`}{o.drop > 0 ? `，还要再跌 ${Math.max(1, Math.round(o.drop * 100))}%：到了那里，往上的空间才有往下的两倍。` : '，现在已经到了：往上的空间有往下的两倍。先看最新消息和财报，'}不等于可以买
+        {o.note && `${o.note}。`}{glueNumbers(o.drop > 0
+          ? `按这组估价，股价从 ${money(price)}跌到约 ${gate}时，上涨空间才约为下跌空间的两倍。到价后再核对财报。`
+          : `现价已到便宜价（约 ${gate}）。先核对财报。`)}
       </p>
     </>
   )
@@ -380,9 +396,9 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
               <CandidateButton on={isCandidate} onClick={onToggleCandidate} />
             </span>
           )}
-          <Link to={valuationHref} className="rf-btn">估值模型</Link>
+          {canUseValuationPage() && <Link to={valuationHref} className="rf-btn">估值模型</Link>}
           <Link to={dcfHref} className="rf-btn">DCF 估值</Link>
-          <Link to={notesHref} className="rf-btn">研究笔记</Link>
+          {isOwnerHere() && <Link to={notesHref} className="rf-btn">研究笔记</Link>}
         </div>
       </div>
 
@@ -390,10 +406,10 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
         <div className="rf-hero__body cd-hero__body">
           <div className="cd-hero__left">
             <div className="cd-hero__name">
-              <CompanyIcon market={market} code={code} large />
+              <CompanyIcon market={market} code={code} name={name} large />
               <div>
                 <h1 className="rf-title">{name}</h1>
-                <p className="rf-sub">{[code, MARKET_LABEL[market], sector, region, theme].filter(Boolean).join(' · ')}</p>
+                <p className="rf-sub">{[code, marketOfCompany(market, code), sector, region, theme].filter(Boolean).join(' · ')}</p>
               </div>
             </div>
             <p className="cd-hero__price">
@@ -402,6 +418,7 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
                 : <strong className="rf-hero__big rf-hero__big--mid">现价未取得</strong>}
             </p>
             {verdict && <p className="cd-hero__verdict">{verdict}</p>}
+            {verdict && props.verdictDrop !== undefined && <ReachOddsNote market={market} gap={props.verdictDrop} />}
             <p className={metaDates?.priceAgeStale ? 'rf-sub cd-hero__warn' : 'rf-sub'}>
               {unverified ? '交易状态待核，不用旧报价 · ' : ''}行情日 {priceDate ?? '待核'}{metaDates?.priceAgeStale ? ` · 已过 ${metaDates.priceAgeDays} 天，价格过期` : ''}
             </p>
@@ -447,7 +464,7 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
               />
             )}
             {view.reason && bundle.source !== 'valuation-unreliable' && <p className="rf-sub cd-hero__why">{view.reason}。</p>}
-            <Odds view={view} note={note} currency={bundle.currency} />
+            <Odds view={view} price={price} threshold={note?.rating ? note.barValue : undefined} currency={bundle.currency ?? currency} />
           </div>
         </div>
         <dl className="rf-hero__cells">

@@ -22,8 +22,9 @@ export function starPlain(data: JixingStarData): Plain {
   ]
   if (data.neutral) {
     const ranked = data.neutral.industries.filter(i => i.cheapness !== null).sort((a, b) => b.cheapness! - a.cheapness!)
+    const all = starWord(data.star)
+    rows.unshift({ id: 'all', label: '不分行业，一起算', word: `${data.star.toFixed(1)} 星，${all.word === word ? '也' : ''}${all.word}`, tone: all.tone })
     rows.push(
-      { id: 'all', label: '把银行地产也算上', word: `${data.star.toFixed(1)} 星，${starWord(data.star).word}`, tone: starWord(data.star).tone },
       { id: 'cheap', label: '现在便宜的行业', word: names(ranked.filter(i => i.cheapness! >= 0.7).map(i => i.name)), tone: 'good' },
       { id: 'dear', label: '现在贵的行业', word: names(ranked.filter(i => i.cheapness! <= 0.3).map(i => i.name)), tone: 'bad' },
     )
@@ -36,7 +37,7 @@ const VALUE_WORD: Partial<Record<Signal, { word: string; tone: PlainTone }>> = {
 }
 /** [行名, 偏牛怎么说, 偏熊怎么说]；没列到的指标照原名显示「热 / 冷」 */
 const SIGNAL_TEXT: Record<string, [string, string?, string?]> = {
-  buffett: ['股市总价，和全国一年产出比'], erp: ['买股票，和买国债比'], pb: ['股价，和公司家底比'], trM2: ['股市，和市面上的钱比'],
+  buffett: ['股市总价，和全国一年产出比'], erp: ['看全部 A 股：买股票，和买国债比'], pb: ['股价，和公司家底比'], trM2: ['股市，和市面上的钱比'],
   margin: ['借钱炒股的人', '多', '少'], amount: ['每天买卖的钱', '多', '少'], ipoCount: ['新上市的公司', '多', '少'],
   ipoBroken: ['新股一上市就亏的', '少', '多'], funds: ['新发的股票基金', '多', '少'], accounts: ['新开户的人', '多', '少'],
 }
@@ -90,7 +91,7 @@ export function thresholdPlain(rows: ThresholdRow[]): Plain {
     tone: 'mid',
     rows: [
       { id: 'low', label: '最便宜的几个', word: names(low.slice(0, 5).map(r => r.name)), tone: low.length ? 'good' : 'mid' },
-      { id: 'near', label: '快到便宜的', word: names(near.map(r => `${r.name}（再跌 ${pctText(r.distLowPct!)}）`)), tone: 'mid' },
+      { id: 'near', label: '快到便宜线的（看估值，不是看点数）', word: near.map(r => `${r.name}（估值再降 ${pctText(r.distLowPct!)}）`).join('、') || '没有', tone: 'mid' },
       { id: 'high', label: '最贵的几个', word: names(high.slice(0, 5).map(r => r.name)), tone: high.length ? 'bad' : 'mid' },
     ],
   }

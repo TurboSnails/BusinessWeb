@@ -13,6 +13,7 @@ import { QuoteHeader } from './panels/QuoteHeader'
 import { RatingDistribution } from './panels/RatingDistribution'
 import { ShortInterestPanel } from './panels/ShortInterestPanel'
 import { SymbolSearch } from './panels/SymbolSearch'
+import { bestByName, hasChinese } from './panels/companySearch'
 import { parseLookupSymbol } from './panels/symbolParse'
 import { lookupMarketOf } from './marketTone'
 import './stock-lookup.css'
@@ -91,12 +92,27 @@ export default function StockLookup({ api: apiProp }: StockLookupProps = {}): JS
     setHighlightId(null)
   }, [setParams])
 
+  // 网址里直接是中文名（旧链接）：先换成代码，绝不拿中文去请求行情
+  const nameQuery = symbol && hasChinese(symbol) ? symbol : null
+  const code = nameQuery ? null : symbol
+  const [missingName, setMissingName] = useState<string | null>(null)
+  useEffect(() => {
+    if (!nameQuery) return
+    let cancelled = false
+    void bestByName(api, nameQuery).then(hit => {
+      if (cancelled) return
+      if (hit) setSymbol(hit.symbol)
+      else setMissingName(nameQuery)
+    })
+    return () => { cancelled = true }
+  }, [nameQuery, api, setSymbol])
+
   const onQuote = useCallback((q: Quote | null) => setQuote(q), [])
   const onNewsItems = useCallback((items: NewsItem[]) => setNews(items), [])
   const onAnalysts = useCallback((d: AnalystData | null) => setAnalysts(d), [])
 
   return (
-    <div className="sl-page" data-market={symbol ? lookupMarketOf(symbol) : undefined}>
+    <div className="sl-page" data-market={code ? lookupMarketOf(code) : undefined}>
       {usingDemo ? (
         <Callout tone="warn" title="演示数据，非真实行情" className="sl-demo-banner">
           当前为开发环境演示接口：机构、媒体、人物与新闻均为虚构样本，不代表真实市场。去掉网址中的 demo 参数可走公开接口。
@@ -105,35 +121,45 @@ export default function StockLookup({ api: apiProp }: StockLookupProps = {}): JS
       <SymbolSearch api={api} onSelect={sym => setSymbol(sym)} showExamples={!symbol} />
       {!symbol && (
         <p className="sl-intro">
-          输入美股裸代码（如 MRVL）、港股 hk00700、或沪深 sh600519 / sz000858，查看行情、新闻、场外成交与分析师评级；美股另有财报预期、内部人交易、空头持仓与期权概况。公开数据整理，不构成买卖建议。
+          输入公司名或股票代码（如 腾讯、茅台、MRVL），看价格、新闻和分析师看法；美股还能看财报预期、内部人买卖、做空和期权。公开数据整理，不构成买卖建议。
         </p>
       )}
-      {symbol && (
+      {nameQuery && (
+        <p className="sl-intro" role="status">
+          {missingName === nameQuery ? `没找到“${nameQuery}”，试试代码。` : '正在查找公司…'}
+        </p>
+      )}
+      {code && (
         <>
-          <QuoteHeader symbol={symbol} api={api} quote={quote} onQuote={onQuote} />
+          {/* key 跟着代码走：换一家公司时整块重建，不残留上一家的内容 */}
+          <React.Fragment key={`head-${code}`}>
+            <QuoteHeader symbol={code} api={api} quote={quote} onQuote={onQuote} />
+          </React.Fragment>
           <Suspense fallback={<div className="sl-chart-placeholder" role="status">正在加载图表…</div>}>
             <ChartWorkbench
-              symbol={symbol}
+              symbol={code}
               api={api}
               timezone={quote?.timezone ?? 'America/New_York'}
               news={news}
               onSelectNews={id => setHighlightId(id)}
             />
           </Suspense>
-          <NewsCenter
-            symbol={symbol}
-            api={api}
-            timezone={quote?.timezone ?? 'America/New_York'}
-            highlightId={highlightId}
-            onItems={onNewsItems}
-          />
-          <OffExchangePanel symbol={symbol} api={api} />
-          <RatingDistribution symbol={symbol} api={api} data={analysts} onData={onAnalysts} />
-          <AnalystTablePanel symbol={symbol} data={analysts} currentPrice={quote?.price} />
-          <EarningsPanel symbol={symbol} api={api} />
-          <InsiderPanel symbol={symbol} api={api} />
-          <ShortInterestPanel symbol={symbol} api={api} />
-          <OptionsPanel symbol={symbol} api={api} />
+          <React.Fragment key={`body-${code}`}>
+            <NewsCenter
+              symbol={code}
+              api={api}
+              timezone={quote?.timezone ?? 'America/New_York'}
+              highlightId={highlightId}
+              onItems={onNewsItems}
+            />
+            <OffExchangePanel symbol={code} api={api} />
+            <RatingDistribution symbol={code} api={api} data={analysts} onData={onAnalysts} />
+            <AnalystTablePanel symbol={code} data={analysts} currentPrice={quote?.price} />
+            <EarningsPanel symbol={code} api={api} />
+            <InsiderPanel symbol={code} api={api} />
+            <ShortInterestPanel symbol={code} api={api} />
+            <OptionsPanel symbol={code} api={api} />
+          </React.Fragment>
         </>
       )}
     </div>

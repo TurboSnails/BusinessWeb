@@ -1,13 +1,12 @@
 import React from 'react'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter, useLocation } from 'react-router-dom'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Candidate, DataState, MacroData, MacroView, Market, MarketData, Metric } from '../features/macro-posture/types'
 import type { CompositeState } from '../features/macro-posture/composite/types'
 import type { CandidatesState } from '../features/macro-posture/composite/candidates'
 import { compositeFixture, insufficientFixture, legacyFieldsFixture } from '../features/macro-posture/composite/fixture'
 import { candidatesFixture } from '../features/macro-posture/composite/candidates.fixture'
-import { beijingToday } from '../features/combined-strategy/freshness'
 import MacroPosture, {
   MACRO_POSTURE_FOOTER,
   MACRO_POSTURE_LEAD,
@@ -28,11 +27,6 @@ vi.mock('../features/macro-posture/composite/load', () => ({
   tierDef: vi.fn(),
   resetCompositeCache: vi.fn(),
   COMPOSITE_URL: '/data/macro-posture.json',
-}))
-
-vi.mock('../features/combined-strategy/freshness', async importOriginal => ({
-  ...await importOriginal<typeof import('../features/combined-strategy/freshness')>(),
-  beijingToday: vi.fn(() => '2026-12-18'),
 }))
 
 vi.mock('../features/combined-strategy/load', () => ({
@@ -106,9 +100,13 @@ const mockedComposite = vi.mocked(useCompositePosture)
 const mockedCandidates = vi.mocked(useCandidates)
 const mockedVotes = vi.mocked(useThreeMarketVotes)
 
+// 正式档按当天日期判断有没有过期，固定在样本那个月，不随真实日期变红
+beforeEach(() => { vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-18T12:00:00+08:00') }) })
+
 afterEach(() => {
   cleanup()
   vi.clearAllMocks()
+  vi.useRealTimers()
 })
 
 function metric(value: number, extras: Partial<Metric> = {}): Metric {
@@ -343,7 +341,7 @@ describe('MacroPosture 综合指标视图', () => {
   })
 
   it('正式档过期时隐藏执行仓位，不用预估代替正式档', () => {
-    vi.mocked(beijingToday).mockReturnValueOnce('2027-01-10')
+    vi.setSystemTime(new Date('2027-01-10T12:00:00+08:00'))
     renderPage()
     const official = screen.getByTestId('verdict-bar')
     expect(official.textContent).toContain('正式档待更新')
@@ -553,6 +551,7 @@ describe('MacroPosture 综合指标视图', () => {
       '综合分 = 各支柱贡献之和：+0.15 + 0.03 + 0.10 + 0.04 = +0.32',
     )
     expect(screen.getAllByTestId('mp-pillar-contribution')[0].textContent).toContain('对综合分贡献 +0.15')
+    expect(screen.getByText('按今天已有数据算')).toBeTruthy()
     expect(screen.getByTestId('mp-data-dates').textContent).toContain('宏观月度')
     expect(screen.getByTestId('mp-data-dates').textContent).toContain('标普收盘')
     expect(screen.getByTestId('mp-near-threshold').textContent).toBe('临界')

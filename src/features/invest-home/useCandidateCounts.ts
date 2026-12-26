@@ -11,7 +11,7 @@ const hasResearchAnchor = (item: CandidateItem): boolean => item.alert?.anchor.t
 
 /** 候选池今天需要动手的事项计数；明细（含评级变化）在候选池页 */
 export function useCandidateCounts(items:CandidateItem[]) {
-  const tools = useToolSources()
+  const tools = useToolSources(items.length > 0)
   const researchItems = items.filter(hasResearchAnchor)
   const [refs, setRefs] = useState<RefsState>(() => ({ status: researchItems.length ? 'loading' : 'idle', values: new Map(), complete: false }))
   useEffect(() => {

@@ -45,7 +45,7 @@ function setupBacktest() {
   render(<MemoryRouter initialEntries={['/grid-trading?code=510300&name=沪深300ETF']}><GridCalculator /></MemoryRouter>)
   for (const [label, value] of [
     ['建仓日期', '2026-09-01'], ['建仓价格', '3.5'], ['建仓金额', '10000'],
-    ['每格金额', '1000'], ['网格步长', '0.15'],
+    ['每格金额', '1000'], ['每格相差多少元', '0.15'],
   ]) fireEvent.change(screen.getByLabelText(label), { target: { value } })
 }
 
@@ -87,7 +87,7 @@ describe('grid trading calculator entry', () => {
     await user.type(screen.getByLabelText('建仓价格'), '3.5')
     await user.type(screen.getByLabelText('建仓金额'), '10000')
     await user.type(screen.getByLabelText('每格金额'), '1000')
-    await user.type(screen.getByLabelText('网格步长'), '0.1')
+    await user.type(screen.getByLabelText('每格相差多少元'), '0.1')
     await user.click(screen.getByRole('button', { name: '运行回测' }))
 
     expect(await screen.findByText('回测结果')).toBeTruthy()
@@ -109,19 +109,19 @@ describe('grid trading calculator entry', () => {
     await user.type(screen.getByLabelText('建仓价格'), '3.5')
     await user.type(screen.getByLabelText('建仓金额'), '10000')
     await user.type(screen.getByLabelText('每格金额'), '1000')
-    await user.type(screen.getByLabelText('网格步长'), '0.1')
+    await user.type(screen.getByLabelText('每格相差多少元'), '0.1')
     await user.click(screen.getByRole('button', { name: '运行回测' }))
 
     expect(await screen.findByText(/行情请求失败/)).toBeTruthy()
   })
 
-  it.each(['网格步长', '结束日期'])('改动%s后保留旧回测并禁止保存，重新回测后可保存新参数和结束日', async field => {
+  it.each(['每格相差多少元', '结束日期'])('改动%s后保留旧回测并禁止保存，重新回测后可保存新参数和结束日', async field => {
     setupBacktest()
     runBacktest()
     await screen.findByText('回测结果')
     expect(saveButton().disabled).toBe(false)
     fireEvent.change(screen.getByLabelText(new RegExp(field)), {
-      target: { value: field === '网格步长' ? '0.35' : '2026-09-06' },
+      target: { value: field === '每格相差多少元' ? '0.35' : '2026-09-06' },
     })
     expect(screen.getByText(staleText)).toBeTruthy()
     expect(screen.getByText('回测结果')).toBeTruthy()
@@ -129,7 +129,7 @@ describe('grid trading calculator entry', () => {
     fireEvent.click(saveButton())
     expect(mocks.saveRecord).not.toHaveBeenCalled()
 
-    fireEvent.change(screen.getByLabelText('网格步长'), { target: { value: '0.35' } })
+    fireEvent.change(screen.getByLabelText('每格相差多少元'), { target: { value: '0.35' } })
     fireEvent.change(screen.getByLabelText(/结束日期/), { target: { value: '2026-09-06' } })
     runBacktest()
     await waitFor(() => expect(saveButton().disabled).toBe(false))
@@ -148,7 +148,7 @@ describe('grid trading calculator entry', () => {
     const next = deferredHistory()
     mocks.getCandles.mockReturnValueOnce(old.promise).mockReturnValueOnce(next.promise)
     runBacktest()
-    fireEvent.change(screen.getByLabelText('网格步长'), { target: { value: '0.35' } })
+    fireEvent.change(screen.getByLabelText('每格相差多少元'), { target: { value: '0.35' } })
     runBacktest()
     await act(async () => {
       if (outcome === '成功') old.resolve(history)
@@ -168,7 +168,7 @@ describe('grid trading calculator entry', () => {
     mocks.fetchQuotes.mockReturnValueOnce(new Promise((ok, fail) => { resolve = ok; reject = fail }))
     await act(async () => { runBacktest() })
     expect(mocks.fetchQuotes).toHaveBeenCalledTimes(1)
-    fireEvent.change(screen.getByLabelText('网格步长'), { target: { value: '0.35' } })
+    fireEvent.change(screen.getByLabelText('每格相差多少元'), { target: { value: '0.35' } })
     const next = deferredHistory()
     mocks.getCandles.mockReturnValueOnce(next.promise)
     runBacktest()
@@ -194,7 +194,7 @@ describe('grid trading calculator entry', () => {
     fireEvent.submit(submit.form!)
     expect(mocks.getCandles).toHaveBeenCalledTimes(2)
     await act(async () => suggestion.resolve(history))
-    expect(screen.getByLabelText<HTMLInputElement>('网格步长').value).toBe('0.105')
+    expect(screen.getByLabelText<HTMLInputElement>('每格相差多少元').value).toBe('0.105')
     expect(screen.getByText(staleText)).toBeTruthy()
     expect(saveButton().disabled).toBe(true)
     expect(submit.disabled).toBe(false)
@@ -208,13 +208,13 @@ describe('grid trading calculator entry', () => {
     const backtest = deferredHistory()
     mocks.getCandles.mockReturnValueOnce(suggestion.promise).mockReturnValueOnce(backtest.promise)
     fireEvent.click(screen.getByRole('button', { name: '填入建议参数' }))
-    fireEvent.change(screen.getByLabelText('网格步长'), { target: { value: '0.35' } })
+    fireEvent.change(screen.getByLabelText('每格相差多少元'), { target: { value: '0.35' } })
     runBacktest()
     await act(async () => {
       if (outcome === '成功') suggestion.resolve(history)
       else suggestion.reject(new Error('旧建议失败'))
     })
-    expect(screen.getByLabelText<HTMLInputElement>('网格步长').value).toBe('0.35')
+    expect(screen.getByLabelText<HTMLInputElement>('每格相差多少元').value).toBe('0.35')
     expect(screen.queryByText(/已按 .* 填入|旧建议失败/)).toBeNull()
     expect(screen.getByRole<HTMLButtonElement>('button', { name: /正在获取行情并回测/ }).disabled).toBe(true)
     await act(async () => backtest.resolve(history))
@@ -227,17 +227,17 @@ describe('grid trading calculator entry', () => {
     const next = deferredHistory()
     mocks.getCandles.mockReturnValueOnce(old.promise).mockReturnValueOnce(next.promise)
     fireEvent.click(screen.getByRole('button', { name: '填入建议参数' }))
-    fireEvent.change(screen.getByLabelText('网格步长'), { target: { value: '0.35' } })
+    fireEvent.change(screen.getByLabelText('每格相差多少元'), { target: { value: '0.35' } })
     fireEvent.click(screen.getByRole('button', { name: '填入建议参数' }))
     await act(async () => {
       if (outcome === '成功') old.resolve(history)
       else old.reject(new Error('旧建议失败'))
     })
-    expect(screen.getByLabelText<HTMLInputElement>('网格步长').value).toBe('0.35')
+    expect(screen.getByLabelText<HTMLInputElement>('每格相差多少元').value).toBe('0.35')
     expect(screen.queryByText(/已按 .* 填入|旧建议失败/)).toBeNull()
     expect(screen.getByRole<HTMLButtonElement>('button', { name: '正在取价…' }).disabled).toBe(true)
     await act(async () => next.resolve(history))
-    expect(screen.getByLabelText<HTMLInputElement>('网格步长').value).toBe('0.105')
+    expect(screen.getByLabelText<HTMLInputElement>('每格相差多少元').value).toBe('0.105')
   })
 
   it('从候选池带过来的 ?code=&name= 预填代码和名称，非法代码忽略', () => {
@@ -265,7 +265,7 @@ describe('grid trading calculator entry', () => {
     expect(mocks.getCandles).toHaveBeenCalledWith('510300', '2025-09-30')
     expect((screen.getByLabelText('建仓日期') as HTMLInputElement).value).toBe('2025-10-09')
     expect((screen.getByLabelText('建仓价格') as HTMLInputElement).value).toBe('3.4')
-    expect((screen.getByLabelText('网格步长') as HTMLInputElement).value).toBe('0.102')
+    expect((screen.getByLabelText('每格相差多少元') as HTMLInputElement).value).toBe('0.102')
     expect((screen.getByLabelText('建仓金额') as HTMLInputElement).value).toBe('10000')
     expect((screen.getByLabelText('每格金额') as HTMLInputElement).value).toBe('3000')
     expect((screen.getByLabelText('标的名称') as HTMLInputElement).value).toBe('沪深300ETF')
@@ -283,7 +283,9 @@ describe('grid trading calculator entry', () => {
 describe('网格交易开头一句', () => {
   it('说明这页干什么、不能照着买；费用假设默认收起', () => {
     render(<MemoryRouter><GridCalculator /></MemoryRouter>)
-    expect(screen.getByTestId('grid-plain').textContent).toContain('不能照着买')
+    expect(screen.getByTestId('grid-plain').textContent).toContain('网格就是跌一格买一点，涨一格卖一点。这里只用过去的价格试算。想试算，先填 6 位证券代码。平时不用操作。')
+    expect(screen.getByLabelText('买价比这一格高多少元')).toBeTruthy()
+    expect(screen.getByLabelText('卖价比这一格低多少元')).toBeTruthy()
     const fee = screen.getByText('试算时扣了哪些手续费和税').closest('details')!
     expect(fee.open).toBe(false)
     expect(fee.textContent).toContain('回测费用假设')

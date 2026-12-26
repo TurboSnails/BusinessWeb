@@ -47,7 +47,7 @@
   display: inline-block;
   padding: 0 8px;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: .75rem;
   font-weight: 600;
   line-height: 1.7;
   white-space: nowrap;
@@ -94,7 +94,7 @@
 }
 .mon-facts > div { min-width: 0; }
 .mon-facts__wide { grid-column: 1 / -1; }
-.mon-facts dt { margin: 0 0 1px; font-size: 0.72rem; color: var(--text-tertiary, var(--text-secondary)); }
+.mon-facts dt { margin: 0 0 1px; font-size: .75rem; color: var(--text-tertiary, var(--text-secondary)); }
 .mon-facts dd { margin: 0; color: var(--text-primary); line-height: 1.5; overflow-wrap: anywhere; }
 
 /* 离门槛多远 */
@@ -128,14 +128,14 @@
 .mon-quotes { margin: 0 0 6px; padding-left: 1.1em; }
 .mon-quotes li + li { margin-top: 4px; }
 .mon-quotes q { color: var(--text-primary); quotes: '「' '」'; }
-.mon-quotes__src { display: block; font-size: 0.72rem; color: var(--text-tertiary, var(--text-secondary)); }
+.mon-quotes__src { display: block; font-size: .75rem; color: var(--text-tertiary, var(--text-secondary)); }
 .mon-rules__none, .mon-rules__expected, .mon-rules__remark { margin: 0 0 4px; color: var(--text-secondary); }
 .mon-unwritten {
   display: inline-block;
   padding: 0 6px;
   border: 1px dashed var(--cs-line, #ccc);
   border-radius: 4px;
-  font-size: 0.74rem;
+  font-size: .75rem;
   color: var(--text-secondary);
 }
 
@@ -154,7 +154,7 @@
   padding: 0 8px;
   border: 1px solid transparent;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: .75rem;
   font-weight: 600;
   line-height: 1.7;
   white-space: nowrap;
@@ -191,7 +191,7 @@
   margin-right: 6px;
   padding: 0 8px;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: .75rem;
   font-weight: 600;
   line-height: 1.7;
   white-space: nowrap;

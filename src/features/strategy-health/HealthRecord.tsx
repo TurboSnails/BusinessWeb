@@ -59,6 +59,10 @@ function Readings({row}:{row:Health}) {
   </>
 }
 
+/** 按页面上写出来的两个数相减，免得读者自己减出来差 0.01 */
+const shownGap = (m:NonNullable<Health['metrics']>) =>
+  (Math.round(m.strategy*1e4)-Math.round(m.benchmark*1e4))/1e4 || Math.sign(m.excess)*(Math.abs(m.excess)<1e-12?0:1e-5)
+
 /** 「多赚 1.74」「少赚 0.52」「一样」 */
 function gapText(v:number) {
   if (Math.abs(v)<1e-12) return '一样'
@@ -82,7 +86,7 @@ export function HealthRecord({row,open,toggle}:{row:Health;open:boolean;toggle:(
       <div className="sh-stats">
         <div>它<b>{percent(m.strategy)}</b></div>
         <div>{plain.versus}<b>{percent(m.benchmark)}</b></div>
-        <div>比对照<b>{gapText(m.excess)}</b></div>
+        <div>比对照<b>{gapText(shownGap(m))}</b></div>
       </div>
       <small>{problem?'旧记录，只能回看 · ':''}{m.trail[0].date} 至 {m.trail.at(-1)?.date}{m.drawdown.days>0?' · 离自己最高点 '+percent(m.drawdown.current)+'，'+span(m.drawdown.days)+'没涨回':' · 正在自己的最高点'}</small>
     </> : !row.issue && <p className="sh-wait-why">{path?.error || e.accumulated}</p>}

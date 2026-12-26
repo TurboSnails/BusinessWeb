@@ -12,16 +12,19 @@ afterEach(() => { cleanup(); vi.unstubAllGlobals() })
 
 describe('择时实验页', () => {
   it('固定提示 + 当前结论大字 + 三个数字', async () => {
-    okFetch()
+    const data = fixture()
+    data.latest.summary.missing = 2
+    data.latest.complete = false
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => data })))
     renderPage()
     expect(screen.getByText('观察中，未验证，不是买卖指令')).toBeTruthy()
-    expect(await screen.findByRole('heading', { name: '现在：偏防守，规则不开新仓' })).toBeTruthy()
-    const summary = screen.getByRole('region', { name: '现在：偏防守，规则不开新仓' })
-    expect(summary.textContent).toContain('规则持有中1 只')
-    expect(summary.textContent).toContain('空仓2 只（共 3 只）')
+    expect(await screen.findByRole('heading', { name: '这页记录规则怎样模拟买卖。' })).toBeTruthy()
+    const summary = screen.getByRole('region', { name: '模拟买卖记录' })
+    expect(summary.textContent).toContain('共 5 只，已查到 3 只。')
+    expect(summary.textContent).toContain('模拟持有 1 只，未持有 2 只。另有 2 只缺数据。')
     expect(summary.textContent).toContain('近 7 天有变化1 只')
-    expect(summary.textContent).toContain('你不用做任何事')
-    expect(summary.textContent).toContain('截至 11月13日')
+    expect(summary.textContent).toContain('你不用操作')
+    expect(summary.textContent).toContain('11 月 13 日收盘后，规则暂不新增买入。')
     expect(document.body.textContent).not.toMatch(/建议买入|建议卖出|立即买|立即卖/)
   })
 
@@ -59,7 +62,7 @@ describe('择时实验页', () => {
   it('分成「当前观察」与「历史验证」两段，目录沿用并按两段标注', async () => {
     okFetch()
     renderPage()
-    await screen.findByRole('heading', { name: '现在：偏防守，规则不开新仓' })
+    await screen.findByRole('heading', { name: '这页记录规则怎样模拟买卖。' })
     const groups = screen.getAllByRole('group').filter(g => g.classList.contains('et-part'))
     expect(groups.map(g => g.getAttribute('aria-labelledby'))).toEqual(['et-part-now', 'et-part-hist'])
     const [cur, hist] = groups
@@ -80,9 +83,10 @@ describe('择时实验页', () => {
   it('收起的每一块用一句话说结果', async () => {
     okFetch()
     renderPage()
-    await screen.findByRole('heading', { name: '现在：偏防守，规则不开新仓' })
+    await screen.findByRole('heading', { name: '这页记录规则怎样模拟买卖。' })
     const plain = (id: string) => document.querySelector(`#${id} > details.pf-fold .pf-plain`)?.textContent
-    expect(plain('et-shadow')).toBe('共 3 只：1 只持有、2 只空仓，近 7 天有 1 只变了。')
+    expect(screen.getByRole('region', { name: '模拟买卖记录' }).textContent).toContain('数据已齐。')
+    expect(plain('et-shadow')).toBe('已查到 3 只。模拟持有 1 只，未持有 2 只。近 7 天有 1 只变了。')
     expect(plain('et-long')).toMatch(/两项都做到的只有 \d+ \/ \d+ 个指数/)
     expect(document.querySelector<HTMLDetailsElement>('#et-shadow > details')!.open).toBe(false)
   })
@@ -90,8 +94,8 @@ describe('择时实验页', () => {
   it('点目录直接打开对应的收起块', async () => {
     okFetch()
     renderPage()
-    await screen.findByRole('heading', { name: '现在：偏防守，规则不开新仓' })
-    for (const label of ['当前名单', '并行观察 Y1', '长历史检验', '样本外检验', '相关']) {
+    await screen.findByRole('heading', { name: '这页记录规则怎样模拟买卖。' })
+    for (const label of ['当前名单', '朋友的规则', '长历史检验', '样本外检验', '相关']) {
       const link = within(screen.getByRole('navigation', { name: '本页目录' })).getByRole('link', { name: label })
       fireEvent.click(link)
       expect(document.querySelector<HTMLDetailsElement>(`${link.getAttribute('href')} > details`)!.open).toBe(true)
@@ -102,15 +106,15 @@ describe('择时实验页', () => {
     vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => ({ ...fixture(), latest: null }) })))
     renderPage()
     expect(await screen.findByText('还没有影子运行记录。')).toBeTruthy()
-    expect(screen.queryByText(/现在：偏/)).toBeNull()
+    expect(screen.queryByRole('region', { name: '模拟买卖记录' })).toBeNull()
   })
 
   it('读取中与读取失败都不先闪结论', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 404, json: async () => ({}) })))
     renderPage()
-    expect(screen.queryByText(/现在：偏/)).toBeNull()
+    expect(screen.queryByRole('region', { name: '模拟买卖记录' })).toBeNull()
     expect(await screen.findByText('实验数据暂时无法加载')).toBeTruthy()
-    expect(screen.queryByText(/现在：偏/)).toBeNull()
+    expect(screen.queryByRole('region', { name: '模拟买卖记录' })).toBeNull()
   })
 
   it('记录过期超过 9 天时提示', async () => {
@@ -124,7 +128,7 @@ describe('并行观察：朋友规则 Y1', () => {
   it('没有 y1Parallel 时只显示说明与回测摘要，不报错', async () => {
     okFetch()
     renderPage()
-    const sec = await screen.findByRole('region', { name: '并行观察：朋友的创业板择时规则（Y1）' })
+    const sec = await screen.findByRole('region', { name: '并行观察：朋友的创业板择时规则' })
     expect(sec.textContent).toContain('第一份数据会在下一次影子运行后出现')
     expect(sec.textContent).toContain('只记录、不作买卖依据')
     expect(sec.textContent).toContain('7.6%、最大回撤 −11.5%')
@@ -134,16 +138,16 @@ describe('并行观察：朋友规则 Y1', () => {
   it('有记录时显示 Y1 择时、持有只数对比与和本站不同的新信号', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => ({ ...fixture(), y1Parallel: y1Fixture() }) })))
     renderPage()
-    const sec = await screen.findByRole('region', { name: '并行观察：朋友的创业板择时规则（Y1）' })
+    const sec = await screen.findByRole('region', { name: '并行观察：朋友的创业板择时规则' })
     expect(within(sec).getByText('偏进攻')).toBeTruthy()
     expect(within(sec).getByText('13 / 76 只')).toBeTruthy()
     expect(sec.textContent).toContain('本站规则 17 只，两边都持有 9 只')
-    const differ = within(sec).getByRole('region', { name: 'Y1 与本站不同的新信号' })
+    const differ = within(sec).getByRole('region', { name: '朋友规则与本站不同的新信号' })
     expect(within(differ).getByText('创业板ETF')).toBeTruthy()
     expect(within(differ).getByText(/站上10日线 · 买入，下一交易日开盘/)).toBeTruthy()
     expect(within(differ).getByText(/熊市破10日线 · 卖出，当日收盘/)).toBeTruthy()
     expect(differ.textContent).toContain('另有 1 只两边同日同向：芯片ETF')
-    const lOnly = within(sec).getByRole('region', { name: '本站有、Y1 没有的新信号' })
+    const lOnly = within(sec).getByRole('region', { name: '本站有、朋友规则没有的新信号' })
     expect(within(lOnly).getByText('芯片ETF华夏')).toBeTruthy()
     expect(document.body.textContent).not.toMatch(/建议买入|建议卖出|立即买|立即卖/)
   })

@@ -111,8 +111,8 @@ describe('同花顺页的大白话结论', () => {
     expect(card.textContent).toContain('短线情绪偏热')
     expect(card.textContent).toContain('不用跟着买卖。这是短线情绪，只当参考。')
     expect(card.textContent).toContain('3000 家涨、2000 家跌')
-    expect(card.textContent).toContain('1.50 万亿，比上一天多 500 亿')
-    expect(screen.getByText('情绪分 72（满分 100），偏热，比前一段时间高。')).toBeTruthy()
+    expect(card.textContent).toContain('沪深两市共成交1.50 万亿元。比前一交易日多 500 亿元。')
+    expect(screen.getByText('情绪分 72（满分 100），偏热，比前一段时间高。这是本页自己的算法，和市场情绪页不是一个分。')).toBeTruthy()
     expect(document.querySelectorAll('details.pf-fold[open]')).toHaveLength(0)
   })
 

@@ -14,7 +14,7 @@ describe('今天几星的大白话', () => {
     } as unknown as JixingStarData
     const p = starPlain(data)
     expect(p.title).toBe('A 股现在 4.3 星：偏便宜')
-    expect(p.rows.map(r => r.word)).toEqual(['便宜了一点', '3.9 星，不贵', '医药、工业', '能源'])
+    expect(p.rows.map(r => r.word)).toEqual(['3.9 星，不贵', '便宜了一点', '医药、工业', '能源'])
     expect(starPlain({ star: 1.8, change: -0.2 } as unknown as JixingStarData)).toMatchObject({ title: 'A 股现在 1.8 星：很贵', rows: [{ word: '贵了一点' }] })
   })
 

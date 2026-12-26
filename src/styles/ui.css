@@ -1088,3 +1088,18 @@
 .hand-sign {
   white-space: nowrap;
 }
+
+/* 手机上单独成行的小链接：看着不变，能点的范围上下各多 10px */
+@media (pointer: coarse) {
+  .mt-co__link, .mt-reminder, .up-grid, .cs-head__desk, .cs-diag__name, .opc-back, .human-life__back,
+  .personal-life__back, .life-route__plan, .fn-event__theme, .fq-research-badge, .etf-name-link {
+    position: relative;
+  }
+
+  .mt-co__link::after, .mt-reminder::after, .up-grid::after, .cs-head__desk::after, .cs-diag__name::after, .opc-back::after, .human-life__back::after,
+  .personal-life__back::after, .life-route__plan::after, .fn-event__theme::after, .fq-research-badge::after, .etf-name-link::after {
+    content: '';
+    position: absolute;
+    inset: -10px 0;
+  }
+}

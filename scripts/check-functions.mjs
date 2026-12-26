@@ -10,6 +10,8 @@ try {
   assert.equal(compiled.status, 0, compiled.stdout + compiled.stderr)
   const pkg = JSON.parse(await readFile('package.json', 'utf8'))
   await writeFile(join(directory, 'package.json'), JSON.stringify({ type: pkg.type ?? 'commonjs' }))
+  await mkdir(join(directory, 'src/data'), { recursive: true })
+  await copyFile('src/data/csi-members.json', join(directory, 'src/data/csi-members.json'))
   await mkdir(join(directory, 'server/knowledge'), { recursive: true })
   // 函数引用的共享纯 JS 模块（server/market.mjs → proportional-adjust、候选池身份 → security-id）：tsc 只读 .d.mts，不输出 .mjs
   await mkdir(join(directory, 'scripts/lib'), { recursive: true })

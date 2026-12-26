@@ -199,7 +199,8 @@
    "noteDate": "2026-12-06",
    "sources": [
     "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['002920']"
-   ]
+   ],
+   "superseded": "2026-12-26"
   },
   "cn:003021": {
    "market": "cn",
@@ -241,7 +242,8 @@
    "noteDate": "2026-12-06",
    "sources": [
     "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['300124']"
-   ]
+   ],
+   "superseded": "2026-12-26"
   },
   "cn:300580": {
    "market": "cn",
@@ -302,7 +304,8 @@
    "noteDate": "2026-12-06",
    "sources": [
     "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['600276 / 1276.HK']"
-   ]
+   ],
+   "superseded": "2026-12-26"
   },
   "cn:600584": {
    "market": "cn",

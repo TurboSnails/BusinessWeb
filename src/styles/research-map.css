@@ -7,7 +7,7 @@
   flex: 0 0 auto;
   padding: 0 7px;
   border-radius: 999px;
-  font-size: 0.7rem;
+  font-size: .75rem;
   font-weight: 600;
   line-height: 1.7;
   white-space: nowrap;
@@ -36,7 +36,7 @@
 .rm-row__name { font-size: 0.92rem; font-weight: 650; line-height: 1.4; }
 .rm-row__hint { font-size: 0.76rem; line-height: 1.5; color: var(--text-secondary); }
 .rm-cell { min-width: 0; }
-.rm-cell__market { display: none; font-size: 0.74rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 2px; }
+.rm-cell__market { display: none; font-size: .75rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 2px; }
 .rm-cell__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 0.8rem; line-height: 1.5; }
 .rm-cell__list li { display: flex; gap: 6px; align-items: flex-start; }
 

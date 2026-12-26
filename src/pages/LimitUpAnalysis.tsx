@@ -1,10 +1,11 @@
+import { hold } from '../utils/hold'
 import React, { useState, useEffect, useRef } from 'react'
 import { PageTabs, PageTitle } from '../components/ui/PageTabs'
 import { useUrlTab } from '../hooks/useUrlTab'
 import PlainCard from '../components/PlainCard'
 import LimitUpLadder from '../features/limit-up/LimitUpLadder'
 import { limitUpPlain } from '../features/limit-up/plain'
-import { buildLadder } from '../features/limit-up/ladder'
+import { buildLadder, streakLabel } from '../features/limit-up/ladder'
 import {
   
   Calendar,
@@ -128,7 +129,8 @@ export default function LimitUpAnalysis(): JSX.Element {
         </button>
       </div>
 
-      {tiers.length > 0 && <PlainCard testId="limitup-plain" {...limitUpPlain(tiers, filteredConcepts, result?.dataDate ?? null)} action="不用跟着买卖。这是短线情绪，只当参考。" />}
+      {!tiers.length && loading && !result && <div className="plain-card hold-height" style={hold(436, 244)}>正在数每个板块涨停了几只…</div>}
+      {tiers.length > 0 && <PlainCard testId="limitup-plain" {...limitUpPlain(tiers, filteredConcepts, result?.dataDate ?? null)} action="这里只回看当天行情。今天不用跟着买。追涨停没有检验过能赚钱。" />}
 
       <div role="status" className="ui-callout ui-callout--muted limitup-status">
         <div className="ui-callout__body">
@@ -203,7 +205,7 @@ export default function LimitUpAnalysis(): JSX.Element {
                         </button>
                       </th>
                     ))}
-                    <th scope="col" className="limitup-center">连板</th>
+                    <th scope="col" className="limitup-center">涨停次数</th>
                     <th scope="col" className="limitup-center">详情</th>
                   </tr>
                 </thead>
@@ -222,7 +224,7 @@ export default function LimitUpAnalysis(): JSX.Element {
                           <td className="limitup-center limitup-muted limitup-nowrap">{stock.limitUpTime}</td>
                           <td className="num limitup-muted">{stock.marketCap.toFixed(2)}亿</td>
                           <td className="limitup-center">
-                            {stock.consecutiveDays > 0 && <span className="ui-badge ui-badge--up">{stock.consecutiveDays}天{stock.consecutiveDays}板</span>}
+                            {stock.boards > 0 && <span className="ui-badge ui-badge--up">{streakLabel(stock)}</span>}
                           </td>
                           <td className="limitup-center">
                             {stock.description && (

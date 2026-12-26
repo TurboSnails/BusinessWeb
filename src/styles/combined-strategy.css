@@ -464,7 +464,7 @@
   padding: 2px 7px;
   border-radius: 4px;
   background: color-mix(in srgb, var(--accent, var(--tone-good)) 14%, transparent);
-  font-size: 0.72rem;
+  font-size: .75rem;
   font-weight: 650;
 }
 .cs-badge--adopt {
@@ -630,7 +630,7 @@
   font-weight: 650;
 }
 .cs-execution {
-  display:grid; grid-template-columns:minmax(0, .86fr) minmax(0,1.25fr);
+  display:grid; grid-template-columns:minmax(0,1fr);
   gap:clamp(16px,2.1vw,30px); align-items:start;
 }
 .cs-actions { display:grid; gap:10px; align-content:center; align-self:stretch; font-size:.94rem; line-height:1.65; }
@@ -974,7 +974,7 @@
 .cs-research-fold > summary { justify-content:space-between; }
 .cs-research-fold[open] > summary { margin-bottom:10px; }
 @media(max-width:767px) {
-  .cs-execution,.cs-now .cs-now__plan { grid-template-columns:minmax(0,1fr); }
+  .cs-now .cs-now__plan { grid-template-columns:minmax(0,1fr); }
   .cs-page .cs-cap { padding:13px; }
   .cs-now__folds { display:block; }
   .cs-now__more > summary::after { margin-left:auto; }

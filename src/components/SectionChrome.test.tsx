@@ -35,6 +35,13 @@ describe('SectionChrome 面包屑', () => {
     expect(within(crumb()).getByText('估值工作台').getAttribute('aria-current')).toBe('page')
   })
 
+  it.each(['/lab/etf-macd-good', '/lab/etf-hs300-timing', '/lab/etf-watch-pool'])('%s 的上一级返回已舍弃名单', path => {
+    renderAt(path)
+    expect(texts().slice(1, 3)).toEqual(['方法与档案', '已舍弃'])
+    expect(within(crumb()).getByRole('link', { name: '已舍弃' }).getAttribute('href')).toBe('/invest?section=library#invest-archived')
+    expect(screen.getByRole('note').textContent).toContain('已停止更新')
+  })
+
   it('没有标题横幅：不输出 h1 和插画属性', () => {
     const { container } = renderAt('/watch')
     expect(container.querySelectorAll('h1')).toHaveLength(0)

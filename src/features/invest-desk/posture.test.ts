@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
 import { makeDailyFixture } from '../macro-posture/composite/daily.fixture'
-import { parsePosture, postureSnapshot } from './posture'
+import { parsePosture } from './posture'
+import { postureSnapshot } from './postureSnapshot'
 
 const day = '2026-03-13'
 const now = new Date(day+'T23:00:00Z')

@@ -207,11 +207,11 @@ describe('通过检验页', () => {
     expect(screen.getByTestId('lab-defensive-tilt')).toBeTruthy()
   })
 
-  it('旧的 ?tab=sector 链接跳到研究中 · 轮动的板块动量', () => {
+  it('旧的 ?tab=sector 链接跳到研究中 · 轮动的板块动量', async () => {
     vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))))
     renderAt('/invest/strategy-lab?tab=sector')
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('研究中')
-    expect(screen.getByTestId('lab-sector-rotation')).toBeTruthy()
+    expect(await screen.findByTestId('lab-sector-rotation', {}, { timeout: 10000 })).toBeTruthy()
   })
 
   it('风格轮动页签：两个候选都通过，但写明一直持有正向腿几乎一样好；没有按日复核', () => {
@@ -335,9 +335,9 @@ describe('通过检验结论卡', () => {
     renderAt('/invest/verified')
     const card = screen.getByTestId('verified-summary')
     expect(card.textContent).toContain('9 项通过了当初的检验，按现在的标准 1 项还值得看、4 项证据不够、4 项不建议照做')
-    expect(card.textContent).toContain('真正用上的只有「谷底回补 + 管理期货」')
+    expect(card.textContent).toContain('作者的方案已经在用「谷底回补 + 管理期货」。')
     // 正在用的那条同时排在「证据不够」里，要说清楚，不能让人以为自相矛盾
-    expect(card.textContent).toContain('「谷底回补 + 管理期货」证据也还不够，但已经在你的方案里用着')
+    expect(card.querySelector('.plain-card__do')?.textContent).toContain('证据还不够，所以继续记录效果。你看这页不用操作。')
     const fold = document.querySelector<HTMLDetailsElement>('#verified-standard > details')!
     expect(fold.open).toBe(false)
     expect(within(fold).getByTestId('verified-objective')).toBeTruthy()

@@ -2,6 +2,8 @@
 // kind：search / quote / bars / news / analysts / offexchange / insider / short / earnings / options（后四种仅美股）。
 // 契约见 src/features/stock-lookup/types.ts。纯函数尽量导出，供 node --test 不联网测。
 
+import { isHkHalfDay, isTradingDay, localParts } from '../scripts/lib/trading-calendar.mjs'
+
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; BusinessWeb/1.0)' }
 const YAHOO_UA = { 'User-Agent': 'Mozilla/5.0' }
 const TIMEFRAMES = new Set(['1m', '5m', '15m', '30m', '1h', '4h', '1d', '1w', '1mo'])
@@ -532,8 +534,24 @@ export function computeHasMore(tf, oldestT, firstTradeDate) {
 
 // ─── 腾讯解析 ────────────────────────────────────────────────
 
+/** 交易时段（当地分钟）；港股半日市只有上午 */
+function sessionWindows(market, day) {
+  if (market === 'cn') return [[570, 690], [780, 900]]
+  return isHkHalfDay(day) ? [[570, 720]] : [[570, 720], [780, 960]]
+}
+
+/** 只有「今天开市、现在在交易时段内、最后成交也是今天的时段内」才算盘中 */
+function cnHkSession(market, time, now) {
+  const { date, time: clock } = localParts(now, market === 'hk' ? 'Asia/Hong_Kong' : 'Asia/Shanghai')
+  if (time.slice(0, 10) !== date || !isTradingDay(market, date)) return 'closed'
+  const minutes = hhmm => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5))
+  const windows = sessionWindows(market, date)
+  const inWindow = m => windows.some(([from, to]) => m >= from && m < to)
+  return inWindow(minutes(clock)) && inWindow(minutes(time.slice(11, 16))) ? 'regular' : 'closed'
+}
+
 /** qt.gtimg.cn GBK 文本 → Quote */
-export function parseTencentQuote(rawText, symbol) {
+export function parseTencentQuote(rawText, symbol, now = new Date()) {
   const text = String(rawText || '')
   const key = `v_${symbol}=`
   const idx = text.indexOf(key)
@@ -566,12 +584,7 @@ export function parseTencentQuote(rawText, symbol) {
   } else {
     time = new Date().toISOString()
   }
-  // 粗判 session：按本地钟点
-  const hm = Number((time.match(/T(\d{2}):(\d{2})/) || [])[1]) * 60 + Number((time.match(/T(\d{2}):(\d{2})/) || [])[2] || 0)
-  let session = 'closed'
-  if (market === 'cn') {
-    if ((hm >= 9 * 60 + 30 && hm < 11 * 60 + 30) || (hm >= 13 * 60 && hm < 15 * 60)) session = 'regular'
-  } else if ((hm >= 9 * 60 + 30 && hm < 12 * 60) || (hm >= 13 * 60 && hm < 16 * 60)) session = 'regular'
+  const session = cnHkSession(market, time, now)
   if (![price, prevClose].every(Number.isFinite)) return null
   return {
     symbol, name, market, currency,
@@ -798,6 +811,38 @@ async function fetchAtsWeeks(symbol) {
 
 // ─── handlers ────────────────────────────────────────────────
 
+const SMARTBOX_MARKETS = { sh: 'cn', sz: 'cn', hk: 'hk', us: 'us' }
+
+/** 腾讯 smartbox 文本 v_hint="市场~代码~名称(\u 转义)~拼音~类型^…" → SymbolHit[]；只留股票和基金，权证、指数不要 */
+export function parseTencentSmartbox(rawText) {
+  const body = String(rawText || '').match(/v_hint="([^"]*)"/)?.[1]
+  if (!body) return []
+  const out = []
+  for (const row of body.split('^')) {
+    const [prefix, code, rawName, , type] = row.split('~')
+    const market = SMARTBOX_MARKETS[prefix]
+    if (!market || !code || !rawName || !/^(GP|ETF|LOF)/.test(type || '')) continue
+    // 美股代码带交易所后缀：aapl.oq、brk.b.n
+    const symbol = normalizeSymbol(market === 'us' ? code.replace(/\.[a-z]+$/i, '') : `${prefix}${code}`)
+    if (!symbol || marketOf(symbol) !== market) continue
+    let name
+    try { name = JSON.parse(`"${rawName}"`) } catch { continue }
+    // 外行用不到：带倍数、做空、期权收益的基金，和港股人民币柜台（8 开头、名称带 r）
+    if (/做多|做空|期权收益/.test(name) || (/^hk8\d{4}$/.test(symbol) && /r$/i.test(name))) continue
+    out.push({ symbol, name, market })
+  }
+  return out.slice(0, 12)
+}
+
+/** 雅虎搜索不收中文（回 400 Invalid Search Query），中文走腾讯；取不到就给空列表，页面还有站内公司库 */
+async function searchChinese(q) {
+  try {
+    const r = await fetchText(`https://smartbox.gtimg.cn/s3/?${new URLSearchParams({ v: '2', t: 'all', q })}`, { headers: UA }, 6_000)
+    if (r.ok) return { status: 200, body: parseTencentSmartbox(r.text), cache: 300 }
+  } catch { /* 走下面的空列表 */ }
+  return { status: 200, body: [], cache: 0 }
+}
+
 async function handleSearch(q) {
   if (typeof q !== 'string' || !q.trim() || q.length > 48) {
     return { status: 400, body: lookupError('bad-request', '搜索词无效'), cache: 0 }
@@ -807,6 +852,7 @@ async function handleSearch(q) {
   if (/^(\d{1,6}|(sh|sz)\d{0,6}|hk\d{0,5})$/i.test(q.trim()) && local.length) {
     return { status: 200, body: local, cache: 60 }
   }
+  if (/[^\x00-\x7F]/.test(q)) return searchChinese(q.trim())
   if (isYahooRateLimited()) return yahooCooldownResponse()
   const url = `https://query1.finance.yahoo.com/v1/finance/search?${new URLSearchParams({ q: q.trim(), quotesCount: '12', newsCount: '0' })}`
   const r = await fetchJson(url, { headers: YAHOO_UA })
@@ -816,6 +862,21 @@ async function handleSearch(q) {
   const seen = new Set(hits.map(h => h.symbol))
   for (const h of local) if (!seen.has(h.symbol)) hits.unshift(h)
   return { status: 200, body: hits, cache: 60 }
+}
+
+/** 腾讯实时报价原文（GBK）；取不到返回 null */
+async function fetchTencentQuoteText(symbol) {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), 8_000)
+  try {
+    const upstream = await fetch(`https://qt.gtimg.cn/q=${tencentSymbolOf(symbol)}`, { signal: controller.signal })
+    if (!upstream.ok) return null
+    return new TextDecoder('gb18030').decode(await upstream.arrayBuffer())
+  } catch {
+    return null
+  } finally {
+    clearTimeout(timer)
+  }
 }
 
 async function handleQuote(symbolRaw) {
@@ -836,19 +897,8 @@ async function handleQuote(symbolRaw) {
     if (!Number.isFinite(quote.price)) return { status: 404, body: lookupError('not-found'), cache: 30 }
     return { status: 200, body: quote, cache: 30 }
   }
-  const tsym = tencentSymbolOf(symbol)
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), 8_000)
-  let text = ''
-  try {
-    const upstream = await fetch(`https://qt.gtimg.cn/q=${tsym}`, { signal: controller.signal })
-    if (!upstream.ok) return { status: 502, body: lookupError('upstream'), cache: 0 }
-    text = new TextDecoder('gb18030').decode(await upstream.arrayBuffer())
-  } catch {
-    return { status: 502, body: lookupError('upstream'), cache: 0 }
-  } finally {
-    clearTimeout(timer)
-  }
+  const text = await fetchTencentQuoteText(symbol)
+  if (text == null) return { status: 502, body: lookupError('upstream'), cache: 0 }
   const quote = parseTencentQuote(text, symbol)
   if (!quote) return { status: 404, body: lookupError('not-found'), cache: 30 }
   return { status: 200, body: quote, cache: 15 }
@@ -956,6 +1006,14 @@ async function handleBars(symbolRaw, tf, beforeRaw) {
   return marketOf(symbol) === 'us' ? handleBarsUs(symbol, tf, before) : handleBarsCnHk(symbol, tf, before)
 }
 
+/** 行情名称 → 新闻搜索词：去掉「-W」「-SW」这类港股后缀、除权标记和名称里的空格（五 粮 液） */
+export function newsKeywordOf(name) {
+  return String(name || '')
+    .replace(/\s+/g, '')
+    .replace(/-(S|W|SW|B|R|WR|SWR|P)+$/i, '')
+    .replace(/^(XD|XR|DR)/, '')
+}
+
 async function handleNews(symbolRaw, start, end) {
   const symbol = normalizeSymbol(symbolRaw)
   if (!symbol) return { status: 400, body: lookupError('bad-request', '代码无效'), cache: 0 }
@@ -1003,8 +1061,9 @@ async function handleNews(symbolRaw, start, end) {
   }
 
   // 沪深港：东方财富搜索
-  const code = market === 'hk' ? symbol.slice(2).replace(/^0+/, '') : symbol.slice(2)
-  const keyword = market === 'hk' ? code : code
+  // 用公司名搜：用代码搜会混进大量无关内容（700、000001 这类数字到处都是）。名字取不到时用完整代码。
+  const quoteText = await fetchTencentQuoteText(symbol)
+  const keyword = (quoteText && newsKeywordOf(parseTencentQuote(quoteText, symbol)?.name)) || symbol.slice(2)
   try {
     const param = JSON.stringify({
       keyword, type: ['cmsArticleWebOld'], client: 'web', clientType: 'web', clientVersion: 'curr',

@@ -58,8 +58,8 @@ describe('组合再平衡回测页', () => {
     render(<PortfolioRebalanceLab />)
     expect(screen.queryByTestId('pr-card')).toBeNull()
     const card = await screen.findByTestId('pr-card')
-    expect(card.textContent).toContain('这是历史测试，照着做不保证赚钱')
-    expect(card.textContent).toContain('中途最多跌过')
+    expect(card.textContent).toContain('这页比较调仓和一直拿着。')
+    expect(card.textContent).toMatch(/这次方案从高点最多跌了 [\d.]+%。一直拿着最多跌了 [\d.]+%。/)
     expect(document.querySelector('#pr-compare > details')).toHaveProperty('open', false)
   })
 

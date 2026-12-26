@@ -161,7 +161,7 @@
   height: 22px;
   border-radius: 50%;
   background: var(--system-gray5, #E6DFD0);
-  font-size: 0.7rem;
+  font-size: .75rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--text-secondary);
@@ -173,7 +173,7 @@
 }
 
 .song-player__track-time {
-  font-size: 0.7rem;
+  font-size: .75rem;
   font-weight: 400;
   font-variant-numeric: tabular-nums;
   opacity: 0.75;
@@ -244,7 +244,7 @@
   display: block;
   margin-bottom: 1px;
   font-family: var(--font-sans);
-  font-size: 0.68rem;
+  font-size: .75rem;
   font-weight: 400;
   letter-spacing: 0.12em;
   color: var(--warm-ink);
@@ -333,7 +333,7 @@
 .song-player__time {
   display: flex;
   justify-content: space-between;
-  font-size: 0.72rem;
+  font-size: .75rem;
   font-variant-numeric: tabular-nums;
   color: var(--text-secondary);
 }

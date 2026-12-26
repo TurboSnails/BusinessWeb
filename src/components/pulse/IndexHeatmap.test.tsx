@@ -1,7 +1,8 @@
 import React from 'react'
+import userEvent from '@testing-library/user-event'
 import { cleanup, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import IndexHeatmap, { fetchIndexQuotes, heatmapTextLayout, INDEX_CONFIG } from './IndexHeatmap'
+import IndexHeatmap, { fetchIndexQuotes, headerFitsPct, heatmapTextLayout, INDEX_CONFIG, labelColor } from './IndexHeatmap'
 
 const row = (ticker: string, code: string, close: number, change: number, cap: number, sector: string) => ({ s: ticker, d: [code, close, change, cap, sector] })
 const scanner = (rows: unknown[]) => vi.fn(async (...args: unknown[]) => {
@@ -97,6 +98,30 @@ describe('指数热力图数据', () => {
     expect(screen.getByText('腾讯控股')).toBeTruthy()
   })
 
+  it('小格可以轻点或按回车查看报价，再点一次关闭，鼠标移开也能收起', async () => {
+    vi.stubGlobal('fetch', scanner([row('HKEX:5', '5', 149.5, 3.38, 1e11, 'Finance')]))
+    const user = userEvent.setup()
+    render(<IndexHeatmap market="hsi" tick={0} active />)
+    const tile = await screen.findByRole('button', { name: '汇丰控股（00005）' })
+    const tap = () => user.pointer([{ keys: '[TouchA]', target: tile }])
+    await tap()
+    const tip = screen.getByRole('tooltip')
+    expect(tip.textContent).toContain('汇丰控股')
+    expect(tip.textContent).toContain('430.00')
+    expect(tip.textContent).toContain('+2.09%')
+    await tap()
+    expect(screen.queryByRole('tooltip')).toBeNull()
+    tile.focus()
+    await user.keyboard('{Enter}')
+    expect(screen.getByRole('tooltip').textContent).toContain('汇丰控股')
+    await user.keyboard('{Enter}')
+    expect(screen.queryByRole('tooltip')).toBeNull()
+    await user.hover(tile)
+    expect(screen.getByRole('tooltip').textContent).toContain('汇丰控股')
+    await user.unhover(tile)
+    expect(screen.queryByRole('tooltip')).toBeNull()
+  })
+
   it('接口失败时显示错误和重试按钮', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response('x', { status: 500 })))
     render(<IndexHeatmap market="csi500" tick={0} active />)
@@ -107,12 +132,26 @@ describe('指数热力图数据', () => {
     const f = scanner([row('HKEX:700', '700', 420, -2, 1e12, 'Technology Services')])
     vi.stubGlobal('fetch', f)
     const { rerender } = render(<IndexHeatmap market="hsi" tick={0} active />)
-    await waitFor(() => expect(screen.getByText(/行情时间（北京时间）：2026-09-30 15:00:00/)).toBeTruthy())
+    await waitFor(() => expect(screen.getByText(/图中行情：北京时间 2026 年 9 月 30 日 15:00/)).toBeTruthy())
     expect(screen.getByText(/含历史交易日行情/)).toBeTruthy()
     expect(screen.getAllByText('+2.09%').length).toBeGreaterThan(0)
     f.mockRejectedValue(new Error('离线'))
     rerender(<IndexHeatmap market="hsi" tick={1} active />)
     await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('刷新失败，保留上次行情'))
-    expect(screen.getByText(/2026-09-30 15:00:00/)).toBeTruthy()
+    expect(screen.getByText(/2026 年 9 月 30 日 15:00/)).toBeTruthy()
   })
+})
+
+it('格子里的字：绿底用深色字，深红底用白字，浅色底用深色字', () => {
+  expect(labelColor('rgb(22,163,74)')).toBe('#1f2937')
+  expect(labelColor('rgb(115,195,150)')).toBe('#1f2937')
+  expect(labelColor('rgb(220,38,38)')).toBe('#ffffff')
+  expect(labelColor('rgb(226,232,240)')).toBe('#1f2937')
+  expect(labelColor('#d1d5db')).toBe('#1f2937')
+})
+
+it('行业标题栏放不下涨跌幅就不写', () => {
+  const at = (w: number) => headerFitsPct({ name: '医疗科技', change: 0.95, rect: { x: 0, y: 0, w, h: 80 } })
+  expect(at(98)).toBe(false)
+  expect(at(130)).toBe(true)
 })

@@ -26,10 +26,10 @@ const DAY = {
   ],
 }
 
-function stubFetch(): void {
+function stubFetch(index = INDEX): void {
   vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => {
     const url = String(input)
-    if (url.includes('index.json')) return { ok: true, status: 200, json: async () => INDEX }
+    if (url.includes('index.json')) return { ok: true, status: 200, json: async () => index }
     if (url.includes('detail.json')) return { ok: true, status: 200, json: async () => ({}) }
     if (url.includes('/days/')) return { ok: true, status: 200, json: async () => DAY }
     if (url.includes('reconstructed')) return { ok: false, status: 404, json: async () => ({}) }
@@ -66,11 +66,20 @@ describe('EtfUptrendLab 顶部结论', () => {
     stubFetch()
     renderPage()
     const card = await screen.findByTestId('up-plain')
-    expect(card.textContent).toContain('同花顺认为有 2 只 ETF 正在大涨阶段')
-    expect(card.textContent).toContain('你不用做任何事')
+    expect(card.textContent).toContain('同花顺 11 月 26 日的名单收录了 2 只基金。')
+    expect(card.textContent).toContain('你不用跟着买')
     expect(document.querySelector('#up-snapshot > details .pf-plain')?.textContent).toBe('2026-11-26 这天共 2 只，点开可以按代码或名称搜。')
     expect(document.querySelector<HTMLDetailsElement>('#up-snapshot > details')!.open).toBe(false)
     expect(document.querySelector<HTMLDetailsElement>('#up-limit > details')!.open).toBe(false)
+  })
+
+  it('切换行情日后，首屏显示所选日期和基金数', async () => {
+    const earlier = { ...INDEX.days[0], d: '2026-11-25', asof: '2026-11-25', n: { all: 1 } }
+    stubFetch({ ...INDEX, days: [earlier, ...INDEX.days] })
+    renderPage()
+    const select = await screen.findByRole('combobox', { name: '行情日' })
+    fireEvent.change(select, { target: { value: earlier.d } })
+    await waitFor(() => expect(screen.getByTestId('up-plain').textContent).toContain('同花顺 11 月 25 日的名单收录了 1 只基金。'))
   })
 
   it('没有存档时不出结论卡片', async () => {

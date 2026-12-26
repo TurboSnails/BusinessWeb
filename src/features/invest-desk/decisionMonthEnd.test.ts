@@ -27,8 +27,8 @@ describe('月底换档提示', () => {
     const out = monthEndOutlook(f, 'lean-offense', NOW)
     expect(out).toMatchObject({ status: 'change', direction: 'down', to: 'neutral', remaining: 7, asOf: '2026-12-21' })
     if (out.status !== 'change') return
-    expect(monthEndHeadline(out)).toBe('月底很可能从 85% 调到 70%')
-    expect(monthEndHeadline(out, 60)).toBe('月底很可能从 51% 调到 42%')
+    expect(monthEndHeadline(out)).toBe('按月调整的那 40%，股票月底很可能从 85% 降到 70%')
+    expect(monthEndHeadline(out, 60)).toBe('按月调整的那 40%，股票月底很可能从 51% 降到 42%')
     expect(out.condition).toContain('平均要再涨约 5.7% 才能避免')
     expect(out.condition).toContain('剩余 7 个交易日标普均价低于 7,768 点')
     expect(out.line).toEqual({ close: 7349.2, threshold: 7767.5, remaining: 7 })
@@ -40,9 +40,9 @@ describe('月底换档提示', () => {
       const out = monthEndOutlook(file(edit), 'lean-offense', NOW)
       return out.status === 'change' ? monthEndHeadline(out) : out.status
     }
-    expect(headline(x => { x.current.tactical.mtd!.threshold = 7500 })).toBe('月底可能从 85% 调到 70%')
-    expect(headline(x => { x.current.tactical.mtd!.remaining = 15 })).toBe('月底可能从 85% 调到 70%')
-    expect(headline(x => { x.current.final.tier = 'neutral' })).toMatch(/^月底可能从 85% 调到/)
+    expect(headline(x => { x.current.tactical.mtd!.threshold = 7500 })).toBe('按月调整的那 40%，股票月底可能从 85% 降到 70%')
+    expect(headline(x => { x.current.tactical.mtd!.remaining = 15 })).toBe('按月调整的那 40%，股票月底可能从 85% 降到 70%')
+    expect(headline(x => { x.current.final.tier = 'neutral' })).toMatch(/^按月调整的那 40%，股票月底可能从 85% 降到/)
   })
 
   it('无风险：门槛离最新收盘还远，不提示换档', () => {
@@ -74,7 +74,7 @@ describe('月底换档提示', () => {
 
   it.each(['27', '28', '29'])('数据停在 12-21、今天 12-%s：不判断，写明停在哪天，不影响正式档位', d => {
     const now = new Date(`2026-12-${d}T15:00:00Z`)
-    expect(monthEndOutlook(file(), 'lean-offense', now)).toEqual({ status: 'unknown', reason: '本月均线读数停在 2026-12-21' })
+    expect(monthEndOutlook(file(), 'lean-offense', now)).toEqual({ status: 'unknown', reason: '标普的收盘价停在 2026-12-21' })
   })
 
   it('宏观预估已降到中性、均线又触发：两档分别写明来源，守住均线也按宏观降一档', () => {

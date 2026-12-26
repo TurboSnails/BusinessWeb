@@ -16,7 +16,7 @@ import RulesPanel from './RulesPanel'
 import ViewPanel from './ViewPanel'
 import WhyPanel from './WhyPanel'
 import { useCompositePosture } from '../macro-posture/composite/load'
-import { officialFreshness, pendingOfficialMonth } from './freshness'
+import { beijingToday, officialFreshness, pendingOfficialMonth } from './freshness'
 import { useHashReveal } from './useHashReveal'
 import { tacticalWatch, waitingForMonthEndClose } from './watch'
 import type { CombinedStrategyState } from './load'
@@ -61,7 +61,7 @@ export default function StrategyView({ state, onRetry }: {
   const now = new Date()
   const today = nyClock(now).date
   const official = data.current.official
-  const { stale } = officialFreshness(official?.month, today)
+  const { stale } = officialFreshness(official?.tier ? official.month : null, beijingToday(now))
   const pendingMonth = pendingOfficialMonth(official, today)
   const outdated = !!(freshness?.stale || freshness?.partial || stale)
   const month = today.slice(0, 7)
@@ -74,7 +74,7 @@ export default function StrategyView({ state, onRetry }: {
       <NowPanel data={data} watch={watch} pendingMonth={pendingMonth} waiting={waiting} outdated={outdated} riskLink={<QqqRiskLink state={risk}/>}/>
       {riskCard}
       <ObjectivePanel />
-      <ChangePanel data={data} outdated={outdated} />
+      <ChangePanel data={data} outdated={outdated || !!pendingMonth} />
       <EvidencePanel data={data} />
       <ViewPanel />
 

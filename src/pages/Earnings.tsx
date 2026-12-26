@@ -75,21 +75,16 @@ function NextBatch({ data, after, filters, pool }: { data: EarningsCalendar; aft
   return <p>最近的一批是 <strong>{shortDay(day)}（{weekdayLabel(day)}）</strong>：{shown.map(i => i.name).join('、')}{names.length > shown.length && ` 等 ${names.length} 家`}。</p>
 }
 
-function OffSeason({ data, venue, next: nextBatch }: { data: EarningsCalendar; venue: VenueFilter; next: React.ReactNode }): JSX.Element {
+function OffSeason({ data, venue, title, count, next: nextBatch }: { title: string; count: number; data: EarningsCalendar; venue: VenueFilter; next: React.ReactNode }): JSX.Element {
   const next = data.seasons.cn?.next
   return (
     <div className="ec-empty" role="note">
-      {venue === 'cn' ? (
-        <>
-          <p>这段时间公司库里的 A 股没有定期报告披露。{next && <>下一个披露窗口：<strong>{next.label}</strong>（{next.start} 至 {next.end}），交易所预约披露表发布后这里会显示每家公司的日期。</>}</p>
-          <p className="ec-muted">{data.seasons.cn?.rule} 期间可看「A 股预告 / 快报」。</p>
-        </>
-      ) : venue === 'hk' ? (
-        <>
-          <p>这一周公司库里的港股没有已通告的业绩日。</p>
-          <p className="ec-muted">{data.seasons.hk?.rule}</p>
-        </>
-      ) : <p>这一周没有要发财报的公司（按现在的筛选）。</p>}
+      <p>按当前筛选，{title}待公布 {count} 家。已公布的财报可在「近两周已公布」查看。</p>
+      {venue === 'cn' && <>
+        {next && <p>下一个披露窗口：<strong>{next.label}</strong>（{next.start} 至 {next.end}）。交易所公布日程后，这里会列出各家日期。</p>}
+        <p className="ec-muted">{data.seasons.cn?.rule} 期间可看「A 股预告 / 快报」。</p>
+      </>}
+      {venue === 'hk' && <p className="ec-muted">{data.seasons.hk?.rule}</p>}
       {nextBatch}
     </div>
   )
@@ -122,7 +117,7 @@ function WeekView({ data, days, filters, pool, title, localByVenue }: {
       </section>}
 
       {shown.length === 0 ? (
-        <OffSeason data={data} venue={filters.venue} next={<NextBatch data={data} after={days[days.length - 1]} filters={filters} pool={pool} />} />
+        <OffSeason title={title} count={shown.length} data={data} venue={filters.venue} next={<NextBatch data={data} after={days[days.length - 1]} filters={filters} pool={pool} />} />
       ) : (
         <div className="ec-week" role="list" aria-label="按日财报日历">
           {days.map(day => {
@@ -183,7 +178,7 @@ function ReportedRow({ item, inPool, data }: { item: EarningsItem; inPool: boole
           <>
             <span>EPS {fmtEps(r.epsActual, ccy)} <span className="ec-muted">vs {fmtEps(r.epsEstimate, ccy)}</span></span>
             {item.market !== 'cn' && <SurpriseBadge item={item} pct={r.surprisePct} />}
-            <span>营收 {fmtAmount(r.revenueActual, ccy)} <span className="ec-muted">同比 {fmtPct(r.revenueYoY)}</span></span>
+            <AmountLine label="营收" amount={r.revenueActual} yoy={r.revenueYoY} currency={ccy} />
             {r.netProfitYoY != null && <span className="ec-muted">净利同比 {fmtPct(r.netProfitYoY)}</span>}
             <small className="ec-muted">{data.sources[r.source]?.label ?? r.source}，{r.asOf}</small>
           </>
@@ -192,6 +187,12 @@ function ReportedRow({ item, inPool, data }: { item: EarningsItem; inPool: boole
       <div className="ec-row__tags">{inPool && <span className="ec-tag is-pool">候选池</span>}<LibraryBadge item={item} /></div>
     </article>
   )
+}
+
+/** 金额和同比哪个有就写哪个；两个都没有，整行不显示 */
+function AmountLine({ label, amount, yoy, currency }: { label: string; amount: number | null | undefined; yoy: number | null | undefined; currency: Parameters<typeof fmtAmount>[1] }): JSX.Element | null {
+  if (amount == null && yoy == null) return null
+  return <span>{label}{amount != null && ` ${fmtAmount(amount, currency)}`} {yoy != null && <span className="ec-muted">同比 {fmtPct(yoy)}</span>}</span>
 }
 
 const amountRange = (n: CnNotice): string => (n.lower != null || n.upper != null ? `${fmtAmount(n.lower, 'CNY')} 至 ${fmtAmount(n.upper, 'CNY')}` : '金额缺失')
@@ -221,8 +222,8 @@ function CnNoticesView({ data, filters, pool }: { data: EarningsCalendar; filter
                 ) : (
                   <>
                     <span><span className="ec-tag">业绩快报</span> EPS {fmtEps(n.eps, 'CNY')}</span>
-                    <span>营收 {fmtAmount(n.revenue, 'CNY')} <span className="ec-muted">同比 {fmtPct(n.revenueYoY)}</span></span>
-                    <span>归母净利 {fmtAmount(n.netProfit, 'CNY')} <span className="ec-muted">同比 {fmtPct(n.netProfitYoY)}</span></span>
+                    <AmountLine label="营收" amount={n.revenue} yoy={n.revenueYoY} currency="CNY" />
+                    <AmountLine label="归母净利" amount={n.netProfit} yoy={n.netProfitYoY} currency="CNY" />
                   </>
                 )}
                 <small className="ec-muted">{data.sources[n.source]?.label ?? n.source}</small>

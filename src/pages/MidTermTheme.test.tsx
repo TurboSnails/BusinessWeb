@@ -6,10 +6,11 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import MidTermTheme from './MidTermTheme'
 import InvestHub from './InvestHub'
-import { briefs, companyAnchor, eventDay } from '../features/mid-term/briefs'
+import { briefs, companyAnchor, eventDay, eventWindow, plainWhen } from '../features/mid-term/briefs'
 import { OUTCOME_DAY, outcomeKeys, outcomeOf, settled } from '../features/mid-term/outcomes'
 import { MID_TERM_THEMES, midTermTheme, type MidTermTheme as Theme } from '../data/midTermThemes'
-import { COMPANIES, LAYERS, CALENDAR } from '../features/ai-token-economics/investView'
+import { LAYERS, CALENDAR } from '../features/ai-token-economics/investView'
+import { ARCHIVED_COMPANIES as COMPANIES } from '../features/ai-token-economics/investArchive'
 
 afterEach(() => cleanup())
 const renderTheme = (id: Theme['id']) =>
@@ -26,16 +27,24 @@ describe('中线题材', () => {
     const headings = screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent)
     expect(headings).toEqual(['相关公司', '接下来的大事', '盯哪些数字，什么算看错', '产业链每一层怎么看', '本周相关新闻', '想看得更细'])
     const plain = within(screen.getByTestId('mt-plain'))
-    for (const text of [briefs.ai.focus, briefs.ai.watch, briefs.ai.risk]) expect(plain.getByText(text)).toBeTruthy()
-    expect(screen.getByText('看好：芯片设计 / IP、代工 / 设备 / EDA。不看好：新兴算力云、模型公司。')).toBeTruthy()
+    for (const text of [briefs.ai.focus, briefs.ai.watch, briefs.ai.risk]) expect(plain.getByText((_, el) => el?.tagName === 'DD' && el.textContent === text)).toBeTruthy()
+    expect(screen.getByText('看好：设计芯片、造芯片和造机器。不看好：出租算力的新公司、做大模型的公司。')).toBeTruthy()
+    expect(screen.getByTestId('mt-plain').textContent).toContain('看微软和谷歌母公司 2027 年的计划。')
+    expect(screen.getByTestId('mt-plain').textContent).toContain('看英伟达 H100 芯片的每小时租价。低于 2 美元')
     const layers = screen.getByRole('region', { name: 'AI 主题分层观点' })
     expect(within(layers).getAllByRole('row')).toHaveLength(LAYERS.length + 1)
     const calendar = screen.getByRole('region', { name: 'AI 主题催化剂时间表' })
-    expect(within(calendar).getAllByRole('row')).toHaveLength(CALENDAR.length + midTermTheme('ai').catalysts.filter(c => c.added).length + 1)
+    expect(within(calendar).getAllByRole('row')).toHaveLength(midTermTheme('ai').catalysts.length + 1)
+    expect(midTermTheme('ai').catalysts).toHaveLength(CALENDAR.length + 1)
     for (const c of COMPANIES.filter((x) => x.rating === '持有')) {
       expect(within(screen.getByRole('region', { name: 'AI 主题相关公司' })).getByText(c.name)).toBeTruthy()
     }
-    expect(screen.getByRole('link', { name: /分层观点与公司评级/ }).getAttribute('href')).toBe('/invest/ai-token-economics?tab=invest')
+    expect(screen.getByRole('link', { name: /九层怎么看，每家公司怎么看/ }).getAttribute('href')).toBe('/invest/ai-token-economics?tab=invest')
+  })
+
+  it('机器人页说明要等谁交货，以及何时需要重新判断', () => {
+    renderTheme('robotics')
+    expect(screen.getByTestId('mt-plain').textContent).toContain('看特斯拉何时把人形机器人交给外部客户。若推迟到 2028 年以后，就要再看有多少客户会买。')
   })
 
   it('便宜不便宜以公司库的新结论为准；没读到新结论之前不下判断', async () => {
@@ -50,9 +59,16 @@ describe('中线题材', () => {
       renderTheme('ai')
       const card = screen.getByTestId('mt-plain')
       expect(card.textContent).toContain('先看清楚再动')
-      expect(await within(card).findByText('8 个里，没有一个到便宜价')).toBeTruthy()
+      expect(await within(card).findByRole('heading', { name: `这次跟踪了 ${midTermTheme('ai').companies.length} 项。还没法确认哪一项够便宜。` })).toBeTruthy()
+      expect(screen.getByText('展开看每一项还要等什么。')).toBeTruthy()
       expect(screen.getAllByText(/约 424 美元才算便宜/)).toHaveLength(1)
-      expect(screen.getAllByText(/本题材旧算法/)).toHaveLength(3)
+      expect(screen.getAllByText('以前的算法（不算数了）')).toHaveLength(3)
+      const msft = within(screen.getByRole('region', { name: 'AI 主题相关公司' })).getByText('微软').closest('li')!
+      expect(msft.getAttribute('data-group')).toBe('conditional')
+      const outside = msft.cloneNode(true) as HTMLElement
+      outside.querySelector('details')!.remove()
+      expect(outside.textContent).toContain('现价 460.21 美元')
+      expect(outside.textContent).not.toMatch(/价格线|∶1|旧模型|→ 持有/)
     } finally {
       vi.unstubAllGlobals()
     }
@@ -169,6 +185,23 @@ describe('中线题材', () => {
     expect(board.getAllByRole('listitem')).toHaveLength(midTermTheme('ai').companies.length)
   })
 
+  it('「下一件大事」也认得「下旬」「6 日至 9 日」，但不把它写成准确日子', () => {
+    const asOf = '2026-12-05'
+    expect(eventWindow('2027-01-06 至 09', asOf)).toEqual({ from: '2027-01-06', to: '2027-01-09' })
+    expect(eventWindow('2027-01 下旬（日期未确认）', asOf)).toEqual({ from: '2027-01-21', to: '2027-01-31' })
+    expect(eventWindow('2027 年 2 月下旬（日期待公告）', asOf)).toEqual({ from: '2027-02-21', to: '2027-02-28' })
+    expect(eventWindow('2027-02 上中旬（日期待公告）', asOf)).toEqual({ from: '2027-02-01', to: '2027-02-20' })
+    expect(eventWindow('2026 年底', asOf)).toEqual({ from: '2026-12-21', to: '2026-12-31' })
+    expect(eventWindow('2027 年 1–3 月', asOf)).toBeNull()
+    expect(eventWindow('2027-04 至 10', asOf)).toBeNull()
+    expect(eventWindow('2027Q1', asOf)).toBeNull()
+    expect(eventWindow('待公告', asOf)).toBeNull()
+    expect(plainWhen('2027-01-06 至 09', asOf)).toBe('1 月 6 日至 9 日')
+    expect(plainWhen('2027-01 下旬（日期未确认）', asOf)).toBe('1 月下旬')
+    expect(plainWhen('2027 年 1 月下旬', asOf)).toBe('1 月下旬')
+    expect(plainWhen('2027-01-01', asOf)).toBe('1 月 1 日')
+  })
+
   it('只对明确日期排序，保留未确认日期的原始范围', () => {
     expect(eventDay('12-10', '2026-12-05')).toBe('2026-12-10')
     expect(eventDay('2027-01-07 前后', '2026-12-06')).toBeNull()
@@ -211,6 +244,11 @@ describe('中线题材', () => {
     vi.useFakeTimers({ now: new Date('2026-12-28T04:00:00Z'), toFake: ['Date'] })
     try {
       renderTheme('cn-semis')
+      const card = screen.getByTestId('mt-plain')
+      expect(card.textContent).toContain('1 月 1 日是美国总统决定签不签芯片出口管制法案的期限')
+      expect(card.textContent).not.toContain('S.6088')
+      expect(card.textContent).toContain('内存芯片的大宗订单价涨了吗？芯片工厂开得满吗？')
+      expect(row().textContent).toContain('S.6088')
       expect(row().textContent).toContain('有新进展')
       cleanup()
       vi.setSystemTime(new Date('2027-01-03T04:00:00Z'))

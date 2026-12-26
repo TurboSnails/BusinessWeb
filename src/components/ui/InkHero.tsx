@@ -1,4 +1,5 @@
 import React from 'react'
+import { homeArtwork } from '../../utils/homeArtwork'
 import { InkScene } from './InkScene'
 
 const cx = (...names: Array<string | false | undefined>): string => names.filter(Boolean).join(' ')
@@ -66,7 +67,12 @@ export function InkHero({
   const defaultBirds = birds ?? !isSub
   return (
     <header className={cx('ss-hero', isSub && 'ss-hero--sub', panorama && 'ss-hero--panorama', className)}>
-      {artwork
+      {artwork === 'night' || artwork === 'desk' ? (
+        <picture className={`ss-hero__art ss-hero__art--${artwork}`} aria-hidden="true">
+          <source media="(max-width: 767px)" srcSet={homeArtwork[artwork].mobile} />
+          <img src={homeArtwork[artwork].wide} alt="" width={1440} height={811} {...{ fetchpriority: 'high' }} />
+        </picture>
+      ) : artwork
         ? <span className={`ss-hero__art ss-hero__art--${artwork}`} aria-hidden="true" />
         : <InkScene sun={sun} birds={defaultBirds} />}
       {couplet && (

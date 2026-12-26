@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useNearViewport } from '../hooks/useNearViewport'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronRight, RefreshCw } from 'lucide-react'
 import { Page } from '../components/ui'
@@ -31,10 +32,12 @@ function Markets({loading,rows,signals}:DailyMarkets) {
 }
 
 function Today({day,attempt}:{day:string;attempt:number}) {
-  const {owner,book,calendar,reports,plan,loading,markets}=useDailyOwner(day,{attempt})
-  return <DailyTasks owner={owner}>
-    <OwnerDaily book={book} calendar={calendar} reports={reports} plan={plan} loading={loading} ready={owner.rules?.awaiting?.ready}/>
-    <Markets {...markets}/>
+  const marker = useRef<HTMLDivElement>(null)
+  const nearMarkets = useNearViewport(marker, '300px 0px')
+  const {owner,dates,book,calendar,reports,plan,loading,markets,boughtCount,heldCount}=useDailyOwner(day,{attempt,nearMarkets})
+  return <DailyTasks owner={owner} dates={dates}>
+    <OwnerDaily boughtCount={boughtCount} heldCount={heldCount} book={book} calendar={calendar} reports={reports} plan={plan} loading={loading} ready={owner.rules?.awaiting?.ready}/>
+    <div ref={marker}><Markets {...markets}/></div>
   </DailyTasks>
 }
 

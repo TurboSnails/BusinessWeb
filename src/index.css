@@ -116,6 +116,11 @@ body {
   overflow-x: hidden;
 }
 
+/* 小字最小 12px，手机上才看得清 */
+small {
+  font-size: max(0.75rem, 0.83em);
+}
+
 img,
 svg,
 video {

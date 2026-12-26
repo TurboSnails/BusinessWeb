@@ -321,11 +321,10 @@
   width: 36%;
   flex: none;
   aspect-ratio: 3 / 2;
-  background: url('../assets/sections.webp') 0 0 / 200% 200%;
+  height: auto;
 }
-.ss-door__art--ai { background-position: 100% 0; }
-.ss-door__art--life { background-position: 100% 100%; }
-.ss-door__art--blog { background-position: 0 100%; }
+.home .ss-book__cover { background: none; }
+.home .ss-book__cover img { display: block; width: 100%; height: auto; }
 .ss-door b { font-size: 1.05rem; font-weight: 650; }
 .ss-door small { display: block; color: var(--text-secondary); font-size: .82rem; margin-top: 3px; }
 .ss-door svg { flex: none; margin-left: auto; color: var(--text-tertiary); }

@@ -1,3 +1,5 @@
+import { glueNumbers } from '../../utils/plainWrap'
+import { monthDay } from '../../utils/monthDay'
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
 import type { Company } from '../../data/companies'
@@ -22,7 +24,7 @@ type BriefProps = {
 function horizon(v: BriefProps['valuation']) {
   if (!v) return '暂无记录'
   if (v.status === 'insufficient' || !v.value) return '依据不足'
-  if (v.value.kind === 'future' && v.value.date) return v.value.date + ' 目标价（未折现）'
+  if (v.value.kind === 'future' && v.value.date) return `估算的是 ${v.value.date.slice(0, 4)} 年 ${monthDay(v.value.date)}当天的价格，还没有换算成今天值多少钱。`
   if (v.value.kind === 'present') return '基准日现值'
   return '期限待核'
 }
@@ -44,7 +46,7 @@ export function ResearchBrief({ market, researchDate, oneSet, priceDate, unverif
         <div><dt>{oneSet ? '研究日' : '原研究日'}</dt><dd>{researchDate || '日期待核'}</dd></div>
         <div><dt>行情日</dt><dd>{priceDate || '日期待核'}{unverified && ' · 交易状态待核'}</dd></div>
         <div><dt>{oneSet ? '估值计算日' : '综合估值日'}</dt><dd>{valuation?.asOf || '暂无记录'}</dd></div>
-        <div><dt>估值期限</dt><dd>{horizon(valuation)}</dd></div>
+        <div className={valuation?.value?.kind === 'future' ? 'cd-brief__future' : undefined}><dt>估值期限</dt><dd>{glueNumbers(horizon(valuation))}</dd></div>
       </dl>
       <nav aria-label="研究资料快捷入口">
         <button type="button" onClick={() => onJump('cd-financial-history')}>财务历史</button>

@@ -81,6 +81,10 @@ export async function refreshUsLong(us, previous = us, { fetchRows = fetchFredRo
     frequency: frequency ?? 'monthly',
     build: async () => {
       const rows = await fetchRows(id)
+      const latest = us.series[key]?.latest
+      if (['tenYear', 'vix'].includes(key) && latest?.date > rows.at(-1)?.[0]) {
+        return monthly([...rows, [latest.date, latest.value]])
+      }
       const points = frequency ? rows : monthly(rows)
       return convert ? points.map(([date, value]) => [date, convert(value)]) : points
     },

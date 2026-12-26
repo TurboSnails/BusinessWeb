@@ -3,6 +3,7 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { Callout, Card, LoadError, Page, PageDataFreshness, TableWrap } from '../components/ui'
+import { glueNumbers } from '../utils/plainWrap'
 import InvestmentOutline from '../components/InvestmentOutline'
 import PlainCard, { type PlainRow } from '../components/PlainCard'
 import PlainFold, { openAround } from '../components/PlainFold'
@@ -71,8 +72,10 @@ export function Conclusions({ ui }: { ui: UiData | null }): JSX.Element {
 }
 
 export function Scan({ ui }: { ui: UiData | null }): JSX.Element {
+  const openingTrial = SCANS.find(s => s.id === 'B')
   return (
     <PlainFold id="st-scan" className="st-section" title="第二批：又测了三条" plain={tried(ui)}>
+      {openingTrial && ui?.strategies.some(s => s.id === openingTrial.id) && <p>哪类股票比较过第二天的开盘价？{glueNumbers(openingTrial.signal)}</p>}
       <p className="st-lead">{ui?.summary ?? '三条都还在算，数字出来后填在卡里。'}</p>
       {!!ui?.answers.length && <dl className="st-answers">
         {ui.answers.map(x => <div key={x.q}><dt>{x.q}</dt><dd>{x.a}</dd></div>)}
@@ -161,25 +164,22 @@ export function Today({ r }: { r: Reading }): JSX.Element {
 /** 最上面的大白话：每条做法考没考过，只数已有的检验结论 */
 export function plainRows(ui: UiData | null, scan: UiData | null, mood: Reading['composite'] | undefined, failed = false): PlainRow[] {
   const row = (id: string, label: string, d: UiData | null): PlainRow =>
-    ({ id, label, word: !d ? '还在算' : passed(d) ? `${passed(d)} 种能用` : '一种都没通过', tone: !d ? 'missing' : passed(d) ? 'good' : 'bad' })
+    ({ id, label: glueNumbers(label), word: !d ? '还在算' : passed(d) ? `${passed(d)} 种能用` : '一种都没通过', tone: !d ? 'missing' : passed(d) ? 'good' : 'bad' })
   return [
     { id: 'mood', label: '今天短线热不热', word: mood ? `${mood.score.toFixed(0)} 分，${mood.stage}（满分 100）` : failed || mood === null ? '还没有数据' : '读取中', tone: mood ? 'mid' : 'missing' },
-    row('first', `先试的 ${STRATEGIES.length} 种做法`, ui),
-    row('second', `又试的 ${SCANS.length} 种做法`, scan),
+    row('first', ui ? `先试的 ${ui.strategies.length} 种做法` : '第一批做法', ui),
+    row('second', scan ? `又试的 ${scan.strategies.length} 种做法` : '第二批做法', scan),
   ]
 }
 
 /** 卡片的结论和要做什么，跟着两批检验结果走；没有任何做法通过时只能说「只看不买」 */
 export function plainConclusion(ui: UiData | null, scan: UiData | null): { title: string; action: string; tone: 'bad' | 'mid' | 'missing' } {
   const n = passed(ui) + passed(scan)
-  if (n) return { title: `有 ${n} 种短线做法通过了检验`, action: '通过检验不等于会赚钱。这一页只看不买，先打开下面看清是哪几种。', tone: 'mid' }
+  const total = (ui?.strategies.length ?? 0) + (scan?.strategies.length ?? 0)
+  const title = `共测了 ${total} 种短线做法，${n} 种通过。`
+  if (n) return { title, action: '通过检验也可能亏钱。今天只看结果，不用买卖。', tone: 'mid' }
   if (!ui?.strategies.length || !scan?.strategies.length) return { title: '这些短线做法还没有完整结果', action: '只看不买，等结果出齐。', tone: 'missing' }
-  const habit = scan.strategies.some(s => s.id === 'B' && s.verdict === '只当下单习惯')
-  return {
-    title: '这些短线做法，过去都不比随便买强',
-    action: `只看不买，不用做短线。${habit ? '本来就想买的股票，等第二天开盘再买，过去平均便宜一点点。' : ''}`,
-    tone: 'bad',
-  }
+  return { title, action: '今天不用按这些做法买卖。', tone: 'bad' }
 }
 
 export default function ShortTermTheme(): JSX.Element {
@@ -201,7 +201,7 @@ export default function ShortTermTheme(): JSX.Element {
     <Page className="st-page">
       <header className="st-head">
         <h1>短线情绪分与打法</h1>
-        <p>追涨停、买龙头、做 T、缠论这些快进快出的做法，拿过去的数据考一遍，看哪些真的比「随便买」强。不是买卖建议。</p>
+        <p>这里用过去的股价检验短线做法。</p>
       </header>
       <PlainCard testId="st-plain" tone={card.tone === 'missing' ? 'mid' : card.tone}
         title={card.title}

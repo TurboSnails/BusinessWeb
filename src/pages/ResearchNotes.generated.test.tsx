@@ -204,6 +204,9 @@ describe('林奇分组、港股、导出', () => {
 
   it('全部公司列表有导出按钮', async () => {
     renderAt('/research-notes?tab=category&m=us')
+    const menu = (await screen.findByText('导出名单')).closest('details')!
+    expect(menu.open).toBe(false)
+    fireEvent.click(menu.querySelector('summary')!)
     await waitFor(() => expect(screen.getAllByText(/导出当前筛选/).length).toBeGreaterThan(0), { timeout: 8000 })
     expect(screen.getAllByText(/导出该市场全部/).length).toBeGreaterThan(0)
   })
@@ -284,8 +287,8 @@ it('两分类40家公司在初始与异步数据都显示原件复核，亏损�
   expect(rows.find(c => c.code === '688772')?.sector).toBe('工业') // 珠海冠宇：中证 工业-电池
   for (const company of rows) {
     expect(company.auto).toBe(false)
-    // 华阳、伯特利、华友 2026-12-25 按三季报复核：10-07 的结论移进存档行
-    const reviewed = ['002906', '603596', '603799'].includes(company.code)
+    // 华阳、伯特利、华友、德赛西威、璞泰来、亚太股份 2026-12-25、26 按三季报复核：10-07 的结论移进存档行
+    const reviewed = ['002906', '603596', '603799', '002920', '603659', '002284'].includes(company.code)
     expect(reviewed ? company.metrics.find(([key]) => key === '上轮研究期别')?.[1] : company.asOf).toContain('2026-10-07')
     expect(company.metrics.some(([key]) => key === (reviewed ? '上轮结论存档' : '估值认证'))).toBe(true)
     expect(company.scenarios).toHaveLength(3)
@@ -382,7 +385,7 @@ describe('公司库手机上先露几家', () => {
 describe('公司库首屏压缩：更多筛选与 URL 参数', () => {
   it('行业参数生效并显示可移除标签，清除后恢复', async () => {
     renderAt(`/research-notes?tab=category&m=us&sec=${encodeURIComponent('信息技术')}`)
-    await waitFor(() => expect(screen.getByText(/共 \d+ 家，当前 \d+ 家/)).toBeTruthy(), { timeout: 8000 })
+    await waitFor(() => expect(screen.getByText(/显示 \d+ 家，共 \d+ 家/)).toBeTruthy(), { timeout: 8000 })
     expect(screen.getByText(/更多筛选（1）/)).toBeTruthy()
     expect(screen.getByRole('button', { name: /移除行业筛选 信息技术/ })).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: '清除筛选' }))
@@ -436,12 +439,12 @@ describe('补全 JSON 失败时列表提示部分数据', () => {
         </MemoryRouter>,
       )
       expect(await screen.findByText('部分公司数据暂不可用', {}, { timeout: 15_000 })).toBeTruthy()
-      expect(screen.getByText(/已加载 \d+ 家（部分数据暂不可用），当前/)).toBeTruthy()
-      expect(screen.queryByText(/^共 \d+ 家，当前/)).toBeNull()
+      expect(screen.getByText(/显示 \d+ 家，已加载 \d+ 家（部分数据暂不可用）/)).toBeTruthy()
+      expect(screen.queryByText(/^显示全部 \d+ 家/)).toBeNull()
       fail = false
       fireEvent.click(screen.getByRole('button', { name: '重试' }))
       await waitFor(() => expect(screen.queryByText('部分公司数据暂不可用')).toBeNull(), { timeout: 15_000 })
-      expect(screen.getByText(/^共 \d+ 家，当前/)).toBeTruthy()
+      expect(screen.getByText(/^显示全部 \d+ 家/)).toBeTruthy()
     } finally {
       vi.stubGlobal('fetch', realFetch)
     }

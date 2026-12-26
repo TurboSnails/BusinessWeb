@@ -11,7 +11,7 @@
 .ip-rules-page [data-signal="mild"] { --ink:var(--tone-cyan); --wash:var(--tone-cyan-soft); }
 .ip-rules-page [data-signal="muted"] { --ink:#555e6b; --wash:#eef0f3; }
 .ip-rules-page :is(a,button,summary,input):focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-.ip-rules-page button { background:none; border:0; cursor:pointer; font:inherit; color:var(--accent-ink); padding:5px 8px; min-height:36px; border-radius:8px; }
+.ip-rules-page button { background:none; border:0; cursor:pointer; font:inherit; color:var(--accent-ink); padding:5px 8px; min-height:44px; min-width:44px; border-radius:8px; }
 .ip-rules-page button:disabled { cursor:default; color:var(--text-secondary); opacity:.7; }
 .ip-rules-page button:not(:disabled):hover { background:var(--accent-soft); }
 .ip-rules-page button[aria-pressed="true"] { color:white; background:var(--accent-ink); }
@@ -116,4 +116,15 @@
   .rules-tools button { padding:4px 6px; }
   .rules-intro nav { gap:6px; }
   .rules-intro nav a { padding-inline:8px; }
+}
+
+.rules-plan-mobile { display:none; }
+.rules-line .rules-number[data-count] b { font-size:1rem; text-wrap:balance; }
+@media (max-width:640px) {
+  .ip-rules-page .rules-plan-desktop { display:none; }
+  .rules-plan-mobile { display:block; }
+  .rules-plan-mobile details { border-bottom:1px solid var(--mr-line); }
+  .rules-plan-mobile summary { display:flex; gap:8px; align-items:center; min-height:44px; cursor:pointer; }
+  .rules-plan-mobile summary b { margin-left:auto; }
+  .rules-plan-mobile details p { margin:4px 0 8px; text-wrap:pretty; }
 }

@@ -11,13 +11,13 @@ export interface UpcomingState {
 }
 
 /** 首页 hook：空候选不请求；成功时 count 为 7 日内家数（可为 0）；失败或日历过期为 null。 */
-export function useUpcoming(items: CandidateItem[]): UpcomingState {
+export function useUpcoming(items: CandidateItem[], ready = true): UpcomingState {
   const enabled = items.length > 0
-  const { cal, loading } = useEarningsCalendar(enabled)
+  const { cal, loading } = useEarningsCalendar(enabled && ready)
   const now = new Date()
 
   if (!enabled) return { count: 0, loading: false }
-  if (loading) return { count: null, loading: true }
+  if (!ready || loading) return { count: null, loading: true }
   if (!cal || !Number.isFinite(Date.parse(cal.generatedAt)) || staleDays(cal.generatedAt, now) != null) return { count: null, loading: false }
   return { count: earningsSoon(items, cal.items, now, 7).length, loading: false }
 }

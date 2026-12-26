@@ -35,7 +35,8 @@ const COLUMNS: { key: SortKey; label: string; full: string; num: boolean }[] = [
 export type TierInfo = { tier: number; label: string; target: number; slot?: string }
 /** 实际占比离目标超过这么多个百分点就提示 */
 const DRIFT_ALERT_PTS = 1.5
-const SERIES_LABEL: Record<string, string> = { portfolio: '我的组合', QQQ: 'QQQ', SPY: 'SPY' }
+const INDEX_START = 100
+const SERIES_LABEL: Record<string, string> = { portfolio: '作者组合', QQQ: '纳指 100 基金（QQQ）', SPY: '标普 500 基金（SPY）' }
 
 function sortValue(r: ProfitRow, key: SortKey, tiers?: Record<string, TierInfo>): number | string | null {
   switch (key) {
@@ -236,12 +237,13 @@ export function ModelTrackingView({
     )
   } else {
     const lines: ChartLine[] = [
-      { key: 'portfolio', label: SERIES_LABEL.portfolio, values: ok.nav },
+      { key: 'portfolio', label: marks ? SERIES_LABEL.portfolio : '我的组合', values: ok.nav },
       ...BENCHMARKS.map(b => ({ key: b, label: SERIES_LABEL[b], values: ok.bench[b] })),
-    ].map(l => (mode === 'index' ? { ...l, values: l.values.map(v => (v / ok.capital) * 100) } : l))
+    ].map(l => (mode === 'index' ? { ...l, values: l.values.map(v => (v / ok.capital) * INDEX_START) } : l))
     chartArea = (
       <TrackingChart
         compact
+        legendTitle={mode === 'index' ? `起点都当作 ${INDEX_START}` : '市值（美元）'}
         dates={ok.dates}
         dateLabel={marks ? i => i === 0 && ok.start === ok.defaultStart ? ok.start + ' 建仓'
           : i === ok.dates.length - 1 ? marks.asOf : ok.dates[i] + ' 收盘' : undefined}

@@ -157,7 +157,7 @@ export default function ConclusionPanel({
     <section className="mr-conclusion" id="mr-conclusion" aria-labelledby="mr-conclusion-title">
       <h2 id="mr-conclusion-title" className="visually-hidden">结论</h2>
       <PlainCard testId="mr-plain" tone={heat === 'hot' ? 'bad' : heat === 'cold' ? 'good' : heat ? 'mid' : 'missing'} title={plain.title}
-        action="什么都不用做。它只量市场热不热，不决定买卖。" rows={plain.rows} note={plain.history} />
+        action="什么都不用做。它只量市场热不热，不决定买卖。" rows={plain.rows} note={<>「走势」看各行业比自己近 10 个月均价高不高，也看成交量。{plain.history && <><br />{plain.history}</>}</>} />
       <div className="mr-conclusion__grid">
         <div className="mr-conclusion__stack">
           <div className="mr-conclusion__main" data-tone={heat ?? 'missing'} data-testid="mr-conclusion-main">

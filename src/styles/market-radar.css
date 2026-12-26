@@ -161,7 +161,7 @@
   position: absolute;
   top: 4px;
   right: 6px;
-  font-size: 0.7rem;
+  font-size: .75rem;
   color: var(--accent-ink, var(--text-primary));
 }
 .mr-overview__cell.is-striped {
@@ -293,7 +293,7 @@
 }
 .mr-ind-row__heat--na { font-weight: 500; color: var(--text-secondary); }
 .mr-ind-row__heat-reason {
-  font-size: 0.72rem;
+  font-size: .75rem;
   font-weight: 400;
   color: var(--text-tertiary, var(--text-secondary));
 }
@@ -511,7 +511,7 @@
 .mr-bt__table { min-width: 920px; }
 .mr-bt__hint {
   display: block;
-  font-size: 0.72rem;
+  font-size: .75rem;
   font-weight: 500;
   color: var(--text-tertiary, var(--text-secondary));
 }
@@ -667,7 +667,7 @@
 }
 .mp-muted { margin: 0 0 12px; color: var(--text-tertiary, var(--text-secondary)); font-size: 0.88rem; line-height: 1.65; }
 .mp-status { margin: 0 0 12px; color: var(--text-secondary); }
-.mp-market__hint { display: block; font-size: 0.72rem; font-weight: 500; color: var(--text-tertiary, var(--text-secondary)); }
+.mp-market__hint { display: block; font-size: .75rem; font-weight: 500; color: var(--text-tertiary, var(--text-secondary)); }
 .mp-market__col--test { background: color-mix(in srgb, var(--accent, var(--text-primary)) 7%, var(--bg-card)); }
 .mp-market__table thead .mp-market__col--test {
   background: color-mix(in srgb, var(--accent, var(--text-primary)) 10%, var(--bg-secondary));
@@ -896,7 +896,7 @@
   background: transparent;
   color: var(--text-secondary);
   font: inherit;
-  font-size: 0.72rem;
+  font-size: .75rem;
   line-height: 1.5;
   cursor: pointer;
 }
@@ -1096,7 +1096,7 @@ button.mr-zoom__key[aria-pressed="false"] i { opacity: 0.35; }
   border-radius: 4px;
   background: color-mix(in srgb, var(--warm-ink, var(--tone-warn)) 14%, transparent);
   color: var(--warm-ink, var(--tone-warn));
-  font-size: 0.74rem;
+  font-size: .75rem;
 }
 .mr-ah__more summary { min-height: 32px; padding: 6px 0; color: var(--text-secondary); font-size: 0.85rem; cursor: pointer; }
 .mr-ah__more p { color: var(--text-secondary); }

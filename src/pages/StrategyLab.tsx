@@ -4,103 +4,14 @@ import { LeadText, Page } from '../components/ui'
 import { PageTabs } from '../components/ui/PageTabs'
 import PlainCard from '../components/PlainCard'
 import { IN_PLAN } from '../features/strategy-lab/data/plan-use'
-import { overviewCopy } from '../features/strategy-lab/data/overview-copy'
-import CryptoL039Study from '../features/strategy-lab/CryptoL039Study'
-import DailyExecutionStudy from '../features/strategy-lab/DailyExecutionStudy'
-import DefensiveTrendStudy from '../features/strategy-lab/DefensiveTrendStudy'
-import DruckenmillerNote from '../features/strategy-lab/DruckenmillerNote'
 import EffectiveStrategies from '../features/strategy-lab/EffectiveStrategies'
-import EtfVolumeStudy from '../features/strategy-lab/EtfVolumeStudy'
-import { LiquidityStudy, NasdaqSemisHeatStudy } from '../features/strategy-lab/HeatLiquidityStudies'
-import LateCycleStudy from '../features/strategy-lab/LateCycleStudy'
-import LateWarningStudy from '../features/strategy-lab/LateWarningStudy'
-import MultiAssetStudy from '../features/strategy-lab/MultiAssetStudy'
-import OptionHedgeStudy from '../features/strategy-lab/OptionHedgeStudy'
-import OverfitAuditStudy from '../features/strategy-lab/OverfitAuditStudy'
-import RadarVixStudy from '../features/strategy-lab/RadarVixStudy'
-import { CountryMomentumStudy, HeatMoreStudy } from '../features/strategy-lab/RotationHeatStudies'
-import Trend14Study from '../features/strategy-lab/Trend14Study'
-import TrendMomentumStudy from '../features/strategy-lab/TrendMomentumStudy'
-import TierSwitchStudy from '../features/strategy-lab/TierSwitchStudy'
-import LiquidityDefenseStudy from '../features/strategy-lab/LiquidityDefenseStudy'
-import RangeCompressionStudy from '../features/strategy-lab/RangeCompressionStudy'
 import ResearchMap from '../features/strategy-lab/ResearchMap'
 import StrategySummary from '../features/strategy-lab/StrategySummary'
 import LibraryOverview from '../features/strategy-lab/LibraryOverview'
 import LabDiscipline from '../features/strategy-lab/LabDiscipline'
 import ForwardCalendar from '../features/strategy-lab/ForwardCalendar'
 import StrategyRanking from '../features/strategy-lab/StrategyRanking'
-import SpxQqqTiltStudy from '../features/strategy-lab/SpxQqqTiltStudy'
 import { MONITOR_RECORD_COUNT } from '../features/strategy-lab/StrategyMonitor'
-import DeadCatBounceStudy from '../features/strategy-lab/DeadCatBounceStudy'
-import DeadCatBounceUsStudy from '../features/strategy-lab/DeadCatBounceUsStudy'
-import ThemePeCnStudy from '../features/strategy-lab/ThemePeCnStudy'
-import EtfTimingConfirmStudy from '../features/strategy-lab/EtfTimingConfirmStudy'
-import EtfTimingLowvolStudy from '../features/strategy-lab/EtfTimingLowvolStudy'
-import EtfTimingPeriodsStudy from '../features/strategy-lab/EtfTimingPeriodsStudy'
-import ErpTimingCnStudy from '../features/strategy-lab/ErpTimingCnStudy'
-import DividendSpreadCycleStudy from '../features/strategy-lab/DividendSpreadCycleStudy'
-import DividendSpreadVariantsStudy from '../features/strategy-lab/DividendSpreadVariantsStudy'
-import LowvolCoreCnStudy from '../features/strategy-lab/LowvolCoreCnStudy'
-import InsiderBuybackCnStudy from '../features/strategy-lab/InsiderBuybackCnStudy'
-import ZhuliFootprintStudy from '../features/strategy-lab/ZhuliFootprintStudy'
-import ZhuliOrderflowStudy from '../features/strategy-lab/ZhuliOrderflowStudy'
-import HkShortSouthStudy from '../features/strategy-lab/HkShortSouthStudy'
-import SectorRotationStudy from '../features/strategy-lab/SectorRotationStudy'
-import SectorEarlyClimbStudy from '../features/strategy-lab/SectorEarlyClimbStudy'
-import TrendStudy from '../features/strategy-lab/TrendStudy'
-import VolConfirmStudy from '../features/strategy-lab/VolConfirmStudy'
-import VolTargetStudy from '../features/strategy-lab/VolTargetStudy'
-import WeeklyDecisionStudy from '../features/strategy-lab/WeeklyDecisionStudy'
-import GsrSilverForwardStudy from '../features/strategy-lab/GsrSilverForwardStudy'
-import StrategyOptimizeStudy from '../features/strategy-lab/StrategyOptimizeStudy'
-import OptionsCalendarFrontierStudy from '../features/strategy-lab/OptionsCalendarFrontierStudy'
-import CnSelectFrontierStudy from '../features/strategy-lab/CnSelectFrontierStudy'
-import EtfHkCrossFrontierStudy from '../features/strategy-lab/EtfHkCrossFrontierStudy'
-import CnTimingFrontierStudy from '../features/strategy-lab/CnTimingFrontierStudy'
-import RotationFrontierStudy from '../features/strategy-lab/RotationFrontierStudy'
-import VolDefenseFrontierStudy from '../features/strategy-lab/VolDefenseFrontierStudy'
-import TrendFrontierStudy from '../features/strategy-lab/TrendFrontierStudy'
-import LateCycleFrontierStudy from '../features/strategy-lab/LateCycleFrontierStudy'
-import StaleScoringStudy from '../features/strategy-lab/StaleScoringStudy'
-import BofaCssStudy from '../features/strategy-lab/BofaCssStudy'
-import TierBufferStudy from '../features/strategy-lab/TierBufferStudy'
-import ExecutionAuditCnStudy from '../features/strategy-lab/ExecutionAuditCnStudy'
-import CrossMarketComboStudy from '../features/strategy-lab/CrossMarketComboStudy'
-import DrawdownControlStudy from '../features/strategy-lab/DrawdownControlStudy'
-import SellInMayIntlStudy from '../features/strategy-lab/SellInMayIntlStudy'
-import CnUsAllocationStudy from '../features/strategy-lab/CnUsAllocationStudy'
-import CnGoldLegStudy from '../features/strategy-lab/CnGoldLegStudy'
-import SentimentUsStudy from '../features/strategy-lab/SentimentUsStudy'
-import RotationGeneralizeStudy from '../features/strategy-lab/RotationGeneralizeStudy'
-import AhRotationStudy from '../features/strategy-lab/AhRotationStudy'
-import CnCtaStudy from '../features/strategy-lab/CnCtaStudy'
-import EtfAdjustAuditStudy from '../features/strategy-lab/EtfAdjustAuditStudy'
-import CbondDoubleLowStudy from '../features/strategy-lab/CbondDoubleLowStudy'
-import PredictorZooUsStudy from '../features/strategy-lab/PredictorZooUsStudy'
-import OptionIncomeUsStudy from '../features/strategy-lab/OptionIncomeUsStudy'
-import RecentHealthStudy from '../features/strategy-lab/RecentHealthStudy'
-import CanaryTaaStudy from '../features/strategy-lab/CanaryTaaStudy'
-import TrendOffenseCnStudy from '../features/strategy-lab/TrendOffenseCnStudy'
-import CalendarUsStudy from '../features/strategy-lab/CalendarUsStudy'
-import OptionSentimentUsStudy from '../features/strategy-lab/OptionSentimentUsStudy'
-import FactorSleeveUsStudy from '../features/strategy-lab/FactorSleeveUsStudy'
-import MoneyCreditCnStudy from '../features/strategy-lab/MoneyCreditCnStudy'
-import ShiborRotationCnStudy from '../features/strategy-lab/ShiborRotationCnStudy'
-import { MultiFactorComboCnStudy, MultiFactorComboUsStudy } from '../features/strategy-lab/MultiFactorComboStudy'
-import QqqSpyPeStudy from '../features/strategy-lab/QqqSpyPeStudy'
-import OptimizationStudy from '../features/strategy-lab/OptimizationStudy'
-import DividendLowvolStudy from '../features/strategy-lab/DividendLowvolStudy'
-import ProfitCycleCnStudy from '../features/strategy-lab/ProfitCycleCnStudy'
-import HkTimingStudy from '../features/strategy-lab/HkTimingStudy'
-import OffenseDefenseRerankStudy from '../features/strategy-lab/OffenseDefenseRerankStudy'
-import DefensiveSleeveStudy from '../features/strategy-lab/DefensiveSleeveStudy'
-import DivergentCnSelectStudy from '../features/strategy-lab/DivergentCnSelectStudy'
-import DivergentCnTimingStudy from '../features/strategy-lab/DivergentCnTimingStudy'
-import DivergentVolStudy from '../features/strategy-lab/DivergentVolStudy'
-import DivergentRotationStudy from '../features/strategy-lab/DivergentRotationStudy'
-import DivergentLateCycleStudy from '../features/strategy-lab/DivergentLateCycleStudy'
-import DivergentTrendStudy from '../features/strategy-lab/DivergentTrendStudy'
 import TrioNav from '../features/combined-strategy/TrioNav'
 import { labCardObjectives } from '../features/strategy-lab/data/lab-card-objective'
 import { OBJ_STATUS_LABEL, pp } from '../features/strategy-lab/data/objective-rescore'
@@ -168,105 +79,11 @@ export const LAB_GROUPS: Record<StudyTab, LabGroup[]> = {
   ],
 }
 
-export interface LabStudy extends LabStudyData {
-  Component: () => JSX.Element
-}
+export type LabStudy = LabStudyData & { id: (typeof labStudies)[number]['id'] }
+export const LAB_STUDIES: readonly LabStudy[] = labStudies
 
-const studyComponents = {
-  'lab-overfit-audit': OverfitAuditStudy,
-  'lab-offense-defense-rerank': OffenseDefenseRerankStudy,
-  'lab-recent-health': RecentHealthStudy,
-  'lab-etf-adjust-audit': EtfAdjustAuditStudy,
-  'lab-execution-audit-cn': ExecutionAuditCnStudy,
-  'lab-heat-more': HeatMoreStudy,
-  'lab-nasdaq-semis': NasdaqSemisHeatStudy,
-  'lab-liquidity': LiquidityStudy,
-  'lab-predictor-zoo-us': PredictorZooUsStudy,
-  'lab-late-cycle-frontier': LateCycleFrontierStudy,
-  'lab-late-warning': LateWarningStudy,
-  'lab-divergent-late-cycle': DivergentLateCycleStudy,
-  'lab-radar-vix': RadarVixStudy,
-  'lab-stale-scoring': StaleScoringStudy,
-  'lab-druckenmiller': DruckenmillerNote,
-  'lab-trend-frontier': TrendFrontierStudy,
-  'lab-divergent-trend': DivergentTrendStudy,
-  'lab-trend-14': Trend14Study,
-  'lab-option-hedge': OptionHedgeStudy,
-  'lab-trend': TrendStudy,
-  'lab-weekly-decision': WeeklyDecisionStudy,
-  'lab-late-cycle': LateCycleStudy,
-  'lab-daily-execution': DailyExecutionStudy,
-  'lab-tier-buffer': TierBufferStudy,
-  'lab-hk-short-south': HkShortSouthStudy,
-  'lab-crypto-l039': CryptoL039Study,
-  'lab-defensive-trend': DefensiveTrendStudy,
-  'lab-vol-confirm': VolConfirmStudy,
-  'lab-calendar-us': CalendarUsStudy,
-  'lab-sell-in-may-intl': SellInMayIntlStudy,
-  'lab-options-calendar-frontier': OptionsCalendarFrontierStudy,
-  'lab-strategy-optimize': StrategyOptimizeStudy,
-  'lab-factor-sleeve-us': FactorSleeveUsStudy,
-  'lab-defensive-sleeve': DefensiveSleeveStudy,
-  'lab-canary-taa': CanaryTaaStudy,
-  'lab-vol-defense-frontier': VolDefenseFrontierStudy,
-  'lab-option-sentiment-us': OptionSentimentUsStudy,
-  'lab-sentiment-us': SentimentUsStudy,
-  'lab-option-income-us': OptionIncomeUsStudy,
-  'lab-multi-asset': MultiAssetStudy,
-  'lab-vol-target': VolTargetStudy,
-  'lab-drawdown-control': DrawdownControlStudy,
-  'lab-sector-rotation': SectorRotationStudy,
-  'lab-sector-early-climb': SectorEarlyClimbStudy,
-  'lab-divergent-rotation': DivergentRotationStudy,
-  'lab-rotation-frontier': RotationFrontierStudy,
-  'lab-tier-switch': TierSwitchStudy,
-  'lab-divergent-vol': DivergentVolStudy,
-  'lab-gsr-silver-forward': GsrSilverForwardStudy,
-  'lab-bofa-css': BofaCssStudy,
-  'lab-spx-qqq-tilt': SpxQqqTiltStudy,
-  'lab-trend-momentum': TrendMomentumStudy,
-  'lab-country-momentum': CountryMomentumStudy,
-  'lab-cross-market-combo': CrossMarketComboStudy,
-  'lab-range-compression': RangeCompressionStudy,
-  'lab-liquidity-defense': LiquidityDefenseStudy,
-  'lab-divergent-cn-timing': DivergentCnTimingStudy,
-  'lab-money-credit-cn': MoneyCreditCnStudy,
-  'lab-cn-timing-frontier': CnTimingFrontierStudy,
-  'lab-shibor-rotation-cn': ShiborRotationCnStudy,
-  'lab-multi-factor-combo-us': MultiFactorComboUsStudy,
-  'lab-multi-factor-combo-cn': MultiFactorComboCnStudy,
-  'lab-qqq-spy-pe': QqqSpyPeStudy,
-  'lab-optimization': OptimizationStudy,
-  'lab-dividend-lowvol': DividendLowvolStudy,
-  'lab-profit-cycle-cn': ProfitCycleCnStudy,
-  'lab-hk-timing': HkTimingStudy,
-  'lab-ah-rotation': AhRotationStudy,
-  'lab-cn-us-allocation': CnUsAllocationStudy,
-  'lab-dead-cat-bounce': DeadCatBounceStudy,
-  'lab-theme-pe-cn': ThemePeCnStudy,
-  'lab-etf-timing-confirm': EtfTimingConfirmStudy,
-  'lab-etf-timing-lowvol': EtfTimingLowvolStudy,
-  'lab-trend-offense-cn': TrendOffenseCnStudy,
-  'lab-rotation-generalize': RotationGeneralizeStudy,
-  'lab-etf-hk-cross-frontier': EtfHkCrossFrontierStudy,
-  'lab-etf-timing-periods': EtfTimingPeriodsStudy,
-  'lab-dividend-spread-variants': DividendSpreadVariantsStudy,
-  'lab-dividend-spread-cycle': DividendSpreadCycleStudy,
-  'lab-erp-timing-cn': ErpTimingCnStudy,
-  'lab-lowvol-core-cn': LowvolCoreCnStudy,
-  'lab-insider-buyback-cn': InsiderBuybackCnStudy,
-  'lab-zhuli-footprint': ZhuliFootprintStudy,
-  'lab-zhuli-orderflow': ZhuliOrderflowStudy,
-  'lab-divergent-cn-select': DivergentCnSelectStudy,
-  'lab-cbond-double-low': CbondDoubleLowStudy,
-  'lab-cn-cta': CnCtaStudy,
-  'lab-cn-gold-leg': CnGoldLegStudy,
-  'lab-cn-select-frontier': CnSelectFrontierStudy,
-  'lab-etf-volume': EtfVolumeStudy,
-  'lab-dead-cat-bounce-us': DeadCatBounceUsStudy,
-} satisfies Record<(typeof labStudies)[number]['id'], LabStudy['Component']>
-
-export const LAB_STUDIES: LabStudy[] = labStudies.map(study => ({ ...study, Component: studyComponents[study.id] }))
+// 总览、排名和研究地图只用目录。进入专题或审计时才读完整研究及回测明细。
+const StudyList = React.lazy(() => import('../features/strategy-lab/StudyList'))
 
 /** 已合并进其他卡片的旧锚点 → 现在所在的卡片（锚点仍落在卡片内对应的那一行） */
 const MERGED: Record<string, string> = {
@@ -370,7 +187,7 @@ function StudyGroups({ tab, onJump }: { tab: StudyTab; onJump(id: string): void 
   const groups = groupedStudies(tab)
   const inTabCount = groups.reduce((n, g) => n + g.studies.length, 0)
   return (
-    <>
+    <React.Suspense fallback={<p role="status">加载中…</p>}>
       {inTabCount > 1 ? (
         <nav className="lab-jump" aria-label="本页研究">
           {groups.map(g => (
@@ -399,16 +216,16 @@ function StudyGroups({ tab, onJump }: { tab: StudyTab; onJump(id: string): void 
               </h2>
               {g.note ? <p className="lab-group__note">{g.note}</p> : null}
             </header>
-            {g.studies.filter(s => !isFailed(s)).map(({ id, Component }) => <Component key={id} />)}
+            <StudyList ids={g.studies.filter(s => !isFailed(s)).map(s => s.id)} />
             {failed.length > 0 ? (
               <FailedStudies id={`lab-fails-${tab}-${g.id}`} count={failed.length}>
-                {failed.map(({ id, Component }) => <Component key={id} />)}
+                <StudyList ids={failed.map(s => s.id)} />
               </FailedStudies>
             ) : null}
           </section>
         )
       })}
-    </>
+    </React.Suspense>
   )
 }
 
@@ -489,9 +306,8 @@ export default function StrategyLab(): JSX.Element {
       </header>
 
       <PlainCard testId="lab-summary-card" rows={[]}
-        title={`你的方案里只用了 ${IN_PLAN.length} 条，其余都不用管`}
-        action={<>不用动，按<Link to="/invest/my-rules">「我的策略」页</Link>做。</>}
-        note={`用着的是：${IN_PLAN.map(id => overviewCopy[id]?.[0]).join('；')}。`} />
+        title={`作者的模拟方案采用了这 ${IN_PLAN.length} 项研究`}
+        action={<>今天不用根据这张研究表操作。想看作者本月怎么安排，打开<Link to="/invest/my-rules">「我的策略」</Link>。</>} />
 
       <PageTabs<LabTab>
         label="研究库"

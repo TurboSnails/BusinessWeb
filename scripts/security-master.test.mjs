@@ -3,7 +3,8 @@
 // 已提交的 security-master.json 与 company-index.json 由 build-company-index.mjs 一起生成，单独检查二者一致。
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync, readdirSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { buildSecurityMaster, createMasterIndex, loadMasterInputs, parseAdrUnits, serializeMaster, MASTER_FILE } from './lib/security-master.mjs'
@@ -19,7 +20,7 @@ const emptyInput = () => ({
   tencentQuotes: {}, yahooQuotes: {}, refreshDir: null, indexHistory: {}, jixingRows: [], jixingHistCodes: [], etfCatalog: [], prefillItems: [], ledgerKeys: [],
 })
 
-test('构建：us 与 ndx 同一代码只有一条记录，ndx 记为纳指成分', () => {
+test('构建：us 与 ndx 同一代码只有一条记录，调出后保留研究页，归属随正式名单更新', () => {
   const doc = buildSecurityMaster({
     ...emptyInput(),
     companyIndex: [{ m: 'us', c: 'HONA', n: '霍尼韦尔航空航天' }, { m: 'ndx', c: 'HONA', n: '霍尼韦尔航空航天' }, { m: 'adr', c: 'TSM', n: '台积电' }],
@@ -29,7 +30,7 @@ test('构建：us 与 ndx 同一代码只有一条记录，ndx 记为纳指成�
   const hona = doc.records.filter(r => r.code === 'HONA')
   assert.equal(hona.length, 1)
   assert.deepEqual(hona[0].legacyKeys, ['ndx:HONA', 'us:HONA'])
-  assert.deepEqual(hona[0].indexMemberships, ['US.IDX.NDX', 'US.IDX.SPX'])
+  assert.deepEqual(hona[0].indexMemberships, ['US.IDX.SPX'])
   assert.equal(hona[0].vendorIds.em, '105.HONA')
   const idx = createMasterIndex(doc)
   assert.equal(idx.resolveKey('us:TSM').id, 'US.TSM', '交易地口径 us: 关联到 adr: 那条')
@@ -151,7 +152,7 @@ const listItems = doc => (Array.isArray(doc) ? doc : doc?.items ?? [])
 // 研究池口径（us/ndx/adr 是分组）的文件：同一证券只能出现一次
 const POOL_FILES = ['company-refs.json', 'lynch.json', 'company-valuations/cn.json', 'company-valuations/hk.json', 'company-valuations/us.json', 'company-valuations/adr.json', 'company-valuations/ndx.json']
 // 交易地口径（us = 全部美股）的文件
-const VENUE_FILES = ['dcf-auto.json', 'signal-ledger-2026.json']
+const VENUE_FILES = ['dcf-auto.json', ...readdirSync(join(ROOT, 'public/data')).filter(f => /^signal-ledger-\d{4}\.json$/.test(f))]
 
 const fileKeys = () => {
   const out = new Map()
@@ -268,4 +269,19 @@ test('已提交的 security-master.json 与 company-index.json 同步（二者�
   assert.deepEqual(ids, [...ids].sort(), '按主键排序')
   // 序列化稳定：同一内容两次输出一致、可解析
   assert.deepEqual(JSON.parse(serializeMaster(master)), master)
+})
+
+test('一月同时读取上年和新年台账里的证券', () => {
+  const root = mkdtempSync(join(tmpdir(), 'ledger-master-'))
+  try {
+    const dir = join(root, 'public/data')
+    mkdirSync(dir, { recursive: true })
+    mkdirSync(join(root, 'src/data'), { recursive: true })
+    writeFileSync(join(root, 'src/data/ndx100.ts'), "export const NDX_CODES = ['AAA']")
+    for (const [clock, key] of [['2026-12-31T22:00Z', 'us:AAA'], ['2027-01-04T22:00Z', 'us:BBB']]) {
+      const date = new Date(clock).toISOString().slice(0, 10)
+      writeFileSync(join(dir, 'signal-ledger-' + date.slice(0, 4) + '.json'), JSON.stringify({ snapshots: { [date]: { [key]: [] } } }))
+      assert.deepEqual(loadMasterInputs(root).ledgerKeys, key === 'us:AAA' ? ['us:AAA'] : ['us:AAA', 'us:BBB'])
+    }
+  } finally { rmSync(root, { recursive: true, force: true }) }
 })

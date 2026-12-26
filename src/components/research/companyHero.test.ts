@@ -6,7 +6,7 @@ import { formatMoneyAmount, type HeaderScenarioBundle, type ScenarioEntry } from
 
 const pt = (label: string, value: number): ScenarioEntry => ({ label, display: formatMoneyAmount(value, 'USD'), parsed: { kind: 'point', value, display: String(value) } })
 const bundle = (over: Partial<HeaderScenarioBundle> = {}): HeaderScenarioBundle => ({
-  source: 'valuation', title: '', triple: { bear: pt('低', 361), base: pt('基准', 550), bull: pt('高', 710.5) },
+  source: 'valuation', title: '', triple: { bear: pt('低', 307.8), base: pt('基准', 550), bull: pt('高', 710.5) },
   price: 458.76, baseValue: 550, premiumLabel: '', currency: 'USD', sourceLabel: '研究情景 · 2026-12-22', ...over,
 })
 const report = { date: '2026-11-17', period: 'FY2027Q3' }
@@ -21,9 +21,9 @@ describe('heroScenario：哪些数可以当结论突出', () => {
     const v = run()
     expect(v.mode).toBe('full')
     expect(signedPct(v.odds!.toBase)).toBe('+19.9%')
-    expect(signedPct(v.odds!.toBear)).toBe('−21.3%')
-    expect(v.odds!.ratio!.toFixed(2)).toBe('0.93')
-    expect(v.odds!.threshold).toBe(424)
+    expect(signedPct(v.odds!.toBear)).toBe('−32.9%')
+    expect(v.odds!.ratio!.toFixed(2)).toBe('0.60')
+    expect(v.odds!.threshold).toBe((550 + 2 * 307.8) / 3)
   })
   it('研究早于财报、现价过期、仍在核对：淡化且不给赔率', () => {
     for (const over of [{ freshness: stale }, { freshness: noted }, { priceStale: true }, { freshnessStatus: 'loading' as const }]) {
@@ -59,7 +59,7 @@ describe('heroScenario：哪些数可以当结论突出', () => {
   it('现价在区间外：不算倍数，写明原因', () => {
     const at = (price: number) => run({ price, bundle: bundle({ price }) }).odds!
     expect(at(600)).toMatchObject({ ratio: null, note: '现价已经到了正常价，往上没有空间' })
-    expect(at(300)).toMatchObject({ ratio: null, note: '现价已经低于最坏价，要重新估' })
+    expect(at(300)).toMatchObject({ ratio: null, note: '现价已到或低于悲观价，要重新估' })
   })
   it('估值记录的价格与页首现价不同：不给赔率', () => {
     expect(run({ price: 500 })).toMatchObject({ mode: 'muted' })

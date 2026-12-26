@@ -60,7 +60,13 @@ export function nearCheap(list: ReviewedGate[], { within = 0.1, limit = 6, maxAg
 }
 
 const UNIT: Record<string, string> = { CNY: '元', HKD: '港元', USD: '美元' }
-export const gateText = (r: ReviewedGate): string => `${r.gate} ${UNIT[r.currency ?? ''] ?? r.currency ?? ''}`.trim()
+export const gateText = (r: ReviewedGate, digits?: number): string => `${digits === undefined ? r.gate : r.gate.toFixed(digits)} ${UNIT[r.currency ?? ''] ?? r.currency ?? ''}`.trim()
+
+export function distanceToGate(r: ReviewedGate): string {
+  if (r.gap === undefined) return `便宜价 ${gateText(r)}`
+  if (r.gap <= 0) return `到便宜价了（${gateText(r)}）`
+  return `再跌 ${Math.max(1, Math.round(r.gap * 100))}%（到 ${gateText(r)}）`
+}
 
 /** 主题研究的代码写法（300750 / 3750.HK、0700.HK、NVDA）对应的公司库键 */
 export function refKeysOf(code: string): string[] {
@@ -80,18 +86,22 @@ export function findReviewed(list: readonly ReviewedGate[] | null, code: string)
 }
 
 /** 公司库的新结论，加上不在公司库里的几家。会话内共享缓存；读不到时是 null，页面其余部分照常 */
-export function useReviewedGates(enabled = true): ReviewedGate[] | null {
-  const [list, setList] = useState<ReviewedGate[] | null>(null)
+export function useReviewedGateState(enabled = true) {
+  const [list, setList] = useState<ReviewedGate[] | null>()
   useEffect(() => {
     if (!enabled) return
     let alive = true
     loadDataJson('company-refs.json').then(
       body => { if (alive) setList([...parseReviewedGates(body), ...OUTSIDE_REVIEWS]) },
-      () => { /* 读不到就不提示 */ },
+      () => { if (alive) setList(null) },
     )
     return () => { alive = false }
   }, [enabled])
   return list
+}
+
+export function useReviewedGates(enabled = true): ReviewedGate[] | null {
+  return useReviewedGateState(enabled) ?? null
 }
 
 /** 粗算离便宜价最近的几家，最多还差 within；market 是 us 时含纳指和外国公司 */

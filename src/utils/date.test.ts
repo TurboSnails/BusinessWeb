@@ -74,9 +74,14 @@ describe('getWeekday', () => {
       expect(getWeekday('2024-01-01')).toBe('周一')
     })
 
-    it('shifts to the previous weekday in a zone behind UTC', () => {
+    it('keeps the calendar weekday west of UTC at New Year', () => {
       process.env.TZ = 'America/New_York'
-      expect(getWeekday('2024-06-15')).toBe('周五')
+      vi.useFakeTimers({ toFake: ['Date'] })
+      try {
+        vi.setSystemTime(new Date('2027-01-02T12:00:00+08:00'))
+        expect(getWeekday(getToday())).toBe('周六')
+        expect(getWeekday('2027-01-01')).toBe('周五')
+      } finally { vi.useRealTimers() }
     })
   })
 

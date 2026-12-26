@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CheckCircle2, AlertTriangle, OctagonAlert, Minus, ChevronRight, X } from 'lucide-react'
 import { SIGNALS, STAGES, signalTone, type Tone } from './stages'
+import { glueNumbers } from '../../utils/plainWrap'
 import { ASSET_INDICATORS, INDICATORS, MODULES, ageInDays, percentileOf, stageFromSnapshot, thresholdText, toneOf, type Indicator, type MacroSnapshot, type ModuleId, type SeriesData } from './indicators'
 import { CN_INDICATORS, CN_MODULES, type CnKey } from './china'
 import { HK_INDICATORS, HK_MODULES, type HkKey } from './hk'
@@ -128,9 +129,15 @@ function AssetStrip({ snap }: { snap: MacroSnapshot }): JSX.Element | null {
     const base = d.history.length > 12 ? d.history[d.history.length - 13][1] : undefined
     return base ? (d.latest.value / base - 1) * 100 : undefined
   }
+  const prices = items.map(i => {
+    const value = fmt(snap.series[i.key].latest.value, i.digits)
+    if (i.key === 'dxy') return `${i.name} ${value} 点。`
+    const label = i.key === 'wti' ? `美国 ${i.name}每桶` : `${i.name}每盎司`
+    return `${label} ${value} 美元。`
+  }).join('')
   const gs = snap.series.gold && snap.series.silver ? snap.series.gold.latest.value / snap.series.silver.latest.value : undefined
   return (
-    <PlainFold id="macro-assets" title="参照价格" plain={`${items.map(i => `${i.name} ${fmt(snap.series[i.key].latest.value, i.digits)}`).join('，')}。只作参考。`}>
+    <PlainFold id="macro-assets" title="参照价格" plain={glueNumbers(prices + '只作参考。')}>
       <div className="macro-assets">
         {items.map(i => {
           const d = snap.series[i.key], c = change(d), p = percentileOf(d.long, d.latest.value)
@@ -208,7 +215,7 @@ export function OverviewView({ snap, cn, hk = null, onRefresh }: { snap: MacroSn
         )}
       </details>
       <CycleSummary cn={cn} />
-      <PlainFold id="macro-usage" title="这页怎么用" plain="它只管风险放多少，不告诉你哪天买卖。每月看一次就够。">
+      <PlainFold id="macro-usage" title="这页怎么用" plain="它只管要不要新买个股，不告诉你哪天买卖。每月看一次就够。">
         <ul>
           <li>宏观温度决定<b>风险预算</b>（能承受多大回撤、主动额度用不用），不决定买卖时点。</li>
           <li>阶段只看美国的六项信号：美国衰退与信用事件对全球资产的冲击最大；中国读数用来理解 A 股的基本面背景；港股只给恒指位置、港元汇率和南向资金这几项能自动拉到的读数，不含香港自己的 GDP 和通胀。</li>

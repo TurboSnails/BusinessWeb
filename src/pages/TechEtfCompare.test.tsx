@@ -58,11 +58,14 @@ describe('科技 ETF 对比页', () => {
     const data = parseTechEtfData(JSON.parse(text))
     const s = summarize(data)
     const rows = plainRows(data)
-    expect(rows[0]!.word).toBe(`${s.beat5.length + s.lag5.length} 只里有 ${s.beat5.length} 只`)
+    expect(plainTitle(data)).toContain(`${s.beat5.length + s.lag5.length} 只基金里有 ${s.beat5.length} 只比 ${data.benchmark} 赚得多`)
     expect(rows.find(r => r.id === 'worst')!.word).toContain(`${Math.abs(s.bench.drawdown!.dd * 100).toFixed(0)}%`)
     const flip = (excess: number) => ({ ...data, funds: data.funds.map(f => f.symbol === data.benchmark ? f : { ...f, windows: { ...f.windows, '5y': f.windows['5y'] && { ...f.windows['5y'], excess } } }) })
-    expect(plainTitle(flip(0.02))).toContain('多数基金比 QQQ 赚得多')
-    expect(plainTitle(flip(-0.02))).toContain('没有 QQQ 赚得多')
+    const total = s.beat5.length + s.lag5.length
+    expect(plainTitle(flip(0.02))).toBe(`过去 5 年，${total} 只基金里有 ${total} 只比 QQQ 赚得多`)
+    expect(plainTitle(flip(-0.02))).toContain('只基金里有 0 只比 QQQ 赚得多')
+    const best = s.beat5[0]
+    expect(rows.find(r => r.id === 'best')?.word).toBe(`${best.symbol}，平均每年比 QQQ 多约 ${Math.round(best.windows['5y']!.excess! * 100)} 个百分点`)
     expect(plainRows(flip(-0.02)).some(r => r.id === 'best')).toBe(false)
     const alwaysAhead = { ...data, funds: data.funds.map(f => ({ ...f, sinceStart: f.sinceStart.map(x => x && { ...x, excess: 0.01 }) })) }
     expect(sincePlain(alwaysAhead)).not.toContain('输给')

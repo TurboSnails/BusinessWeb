@@ -1,5 +1,5 @@
 import React from 'react'
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import SignalReview from './SignalReview'
 import { LEDGER_FIRST_YEAR } from '../features/signals/ledgerStart'
@@ -28,7 +28,7 @@ describe('SignalReview', () => {
     respond({ [String(y - 1)]: { schemaVersion: 1, snapshots: { [`${y - 1}-11-01`]: rows(100) } }, [String(y)]: { schemaVersion: 1, snapshots: { [`${y}-01-10`]: rows(110) } } })
     render(<SignalReview />)
     expect(await screen.findByText('评级：优先关注')).toBeTruthy()
-    expect(screen.getByText(/A股 · 6 只/)).toBeTruthy()
+    expect(screen.getByText(/A 股 · 6 只/)).toBeTruthy()
   })
 
   it('不请求台账起始年之前的年份', async () => {
@@ -49,8 +49,21 @@ describe('SignalReview', () => {
     respond({ [String(y)]: { schemaVersion: 1, snapshots: { [`${y}-01-10`]: rows(100), [`${y}-02-20`]: rows(110) } } })
     render(<SignalReview />)
     await screen.findByRole('heading', { name: '信号复盘：这些信号事后有没有用' })
-    expect(document.querySelector('.pf-plain')?.textContent).toBe('暂时看着有点用。只记了 41 天：雷达挑中的公司比同市场平均，A股好 5.0%。')
+    expect(document.querySelector('.pf-plain')?.textContent).toBe('这 41 天，雷达挑的公司和同市场平均比：A 股多赚 5.0 个百分点。时间还短，看不出好坏。')
     expect(document.querySelector('details')?.open).toBe(false)
+  })
+
+  it.each(['find', 'print', 'anchor'])('屏外复盘在 %s 时读取，等首屏完成后复用同一请求', async trigger => {
+    vi.stubGlobal('IntersectionObserver', class { observe() {} disconnect() {} })
+    const y = new Date().getFullYear()
+    respond({ [y]: { schemaVersion: 1, snapshots: { [y + '-10-20']: {} } } })
+    const { rerender } = render(<SignalReview enabled={false} />)
+    if (trigger === 'find') fireEvent.keyDown(window, { key: 'f', ctrlKey: true })
+    if (trigger === 'print') fireEvent(window, new Event('beforeprint'))
+    expect(fetch).not.toHaveBeenCalled()
+    rerender(<SignalReview targeted={trigger === 'anchor'} />)
+    await screen.findByText(/台账从/)
+    if (trigger === 'anchor') expect(document.querySelector('details')?.open).toBe(true)
   })
 
   it('读取失败时只提示读不到，不给结论', async () => {

@@ -3,14 +3,17 @@
 .plain-card[data-tone='bad'] { border-left-color: var(--tone-bad); }
 .plain-card[data-tone='good'] { border-left-color: var(--tone-good); }
 .plain-card[data-tone] > h3 { margin: 0; font-size: 1.4rem; line-height: 1.35; }
-/* 换行只在标点和空格处，不把一个词拆到两行；一段太长放不下时才从中间断 */
+/* 换行只在标点和空格处，不把一个词拆到两行；一段太长放不下时改回普通换行（data-long） */
 .plain-card > h3, .plain-card dd { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
+.plain-card > h3[data-long], .plain-card dd[data-long] { word-break: normal; overflow-wrap: break-word; }
+.nowrap-unit { white-space: nowrap; }
 .plain-card__do { margin: 6px 0 12px; }
 .plain-card dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 0; }
 /* 六行时排成三列两行，免得最后一个单独掉下来 */
 .plain-card dl:has(> :nth-child(6)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .plain-card dl > div { padding: 8px 12px; border-radius: 10px; background: var(--bg-secondary); }
 .plain-card dt { color: var(--text-secondary); font-size: .85rem; }
+.iv-plain dd { white-space: pre-line; }
 .plain-card dd { margin: 0; color: var(--text-primary); font-weight: 600; }
 .plain-card [data-tone='bad'] dd { color: var(--tone-bad); }
 .plain-card [data-tone='good'] dd { color: var(--tone-good); }
@@ -22,4 +25,9 @@
   .plain-card dl > div + div { border-top: 1px solid var(--border-subtle); }
   .plain-card dt { min-width: 7em; font-size: .95rem; }
   .plain-card dd { text-align: right; }
+  /* 名称和档位共用首行，下一行的历史比较可用整行宽度。 */
+  .iv-plain dl > div { display: grid; grid-template-columns: 1fr; }
+  .iv-plain :is(dt, dd) { grid-area: 1 / 1; }
+  .iv-plain dt { min-width: 0; justify-self: start; }
+  .iv-plain dd { font-size: .9rem; }
 }

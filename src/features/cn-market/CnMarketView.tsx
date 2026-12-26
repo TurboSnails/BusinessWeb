@@ -162,14 +162,14 @@ export default function CnMarketView() {
 
   const valuation = [valuationItem(csi300, 'csi300Pe', '沪深300 市盈率'), valuationItem(csiAll, 'csiAllPe', '中证全指市盈率'), r.erp, r.buffett, r.pbAll]
   const mood = [p('cnLimitUp', '涨停家数'), p('cnSealRate', '封板率'), p('cnMaxBoard', '最高连板'), p('cnLimitDown', '跌停家数'), r.advance, p('cnOptionPcr', '股指期权 PCR'), p('cnBrokenBoards', '炸板家数')]
-  const activity = [p('cnTurnover', '两市换手率'), p('cnVolumeRatio', '两市成交额 20 日量比'), p('cnAmount', '两市成交额'), r.above60, r.highLow, p('cnNorthTurnover', '北向成交额')]
+  const activity = [p('cnTurnover', '成交额占流通市值的比例'), p('cnVolumeRatio', '两市成交额 20 日量比'), p('cnAmount', '两市成交额'), r.above60, r.highLow, p('cnNorthTurnover', '北向成交额')]
   const inflow = [r.etfFlow, r.funds, r.accounts]
   const leverage = [p('cnMarginRatio', '融资余额 ÷ 流通市值'), p('cnMarginYoy', '融资余额同比'), p('cnMarginBuyShare', '融资买入占成交额'), p('cnIfBasis', '沪深300 期指年化基差'), p('cnImBasis', '中证1000 期指年化基差'), p('cnMarginBalance', '两融余额')]
   const environment = [p('cnM1M2', 'M1 − M2 剪刀差'), p('cnTenYear', '10 年期国债收益率'), p('cnShibor3m', 'Shibor 3 个月'), p('cnLpr1y', '1 年期 LPR'), p('cnPmi', '制造业 PMI'), p('cnPpi', 'PPI 同比'), p('cnM1Yoy', 'M1 同比'), p('cnM2Yoy', 'M2 同比')]
   const profit = [p('cnPpiChange6', 'PPI 同比近 6 个月变化'), p('cnCsi300EpsYoy', '沪深300 每股盈利同比'), p('cnCsi300Roe', '沪深300 ROE'), p('cnCapacityUtil', '工业产能利用率'), p('cnPpi', 'PPI 同比'), p('cnM1M2', 'M1 − M2 剪刀差')]
   const questions: Question[] = [
     { title: 'A 股贵不贵？', items: valuation, offense: '估值不贵', defense: '估值偏贵', neutral: '估值适中' },
-    { title: '大家的情绪如何？', items: [...mood.slice(0, 6), p('cnTurnover', '两市换手率')], offense: '偏冷（逆向看是机会）', defense: '偏热（要防回调）', neutral: '情绪中性' },
+    { title: '大家的情绪如何？', items: [...mood.slice(0, 6), p('cnTurnover', '成交额占流通市值的比例')], offense: '偏冷（逆向看是机会）', defense: '偏热（要防回调）', neutral: '情绪中性' },
     { title: '成交和参与度？', items: [p('cnVolumeRatio', '成交额 20 日量比'), r.above60, r.highLow], offense: '参与广、量能足', defense: '参与度偏弱', neutral: '量能一般' },
     { title: 'ETF申赎与参与意愿如何？', items: inflow, offense: '申购与开户偏热', defense: '申购与开户偏冷', neutral: '参与意愿一般' },
     { title: '杠杆和对冲情绪？', items: leverage.slice(0, 5), offense: '杠杆不高、对冲盘悲观', defense: '杠杆偏高、情绪乐观', neutral: '高低互见（看下方各项）' },

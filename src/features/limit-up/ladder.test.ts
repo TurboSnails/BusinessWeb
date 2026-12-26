@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { buildLadder, ladderCopyText } from './ladder'
+import { buildLadder, ladderCopyText, streakLabel } from './ladder'
+import { limitUpPlain } from './plain'
 import type { LimitUpConcept, LimitUpStock } from '../../types'
 
-const stock = (code: string, boards: number, time: string, pct = 10): LimitUpStock => ({ code, name: `股${code}`, currentPrice: 10, changePercent: pct, limitUpTime: time, marketCap: 50, consecutiveDays: boards })
+const stock = (code: string, boards: number, time: string, pct = 10, spanDays: number | null = boards || null): LimitUpStock => ({ code, name: `股${code}`, currentPrice: 10, changePercent: pct, limitUpTime: time, marketCap: 50, boards, spanDays })
 const concept = (name: string, stocks: LimitUpStock[]): LimitUpConcept => ({ name, stockCount: stocks.length, changePercent: 1, stocks } as LimitUpConcept)
 
 describe('buildLadder', () => {
@@ -21,6 +22,12 @@ describe('buildLadder', () => {
     expect(tiers.flatMap(t => t.stocks.map(s => s.code)).sort()).toEqual(['2', '3'])
   })
   it('生成可复制文本', () => {
-    expect(ladderCopyText(buildLadder([concept('A', [stock('1', 2, '09:31:00')])], true))).toBe('2板：股1(1)')
+    expect(ladderCopyText(buildLadder([concept('A', [stock('1', 2, '09:31:00')])], true))).toBe('连着涨停 2 天：股1(1)')
+  })
+  it('N 等于 M 才算连着；不等写几天里几次；没给 N 不说连着', () => {
+    const tiers = buildLadder([concept('A', [stock('1', 4, '09:31:00', 10, 8), stock('2', 4, '09:32:00'), stock('3', 4, '09:33:00', 10, null), stock('4', 0, '09:34:00')])], true)
+    expect(tiers.map(streakLabel)).toEqual(['连着涨停 4 天', '8 天里涨停 4 次', '涨停 4 次（没给天数）', '第一天涨停'])
+    const card = limitUpPlain(tiers, [], null)
+    expect(card.rows.map(r => `${r.label}|${r.word}`)).toEqual(['连着两天以上涨停|1 只', '第一天涨停|1 只', '中间有天没涨停|1 只', '没给天数，看不出连没连|1 只', '一天没断的，最多|4 天'])
   })
 })

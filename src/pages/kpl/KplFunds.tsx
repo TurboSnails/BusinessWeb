@@ -133,10 +133,10 @@ export default function KplFunds(): JSX.Element {
         <Verdict view={view} />
         {rankings && view.rankingsNote && <p className="mm-method kf-archive" role="note">{view.rankingsNote}</p>}
         <div className="kep-stack">
-          <MoodFold id="kf-market" title="整个市场的钱是进是出" defaultOpen
+          <MoodFold id="kf-market" title="沪深两市的大额订单，买得多还是卖得多？" defaultOpen
             plain={latest.main === null ? '当天没取到大单数字。' : `${cnDay(view.historyAsOf)}大单合计${latest.main < 0 ? '净卖出' : '净买入'} ${yuan(latest.main)}。`}
-            description="全市场主力资金净流入：东方财富沪深汇总（上证与深证），不含北交所；金额单位：亿元。">
-            <dl className="kf-summary">{([['主力净额', latest.main], ['超大单净额', latest.superLarge], ['大单净额', latest.large], ['中单净额', latest.medium], ['小单净额', latest.small]] as const).map(([label, value]) => <div key={label}><dt>{label}</dt><dd className={tone(value)}>{money(value)}</dd></div>)}</dl>
+            description="只算沪深两市。正数是买得多，负数是卖得多。金额按亿元算。">
+            <dl className="kf-summary">{([['大单和超大单合计', latest.main], ['其中：超大单', latest.superLarge], ['其中：大单', latest.large], ['中单净额', latest.medium], ['小单净额', latest.small]] as const).map(([label, value]) => <div key={label} className={label.startsWith('其中') ? 'kf-part' : undefined}><dt>{label}</dt><dd className={tone(value)}><span className="nowrap-unit">{money(value)}</span></dd></div>)}</dl>
             <Segmented items={ranges} value={range} onChange={setRange} label="历史范围" />
             <MoodChart label="沪深主力资金净流入历史走势" points={history.map(d => ({ date: d.date, value: d.main === null ? null : d.main / 1e8 }))} format={v => `${v.toFixed(2)} 亿`} refs={[{ value: 0, label: '零净流入' }]} />
             <p className="mm-method">曲线显示每日净额，缺失日期留空。正值为净流入，负值为净流出。</p>

@@ -169,12 +169,18 @@ describe('INVEST_GROUPS', () => {
     }
   })
 
-  it('道与术、综合投资策略框架标为舍弃：折叠在最后，每页都带舍弃说明', () => {
+  it('旧方法和停更名单在最后一组折叠，搜索可找回原地址', () => {
     const archived = INVEST_GROUPS[INVEST_GROUPS.length - 1]
     expect(archived.id).toBe('archived')
     expect(archived.collapsed).toBe(true)
-    expect(archived.links.map(l => l.path)).toEqual(['/trading-philosophy', '/investment-strategy', '/mainland-investment-targets'])
-    for (const l of archived.links) expect(l.archived, l.path).toMatch(/^已舍弃/)
+    expect(archived.links.map(l => l.path)).toEqual(['/trading-philosophy', '/investment-strategy', '/mainland-investment-targets', '/lab/etf-macd-good', '/lab/etf-hs300-timing', '/lab/etf-watch-pool'])
+    for (const l of archived.links) {
+      expect(l.archived, l.path).toContain('存档')
+      expect(searchPages(l.label)).toContainEqual(expect.objectContaining({ path: l.path, archived: true }))
+    }
+    expect(searchPages('沪深300择时名单')[0].path).toBe('/lab/etf-hs300-timing')
+    expect(appSource).toContain('<Route path="/lab/etf-timing-portfolio" element={<Navigate to="/lab/etf-watch-pool" replace />} />')
+    expect(paths('signals')).toContain('/lab/etf-uptrend')
     const elsewhere = INVEST_GROUPS.filter(g => g.id !== 'archived').flatMap(g => g.links)
     expect(elsewhere.some(l => l.archived)).toBe(false)
   })
@@ -308,6 +314,9 @@ describe('searchPages', () => {
     expect(searchPages('不存在的词', pages)).toEqual([])
   })
   it('页面名支持拼音首字母（如 zhcl → 综合策略）', () => {
+    for (const query of ['作者的模拟持仓', '模拟持仓', 'wdcc', 'zzdmncc']) {
+      expect(searchPages(query)).toContainEqual(expect.objectContaining({ path: '/invest/my-plan', label: '作者的模拟持仓' }))
+    }
     const hit = searchPages('zhcl')
     expect(hit.some(p => p.path === '/invest/strategy' && p.p === 'zhcl')).toBe(true)
     expect(searchPages('gsyj').some(p => p.path === '/research-notes')).toBe(true)

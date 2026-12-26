@@ -1,0 +1,419 @@
+{
+ "asOf": "2026-12-24",
+ "line": 0.03,
+ "from": "2017-01-01",
+ "tradingDays": 2335,
+ "daysAbove": 166,
+ "latest": {
+  "premium": 0.0477,
+  "code": "161125"
+ },
+ "all": {
+  "startDays": 166,
+  "stillWaiting": 62,
+  "medianDays": 2.0,
+  "p75": 4,
+  "p90": 6,
+  "maxDays": 10,
+  "backWithin30OfAll": 0.627,
+  "moreMedian": 0.0194,
+  "moreMean": 0.0191,
+  "moreWorst": -0.0342,
+  "moreBest": 0.0727,
+  "waitedBetter": 0.904
+ },
+ "before2017Waits": {
+  "startDays": 32,
+  "stillWaiting": 0,
+  "medianDays": 24.0,
+  "p75": 49,
+  "p90": 93,
+  "maxDays": 141,
+  "backWithin30OfAll": 0.625,
+  "moreMedian": 0.0835,
+  "moreMean": 0.1118,
+  "moreWorst": -0.0393,
+  "moreBest": 0.309,
+  "waitedBetter": 0.844
+ },
+ "like5to7": {
+  "startDays": 31,
+  "stillWaiting": 22,
+  "medianDays": 3,
+  "p75": 5,
+  "p90": 8,
+  "maxDays": 8,
+  "backWithin30OfAll": 0.29,
+  "moreMedian": 0.0303,
+  "moreMean": 0.0341,
+  "moreWorst": -0.0101,
+  "moreBest": 0.0649,
+  "waitedBetter": 0.889
+ },
+ "byYear": {
+  "2014": {
+   "days": 117,
+   "above": 0
+  },
+  "2015": {
+   "days": 183,
+   "above": 1
+  },
+  "2016": {
+   "days": 65,
+   "above": 31
+  },
+  "2017": {
+   "days": 202,
+   "above": 5
+  },
+  "2018": {
+   "days": 219,
+   "above": 3
+  },
+  "2019": {
+   "days": 236,
+   "above": 2
+  },
+  "2020": {
+   "days": 240,
+   "above": 17
+  },
+  "2021": {
+   "days": 236,
+   "above": 0
+  },
+  "2022": {
+   "days": 238,
+   "above": 8
+  },
+  "2023": {
+   "days": 242,
+   "above": 0
+  },
+  "2024": {
+   "days": 242,
+   "above": 20
+  },
+  "2025": {
+   "days": 243,
+   "above": 19
+  },
+  "2026": {
+   "days": 237,
+   "above": 92
+  }
+ },
+ "lastRun": {
+  "from": "2026-09-22",
+  "tradingDays": 62,
+  "days": 93,
+  "lowest": 0.0308,
+  "highest": 0.0977,
+  "ifBoughtOnLastDay": {
+   "moreMedian": 0.0146,
+   "moreWorst": -0.0413,
+   "waitedBetter": 0.59
+  }
+ },
+ "onlyOneFundDays": 926,
+ "spells": [
+  {
+   "from": "2017-03-17",
+   "to": "2017-03-17",
+   "backOn": "2017-03-20",
+   "days": 3,
+   "peak": 0.0644,
+   "open": false
+  },
+  {
+   "from": "2017-03-31",
+   "to": "2017-03-31",
+   "backOn": "2017-04-05",
+   "days": 5,
+   "peak": 0.045,
+   "open": false
+  },
+  {
+   "from": "2017-04-13",
+   "to": "2017-04-18",
+   "backOn": "2017-04-19",
+   "days": 6,
+   "peak": 0.0346,
+   "open": false
+  },
+  {
+   "from": "2017-04-26",
+   "to": "2017-04-26",
+   "backOn": "2017-04-27",
+   "days": 1,
+   "peak": 0.0325,
+   "open": false
+  },
+  {
+   "from": "2018-02-05",
+   "to": "2018-02-08",
+   "backOn": "2018-02-09",
+   "days": 4,
+   "peak": 0.04,
+   "open": false
+  },
+  {
+   "from": "2018-10-10",
+   "to": "2018-10-10",
+   "backOn": "2018-10-11",
+   "days": 1,
+   "peak": 0.037,
+   "open": false
+  },
+  {
+   "from": "2019-08-05",
+   "to": "2019-08-05",
+   "backOn": "2019-08-06",
+   "days": 1,
+   "peak": 0.043,
+   "open": false
+  },
+  {
+   "from": "2019-08-23",
+   "to": "2019-08-23",
+   "backOn": "2019-08-26",
+   "days": 3,
+   "peak": 0.0317,
+   "open": false
+  },
+  {
+   "from": "2020-02-13",
+   "to": "2020-02-13",
+   "backOn": "2020-02-14",
+   "days": 1,
+   "peak": 0.0456,
+   "open": false
+  },
+  {
+   "from": "2020-02-25",
+   "to": "2020-03-25",
+   "backOn": "2020-03-26",
+   "days": 30,
+   "peak": 0.1253,
+   "open": false
+  },
+  {
+   "from": "2020-06-11",
+   "to": "2020-06-11",
+   "backOn": "2020-06-12",
+   "days": 1,
+   "peak": 0.0351,
+   "open": false
+  },
+  {
+   "from": "2020-09-03",
+   "to": "2020-09-03",
+   "backOn": "2020-09-04",
+   "days": 1,
+   "peak": 0.0698,
+   "open": false
+  },
+  {
+   "from": "2022-04-21",
+   "to": "2022-05-05",
+   "backOn": "2022-05-06",
+   "days": 15,
+   "peak": 0.0422,
+   "open": false
+  },
+  {
+   "from": "2022-05-18",
+   "to": "2022-05-18",
+   "backOn": "2022-05-19",
+   "days": 1,
+   "peak": 0.039,
+   "open": false
+  },
+  {
+   "from": "2022-09-13",
+   "to": "2022-09-13",
+   "backOn": "2022-09-14",
+   "days": 1,
+   "peak": 0.0494,
+   "open": false
+  },
+  {
+   "from": "2022-10-14",
+   "to": "2022-10-14",
+   "backOn": "2022-10-17",
+   "days": 3,
+   "peak": 0.0301,
+   "open": false
+  },
+  {
+   "from": "2024-04-01",
+   "to": "2024-04-02",
+   "backOn": "2024-04-03",
+   "days": 2,
+   "peak": 0.0335,
+   "open": false
+  },
+  {
+   "from": "2024-07-04",
+   "to": "2024-08-01",
+   "backOn": "2024-08-02",
+   "days": 29,
+   "peak": 0.0477,
+   "open": false
+  },
+  {
+   "from": "2024-09-03",
+   "to": "2024-09-03",
+   "backOn": "2024-09-04",
+   "days": 1,
+   "peak": 0.0336,
+   "open": false
+  },
+  {
+   "from": "2024-11-27",
+   "to": "2024-11-27",
+   "backOn": "2024-11-28",
+   "days": 1,
+   "peak": 0.034,
+   "open": false
+  },
+  {
+   "from": "2024-12-18",
+   "to": "2024-12-19",
+   "backOn": "2024-12-20",
+   "days": 2,
+   "peak": 0.057,
+   "open": false
+  },
+  {
+   "from": "2024-12-30",
+   "to": "2025-01-16",
+   "backOn": "2025-01-17",
+   "days": 18,
+   "peak": 0.0501,
+   "open": false
+  },
+  {
+   "from": "2025-01-27",
+   "to": "2025-01-27",
+   "backOn": "2025-02-05",
+   "days": 9,
+   "peak": 0.0337,
+   "open": false
+  },
+  {
+   "from": "2025-11-13",
+   "to": "2025-12-04",
+   "backOn": "2025-12-05",
+   "days": 22,
+   "peak": 0.0572,
+   "open": false
+  },
+  {
+   "from": "2025-12-17",
+   "to": "2025-12-17",
+   "backOn": "2025-12-18",
+   "days": 1,
+   "peak": 0.0328,
+   "open": false
+  },
+  {
+   "from": "2026-02-12",
+   "to": "2026-02-12",
+   "backOn": "2026-02-13",
+   "days": 1,
+   "peak": 0.0332,
+   "open": false
+  },
+  {
+   "from": "2026-03-06",
+   "to": "2026-03-06",
+   "backOn": "2026-03-09",
+   "days": 3,
+   "peak": 0.0338,
+   "open": false
+  },
+  {
+   "from": "2026-03-18",
+   "to": "2026-03-27",
+   "backOn": "2026-03-30",
+   "days": 12,
+   "peak": 0.0345,
+   "open": false
+  },
+  {
+   "from": "2026-06-01",
+   "to": "2026-06-05",
+   "backOn": "2026-06-08",
+   "days": 7,
+   "peak": 0.0377,
+   "open": false
+  },
+  {
+   "from": "2026-06-17",
+   "to": "2026-06-17",
+   "backOn": "2026-06-18",
+   "days": 1,
+   "peak": 0.0371,
+   "open": false
+  },
+  {
+   "from": "2026-07-16",
+   "to": "2026-08-07",
+   "backOn": "2026-08-10",
+   "days": 25,
+   "peak": 0.0554,
+   "open": false
+  },
+  {
+   "from": "2026-08-17",
+   "to": "2026-09-01",
+   "backOn": "2026-09-02",
+   "days": 16,
+   "peak": 0.0439,
+   "open": false
+  },
+  {
+   "from": "2026-09-09",
+   "to": "2026-12-24",
+   "backOn": null,
+   "days": 106,
+   "peak": 0.0977,
+   "open": true
+  }
+ ],
+ "before2017": [
+  {
+   "from": "2015-08-21",
+   "to": "2015-08-21",
+   "backOn": "2015-08-24",
+   "days": 3,
+   "peak": 0.0318,
+   "open": false
+  },
+  {
+   "from": "2016-02-05",
+   "to": "2016-02-05",
+   "backOn": "2016-03-02",
+   "days": 26,
+   "peak": 0.0564,
+   "open": false
+  },
+  {
+   "from": "2016-07-26",
+   "to": "2016-12-13",
+   "backOn": "2016-12-14",
+   "days": 141,
+   "peak": 0.2943,
+   "open": false
+  }
+ ],
+ "cheapestCount": {
+  "513500": 1005,
+  "161125": 932,
+  "513650": 157,
+  "159655": 122,
+  "159612": 119
+ }
+}

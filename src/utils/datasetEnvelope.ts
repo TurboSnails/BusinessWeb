@@ -6,7 +6,7 @@
 //   asOf            数据日（YYYY-MM-DD，最新一条真实观测的日期；不是生成时间）
 //   asOfByMarket    混合市场文件的可选数据日 { cn | hk | us: YYYY-MM-DD | null }，分别按各市场交易日历判断
 //   generatedAt     生成时间（UTC ISO）
-//   frequency       更新频率：intraday | daily | weekly | monthly | quarterly | irregular | static
+//   frequency       更新频率：intraday | daily | weekly | monthly | quarterly | annual | irregular | static
 //   expectedLagDays 允许落后的天数：calendar 为交易所时按交易日计（截至「应已落地的最近交易日」），days 时按自然日计
 //   calendar        判断过期用的日历：cn | hk | us | days（本项目补充字段，算过期离不开它）
 //   units           { 字段路径: 单位 }，如 { 'pct': '%', 'close': 'CNY' }；只如实声明，不在这里改换单位
@@ -21,7 +21,7 @@
 // 生产脚本用 scripts/lib/dataset-envelope.mjs 写外壳，两边的识别规则由测试对齐。
 import { addDays, daysBetween, latestReadySession, marketDate, tradingDaysBetween } from '../../scripts/lib/trading-calendar.mjs'
 
-export const DATASET_FREQUENCIES = ['intraday', 'daily', 'weekly', 'monthly', 'quarterly', 'irregular', 'static'] as const
+export const DATASET_FREQUENCIES = ['intraday', 'daily', 'weekly', 'monthly', 'quarterly', 'annual', 'irregular', 'static'] as const
 export const DATASET_CALENDARS = ['cn', 'hk', 'us', 'days'] as const
 export const DATASET_MARKETS = ['cn', 'hk', 'us'] as const
 export const DATASET_STATUSES = ['complete', 'partial'] as const

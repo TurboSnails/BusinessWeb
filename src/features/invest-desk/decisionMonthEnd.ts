@@ -1,3 +1,4 @@
+import { MONTHLY_SHARE } from '../investment-plan/ownerPlan'
 // 月底会不会换档：是否触发、降到哪一档都以综合策略的 tacticalWatch 为准，这里只负责对照正式档位、
 // 判断数据能不能用，并把条件写成一句话。月中结果只作提示，不改正式档位。
 import { latestReadySession } from '../../../scripts/lib/trading-calendar.mjs'
@@ -60,7 +61,7 @@ export function monthEndOutlook(file: CompositeFile | null | undefined, official
   if (!hasFirstClose && latestReadySession('us', now).slice(0, 7) < month) return { status: 'pending' }
   if (!mtd || tactical.below === null) return { status: 'unknown', reason: '本月均线读数缺失' }
   const age = dayDiff(mtd.lastClose.date, today)
-  if (mtd.month !== today.slice(0, 7) || !(age >= 0 && age <= MAX_CLOSE_AGE)) return { status: 'unknown', reason: `本月均线读数停在 ${mtd.lastClose.date}` }
+  if (mtd.month !== today.slice(0, 7) || !(age >= 0 && age <= MAX_CLOSE_AGE)) return { status: 'unknown', reason: `标普的收盘价停在 ${mtd.lastClose.date}` }
   const asOf = mtd.lastClose.date
   const { remaining } = mtd
   if (!(remaining > 0)) return { status: 'closed', asOf }
@@ -96,10 +97,10 @@ export function monthEndOutlook(file: CompositeFile | null | undefined, official
     likely: !macro && !!trigger && gap >= LIKELY_GAP && remaining <= LIKELY_DAYS }
 }
 
-/** 「月底很可能从 85% 调到 70%」；离触发线不远时只说「可能」。cap 为自设美股上限（%） */
-export function monthEndHeadline({ from, to, likely }: Extract<MonthEnd, { status: 'change' }>, cap = 100): string {
+/** 提醒只针对按月调整的那部分策略资金；离触发线不远时只说「可能」。cap 为自设美股上限（%） */
+export function monthEndHeadline({ from, to, likely, direction }: Extract<MonthEnd, { status: 'change' }>, cap = 100): string {
   const pct = (tier: TierId) => Math.round(cap * TIER_EQUITY_SHARE[tier]) + '%'
-  return `月底${likely ? '很可能' : '可能'}从 ${pct(from)} 调到 ${pct(to)}`
+  return `按月调整的那 ${MONTHLY_SHARE}%，股票月底${likely ? '很可能' : '可能'}从 ${pct(from)} ${direction === 'down' ? '降' : '升'}到 ${pct(to)}`
 }
 
 export const MID_MONTH_NOTE = '月中观察不改变正式档位，以月底定档为准。'

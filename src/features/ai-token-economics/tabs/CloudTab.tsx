@@ -94,10 +94,10 @@ export default function CloudTab(): JSX.Element {
       </section>
 
       <section className="ate-section" aria-labelledby="ate-backlog">
-        <h2 id="ate-backlog">积压订单：已签未确认的合同还在增加</h2>
+        <h2 id="ate-backlog">积压订单：多数还在增加，甲骨文变少了</h2>
         <p>增速能否持续，要看已签未确认的合同（RPO / 积压订单）。各家最新一季：微软商业 RPO {yi(backlogNow.ms.value)}、Oracle RPO {yi(backlogNow.orcl.value)}、AWS 积压 {yi(backlogNow.aws.value)}、Google Cloud 积压 {yi(backlogNow.gcp.value)}、CoreWeave 积压 {yi(backlogNow.cw.value)}美元。各家定义、期限和覆盖范围不同（微软商业 RPO 含非云产品，Google 的积压首次纳入 TPU 硬件），这里不相加。</p>
         <TimeSeriesChart title="积压订单与剩余履约义务" unit="美元，各家最新口径" series={backlog} format={bn} log>
-          <p>Oracle 的 RPO 在 2025 年 8 月一个季度从 1,380 亿跳到 4,550 亿美元，微软在 2025 年底从 3,920 亿跳到 6,250 亿（含 OpenAI 新增约 2,500 亿美元的 Azure 承诺），Google Cloud 从 2025 年中的 1,060 亿涨到 {yi(backlogNow.gcp.value)}，AWS 2026 年三个季度翻了一倍多。微软与 Oracle 最近两三个季度基本走平，AWS、Google 仍在快速上升。</p>
+          <p>Oracle 的 RPO 在 2025 年 8 月一个季度从 1,380 亿跳到 4,550 亿美元，微软在 2025 年底从 3,920 亿跳到 6,250 亿（含 OpenAI 新增约 2,500 亿美元的 Azure 承诺），Google Cloud 从 2025 年中的 1,060 亿涨到 {yi(backlogNow.gcp.value)}，AWS 2026 年三个季度翻了一倍多。微软最近两三个季度基本走平，AWS、Google 仍在快速上升。Oracle 最新一季（到 2026 年 11 月）少了 260 亿美元。</p>
           <p className="ate-note">口径不同，不宜直接相加比较：RPO 含尚未开始履约的长期合同（微软加权平均期限约 2.3 年、约 30% 在 12 个月内确认），积压订单的定义各家略有差异。合同高度集中在少数 AI 实验室：微软 2025 年底的 RPO 中约 45% 来自 OpenAI（之后未再披露占比），AWS 2026 年一季度另签 Anthropic 逾 1,000 亿美元的新协议；若这些客户融资或收入不及预期，积压订单会打折。</p>
         </TimeSeriesChart>
       </section>
@@ -137,7 +137,7 @@ export default function CloudTab(): JSX.Element {
         <p>大云的资本开支，最终会变成台积电的订单。12 月 4 日台积电在亚利桑那动土第五座晶圆厂，魏哲家当着客户的面说：<b>「我已经没有更多晶圆可以分给你们了。」</b>他说缺的不是客户，是机器：ASML、应用材料、泛林的设备交得不够快，想多要产能，先去找他们。</p>
         <ul>
           <li><b>需求比产能大</b>：AMD 苏姿丰当场追着要晶圆，苹果说这里今年给它产了 1 亿颗以上芯片。和下面大云管理层说的「需求超过供给、产能不够」是同一件事的上游一环。</li>
-          <li><b>瓶颈往设备商移</b>：谁掌握光刻、刻蚀设备的交期，谁就更有议价力，这对<TabLink tab="invest" section="ate-inv-fab">代工与设备这一层</TabLink>偏多。</li>
+          <li><b>瓶颈往设备商移</b>：谁掌握光刻、刻蚀设备的交期，谁就更有议价力，这对<TabLink tab="invest" section="ate-lay-fab">造芯片和造机器这一层</TabLink>是好事。</li>
           <li><b>数字别看花眼</b>：现场说再投 1000 亿美元，美国总投资约 2650 亿；特朗普喊出更大的数，台积电事后澄清总额不变。</li>
         </ul>
         <details className="ate-sources"><summary>原话与出处</summary>

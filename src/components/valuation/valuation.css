@@ -21,7 +21,7 @@
   font-size: 16px;
 }
 .valuation-eyebrow {
-  font-size: 11px;
+  font-size: .75rem;
   letter-spacing: 0.13em;
   color: var(--text-secondary);
   font-weight: 650;
@@ -408,5 +408,5 @@
   margin-top: 8px;
 }
 /* 没装服务的人先看这条：直接去能用的一键估算 */
-.valuation-page a.valuation-quick__go { margin-left: 8px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: var(--accent-ink); color: #fff; font-weight: 600; text-decoration: none; }
+.valuation-page a.valuation-quick__go { margin-top: 10px; display: flex; width: fit-content; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: var(--accent-ink); color: #fff; font-weight: 600; text-decoration: none; }
 details.valuation-warning > summary { min-height: 32px; font-weight: 600; }

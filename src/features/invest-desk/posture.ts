@@ -1,18 +1,13 @@
 import { useEffect, useState } from 'react'
-import { z } from 'zod'
 import { loadDataJson } from '../../utils/dataJson'
 import { datasetFreshness, isCalendarDate } from '../../utils/datasetEnvelope'
 import { isDailyFile } from '../macro-posture/composite/daily'
-import { TIER_BY_CODE, tierFromCode } from '../macro-posture/composite/timeline/dailyMath'
+import { tierFromCode } from '../macro-posture/composite/timeline/dailyMath'
 import type { DailyFile } from '../macro-posture/composite/types'
 
-const tier = z.enum(TIER_BY_CODE).nullable()
-const date = z.string().refine(isCalendarDate)
-export const postureSnapshot = z.object({
-  date, final: tier, regime: tier, official: z.boolean(), stale: z.boolean(), partial: z.boolean(),
-  lastOfficial: z.object({ date, final: tier }).nullable(),
-})
-export type PostureSnapshot = z.infer<typeof postureSnapshot>
+import type { PostureSnapshot } from './postureSnapshot'
+export type { PostureSnapshot } from './postureSnapshot'
+
 export type PostureData = { summary: PostureSnapshot; file: DailyFile }
 
 const flag = (n: unknown) => n === 0 || n === 1

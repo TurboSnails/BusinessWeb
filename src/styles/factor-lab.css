@@ -97,7 +97,7 @@
   padding: 0 6px;
   border: 1px solid var(--cs-line);
   border-radius: 4px;
-  font-size: 0.72rem;
+  font-size: .75rem;
   line-height: 1.6;
   color: var(--text-secondary);
   white-space: nowrap;

@@ -3,18 +3,17 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { LeadText, Page, Segmented } from '../components/ui'
 import TrioNav from '../features/combined-strategy/TrioNav'
 import VerdictBar from '../features/combined-strategy/VerdictBar'
-import { RULE_VERSION as CYCLE_RULE_VERSION } from '../features/market-cycle/engine'
 import AhRadarView from '../features/market-radar/ah/AhRadarView'
 import { useMarketRadar } from '../features/market-radar/load'
 import RadarView from '../features/market-radar/RadarView'
 import '../styles/market-radar.css'
 
 export const MARKET_RADAR_LEAD =
-  '看股市现在热不热：贵不贵、买的人多不多。只供参考，不改变仓位。'
+  '看看股票贵不贵。再看大家已经把多少钱放在股票里。只供参考，不改变仓位。'
 
 /** A股 / 港股页签的导语 */
 export const MARKET_RADAR_LEAD_AH =
-  '六维读数来自牛熊周期面板，仅供观察，未经检验，不改变仓位。'
+  '这页用牛熊周期页的数据看股市冷热。还没验证这些数能不能预测涨跌。只作参考，不用调整股票比例。'
 
 export const MARKET_RADAR_FOOTER =
   '美股雷达的规则先验设定并公开历史检验；验证期只作报告、不参与挑选。A股、港股读数借自牛熊周期面板，未经检验。读数来自公开数据源。只描述股市冷热与各维度现状，不改变仓位，不构成买卖建议。'
@@ -66,11 +65,6 @@ export default function MarketRadar(): JSX.Element {
       {market === 'us' && <VerdictBar />}
       <TrioNav />
       <footer className="mr-footer" role="note">
-        <p>
-          {market !== 'us'
-            ? `六维规则 ${CYCLE_RULE_VERSION}`
-            : radar.status === 'ready' ? `规则版本 ${radar.data.ruleVersion}` : '规则版本 radar-v1'}
-        </p>
         <p>{MARKET_RADAR_FOOTER}</p>
       </footer>
     </Page>

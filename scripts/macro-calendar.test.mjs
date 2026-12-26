@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { LPR_NOTE, collect, easternToIso, ecbEntries, fomcEntries, manualItems, parseEntry, parsePage, regionOf, windowOf, zonedToIso } from './macro-calendar.mjs'
+import { LPR_NOTE, bojEntries, collect, easternToIso, ecbEntries, fomcEntries, manualItems, parseEntry, parsePage, regionOf, windowOf, zonedToIso } from './macro-calendar.mjs'
 
 // 2026-12-18 21:30 北京时间 = 13:30 UTC
 const at = (iso) => Date.parse(iso) / 1000
@@ -71,7 +71,7 @@ test('美东时间换算处理夏令时：1 月、11 月下旬用 EST，3 月中
   assert.equal(fomcEntries().find(e => e.item.id === 'manual:fomc:2026-12-09:decision').item.day, '2026-12-10')
 })
 
-test('FOMC 手动条目：未来 8 周内的决议、发布会与决议后三周的纪要；源站同一天有同类条目就让位', () => {
+test('手动条目：未来 8 周内的决议、发布会与决议后三周的纪要；源站同一天有同类条目就让位', () => {
   const window = { from: '2026-12-11', to: '2027-01-22' }
   const items = manualItems([], window)
   assert.deepEqual(items.map(i => [i.day, i.title]), [
@@ -80,10 +80,13 @@ test('FOMC 手动条目：未来 8 周内的决议、发布会与决议后三周
     ['2027-01-28', '美联储主席召开 FOMC 新闻发布会'],
     ['2027-02-04', '欧洲央行公布利率决议（2 月 3–4 日会议）'],
     ['2027-02-04', '欧洲央行行长召开货币政策新闻发布会'],
+    ['2027-01-22', '日本央行公布利率决议（1 月 21–22 日会议）'],
+    ['2027-01-22', '日本央行行长召开货币政策新闻发布会'],
   ])
-  assert.ok(items.every(i => i.manual && i.importance >= 3 && i.url.includes(i.id.startsWith('manual:fomc') ? 'federalreserve.gov' : 'ecb.europa.eu')))
+  const site = { fomc: 'federalreserve.gov', ecb: 'ecb.europa.eu', boj: 'boj.or.jp' }
+  assert.ok(items.every(i => i.manual && i.importance >= 3 && i.url.includes(site[i.id.split(':')[1]])))
   const fetched = [{ day: '2027-01-28', title: 'FOMC利率决策(上限)' }, { day: '2026-12-31', title: '美联储公布货币政策会议纪要' }]
-  assert.deepEqual(manualItems(fetched, window).map(i => i.id), ['manual:fomc:2027-01-27:press', 'manual:ecb:2027-02-04:decision', 'manual:ecb:2027-02-04:press'])
+  assert.deepEqual(manualItems(fetched, window).map(i => i.id), ['manual:fomc:2027-01-27:press', 'manual:ecb:2027-02-04:decision', 'manual:ecb:2027-02-04:press', 'manual:boj:2027-01-22:decision', 'manual:boj:2027-01-22:press'])
 })
 
 test('抓取结果合并手动条目；上次文件里的手动条目不按段沿用', async () => {
@@ -91,7 +94,7 @@ test('抓取结果合并手动条目；上次文件里的手动条目不按段�
   const request = async () => ({ code: 20000, data: { items: [] } })
   const body = await collect({ now, request, previous: { items: [] } })
   assert.deepEqual(body.items.map(i => i.id), [
-    'manual:fomc:2026-12-30:minutes', 'manual:fomc:2027-01-27:decision', 'manual:fomc:2027-01-27:press',
+    'manual:fomc:2026-12-30:minutes', 'manual:boj:2027-01-22:decision', 'manual:boj:2027-01-22:press', 'manual:fomc:2027-01-27:decision', 'manual:fomc:2027-01-27:press',
     'manual:ecb:2027-02-04:decision', 'manual:ecb:2027-02-04:press',
   ])
 })
@@ -109,8 +112,25 @@ test('欧洲央行：法兰克福 14:15 决议、14:45 发布会，按欧洲夏�
   assert.deepEqual(manualItems(fetched, window, ecbEntries()), [])
 })
 
+test('日本央行：决议没有固定钟点，只排日期；行长发布会东京 15:30；源站有同类条目就让位', () => {
+  const jan = bojEntries().filter(e => e.item.day === '2027-01-22')
+  assert.deepEqual(jan.map(e => [e.item.at, e.item.timeKnown, e.item.region]), [
+    ['2027-01-22T03:00:00.000Z', false, 'jp'], ['2027-01-22T06:30:00.000Z', true, 'jp'],
+  ])
+  // 2026-12-18 源站的写法
+  const fetched = [{ day: '2027-01-22', title: '日本央行公布利率决议' }, { day: '2027-01-22', title: '日本央行行长植田和男召开货币政策新闻发布会' }]
+  assert.deepEqual(manualItems(fetched, { from: '2027-01-15', to: '2027-01-30' }, bojEntries()), [])
+})
+
 test('LPR 条目附人民银行没有议息日的说明，其他数据不附', () => {
   const lpr = parseEntry(row({ country: '中国', title: '12月一年期贷款市场报价利率(LPR)' }))
   assert.equal(lpr.note, LPR_NOTE)
   assert.equal(parseEntry(row()).note, undefined)
+})
+
+test('元旦后整窗返回空列表时保留原日历', async () => {
+  await assert.rejects(collect({
+    now: new Date('2027-01-02T04:00:00Z'), previous: { items: [{ day: '2027-01-05' }] },
+    request: async () => ({ code: 20000, data: { items: [] } }),
+  }), /保留上次日程/)
 })

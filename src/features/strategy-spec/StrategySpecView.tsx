@@ -68,7 +68,7 @@ const FOLDED: Record<string, string> = { evidence: '历史数据表', alternativ
 /** 现行版每章先用一句大白话说清，细则点开再看。只给现行版：旧版的规矩可能不一样。换版本改了规则时一起核对 */
 export const CHAPTER_PLAIN: Record<string, string> = {
   overview: '每个月看一次，按五个档位放股票，平时不动。',
-  scope: '只管买美股的那笔钱，不管 A 股和港股。',
+  scope: '只管「按月调整」的那份美股。个股、一直拿着的标普、A 股和港股都不管。',
   tiers: '分五档，最少放三成，最多全放。经济越好，放得越多。',
   'macro-score': '看工作好不好找、借钱难不难、钱多不多、物价涨得快不快，打一个总分。',
   breakers: '出现特别坏的情况，直接规定最多只能放多少。',

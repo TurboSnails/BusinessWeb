@@ -274,7 +274,7 @@
   .mt-table:has(.mt-outcome) th:nth-child(2) { width: 27%; }
 }
 @media (max-width: 767px) {
-  .mt-page .invest-outline__link { padding-inline: 3px; font-size: .84rem; }
+  .mt-page .invest-outline__link { padding-inline: 8px; font-size: .84rem; }
   .mt-two .mt-section { margin-top: 14px; }
   .mt-page .mt-table table, .mt-table tbody, .mt-table tr, .mt-table td {
     display: block;
@@ -300,3 +300,8 @@
 .mt-co .mt-co__rating { flex-wrap:wrap; }
 .mt-page .mt-cos { grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
 .mt-co .mt-reminder { color: color-mix(in srgb, #c25527 68%, var(--text-primary)); font-weight: 650; line-height: 1.6; font-size: .86rem; }
+
+@media (max-width: 640px) {
+  .mt-brief .plain-card dl > [data-row="next"] { display: block; }
+  .mt-brief .plain-card [data-row="next"] dd { text-align: left; }
+}

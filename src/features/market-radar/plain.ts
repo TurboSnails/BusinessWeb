@@ -8,7 +8,7 @@ type Tone = 'good' | 'mid' | 'bad' | 'missing'
 const LINE = 1 / 3
 const WORDS: Record<RadarDimensionId, { label: string; good: string; mid: string; bad: string }> = {
   valuation: { label: '价格', good: '不贵', mid: '不贵也不便宜', bad: '偏贵' },
-  crowding: { label: '买的人', good: '不多', mid: '不多不少', bad: '已经很多' },
+  crowding: { label: '大家手里的股票', good: '不多', mid: '不多不少', bad: '已经很多' },
   earnings: { label: '公司赚钱', good: '在变多', mid: '变化不大', bad: '在变少' },
   trading: { label: '走势', good: '偏强', mid: '一般', bad: '偏弱' },
   liquidity: { label: '市场上的钱', good: '在变松', mid: '不松不紧', bad: '在变紧' },

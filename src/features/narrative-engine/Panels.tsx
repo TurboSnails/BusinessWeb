@@ -3,9 +3,11 @@ import React, { useMemo, useState } from 'react'
 import PlainCard from '../../components/PlainCard'
 import PlainFold from '../../components/PlainFold'
 import { Segmented, TableWrap, type TabItem } from '../../components/ui'
+import { latestReadySession, tradingDaysBetween } from '../../../scripts/lib/trading-calendar.mjs'
+import { monthDay } from '../../utils/monthDay'
 import { EquityChart, IntensityLine, ScoreBar, Sparkline } from './Charts'
 import {
-  HORIZON_TERM, SCORE_LABEL, STATE_LABEL, STATE_ORDER, WORRY_TREND, kindLabel, oosHit, outcomeText, pct, prob, tone,
+  HORIZON_TERM, SCORE_LABEL, SCORE_MAX, STATE_LABEL, STATE_ORDER, WORRY_TREND, kindLabel, oosHit, outcomeText, pct, prob, tone,
   type Forecast, type GapKind, type NarrativeData, type StatRow, type Theme, type ThemeState,
 } from './model'
 
@@ -23,7 +25,7 @@ function ThemeCard({ t, nameOf }: { t: Theme; nameOf: Map<string, string> }): JS
         <div>
           <h3 className="ne-card__title">{t.name} <StateBadge state={t.state} /></h3>
           <p className="ne-card__sub">
-            {t.horizon ? `${HORIZON_TERM[t.horizon]}主题 · ` : ''}机会分 {t.opportunity}
+            {t.horizon ? `${HORIZON_TERM[t.horizon]}主题 · ` : ''}热度排名分 {t.opportunity}（满分 {SCORE_MAX}，分高不代表会涨）
             {t.parent ? ` · 归属「${nameOf.get(t.parent) ?? t.parent}」` : ''}
           </p>
         </div>
@@ -36,23 +38,31 @@ function ThemeCard({ t, nameOf }: { t: Theme; nameOf: Map<string, string> }): JS
 
 // ------------------------------------------------------------------ 市场总览
 
+/** 数据日之后已经过了几个交易日；只差一天算正常（当晚才更新） */
+export const missedSessions = (week: string, now = new Date()): number => {
+  const n = tradingDaysBetween('cn', week, latestReadySession('cn', now))
+  return n > 1 ? n : 0
+}
 const leadersOf = (data: NarrativeData): Theme[] => data.themes.filter(t => t.state === 'expanding' || t.state === 'overheated').slice(0, 6)
 const namesOf = (list: { name: string }[]): string => list.slice(0, 3).map(t => t.name).join('、')
 
 /** 总览最上面的大白话卡片：只换说法，数字全部来自数据文件 */
-export function OverviewCard({ data }: { data: NarrativeData }): JSX.Element {
+export function OverviewCard({ data, now = new Date() }: { data: NarrativeData; now?: Date }): JSX.Element {
   const count = (s: ThemeState): number => data.overview.stateCounts[s] ?? 0
   const worry = [...data.worries].sort((a, b) => (b.intensity ?? 0) - (a.intensity ?? 0))[0]
   const week = data.benchWeek
+  const late = missedSessions(data.week, now)
+  const partial = data.weekComplete ? '' : late ? `（只算到 ${monthDay(data.week)}）` : '（这周还没走完）'
   return (
-    <PlainCard testId="ne-card" title={`现在 ${count('expanding') + count('overheated')} 个题材在涨势里，过热的 ${count('overheated')} 个`}
-      action="不用做任何事。这只是研究线索，不是买卖信号。"
+    <PlainCard testId="ne-card" title={`${late ? `${monthDay(data.week)}时` : '现在'} ${count('expanding') + count('overheated')} 个题材在涨势里，过热的 ${count('overheated')} 个`}
+      action="这里看哪些话题正在升温。也看市场在担心什么。今天不用据此买卖。"
       rows={[
         { id: 'top', label: '排在前面的', word: namesOf(leadersOf(data)) || '暂时没有', tone: 'mid' },
-        { id: 'worry', label: '市场最担心的', word: worry?.intensity != null ? `${worry.label}（${worry.intensity} 分，满分 100）` : '数据不足', tone: 'mid' },
-        { id: 'week', label: '这周大盘', word: Number.isFinite(week) ? `${week >= 0 ? '涨' : '跌'} ${Math.abs(week * 100).toFixed(1)}%${data.weekComplete ? '' : '（这周还没走完）'}` : '数据不足', tone: 'mid' },
+        { id: 'worry', label: '市场最担心的', word: worry?.intensity != null ? `${worry.label.replace('与全球流动性', '和全球资金是否紧张')}。本站给这项担忧打了 ${worry.intensity} 分，满分 ${SCORE_MAX}。分数越高，表示担忧越强。` : '数据不足', tone: 'mid' },
+        { id: 'week', label: late ? `${monthDay(data.week)}那周大盘` : '这周大盘', word: Number.isFinite(week) ? `${week >= 0 ? '涨' : '跌'} ${Math.abs(week * 100).toFixed(1)}%${partial}` : '数据不足', tone: 'mid' },
         { id: 'lead', label: '能不能提早发现新题材', word: data.backtest.lead.lift < 1.1 ? '不能，和瞎猜差不多' : `是瞎猜的 ${data.backtest.lead.lift} 倍`, tone: 'mid' },
-      ]} />
+      ]}
+      note={late ? `数据停在 ${monthDay(data.week)}，之后 ${late} 个交易日没拿到新的。下面说的都是那天的情况，不是今天的。` : undefined} />
   )
 }
 
@@ -73,7 +83,7 @@ export function OverviewPanel({ data, nameOf, goTab }: { data: NarrativeData; na
       </PlainFold>
 
       <PlainFold id="ne-core" title="当前核心主题" plain={leaders.length ? `涨势里排在最前的是 ${namesOf(leaders)}。` : '现在没有处在涨势里的题材。'}>
-        <p className="ne-hint">扩张或过热、按机会分排序。过热不等于马上结束，看「担忧中心」与「未来预测」里的退潮概率。</p>
+        <p className="ne-hint">扩张或过热、按热度排名分排序。过热不等于马上结束，看「担忧中心」与「未来预测」里的退潮概率。</p>
         <ul className="ne-cards">{leaders.map(t => <ThemeCard key={t.code} t={t} nameOf={nameOf} />)}</ul>
       </PlainFold>
       <PlainFold id="ne-emerging" title="正在冒头的主题" plain={emerging.length ? `刚起步的有 ${namesOf(emerging)} 等，多数走不远。` : '现在没有刚起步的题材。'}>
@@ -96,7 +106,7 @@ export function OverviewPanel({ data, nameOf, goTab }: { data: NarrativeData; na
         {changes.length === 0 ? <p className="ne-empty">本周没有主题换阶段。</p> : (
           <TableWrap label="本周换阶段的主题">
             <table className="ne-table">
-              <thead><tr><th>主题</th><th>上周</th><th>本周</th><th>机会分</th></tr></thead>
+              <thead><tr><th>主题</th><th>上周</th><th>本周</th><th>热度排名分</th></tr></thead>
               <tbody>{changes.map(c => (
                 <tr key={c.code}><td>{c.name}</td><td><StateBadge state={c.from} /></td><td><StateBadge state={c.to} /></td><td className="ne-num">{c.opportunity}</td></tr>
               ))}</tbody>
@@ -155,7 +165,7 @@ export function ThemesPanel({ data, nameOf }: { data: NarrativeData; nameOf: Map
       {data.clusters.length > 0 && (
         <section className="ne-section">
           <h2>父子主题</h2>
-          <p className="ne-hint">活跃主题按近 52 周周度超额收益的相关性自动归组（相关 ≥ 0.7），组内机会分最高的当父主题。</p>
+          <p className="ne-hint">活跃主题按近 52 周周度超额收益的相关性自动归组（相关 ≥ 0.7），组内热度排名分最高的当父主题。</p>
           <ul className="ne-list">{data.clusters.map(c => <li key={c.leader}><b>{nameOf.get(c.leader) ?? c.leader}</b>：{c.members.filter(m => m !== c.leader).map(m => nameOf.get(m) ?? m).join('、')}</li>)}</ul>
         </section>
       )}
@@ -217,7 +227,7 @@ export function GapsPanel({ data }: { data: NarrativeData }): JSX.Element {
   const byCode = useMemo(() => new Map(data.themes.map(t => [t.code, t])), [data.themes])
   return (
     <div className="ne-panel">
-      <p className="ne-hint">v1 没有接入财报与分析师一致预期，「证据」用趋势持续性代替（跑赢得稳 ≈ 真需求在慢慢兑现）；每个象限历史上判断对了几次，见卡片底部的样本外命中率。</p>
+      <p className="ne-hint">这里没看公司财报。「证据」只是看涨得稳不稳。每个象限历史上判断对了几次，见卡片底部的样本外命中率。</p>
       <div className="ne-quadrants">
         {GAP_ORDER.map(k => {
           const rule = data.rules.gap[k]
@@ -324,9 +334,9 @@ export function BacktestPanel({ data, today }: { data: NarrativeData; today: str
       </div>
       <section className="ne-section">
         <h2>机会组合</h2>
-        <p className="ne-hint">每周持有机会分最高的 10 个主题（剔除过热与结束），等权、周调仓、单边成本 0.1%。概念指数不能直接买，这是检验评分的工具，不是可执行策略。全程：年化 {pct(p.all?.cagr)} vs 基准 {pct(p.all?.benchCagr)}，最大回撤 {pct(p.all?.maxDd)} vs {pct(p.all?.benchMaxDd)}。</p>
+        <p className="ne-hint">每周持有热度排名分最高的 10 个主题（剔除过热与结束），等权、周调仓、单边成本 0.1%。概念指数不能直接买，这是检验评分的工具，不是可执行策略。全程：年化 {pct(p.all?.cagr)} vs 基准 {pct(p.all?.benchCagr)}，最大回撤 {pct(p.all?.maxDd)} vs {pct(p.all?.benchMaxDd)}。</p>
         <EquityChart curve={b.curve} splitDate={data.rules.splitDate} />
-        <p className="ne-hint">机会分权重每 13 周按此前 52 次已实现的 13 周超额重选（只用已到期数据）：{b.variantLog.map(v => `${v.from} 起 ${v.variant}`).join('，')}。当前 {data.rules.currentVariant}（{data.rules.variants[data.rules.currentVariant]?.note}）。</p>
+        <p className="ne-hint">热度排名分的权重每 13 周按此前 52 次已实现的 13 周超额重选（只用已到期数据）：{b.variantLog.map(v => `${v.from} 起 ${v.variant}`).join('，')}。当前 {data.rules.currentVariant}（{data.rules.variants[data.rules.currentVariant]?.note}）。</p>
       </section>
       <section className="ne-section">
         <h2>预测准确率</h2>
@@ -350,7 +360,7 @@ export function BacktestPanel({ data, today }: { data: NarrativeData; today: str
       <section className="ne-section">
         <h2>发现提前量</h2>
         <p className="ne-hint">「大行情」事后定义为：从某周起未来 26 周相对中证全指的超额排进当周前 {Math.round(b.lead.window.top * 100)}%，且之前 26 周没进过。在行情开始前 {b.lead.window.before} 周到开始后 {b.lead.window.after} 周之间，引擎把它标成萌芽或验证就算发现。随机基线 = 同样窗口里任挑一个概念恰好被标出的概率。</p>
-        <p>{b.lead.episodes} 段大行情里标出 {b.lead.flagged} 段（{prob(b.lead.coverage)}），随机基线 {prob(b.lead.baseline)}，{b.lead.lift < 1.1 ? '价格与成交量做的「萌芽」判断目前没有好于随机——提前发现新主题还要靠文本、产业与财报信息，这是 v1 最大的短板。' : `是随机的 ${b.lead.lift} 倍。`}在行情开始前就标出的占 {prob(b.lead.beforeStart)}；标出时间相对起点的中位数 {b.lead.medianLeadWeeks ?? '—'} 周（正数 = 提前）。</p>
+        <p>{b.lead.episodes} 段大行情里标出 {b.lead.flagged} 段（{prob(b.lead.coverage)}），随机基线 {prob(b.lead.baseline)}，{b.lead.lift < 1.1 ? '价格与成交量做的「萌芽」判断目前没有好于随机——提前发现新主题还要靠文本、产业与财报信息，这是目前最大的短板。' : `是随机的 ${b.lead.lift} 倍。`}在行情开始前就标出的占 {prob(b.lead.beforeStart)}；标出时间相对起点的中位数 {b.lead.medianLeadWeeks ?? '—'} 周（正数 = 提前）。</p>
         <ul className="ne-list">{b.lead.recent.slice().reverse().map(e => <li key={e.code + e.date}>{e.date} {e.name}（随后 26 周超额 {pct(e.fwd)}）：{e.lead != null ? (e.lead > 0 ? `提前 ${e.lead} 周标出` : e.lead === 0 ? '当周标出' : `晚 ${-e.lead} 周标出`) : '没有标出'}</li>)}</ul>
       </section>
       <section className="ne-section">

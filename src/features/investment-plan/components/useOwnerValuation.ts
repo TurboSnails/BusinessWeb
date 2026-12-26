@@ -5,9 +5,10 @@ import { parseOwnerValuation, type OwnerValuationFile } from '../ownerValuation'
 
 export type OwnerValuationState = { status: 'loading' } | { status: 'error' } | { status: 'done'; file: OwnerValuationFile }
 
-export function useOwnerValuation(): OwnerValuationState {
+export function useOwnerValuation(enabled = true): OwnerValuationState {
   const [state, setState] = useState<OwnerValuationState>({ status: 'loading' })
   useEffect(() => {
+    if (!enabled) return
     let alive = true
     loadDataJson<unknown>('owner-valuation.json').then(
       raw => {
@@ -17,7 +18,7 @@ export function useOwnerValuation(): OwnerValuationState {
       () => { if (alive) setState({ status: 'error' }) },
     )
     return () => { alive = false }
-  }, [])
+  }, [enabled])
   return state
 }
 

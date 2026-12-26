@@ -11,7 +11,8 @@ import { PageTitle } from '../components/ui/PageTabs'
 import MoodChart, { type Point } from '../features/market-mood/MoodChart'
 import KplTabs, { KPL_DISCLAIMER } from '../features/market-mood/KplTabs'
 import MoodFold from '../features/market-mood/MoodFold'
-import { amountChange, money, moodRows, riseFall, SHORT_TERM_ACTION } from '../features/market-mood/plain'
+import { glueNumbers } from '../utils/plainWrap'
+import { amountChange, moodRows, riseFall, SHORT_TERM_ACTION } from '../features/market-mood/plain'
 import { asMarketMood, forecastSeries, lastDays, MARKETS, METHOD, previousDay, type Amount, type MarketMood, type MoodDay, type MoodLatest } from '../features/market-mood/model'
 import { loadDataJson } from '../utils/dataJson'
 import '../styles/market-mood.css'
@@ -48,11 +49,19 @@ const HEAT: Record<string, string> = { 偏热: '偏热', 偏冷: '偏冷', 中�
 const heatOf = (l: MoodLatest): string | null => (l.composite === null ? null : HEAT[l.zone] ?? l.zone)
 
 /* ---------- 顶部总览 ---------- */
-function TopPanel({ l, hsPrev }: { l: MoodLatest; hsPrev: number | null }): JSX.Element {
-  const hs = l.amount.total - l.amount.bj
+/** 沪深两市今天和上一交易日的成交额。两天取同一个来源：优先指数成交额历史（同花顺、复盘页用的口径），没有今天时两天都用本页每日采集 */
+export function hsTurnover(m: MarketMood): { hs: number; hsPrev: number | null } {
+  const { date, amount } = m.latest
+  const today = m.amountHistory.find(d => d.date === date)
+  if (today) return { hs: today.total, hsPrev: [...m.amountHistory].reverse().find(d => d.date < date)?.total ?? null }
+  const prev = previousDay(m)?.amount
+  return { hs: amount.total - amount.bj, hsPrev: prev ? prev.total - prev.bj : null }
+}
+
+function TopPanel({ l, hs, hsPrev }: { l: MoodLatest; hs: number; hsPrev: number | null }): JSX.Element {
   const change = amountChange(hsPrev === null ? null : hs, hsPrev)
   return (
-    <PlainFold id="mm-overview" title="成交额和热度" plain={`成交 ${money(l.amount.total)}${change && `，沪深两市${change}`}。`}>
+    <PlainFold id="mm-overview" title="成交额比昨天多还是少" plain={glueNumbers(change ? `沪深两市${change}。` : '缺少上一交易日的成交额。')}>
     <section className="mm-top" aria-label="今日总览">
       <div className="mm-top__cell">
         <span className="mm-top__label">沪深京全A · 实际量能</span>
@@ -78,7 +87,7 @@ function TopPanel({ l, hsPrev }: { l: MoodLatest; hsPrev: number | null }): JSX.
 function Composite({ l }: { l: MoodLatest }): JSX.Element {
   const v = l.composite ?? 0
   return (
-    <MoodFold id="mm-composite" title="综合强度" plain={heatOf(l) ? `热度分 ${num(l.composite)}（满分 100），${heatOf(l)}。` : '热度分当天算不出来。'}>
+    <MoodFold id="mm-composite" title="综合强度" plain={heatOf(l) ? `热度分 ${num(l.composite)}（满分 100），${heatOf(l)}。这是本页自己的算法，和同花顺情绪页不是一个分。` : '热度分当天算不出来。'}>
       <div className="mm-thermo">
         <svg className="mm-thermo__bar" viewBox="0 0 100 8" preserveAspectRatio="none" role="img" aria-label={`综合强度 ${num(l.composite)}，${l.zone}`}>
           <rect className="mm-thermo__track" x="0" y="0" width="100" height="8" rx="4" />
@@ -226,7 +235,7 @@ function Volume({ m }: { m: MarketMood }): JSX.Element {
   }, [m, market])
   const label = MARKETS.find(x => x.key === market)!.label
   return (
-    <MoodFold id="mm-volume" title="市场量能" defaultOpen={view === 'today'} plain={`当天一共成交 ${money(m.latest.amount.total)}。`} actions={<Segmented items={[{ id: 'history', label: '历史量能' }, { id: 'today', label: '当日' }]} value={view} onChange={setView} label="量能视图" />}>
+    <MoodFold id="mm-volume" title="最近每天成交了多少钱" defaultOpen={view === 'today'} plain="展开看每日成交额，也可以切换到当天走势。" actions={<Segmented items={[{ id: 'history', label: '历史量能' }, { id: 'today', label: '当日' }]} value={view} onChange={setView} label="量能视图" />}>
       {view === 'today' ? <IntradayView l={m.latest} /> : (
         <>
           <div className="mm-volume__controls">
@@ -425,17 +434,17 @@ export default function MarketMood(): JSX.Element {
 function MoodBody({ m }: { m: MarketMood }): JSX.Element {
   const l = m.latest
   const prev = previousDay(m)
-  const hsPrev = [...m.amountHistory].reverse().find(d => d.date < l.date)?.total ?? null
+  const { hs, hsPrev } = hsTurnover(m)
   const hasSeeded = m.history.some(d => d.seeded)
   const heat = heatOf(l)
   return (
     <>
       <PageDataFreshness checkedAt={m.generatedAt} dataDates={[l.date]} note="收盘后更新" />
       <PlainCard testId="kpl-plain" title={heat ? `短线情绪${heat}` : '短线情绪这次算不出来'} action={SHORT_TERM_ACTION}
-        rows={moodRows({ up: l.up, down: l.down, zt: l.zt, dt: l.dt, amount: l.amount.total, change: hsPrev === null ? '' : `沪深两市${amountChange(l.amount.total - l.amount.bj, hsPrev)}` })}
-        note={`${l.date} 收盘后的数字。${heat ? `热度分 ${num(l.composite)}，满分 100，越高越热。` : ''}`} />
+        rows={moodRows({ up: l.up, down: l.down, zt: l.zt, dt: l.dt, amount: l.amount.total, scope: '沪深京股票', change: amountChange(hs, hsPrev) })}
+        note={`${l.date} 收盘后的数字。${heat ? `热度分 ${num(l.composite)}，满分 100，越高越热。这是本页自己的算法，和同花顺情绪页不是一个分。` : ''}`} />
       <div className="mm-folds">
-      <TopPanel l={l} hsPrev={hsPrev} />
+      <TopPanel l={l} hs={hs} hsPrev={hsPrev} />
       <Composite l={l} />
       <Breadth l={l} />
       <LimitUpPerf l={l} />

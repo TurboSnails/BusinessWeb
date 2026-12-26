@@ -48,21 +48,20 @@ function Ruler({ data }: { data: Pick<JixingStarData, 'bands' | 'star' | 'band'>
 function Hero({ data }: { data: JixingStarData }): JSX.Element {
   const main = data.neutral ?? data
   const tone = starTone(main.star)
-  return <Card as="section" className="mm-card js-hero" title={data.neutral ? '行业中性星级' : '中证全指口径星级'} description={`数据日 ${main.asOf}（收盘后计算，不做盘中更新）`}>
+  return <Card as="section" className="mm-card js-hero" title={`${data.neutral ? '各行业分别计算后取平均' : '把整个市场合在一起算'}，今天 ${main.star.toFixed(1)} 星`} description={`数据日 ${main.asOf}（收盘后计算，不做盘中更新）`}>
     <div className="js-hero__main">
-      <p className="js-hero__star"><strong>{main.star.toFixed(1)}</strong><span>星</span></p>
       <div className="js-hero__meta">
         <Badge tone={tone}>{main.band}</Badge>
         <p className="js-hero__change">
           较上一交易日{main.prevDate && main.prevStar !== null ? `（${main.prevDate}，${fix(main.prevStar, 1)} 星）` : ''}：
           <b className={main.change === null || main.change === 0 ? '' : main.change > 0 ? 'mm-down' : 'mm-up'}>{main.change === null ? '—' : `${signed(main.change)} 星`}</b>
         </p>
-        <p className="mm-method">星级越高越便宜；变化为正（绿）表示估值较前一日更低。未截断的原始值 {fix(main.raw, 4)}。</p>
+        <p className="mm-method">星级越高，说明越便宜。</p>
       </div>
     </div>
     <Ruler data={{ bands: data.bands, star: main.star, band: main.band }} />
     {data.neutral ? <div className="js-hero__comparison">
-      <p><strong>中证全指口径星级 {data.star.toFixed(1)} 星</strong> · {data.asOf}</p>
+      <p><strong>把整个市场合在一起算，今天 {data.star.toFixed(1)} 星</strong> · {data.asOf}</p>
       <p>股债性价比 {data.inputs.erp.value === null ? '—' : `${fix(data.inputs.erp.value)} 个百分点`} · {data.asOf}</p>
       <SampleFootnote>{METHOD.neutralErp}</SampleFootnote>
     </div> : <SampleFootnote>暂无行业中性数据。</SampleFootnote>}
@@ -169,6 +168,12 @@ function HistoryCard({ data }: { data: JixingStarData }): JSX.Element {
   </PlainFold>
 }
 
+/** 数据里的参考值带记录备注和约等号（「≈5.0（在小程序看到）」），页面只说大白话：约 5.0 星 */
+function refText(ref: string): string {
+  const text = ref.replace(/（[^）]*）/g, '').replace(/^≈/, '约 ')
+  return text.includes('星') ? text : text.replace(/(\d(?:\.\d)?)(?!.*\d)/, '$1 星')
+}
+
 function checkValue(star: number | null, ref: StarCheck): string {
   if (star === null) return '—'
   if (ref.refMax === undefined) return `${star.toFixed(1)} 星`
@@ -188,9 +193,9 @@ function ChecksCard({ data }: { data: JixingStarData }): JSX.Element {
   const neutral = new Map(data.neutral?.checks.map(row => [row.date, row]))
   const last = data.checks.at(-1)
   const own = last ? neutral.get(last.date)?.star ?? last.star : null
-  const plain = last && own !== null ? `最近一次对照（${last.date}）：别人给 ${last.ref}，本站算 ${own.toFixed(1)} 星。` : '和别人公开的星级对一对。'
+  const plain = last && own !== null ? `最近一次对照（${last.date}）：银行螺丝钉给${refText(last.ref)}。本站算 ${own.toFixed(1)} 星。` : '和别人公开的星级对一对。'
   return <PlainFold id="js-checks" title="与螺丝钉星级对照" plain={plain}>
-    <p className="mm-method">参考值来自公开文章及用户的小程序观察。偏差为本站星级减去参考星级，单位为星。</p>
+    <p className="mm-method">参考值来自公开文章和小程序里看到的数。偏差为本站星级减去参考星级，单位为星。</p>
     <TableWrap label="星级对照" stickyFirst>
       <table className="mm-table js-table">
         <thead><tr>{['日期', '螺丝钉参考星级', '行业中性星级', '行业中性样本窗口', '中证全指口径星级'].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
@@ -200,7 +205,7 @@ function ChecksCard({ data }: { data: JixingStarData }): JSX.Element {
           const missingLabel = check?.window && check.window.min < (data.neutral?.minWeeks ?? 156) ? '样本不足' : '估值数据缺失'
           return <tr key={c.date}>
             <th scope="row">{c.date}</th>
-            <td>{c.ref}</td>
+            <td>{refText(c.ref)}</td>
             <td className="num">{insufficient ? missingLabel : checkValue(check?.star ?? null, c)}</td>
             <td>{checkWindow(check?.window ?? null)}</td>
             <td className="num">{checkValue(c.star, c)}</td>
@@ -241,16 +246,17 @@ export default function JixingStar(): JSX.Element {
       <PageTitle>今天几星 · 今日星级</PageTitle>
       <JixingTabs />
       <p className="mm-disclaimer">{JIXING_DISCLAIMER}</p>
-      {loading ? <p role="status">正在读取星级数据…</p> : error ? (
+      {loading ? <p role="status" className="hold-screen">正在读取星级数据…</p> : error ? (
         <LoadError reason="星级数据这份读数现在拿不到。" detail={error} onRetry={retry} />
       ) : !data ? <EmptyState title="暂无星级数据">收盘后更新，待公开数据发布。</EmptyState> : <>
-        <JixingPlain plain={starPlain(data)} note={`星星越多越便宜，最多 5.9 颗。数据到 ${(data.neutral ?? data).asOf}，每天收盘后更新一次。`} />
+        <JixingPlain closeDate={(data.neutral ?? data).asOf} plain={starPlain(data)} note={`星星越多越便宜，最多 5.9 颗。${data.neutral ? '每个行业先单独算，再取平均。' : ''}`} />
         <Hero data={data} />
         {data.neutral && <IndustriesCard data={data.neutral} />}
         <InputsCard data={data} />
         <HistoryCard data={data} />
         <ChecksCard data={data} />
         <PlainFold id="js-method" title="计算方法" plain="两种算法：一种不让银行地产拉偏，一种看整个市场。每天收盘后算一次。">
+          <p>按范围和小数位调整前，星级是 {fix((data.neutral ?? data).raw, 4)}。</p>
           <HowTo title="点开看两种算法和数据来源">
           <h3 className="js-sub">行业中性口径</h3>
           <ul className="js-list">

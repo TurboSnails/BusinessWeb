@@ -23,16 +23,16 @@ a.ss-btn--primary{color:var(--pine-ink)}
 }
 :is(.ss-hero__art--desk, .ss-hero__art--night) {
   inset: 0 0 0 39%;
-  background-position: center 56%;
-  background-size: cover;
-  background-repeat: no-repeat;
+  overflow: hidden;
   mask-image: linear-gradient(90deg, transparent, #000 31%);
 }
-.ss-hero__art--desk { background-image: url('../assets/window-desk.webp'); }
-.ss-hero__art--night {
-  background-image: url('../assets/window-night.webp');
-  background-position: center 38%;
+.ss-hero__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--art-position, center 56%);
 }
+.ss-hero__art--night { --art-position: center 38%; }
 .ss-hero__date {
   display: flex;
   align-items: center;
@@ -309,7 +309,7 @@ a.ss-btn--primary{color:var(--pine-ink)}
 
 @media (max-width: 1023px) {
   .ss-hero:not(.ss-hero--sub) { padding: 32px 47% 32px 4%; }
-  :is(.ss-hero__art--desk, .ss-hero__art--night) { left: 43%; background-position: 78% center; mask-image: linear-gradient(90deg, transparent 2%, #000 35%); }
+  :is(.ss-hero__art--desk, .ss-hero__art--night) { left: 43%; --art-position: 78% center; mask-image: linear-gradient(90deg, transparent 2%, #000 35%); }
   .ss-hero__line { font-size: 1rem; }
   .ss-hero__intro { font-size: .9rem; }
   .ss-hero .ss-btn, .ss-hero .ss-search { padding: 0 14px; }
@@ -336,11 +336,12 @@ a.ss-btn--primary{color:var(--pine-ink)}
   :is(.ss-hero__art--desk, .ss-hero__art--night) {
     inset: auto 0 0;
     height: clamp(172px, 50vw, 295px);
-    background-position: 75% 64%;
-    background-size: 115% auto;
+    --art-position: 75% 64%;
     mask-image: linear-gradient(transparent, #000 24%);
   }
-  .ss-hero__art--night { background-position: 75% 16%; background-size: 109% auto; }
+  .ss-hero__art--desk img { max-width: none; width: 115%; margin-left: -11.25%; }
+  .ss-hero__art--night { --art-position: 75% 16%; }
+  .ss-hero__art--night img { max-width: none; width: 109%; margin-left: -6.75%; }
 }
 @media (max-width: 767px) {
   .ss-hero { margin-top: 0; border-radius: 18px; }

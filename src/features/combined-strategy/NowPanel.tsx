@@ -1,4 +1,5 @@
-import { monthText, tierReadyText } from './freshness'
+import { lastUsSession } from '../../../scripts/lib/macro-posture/calendar.mjs'
+import { awaitingOfficial, monthText, tierReadyText } from './freshness'
 import InputDates from './InputDates'
 import React from 'react'
 import { CalendarDays, ClipboardList, Info, Layers3, TriangleAlert } from 'lucide-react'
@@ -9,7 +10,7 @@ import { OWNER_RESCORE, rescoreMatches, type OwnerRescore } from '../investment-
 import { findCandidate, worst2008Text } from '../strategy-lab/data/objective-rescore'
 import CapCalculator from './CapCalculator'
 import { SATELLITE_MAX_PCT } from './decision'
-import { formatSharePct, HEAT_LABEL, resolveExecutable, SCOPE_NOTE, tierLabel, visibleText } from './labels'
+import { formatSharePct, HEAT_LABEL, PLAN_ACTION, resolveExecutable, SCOPE_NOTE, tierLabel, visibleText } from './labels'
 import type { CombinedStrategyFile } from './types'
 import type { TacticalWatch } from './watch'
 
@@ -47,9 +48,12 @@ export default function NowPanel({
   owner?: OwnerRescore
 }): JSX.Element {
   const { current } = data
+  const review = pendingMonth ? lastUsSession(pendingMonth) : current.nextReview
   const tier = current.macroTier
   const share = formatSharePct(current.equityShare)
   const official = current.official?.tier ? officialText(current.official.month) : null
+  // 雷达缺读数时原文说的是「只按仓位执行」，照样适用
+  const planStep = (text: string) => text.startsWith('雷达读数') || text.startsWith('等待') ? visibleText(text) : PLAN_ACTION
   const action = current.steps.find(step => step.title === '做法')?.text
   const capInput = useEquityCapInput()
   // 港股高股息 ETF 实盘（L-098 C2）读按新目标复算的数据；持仓一行读现组合的重算结果
@@ -85,18 +89,17 @@ export default function NowPanel({
       </div>
       {outdated && <p className="cs-outdated" role="status">正式档位或策略数据待更新。以下仅回看上次读数，暂不据此调整仓位。</p>}
       <div className="cs-execution">
-        <CapCalculator position={position} capInput={capInput} outdated={outdated} />
         <div className="cs-actions">
           <div className="cs-actions__title">
             <h3>{outdated ? '上次执行记录' : title}</h3>
             {heat && <span className="cs-heat" data-hot={current.heat === 'hot'}>市场{heat}</span>}
           </div>
           <p className="cs-now__instruction" data-testid="cs-instruction">{position.text}</p>
-          {action && !pendingMonth && <p className="cs-guidance">{visibleText(action)}</p>}
+          {action && !pendingMonth && <p className="cs-guidance">{planStep(action)}</p>}
           <div className="cs-review-day">
             <CalendarDays size={16} aria-hidden="true"/>
-            {outdated ? '原定复核' : '下次定档'} <b>{current.nextReview || '待确认'}</b>
-            {!outdated && current.nextReview && <span>（{tierReadyText(current.nextReview.slice(0, 7))}能看到结果）</span>}
+            {pendingMonth ? '待确认的月底' : outdated ? '原定复核' : '下次定档'} <b>{review || '待确认'}</b>
+            {!outdated && review && (!pendingMonth || awaitingOfficial(current.official)) && <span>（预计{tierReadyText(review.slice(0, 7))}能看到结果）</span>}
             <a href="#cs-triggers">什么情况会变 ↓</a>
           </div>
           {waiting && <p role="status">{waiting}，再核对月底档位。</p>}
@@ -110,6 +113,7 @@ export default function NowPanel({
             </div>
           )}
         </div>
+        <CapCalculator position={position} capInput={capInput} outdated={outdated} />
       </div>
 
       <div className="cs-now__folds">
@@ -131,7 +135,7 @@ export default function NowPanel({
                 <li key={step.title} data-testid={`cs-step-${step.title}`}>
                   <span className="cs-now__step-no" aria-hidden="true">{i + 1}</span>
                   <strong className="cs-now__step-title">{step.title}</strong>
-                  <span className="cs-now__step-text">{visibleText(step.text)}</span>
+                  <span className="cs-now__step-text">{step.title === '做法' ? planStep(step.text) : visibleText(step.text)}</span>
                 </li>
               ))}
             </ol>

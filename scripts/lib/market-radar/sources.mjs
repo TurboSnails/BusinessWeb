@@ -1,4 +1,5 @@
 import '../fred-user-agent.mjs'
+import { mergeClosingTail, supplementCloses, TREASURY } from '../../../server/officialCloses.mjs'
 import { join } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 import { unzipEntry } from '../../ths-etf-lib.mjs'
@@ -128,6 +129,13 @@ export async function refreshRadarSources({ cache, fetcher, today, localVix, shi
   sources.ofrFsi = await refreshOfrFsi({ cache, fetcher, today, warn })
   sources.realYield = await refresh('DFII10', FRED_CSV + 'DFII10', csv => parseFred(csv, 'DFII10'))
     .catch(error => { warn(`DFII10 暂缺：${error.message}`); return [] })
+  const fredRealYield = sources.realYield
+  const tailPath = join(cache, 'DFII10-treasury-tail.json')
+  const curve = await supplementCloses(fredRealYield, 'DFII10', today, { fetcher, warn })
+  const treasuryTail = [...readJson(tailPath, []), ...curve.slice(fredRealYield.length)]
+  sources.realYield = mergeClosingTail(fredRealYield, treasuryTail, today)
+  writeJsonIfChanged(tailPath, sources.realYield.slice(fredRealYield.length))
+  if (sources.realYield.length > fredRealYield.length) sources.realYieldSource = TREASURY + '?data=daily_treasury_real_yield_curve&field_tdr_date_value=' + today.slice(0, 4)
   sources.dollar = await refresh('DTWEXBGS', FRED_CSV + 'DTWEXBGS', csv => parseFred(csv, 'DTWEXBGS'))
     .catch(error => { warn(`DTWEXBGS 暂缺：${error.message}`); return [] })
   sources.vvix = await cboe('VVIX').catch(error => { warn(`VVIX 暂缺：${error.message}`); return [] })
@@ -962,7 +970,8 @@ export function buildRadarSeries({
     marketSeries(pe.slice(-1), 0, true)[0], today)
   const currentCape = includeLatest(historical.cape, marketSeries(cape.slice(-1), 0, true)[0], today)
   const currentErp = readMarket({ pe: currentPe }, currentPanel, today).erp
-  const tenYearDaily = rows('tenYearDaily')
+  const nominal = macroUs.tenYear?.latest
+  const tenYearDaily = mergeClosingTail(rows('tenYearDaily'), nominal ? [[nominal.date, nominal.value]] : [], today)
   if (currentErp && tenYearDaily.length) {
     const daily = tenYearDaily.findLast(([d]) => d <= today)
     if (daily) {
@@ -971,8 +980,14 @@ export function buildRadarSeries({
     }
   }
   const hy = rows('hyDaily')
-  const vix = new Map(fetched.vix)
-  const vixTerm = fetched.vix3m.flatMap(([d, vix3m]) => vix.has(d) ? [{
+  const localVix = rows('vixDaily')
+  const macroVix = macroUs.vix?.latest
+  const spot = mergeClosingTail(localVix, fetched.vix ?? [], today)
+  // 保留雷达原有的长历史。最近 147 个交易日优先用宏观快照的 FRED 收盘及官方补值。
+  const dailySpot = normalize([...spot, ...(macroUs.vix?.recentCloses ?? []),
+    ...(macroVix ? [[macroVix.date, macroVix.value]] : [])], today)
+  const vix = new Map([...(fetched.vix ?? []), ...dailySpot])
+  const vixTerm = fetched.vix3m.flatMap(([d, vix3m]) => d <= today && vix.has(d) ? [{
     observedOn: d, availableOn: d, value: clean(vix.get(d) / vix3m), vix: vix.get(d), vix3m,
   }] : [])
   const breadth200 = normalize([
@@ -994,8 +1009,18 @@ export function buildRadarSeries({
     const early = marketSeries((fetched.volumeRatioEarly ?? []).filter(([d]) => d < start), 0, true)
     return fillVolumeRatioGaps([...early, ...recent], rows('volume'))
   })()
+  // 已出现在本次来源中的季度可用于当前读数。回放仍用季末后三个月。
+  const publishedQuarter = points => points.filter(p => p.observedOn <= today)
+    .map(p => ({ ...p, availableOn: p.availableOn > today ? today : p.availableOn }))
+  const vixDay = vixTerm.at(-1)?.observedOn ?? today
+  const currentVix = dailySpot.filter(([d]) => d <= vixDay)
+  const spotDay = currentVix.at(-1)?.[0]
+  const fromMacro = spotDay && (macroVix?.date === spotDay || macroUs.vix?.recentCloses?.some(([day]) => day === spotDay))
+  const spotSource = fromMacro ? (macroUs.vix.source ?? FRED_SERIES + 'VIXCLS') : local.vixDaily?.source ?? CBOE + 'VIX_History.csv'
   const current = {
     ...historical,
+    equityShare: publishedQuarter(historical.equityShare),
+    cashShare: publishedQuarter(historical.cashShare),
     netLiquidity: marketSeries(netLiquidity(rows), 0, true),
     hy: marketSeries(hy, 0, true).map(point => {
       const prior = near(hy, addDays(point.observedOn, -28))
@@ -1056,15 +1081,15 @@ export function buildRadarSeries({
     dollar: dollarRows,
     reserves: reservesRows,
     // FRED 季频以季初月标注 → quarterly() 落到季末，可得日为季末后第 3 个月末
-    buffett: quarterly(macroLong(macroUs.buffett, today)),
+    buffett: publishedQuarter(quarterly(macroLong(macroUs.buffett, today))),
     dividendYield: simple('spxDividendYield'),
     putCall: marketSeries(macroLong(macroUs.putCall, today), 0, true),
     skew: simple('skew'),
     hfEquityLs: marketSeries(macroLong(macroUs.hfEquityLs, today), 0, true),
     // 月度序列观测日落到当月月末
     marginGdp: marketSeries(macroLong(macroUs.marginGdp, today).map(([d, value]) => [monthEnd(d), value]), 0, true),
-    vix: marketSeries(rows('vixDaily'), 0, true),
-    vixTrend: vixTrend(rows('vixDaily')),
+    vix: marketSeries(currentVix, 0, true),
+    vixTrend: vixTrend(currentVix),
     trend200: spxSeries.trend200,
     drawdown: spxSeries.drawdown,
     realizedVol: spxSeries.realizedVol,
@@ -1102,7 +1127,7 @@ export function buildRadarSeries({
     sseGap: 'https://finance.yahoo.com/quote/000001.SS/history/',
     vixTerm: CBOE + 'VIX3M_History.csv', impliedCorr: CBOE + 'COR1M_History.csv', gex: 'https://squeezemetrics.com/monitor/dix', breadth200: breadth?.source,
     epsYoy: 'https://shillerdata.com/', forwardEps: sources.spxForwardEpsChange,
-    nfci: FRED_SERIES + 'NFCI', ofrCredit: OFR_FSI, realYield: FRED_SERIES + 'DFII10',
+    nfci: FRED_SERIES + 'NFCI', ofrCredit: OFR_FSI, realYield: fetched.realYieldSource ?? FRED_SERIES + 'DFII10',
     dollar: FRED_SERIES + 'DTWEXBGS', reserves: sources.bankReserves,
     buffett: FRED_SERIES + 'NCBEILQ027S',
     dividendYield: sources.spxDividendYield,
@@ -1111,8 +1136,8 @@ export function buildRadarSeries({
     hfEquityLs: 'https://www.financialresearch.gov/hedge-fund-monitor/',
     marginGdp: 'https://www.finra.org/rules-guidance/key-topics/margin-accounts/margin-statistics',
     // macro-posture-daily 标普收盘：站内 Yahoo 优先、FRED 补充
-    vix: sources.vixDaily,
-    vixTrend: sources.vixDaily,
+    vix: spotSource,
+    vixTrend: spotSource,
     trend200: 'https://finance.yahoo.com/quote/%5EGSPC/history/',
     drawdown: 'https://finance.yahoo.com/quote/%5EGSPC/history/',
     realizedVol: 'https://finance.yahoo.com/quote/%5EGSPC/history/',

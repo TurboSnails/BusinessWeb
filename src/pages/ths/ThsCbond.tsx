@@ -15,6 +15,7 @@ import {
 } from '../../features/ths-cbond/model'
 import { isMissingDataError, loadDataJson } from '../../utils/dataJson'
 import { monthDay } from '../../utils/monthDay'
+import { localDay } from '../../utils/date'
 import '../../styles/market-mood.css'
 import '../../styles/kpl-daban.css'
 import '../../styles/ths-cbond.css'
@@ -48,8 +49,8 @@ const dateOr = (x: string | null | undefined): string => x ?? '—'
 const days = (hit: number | null, need: number | null, calc: number | null): string => (hit == null ? '—' : `${hit} / ${need ?? '—'}${calc ? `（${calc} 日内）` : ''}`)
 
 /* ---------- 大白话结论 ---------- */
-/** 申购日不早于数据日的新债 */
-const upcoming = (d: Data): IssueRow[] => d.issues.filter(r => r.applyDate !== null && r.applyDate >= d.asOf).sort((a, b) => (a.applyDate as string).localeCompare(b.applyDate as string))
+/** 申购日在今天或以后的新债。按打开页面的日子比，不按数据日：周末看时周五那只已经过了 */
+const upcoming = (d: Data, today = localDay()): IssueRow[] => d.issues.filter(r => r.applyDate !== null && r.applyDate >= today).sort((a, b) => (a.applyDate as string).localeCompare(b.applyDate as string))
 
 function Summary({ d }: { d: Data }): JSX.Element {
   const s = d.summary
@@ -60,11 +61,11 @@ function Summary({ d }: { d: Data }): JSX.Element {
     { id: 'median', label: '一半的价格高于', word: `${num(s.medianPrice, 2)} 元`, tone: 'mid' },
     { id: 'premium', label: '比换成股票平均贵', word: pct(s.avgPremium, 2, false), tone: 'mid' },
     { id: 'call', label: '公告要提前收回的', word: `${called.length} 只`, tone: called.length ? 'bad' : 'mid' },
-    { id: 'issue', label: '可以申购的新债', word: next.length ? next.slice(0, 2).map(r => `${r.name}（${(r.applyDate as string).slice(5)}）`).join('、') : '没有', tone: 'mid' },
+    { id: 'issue', label: '新债申购日期', word: next.length ? next.slice(0, 2).map(r => `${r.name}：${monthDay(r.applyDate!)}`).join('；') : '没有', tone: 'mid' },
   ]
   return <PlainCard testId="ths-cbond-summary"
     title={`${monthDay(d.asOf)} ${s.count} 只可转债：${s.up} 只涨，${s.down} 只跌`}
-    action={called.length ? '手里有已公告强赎（公司要低价提前收回）的转债，赶紧看公告里的最后日期，别错过卖出或换股。' : '只用来看行情和避坑，不是买入信号。'}
+    action={called.length ? `以下转债已公告提前收回：${called.map(r => r.name).join('、')}。如果你持有其中的转债，请看公司公告。分别确认最后卖出日和最后转股日。` : '只用来看行情和避坑，不是买入信号。'}
     rows={rows}
     note="可转债是可以换成股票的债券。名单和日期点开下面「套利与条款」看。" />
 }
@@ -288,7 +289,7 @@ const RIGHTS_COLS: Array<Col<IssueRow>> = [
 function Issues({ d }: { d: Data }): JSX.Element {
   const next = upcoming(d)[0]
   return (
-    <PlainFold id="ths-cbond-issues" title="打新债日历" plain={next ? `打新债是申购新发的转债。下一只：${next.name}，${next.applyDate}。` : '打新债是申购新发的转债。现在没有等着申购的。'}>
+    <PlainFold id="ths-cbond-issues" title="打新债日历" plain={next ? `打新债是申购新发的转债。下一只：${next.name}，${next.applyDate}。` : '打新债是申购新发的转债。已公布的名单里，今天以后还没有要申购的。'}>
       <MoreRows total={d.issues.length} unit="只"><StockTable label="打新债" rows={d.issues} cols={ISSUE_COLS} initial={{ key: 'apply', dir: 'desc' }} empty="最近 45 天没有转债申购" /></MoreRows>
       <p className="mm-method">{METHOD.issues}</p>
       <h3 className="cb-subtitle">抢权配债</h3>

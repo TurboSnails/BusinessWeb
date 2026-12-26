@@ -81,3 +81,10 @@ describe('宏观数据日历页', () => {
     expect(await screen.findByText('宏观日历暂时取不到，请稍后重试。')).toBeTruthy()
   })
 })
+
+it('一月把经济数据覆盖期和较远的央行日程分别标出', async () => {
+  vi.setSystemTime(new Date('2027-01-02T04:00:00Z'))
+  load.mockResolvedValue({ data: { ...body, items: [{ ...body.items[4], day: '2027-02-18', at: '2027-02-17T19:00:00Z' }] }, meta: null, freshness: null })
+  page()
+  expect(await screen.findByText(/数据日程 2026-12-11 至 2027-01-22 · 央行日程至 2027-02-18/)).toBeTruthy()
+})

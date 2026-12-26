@@ -127,7 +127,8 @@ describe('KplRank 大白话', () => {
     stub(rankFixture())
     renderPage()
     const card = await screen.findByTestId('kpl-plain')
-    expect(card.querySelector('h3')!.textContent).toMatch(/看的人最多的是人气甲/)
+    expect(card.querySelector('h3')!.textContent).toMatch(/人气甲在东方财富股吧人气榜排第一/)
+    expect(card.textContent).toContain('股吧人气前三名')
     expect(card.textContent).toContain('只看不买')
 
     const folds = [...document.querySelectorAll<HTMLDetailsElement>('details.pf-fold')]

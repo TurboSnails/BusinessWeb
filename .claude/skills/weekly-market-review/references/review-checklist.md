@@ -1,4 +1,4 @@
-# Codex 审查清单（只读）
+# 独立审查清单（只读）
 
 审查对象：`src/content/blog/posts/<slug>.md` 与 manifest 条目；研究底稿 `/tmp/weekly/*.md`。报告写 `/tmp/weekly/review.md`，每条：位置（段落或原句）、问题、证据（数据文件+字段+日期，或来源 URL）、建议改法、严重度（错误/口径/措辞/建议）。
 

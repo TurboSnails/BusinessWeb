@@ -23,6 +23,12 @@ describe('BlogIndex', () => {
     expect(screen.getByText('慢慢投资')).toBeTruthy()
     expect(screen.getByText('13')).toBeTruthy()
   })
+  it('周报列表先读安排和日期，再读市场消息', () => {
+    renderAt('/blog', [{ ...entries[0], tags: ['周报'], summary: '股价涨了。按月调整的那笔钱这周不用动，3 月 8 日中午前后看结果。' }])
+    expect(screen.getByText(/想看本周安排/)).toBeTruthy()
+    expect(screen.getByRole('article').querySelector('p')?.textContent).toBe('按本站方案，按月调整的那笔钱这周不用动。北京时间 3 月 8 日中午前后，再看下个月的结果。股价涨了。')
+  })
+
   it('restores combined search and category filters from the URL, and can reset no-match state', () => {
     renderAt('/blog?category=AI&q=不存在')
     expect(screen.queryByText('投资规则')).toBeNull()

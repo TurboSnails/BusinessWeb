@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { useNearViewport } from '../../hooks/useNearViewport'
 import { Calculator, CalendarDays, ChartNoAxesCombined, ClipboardCheck, FileCheck2, ListChecks, PieChart, ShieldCheck, Wallet, type LucideIcon } from 'lucide-react'
 import { localDay } from '../../utils/date'
 import { rowsOf, summarize } from '../decision-quality/model'
@@ -20,17 +21,18 @@ const quality = '/invest/decision-quality'
 const returns = '/invest/returns'
 const share = (value:number) => (value*100).toFixed(1)+'%'
 
-function Benchmark({risk}: {risk:Extract<RiskView,{status:'ok'}>}) {
+function Benchmark({risk, enabled}: {enabled:boolean; risk:Extract<RiskView,{status:'ok'}>}) {
   // 与收益账本页同一把尺子：用户选过的基准，否则按持仓主要币种
   const benchmark = useMemo(()=>preferredBenchmark(readBook(risk.asOf).ledger),[risk.asOf])
   const [series,setSeries] = useState<BenchmarkSeries|null>()
   useEffect(()=>{
+    if (!enabled) return
     const controller = new AbortController()
     loadBenchmark(benchmark.id,controller.signal).then(data=>{
       if (!controller.signal.aborted) setSeries(data)
     }).catch(()=>{ if (!controller.signal.aborted) setSeries(null) })
     return ()=>controller.abort()
-  },[benchmark.id])
+  },[benchmark.id, enabled])
   const result = useMemo(()=>series && compare(risk.flows,risk.asOf,series,benchmark.currency!=='CNY'),[risk,series,benchmark.currency])
   if (result===undefined) return <>正在读取基准…</>
   if (!result || result.cumulative===null) return <>同期基准暂缺</>
@@ -45,11 +47,11 @@ function Tile({to,icon,title,note}:{to:string;icon:LucideIcon;title:string;note:
   return <article className="rf-panel"><Heading to={to} icon={icon}>{title}</Heading><p>{note}</p></article>
 }
 
-function Portfolio({risk}:{risk:RiskView}) {
+function Portfolio({risk, enabled}:{enabled:boolean; risk:RiskView}) {
   const ok = risk.status==='ok'
   return <>
     <article className="rf-panel" data-kind="holdings">
-      <Heading icon={Wallet} to={ok?returns+'#positions':returns}>我的持仓</Heading>
+      <Heading icon={Wallet} to={ok?returns+'#positions':returns}>我的持仓账本</Heading>
       {ok ? <>
         <p>前三大占比 <b>{share(risk.topShare)}</b>　现金 <b>{share(risk.cashShare)}</b></p>
         <small className="rf-sub">估值日 {risk.asOf}{risk.stale && ' · 待更新'}</small>
@@ -59,13 +61,17 @@ function Portfolio({risk}:{risk:RiskView}) {
       <Heading icon={ChartNoAxesCombined} to={ok?returns+'#performance':returns}>收益归因</Heading>
       {ok ? <>
         <p>累计 TWR <b>{percent(risk.twr)}</b>　年化 XIRR <b>{percent(risk.xirr)}</b></p>
-        <small className="rf-sub">截至 {risk.asOf}{risk.stale && ' · 待更新'} · {risk.twr===null?'累计收益暂缺':<Benchmark risk={risk}/>}</small>
+        <small className="rf-sub">截至 {risk.asOf}{risk.stale && ' · 待更新'} · {risk.twr===null?'累计收益暂缺':<Benchmark risk={risk} enabled={enabled}/>}</small>
       </> : <p>{risk.status==='empty'?'记入流水后，可对比个人收益与同期指数。':'账本或估值不完整，暂不展示收益对比。'}</p>}
     </article>
   </>
 }
 
-export function PersonalOverview({candidates}:{candidates:ReadResult}) {
+export function PersonalOverview({candidates, enabled = true}:{candidates:ReadResult; enabled?:boolean}) {
+  const marker = useRef<HTMLElement>(null)
+  const near = useNearViewport(marker)
+  const { hash } = useLocation()
+  const activeSection = enabled && (near || hash === '#invest-personal' || hash === '#iph-title')
   const today = localDay()
   const data = useMemo(()=>{
     const items = candidates.status==='ok'?candidates.items:[]
@@ -80,13 +86,13 @@ export function PersonalOverview({candidates}:{candidates:ReadResult}) {
     }
   },[candidates,today])
   const {active,risk,rows,targets,stats,broken} = data
-  const upcoming = useUpcoming(active)
-  const {reports,loading,problem,retry} = useReports(targets,today,false)
+  const upcoming = useUpcoming(active, activeSection)
+  const {reports,loading,problem,retry} = useReports(targets,today,false,activeSection)
   const checks = [...reports.values()].flatMap(r=>r.results)
   const count = (key:string) => checks.filter(r=>r.check.state===key).length
   const repeated = stats?.patterns.filter(p=>p.count>1 && p.key!=='other').length
   const showTasks = broken || !!rows.length || !!active.length || risk.status==='unvalued' || risk.status==='broken' || (risk.status==='ok' && risk.stale)
-  return <section id="invest-personal" aria-labelledby="iph-title" className="rf-section iph-personal">
+  return <section ref={marker} id="invest-personal" aria-labelledby="iph-title" className="rf-section iph-personal">
       <header className="rf-head"><h2 id="iph-title" className="rf-h2">我的投资</h2><small className="rf-sub">仅本机 · 隐藏金额</small></header>
     {showTasks && <nav aria-label="今日关注" className="rf-panel iph-tasks">
       <strong><CalendarDays className="rf-icon" aria-hidden="true"/>今日关注</strong>
@@ -99,7 +105,7 @@ export function PersonalOverview({candidates}:{candidates:ReadResult}) {
       {(risk.status==='unvalued' || risk.status==='broken') && <Link data-flag="risk" to={returns}>检查账本</Link>}
     </nav>}
       <div className="iph-grid">
-        <Portfolio risk={risk}/>
+        <Portfolio risk={risk} enabled={activeSection}/>
         <article className="rf-panel" data-kind="review">
           <Heading icon={ClipboardCheck} to={quality}>个人决策质量</Heading>
           {broken || !stats ? <p>本机决策或评估无法读取。</p> : !rows.length ? <p>在<Link to="/candidates">候选池</Link>记录判断和复查日，跟踪执行情况。</p> : <>
