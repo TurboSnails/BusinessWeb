@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>公告不赎回之后，收益从哪里来？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1f3245;background:#f5f4ef;font:16px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:840px;margin:auto;padding:40px 22px}header,footer{font-size:14px;color:#506476}h1{font-size:clamp(21px,4vw,32px);line-height:1.3;margin:12px 0}p{margin:10px 0}nav{display:flex;flex-wrap:wrap;gap:14px;margin:22px 0 12px}select{appearance:auto;padding:6px;background:white;border:1px solid #9ea9ac;border-radius:4px;color:inherit;font:inherit}section{background:#fff;padding:20px;border-top:3px solid #26465a;margin:16px 0}h2{font-size:18px;margin:0}strong{font-size:22px}ul{padding:0;margin:8px 0}li{list-style:none;display:grid;align-items:center;gap:10px;grid-template-columns:150px 1fr 106px;padding:10px 0}li:last-child{border-top:1px solid #ccd7d6;font-weight:bold}li span:last-child{text-align:right}i{height:16px;position:relative;background:linear-gradient(90deg,#f0f4f4 49.7%,#929fa7 49.7% 50.3%,#f0f4f4 50.3%)}em{position:absolute;height:100%}small{color:#5a6a75}aside{padding:12px 16px;background:#fbebd2;border-left:3px solid #d59639;margin:16px 0;font-size:15px}@media(max-width:560px){body{font-size:14px}main{padding:16px 12px}section{padding:12px}li{grid-template-columns:103px 1fr 79px;gap:5px}nav{gap:7px}strong{font-size:18px}}
+</style>
+<main>
+<header>转债研究　 /　 L-220　 ·　 2019–2026</header>
+<h1>公告不赎回之后，收益从哪里来？</h1>
+<p>公告后首个符合条件的开盘买入，持有五个交易日。开盘前跳涨未计入利润。选择年份和口径，查看每一段对总结果的贡献。</p>
+<nav><label>口径 <select id="mode"><option value="0">相对五只对照券</option><option value="1">原百万元账户</option></select></label><label>入场年份 <select id="year"><option value="all">全部</option></select></label></nav>
+<section aria-live="polite"><h2 id="title"></h2><small id="note"></small><ul id="bars"></ul><p id="foot"></p></section>
+<aside>中间四段按买入日收盘至卖出前一日收盘计算。假设转债与转股价值同比例涨跌，剩余部分归为重估。债底支撑、转股条款和股价波动都会影响它。首日日内和末隔夜未按正股拆分。</aside>
+<footer>本页从同一批历史订单切换统计口径。完整配对只保留六只券均按时成交并有有效报价的事件。原账户另受资金和整手约束，包含对照不全的交易。2026 年为部分年度。未验证真实竞价成交。</footer>
+</main>
+<script>
+const data={"all": [[743, 547, 0.004795048545557219, 0.0013078357497933772, 0.008064938070161115, -0.00039264641777697677, -0.0030451655690442074, 0.010730010378690522], [779, 0, 227665.1700000003, 118848.71359533956, 681995.4564046604, 109888.01999999992, -223849.9536, 914547.4064]], "2019": [[10, 10, -0.008209169324001231, -0.012644723571036543, 0.00771801998654984, 0.002248049888213967, -0.0029600677823750864, -0.01384789080264901], [11, 0, -20069.4, -7793.532042432673, 2652.2320424326563, 3586.2000000000126, -3107.5075500000003, -24732.00754999995]], "2020": [[111, 83, 0.0039415195730495445, -0.009286050554867545, 0.011650561476117718, -0.0006443692907211147, -0.0030498998952904594, 0.002611761308288126], [118, 0, 15380.589999999997, -39173.603115047095, 120746.5831150473, 71884.31999999996, -33625.366545000004, 135212.52345499996]], "2021": [[174, 120, 0.003821218593416532, 0.008993065099062064, 0.0019639562102762164, 0.0002677016201954224, -0.0030730379092230495, 0.01197290361372718], [185, 0, 68493.64000000006, 283882.688784133, 73864.67121586713, 30541.90999999997, -53016.409605, 403766.500395]], "2022": [[128, 87, 0.00411072383641048, -0.00794573002275001, 0.01331223532523741, -0.0016266611133609968, -0.003006044856343391, 0.004844523169193498], [129, 0, 65267.670000000115, -135732.16560887021, 131706.26560887002, -1227.2799999999306, -37001.811765000006, 23012.678235000043]], "2023": [[74, 57, 0.0010348224238036687, 0.002103057878363408, 0.0061189269121244795, 0.0010473643466800352, -0.003030187542292303, 0.007273984018679299], [76, 0, 8820.839999999935, -8710.799554929923, 62195.78955492993, 13869.419999999938, -21978.138915, 54197.11108499991]], "2024": [[60, 47, 0.011126338491714214, -0.0006864171534920072, 0.003441118607872383, -0.002190850279005194, -0.003004504138619137, 0.008685685528470261], [61, 0, 42846.90000000003, -111676.33900472181, 76307.01900472172, -10660.849999999908, -17488.818495, -20672.08849500012]], "2025": [[118, 90, 0.005134340764000668, 0.02033946701728528, 0.004538604389533412, -0.0009202710417840751, -0.0030817280993036943, 0.026010413029731567], [126, 0, 7141.73000000002, 185342.63712043874, 99291.29287956127, -10187.760000000004, -36571.004909999996, 245016.89509000006]], "2026": [[68, 53, 0.009766876643237093, -0.013084498819153089, 0.01989659056315013, 0.0009757447787870077, -0.003044996833256389, 0.014509716332764764], [73, 0, 39783.20000000009, -47290.17298323041, 115231.60298323036, 12082.059999999881, -21060.895815, 98745.79418500008]]};
+const el=id=>document.getElementById(id);
+const years=el('year'),mode=el('mode');
+Object.keys(data).filter(k=>k!=='all').sort().forEach(k=>years.add(new Option(k,k)));
+function draw(){
+ const cash=mode.value==='1',row=data[years.value][Number(cash)],v=row.slice(2).map(n=>cash?n/10000:n*100);
+ const names=['买入日内','转股价值变化','相对转股价值重估','最后隔夜','交易成本',cash?'净利润':'净减对照毛'];
+ el('title').textContent=cash?'模拟账户损益 · 万元':'相对贡献 · 百分点';
+ el('note').textContent=cash?row[0]+' 笔实际模拟成交，按原手数累加。':row[0]+' 组完整配对，先日内等权，再按 '+row[1]+' 个入场日等权。';
+ const max=Math.max(...v.map(Math.abs));
+ el('bars').innerHTML=v.map((n,i)=>{
+ const w=50*Math.abs(n)/max,color=n<0?'#a2462b':'#0c7868',left=n<0?50-w:50;
+ return '<li><span>'+names[i]+'</span><i><em style="width:'+w+'%;left:'+left+'%;background:'+color+'"></em></i><span style="color:'+color+'">'+(n>=0?'+':'')+n.toFixed(cash?2:3)+'</span></li>'}).join('');
+ el('foot').textContent=cash?'扣单边 0.15% 交易成本，未扣资金占用。全部年份去掉盈利最高的二十个入场日后，净利润仅余约 5 万元。':'目标券净收益减对照组毛收益。全部 843 个机会含未成交等情况，原差为 +0.932 个百分点。';
+}
+mode.onchange=years.onchange=draw;draw()
+</script>
+</html>
