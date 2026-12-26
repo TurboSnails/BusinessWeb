@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>闲钱放在哪里 · L-224</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f6f1;font:15px/1.6 system-ui;color:#173638;max-width:1040px;margin:auto;padding:20px clamp(12px,3vw,32px);font-variant-numeric:tabular-nums}
+h1,h2{line-height:1.35;margin:.2em 0 .5em}h1{font-size:clamp(24px,4vw,36px)}h2{font-size:20px}p{margin:6px 0;color:#456062}section{margin:15px 0;padding:clamp(12px,3vw,26px);background:white;border:1px solid #dce4dc;border-radius:12px}
+nav,.stats{display:flex;gap:10px 18px;flex-wrap:wrap;margin:14px 0}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));background:#f2f5f2;padding:12px;border-radius:7px}.stats b{display:block;font-size:19px}
+select,button{border:1px solid #aac1bf;background:white;border-radius:6px;font:inherit;color:inherit;cursor:pointer;padding:7px}select{display:block}
+label,small,.stats{font-size:13px}a{color:#185a63}.scroll{overflow-x:auto;max-height:380px}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;font-size:14px}
+td,th{padding:6px;border-bottom:1px solid #ebefea}td:first-child,th:first-child{text-align:left}th{position:sticky;top:0;background:#f3f6f6;font-weight:550}td button{border:none;color:#185a63;text-decoration:underline;padding:0}
+#detail{padding:12px;background:#f7f4ed;border-left:4px solid #d69d48;margin:12px 0}.row{display:grid;grid-template-columns:40px 1fr 84px;gap:12px;align-items:center;margin-top:9px;font-size:14px}.row b{text-align:right}i{display:block;height:10px;border-radius:2px;background:#277367}i+i{background:#abd5c6;margin-top:2px}.minus{color:#9f4227}.plus{color:#126356}
+</style>
+<small>短线研究　/　L-224　·　截至 2026-11-27</small>
+<h1>闲钱买货币 ETF，还是做逆回购？</h1>
+<p>11 万元账户，每次买 1,000 份华宝添益或做 10 万元 GC001。下方金额均为元。下单日决定分组，休市期间按自然日计收益。</p>
+<section>
+<nav><label>挂单规则<select id="rule"><option value="P">每天 100.000</option><option value="D">每天 99.990</option><option value="F">周五 100.000</option></select></label>
+<label>统计期<select id="start"><option value="">全期</option><option value="2019-01-21">回购延时后</option><option value="2022">2022 年起</option><option value="2024">2024 年起</option></select></label>
+<label>筛选日期<select id="filter"><option value="all">全部机会</option><option value="long">ETF 多计几天</option><option value="short">逆回购多计几天</option><option value="equal">计息天数相同</option><option value="lost">未成且错过回购</option></select></label>
+<label>排序<select id="sort"><option value="asc">最落后在前</option><option value="desc">最领先在前</option><option value="new">最新在前</option></select></label></nav>
+<div class="stats" id="stats"></div>
+<p>增量 = 买卖价差 + 基金收益 − 每笔卖出让价 1 元 − 放弃的回购净息。2019-01-21 前，挂单未成且已收盘也要减去错过的回购利息。明细仅列买入或错过回购的日期。筛选只作事后归因，不会重新下单。</p>
+<div id="detail" aria-live="polite"></div>
+<div class="scroll"><table><thead><tr><th>点日期看计算</th><th>买入</th><th>卖出原价</th><th>ETF 天</th><th>回购天</th><th>分配</th><th>放弃利息</th><th>增量</th></tr></thead><tbody id="ledger"></tbody></table></div>
+</section>
+<section><h2>转债账上剩下的钱能赚多少利息？</h2>
+<p>另一个独立账户，期初 100 万元。固定原转债订单，仅使用昨日现金扣当日买入支出及缓冲后的余额。不提前用当天卖出款。深绿为收盘代理，浅绿为日低压力，右侧为收盘代理净息。</p>
+<label>转债单边费用<select id="bp"><option value="15">0.15%</option><option value="30">0.30%</option><option value="50">0.50%</option></select></label>
+<div id="bars"></div><p id="totals"></p><small>按逆回购成交年归集，2020 和 2026 年均只覆盖部分年份。历史模拟，真实委托价格与成交量未验证。</small></section>
+<a href="RESULTS.md">计算口径及结果</a>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id),val=id=>el(id).value,fmt=n=>n.toFixed(2),signed=n=>(n>0?'+':'')+fmt(n),pr=n=>n?(n/1000).toFixed(3):'—';
+function inspect(r){
+ const [d,cap,buy,sale,h,span,pay,ref,skip,delta]=r;
+ el('detail').textContent=d+'　'+(buy?'持有 '+h+' 天，价差 '+signed(sale-buy)+'，分配 '+signed(pay/100)+'，扣让价 1.00 和 '+span+' 天回购净息 '+fmt(ref/100)+'，合计 '+signed(delta/100)+' 元。':'等到收盘未成交，错过 '+span+' 天回购净息 '+fmt(skip/100)+' 元。')
+}
+function update(){
+ const list=data.rows[val('rule')].filter(r=>r[0]>=val('start')&&(r[2]||r[8])&&({all:true,long:r[2]&&r[4]>r[5],short:r[2]&&r[4]<r[5],equal:r[2]&&r[4]===r[5],lost:r[8]>0})[val('filter')]);
+ const sort=val('sort');list.sort((a,b)=>sort==='new'?b[0].localeCompare(a[0]):(a[9]-b[9])*(sort==='asc'?1:-1));
+ const sum=i=>list.reduce((s,r)=>s+r[i],0);
+ el('stats').innerHTML=[['买入笔数',list.filter(r=>r[2]).length],['买卖价差',signed(sum(3)-sum(2))],['收益分配',fmt(sum(6)/100)],['放弃回购净息',fmt(sum(7)/100)],['比只做回购',signed(sum(9)/100)]].map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('');
+ el('ledger').innerHTML=list.map(([d,cap,buy,sale,h,s,pay,ref,skip,delta],i)=>'<tr><td><button data-i="'+i+'">'+d+'</button></td><td>'+pr(buy)+'</td><td>'+pr(sale)+'</td><td>'+(buy?h:'—')+'</td><td>'+s+'</td><td>'+fmt(pay/100)+'</td><td>'+fmt(ref/100)+'</td><td class="'+(delta<0?'minus':'plus')+'">'+signed(delta/100)+'</td></tr>').join('');
+ el('ledger').onclick=e=>{if(e.target.tagName==='BUTTON')inspect(list[+e.target.dataset.i])};
+ el('ledger').closest('.scroll').scrollTop=0;
+ if(list.length)inspect(list[0]);else el('detail').textContent='这个条件下没有记录。';
+}
+function plot(){
+ const items=data.groups[val('bp')],max=Math.max(...items.map(r=>r[1]));
+ el('bars').innerHTML=items.map(([year,n,l])=>'<div class="row">'+year+'<div><i style="width:'+n/max*100+'%"></i><i style="width:'+l/max*100+'%"></i></div><b>'+fmt(n)+'</b></div>').join('');
+ const sum=i=>fmt(items.reduce((s,r)=>s+r[i],0));
+ el('totals').textContent='逆回购净息合计 '+sum(1)+' 元，若每天按最低利率成交为 '+sum(2)+' 元。';
+}
+document.querySelectorAll('select').forEach(s=>s.onchange=s.id==='bp'?plot:update);update();plot();
+</script></html>
