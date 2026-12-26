@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>调样公告后五天 · 宽基日历</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#1e3646;font:16px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:870px;margin:auto;padding:34px 20px}small,footer,p{color:#495e6c}h1{font-size:clamp(23px,4vw,34px);margin:5px 0}p{margin:8px 0}nav{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:18px 0 10px}label{font-size:14px}select{display:block;background:white;border-radius:4px;border:1px solid #95a5ae;color:inherit;font:inherit;padding:6px}aside{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px;background:white;border-top:3px solid #295b69;margin:14px 0;font-size:14px}b{font-size:21px;display:block}table{width:100%;background:white;border-collapse:collapse;font-size:14px}th,td{padding:7px 6px;text-align:right;border-bottom:1px solid #e3e7e6}th{background:#e4eceb}th:first-child,td:first-child{text-align:left}a,button{color:#1c5973}button{border:0;background:none;font:inherit;cursor:pointer;text-decoration:underline;padding:2px}td:last-child{width:23%}i{display:block;position:relative;height:13px;background:linear-gradient(90deg,#f2f3f4 49.7%,#87989d 49.7% 50.3%,#f2f3f4 50.3%)}em{position:absolute;height:100%}.special{background:#fff3d4}.detail td{text-align:left;background:#eaf2f2;padding:10px}.detail td:last-child{width:auto}.up{color:#007469}.down{color:#a14525}footer{margin:14px 0;font-size:13px}@media(max-width:610px){main{padding:15px 10px}body{font-size:14px}aside{grid-template-columns:repeat(2,1fr)}select{font-size:13px}td,th{font-size:12px;padding:6px 3px}tr:not(.detail) td:last-child,th:last-child{display:none}nav{gap:7px}}
+</style>
+<main>
+<small>短线研究　/　L-222　 ·　2013 年中至 2026 年中</small>
+<h1>调样公告后五天，宽基有额外收益吗？</h1>
+<p>公告次一交易日开盘买入，五个交易日后开盘卖出。选择对照日期，查看收益差是否依赖少数行情。</p>
+<nav>
+<label>交易标的<select id="fund"><option value="510300">沪深 300 ETF</option><option value="510500">中证 500 ETF</option></select></label>
+<label>时间对照<select id="ref"><option value="A">相邻月份同位置</option><option value="B">前两周与前四周</option></select></label>
+<label>样本范围<select id="sample"><option value="all">全部 27 批</option><option value="drop">去掉 2015 年中</option><option value="later">最近六批</option><option value="seen">上轮已见窗口</option><option value="earlier">更早窗口</option></select></label>
+</nav>
+<section aria-live="polite">
+<aside><div>五日净均<b id="net"></b></div><div>对照毛均<b id="base"></b></div><div>差值 · 百分点<b id="gap"></b></div><div>领先批数<b id="wins"></b></div></aside>
+<p id="legend"></p>
+<table><thead><tr><th>买入日 ⌄</th><th>净收益 %</th><th>对照 %</th><th>差值</th><th>落后　｜　领先</th></tr></thead><tbody></tbody></table>
+</section>
+<footer>点击买入日期展开两段对照的开盘起止日期和毛收益。淡黄行标记 2015 年中。差值为目标净收益减两段对照毛收益的均值，单位为百分点。条形按当前最大绝对差值缩放。两个市场窗口同步，无法视作独立验证。2026 年 11 月公告缺次月对照，单列于报告。</footer>
+</main>
+<script>
+const data=DATA_HERE,el=id=>document.getElementById(id),fmt=x=>(x>0?'+':'')+(x*100).toFixed(3);
+function draw(){
+ const ref=el('ref').value,s=el('sample').value,m=ref==='A'?['prev_month','next_month']:['week2','week4'];
+ const a=data.filter(r=>r.code===el('fund').value&&(s==='all'||(s==='drop'?r.entry!=='2015-06-02':r.period===s))).reverse();
+ const mean=k=>a.reduce((sum,r)=>sum+r[k],0)/a.length;
+ el('net').textContent=fmt(mean('net'))+'%';el('base').textContent=fmt(mean(ref))+'%';el('gap').textContent=fmt(mean('net')-mean(ref));
+ el('wins').textContent=a.filter(r=>r.net>r[ref]).length+' / '+a.length;
+ el('legend').textContent=ref==='A'?'按距最近月末的交易日数平移至前后两月，保留原持有期。':'买入日往前推 14 天和 28 天，非交易日顺延到下一次开盘。';
+ const max=Math.max(...a.map(r=>Math.abs(r.net-r[ref])));
+ document.querySelector('tbody').innerHTML=a.map((r,i)=>{
+ const d=r.net-r[ref],width=50*Math.abs(d)/max,left=d<0?50-width:50;
+ const bar='<i><em style="width:'+width+'%;left:'+left+'%;background:'+(d<0?'#b45d36':'#087a70')+'"></em></i>';
+ const link='<a href="'+r.url+'" target="_blank" rel="noreferrer">公告 '+r.announced+' ↗</a> · 卖出 '+r.exit;
+ const detail=m.map(k=>{const z=r.detail[k];return '对照 '+z[0]+' 至 '+z[1]+'　'+fmt(z[2])+'%'}).join('<br>');
+ return '<tr class="'+(r.entry==='2015-06-02'?'special':'')+'"><td><button aria-controls="d'+i+'" aria-expanded="false">'+r.entry+'</button></td><td>'+fmt(r.net)+'</td><td>'+fmt(r[ref])+'</td><td class="'+(d<0?'down':'up')+'">'+fmt(d)+'</td><td>'+bar+'</td></tr><tr hidden id="d'+i+'" class="detail"><td colspan="5">'+link+'<br>'+detail+'</td></tr>'}).join('');
+ document.querySelectorAll('button').forEach(b=>b.onclick=()=>{const x=el(b.getAttribute('aria-controls'));x.hidden=!x.hidden;b.setAttribute('aria-expanded',String(!x.hidden))})
+}
+document.querySelectorAll('select').forEach(s=>s.onchange=draw);draw();
+</script>
+</html>

@@ -1,0 +1,707 @@
+{
+  "announcements": [
+    {
+      "id": 2723,
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=2723&lang=cn",
+      "announced": "2013-06-17"
+    },
+    {
+      "id": 6750,
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=6750&lang=cn",
+      "announced": "2013-12-02"
+    },
+    {
+      "id": 3670,
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=3670&lang=cn",
+      "announced": "2014-06-03"
+    },
+    {
+      "id": 3596,
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=3596&lang=cn",
+      "announced": "2014-12-01"
+    },
+    {
+      "id": 4084,
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=4084&lang=cn",
+      "announced": "2015-06-01"
+    },
+    {
+      "id": 4272,
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=4272&lang=cn",
+      "announced": "2015-11-30"
+    },
+    {
+      "id": 3855,
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=3855&lang=cn",
+      "announced": "2016-05-30"
+    },
+    {
+      "id": 4003,
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=4003&lang=cn",
+      "announced": "2016-11-28"
+    },
+    {
+      "id": 12583,
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=12583&lang=cn",
+      "announced": "2017-05-31"
+    },
+    {
+      "id": 12590,
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=12590&lang=cn",
+      "announced": "2017-11-27"
+    },
+    {
+      "id": 11518,
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=11518&lang=cn",
+      "announced": "2018-05-28"
+    },
+    {
+      "id": 11859,
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=11859&lang=cn",
+      "announced": "2018-12-03"
+    },
+    {
+      "id": 11379,
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=11379&lang=cn",
+      "announced": "2019-06-03"
+    },
+    {
+      "id": 11529,
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=11529&lang=cn",
+      "announced": "2019-12-02"
+    },
+    {
+      "id": 11429,
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=11429&lang=cn",
+      "announced": "2020-06-01"
+    },
+    {
+      "id": 11514,
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=11514&lang=cn",
+      "announced": "2020-11-27"
+    },
+    {
+      "id": 12470,
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=12470&lang=cn",
+      "announced": "2021-05-28"
+    },
+    {
+      "id": 13888,
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=13888&lang=cn",
+      "announced": "2021-11-26"
+    },
+    {
+      "id": 14223,
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=14223&lang=cn",
+      "announced": "2022-05-27"
+    },
+    {
+      "id": 14497,
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=14497&lang=cn",
+      "announced": "2022-11-25"
+    },
+    {
+      "id": 14796,
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=14796&lang=cn",
+      "announced": "2023-05-26"
+    },
+    {
+      "id": 15044,
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=15044&lang=cn",
+      "announced": "2023-11-24"
+    },
+    {
+      "id": 15267,
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=15267&lang=cn",
+      "announced": "2024-05-31"
+    },
+    {
+      "id": 15471,
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=15471&lang=cn",
+      "announced": "2024-11-29"
+    },
+    {
+      "id": 15690,
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=15690&lang=cn",
+      "announced": "2025-05-30"
+    },
+    {
+      "id": 3006000,
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=3006000&lang=cn",
+      "announced": "2025-11-28"
+    },
+    {
+      "id": 3006137,
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=3006137&lang=cn",
+      "announced": "2026-05-29"
+    },
+    {
+      "id": 3006324,
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=3006324&lang=cn",
+      "announced": "2026-11-27"
+    }
+  ],
+  "quotes": {
+    "510300": {
+      "rows": [
+        [
+          "2026-11-27",
+          3.973,
+          4.162
+        ],
+        [
+          "2026-11-30",
+          4.145,
+          4.183
+        ],
+        [
+          "2026-12-01",
+          4.154,
+          4.159
+        ],
+        [
+          "2026-12-02",
+          4.156,
+          4.151
+        ],
+        [
+          "2026-12-03",
+          4.137,
+          4.129
+        ],
+        [
+          "2026-12-04",
+          4.152,
+          4.08
+        ],
+        [
+          "2026-12-07",
+          4.063,
+          4.063
+        ],
+        [
+          "2026-12-08",
+          4.06,
+          4.088
+        ],
+        [
+          "2026-12-09",
+          4.071,
+          4.069
+        ],
+        [
+          "2026-12-10",
+          4.076,
+          4.093
+        ],
+        [
+          "2026-12-11",
+          4.06,
+          4.067
+        ],
+        [
+          "2026-12-14",
+          4.07,
+          4.07
+        ],
+        [
+          "2026-12-15",
+          4.05,
+          4.065
+        ],
+        [
+          "2026-12-16",
+          4.045,
+          4.071
+        ],
+        [
+          "2026-12-17",
+          4.078,
+          4.069
+        ],
+        [
+          "2026-12-18",
+          4.078,
+          4.078
+        ],
+        [
+          "2026-12-21",
+          4.074,
+          4.065
+        ],
+        [
+          "2026-12-22",
+          4.06,
+          4.032
+        ],
+        [
+          "2026-12-23",
+          4.028,
+          4.003
+        ],
+        [
+          "2026-12-24",
+          4.006,
+          4.006
+        ],
+        [
+          "2026-12-25",
+          4.002,
+          3.978
+        ]
+      ],
+      "actions2026": [
+        "2026年 2026-01-16 2026-01-19 每10份派现金1.2300元 2026-01-27"
+      ],
+      "sina_open": {
+        "2026-11-27": 3.973,
+        "2026-11-30": 4.145,
+        "2026-12-01": 4.154,
+        "2026-12-02": 4.156,
+        "2026-12-03": 4.137,
+        "2026-12-04": 4.152,
+        "2026-12-07": 4.063,
+        "2026-12-08": 4.06,
+        "2026-12-09": 4.071,
+        "2026-12-10": 4.076,
+        "2026-12-11": 4.06,
+        "2026-12-14": 4.07,
+        "2026-12-15": 4.05,
+        "2026-12-16": 4.045,
+        "2026-12-17": 4.078,
+        "2026-12-18": 4.078,
+        "2026-12-21": 4.074,
+        "2026-12-22": 4.06,
+        "2026-12-23": 4.028,
+        "2026-12-24": 4.006,
+        "2026-12-25": 4.002
+      }
+    },
+    "510500": {
+      "rows": [
+        [
+          "2026-11-27",
+          5.91,
+          6.404
+        ],
+        [
+          "2026-11-30",
+          6.41,
+          6.595
+        ],
+        [
+          "2026-12-01",
+          6.552,
+          6.538
+        ],
+        [
+          "2026-12-02",
+          6.57,
+          6.605
+        ],
+        [
+          "2026-12-03",
+          6.594,
+          6.639
+        ],
+        [
+          "2026-12-04",
+          6.676,
+          6.445
+        ],
+        [
+          "2026-12-07",
+          6.4,
+          6.383
+        ],
+        [
+          "2026-12-08",
+          6.379,
+          6.559
+        ],
+        [
+          "2026-12-09",
+          6.516,
+          6.532
+        ],
+        [
+          "2026-12-10",
+          6.566,
+          6.6
+        ],
+        [
+          "2026-12-11",
+          6.49,
+          6.533
+        ],
+        [
+          "2026-12-14",
+          6.594,
+          6.565
+        ],
+        [
+          "2026-12-15",
+          6.52,
+          6.6
+        ],
+        [
+          "2026-12-16",
+          6.571,
+          6.614
+        ],
+        [
+          "2026-12-17",
+          6.632,
+          6.585
+        ],
+        [
+          "2026-12-18",
+          6.624,
+          6.517
+        ],
+        [
+          "2026-12-21",
+          6.525,
+          6.608
+        ],
+        [
+          "2026-12-22",
+          6.612,
+          6.524
+        ],
+        [
+          "2026-12-23",
+          6.524,
+          6.412
+        ],
+        [
+          "2026-12-24",
+          6.433,
+          6.447
+        ],
+        [
+          "2026-12-25",
+          6.447,
+          6.365
+        ]
+      ],
+      "actions2026": [
+        "2026年 2026-07-14 2026-07-15 每10份派现金1.4900元 2026-07-20",
+        "2026年 2026-01-15 2026-01-16 每10份派现金0.6200元 2026-01-21"
+      ],
+      "sina_open": {
+        "2026-11-27": 5.91,
+        "2026-11-30": 6.41,
+        "2026-12-01": 6.552,
+        "2026-12-02": 6.57,
+        "2026-12-03": 6.594,
+        "2026-12-04": 6.676,
+        "2026-12-07": 6.4,
+        "2026-12-08": 6.379,
+        "2026-12-09": 6.516,
+        "2026-12-10": 6.566,
+        "2026-12-11": 6.49,
+        "2026-12-14": 6.594,
+        "2026-12-15": 6.52,
+        "2026-12-16": 6.571,
+        "2026-12-17": 6.632,
+        "2026-12-18": 6.624,
+        "2026-12-21": 6.525,
+        "2026-12-22": 6.612,
+        "2026-12-23": 6.524,
+        "2026-12-24": 6.433,
+        "2026-12-25": 6.447
+      }
+    },
+    "159901": {
+      "rows": [
+        [
+          "2026-11-27",
+          2.639,
+          2.823
+        ],
+        [
+          "2026-11-30",
+          2.819,
+          2.86
+        ],
+        [
+          "2026-12-01",
+          2.823,
+          2.817
+        ],
+        [
+          "2026-12-02",
+          2.823,
+          2.819
+        ],
+        [
+          "2026-12-03",
+          2.804,
+          2.794
+        ],
+        [
+          "2026-12-04",
+          2.798,
+          2.721
+        ],
+        [
+          "2026-12-07",
+          2.71,
+          2.695
+        ],
+        [
+          "2026-12-08",
+          2.686,
+          2.721
+        ],
+        [
+          "2026-12-09",
+          2.705,
+          2.689
+        ],
+        [
+          "2026-12-10",
+          2.698,
+          2.722
+        ],
+        [
+          "2026-12-11",
+          2.689,
+          2.701
+        ],
+        [
+          "2026-12-14",
+          2.709,
+          2.715
+        ],
+        [
+          "2026-12-15",
+          2.7,
+          2.742
+        ],
+        [
+          "2026-12-16",
+          2.71,
+          2.735
+        ],
+        [
+          "2026-12-17",
+          2.741,
+          2.743
+        ],
+        [
+          "2026-12-18",
+          2.76,
+          2.726
+        ],
+        [
+          "2026-12-21",
+          2.727,
+          2.736
+        ],
+        [
+          "2026-12-22",
+          2.732,
+          2.675
+        ],
+        [
+          "2026-12-23",
+          2.673,
+          2.643
+        ],
+        [
+          "2026-12-24",
+          2.649,
+          2.645
+        ],
+        [
+          "2026-12-25",
+          2.641,
+          2.609
+        ]
+      ],
+      "actions2026": []
+    },
+    "159915": {
+      "rows": [
+        [
+          "2026-11-27",
+          2.215,
+          2.471
+        ],
+        [
+          "2026-11-30",
+          2.467,
+          2.557
+        ],
+        [
+          "2026-12-01",
+          2.516,
+          2.486
+        ],
+        [
+          "2026-12-02",
+          2.501,
+          2.5
+        ],
+        [
+          "2026-12-03",
+          2.48,
+          2.479
+        ],
+        [
+          "2026-12-04",
+          2.495,
+          2.37
+        ],
+        [
+          "2026-12-07",
+          2.345,
+          2.32
+        ],
+        [
+          "2026-12-08",
+          2.31,
+          2.35
+        ],
+        [
+          "2026-12-09",
+          2.326,
+          2.32
+        ],
+        [
+          "2026-12-10",
+          2.336,
+          2.355
+        ],
+        [
+          "2026-12-11",
+          2.3,
+          2.338
+        ],
+        [
+          "2026-12-14",
+          2.357,
+          2.34
+        ],
+        [
+          "2026-12-15",
+          2.317,
+          2.346
+        ],
+        [
+          "2026-12-16",
+          2.325,
+          2.378
+        ],
+        [
+          "2026-12-17",
+          2.39,
+          2.383
+        ],
+        [
+          "2026-12-18",
+          2.413,
+          2.352
+        ],
+        [
+          "2026-12-21",
+          2.355,
+          2.381
+        ],
+        [
+          "2026-12-22",
+          2.373,
+          2.3
+        ],
+        [
+          "2026-12-23",
+          2.298,
+          2.243
+        ],
+        [
+          "2026-12-24",
+          2.25,
+          2.255
+        ],
+        [
+          "2026-12-25",
+          2.247,
+          2.206
+        ]
+      ],
+      "actions2026": []
+    }
+  },
+  "source": {
+    "a15044": {
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=15044&lang=cn",
+      "sha256": "697aff6dfe1de169d2ac971b17020e5afd3b72c27dad3da9266f4d8fecf24b35"
+    },
+    "a15267": {
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=15267&lang=cn",
+      "sha256": "4ed0f6f6e62304b1a9934f1ce92ef89f9ab8e66598ee7311462c0b3b27413ea2"
+    },
+    "a15471": {
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=15471&lang=cn",
+      "sha256": "a7eb16b12bac34b883510dd82c221ec4df2c348420dca8a25886edfa4002e90d"
+    },
+    "a15690": {
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=15690&lang=cn",
+      "sha256": "87daf25769775ba311954cfd26a9a6fa53f4a01394714a8a66f2b65bc1a6ddcd"
+    },
+    "a3006000": {
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=3006000&lang=cn",
+      "sha256": "3e062839d32df77d94a135db0c9bd7eeae33e68998f1418163452b2e320ef9e5"
+    },
+    "a3006137": {
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=3006137&lang=cn",
+      "sha256": "e878da9770dd4b9697c019d46816ff6a110386ae2a65eac80294497b64737fe2"
+    },
+    "a3006324": {
+      "url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=3006324&lang=cn",
+      "sha256": "04f294341bf984f011fc12238a1291bd8cd4a7e8306f79e9b23fa7f385f9ca6a"
+    },
+    "510300": {
+      "url": "https://web.ifzq.gtimg.cn/appstock/app/newfqkline/get?param=sh510300,day,2026-10-01,2026-12-25,100,",
+      "sha256": "8b7892f313391814c388ba04fa5151836cd31c54cba850f1de4ffc523f5fe830"
+    },
+    "ac510300": {
+      "url": "https://fundf10.eastmoney.com/fhsp_510300.html",
+      "sha256": "3665d51998c638e0b262db0c5224c4fcb77a8f0651aabe2ba54a584c4209de2e"
+    },
+    "sina510300": {
+      "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh510300&scale=240&ma=no&datalen=60",
+      "sha256": "9f83bde31649307c3fb1366466005be3c4df69bda01c95ea0e0db9adf864bef3"
+    },
+    "510500": {
+      "url": "https://web.ifzq.gtimg.cn/appstock/app/newfqkline/get?param=sh510500,day,2026-10-01,2026-12-25,100,",
+      "sha256": "b55806052984d4be1a5cfb9ec0ea4cce7e56fee891340eb55f5533a79061a95a"
+    },
+    "ac510500": {
+      "url": "https://fundf10.eastmoney.com/fhsp_510500.html",
+      "sha256": "b6c7cc9ac92c921b5370e7a57dc25d39275ae7a5aeaf53096173ff5476ae24b0"
+    },
+    "sina510500": {
+      "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh510500&scale=240&ma=no&datalen=60",
+      "sha256": "23dc7318b8459017a29e212a80a34bc1cc2cb4a8f4e9bb252a8dc1f3b2564d37"
+    },
+    "159901": {
+      "url": "https://web.ifzq.gtimg.cn/appstock/app/newfqkline/get?param=sz159901,day,2026-10-01,2026-12-25,100,",
+      "sha256": "25b12a155778bed93bfb8559d24e2a2e177401b7c2e3e7f2a34f1224084c8f59"
+    },
+    "ac159901": {
+      "url": "https://fundf10.eastmoney.com/fhsp_159901.html",
+      "sha256": "8c16251cc4d385b0cad04725320a83f1238520a7acd20b234c35f0f227f2edfc"
+    },
+    "159915": {
+      "url": "https://web.ifzq.gtimg.cn/appstock/app/newfqkline/get?param=sz159915,day,2026-10-01,2026-12-25,100,",
+      "sha256": "1e40245eda92e9e66749bd89aa6a145f50b9f99ae44dbab521a65bf839f1b855"
+    },
+    "ac159915": {
+      "url": "https://fundf10.eastmoney.com/fhsp_159915.html",
+      "sha256": "79c5e2fabe94740a928259ce7ba3ef61a78b45f50b5218512e24b5103bc233c1"
+    }
+  }
+}
