@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L-226｜开盘前的资金预留与换单</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f5ef;color:#152f3d;font:16px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:0 auto;padding:26px 16px 50px;max-width:960px}small,p,label{color:#475d66}h1{font-size:clamp(24px,4vw,36px);margin:.3em 0}h2{font-size:20px}section{background:white;border-radius:14px;padding:18px;margin-top:16px;border:1px solid #dfe4e4}
+nav,.summary,.axis{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between}nav{justify-content:start}select{font:inherit;max-width:100%;display:block;color:#153444;background:#fff;border:1px solid #aebcc1;padding:6px;border-radius:6px}strong{font-size:22px;display:block}b{color:#155b60}#hist{display:flex;align-items:end;height:140px;background:linear-gradient(to right,#fff5ee 50%,#edf8f5 50%)}i{flex:1;background:#157568}i.neg{background:#ba522a}i.mid{background:#596877}
+.axis{font-size:13px}.box{overflow:auto}table{width:100%;font-size:14px;white-space:nowrap;border-collapse:collapse}td,th{text-align:right;padding:7px;border-bottom:1px solid #e9eeee}td:first-child,th:first-child{text-align:left}tr:hover{background:#f5f5ef}#warning{color:#993000;font-weight:bold}a{color:#0c6160}
+</style>
+<small>短线研究　/　L-226　/　执行审计</small>
+<h1>哪些转债因预留资金而换单？</h1>
+<p>模拟本金 100 万元。A 为原账户，B 先删除前夜已失效的上市第三日订单，C 再按整手含费限价预留。D 偷看开盘成交，仅作反例。国债比较均以对应的无国债账户为基准。</p>
+<nav><label>起点<select id="start"><option value="all">2020 年 4 月</option><option value="recent">2024 年重启</option></select></label>
+<label>转债单边成本<select id="fee"><option>15</option><option>30</option><option>50</option></select>基点</label>
+<label>比较方式<select id="mode"><option value="B">B 减 A · 剔除已失效订单</option><option value="C">C 减 B · 精确预留</option><option value="D">D 减 C · 偷看开盘</option></select></label></nav>
+<section aria-live="polite"><div id="warning"></div><div class="summary" id="summary"></div><p id="risk"></p>
+<h2 id="count"></h2><small>只列成交名单的增减。N 为上市第三日策略，M 为月末策略。金额单位为元，负数代表降低账户利润。</small>
+<div class="box"><table><thead><tr><th>入场日</th><th>代码</th><th>策略</th><th>原状态</th><th>新状态</th><th>转债利润变化</th></tr></thead><tbody id="orders"></tbody></table></div></section>
+<section><h2>下单顺序会改变结论吗？</h2>
+<label>固定全期、单边 15 基点、无国债，转债净利润差额<select id="pair"><option value="BA">B 减 A</option><option value="CB">C 减 B</option><option value="CA">C 减 A</option></select></label>
+<p id="rank"></p><div id="hist" role="img" aria-label="配对利润差频数分布"></div><div class="axis"><span>−9 万元</span><span>0</span><span>+9 万元</span></div>
+<p>同日券种随机排序 9,999 次，左右各每 2,000 元一格，平局单列在中央。柱高为次数。利息不复投，排序比较不含回购利息。历史排序分布不能代表未来获利概率。</p></section>
+<p>已用历史，无独立留出。未核实集合竞价足量成交或券商冻结规则。<a href="RESULTS.md">完整报告</a></p>
+<script>
+const data=/*DATA*/,el=id=>document.getElementById(id),money=n=>(n>0?'+':'')+n.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2}),pct=n=>(100*n).toFixed(3)+'%';
+const labels={cash:'资金不足',fill:'成交',same_open:'同券占位',handoff:'当日卖出',held:'仍持有',no_fill:'未成交',prior:'前夜失效',oracle:'预知未成交'};
+for(const p of 'ABC')for(const s of ['S','R'])for(const k of ['511010','511260'])el('mode').add(new Option(p+' 加国债 · '+(s==='S'?'倒挂':'解除')+' '+k,p+'_'+s+k));
+function draw(){
+ const mode=el('mode').value,g=mode.length>1;
+ if(g){el('fee').value='15';el('start').value='all'}
+ el('fee').disabled=el('start').disabled=g;
+ const key=[el('start').value,el('fee').value,mode].join('_'),r=data.stats[key],base=data.stats[r.reference];
+ el('warning').textContent=mode==='D'?'存在前视偏差，无法事前执行。':'';
+ el('summary').innerHTML=[['合计增量',r.delta],['转债换单',r.cb_delta],['国债盈亏',r.gov],['回购变化',r.repo_delta]].map(([t,n])=>'<div><small>'+t+'</small><strong>'+money(n)+'</strong></div>').join('');
+ el('risk').textContent='年化 '+pct(base.cagr)+' → '+pct(r.cagr)+'　最大收盘回撤 '+pct(base.dd)+' → '+pct(r.dd);
+ el('count').textContent='新增 '+r.added+' 笔，减少 '+r.removed+' 笔';
+ el('orders').innerHTML=data.changes.filter(x=>x.book===key).map(x=>'<tr>'+[x.entry,x.code,x.leg,labels[x.status_ref],labels[x.status],money(x.delta)].map(y=>'<td>'+y+'</td>').join('')+'</tr>').join('');
+}
+function rank(){
+ const k=el('pair').value,q=data.paths[k],v=data.bars[k],mx=Math.max(...v);
+ el('rank').textContent='规模排序差额 '+money(q.reference)+' 元。随机排序中位数 '+money(q.quantiles[2])+' 元，改善 '+q.positive+' 次，打平 '+q.zero+' 次，变差 '+(9999-q.positive-q.zero)+' 次。';
+ el('hist').innerHTML=v.map((n,i)=>'<i class="'+(i<45?'neg':i===45?'mid':'pos')+'" style="height:'+100*n/mx+'%" title="'+(i-45)*2000+' 元档，'+n+' 次"></i>').join('');
+}
+for(const x of ['start','fee','mode'])el(x).onchange=draw;el('pair').onchange=rank;draw();rank();
+</script></html>
