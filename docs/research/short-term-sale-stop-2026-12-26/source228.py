@@ -27,7 +27,7 @@ def classify(code, title):
     if re.search(
         "已取消|更正|补充|修订|意见|回复|更新|作废|撤销|被动|误操作|员工持股|增持|短线交易|司法|违规|回购|减持可转债|协议转让|H股|B股",
         s,
-        re.I,
+        re.IGNORECASE,
     ):
         return "other"
     if re.search("预披露|新.{0,3}减持计划|继续减持|另行减持|后续减持计划|届满|到期", s):
