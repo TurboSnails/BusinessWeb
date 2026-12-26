@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L-235 · 员工持股计划退出</title>
+<style>
+*{box-sizing:border-box}body{max-width:1020px;margin:auto;padding:24px 14px;background:#f4f6f2;color:#163440;font:16px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}p,small{color:#49606a}h1{font-size:clamp(25px,4vw,38px);margin:5px 0}section{background:white;border:1px solid #dce4e4;border-radius:14px;padding:18px;margin:16px 0}label{display:block}select,input{font:inherit;max-width:100%;accent-color:#056e60}select{border-radius:6px;background:white;padding:7px;border:1px solid #849ca1;color:#153e43}input{width:100%;margin:8px 0}.summary{display:flex;gap:13px;flex-wrap:wrap;justify-content:space-between}strong{font-size:21px;display:block}h2{font-size:19px;margin:8px 0}a{color:#07645d}.bar{display:grid;align-items:center;grid-template-columns:7em minmax(45px,1fr) 6em;margin:10px 0}.bar b{text-align:right}.track{height:19px;background:linear-gradient(90deg,#fff0e7 49.7%,#627880 49.7%,#627880 50.3%,#e9f5ef 50.3%)}i{display:block;height:100%;background:#007964}i.loss{background:#c4562b}.scroll{overflow:auto;max-height:490px;margin-top:14px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:7px 9px;border-bottom:1px solid #dfe6e5;min-width:6em}td:nth-child(1){white-space:nowrap}td{white-space:nowrap}th{position:sticky;top:0;background:#ebf4f2}tr.removed{background:#fff1e5}output{font-weight:bold;color:#98431d}@media(max-width:550px){section{padding:12px}.bar{font-size:13px;grid-template-columns:6em minmax(46px,1fr) 5em}strong{font-size:18px}select{display:block;margin-top:5px}}
+td:last-child,td:nth-child(6){white-space:normal;min-width:14em}button{cursor:pointer;min-width:0;background:#f2f5f5;padding:4px 0;border:1px solid transparent;border-radius:5px;color:inherit}button[aria-pressed="true"]{background:#dfebf3;border-color:#306797}#bars b{white-space:nowrap}</style>
+<small>短线研究　/　L-235　/　沪深两市 2015 年至 2023 年 8 月</small>
+<h1>员工持股计划卖完后，反弹有多稳定？</h1>
+<p>十日阴缩阳放组 48 次，24 次盈利。将下方滑块调到 5，查看去掉五个最高收益日后的结果。</p>
+<section><h2>卖出当日的量价</h2>
+<label>核查案例　<select id="firm"><option value="601636">旗滨集团 · 2019 年 6 月</option><option value="300451">创业慧康 · 2020 年 6 月</option><option value="300031">宝通科技 · 2020 年 7 月</option></select></label>
+<p>每列代表一个交易日的成交股数，红色为阳线、绿色为阴线，◆ 标出原文能核实的卖出日期。点按日期查看详情。</p>
+<div id="chart" style="display:grid;grid-template-columns:repeat(10,1fr);gap:3px"></div>
+<p aria-live="polite" id="info" style="min-height:5em"></p>
+<a id="pdf" target="_blank" rel="noopener">查看公司原公告</a>　<small>图中未标记的日期不能视为零卖出。颜色按收盘与开盘比较。</small></section>
+<h2>切换交易规则</h2>
+<p>公告标注和文件路径日期取较晚者，下一交易日开盘买，持有十个交易日。先按日内等权，再跨日等权。不同组可能重叠。</p>
+<label>条件　<select id="rule"><option value="V">卖完 ＋ 十日阴缩阳放</option><option value="A">全部卖完公告</option><option value="U">锁定期届满</option><option value="W">存续期到期提醒</option><option value="X">延期</option><option value="Q">卖完 ＋ 相对偏弱且成交额较低</option></select></label>
+<label>重复信号　<select id="mode"><option value="all">全部机会</option><option value="first">同股间隔至少 20 个交易日</option></select></label>
+<label>成交假设　<select id="scenario"><option value="main">原规则</option><option value="late">延后一天</option><option value="double">目标滑点翻倍</option></select></label>
+<section><div class="summary" id="summary"></div>
+<h2>去掉净收益最高的 <output id="count">0</output> 个入场日</h2>
+<label><input type="range" min="0" max="10" value="0" step="1" id="cut" aria-label="移除收益最高的入场日数量"></label>
+<div id="bars" aria-live="polite"></div>
+<small>三组相对收益单位为百分点。去掉的是同一批日期，报告另列各对照单独剔除最高差值的结果。账户从 100 万元起，每单最多 2%，固定显示原规则全期表现。</small></section>
+<section><h2>可比机会明细</h2>
+<p>按同日净均降序，浅橙表示移除。日期沿用原规则，延后时收益按晚一个交易日计算。阴缩阳放要求近十天阴阳各至少三根，各至少三分之二符合对应量变，阳线均量至少是阴线的 1.3 倍。</p>
+<div class="scroll"><table><thead><tr><th>原入场日</th><th>股票</th><th>十日净收益</th><th>可见日期</th><th>正文证据</th><th>核查记录</th><th>原文</th></tr></thead><tbody id="entries"></tbody></table></div></section>
+<p>抽查每类 8 份和全部 48 次形态机会。混合表示兼有大宗和竞价，渠道未明不推定为竞价。日线无法验证真实竞价成交。六项均未通过。<a href="RESULTS.md">完整报告</a></p>
+<script>
+const data=/*ROWS*/,results=/*STATS*/,cases=/*CASES*/,el=k=>document.getElementById(k),fmt=x=>(x>0?'+':'')+(100*x).toFixed(3);
+function chart(){
+ const x=cases.filter(r=>r.code===el('firm').value),max=Math.max(...x.map(r=>r.volume));
+ el('chart').replaceChildren();
+ el('pdf').href='https://static.cninfo.com.cn/'+data.find(r=>r.id===x[0].id).path;
+ function show(i){
+  const r=x[i],sign=r.close>r.open?'阳线':r.close<r.open?'阴线':'平线';
+  el('info').textContent=r.date+'　'+sign+'，开 '+r.open.toFixed(2)+' 元，收 '+r.close.toFixed(2)+' 元。成交 '+r.volume.toLocaleString('zh-CN')+' 股，较前日 '+fmt(r.change)+'%。'+(r.sold?'计划卖出 '+r.sold.toLocaleString('zh-CN')+' 股，占当日成交 '+(r.share*100).toFixed(3)+'%。':'没有在此处标注卖出股数。');
+  [...el("chart").children].forEach((b,j)=>b.setAttribute("aria-pressed",i===j))
+ }
+ x.forEach((r,i)=>{
+  const b=document.createElement('button');
+  b.setAttribute('aria-label',r.date);
+  b.innerHTML='<div>'+(r.sold?'◆':'&nbsp;')+'</div><span style="display:flex;align-items:end;justify-content:center;height:104px"><i style="width:66%;height:'+r.volume/max*100+'%;background:'+(r.close>r.open?'#c6452c':r.close<r.open?'#097461':'#777')+'"></i></span>'+r.date.slice(-2);
+  b.onclick=()=>show(i);el('chart').append(b);
+ });show(x.findIndex(r=>r.sold))
+}
+el('firm').onchange=chart;chart();
+let daily=[],lines=[],fields=[];
+function loadRule(){
+ const k=el('rule').value,s=results.tests[k],groups=new Map(),mode=el('mode').value,last=new Map(),scenario=el('scenario').value;
+ fields=[{main:'net',late:'late_net',double:'stress'}[scenario],...['style','industry','tape'].map(x=>scenario==='main'?x:x+'_'+scenario)];
+ const rows=data.filter(x=>x[k]).sort((a,b)=>a.t-b.t).filter(r=>{
+ if(mode==='first'&&r.t-(last.get(r.code)??-100)<20)return false;
+ last.set(r.code,r.t);return fields.every(f=>r[f]!==null)});
+ for(const r of rows){if(!groups.has(r.buy))groups.set(r.buy,[]);groups.get(r.buy).push(r)}
+ daily=Array.from(groups,([day,g])=>({day,g,v:fields.map(key=>g.reduce((n,r)=>n+r[key],0)/g.length)})).sort((a,b)=>b.v[0]-a.v[0]);
+ el('summary').innerHTML=[['筛后机会 / 日期',rows.length+' / '+daily.length],['原十日净均',fmt(s.net)+'%'],['原账户利润',Math.round(s.account.net_profit).toLocaleString('zh-CN')+' 元'],['最大收盘回撤',fmt(s.account.maxdd)+'%']].map(([t,v])=>'<div><small>'+t+'</small><strong>'+v+'</strong></div>').join('');
+ el('entries').replaceChildren();lines=[];
+ daily.forEach(({day,g},i)=>{for(const r of g){
+ const tr=el('entries').insertRow();lines.push([tr,i]);
+ for(const val of [day,r.code,fmt(r[fields[0]])+'%',r.date,r.evidence||'未核查',r.note||'—'])tr.insertCell().textContent=val;
+ const a=document.createElement('a');a.href='https://static.cninfo.com.cn/'+r.path;a.target='_blank';a.rel='noopener';a.textContent=r.title;tr.insertCell().append(a)
+ }});
+ el('scenario').onchange=loadRule;
+ el('cut').value=0;draw();
+}
+function draw(){
+ const k=+el('cut').value,keep=daily.slice(k),v=fields.map((_,j)=>keep.reduce((s,g)=>s+g.v[j],0)/keep.length),span=Math.max(.025,...v.map(Math.abs));
+ el('count').value=k;
+ el('bars').innerHTML=v.map((x,i)=>{const w=Math.abs(x)*50/span;return '<div class="bar"><span>'+['十日净均','相对风格','相对行业','相对价量'][i]+'</span><div class="track"><i class="'+(x<0?'loss':'')+'" style="width:'+w+'%;margin-left:'+(x<0?50-w:50)+'%"></i></div><b>'+fmt(x)+(i?'':'%')+'</b></div>'}).join('');
+ for(const [tr,i] of lines)tr.classList.toggle('removed',i<k);
+}
+el('mode').onchange=loadRule;el('rule').onchange=loadRule;el('cut').oninput=draw;loadRule()
+</script></html>
