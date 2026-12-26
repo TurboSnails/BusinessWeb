@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>期权量仓与 ETF 两日交易</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f4ef;color:#163641;margin:auto;padding:4vw;max-width:1030px;font:16px/1.55 system-ui;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(23px,4vw,36px);margin:.3em 0}small,label,footer,p{font-size:14px;color:#44606b}header{color:#89612a;letter-spacing:2px;font-size:13px}main{padding:clamp(12px,3vw,24px);background:white;border:1px solid #d5dcd9;border-radius:10px;margin:20px 0}
+select{font:inherit;color:inherit;border:1px solid #b5c7c6;border-radius:6px;background:white;padding:8px;min-width:0;max-width:100%}nav,section{display:flex;gap:12px;flex-wrap:wrap}label{display:grid;gap:4px}section>div{flex:1 1 120px}b{display:block;font-size:22px;font-weight:550}svg{display:block;width:100%;height:245px;cursor:crosshair;touch-action:pan-y}#mark{color:#106951}#ticket{padding:12px;background:#f3f7f6;border-left:4px solid #1d7362;font-size:15px;margin-top:10px}input{width:100%;accent-color:#14634f}
+</style>
+<header>研究记录　/　L-250</header>
+<h1>期权量仓与 ETF 两日交易</h1>
+<p>两个比值都用看跌除以看涨。成交比对比此前 20 日中位数，持仓比对比相同合约的前一日。信号收盘后生成，次日开盘买，第二日收盘卖。</p>
+<nav><label>股指期权与基金<select id="asset"><option value="IO">沪深 300 · 510300</option><option value="HO">上证 50 · 510050</option></select></label>
+<label>成交比与持仓比<select id="rule"><option value="HU">偏高 · 上升</option><option value="HD">偏高 · 下降</option><option value="LU">偏低 · 上升</option><option value="LD">偏低 · 下降</option></select></label>
+<label>执行口径<select id="cost"><option value="base">单边 5 基点</option><option value="double">单边 10 基点</option><option value="delay">买卖晚一天</option><option value="tick">两端各让一厘</option></select></label></nav>
+<main><section id="metrics"></section>
+<svg role="img" aria-label="账户每日收盘资产，虚线为初始十万元"></svg>
+<small id="mark"></small>
+<p>在图上移动查看当日资产。下方滑块按信号日期逐笔核对，橙线标记信号日。</p>
+<input id="idx" aria-label="信号序号" type="range" min="0" value="0">
+<div id="ticket"></div></main>
+<footer>每次用两个子账户中空闲的一个，起始各五万元，整手滚动。事件均值按可分割份额，涨停未买到记零。延迟和让价各自仍扣单边 5 基点。对照为相似走势下仅改变一个期权条件的五个交易日，均用毛收益。八组均未达到观察门槛。</footer>
+<script>
+const [days,graph,res]=__DATA__;
+const el=id=>document.getElementById(id),svg=document.querySelector('svg'),fmt=x=>x.toLocaleString('zh-CN',{maximumFractionDigits:0}),bp=x=>(x*1e4).toFixed(2);
+let path,rec,rule,mode,coord;
+function update(){
+rule=el('asset').value+el('rule').value; mode=el('cost').value; rec=graph[rule];path=rec.paths[mode];const r=res[rule],a=r.accounts[mode],m=mode==='base'?'diff':mode;
+el('metrics').innerHTML=[['成交 / 信号',a.filled+' / '+r.n],['账户利润（元）',fmt(a.profit)],['最大回撤',(a.dd*100).toFixed(2)+'%'],['净均（基点）',bp(r[mode==='base'?'net':mode])],['对持仓对照差（基点）',bp(r.A[m])],['对成交对照差（基点）',bp(r.B[m])]].map(([a,b])=>'<div><small>'+a+'</small><b>'+b+'</b></div>').join('');
+el('idx').max=rec.events.length-1;el('idx').value=rec.events.length-1;draw()}
+function draw(){
+const w=svg.clientWidth,x=i=>52+(w-62)*i/(path.length-1),max=Math.max(...path),min=Math.min(...path),y=a=>12+202*(max-a)/(max-min);
+coord=x;let s='';
+for(let a of [max,100000,min]){let z=y(a);if(a!==100000&&Math.abs(z-y(100000))<15)continue;
+s+='<path stroke="#acbabe" stroke-dasharray="3 4" d="M52 '+z+' H'+w+'"/><text y="'+(z+4)+'" font-size="11" fill="#526976">'+fmt(a)+'</text>'}
+s+='<path fill="none" stroke="#14634f" stroke-width="1.7" d="M'+path.map((a,i)=>x(i).toFixed(1)+' '+y(a).toFixed(1)).join(' L')+'"/>';
+s+='<path id="cursor" stroke="#be6625" stroke-width="1.8"/><text x="52" y="239" font-size="12">'+days[rec.start]+'</text><text x="'+(w-9)+'" text-anchor="end" y="239" font-size="12">'+days.at(-1)+'</text>';
+svg.innerHTML=s;detail()}
+function show(i){el('mark').textContent=days[rec.start+i]+'　收盘资产 '+fmt(path[i])+' 元'}
+function detail(){let j=Number(el('idx').value),[i,v,m,p,last,...net]=rec.events[j],q=net[['base','double','delay','tick'].indexOf(mode)],t=i+(mode==='delay'?2:1);
+el('ticket').innerHTML=(j+1)+' / '+rec.events.length+'　'+days[i]+' 收盘<br>成交比 '+v.toFixed(3)+'，此前中位数 '+m.toFixed(3)+'<br>持仓比 '+last.toFixed(3)+' → '+p.toFixed(3)+'<br>'+days[t]+' 至 '+days[t+1]+'　'+(days[t]==='2024-10-08'?'涨停未买到':'净收益 '+bp(q)+' 基点');
+el('cursor').setAttribute('d','M'+coord(i-rec.start)+' 8 V219');show(i-rec.start)}
+svg.onpointermove=e=>show(Math.max(0,Math.min(path.length-1,Math.round((e.clientX-svg.getBoundingClientRect().left-52)*(path.length-1)/(svg.clientWidth-62)))));
+el('idx').oninput=detail;for(const s of document.querySelectorAll('select'))s.onchange=update;window.onresize=draw;update()
+</script></html>
