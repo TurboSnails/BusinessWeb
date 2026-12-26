@@ -9,7 +9,7 @@
 .fq-fw-official-card ul { margin: .6rem 0; padding-left: 1.2rem; }
 .fq-fw-source, .fq-fw-muted { color: #66756d; font-size: .88rem; }
 .fq-fw-note { padding: .9rem 1.1rem; border-left: 4px solid #879f94; background: #f5f7f6; }
-.fq-fw-observed { display: inline-block; margin-left: .35rem; padding: .1rem .35rem; border: 1px solid #d2c5aa; border-radius: 4px; color: #745d32; font-size: .72rem; font-weight: 400; white-space: nowrap; }
+.fq-fw-observed { display: inline-block; margin-left: .35rem; padding: .1rem .35rem; border: 1px solid #d2c5aa; border-radius: 4px; color: #745d32; font-size: .75rem; font-weight: 400; white-space: nowrap; }
 .fq-fw-table-wrap { width: 100%; margin-top: .8rem; overflow-x: auto; border: 1px solid #dfe6e2; border-radius: 9px; }
 .fq-fw-table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
 .fq-fw-table th, .fq-fw-table td { padding: .6rem .55rem; border-bottom: 1px solid #e8ecea; text-align: right; white-space: nowrap; }

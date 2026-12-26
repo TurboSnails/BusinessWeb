@@ -21,7 +21,7 @@
   font-size: 16px;
 }
 .valuation-eyebrow {
-  font-size: 11px;
+  font-size: .75rem;
   letter-spacing: 0.13em;
   color: var(--text-secondary);
   font-weight: 650;

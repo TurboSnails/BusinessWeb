@@ -2465,7 +2465,7 @@
 
 .mm-ctx__row-note {
   grid-column: 1 / -1;
-  font-size: 11.5px;
+  font-size: .75rem;
   color: var(--text-secondary);
 }
 
@@ -2544,7 +2544,7 @@
 
 .mm-ctx__change-status,
 .mm-ctx__change-value .mm-overview__muted {
-  font-size: 11.5px;
+  font-size: .75rem;
   color: var(--text-secondary);
 }
 
@@ -2575,7 +2575,7 @@
   .mm-ctx__change [data-label]::before {
     content: attr(data-label) ' ';
     color: var(--text-secondary);
-    font-size: 11.5px;
+    font-size: .75rem;
   }
 }
 

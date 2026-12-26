@@ -146,13 +146,13 @@
   min-width: 2.6em;
   margin-right: 4px;
   color: var(--text-secondary);
-  font-size: 0.72rem;
+  font-size: .75rem;
 }
 
 .cand-progress small {
   display: block;
   color: var(--text-tertiary, var(--text-secondary));
-  font-size: 0.7rem;
+  font-size: .75rem;
 }
 
 .cand-progress em {
@@ -383,7 +383,7 @@
 
 .cand-decision small {
   color: var(--text-secondary);
-  font-size: 0.72rem;
+  font-size: .75rem;
   font-variant-numeric: tabular-nums;
 }
 

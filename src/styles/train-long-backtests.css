@@ -104,7 +104,7 @@
   border-radius: 5px;
   background: var(--accent);
   color: var(--bg-card);
-  font-size: .72rem;
+  font-size: .75rem;
   font-weight: 600;
 }
 .train-plan__rule { flex-basis: 100%; color: var(--text-tertiary); font-size: .78rem; }
@@ -116,7 +116,7 @@
   gap: 4px 12px;
   margin: 0;
   color: var(--text-tertiary);
-  font-size: .74rem;
+  font-size: .75rem;
 }
 .train-plan__period > span:first-child { color: var(--text-secondary); font-weight: 500; }
 .train-plan__period i { margin: 0 8px; font-style: normal; }
@@ -140,11 +140,11 @@
   background: var(--train-line);
 }
 .train-plan__secondary .train-plan__metric::after { right: -5px; }
-.train-plan__metric dt { margin: 0 0 3px; color: var(--text-secondary); font-size: .74rem; }
+.train-plan__metric dt { margin: 0 0 3px; color: var(--text-secondary); font-size: .75rem; }
 .train-plan__metric dd { margin: 0; font-size: 1.55rem; font-weight: 650; letter-spacing: -.5px; line-height: 1.4; }
 .train-plan__metrics .train-plan__metric:first-child dd { font-weight: 750; }
 .train-plan__secondary dd { font-size: .86rem; font-weight: 600; letter-spacing: 0; }
-.train-plan__secondary small { color: var(--text-tertiary); font-size: .72rem; font-weight: 400; }
+.train-plan__secondary small { color: var(--text-tertiary); font-size: .75rem; font-weight: 400; }
 .train-plan__empty { margin: 8px 0 16px; color: var(--text-tertiary); }
 
 .train-plan__year-head {
@@ -171,19 +171,19 @@
 .train-long .train-plan__year-toggle:disabled { cursor: default; opacity: .6; }
 .train-plan__chevron { font-size: 1.2rem; line-height: 1; transition: transform .15s; }
 .train-plan__year-toggle[aria-expanded=true] .train-plan__chevron { transform: rotate(90deg); }
-.train-plan__hint { color: var(--text-tertiary); font-size: .72rem; font-weight: 400; }
-.train-plan__year-summary { display: flex; flex-wrap: wrap; gap: 5px 18px; color: var(--text-secondary); font-size: .74rem; }
+.train-plan__hint { color: var(--text-tertiary); font-size: .75rem; font-weight: 400; }
+.train-plan__year-summary { display: flex; flex-wrap: wrap; gap: 5px 18px; color: var(--text-secondary); font-size: .75rem; }
 .train-plan__year-summary b { font-weight: 600; }
 
 .train-plan__table { width: 100%; border-collapse: collapse; white-space: nowrap; font-size: .8rem; font-variant-numeric: tabular-nums; }
 .train-plan__table :is(th, td) { padding: 11px 10px; border-bottom: 1px solid var(--train-line); text-align: center; }
 .train-plan__table :is(th, td):last-child { padding-right: 20px; }
-.train-plan__table thead th { background: var(--bg-secondary); color: var(--text-secondary); font-size: .74rem; font-weight: 500; }
+.train-plan__table thead th { background: var(--bg-secondary); color: var(--text-secondary); font-size: .75rem; font-weight: 500; }
 .train-plan__table tbody th { color: var(--text-secondary); font-weight: 500; }
 .train-plan__table tbody tr:nth-child(even) { background: color-mix(in srgb, var(--bg-secondary) 40%, transparent); }
 .train-plan__table tbody tr:hover { background: var(--bg-secondary); }
 .train-plan__table tbody tr:last-child > * { border-bottom: 0; }
-.train-plan__muted { color: var(--text-tertiary); font-size: .72rem; font-weight: 400; }
+.train-plan__muted { color: var(--text-tertiary); font-size: .75rem; font-weight: 400; }
 
 @media (max-width: 740px) {
   .train-plan__head, .train-plan__body { padding-inline: 14px; }

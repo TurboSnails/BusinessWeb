@@ -148,7 +148,7 @@
 .ne-details { margin: 0.5rem 0; }
 .ne-details summary { cursor: pointer; color: var(--accent); }
 .ne-sources { list-style: none; padding: 0; margin: 0.75rem 0; font-size: 0.84rem; line-height: 1.7; }
-.ne-src { display: inline-block; margin-right: 0.4rem; padding: 0 0.4rem; border-radius: var(--radius-sm); font-size: 0.74rem; background: var(--system-gray6); }
+.ne-src { display: inline-block; margin-right: 0.4rem; padding: 0 0.4rem; border-radius: var(--radius-sm); font-size: .75rem; background: var(--system-gray6); }
 .ne-src--fact { background: color-mix(in srgb, var(--system-blue) 14%, transparent); }
 .ne-src--opinion { background: color-mix(in srgb, var(--system-orange) 14%, transparent); }
 .ne-src--inference { background: color-mix(in srgb, var(--system-purple) 14%, transparent); }

@@ -9,7 +9,7 @@
   display: inline-block;
   padding: 0 8px;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: .75rem;
   font-weight: 600;
   line-height: 1.7;
   white-space: nowrap;
@@ -150,7 +150,7 @@ summary.lab-fails__summary:focus-visible { outline: 2px solid var(--accent-ink, 
 /* 按新目标（2026-12-06 复算）小标：只在有可打分候选的卡片上出现，和原状态标签并排 */
 .lab-obj {
   display: inline-block; padding: 0 7px; border-radius: 999px;
-  font-size: 0.7rem; font-weight: 500; line-height: 1.6; white-space: nowrap;
+  font-size: .75rem; font-weight: 500; line-height: 1.6; white-space: nowrap;
   color: var(--text-secondary); background: transparent;
   box-shadow: inset 0 0 0 1px var(--cs-line, currentColor);
 }
@@ -182,7 +182,7 @@ summary.lab-fails__summary:focus-visible { outline: 2px solid var(--accent-ink, 
 .lab-bcard__place { font-size: 0.8rem; line-height: 1.5; color: var(--accent-ink, var(--text-secondary)); font-weight: 600; }
 .lab-bcard__use { font-weight: 400; color: var(--text-secondary); }
 .lab-slot-filter { margin: 4px 0 16px; }
-.lab-bcard__nums { font-size: 0.74rem; line-height: 1.5; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+.lab-bcard__nums { font-size: .75rem; line-height: 1.5; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
 .lab-recount { max-width: 52em; }
 .lab-textbtn {
   padding: 0; border: 0; background: none; font: inherit;

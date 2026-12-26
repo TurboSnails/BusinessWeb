@@ -65,7 +65,7 @@
 }
 .dcf-field small {
   color: var(--text-tertiary);
-  font-size: 0.72rem;
+  font-size: .75rem;
   font-weight: 450;
   min-height: 1em;
 }
@@ -84,7 +84,7 @@
 }
 .dcf-metric small {
   color: var(--text-secondary);
-  font-size: 0.74rem;
+  font-size: .75rem;
 }
 .dcf-metric strong {
   font-size: 1.05rem;
@@ -119,7 +119,7 @@
 .dcf-table th {
   padding: 8px 10px;
   color: var(--text-tertiary);
-  font-size: 0.74rem;
+  font-size: .75rem;
   font-weight: 650;
   text-align: right;
 }

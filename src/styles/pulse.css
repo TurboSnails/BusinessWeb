@@ -166,7 +166,7 @@
   border-radius: 4px;
   background: var(--bg-secondary);
   color: var(--text-secondary);
-  font-size: 0.7rem;
+  font-size: .75rem;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -251,7 +251,7 @@
 .pulse-row-actions .tool-btn {
   min-height: 28px;
   padding: 0 8px;
-  font-size: 0.72rem;
+  font-size: .75rem;
 }
 
 /* 板块涨跌 */
@@ -393,7 +393,7 @@
 .news-card__desc {
   overflow: hidden;
   color: var(--text-secondary);
-  font-size: 0.72rem;
+  font-size: .75rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -413,7 +413,7 @@
   border-radius: 4px;
   background: var(--bg-secondary);
   color: var(--text-secondary);
-  font-size: 0.68rem;
+  font-size: .75rem;
 }
 
 .news-tag.is-high { border-color: transparent; background: var(--system-red-light); color: var(--up-ink); }
@@ -432,7 +432,7 @@
   justify-content: center;
   min-height: 30px;
   padding: 0 6px;
-  font-size: 0.72rem;
+  font-size: .75rem;
 }
 
 .news-disabled {
@@ -497,18 +497,18 @@
 .ihm__legend-label,
 .ihm__fetched {
   color: var(--text-tertiary);
-  font-size: 0.62rem;
+  font-size: .75rem;
 }
 
 .ihm__fetched {
   margin-left: var(--space-2);
-  font-size: 0.72rem;
+  font-size: .75rem;
 }
 
 .ihm__time {
   margin-bottom: 6px;
   color: var(--text-secondary);
-  font-size: 0.72rem;
+  font-size: .75rem;
 }
 
 .ihm__time.is-stale {
@@ -543,7 +543,7 @@
 .ihm__foot {
   margin-top: 6px;
   color: var(--text-tertiary);
-  font-size: 0.7rem;
+  font-size: .75rem;
 }
 
 @media (max-width: 767px) {

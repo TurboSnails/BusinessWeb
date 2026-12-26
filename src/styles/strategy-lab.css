@@ -46,7 +46,7 @@
   color: var(--text-secondary);
   background: var(--bg-secondary);
 }
-.lab-th-sub { display: block; margin-top: 1px; font-size: 0.72rem; font-weight: 400; color: var(--text-tertiary); }
+.lab-th-sub { display: block; margin-top: 1px; font-size: .75rem; font-weight: 400; color: var(--text-tertiary); }
 .lab-table tbody tr:last-child > * { border-bottom: 0; }
 .lab-table tbody tr:hover > * { background: color-mix(in srgb, var(--accent) 5%, var(--bg-card)); }
 
@@ -77,7 +77,7 @@
 .lab-table td.is-gate { background: color-mix(in srgb, var(--accent) 4%, transparent); }
 
 /* 与基线的差 */
-.lab-delta { display: block; margin-top: 1px; font-size: 0.74rem; font-weight: 500; color: var(--text-tertiary); white-space: nowrap; }
+.lab-delta { display: block; margin-top: 1px; font-size: .75rem; font-weight: 500; color: var(--text-tertiary); white-space: nowrap; }
 .lab-delta.is-better { color: #2A7350; }
 .lab-delta.is-worse { color: var(--warm-ink); }
 .lab-delta__note { font-weight: 400; }
@@ -88,7 +88,7 @@
   display: inline-block;
   padding: 0 6px;
   border-radius: 999px;
-  font-size: 0.7rem;
+  font-size: .75rem;
   font-weight: 600;
   line-height: 1.6;
   white-space: nowrap;
@@ -127,7 +127,7 @@
 /* 一格内的横向条 */
 .lab-bars { display: grid; gap: 3px; min-width: 13rem; }
 .lab-bars__row { display: grid; grid-template-columns: 3.6rem minmax(4.5rem, 9rem) 3.8rem; align-items: center; gap: 8px; }
-.lab-bars__label { font-size: 0.74rem; color: var(--text-secondary); white-space: nowrap; }
+.lab-bars__label { font-size: .75rem; color: var(--text-secondary); white-space: nowrap; }
 .lab-bars__track { display: block; width: 100%; height: 8px; overflow: visible; }
 .lab-bars__bar { fill: var(--lab-ref); }
 .lab-bars__value { font-size: 0.78rem; font-variant-numeric: tabular-nums; text-align: right; color: var(--text-primary); white-space: nowrap; }
@@ -150,7 +150,7 @@
 
 /* 反弹两行 */
 .lab-pair { display: flex; justify-content: flex-end; gap: 8px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.lab-pair > span { font-size: 0.74rem; color: var(--text-secondary); }
+.lab-pair > span { font-size: .75rem; color: var(--text-secondary); }
 
 /* 筛选 */
 .lab-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 12px 0 4px; }
@@ -173,7 +173,7 @@
 .lab-chip:hover { border-color: var(--accent); }
 .lab-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .lab-chip[aria-pressed='true'] { border-color: var(--accent); background: var(--accent); color: #fff; }
-.lab-chip__count { font-size: 0.72rem; opacity: 0.75; font-variant-numeric: tabular-nums; }
+.lab-chip__count { font-size: .75rem; opacity: 0.75; font-variant-numeric: tabular-nums; }
 
 @media (forced-colors: active) {
   .lab-legend__swatch { forced-color-adjust: none; border: 1px solid CanvasText; }
@@ -219,7 +219,7 @@
     white-space: normal;
   }
 
-  #lab-crypto-l039 .lab-rule { font-size: 0.7rem; }
+  #lab-crypto-l039 .lab-rule { font-size: .75rem; }
 }
 
 /* ── 综合排名 · 分档卡片（2026-12-07 改版，原为 10 列宽表）── */
@@ -270,7 +270,7 @@
 .lab-score {
   display: inline-flex; align-items: baseline; gap: 4px;
   padding: 1px 8px; border-radius: 6px;
-  font-size: 0.74rem; color: var(--text-tertiary); background: var(--bg-secondary);
+  font-size: .75rem; color: var(--text-tertiary); background: var(--bg-secondary);
 }
 .lab-score b { font-weight: 600; color: var(--text-secondary); }
 .lab-score[data-level='hi'] { background: var(--accent-soft); }
@@ -289,10 +289,10 @@
   .lab-card__cell.is-num { grid-area: num; padding-left: 20px; border-left: 1px solid var(--border-subtle); }
   .lab-card__cell.is-verdict { grid-area: verdict; }
 }
-.lab-card__cell dt { margin-bottom: 3px; font-size: 0.74rem; font-weight: 600; color: var(--text-tertiary); letter-spacing: 0.02em; }
+.lab-card__cell dt { margin-bottom: 3px; font-size: .75rem; font-weight: 600; color: var(--text-tertiary); letter-spacing: 0.02em; }
 .lab-card__cell dd { margin: 0; font-size: 0.86rem; line-height: 1.65; color: var(--text-primary); }
 .lab-card__cell .lab-th-sub { margin-top: 4px; line-height: 1.5; }
 .lab-card__moved {
   display: inline-block; margin-top: 6px; padding: 0 8px; border-radius: 999px;
-  font-size: 0.72rem; line-height: 1.6; color: var(--accent-ink); background: var(--accent-soft);
+  font-size: .75rem; line-height: 1.6; color: var(--accent-ink); background: var(--accent-soft);
 }

@@ -6,10 +6,10 @@
 .rr-card .seg { margin: 4px 0 10px; }
 .rr-table th[scope='row'] { white-space: nowrap; font-weight: 600; text-align: left; }
 .rr-table td { font-variant-numeric: tabular-nums; vertical-align: top; min-width: 96px; }
-.rr-table td small { display: block; color: var(--text-secondary); font-size: .74rem; }
+.rr-table td small { display: block; color: var(--text-secondary); font-size: .75rem; }
 .rr-table td span > small { margin-top: 2px; }
 .rr-muted { color: var(--text-secondary); font-size: .82rem; }
-.rr-muted small { display: block; font-size: .72rem; }
+.rr-muted small { display: block; font-size: .75rem; }
 .rr-early strong { font-style: italic; opacity: .85; }
 .rr-pos { color: var(--up-ink, var(--system-red)); }
 .rr-neg { color: var(--down-ink, var(--system-green)); }

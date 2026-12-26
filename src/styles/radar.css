@@ -101,7 +101,7 @@
 .radar-card__score { margin-left: 8px; color: var(--text-primary); white-space: nowrap; }
 .radar-card__metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 10px; margin: 0; }
 .radar-card__metric { min-width: 0; }
-.radar-card__metric dt { color: var(--text-secondary); font-size: 0.74rem; line-height: 1.4; }
+.radar-card__metric dt { color: var(--text-secondary); font-size: .75rem; line-height: 1.4; }
 .radar-card__metric dd { margin: 0; overflow-wrap: anywhere; font-size: 0.92rem; font-weight: 600; line-height: 1.5; }
 .radar-card__metric dd a { display: inline-flex; align-items: center; min-height: 32px; }
 .radar-card__flags { min-width: 0; margin-top: 8px; }

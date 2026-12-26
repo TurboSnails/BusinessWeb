@@ -464,7 +464,7 @@
   padding: 2px 7px;
   border-radius: 4px;
   background: color-mix(in srgb, var(--accent, var(--tone-good)) 14%, transparent);
-  font-size: 0.72rem;
+  font-size: .75rem;
   font-weight: 650;
 }
 .cs-badge--adopt {

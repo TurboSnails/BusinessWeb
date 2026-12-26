@@ -20,7 +20,7 @@
 .fq-pf-factor-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 3px 10px; }
 .fq-pf-factor-name { min-width: 0; color: var(--text-secondary); font-size: .8rem; overflow-wrap: anywhere; }
 .fq-pf-factor-head strong { font-size: .86rem; font-variant-numeric: tabular-nums; text-align: right; }
-.fq-pf-factor-head small { grid-column: 1 / -1; color: var(--text-secondary); font-size: .74rem; }
+.fq-pf-factor-head small { grid-column: 1 / -1; color: var(--text-secondary); font-size: .75rem; }
 .fq-pf-bar { display: block; width: 100%; height: 6px; margin-top: 5px; }
 .fq-pf-bar-track { fill: var(--border-subtle); }
 .fq-pf-bar-fill { fill: var(--accent-ink); }

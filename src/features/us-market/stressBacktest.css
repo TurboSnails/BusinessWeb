@@ -24,6 +24,6 @@
 .us-stress-study table :is(td, th):not(:first-child) { text-align: right; }
 @media (max-width: 640px) {
   .us-stress-study__body { padding: .55rem; }
-  .us-stress-study table :is(td, th) { padding: .35rem .25rem; font-size: .74rem; }
+  .us-stress-study table :is(td, th) { padding: .35rem .25rem; font-size: .75rem; }
   .us-stress-study table th { white-space: normal; }
 }

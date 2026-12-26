@@ -84,7 +84,7 @@ export default function SiteExplore(): JSX.Element {
       <section className="kb-garden" aria-label="全站蒲公英">
         <div className="kb-garden-head">
           <div>
-            <span className="kb-eyebrow">DANDELION · WHOLE SITE</span>
+            <span className="kb-eyebrow">一张图看全站</span>
             <h1 className="site-explore__title">全站蒲公英</h1>
             <p>{graph ? `${graph.nodes.length} 颗种子 · ${graph.edges.length} 条站内链接 · ${graph.clusters.length} 个栏目` : '站内每个页面、页签和每篇内容都是一颗种子，真实的站内链接把它们连在一起。'}</p>
           </div>

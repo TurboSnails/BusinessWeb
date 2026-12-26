@@ -1076,7 +1076,7 @@ details[open] > summary .rn-chev {
   }
 
   .rn-views small {
-    font-size: 0.74rem;
+    font-size: .75rem;
   }
 
   .rn-lynch-filters .ui-chip {
@@ -1569,7 +1569,7 @@ details[open] > summary .rn-chev {
 
 .rn-lm__item dt {
   color: var(--text-tertiary);
-  font-size: 0.7rem;
+  font-size: .75rem;
   white-space: nowrap;
 }
 
@@ -1603,7 +1603,7 @@ details[open] > summary .rn-chev {
   border-radius: var(--radius-full);
   background: var(--bg-secondary);
   color: var(--text-secondary);
-  font-size: 0.7rem;
+  font-size: .75rem;
   line-height: 1.6;
 }
 

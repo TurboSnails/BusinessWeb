@@ -200,7 +200,7 @@
   .idk-tools nav { font-size:14px; gap:2px; }
   .idk .idk-action { padding: 8px 10px; }
   .idk-period button { padding: 6px; }
-  .idk-quote small { font-size: 11px; }
+  .idk-quote small { font-size: .75rem; }
   .idk .idk-row { flex-wrap: wrap; }
   .idk .idk-tools { flex-wrap: nowrap; }
   .idk-quote .idk-plot { height:104px; min-height:0; }

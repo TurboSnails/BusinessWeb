@@ -20,7 +20,7 @@
 .china-chart__volume { color: var(--accent); }
 .china-chart__scrub { display: flex; gap: 10px; align-items: center; font-size: .75rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
 .china-chart__scrub input { flex: 1; min-width: 40px; accent-color: var(--accent); min-height: 32px; cursor: pointer; }
-.china-chart__foot { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; color: var(--text-tertiary); font-size: .7rem; line-height: 1.6; }
+.china-chart__foot { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; color: var(--text-tertiary); font-size: .75rem; line-height: 1.6; }
 .china-chart__status { min-height: 280px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--text-secondary); font-size: .85rem; }
 .china-chart button:focus-visible, .china-chart select:focus-visible, .china-chart input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 960px) { .china-market-charts { grid-template-columns: minmax(0, 1fr); } }

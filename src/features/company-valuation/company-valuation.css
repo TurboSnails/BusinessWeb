@@ -13,8 +13,8 @@
 .rn-valuation.is-fair .rn-valuation__judgment { color: var(--text-secondary); background: color-mix(in srgb, currentColor 8%, transparent); }
 .rn-valuation.is-waiting { color: var(--text-secondary); }
 .rn-valuation.is-waiting .rn-valuation__judgment { color: var(--text-secondary); background: color-mix(in srgb, currentColor 8%, transparent); }
-.rn-valuation__qualifier { font-size: .7rem; color: var(--text-secondary); }
-.rn-valuation__evidence { font-size: .73rem; color: color-mix(in srgb, var(--text-secondary) 85%, var(--text-primary)); line-height: 1.4; overflow-wrap: anywhere; }
+.rn-valuation__qualifier { font-size: .75rem; color: var(--text-secondary); }
+.rn-valuation__evidence { font-size: .75rem; color: color-mix(in srgb, var(--text-secondary) 85%, var(--text-primary)); line-height: 1.4; overflow-wrap: anywhere; }
 .company-valuation-detail { scroll-margin-top: 100px; }
 .company-valuation-reliability-warn {
   margin: 0 0 var(--space-3);

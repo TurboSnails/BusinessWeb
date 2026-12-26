@@ -360,7 +360,7 @@ a.book-row:hover {
 .book-part__sub { margin: 8px 0 0; color: var(--text-secondary); font-size: 13px; line-height: 1.9; white-space: pre-line; }
 .book-page .book-row { min-height: 48px; padding: 10px 8px; font-size: 15px; line-height: 1.75; }
 .book-page .book-row__no { flex-basis: 48px; align-self: baseline; font-size: 12px; }
-.book-row__status { font-size: 11px; }
+.book-row__status { font-size: .75rem; }
 .book-review { margin: 32px 0; padding: 18px 0; border-bottom: 1px solid var(--border-subtle); }
 .book-review > summary { min-height: 32px; cursor: pointer; font-size: 15px; }
 .book-review > summary span { margin-left: 12px; color: var(--text-secondary); font-size: 12px; }
@@ -411,7 +411,7 @@ a.book-row:hover {
 .book-audio-player__heading { display: flex; align-items: center; gap: 4px; }
 .book-audio-player__heading > svg { flex: 0 0 auto; color: var(--accent-ink); }
 .book-audio-player__title { flex: 1; min-width: 0; }
-.book-audio-player__title p { margin: 0 0 2px; color: var(--text-secondary); font-size: 10px; }
+.book-audio-player__title p { margin: 0 0 2px; color: var(--text-secondary); font-size: .75rem; }
 .book-audio-player__title a { display: block; overflow: hidden; color: var(--text-primary); font-family: var(--font-serif); font-size: 13px; line-height: 1.7; text-overflow: ellipsis; white-space: nowrap; text-decoration: none; }
 .book-audio-player__title a:hover { text-decoration: underline; }
 .book-audio-icon-button { display: inline-grid; place-items: center; flex: 0 0 auto; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 6px; color: var(--accent-ink); background: transparent; cursor: pointer; }
@@ -421,7 +421,7 @@ a.book-row:hover {
 .book-audio-player__progress progress { flex: 1; width: 0; height: 5px; overflow: hidden; border: 0; border-radius: 3px; accent-color: var(--accent-ink); background: var(--border-subtle); }
 .book-audio-player__progress progress::-webkit-progress-bar { background: var(--border-subtle); }
 .book-audio-player__progress progress::-webkit-progress-value { background: var(--accent-ink); }
-.book-audio-player__progress span { min-width: 34px; color: var(--text-secondary); font-size: 11px; text-align: right; font-variant-numeric: tabular-nums; }
+.book-audio-player__progress span { min-width: 34px; color: var(--text-secondary); font-size: .75rem; text-align: right; font-variant-numeric: tabular-nums; }
 .book-audio-player__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
 .book-audio-player__transport { display: flex; align-items: center; gap: 6px; }
 .book-audio-toggle { border-radius: 50%; background: var(--accent-ink); color: var(--bg-card); }

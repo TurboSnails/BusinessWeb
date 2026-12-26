@@ -109,7 +109,7 @@
 .macro-long svg:focus:not(:focus-visible) { outline: none; }
 .macro-long svg.macro-long__xaxis { height: 16px; margin-top: 2px; cursor: default; overflow: visible; }
 .macro-long__xaxis text { fill: var(--text-tertiary); font-size: 11px; font-variant-numeric: tabular-nums; }
-.macro-fresh { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border-radius: var(--radius-full); font-size: 0.72rem; white-space: nowrap; }
+.macro-fresh { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border-radius: var(--radius-full); font-size: .75rem; white-space: nowrap; }
 .macro-fresh--live { background: color-mix(in srgb, var(--system-green) 14%, transparent); color: var(--down-ink); }
 .macro-fresh--old { background: color-mix(in srgb, var(--system-yellow) 22%, transparent); color: var(--warm-ink); }
 .macro-fresh--snap { background: var(--bg-secondary); color: var(--text-secondary); }

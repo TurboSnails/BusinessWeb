@@ -450,7 +450,7 @@
 .plate-rank-cell strong { display: block; font-size: .95rem; }
 .plate-rank-cell.is-empty { color: var(--text-tertiary); }
 .plate-rank-cell.is-hot { background: color-mix(in srgb, var(--up, var(--tone-bad)) 10%, transparent); }
-.plate-rank-sub { display: block; font-size: .72rem; color: var(--text-secondary); white-space: nowrap; }
+.plate-rank-sub { display: block; font-size: .75rem; color: var(--text-secondary); white-space: nowrap; }
 .plate-rank-sub b { display: inline-block; margin-left: 2px; padding: 0 5px; border-radius: 4px; background: var(--accent-soft); font-weight: 500; color: var(--text-primary); }
 .plate-rank-more { padding: 12px; text-align: center; }
 .limitup-down { color: var(--down, var(--tone-good)); }

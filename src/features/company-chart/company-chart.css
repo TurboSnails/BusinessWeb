@@ -53,7 +53,7 @@
 .cc-scale__mark--bear { background: var(--warm-ink, #9a5b13); }
 .cc-scale__mark--base { background: var(--accent); }
 .cc-scale__mark--bull { background: var(--accent-ink, var(--accent)); }
-.cc-scale__label { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); white-space: nowrap; color: var(--text-secondary); font-size: .7rem; }
+.cc-scale__label { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); white-space: nowrap; color: var(--text-secondary); font-size: .75rem; }
 .cc-scale__mark--anchor .cc-scale__label,
 .cc-scale__mark--dcf-buy .cc-scale__label,
 .cc-scale__mark--dcf-fair .cc-scale__label { bottom: auto; top: 20px; }
@@ -79,7 +79,7 @@
   .cc-lw__canvas { height: 280px; }
   .cc-lw__unit { margin-left: 0; }
   .cc-levels__list { grid-template-columns: minmax(0, 1fr); }
-  .cc-scale__label { font-size: .65rem; }
+  .cc-scale__label { font-size: .75rem; }
 }
 
 

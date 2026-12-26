@@ -100,7 +100,7 @@
   padding: .02rem .45rem;
   border-radius: 999px;
   border: 1px solid var(--border-subtle);
-  font-size: .72rem;
+  font-size: .75rem;
   color: var(--text-secondary);
   white-space: nowrap;
 }
@@ -120,7 +120,7 @@
 
 .us-evidence__facts dt {
   margin: 0;
-  font-size: .72rem;
+  font-size: .75rem;
   color: var(--text-secondary);
 }
 

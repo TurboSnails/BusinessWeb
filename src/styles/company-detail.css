@@ -635,7 +635,7 @@
 }
 
 .cd-metrics__table thead th {
-  font-size: 0.74rem;
+  font-size: .75rem;
   letter-spacing: 0.02em;
 }
 
@@ -864,7 +864,7 @@
 .cd-metrics__hint {
   margin-left: 8px;
   color: var(--text-tertiary);
-  font-size: 0.74rem;
+  font-size: .75rem;
 }
 
 @media (max-width: 639px) {

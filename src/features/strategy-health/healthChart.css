@@ -71,7 +71,7 @@
   margin: 0;
 }
 .shc-read > div { min-width: 0; }
-.shc-read dt { font-size: 11px; }
+.shc-read dt { font-size: .75rem; }
 .shc-read dd { margin: 0; font-variant-numeric: tabular-nums; color: var(--text-primary); font-size: 14px; overflow-wrap: anywhere; }
 .shc-read-date { grid-column: 1 / -1; }
 

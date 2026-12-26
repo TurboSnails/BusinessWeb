@@ -324,7 +324,7 @@
 .mr-fwd__indep {
   display: block;
   margin-top: 2px;
-  font-size: 0.72rem;
+  font-size: .75rem;
   color: var(--text-secondary);
   white-space: nowrap;
 }

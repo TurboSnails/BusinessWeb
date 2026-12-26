@@ -17,6 +17,13 @@ export const SITE_UPDATES: readonly SiteUpdate[] = [
     href: '/invest/my-rules#ip-owner-plan-domestic-title',
   },
   {
+    id: 'bigger-small-text-2026-12-26',
+    date: '2026-12-26',
+    title: '太小的字放大了，手机上的小链接也更好点',
+    description: '两百多处偏小的说明字统一放大到看得清的大小。手机上原来要点得很准的小链接，现在点偏一点也能打开。图上的坐标数字没有动。',
+    href: '/industry-etf',
+  },
+  {
     id: 'next-dates-2026-12-26',
     date: '2026-12-26',
     title: '首页多了一张「接下来几件事」：哪天买什么、哪天看结果，一眼看完',

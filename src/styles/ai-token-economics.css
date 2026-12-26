@@ -106,7 +106,7 @@
 .ate-ts-marker text { fill: var(--text-secondary); font-family: var(--font-sans); }
 .ate-ts-tip { position: absolute; top: 6px; left: var(--ate-tip-x, 0); z-index: 2; display: grid; gap: 2px; width: max-content; max-width: min(260px, 72%); padding: 8px 10px; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: color-mix(in srgb, var(--bg-card) 94%, transparent); box-shadow: 0 4px 14px color-mix(in srgb, var(--text-primary) 14%, transparent); font-size: .76rem; line-height: 1.45; font-variant-numeric: tabular-nums; pointer-events: none; }
 .ate-ts-tip time, .ate-ts-readout time { font-weight: 700; }
-.ate-ts-tip__src { color: var(--text-secondary); font-size: .7rem; }
+.ate-ts-tip__src { color: var(--text-secondary); font-size: .75rem; }
 .ate-ts-read { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 4px; }
 .ate-ts-read::before { content: ''; align-self: center; width: 10px; border-top: 2px solid var(--tone); }
 .ate-ts-read[data-dashed="true"]::before { border-top-style: dashed; }
@@ -216,7 +216,7 @@
 .ate-ladder__group[data-layer="1"] .ate-ladder__bar rect { fill: var(--system-gray2); }
 .ate-ladder__group[data-layer="2"] .ate-ladder__bar rect { fill: var(--accent-warm); }
 .ate-ladder__value { font-variant-numeric: tabular-nums; text-align: right; }
-.ate-ladder__value small { margin-left: 4px; font-size: .72rem; color: var(--text-secondary); }
+.ate-ladder__value small { margin-left: 4px; font-size: .75rem; color: var(--text-secondary); }
 .ate-ladder__recent { grid-column: 2 / -1; font-size: .76rem; color: var(--text-secondary); margin-top: -2px; }
 .ate-ladder__note { font-weight: 400 !important; font-size: .8rem; color: var(--text-secondary); margin-top: var(--space-3); }
 

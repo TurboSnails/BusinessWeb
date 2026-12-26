@@ -21,7 +21,7 @@
   display: inline-block;
   padding: 0 8px;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: .75rem;
   font-weight: 600;
   line-height: 1.7;
   white-space: nowrap;
@@ -33,7 +33,7 @@
 .sm-pill[data-s='partial'] { color: var(--text-primary); background: color-mix(in srgb, var(--cs-tier-lean-defense) 18%, var(--cs-card-bg)); }
 .sm-pill[data-s='pending'] { color: var(--text-primary); background: transparent; box-shadow: inset 0 0 0 1px var(--accent-ink, var(--cs-line)); }
 .sm-pill[data-s='muted'] { color: var(--text-tertiary, var(--text-secondary)); background: transparent; border: 1px dashed var(--cs-line); line-height: 1.5; }
-.sm-tag { font-size: 0.72rem; color: var(--text-secondary); padding: 0 6px; border: 1px solid var(--cs-line); border-radius: 4px; line-height: 1.6; white-space: nowrap; }
+.sm-tag { font-size: .75rem; color: var(--text-secondary); padding: 0 6px; border: 1px solid var(--cs-line); border-radius: 4px; line-height: 1.6; white-space: nowrap; }
 
 .sm-group { margin: 28px 0 0; }
 .sm-group__title { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 1rem; }
@@ -53,7 +53,7 @@ details.sm-group { margin-top: 28px; }
 .sm-entry:target { outline: 2px solid var(--accent-ink, currentColor); outline-offset: 2px; }
 .sm-entry__head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .sm-entry__id { font-size: 0.78rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text-secondary); }
-.sm-entry__date { margin-left: auto; font-size: 0.74rem; color: var(--text-tertiary, var(--text-secondary)); }
+.sm-entry__date { margin-left: auto; font-size: .75rem; color: var(--text-tertiary, var(--text-secondary)); }
 .sm-entry__title { margin: 6px 0 6px; font-size: 0.96rem; font-weight: 650; line-height: 1.45; }
 .sm-entry__title a { color: inherit; text-decoration: underline; text-decoration-color: var(--cs-line); text-underline-offset: 3px; }
 .sm-entry__title a:hover { text-decoration-color: currentColor; }
@@ -66,7 +66,7 @@ details.sm-group { margin-top: 28px; }
 .sm-notes { margin: 0; padding-left: 1.4em; display: grid; gap: 10px; font-size: 0.9rem; line-height: 1.7; }
 .sm-refs { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-left: 6px; vertical-align: baseline; }
 .sm-refs a {
-  font-size: 0.72rem;
+  font-size: .75rem;
   padding: 0 5px;
   border: 1px solid var(--cs-line);
   border-radius: 4px;
@@ -92,7 +92,7 @@ details.sm-group { margin-top: 28px; }
 .sm-view__btn[aria-pressed='true'] { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
 .sm-view__btn:focus-visible { outline: 2px solid var(--accent-ink, currentColor); outline-offset: 2px; }
 .lab-chip.sm-chip--aside { border-style: dashed; }
-.sm-entry__vt { font-size: 0.74rem; color: var(--text-secondary); }
+.sm-entry__vt { font-size: .75rem; color: var(--text-secondary); }
 
 /* 这些结论是什么意思 */
 .sm-explain { margin: 4px 0 20px; border: 1px solid var(--cs-line); border-radius: 10px; background: var(--cs-card-bg); }
