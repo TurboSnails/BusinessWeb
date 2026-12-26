@@ -1,5 +1,6 @@
 // 市场叙事引擎：自动发现、追踪、预测市场主题与担忧，按周回放验证。
 // 数据：public/data/narrative-engine.json（scripts/narrative-fetch.mjs + scripts/narrative-engine.mjs）；方法：docs/narrative-engine.md
+import { hold } from '../utils/hold'
 import React, { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { LoadError, Page, PageDataFreshness, type DatasetFreshnessItem } from '../components/ui'
@@ -53,6 +54,7 @@ export default function NarrativeEnginePage(): JSX.Element {
   return (
     <Page className="ne-page">
       <PageTitle>市场叙事引擎</PageTitle>
+      {load.state === 'loading' && tab === 'overview' && <div className="plain-card hold-height" style={hold(505, 298)} role="status">正在读取叙事引擎数据…</div>}
       {load.state === 'ok' && tab === 'overview' && <OverviewCard data={load.data} />}
       <PlainFold id="ne-about" title="市场在讲什么故事，接下来会怎么讲" plain="用电脑按固定规则找热门题材和市场担心，只是研究线索，不是买卖信号。">
         <p className="ne-lead">
@@ -63,7 +65,7 @@ export default function NarrativeEnginePage(): JSX.Element {
         <p className="ne-how">这是研究线索，不是买卖信号：概念指数不能直接买，生命周期是价格与成交量推断出来的，「基本面」现在只是看涨得稳不稳来猜的。</p>
       </PlainFold>
       <PageTabs label="叙事引擎栏目" items={TABS} value={tab} onChange={go} />
-      {load.state === 'loading' && <p className="ne-empty" role="status">正在读取叙事引擎数据…</p>}
+      {load.state === 'loading' && tab !== 'overview' && <p className="ne-empty" role="status">正在读取叙事引擎数据…</p>}
       {load.state === 'error' && <LoadError reason={load.message} onRetry={() => setRetry(n => n + 1)} />}
       {load.state === 'ok' && (
         <>

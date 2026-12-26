@@ -44,7 +44,7 @@ export function EtfFlowView({ data, failed = false }: { data: EtfFlowData | null
       {failed ? (
         <EmptyState title="资金流快照读取失败">请刷新页面重试。</EmptyState>
       ) : !data ? (
-        <p role="status">正在读取资金流快照…</p>
+        <p role="status" className="hold-screen">正在读取资金流快照…</p>
       ) : !k || !lastDate ? (
         <EmptyState title="暂无数据">资金流快照尚未生成，请稍后刷新再试。</EmptyState>
       ) : (

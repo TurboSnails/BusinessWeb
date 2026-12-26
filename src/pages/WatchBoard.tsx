@@ -109,7 +109,7 @@ function MarketsBlock({ groups, loading, data }: {
   const mover = priced.length > 1 && !loading
     ? priced.sort((a, b) => Math.abs(b.changePercent) - Math.abs(a.changePercent))[0] : null
   return (
-    <section className={loading ? 'watch-block watch-markets hold-height' : 'watch-block watch-markets'} style={hold(306, 343)} aria-label="全球市场">
+    <section className={loading ? 'watch-block watch-markets hold-height' : 'watch-block watch-markets'} style={hold(327, 396)} aria-label="全球市场">
       <BlockHead title="三地指数" note="A 股、港股红涨绿跌 · 美股绿涨红跌" to="/pulse" link="热力图与走势" />
       <div className="watch-quotes">
         {markets.map(({ id, title, redUp, lead, state }) => <div key={id}>
@@ -253,7 +253,8 @@ export default function WatchBoard(): JSX.Element {
     else if (cache[g.id]?.rows.length) groups[g.id] = { rows: cache[g.id].rows, source: 'cache', at: cache[g.id].at }
   }
   const assessment = macro ? riskAssessment(macro) : undefined
-  const riskFirst = assessment?.valid && assessment.stage && assessment.stage.level > 0
+  // 宏观还在读时先给风险那块留最上面的位置，读完不再换顺序
+  const riskFirst = macro || macroError ? assessment?.valid && assessment.stage && assessment.stage.level > 0 : true
   const markets = <MarketsBlock key="markets" groups={groups} loading={quotesLoading} data={daily[0]} />
   const busy = quotesLoading || dailyLoading
   return (
@@ -280,7 +281,7 @@ export default function WatchBoard(): JSX.Element {
             {macroLive === 'loading' && <p className="watch-muted" role="status">正在核验宏观读数…</p>}
           </div> : macroError
             ? <LoadError reason="宏观数据这份读数现在拿不到。" onRetry={retryMacro} />
-            : <p className="watch-muted" role="status">正在加载宏观数据…</p>}
+            : <p className="watch-muted hold-height" style={hold(199, 200)} role="status">正在加载宏观数据…</p>}
           {riskFirst && markets}
         </div>
         <div className="watch-column">

@@ -3,11 +3,12 @@ import { monthDay } from '../../utils/monthDay'
 import type { ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import PlainCard from '../../components/PlainCard'
+import { hold } from '../../utils/hold'
 import { ReachOddsNote } from './ReachOddsNote'
 import { issuerGroups } from '../portfolio-risk/issuers'
 import { issuerKey } from '../investment-plan/diversification'
 import { researchHref } from './archive'
-import { distanceToGate, gateText, nearCheap, nearRough, type ReviewedGate, useReviewedGates, useRoughGates } from './reviewedGates'
+import { distanceToGate, gateText, nearCheap, nearRough, type ReviewedGate, useReviewedGateState, useRoughGates } from './reviewedGates'
 
 const crossListed = new Set(issuerGroups.flatMap(group => group.keys))
 
@@ -44,8 +45,9 @@ export function pricedOn(list: readonly Pick<ReviewedGate, 'market' | 'priceDate
 
 /** 离便宜价最近的几家好公司；每天跟着报价自动变。只用已有的估价，不改评级 */
 export function NearCheapCard({ onOpen }: { /** 点公司名时记下列表滚到哪了 */ onOpen?: () => void }): JSX.Element | null {
-  const list = useReviewedGates()
+  const list = useReviewedGateState()
   const state = useFrom()
+  if (list === undefined) return <div className="plain-card hold-height" style={hold(608, 316)} role="status">正在找最接近便宜价的公司…</div>
   if (!list) return null
   const near = nearCheap(list)
   if (!near.length) return null

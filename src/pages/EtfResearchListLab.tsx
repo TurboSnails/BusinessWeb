@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { loadDataJson } from '../utils/dataJson'
 import { Link } from 'react-router-dom'
 import PlainCard from '../components/PlainCard'
+import { hold } from '../utils/hold'
 import MoreRows from '../features/ths-plain/MoreRows'
 import { Card, EmptyState, Page, PageToolbar, TableWrap } from '../components/ui'
 import { glueNumbers } from '../utils/plainWrap'
@@ -58,7 +59,7 @@ export default function EtfResearchListLab({ kind }: { kind: Kind }): JSX.Elemen
 
   return (
     <Page title={meta.title}>
-      <PlainCard
+      <div className={!data && !error ? 'hold-height' : undefined} style={hold(450, 231)}><PlainCard
         testId="etf-list-plain"
         tone="bad"
         title={data?.asOf ? `${monthDay(data.asOf)}的${meta.title}。` : meta.title}
@@ -69,7 +70,7 @@ export default function EtfResearchListLab({ kind }: { kind: Kind }): JSX.Elemen
           { id: 'count', label: '名单里有', word: `${data.items.length} 只基金`, tone: 'mid' },
         ] : []}
         note="「年化」是过去平均每年赚多少。「最大回撤」是从高点最多跌了多少。"
-      />
+      /></div>
       <PageToolbar note={glueNumbers(meta.note)} />
       {error && <EmptyState title="无法加载">{error}</EmptyState>}
       {data && (

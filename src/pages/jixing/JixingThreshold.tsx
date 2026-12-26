@@ -55,7 +55,7 @@ export default function JixingThreshold(): JSX.Element {
       <PageTitle>今天几星 · 便宜线</PageTitle>
       <JixingTabs />
       <p className="mm-disclaimer">{JIXING_DISCLAIMER}</p>
-      {loading ? <p role="status">正在读取便宜线…</p> : error ? (
+      {loading ? <p role="status" className="hold-screen">正在读取便宜线…</p> : error ? (
         <LoadError reason="便宜线这份读数现在拿不到。" detail={error} onRetry={retry} />
       ) : !data ? (
         <EmptyState title="暂无便宜线数据">完整估值发布后才会生成便宜线。</EmptyState>

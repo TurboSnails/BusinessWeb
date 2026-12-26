@@ -1,3 +1,4 @@
+import { hold } from '../utils/hold'
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PlainCard from '../components/PlainCard'
@@ -284,7 +285,7 @@ export default function EtfTimingLab({ now }: { now?: Date } = {}): JSX.Element 
   return (
     <Page className="etf-timing-page">
       <PageTitle>择时实验（还在观察）</PageTitle>
-      {load.state === 'loading' && <p role="status" className="et-lead">正在加载实验数据…</p>}
+      {load.state === 'loading' && <p role="status" className="et-lead hold-height" style={hold(317, 207)}>正在加载实验数据…</p>}
       {load.state === 'error' && <Callout tone="danger" title="实验数据暂时无法加载">{load.message}。请稍后刷新；数据在每个交易日收盘后自动生成。</Callout>}
       {data?.latest && <Summary latest={data.latest} />}
       {data?.latest && <ShadowWarnings latest={data.latest} now={clock} />}
@@ -319,6 +320,7 @@ export default function EtfTimingLab({ now }: { now?: Date } = {}): JSX.Element 
           </ol>
         </div>
       </PlainFold>
+      {load.state === 'loading' && <div className="hold-screen" aria-hidden="true" />}
       {data && (
         <div className="et-part et-part--now" role="group" aria-labelledby="et-part-now">
           <p className="et-part__head"><strong id="et-part-now">当前观察</strong><span>影子记录，每个交易日收盘后更新；结果还在积累，不是定论</span></p>

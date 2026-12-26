@@ -334,11 +334,11 @@ export default function Radar(): JSX.Element {
   return (
     <Page className="radar-page">
       <PageTitle>机会雷达</PageTitle>
-      <div className="hold-height radar-fresh" style={hold(40, 40)}><PageDataFreshness datasets={[
+      <div className="hold-height radar-fresh" style={hold(107, 63)}><PageDataFreshness datasets={[
         { label: '股价', freshness: fresh.lib.freshness, error: fresh.lib.error },
         { label: '市盈率', freshness: fresh.lynch.freshness, error: fresh.lynch.error },
       ]} /></div>
-      {pending && <p role="status" className="hold-height" style={hold(395, 285)}>正在加载预填库与分类数据…</p>}
+      {pending && <p role="status" className="hold-height" style={hold(570, 356)}>正在加载预填库与分类数据…</p>}
       {!pending && result && (() => {
         const value = shortlist(result.value).length, growth = shortlist(result.growth).length
         const all = value + growth
@@ -400,6 +400,7 @@ export default function Radar(): JSX.Element {
 
       {failed && <p role="alert">预填库或分类数据暂时无法加载，请稍后再试。</p>}
 
+      {!result && !failed && <div className="hold-screen" aria-hidden="true" />}
       {result && (
         <>
           <div className="ui-cluster radar-lanes" role="group" aria-label="主线">

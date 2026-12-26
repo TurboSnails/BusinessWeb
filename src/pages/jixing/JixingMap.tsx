@@ -115,7 +115,7 @@ export default function JixingMap(): JSX.Element {
       <PageTitle>今天几星 · 指数地图</PageTitle>
       <JixingTabs />
       <p className="mm-disclaimer">{JIXING_DISCLAIMER}</p>
-      {loading ? <p role="status">正在读取指数地图…</p> : error ? (
+      {loading ? <p role="status" className="hold-screen">正在读取指数地图…</p> : error ? (
         <LoadError reason="指数地图这份读数现在拿不到。" detail={error} onRetry={retry} />
       ) : !cells ? (
         <EmptyState title="暂无地图数据">估值表发布后可查看指数地图。</EmptyState>

@@ -166,7 +166,7 @@ export default function JixingSignals(): JSX.Element {
       <PageTitle>今天几星 · 牛熊信号板</PageTitle>
       <JixingTabs />
       <p className="mm-disclaimer">{JIXING_DISCLAIMER}</p>
-      {loading ? <p role="status">正在读取信号板数据…</p> : error ? (
+      {loading ? <p role="status" className="hold-screen">正在读取信号板数据…</p> : error ? (
         <LoadError reason="信号板这份读数现在拿不到。" detail={error} onRetry={retry} />
       ) : !data ? <EmptyState title="暂无信号板数据">收盘后采集成功才更新；数据文件缺失或格式异常时不展示。</EmptyState> : <>
         <JixingPlain closeDate={data.asOf} plain={signalsPlain(data.indicators)} note={`按月公布的用最近一个月。`} />

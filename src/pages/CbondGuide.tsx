@@ -1,5 +1,6 @@
 import { monthDay } from '../utils/monthDay'
 import PlainCard from '../components/PlainCard'
+import { hold } from '../utils/hold'
 import PlainFold from '../components/PlainFold'
 import { Page } from '../components/ui'
 import { calendarEvents, downloadCalendar } from '../features/cbond-guide/ics'
@@ -62,7 +63,7 @@ export default function CbondGuide(): JSX.Element {
           <button type="button" onClick={refresh}>刷新</button>
         </div>
         <div aria-live="polite" className={loading ? 'hold-screen' : undefined}>
-          {forward.kind === 'ready' && alerts.kind === 'loading' ? <p className="cg-decision">正在核对公告。</p>
+          {forward.kind === 'ready' && alerts.kind === 'loading' ? <p className="cg-decision hold-height" style={hold(428, 234)}>正在核对公告。</p>
             : forward.kind === 'ready' ? <PlainCard testId="cg-plain"
             title={notice?.title ?? STATE_TITLE[state.key]}
             tone={startingSwitch ? 'bad' : state.key === 'holding' && urgent.length === 0 ? 'good' : 'mid'}
@@ -72,7 +73,7 @@ export default function CbondGuide(): JSX.Element {
               { id: 'alert', label: '公告提醒', word: alertWord, tone: urgent.length > 0 ? 'bad' : 'mid' },
               { id: 'market', label: '转债贵不贵', word: marketWord, tone: 'mid' },
             ]} />
-            : <p className="cg-decision">名单{resultText(forward)}，先别操作，等名单核实后再看。</p>}
+            : <p className={forward.kind === 'loading' ? 'cg-decision hold-height' : 'cg-decision'} style={hold(428, 234)}>名单{resultText(forward)}，先别操作，等名单核实后再看。</p>}
           <MonthProgress state={state} ready={forward.kind === 'ready'} today={beijingDate(now)} />
           <p className="cg-meta">
             北京时间。上次检查 {timeLabel(checked)}。

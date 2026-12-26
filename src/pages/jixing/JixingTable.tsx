@@ -293,7 +293,7 @@ export default function JixingTable(): JSX.Element {
       <PageTitle>今天几星 · 估值表</PageTitle>
       <JixingTabs />
       <p className="mm-disclaimer">{JIXING_DISCLAIMER}</p>
-      {loading ? <p role="status">正在读取指数估值…</p> : pageError ? (
+      {loading ? <p role="status" className="hold-screen">正在读取指数估值…</p> : pageError ? (
         <LoadError reason="估值表这份读数现在拿不到。" detail={pageError} onRetry={retry} />
       ) : data ? <>
         <JixingPlain closeDate={data.asOf} plain={valuationPlain(data.rows)} note={`这是每个指数和它自己过去（最多 10 年）比，不是指数之间比。表里的 PE 是股价比一年利润的倍数，PB 是股价比公司家底的倍数，百分位是比过去多少时候贵。`} />

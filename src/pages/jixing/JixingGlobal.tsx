@@ -165,7 +165,7 @@ export default function JixingGlobal(): JSX.Element {
       <PageTitle>今天几星 · 港股全球</PageTitle>
       <JixingTabs />
       <p className="mm-disclaimer">{JIXING_DISCLAIMER}</p>
-      {loading ? <p role="status">正在读取港股全球估值…</p> : error ? (
+      {loading ? <p role="status" className="hold-screen">正在读取港股全球估值…</p> : error ? (
         <LoadError reason="港股全球这份读数现在拿不到。" detail={error} onRetry={retry} />
       ) : !data ? <EmptyState title="暂无港股全球数据">数据文件缺失、不可用或格式异常时不展示。</EmptyState> : <>
         <JixingPlain plain={globalPlain([...data.hk.rows, ...data.global.rows], data.gold)} note={`港股和自己过去 ${data.windows.hk} 年比，标普 500 和自己过去 ${data.windows.global} 年比，黄金和自己过去 ${data.windows.gold} 年比。比 ${data.thresholds.high}% 的时候都贵，才算贵。`} />

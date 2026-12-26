@@ -1,3 +1,4 @@
+import { hold } from '../utils/hold'
 import { glueNumbers } from '../utils/plainWrap'
 import InvestmentOutline from '../components/InvestmentOutline'
 import React, { useMemo, useRef, useState } from 'react'
@@ -135,7 +136,7 @@ export default function IndustryEtf(): JSX.Element {
         各类 ETF 的区别见<Link to="/invest/etf">类型与风险</Link>。仅供研究，不构成投资建议。
       </p>
 
-      <TodayCard summary={summary} status={status} premium={premiumRow} />
+      <div className={status === 'loading' ? 'hold-height' : undefined} style={hold(371, 231)}><TodayCard summary={summary} status={status} premium={premiumRow} /></div>
       <EtfOverview summary={summary} status={status} onRetry={retry} onPickGroup={pickGroup} />
       <CrossBorderPremium state={premiumFile} />
       <EtfHowToRead />

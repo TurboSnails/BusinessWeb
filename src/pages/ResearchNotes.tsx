@@ -704,7 +704,7 @@ export default function ResearchNotes(): JSX.Element {
       )}
       {activeTab === 'companies' && view === 'list' && (
         combinedLoading || reportDates.status === 'loading'
-          ? <div className="plain-card hold-height" style={hold(351, 244)} role="status">正在数哪些公司的结论还新…</div>
+          ? <div className="plain-card hold-height" style={hold(382, 217)} role="status">正在数哪些公司的结论还新…</div>
           : !progPartial && <PlainCard testId="rn-plain" {...libraryPlain(plainItems, marketLabel(catMarket).replace(/(\D)(\d)/, '$1 $2'))}
               note={<>
                 {cheapNow.length > 0 && <span className="rn-plain-cheap">按现有估价算便宜的：{cheapNow.map(({ c }) => <Link key={c.market + c.code} className="rn-link" to={`/research-notes/${c.market}/${encodeURIComponent(c.code)}`} state={{ from: listUrl }} onClick={rememberScroll}>{c.name}</Link>)}</span>}

@@ -1,3 +1,4 @@
+import { hold } from '../utils/hold'
 import React, { useEffect, useMemo, useState } from 'react'
 import { Callout, Page, PageTitle } from '../components/ui'
 import { loadPriceBook, loadPriceIndex } from '../features/portfolio-rebalance/data'
@@ -132,15 +133,14 @@ export default function PortfolioRebalanceLab(): JSX.Element {
   return (
     <Page className="portfolio-rebalance-page">
       <PageTitle>组合再平衡回测</PageTitle>
+      {(applied ? prices.state === 'loading' : load.state === 'loading') && <div className="plain-card hold-height" style={hold(309, 217)} role="status">{applied ? '正在读取所选代码并计算…' : '正在加载可选代码与数据状态…'}</div>}
       {computation && 'comparison' in computation && <Verdict comparison={computation.comparison} input={applied ?? draft} />}
       {invalidLink && <Callout tone="warn" title="链接中的部分设置无效，已恢复默认">请核对代码、权重、规则与日期后重新计算。</Callout>}
-      {load.state === 'loading' && <p className="pr-loading" role="status">正在加载可选代码与数据状态…</p>}
       {load.state === 'error' && <Callout tone="danger" title="价格数据暂时无法加载"><p>{load.message}。请检查网络后重试。</p><button type="button" className="btn-ghost" onClick={() => { setLoad({ state: 'loading' }); setRetry(value => value + 1) }}>重试</button></Callout>}
       {index && <ReferencePortfolios index={index} applied={applied} onLoad={loadReference} />}
       {index && (formOpen
         ? <section className="pr-workbench" aria-label="组合回测设置"><PortfolioForm index={index} value={draft} onChange={setDraft} onSubmit={submit} defaultStart={draftCommonStart} /></section>
         : <ConfigSummary input={draft} onEdit={() => setFormOpen(true)} />)}
-      {applied && prices.state === 'loading' && <p className="pr-loading" role="status">正在读取所选代码并计算…</p>}
       {applied && prices.state === 'error' && prices.key === requestKey && <Callout tone="danger" title="所选价格数据暂时无法加载"><p>{prices.message}。请稍后重试。</p><button type="button" className="btn-ghost" onClick={() => setPriceRetry(value => value + 1)}>重试</button></Callout>}
       {computation && 'error' in computation && <Callout tone="danger" title="回测计算未完成">{computation.error}。请调整输入后重新计算。</Callout>}
       {computation && 'comparison' in computation && index && <ResultsView comparison={computation.comparison} baseline={computation.baseline} index={index} input={applied ?? draft} />}

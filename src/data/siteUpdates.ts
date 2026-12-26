@@ -17,6 +17,13 @@ export const SITE_UPDATES: readonly SiteUpdate[] = [
     href: '/invest/my-rules#ip-owner-plan-domestic-title',
   },
   {
+    id: 'steady-pages-2026-12-26',
+    date: '2026-12-26',
+    title: '二十几个页面打开时，内容不再往下跳',
+    description: '以前数据读出来的那一下，下面的字会突然被顶走，容易点错。现在先把位置留好，数据到了直接填进去。首页、公司研究、可转债指南、市场快览等都改了。',
+    href: '/watch',
+  },
+  {
     id: 'bigger-small-text-2026-12-26',
     date: '2026-12-26',
     title: '太小的字放大了，手机上的小链接也更好点',

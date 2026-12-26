@@ -16,7 +16,7 @@ function Card({ day }: { day: string }) {
   const { owner, dates } = useDailyOwner(day, { lazyMarkets: true })
   const { tasks, checking, nextReview, primary, result, retry } = useDailyTasks(true, owner)
   const hero = dailyHero({ tasks, checking, nextReview, rules: owner.rules })
-  return <section className={hero.state === 'checking' ? 'dc-local hold-height' : 'dc-local'} style={hold(830, 595)} aria-label="今日投资事项">
+  return <section className={hero.state === 'checking' ? 'dc-local hold-height' : 'dc-local'} style={hold(830, 605)} aria-label="今日投资事项">
     <div className="dc-title"><h2><ClipboardCheck size={19} aria-hidden="true"/>今日投资决策</h2>
       <Link to="/invest/daily">看原因和明细 <ArrowUpRight size={16} aria-hidden="true"/></Link>
     </div>

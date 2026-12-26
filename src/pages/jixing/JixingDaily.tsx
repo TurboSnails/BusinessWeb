@@ -130,7 +130,7 @@ export default function JixingDaily(): JSX.Element {
       <PageTitle>今天几星 · 指数日报</PageTitle>
       <JixingTabs />
       <p className="mm-disclaimer">{JIXING_DISCLAIMER}</p>
-      {loading ? <p role="status">正在读取指数日报…</p> : error ? (
+      {loading ? <p role="status" className="hold-screen">正在读取指数日报…</p> : error ? (
         <LoadError reason="指数日报这份读数现在拿不到。" detail={error} onRetry={retry} />
       ) : !index ? (
         <EmptyState title="暂无指数日报">交易日盘后生成；需估值表与星级已发布。</EmptyState>

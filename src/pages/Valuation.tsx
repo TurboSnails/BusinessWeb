@@ -1,3 +1,4 @@
+import { hold } from "../utils/hold";
 import BridgeSetup from "../components/valuation/BridgeSetup";
 import NoCliHint, { noCliDetected } from "../components/valuation/NoCliHint";
 import { bridgeOutdated } from "../services/localBridge";
@@ -343,6 +344,7 @@ function ValuationWorkspace({ market, code }: { market: string; code: string }) 
     <Page className="valuation-page">
       <div className="valuation-shell">
         <PageTitle>公司估值工作台</PageTitle>
+        {!probed && !connected && <div className="plain-card hold-height" style={hold(245, 195)} role="status">正在准备…</div>}
         {probed && !connected && (
           <PlainCard testId="valuation-summary" rows={[]}
             title="输入公司名，就能粗算值多少钱"

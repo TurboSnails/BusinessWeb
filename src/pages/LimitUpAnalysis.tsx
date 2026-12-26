@@ -1,3 +1,4 @@
+import { hold } from '../utils/hold'
 import React, { useState, useEffect, useRef } from 'react'
 import { PageTabs, PageTitle } from '../components/ui/PageTabs'
 import { useUrlTab } from '../hooks/useUrlTab'
@@ -128,6 +129,7 @@ export default function LimitUpAnalysis(): JSX.Element {
         </button>
       </div>
 
+      {!tiers.length && loading && !result && <div className="plain-card hold-height" style={hold(436, 244)}>正在数每个板块涨停了几只…</div>}
       {tiers.length > 0 && <PlainCard testId="limitup-plain" {...limitUpPlain(tiers, filteredConcepts, result?.dataDate ?? null)} action="这里只回看当天行情。今天不用跟着买。追涨停没有检验过能赚钱。" />}
 
       <div role="status" className="ui-callout ui-callout--muted limitup-status">
