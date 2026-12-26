@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>转股折价去哪了？｜L-227</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:960px;padding:30px 15px;background:#f1f4f5;color:#153044;font:16px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(25px,4vw,38px);margin:4px 0}h2{font-size:19px;margin:10px 0}p,small{color:#465969}section{background:white;border:1px solid #dae2e3;border-radius:12px;margin:18px 0;padding:18px}nav,.flex{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}nav{justify-content:flex-start}
+select,button{background:#fff;color:#14314a;padding:8px 12px;border:1px solid #93acba;border-radius:7px;font:inherit;max-width:100%}
+label{max-width:100%;font-size:15px}select{display:block}strong{display:block;font-size:22px}a{color:#17676b}.neg{color:#b74726}.pos{color:#086657}
+.bar{display:grid;grid-template-columns:7.8em minmax(50px,1fr) 5.8em;align-items:center;margin:12px 0;font-size:15px}.track{background:linear-gradient(90deg,#faf2ed 49.7%,#768f99 49.7%,#768f99 50.3%,#edf8f6 50.3%);height:21px}i{display:block;height:100%;background:#087e73}i.neg{background:#c65331}.bar b{text-align:right}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right}td,th{border-bottom:1px solid #e5eded;padding:8px}td:first-child,th:first-child{text-align:left}
+@media(max-width:540px){.bar{font-size:13px;grid-template-columns:6.4em minmax(44px,1fr) 5.9em}section{padding:12px}strong{font-size:19px}}
+</style>
+<small>短线研究　/　L-227　/　2018 年 2 月至 2023 年 9 月</small>
+<h1>收盘时的折价，转股后还剩多少？</h1>
+<p>前收折价至少 1%，下一开盘限价买转债，模拟当天转股，最早再下一开盘卖股票。切换分组，查看每笔交易赚亏在哪一步。</p>
+<label>信号日正股表现<select id="group"><option value="O">未收涨停</option><option value="U">收涨停</option></select></label>
+<section><div class="flex" id="summary"></div><p id="detail"></p>
+<h2>模拟转股交易的平均盈亏贡献</h2><div id="bars"></div>
+<small>分母均为含费买入款，同日等权后再对入场日等权。买入时的价差已扣买债费用与整股取整损失。上方全部机会的净均另含未买到与改卖债的记录。</small></section>
+<section><h2>逐笔核对</h2><nav><label>查看范围<select id="filter"><option value="all">全部模拟转股</option><option value="lost">到开盘已无折价</option><option value="blocked">卖股遇阻顺延</option></select></label>
+<label>按前收折价从高到低<select id="order"></select></label></nav>
+<p id="story"></p><div class="scroll"><table><thead><tr><th>阶段</th><th>债价</th><th>正股价</th><th>折价率</th></tr></thead><tbody id="prices"></tbody></table></div>
+<p id="cost"></p><div id="legs"></div></section>
+<p>单边买债 0.15%，卖股 0.25%，不计零股余款。日线不足以核实转股是否受理及开盘能否足量成交。不含独立留出验证。<a href="RESULTS.md">研究报告</a></p>
+<script>
+const rows=/*EVENTS*/,stats=/*SUMMARY*/,el=id=>document.getElementById(id),pct=x=>(x>0?'+':'')+(100*x).toFixed(3)+'%',cash=x=>x.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+let pool=[];
+function plot(id,v){
+ const scale=Math.max(...v.map(Math.abs),.00001);
+ el(id).innerHTML=v.map((x,i)=>{const width=50*Math.abs(x)/scale,cls=x<0?'neg':'pos';return '<div class="bar"><span>'+['买入时价差','正股当日','收盘至卖出','卖股费用','合计'][i]+'</span><div class="track"><i class="'+cls+'" style="width:'+width+'%;margin-left:'+(x<0?50-width:50)+'%"></i></div><b class="'+cls+'">'+pct(x)+'</b></div>'}).join('');
+}
+function draw(){
+ const r=pool[+el('order').value];if(!r)return;
+ el('story').textContent='转债 '+r.code+'，正股 '+r.stock+'。用 '+cash(r.paid)+' 元买入 '+r.qty+' 张，转股价 '+cash(r.cp/100)+' 元，换得 '+r.units+' 股。';
+ el('prices').innerHTML=[['信号收盘',r.prev_cb,r.prev_stock,pct(r.prev_discount)],['买入开盘',r.buy,r.stock_open,pct(r.open_discount)],['转股日收盘','—',r.stock_close,pct(r.close_discount)],[r.end+' 卖股','—',r.sell,'—']].map(a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+ el('cost').textContent=(r.blocked?'次日卖出受阻，顺延。':'')+'卖股净回款 '+cash(r.receipt)+' 元，盈亏 '+cash(r.receipt-r.paid)+' 元。';
+ const u=r.units/r.paid;plot('legs',[r.stock_open*u-1,(r.stock_close-r.stock_open)*u,(r.sell-r.stock_close)*u,-r.sell*u*.0025,r.net]);
+}
+function refresh(){
+ const k=el('group').value,f=el('filter').value,r=stats[k],s=r.split;
+ el('summary').innerHTML=[['全部机会',r.n+' 次'],['全部机会净均',pct(r.averages.net)],['前收折价均值',pct(s.prev_discount)],['买入开盘折价',pct(s.open_discount)]].map(([a,b])=>'<div><small>'+a+'</small><strong>'+b+'</strong></div>').join('');
+ el('detail').textContent='后两项只统计 '+s.n+' 笔模拟转股，其中 '+s.lost_count+' 笔在买入开盘已经没有折价。';
+ plot('bars',[s.initial,s.regular,s.night,s.cost,s.net]);
+ pool=rows.filter(x=>x.rule===k&&(f==='all'||(f==='lost'?x.open_discount<=0:x.blocked)));
+ el('order').replaceChildren(...pool.map((x,i)=>new Option(x.entry+' · '+x.code+' · '+pct(x.prev_discount),i)));draw();
+}
+el('group').onchange=el('filter').onchange=refresh;el('order').onchange=draw;refresh();
+</script></html>
