@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>到期转债的折价够用吗？ · L-261</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:940px;padding:32px 16px 80px;background:#f6f6f2;color:#193d40;font:16px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p{margin:8px 0}h1{font-size:clamp(23px,4vw,34px)}h2{font-size:18px}small,p{color:#476366;font-size:14px}
+header{border-top:4px solid #23665a;padding-top:14px}section{margin:16px 0;background:white;border:1px solid #d9e3dd;border-radius:10px;padding:16px}select{max-width:100%;padding:7px;color:inherit;background:white;font:inherit;border:1px solid #658b85;border-radius:5px}input{accent-color:#126e61;vertical-align:middle;max-width:100%}
+#controls{display:flex;flex-wrap:wrap;column-gap:25px;row-gap:7px}label{font-size:14px}
+.stage{display:grid;grid-template-columns:minmax(123px,31%) 1fr 40px;align-items:center;gap:10px;margin:10px 0;font-size:14px}
+.track{height:14px;background:#edf0ed;border-radius:2px}.fill{height:100%;background:#358275;border-radius:2px}.stage b{text-align:right}
+#detail{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:10px;background:#eef1ec}#detail div{background:#fff;padding:10px;font-size:14px}#detail strong{display:block;font-size:20px}
+.weak{color:#9f431b}.plus,a{color:#006953}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}td,th{padding:7px;border-bottom:1px solid #dfe7e1;text-align:right}th:first-child,td:first-child{text-align:left}a{margin-right:10px}
+</style>
+<header><small>短线研究　·　L-261　/　沪深可转债</small><h1>到期转债的折价够用吗？</h1>
+<p>2023 年 1 月至 2026 年 10 月，共 107 只符合末日交易条件。蓝帆是其中唯一明示个人派发金额高于末日开盘价的券。</p></header>
+<section><h2>从报价到可用现金</h2>
+<p>只看公告明确个人金额的 97 只。逐项计入税、费用和资金占用，统计仍有正差额的券数。这里使用事后资料，不能据此挑券。</p>
+<div id="controls"><label>单边成本　<input type="range" id="fee" min="0" max="30" step="1" value="15"><output id="f"></output></label><label>占款年息　<input type="range" id="rate" min="0" max="5" step=".25" value="2"><output id="r"></output></label></div>
+<div id="stages" aria-live="polite"></div><p>默认扣 15 基点，资金预留 15 个自然日。滑杆只演示算术影响，不改变回测。</p></section>
+<section><h2>每张到手差额</h2><select aria-label="选择可转债" id="pick"></select>
+<div id="detail" aria-live="polite"></div>
+<p id="note"></p><div id="links"></div></section>
+<section><h2>四笔按税前金额限买的模拟交易</h2><p>以下均为原方案，单券预留十万元，金额单位为元。</p>
+<div class="scroll"><table><thead><tr><th>转债</th><th>开盘价</th><th>个人派发</th><th>数量</th><th>扣费盈亏</th><th>含占款盈亏</th></tr></thead>
+<tbody><tr><td>文科</td><td>114.700</td><td>114.30</td><td>870</td><td>−498</td><td>−580</td></tr><tr><td>本钢</td><td>118.500</td><td>118.00</td><td>840</td><td>−569</td><td>−651</td></tr><tr><td>蓝帆</td><td>107.550</td><td>107.60</td><td>920</td><td>−102</td><td>−184</td></tr><tr><td>利群</td><td>109.736</td><td>108.00</td><td>900</td><td>−1,711</td><td>−1,792</td></tr></tbody></table></div></section>
+<p>无独立留出，未核实个人券商到账和开盘撮合。<a href="RESULTS.md">完整报告</a><a href="frontier.csv">逐券明细</a></p>
+<script>
+const rows=__DATA__,el=id=>document.getElementById(id),all=rows.filter(a=>a.explicit==='True');
+for(const x of rows)el('pick').add(new Option(x.code+'　'+x.name+'　'+x.day,x.code));
+function render(){
+ const fee=+el('fee').value/10000,rate=+el('rate').value/100,rf=rate*15/365;
+ el('f').textContent=(fee*10000).toFixed(0)+' 基点';el('r').textContent=(rate*100).toFixed(2)+'%';
+ const metrics=[['低于税前兑付价',a=>+a.gross>+a.op],['低于个人派发额',a=>+a.net>+a.op],['支付买入成本后',a=>+a.net>a.op*(1+fee)],['再扣资金占用后',a=>+a.net>a.op*(1+fee)*(1+rf)]];
+ el('stages').innerHTML=metrics.map(([label,ok])=>{const n=all.filter(ok).length;return '<div class="stage"><span>'+label+'</span><div class="track"><div class="fill" style="width:'+100*n/all.length+'%"></div></div><b>'+n+'</b></div>'}).join('');
+ const x=rows.find(a=>a.code===el('pick').value),paid=+x.net,entry=x.op*(1+fee),expense=entry*rf,profit=paid-entry-expense;
+ el('detail').innerHTML=[['末日开盘',+x.op],['税前兑付',+x.gross],[x.tax?'公告个人金额':'模型预计金额',paid],['买入费用',entry-x.op],['资金占用成本',expense],['每张差额',profit]].map(([s,v])=>'<div>'+s+'<strong class="'+(v<0?'weak':'plus')+'">'+v.toFixed(4)+'</strong></div>').join('');
+ el('note').textContent=x.tax?'按发行人公告列出的个人金额计算，部分公告晚于开盘。':'缺少明示个人金额，采用面值加超出部分的八成估算，实际可能不同。';
+ el('links').innerHTML=[['定价公告',x.notice],['个人金额',x.tax],['兑付证据',x.paid]].filter(a=>a[1]).map(([s,url])=>'<a target="_blank" rel="noopener" href="https://static.cninfo.com.cn/'+url+'">'+s+'</a>').join('');
+}
+for(const id of ['pick','fee','rate'])el(id).oninput=render;render();
+</script></html>
