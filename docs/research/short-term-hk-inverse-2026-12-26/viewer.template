@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>重开日反向产品的盈亏来源</title>
+<style>
+*{box-sizing:border-box}body{max-width:1050px;margin:auto;background:#f5f5ee;color:#183646;font:16px/1.65 system-ui;font-variant-numeric:tabular-nums;padding:34px 4vw}h1{font-size:clamp(24px,4vw,40px);margin:.3em 0;line-height:1.2}header,small{font-size:14px;color:#4d626f}nav,.totals{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:20px 0}select,button{color:inherit;background:#fff;border:1px solid #9baeb9;border-radius:6px;font:inherit;padding:.45em .65em;max-width:100%}button,label{cursor:pointer}button[aria-pressed=true]{background:#153c54;color:white}.totals div{flex:1;min-width:138px;border-top:3px solid #336a75;padding:8px;background:white}b{font-size:clamp(20px,3vw,27px);display:block}#chart{width:100%;height:220px;background:white}table{background:white;width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px;text-align:right;border-bottom:1px solid #d5e0e4}td:first-child,th:first-child{text-align:left}th{background:#153c54;color:white;font-weight:500}tr.top{background:#ffefd6}.pos{color:#00644f}.neg{color:#ad3926}
+@media(max-width:680px){body{padding:20px 12px}nav{gap:8px}table,tbody,tr,td{display:block}thead{display:none}tr{border-top:3px solid #153c54}td,td:first-child{text-align:right;padding:6px 10px}td:before{float:left;content:attr(data-label);color:#526474}}
+</style>
+<header>L-259 · 恒指每日反向产品 · 港元</header>
+<h1>利润靠哪几次重开日？</h1>
+<p>每次在港股通恢复首日开盘买入、收盘卖出。两个十万港元账户各自独立，按前收价和过去成交量确定整手数量。均未达到观察门槛。</p>
+<nav><button id="one">7300 · 反向一倍</button><button id="two">7500 · 反向两倍</button>
+<select aria-label="交易成本" id="fee"><option value="4">每边 10 基点</option><option value="5">每边 20 基点</option><option value="6">每边 10 基点并让价 0.01 港元</option></select>
+<label><input type="checkbox" id="drop">扣除基准盈利前三笔</label></nav>
+<div class="totals" aria-live="polite"></div>
+<svg id="chart" role="img" aria-label="各重开日累计盈亏"></svg>
+<small>横轴为交易日期，纵轴为累计盈亏。两种压力测试保留原手数和每边最低 10 港元费用。扣除前三笔只作事后归因，不改变后续交易量。</small>
+<p>浅橙色标出基准盈利前三笔。开收盘为日线报价。历史分时记录不完整，无法确认实际成交。</p>
+<table><thead><tr><th>重开日期</th><th>开盘</th><th>收盘</th><th>模拟手数</th><th>基准盈亏</th><th>本次计入</th></tr></thead><tbody></tbody></table>
+<script>
+const data=@DATA@,$=s=>document.querySelector(s),money=x=>x.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});let code='7500';
+function draw(g,total){
+ const svg=$('#chart'),w=svg.clientWidth,h=svg.clientHeight,ns='http://www.w3.org/2000/svg';svg.replaceChildren();
+ function put(tag,attrs,text){let e=document.createElementNS(ns,tag);for(let [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text)e.textContent=text;svg.append(e)}
+ const first=Date.parse(code==='7500'?'2019-05-28':'2017-03-14'),last=Date.parse('2026-11-27'),x=d=>66+(w-79)*(Date.parse(d)-first)/(last-first),y=n=>h-30-(h-49)*(n+10300)/23300;
+ for(let n of [-9000,-6000,-3000,0,3000,6000,9000,12000]){put('line',{x1:65,x2:w-13,y1:y(n),y2:y(n),stroke:n==0?'#678190':'#e0e7e9'});put('text',{x:6,y:y(n)+4,fill:'#4e6574','font-size':12},String(n))}
+ for(let i=2018;i<=2026;i+=w<560?4:2){const d=i+'-01-01';if(Date.parse(d)>first)put('text',{x:x(d),y:h-7,fill:'#4e6574','text-anchor':'middle','font-size':12},String(i))}
+ let path='M66 '+y(0);
+ g.forEach((r,i)=>path+=' H'+x(r[0])+' V'+y(total[i]));path+=' H'+(w-13);
+ put('path',{d:path,stroke:'#066960','stroke-width':2,fill:'none'});
+ g.forEach((r,i)=>{if(r[7])put('circle',{cx:x(r[0]),cy:y(total[i]),r:4,fill:'#cc6916'})})
+}
+function render(){
+ $('#one').setAttribute('aria-pressed',code==='7300');$('#two').setAttribute('aria-pressed',code==='7500');
+ let g=data[code],drop=$('#drop').checked,key=Number($('#fee').value),a=g.map(r=>drop&&r[7]?0:r[key]),s=0,total=a.map(n=>s+=n);
+ $('.totals').innerHTML=[['模拟累计盈亏',money(s)],['实际计入笔数',g.length-(drop?3:0)],['最大单笔盈利',money(Math.max(...a))],['最大单笔亏损',money(Math.min(...a))]].map(([name,v])=>'<div><small>'+name+'</small><b>'+v+'</b></div>').join('');
+ draw(g,total);
+ const h=[...document.querySelectorAll('th')],body=$('tbody');body.replaceChildren();
+ g.forEach((r,i)=>{const tr=body.insertRow();if(r[7])tr.className='top';[r[0],r[2].toFixed(3),r[3].toFixed(3),r[1]/100,money(r[4]),money(a[i])].forEach((t,j)=>{let c=tr.insertCell();c.textContent=t;c.dataset.label=h[j].textContent;if(j===5)c.className=a[i]<0?'neg':'pos'})})
+}
+$('#one').onclick=()=>{code='7300';render()};$('#two').onclick=()=>{code='7500';render()};
+window.onresize=render;document.addEventListener('change',render);render()
+</script></html>

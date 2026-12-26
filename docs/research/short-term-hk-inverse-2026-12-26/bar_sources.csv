@@ -1,0 +1,5 @@
+file,source,sha256
+q1.json,https://query1.finance.yahoo.com/v8/finance/chart/7300.HK?interval=60m&range=2y,71725d8d03bae8d94b65c75ec4c12b2735c39c58976910a3180cc378df821cef
+q2.json,https://query1.finance.yahoo.com/v8/finance/chart/7300.HK?interval=5m&range=60d,49cc2728470ebdfa1970a01a5c0add769e51ddcb48ade468882f08d515f632f4
+min3.json,https://query1.finance.yahoo.com/v8/finance/chart/7500.HK?interval=60m&range=2y,2d171663763d60223ae3154424216c068377eddce792725d5bfe494f7375357a
+min4.json,https://query1.finance.yahoo.com/v8/finance/chart/7500.HK?interval=5m&range=60d,f22e1e2b6950d1ceaf8236ef67b8c9045c8f02943767a4a1283216ec01b3ea34

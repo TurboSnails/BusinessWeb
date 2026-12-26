@@ -1,0 +1,19 @@
+file,source,sha256
+tx7300-2017.json,"https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=hk07300,day,2017-01-01,2018-12-31,640",34c0b2140b58ea6d3274afa8c7793664b2a141d05eb6a7383370d57edb38b383
+tx7300-2019.json,"https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=hk07300,day,2019-01-01,2020-12-31,640",d2910aa9cc1c3ed053ed6672dbc40a23c52dc9fa4841d03c3544ec6bd616a06c
+tx7300-2021.json,"https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=hk07300,day,2021-01-01,2022-12-31,640",6c04e324af5c2e2fd9f71270fc7615ddb31cbed9f4a40bb3d82ae4f2d2c14095
+tx7300-2023.json,"https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=hk07300,day,2023-01-01,2024-12-31,640",346e53fd4c2ced5135354692a62d32a7a2a0c787587ec31636b517942eb8af6b
+tx7300-2025.json,"https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=hk07300,day,2025-01-01,2026-11-27,640",58278578591b4c550bc6a8331a5bf36f6d9d76e62e4d875c628491eb7d312f70
+tx7500-2019.json,"https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=hk07500,day,2019-01-01,2020-12-31,640",a51713589d10c96a0cc1e2a24fdf84960c3e4365014ec033247ad62904242825
+tx7500-2021.json,"https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=hk07500,day,2021-01-01,2022-12-31,640",c12e4d2960bc635dcfac6fcd27deedff28606cff16ab948fafb2c5a270557381
+tx7500-2023.json,"https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=hk07500,day,2023-01-01,2024-12-31,640",f423887750de166b7a07a695aa6928d423dbe8955a185409a8fc80f75a49e9b2
+tx7500-2025.json,"https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=hk07500,day,2025-01-01,2026-11-27,640",b1e3439b77162a1a6aa1c13f92a16959a362d1be368fef51a4afc043786b8ef8
+txHSI-2017.json,"https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=hkHSI,day,2017-01-01,2018-12-31,640",3237650a64a2f6d456b9b801583c1d51920cca21dc8a7d8f0a247b4f079d6098
+txHSI-2019.json,"https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=hkHSI,day,2019-01-01,2020-12-31,640",16fcf4596f6e41fa0d37059eacf23d28889f1e8a9f0d9f3f66a48042d0eaf43f
+txHSI-2021.json,"https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=hkHSI,day,2021-01-01,2022-12-31,640",7546237f46e5745c3a5097b18a2d591f8ef781244accabfb25124ad629fe3e56
+txHSI-2023.json,"https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=hkHSI,day,2023-01-01,2024-12-31,640",48c28660c4e5db88c56edc19f361bf3283e4a6bef42fce17b1dab00524346263
+txHSI-2025.json,"https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=hkHSI,day,2025-01-01,2026-11-27,640",f99ebd3ef90d97bbc67a552a37b551497a8fc7a4dfa6cdd867038990f2b68068
+sina7300.csv,AKShare stock_hk_hist_sina 07300 unadjusted,30ad3c2b74ec2cb02773cfbb5e340f1c1d35d73eabe211fae0a014698e8b0d61
+yh7300.json,https://query1.finance.yahoo.com/v8/finance/chart/7300.HK?interval=1d&period1=1483142400&period2=1795910400&events=div%2Csplits,ca37b677560d37474f17c8b5873207aff904826e5aaf927b544a68d612c4ae6c
+sina7500.csv,AKShare stock_hk_hist_sina 07500 unadjusted,83c38f1a465691901c702996aec56e54cddfe4a783f93445c2851605881bd751
+yh7500.json,https://query1.finance.yahoo.com/v8/finance/chart/7500.HK?interval=1d&period1=1483142400&period2=1795910400&events=div%2Csplits,cd2b35f721099dc323896252cd68883746af28b6424268cb1623495d4bb60ff3
