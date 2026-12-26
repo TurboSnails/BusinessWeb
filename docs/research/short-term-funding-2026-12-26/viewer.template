@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>国债防守与转债订单 · L-225</title>
+<style>
+*{box-sizing:border-box}body{max-width:1040px;margin:auto;padding:24px clamp(12px,3vw,30px);font:15px/1.6 system-ui;color:#173040;background:#f5f6f5;font-variant-numeric:tabular-nums}
+h1,h2,p{margin:6px 0 12px}h1{font-size:clamp(24px,4vw,34px)}h2{font-size:20px}p,small,label{color:#425969}
+section{background:white;border-radius:14px;border:1px solid #d8e1e7;margin:16px 0;padding:clamp(12px,2.5vw,24px)}
+nav{display:flex;flex-wrap:wrap;gap:12px}select{display:block;border-radius:6px;padding:8px;background:white;color:#173040;border:1px solid #99b1be;font:inherit}
+.row{display:grid;grid-template-columns:85px 1fr 100px;align-items:center;gap:6px;margin:10px 0}.row strong{text-align:right}.line{position:relative;height:18px;background:#f4f6f9}.line:after{position:absolute;left:50%;height:100%;width:1px;content:'';background:#476070}i{position:absolute;height:100%}
+table{font-size:14px;border-collapse:collapse;white-space:nowrap;width:100%;text-align:right}.scroll{max-height:370px;overflow:auto}th,td{padding:7px 6px;border-bottom:1px solid #e6eaef}th{position:sticky;top:0;background:#eaf0f2;font-weight:550}th:first-child,td:first-child{text-align:left}
+b,.positive{color:#087262}.negative{color:#ab4426}a{color:#255981}@media(max-width:450px){.row{font-size:13px;grid-template-columns:68px 1fr 82px}th,td{font-size:12px}label{font-size:13px}}
+</style>
+<small>短线研究　/　L-225　·　2020-04-07 至 2026-11-27</small>
+<h1>多赚的钱来自国债，还是转债换单？</h1>
+<p>百万元新转债组合原本将闲钱做一天期逆回购。遇到沪深两市回购倒挂状态切换，尝试用 20 万元买国债 ETF 持有五日。所有金额以元计。</p>
+<nav><label>何时触发<select id="signal"><option value="R">同步倒挂解除</option><option value="S">同步倒挂出现</option></select></label>
+<label>标的<select id="code"><option value="511260">十年国债 511260</option><option value="511010">五年国债 511010</option></select></label>
+<label>按原账户看月份<select id="scope"><option value="all">全部</option><option value="loss">亏损月</option><option value="other">非亏损月</option><option value="recent">2024 年起</option></select></label></nav>
+<section><h2 id="heading"></h2><div id="bars"></div><p id="note"></p><small>绿色为多赚，橙色为少赚。三项相加得到合计。月份按收盘市值变化归属，不能提前知道原账户何时亏损。</small>
+<div class="scroll"><table><thead><tr><th>月份</th><th>原账户</th><th>国债损益</th><th>回购增量</th><th>转债增量</th><th>合计增量</th></tr></thead><tbody id="months"></tbody></table></div></section>
+<section><h2>全期转债订单变化</h2><p id="explain"></p>
+<div class="scroll"><table><thead><tr><th>入场日</th><th>转债</th><th>来源</th><th>原账户</th><th>加国债后</th><th>增量</th></tr></thead><tbody id="orders"></tbody></table></div>
+<small>订单按整笔损益的变化绝对值排序。此处展示全期，跨月持仓的损益会分摊到上表不同月份。前后资金变化也会改变后来的买入名额。</small></section>
+<p>同日转债先排单，卖款次日可用。交易价格取日线开盘，无法保证足量成交。<a href="RESULTS.md">查看报告和完整假设</a></p>
+<script>
+const data=__PAYLOAD__;
+const el=k=>document.getElementById(k),val=k=>el(k).value;
+const fmt=v=>(v>.004?'+':'')+(Math.abs(v)<.005?0:v).toFixed(2);
+const cell=v=>'<td class="'+(v<0?'negative':'positive')+'">'+fmt(v)+'</td>';
+function update(){
+const group=data[val('signal')+val('code')],scope=val('scope');
+const rows=group.months.filter(x=>({loss:x.original<0,other:x.original>=0,all:true,recent:x.month>='2024'})[scope]);
+const sum=k=>rows.reduce((s,x)=>s+x[k],0);
+const lines=[['国债损益',sum('gov')],['回购增量',sum('repo')],['转债增量',sum('cb')],['合计增量',sum('pnl')]];
+const max=Math.max(1,...lines.map(x=>Math.abs(x[1])));
+el('heading').textContent=rows.length+' 个月的增量分解';
+el('bars').innerHTML=lines.map(([label,n])=>'<div class="row">'+label+'<span class="line"><i style="background:'+(n<0?'#c05b39':'#16816d')+';width:'+Math.abs(n)/max*50+'%;left:'+(50+Math.min(0,n)/max*50)+'%"></i></span><strong>'+fmt(n)+'</strong></div>').join('');
+el('note').textContent='选中月份内，国债损益加上回购利息变化合计 '+fmt(sum('gov')+sum('repo'))+' 元。';
+el('months').innerHTML=rows.map(r=>'<tr><td>'+r.month+'</td>'+['original','gov','repo','cb','pnl'].map(k=>cell(r[k])).join('')+'</tr>').join('');
+const status={fill:'成交',busy:'占用',cash:'资金不足',held:'已持仓',same_open:'重复',handoff:'待卖',no_fill:'未成'};
+el('explain').textContent='共 '+group.orders.length+' 笔变化。另做独立核查，若账户只在国债和逆回购之间切换，全期相对纯回购的差额为 '+fmt(group.solo)+' 元。';
+el('orders').innerHTML=[...group.orders].sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta)).map(r=>'<tr><td>'+r.entry+'</td><td>'+r.code+'</td><td>'+(r.leg==='N'?'上市':'月末')+'</td><td>'+status[r.status_base]+'</td><td>'+status[r.status_fund]+'</td>'+cell(r.delta)+'</tr>').join('');
+}
+document.querySelectorAll('select').forEach(a=>a.onchange=update);update();
+</script></html>
