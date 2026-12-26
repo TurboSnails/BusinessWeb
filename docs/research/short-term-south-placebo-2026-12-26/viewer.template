@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>沪港通开通前后的盈富基金 · 假期对照</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:36px 4vw;background:#f5f5ef;color:#19364a;font:16px/1.65 system-ui;font-variant-numeric:tabular-nums}
+header,small{font-size:14px;color:#49616b}h1{font-size:clamp(23px,4vw,38px);line-height:1.3;margin:.4em 0}h2{font-size:20px;margin:1.5em 0 .2em}p{margin:.6em 0 1em}
+nav,section{display:flex;gap:12px;flex-wrap:wrap;align-items:center}button,select{font:inherit;color:inherit;padding:6px 12px;border:1px solid #9bb3bb;border-radius:5px;background:white;max-width:100%}button{cursor:pointer}[aria-pressed=true]{color:white;background:#163f55;border-color:#163f55}
+#cards{margin:1.5em 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}article{border-top:3px solid #31546b;background:white;padding:14px}strong{font-size:clamp(22px,4vw,30px);display:block}#chart{padding:12px 0;background:white;display:grid;grid-template-columns:1fr 1fr;gap:1em}
+.line{display:grid;grid-template-columns:48px 1fr 74px;align-items:center;gap:6px;font-size:14px;padding:0 8px;min-height:27px}.line:nth-child(2n){background:#f5f8fa}.track{position:relative;background:linear-gradient(90deg,transparent 49.6%,#96a8b5 49.6% 50.4%,transparent 50.4%);height:25px}
+.bar{position:absolute;top:6px;height:13px;background:#087566}.negative{background:#b85432}.line span:last-child{text-align:right}section{margin:12px 0}table{background:white;width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:right;padding:10px;border-bottom:1px solid #dbe4e5}th{background:#193f55;color:white;font-weight:500}th:first-child,td:first-child{text-align:left}
+@media(max-width:700px){body{padding:22px 12px}nav{gap:7px}button{padding:6px 9px}article{padding:8px;font-size:14px}#chart{grid-template-columns:1fr}table,tbody,tr,td{display:block}thead{display:none}td,td:first-child{text-align:right;padding:6px 10px}tr{border-top:3px solid #163f55}td:before{content:attr(data-label);float:left;color:#526674}}
+</style>
+<header>L-258　/　盈富基金 2800　/　历史机制核查</header>
+<h1>内地休市时，港股以前也这样走吗？</h1>
+<p>早期取内地休市、香港开市的时段。近期取实际港股通暂停期，其中部分天数内地仍在交易。开通前后均有节日效应的可能，两个时期的差额不能直接归因给港股通。</p>
+<nav><button id="a">A · 暂停期</button><button id="c">C · 恢复首日</button>
+<select id="quote" aria-label="早期报价"><option value="6">早期多源核对</option><option value="4">早期原始口径</option></select></nav>
+<p id="spec"></p>
+<div id="cards" aria-live="polite"></div>
+<h2>各年平均净收益</h2>
+<small>按买入年份归组，横条向右表示盈利、向左表示亏损。两列共用刻度。2014 年只到 11 月 14 日，近期沿用 2017 年起的原样本。</small>
+<div id="chart"></div>
+<h2>事件明细</h2>
+<small>主差为净收益减同年同星期、同交易日跨度普通窗口毛均值。主差单位为百分点。每边成本 10 基点。报价筛选同时作用于图表和明细，年份筛选只作用于明细。</small>
+<section><select id="year" aria-label="年份"><option value="">全部年份</option></select><output></output></section>
+<table><thead><tr><th>买入</th><th>卖出</th><th>暂停天数</th><th>其中内地开市</th><th>净收益</th><th>主差</th></tr></thead><tbody></tbody></table>
+<script>
+const rows=@ROWS@, $=id=>document.querySelector(id), avg=(g,k)=>g.reduce((a,r)=>a+r[k],0)/g.length;
+const fmt=v=>(v>0?'+':'')+(v*100).toFixed(3);
+let key='A';
+for(const y of new Set(rows.map(r=>r[1].slice(0,4)))) $('#year').add(new Option(y,y));
+function render(){
+ const k=Number($('#quote').value),filtered=rows.filter(r=>r[0]==key);
+ $('#a').setAttribute('aria-pressed',key=='A');$('#c').setAttribute('aria-pressed',key=='C');
+ $('#spec').textContent=key=='A'?'暂停首日开盘买，最后一个暂停交易日收盘卖。早期高收益对少数假期及报价敏感。':'恢复首日开盘买，当日收盘卖。沪港通开通前已出现日内走弱。';
+ const groups=[filtered.filter(r=>r[1]<'2015'),filtered.filter(r=>r[1]>'2016')];
+ $('#cards').innerHTML=groups.map((g,i)=>'<article>'+(i?'近期 2017–2026':'开通前 2000–2014')+'<strong>'+fmt(avg(g,k))+'%</strong>净均 · '+g.filter(r=>r[k]>0).length+' / '+g.length+' 次盈利<br><small>主差 '+fmt(avg(g,k+1))+' 个百分点</small></article>').join('');
+ const series=groups.map(g=>[...new Set(g.map(r=>r[1].slice(0,4)))].map(y=>[y,avg(g.filter(r=>r[1].startsWith(y)),k)]));
+ const scale=Math.max(...series.flat().map(r=>Math.abs(r[1])));
+ $('#chart').innerHTML=series.map(g=>'<div>'+g.map(([y,n])=>'<div class="line"><span>'+y+'</span><div class="track"><div class="bar '+(n<0?'negative':'')+'" style="width:'+Math.abs(n)*50/scale+'%;'+(n<0?'right':'left')+':50%"></div></div><span>'+fmt(n)+'%</span></div>').join('')+'</div>').join('');
+ const selected=filtered.filter(r=>r[1].startsWith($('#year').value));
+ $('output').textContent=selected.length+' 次，净均 '+fmt(avg(selected,k))+'%';
+ const heads=[...document.querySelectorAll('th')],body=$('tbody');body.replaceChildren();
+ for(const r of selected){const tr=body.insertRow();[r[1],r[2],r[3],r[8]??0,fmt(r[k])+'%',fmt(r[k+1])].forEach((v,i)=>{const c=tr.insertCell();c.dataset.label=heads[i].textContent;c.textContent=v})}
+}
+$('#a').onclick=()=>{key='A';render()};$('#c').onclick=()=>{key='C';render()};$('#year').onchange=render;$('#quote').onchange=render;render()
+</script></html>
