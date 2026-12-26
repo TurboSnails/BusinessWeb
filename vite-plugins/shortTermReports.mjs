@@ -20,9 +20,12 @@ function render(name, pages) {
   const dir = posix.dirname(name)
   const link = url => {
     if (!url || /^(?:[a-z]+:|[/#])/i.test(url)) return url
-    const path = posix.join(dir, url.split(/[?#]/)[0])
+    const [target] = url.split(/[?#]/)
+    const path = posix.join(dir, target)
     const page = path.replace(/\.md$/, '.html')
-    return pages.get(page) === path ? posix.relative(dir, page) + url.slice(url.split(/[?#]/)[0].length) : new URL(url, repo + file).href
+    if (pages.get(page) === path) return posix.relative(dir, page) + url.slice(target.length)
+    const base = target.endsWith('/') ? repo.replace('/blob/', '/tree/') : repo
+    return new URL(url, base + file).href
   }
   const rewrite = html => html.replace(/(<a\b[^>]*?\shref=)(["'])([^"']*)\2/gi, (_, start, quote, href) => start + quote + link(href) + quote)
   if (file.endsWith('.html')) return rewrite(source)
