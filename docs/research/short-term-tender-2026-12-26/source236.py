@@ -7,9 +7,11 @@ import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
-from quotes209 import read
 
 from fetch236 import CACHE, END, HERE, START, f, write
+
+# isort: split
+from quotes209 import read
 
 
 def clean(s):

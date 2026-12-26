@@ -1,6 +1,7 @@
-from fetch209 import query
-
 from source236 import CACHE, HERE, clean, f, get, source, write
+
+# isort: split
+from fetch209 import query
 
 
 def more():
