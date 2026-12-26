@@ -1,0 +1,630 @@
+{
+ "110092": {
+  "sha256": "4d1208a499bdb5c3753e44d47ed055d4e91e1d0b9e062601707e05aba006d863",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh110092&scale=60&ma=no&datalen=5001"
+ },
+ "110093": {
+  "sha256": "dfa805c797f13cf7a1b4136ed818911909e91376a6cb1cdd394845a23719218d",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh110093&scale=60&ma=no&datalen=5001"
+ },
+ "110094": {
+  "sha256": "602261f95b6fd7e94b9d2e24998e69f9a683f815a739c1ba455be0c3dda570b8",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh110094&scale=60&ma=no&datalen=5001"
+ },
+ "110096": {
+  "sha256": "5a1a804c4d8a7c711d43c7dd895ce57fa28cecdcc7b222cf0dcc950a0228f40b",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh110096&scale=60&ma=no&datalen=5001"
+ },
+ "110097": {
+  "sha256": "15c983587f2b9981feef800362a7054773f1c62cd2a541e8207a1edabf3e2549",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh110097&scale=60&ma=no&datalen=5001"
+ },
+ "110100": {
+  "sha256": "a18f8322d067f9c009582084e78a0ee9e4b04e9e9d5778799c99b8bf4429952a",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh110100&scale=60&ma=no&datalen=5001"
+ },
+ "111011": {
+  "sha256": "6fe404862f59aa03e472856ccbaa1661b8d3594e247b379326a316f129138e83",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh111011&scale=60&ma=no&datalen=5001"
+ },
+ "111012": {
+  "sha256": "771133a3241b4315f39dccb500b3fe241c9d8bf30df4dcff4dc41149d5ef99d7",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh111012&scale=60&ma=no&datalen=5001"
+ },
+ "111013": {
+  "sha256": "301b94e6eb8cc2bf820eb2cc31d6d11fe7ac273d806748faa49970579f3e3535",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh111013&scale=60&ma=no&datalen=5001"
+ },
+ "111014": {
+  "sha256": "d4ce8b35ded9632378481ceed980aae878ff96799ef1affb9ccbffceecab40c3",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh111014&scale=60&ma=no&datalen=5001"
+ },
+ "111015": {
+  "sha256": "d576efb26e39bc2d6c2b42b99270089d3bd16874b0babf1daaf38357db28336a",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh111015&scale=60&ma=no&datalen=5001"
+ },
+ "111016": {
+  "sha256": "b542c3bf7a7dd8171de0276086fd41309081b004ae32760bc8a62b61440e111c",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh111016&scale=60&ma=no&datalen=5001"
+ },
+ "111017": {
+  "sha256": "dc82f2003401c8e40a43874c248742605066d0decbe63b9101a6885f945b039d",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh111017&scale=60&ma=no&datalen=5001"
+ },
+ "111018": {
+  "sha256": "10743cba38861ad899e5fe77778e9e75c3f49a7dbe57226a8be53dbfba45951f",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh111018&scale=60&ma=no&datalen=5001"
+ },
+ "111019": {
+  "sha256": "9ea8cac911b4fcd8fa7632421713ac38d405acae169abb830988060df8b78d77",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh111019&scale=60&ma=no&datalen=5001"
+ },
+ "111020": {
+  "sha256": "10e154d448e2e62d1edb8999d5a7c2072f15e9f68f88cac06fe9c2e39191587f",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh111020&scale=60&ma=no&datalen=5001"
+ },
+ "111021": {
+  "sha256": "3b21ed099f95b553a730ba20874059a258e7273ae26a3d80bc261c1678675952",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh111021&scale=60&ma=no&datalen=5001"
+ },
+ "111022": {
+  "sha256": "b77be5cf66c8742aa3741a3f8dab09c1994bf35a44292d023f1e069394fbfd7a",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh111022&scale=60&ma=no&datalen=5001"
+ },
+ "111023": {
+  "sha256": "b8dc43a77ba2f9f3d90bc85b63e5c7aa04f17c2c28585bb0ac3a3d95f8443924",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh111023&scale=60&ma=no&datalen=5001"
+ },
+ "111024": {
+  "sha256": "19bf81528278c72f5019b0591c7170ce01020771d04dbbe69420a707f4fe55b2",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh111024&scale=60&ma=no&datalen=5001"
+ },
+ "113066": {
+  "sha256": "b304b3ea6c3fe262a96920afe7d978fa3f55034d34e3f7b021c0f72cabac3c83",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113066&scale=60&ma=no&datalen=5001"
+ },
+ "113067": {
+  "sha256": "2f6c57c0d33d15bd0b83d98bd6b767876de2920fa58ea7a57bb2ea32124613f1",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113067&scale=60&ma=no&datalen=5001"
+ },
+ "113068": {
+  "sha256": "0f9ca1da5043e36c934cfd84a2032e49b4221f2c5cda8136c506a94f4991dde7",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113068&scale=60&ma=no&datalen=5001"
+ },
+ "113069": {
+  "sha256": "e951f7355f25516a957336644f6f7a2ed424f6f7e883409e886586d341492f44",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113069&scale=60&ma=no&datalen=5001"
+ },
+ "113666": {
+  "sha256": "0a820e68deae37b3f080621f850750f01c6090c0fa79ca1a21320832465454db",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113666&scale=60&ma=no&datalen=5001"
+ },
+ "113667": {
+  "sha256": "0b1b478c3d4dd797d0f004f47fab80b4535cd884044d1dea9b60a7e293264dfb",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113667&scale=60&ma=no&datalen=5001"
+ },
+ "113669": {
+  "sha256": "bfa5f62af192bac5857c0cb0045165a86ff1ba30f07390413440186c890419ac",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113669&scale=60&ma=no&datalen=5001"
+ },
+ "113670": {
+  "sha256": "4bb578ad21d38b5f60ed32a315312b8e890a560022e7c5f0bd1df64486646f57",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113670&scale=60&ma=no&datalen=5001"
+ },
+ "113671": {
+  "sha256": "128c057cd4b2ea702de650bed0463186b1fd04895a4d49aacd628c0566936df7",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113671&scale=60&ma=no&datalen=5001"
+ },
+ "113672": {
+  "sha256": "69e6a015c61cac17e72f9a279948978bb0bf4c7f9f7f936832a1652ee92c40d0",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113672&scale=60&ma=no&datalen=5001"
+ },
+ "113675": {
+  "sha256": "21cfe9f05885f4e8432343a1aa6e58c937d25e61305997beccd9ce1c326c5188",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113675&scale=60&ma=no&datalen=5001"
+ },
+ "113676": {
+  "sha256": "5f31b68c918b9b242190e2fd4fc8fbea0144994ace9bcd1712051df338d94d40",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113676&scale=60&ma=no&datalen=5001"
+ },
+ "113678": {
+  "sha256": "9af699608d3c1364527fc4ab4a8d2cf33a56bce35be28c4402d4458927812875",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113678&scale=60&ma=no&datalen=5001"
+ },
+ "113681": {
+  "sha256": "ad525e0860c5ace51484a014ebf139970c297a79305f0144aac97da613d51a1e",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113681&scale=60&ma=no&datalen=5001"
+ },
+ "113682": {
+  "sha256": "c7363498eda4738224324ca02ab2dad2bb207a95fe8dfb9dd4ae9b1e55a50b9a",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113682&scale=60&ma=no&datalen=5001"
+ },
+ "113683": {
+  "sha256": "f2048b3fcd24630a712cddac10fbaa7b357e30be91039a2d79f2d6fe62fe415c",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113683&scale=60&ma=no&datalen=5001"
+ },
+ "113684": {
+  "sha256": "7a65650a9b1e81d6d70705c5673a6cb3c5e871fb04c543657d5b43bb5b8c8f5d",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113684&scale=60&ma=no&datalen=5001"
+ },
+ "113685": {
+  "sha256": "690a73a6da0d3b392b071644a6cf3d856f1879a6855765732308f9052a98d927",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113685&scale=60&ma=no&datalen=5001"
+ },
+ "113686": {
+  "sha256": "963864d485284c24f7872affa9e64e5bb552d8dbdf093412271de7f6e0fad8ab",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113686&scale=60&ma=no&datalen=5001"
+ },
+ "113687": {
+  "sha256": "4cee303f9f476b9cf06c5a6e320dfd4893671c1bee3b3f3c9758defe971d269b",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113687&scale=60&ma=no&datalen=5001"
+ },
+ "113688": {
+  "sha256": "e1fded9eb5e9f8323a90ce4dc93738a69d59d2cd00035d5ede13ec05e2e8e8e5",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113688&scale=60&ma=no&datalen=5001"
+ },
+ "113689": {
+  "sha256": "ec72512aacb2d71e70e2b399af2b20676bf4729e4380a3ab509f68ec472cd0d9",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113689&scale=60&ma=no&datalen=5001"
+ },
+ "113691": {
+  "sha256": "876eb60c8372ae7f7d2c882598fb7d9c9792843e57da4aff84518b10b22e32fd",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113691&scale=60&ma=no&datalen=5001"
+ },
+ "113692": {
+  "sha256": "53c0eff09958a4082914991903daccdd28cef2a9df2a0863c0efae416ded359a",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113692&scale=60&ma=no&datalen=5001"
+ },
+ "113693": {
+  "sha256": "00412629c3487e4935947fb41d9819e706573515b4601cef4c960d18459bca2e",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113693&scale=60&ma=no&datalen=5001"
+ },
+ "113694": {
+  "sha256": "395416fbd453a640197a292f2e84a6616eb3304abc682c56e799067136da5cd9",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113694&scale=60&ma=no&datalen=5001"
+ },
+ "113695": {
+  "sha256": "c11b75d9443274f871ba770529e5638ea64c6a66fac7a2d93b18cb86a48e4cbf",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113695&scale=60&ma=no&datalen=5001"
+ },
+ "113696": {
+  "sha256": "027f7a31c5f75c434dde728972d6d896aaeb997f968232e4536be4f3a2683a00",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113696&scale=60&ma=no&datalen=5001"
+ },
+ "113698": {
+  "sha256": "7b80baa6917ab70b145a443661595bb9eaf5fd9522d93569f08cf490cdd67f25",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113698&scale=60&ma=no&datalen=5001"
+ },
+ "113699": {
+  "sha256": "bac6d5b75d4407e496ed5c18fa3e171d35d79d846e8a102e164fec58390739a4",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113699&scale=60&ma=no&datalen=5001"
+ },
+ "113700": {
+  "sha256": "569aff3542d2d426f69fce149e3e1d9332274cd061e32ee8d2758edf95b5ca5d",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113700&scale=60&ma=no&datalen=5001"
+ },
+ "113701": {
+  "sha256": "711f5e2635e221dd4ca22e2de32a0122881107d07daddaa48f59079dba841f71",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113701&scale=60&ma=no&datalen=5001"
+ },
+ "113702": {
+  "sha256": "43d0f1ea42a53e6490cad2a79e73b148504aa153750e4643e53a4e30a44aa86d",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh113702&scale=60&ma=no&datalen=5001"
+ },
+ "118030": {
+  "sha256": "aff3eb81ac7240e40f28861c60943dad35904fab12efa7689974f3349abce4e7",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh118030&scale=60&ma=no&datalen=5001"
+ },
+ "118033": {
+  "sha256": "36a067d61274ff811d7cf85fa2cb7e437361e4324555f42c625e294c7fa84c30",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh118033&scale=60&ma=no&datalen=5001"
+ },
+ "118035": {
+  "sha256": "74081154f43831ff746da0c971363cfca0d05f2d3f744759bc9e5b84402427d4",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh118035&scale=60&ma=no&datalen=5001"
+ },
+ "118036": {
+  "sha256": "948439279a01237997a41e626e9be3b6c7faa784346ae1e2c92c7acd0a4c81fd",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh118036&scale=60&ma=no&datalen=5001"
+ },
+ "118044": {
+  "sha256": "fdb6ed8d08ee027d193b7b63ebfae5545148e691f2cfe0adac322fc51e9dce8e",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh118044&scale=60&ma=no&datalen=5001"
+ },
+ "118046": {
+  "sha256": "2bcca64f922c0774ccae65959bf041ce658d10e43c93b5e5ea6801140e817603",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh118046&scale=60&ma=no&datalen=5001"
+ },
+ "118048": {
+  "sha256": "bcd3c357e361f4a542245c8dbe67ba6991ae15c6c1f2206ba9c0dcc283dbdc68",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh118048&scale=60&ma=no&datalen=5001"
+ },
+ "118049": {
+  "sha256": "010293c780910351bef8b48b248e23e2de2c911c6379fbd2a8fe8af792bfc590",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh118049&scale=60&ma=no&datalen=5001"
+ },
+ "118051": {
+  "sha256": "d90c4a4f90154eb75f1937a60b097d3f644edfc407af428d1829858142790ac3",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh118051&scale=60&ma=no&datalen=5001"
+ },
+ "118052": {
+  "sha256": "67ab9f61d54a5318b3f6c1c1e54ecc2cb99ecbae08d0259f4cc2bf343108a06c",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh118052&scale=60&ma=no&datalen=5001"
+ },
+ "118053": {
+  "sha256": "403874324813d811043258e09ebc998081d20f7fa3c937db87e49f9c32d4d158",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh118053&scale=60&ma=no&datalen=5001"
+ },
+ "118054": {
+  "sha256": "55e5fde1d9afa5ef7a47e7277c057db5362fe83af20c9e821210392f27717ed3",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh118054&scale=60&ma=no&datalen=5001"
+ },
+ "118055": {
+  "sha256": "026570efbe8de2ab7c16b2be471b94098448a1b988c7faad75a0abdc3ef5bcb4",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh118055&scale=60&ma=no&datalen=5001"
+ },
+ "118056": {
+  "sha256": "13366ca8ed9d3e2e3f047e2fda8dc062f0a699ad23734804c7becb990fb65476",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh118056&scale=60&ma=no&datalen=5001"
+ },
+ "118057": {
+  "sha256": "6b20498e06f64d8a16054ceee99a2314830263dbebc2d280443e0470d01b0ef2",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh118057&scale=60&ma=no&datalen=5001"
+ },
+ "118059": {
+  "sha256": "a83974bf19b68e0099a336334dcb7d195f663904ab3e2a46bc59c802490095b8",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh118059&scale=60&ma=no&datalen=5001"
+ },
+ "118060": {
+  "sha256": "8ee00b7d363432617ace411270377b449904a0d2ec7b6cd80ee6770765158e88",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh118060&scale=60&ma=no&datalen=5001"
+ },
+ "118061": {
+  "sha256": "8444267928fe856dbb53e4bbd7c58a2977ead0ef5cb0210637939c07c8faae25",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh118061&scale=60&ma=no&datalen=5001"
+ },
+ "118062": {
+  "sha256": "5cb667a4dc3405a4ebe041418ed67a4181612bde90b566ffda2f24e488291f70",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh118062&scale=60&ma=no&datalen=5001"
+ },
+ "118063": {
+  "sha256": "d37de2cdbcf5b6e5c804a0855e7ea1a9d49a476f120c436daae4fb4dc6f5af23",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh118063&scale=60&ma=no&datalen=5001"
+ },
+ "118064": {
+  "sha256": "cde45819ca9ff549ea3dbf6d46013663304bbdd491b51a457ead986049632218",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh118064&scale=60&ma=no&datalen=5001"
+ },
+ "118065": {
+  "sha256": "c0f753c8755104f5e838354f087fb5734d24f627b09c98ab8ea9c00947aa971e",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh118065&scale=60&ma=no&datalen=5001"
+ },
+ "118067": {
+  "sha256": "03e7c5ac99fb3f15ad6cca07786ef14238e7b3ebfa87f2a578f65996b5fad2b3",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh118067&scale=60&ma=no&datalen=5001"
+ },
+ "123173": {
+  "sha256": "0be8c22a72b70f54d85087262f5417bb55ea5f8fa55cc6158e62e7f4ff0c40a1",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123173&scale=60&ma=no&datalen=5001"
+ },
+ "123175": {
+  "sha256": "3767b7341990edf23e14e4219d0c8d12ec672e41c646a06bc3798efe93760aa8",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123175&scale=60&ma=no&datalen=5001"
+ },
+ "123177": {
+  "sha256": "16c867c2f8aa1bf85502a434606b9c280777b04046878d3520cae8ed79dee493",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123177&scale=60&ma=no&datalen=5001"
+ },
+ "123184": {
+  "sha256": "0b2f13c95955f331575ee2cf58c00044805ea0ad544cca42fbf8ea2a34e8c797",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123184&scale=60&ma=no&datalen=5001"
+ },
+ "123193": {
+  "sha256": "01dbcb6c086cacf76759da2650b211a89b14ef4c161362dafe12a159a1803ef9",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123193&scale=60&ma=no&datalen=5001"
+ },
+ "123197": {
+  "sha256": "a395f2f8210226b8e25d2eecd1e2845cb3320c3254943f6143faa8fd58dfc445",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123197&scale=60&ma=no&datalen=5001"
+ },
+ "123198": {
+  "sha256": "9fea249c30bcb28ae0c3c2c31b2266af8e3ddeca17bab0375cc74fd17578efef",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123198&scale=60&ma=no&datalen=5001"
+ },
+ "123199": {
+  "sha256": "57641b62f43a152d716ab6dc10479a3cc4850f4fa1ba3e8d734b0b9182c8e81e",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123199&scale=60&ma=no&datalen=5001"
+ },
+ "123200": {
+  "sha256": "264b2e8cc87d725018859f28819baa2666fd037598b9fd3147797cbc1842cd06",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123200&scale=60&ma=no&datalen=5001"
+ },
+ "123201": {
+  "sha256": "e3efdace4c03a53f303bb560634edb05825589bf1fead0fa47bc8b26670a7625",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123201&scale=60&ma=no&datalen=5001"
+ },
+ "123202": {
+  "sha256": "baf754ca4ce88aa3625f4ee8dbffeb1c7fdffb6912c1793e5b8c2487be231042",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123202&scale=60&ma=no&datalen=5001"
+ },
+ "123203": {
+  "sha256": "388b40f844e9ac8b1b21174c3e9e6bebc32f00768dee6aa8ea45d280f3df8870",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123203&scale=60&ma=no&datalen=5001"
+ },
+ "123204": {
+  "sha256": "f4dca0091f9c8068ae5eeb86ef165188725d7ab99db2600c9dc88c42bf87c2fc",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123204&scale=60&ma=no&datalen=5001"
+ },
+ "123205": {
+  "sha256": "ec8c62cdeced3e816c7ee11aebc16a5057b747d719933a149ad10a034bfb5835",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123205&scale=60&ma=no&datalen=5001"
+ },
+ "123206": {
+  "sha256": "5b4d53b70b2b494028fa740731d6c910b09627be6d6fbfef6fae11b167dbcb43",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123206&scale=60&ma=no&datalen=5001"
+ },
+ "123208": {
+  "sha256": "609a48a821e615f27adc6d67ed34d941949623f4f412cf51be32289ae4b763e1",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123208&scale=60&ma=no&datalen=5001"
+ },
+ "123209": {
+  "sha256": "6162a51f0fc63a5eed57a2c56eba2aa168f0eec3cf543b441aca2c2e9a777ed9",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123209&scale=60&ma=no&datalen=5001"
+ },
+ "123210": {
+  "sha256": "2a37df3c5dadf3047d10b6e627bd7ebc4a4964b764ce7ab4afd08fe071caa2bf",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123210&scale=60&ma=no&datalen=5001"
+ },
+ "123211": {
+  "sha256": "54cb10a98317ff2e4eb1feba06dcf4bdb49db20305ad1d9832ce5d63b5aa6e86",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123211&scale=60&ma=no&datalen=5001"
+ },
+ "123212": {
+  "sha256": "0f0e85a93df423e7fda8a6fa4e306a26826db1b5e06df4ffce42e334a33aaa06",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123212&scale=60&ma=no&datalen=5001"
+ },
+ "123213": {
+  "sha256": "3a0b1c5287c9b58ecd285d134cd64337aa6d604668975233d0e70e1e99a06053",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123213&scale=60&ma=no&datalen=5001"
+ },
+ "123215": {
+  "sha256": "a9453e9ba807793d85f223c659c1ebaf89a9854f53ea2d2be5243298b2dc5dbe",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123215&scale=60&ma=no&datalen=5001"
+ },
+ "123217": {
+  "sha256": "7477c5b996c51c523982bd1255b6c3788f7fc0fdc182de6eca717f0f2cb82582",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123217&scale=60&ma=no&datalen=5001"
+ },
+ "123218": {
+  "sha256": "43cab5c83409a43780547d17c7d2541636f4425eb69f9b9de805b6560fd1bef6",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123218&scale=60&ma=no&datalen=5001"
+ },
+ "123219": {
+  "sha256": "7bba8abb20b13c3e8bec07da981ab8d7377899912dd223c2d16197f7f27f3b25",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123219&scale=60&ma=no&datalen=5001"
+ },
+ "123220": {
+  "sha256": "e28364561ce1be5021da5ee5ea9f9f3946b97a458b20f10a2c18dd5f4e729958",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123220&scale=60&ma=no&datalen=5001"
+ },
+ "123221": {
+  "sha256": "b3455706ed1354667783c8a0ec3c808e6c273eb2e034bb8b9f4ba4b72df6b611",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123221&scale=60&ma=no&datalen=5001"
+ },
+ "123222": {
+  "sha256": "c1f9382493024dec000fcdd448bcb040d86de06f74842d0608a52fdb871690ab",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123222&scale=60&ma=no&datalen=5001"
+ },
+ "123224": {
+  "sha256": "04b0da0a767461703c0e60e95b409b7044154acfad6114f70e20155d51756e90",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123224&scale=60&ma=no&datalen=5001"
+ },
+ "123225": {
+  "sha256": "1e6c1929009900724f2a6d8953f159a065661dfad7b97e16e3f4b2a6620c5c7e",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123225&scale=60&ma=no&datalen=5001"
+ },
+ "123226": {
+  "sha256": "966507e1ff25641a6e8f2540bf3d761d43e626e0419bda397536dfacf3c61224",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123226&scale=60&ma=no&datalen=5001"
+ },
+ "123228": {
+  "sha256": "58d29a5c9b0bee37620f6ab446358949d2c54a60db0a868c0f590db61a7a05fe",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123228&scale=60&ma=no&datalen=5001"
+ },
+ "123231": {
+  "sha256": "aad15f7068933317e5f8d6ccb3c6278a70fa2d4adbeaa12e1bf25a0e490f4fcc",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123231&scale=60&ma=no&datalen=5001"
+ },
+ "123237": {
+  "sha256": "52e0539a9c3d6cc6958fc6c4e83f6f32ee727d20762dcba617f578feaca8c5a6",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123237&scale=60&ma=no&datalen=5001"
+ },
+ "123238": {
+  "sha256": "0933e5440ad3aed289eaa78fc1b5c3c6bd914c0fbf89d57f1c47aee4818ca03d",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123238&scale=60&ma=no&datalen=5001"
+ },
+ "123239": {
+  "sha256": "47a271325e52b15800f309bf0c68d461039549c8884fedb4d28a33b8a0bc8651",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123239&scale=60&ma=no&datalen=5001"
+ },
+ "123240": {
+  "sha256": "0ab62fc712e62601a6315fc5235bf351136e2055eaf3ff6511f817e322979b88",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123240&scale=60&ma=no&datalen=5001"
+ },
+ "123241": {
+  "sha256": "6f812b74a55dd43ad73aac73b2e104b89eef4a3fc2e34d49574e78d18486ec32",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123241&scale=60&ma=no&datalen=5001"
+ },
+ "123243": {
+  "sha256": "ba5caeca6432507b2b63374270623a6e75072f938bea5cbc06822c8b84a11ea9",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123243&scale=60&ma=no&datalen=5001"
+ },
+ "123244": {
+  "sha256": "dd5399d9722aa11a439c941d29dce870dfc519ce12e02d969d21f7ed061d1666",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123244&scale=60&ma=no&datalen=5001"
+ },
+ "123247": {
+  "sha256": "0ccdf11ead192d4b58badd5b7c8cc18838c3500d5b85c388487037f7268b4043",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123247&scale=60&ma=no&datalen=5001"
+ },
+ "123248": {
+  "sha256": "28d4496361495b708af13f387b1bebb7303dacf4172cd9ad91a5a52c4328aad2",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123248&scale=60&ma=no&datalen=5001"
+ },
+ "123249": {
+  "sha256": "8ed66f68155ae710832c51a45a793157b8d7677c1c04869238c3b0ca4781cd28",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123249&scale=60&ma=no&datalen=5001"
+ },
+ "123251": {
+  "sha256": "700919a1b4b4188e42003cf32073e02d26aafbda6d1121b7dc848c10dce0ceca",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123251&scale=60&ma=no&datalen=5001"
+ },
+ "123252": {
+  "sha256": "3db5d96167271a3f1b453c51f52620275b58fd745c4eea20e0d7dc9675c78019",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123252&scale=60&ma=no&datalen=5001"
+ },
+ "123253": {
+  "sha256": "4cc3ed1a59cb8e3dd4a12d136dbba1efb4eb00ae91c1bf969364add7bb03abe6",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123253&scale=60&ma=no&datalen=5001"
+ },
+ "123255": {
+  "sha256": "a3e2721180fb49368e4c41cee5a317477268f19dbc4d1d13c17635255f8bd629",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123255&scale=60&ma=no&datalen=5001"
+ },
+ "123256": {
+  "sha256": "38ea5a75c364de23a12e2d2e286fd599c1a5c45d73e360f8a084837253b4dff0",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123256&scale=60&ma=no&datalen=5001"
+ },
+ "123257": {
+  "sha256": "6614b1509e0fdd6086fe5ebdfa5ffe2bdc154ccf3966b621d1d7e9802ec34190",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123257&scale=60&ma=no&datalen=5001"
+ },
+ "123258": {
+  "sha256": "991f92c050fb91f327707eb99bf2ab0993e873c2c313a62e4efb697aff49f283",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123258&scale=60&ma=no&datalen=5001"
+ },
+ "123259": {
+  "sha256": "e8bdb48764ccfbbb880472f512828e2fe7c87c6b772ac5cf6b1616c3806b22fd",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123259&scale=60&ma=no&datalen=5001"
+ },
+ "123260": {
+  "sha256": "91ff2180ff0117002d85ed2034a0357c8e02572426f22bccde3eb742fe50593a",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123260&scale=60&ma=no&datalen=5001"
+ },
+ "123261": {
+  "sha256": "e3c158bf4aa76750a908434f630cac9e6549f97952ef438a604ffc712f8cf186",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123261&scale=60&ma=no&datalen=5001"
+ },
+ "123262": {
+  "sha256": "6962f3f69841ad456022ceb668ffbd010e2b48fe6b147c1872a23b16cca0f997",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123262&scale=60&ma=no&datalen=5001"
+ },
+ "123263": {
+  "sha256": "ec35eeda16749730637ac8a42c3bbee4f889a60310a7ddd04915864d230ef844",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123263&scale=60&ma=no&datalen=5001"
+ },
+ "123265": {
+  "sha256": "c573f2a5b7e36c24c3880d912a569a94cda38aee56e3f8f2b4ed5b4d5023069b",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123265&scale=60&ma=no&datalen=5001"
+ },
+ "123266": {
+  "sha256": "dfb7369bc4a3e43331cba0f8214414533f5741ff274255419f6606eac8ff315b",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123266&scale=60&ma=no&datalen=5001"
+ },
+ "123267": {
+  "sha256": "5f1b39ea7f000da109878422bd0fd0536ce0eb620075f4beb3c8af5d5dd4e2be",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123267&scale=60&ma=no&datalen=5001"
+ },
+ "123268": {
+  "sha256": "1e86eba72a11d93b0bd5c71b613bdcc58c937d62c5d72f8037ebb4c5e6aed601",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123268&scale=60&ma=no&datalen=5001"
+ },
+ "123269": {
+  "sha256": "dcba1ce30e5e7ac9b4421866a1cefa3453f48b67edc8bf6057778e6a414c3013",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123269&scale=60&ma=no&datalen=5001"
+ },
+ "123271": {
+  "sha256": "21e227d67002a60eeabf2b2c7090b451e01f3267bf49768925e061ed116e70d1",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123271&scale=60&ma=no&datalen=5001"
+ },
+ "123272": {
+  "sha256": "ef8bbd8f27eba55ca011fb9e4edead913a3969b7c05020822ea1d002885b0dae",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz123272&scale=60&ma=no&datalen=5001"
+ },
+ "127081": {
+  "sha256": "7e295dc87ac5e18b1811f1952db38d6278e4f35c1010fc64fb0e3d0ad527fc2c",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz127081&scale=60&ma=no&datalen=5001"
+ },
+ "127082": {
+  "sha256": "7420b7d31d281a47045620811b6fe03e8cb8f735f4a57eee7988ba25a70db99b",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz127082&scale=60&ma=no&datalen=5001"
+ },
+ "127084": {
+  "sha256": "97eb0da59af2316185cbb2b9c534a70e12658929091e85c4b801768f2f082ad0",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz127084&scale=60&ma=no&datalen=5001"
+ },
+ "127085": {
+  "sha256": "ff965e5a72c05f72fb3f4e2495302aabf6712e330b6a8c2ed68c9bce18d69c8c",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz127085&scale=60&ma=no&datalen=5001"
+ },
+ "127086": {
+  "sha256": "587980a59bbe933e492a9f79a811175b056756c94c41231e08156e1721df149d",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz127086&scale=60&ma=no&datalen=5001"
+ },
+ "127087": {
+  "sha256": "48f083f47afd7a93e50fe3be55e9c86b08bac2084aa60ca603b56c4f835879e1",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz127087&scale=60&ma=no&datalen=5001"
+ },
+ "127088": {
+  "sha256": "612dd695728b1fff363c3465b543f64730c40f3bfec82b266d31226f10066e06",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz127088&scale=60&ma=no&datalen=5001"
+ },
+ "127090": {
+  "sha256": "7366026511537f7ebbb6bb9603a8a60b9d5ea08b017df13ef8c6d88e96106a2f",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz127090&scale=60&ma=no&datalen=5001"
+ },
+ "127091": {
+  "sha256": "7342919abc33ef47487c489e0dc76753338dceddc485de3192eab60e572d105b",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz127091&scale=60&ma=no&datalen=5001"
+ },
+ "127092": {
+  "sha256": "df6fd112ea08cb6e1d7bcc584fbd2f7e397dcec0f099347ae9b83ab5bb7b70cb",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz127092&scale=60&ma=no&datalen=5001"
+ },
+ "127095": {
+  "sha256": "fd73aab6dcb3f05eed54ee956a42d2803fcd0e863665965bc23f85e3b81d70d0",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz127095&scale=60&ma=no&datalen=5001"
+ },
+ "127103": {
+  "sha256": "66a141575aef708394eb93217632cc14ac566959552309223e13afd229c23d7f",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz127103&scale=60&ma=no&datalen=5001"
+ },
+ "127104": {
+  "sha256": "36bf7c832ecfb56cc582c4237fbe4bb77350da95e4b4a69021b3205aa8f20767",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz127104&scale=60&ma=no&datalen=5001"
+ },
+ "127107": {
+  "sha256": "ad30be97415ab494310cfd38fd3b8d8d3b3a8b5cc98da0b5b91cd56ad960ed45",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz127107&scale=60&ma=no&datalen=5001"
+ },
+ "127108": {
+  "sha256": "9e8c4ea80e500e561db550eb4e9d0e2d32e87bbc6126bab045e37e872d2604a5",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz127108&scale=60&ma=no&datalen=5001"
+ },
+ "127109": {
+  "sha256": "f87eb79e3f5278bc7495c1587b2e1d51633c817023b3964de324dc35d846d8f1",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz127109&scale=60&ma=no&datalen=5001"
+ },
+ "127111": {
+  "sha256": "4f635891112785ef3eba05c6197ac09e258b7219331417de388e4524c06fd782",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz127111&scale=60&ma=no&datalen=5001"
+ },
+ "127112": {
+  "sha256": "9878909767382ab2edc075b35fd8e6609578429d44a5ee1f27e8092aef459a84",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz127112&scale=60&ma=no&datalen=5001"
+ },
+ "127113": {
+  "sha256": "f18d4f560bf0474468abf0651fba339c5b17355cc78f5d13af4e7a75d33d43d9",
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz127113&scale=60&ma=no&datalen=5001"
+ }
+}
