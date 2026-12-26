@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>要约收购的报价与兑现 · L-236</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ee;color:#142f39;font:16px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1070px;margin:auto;padding:32px 4%}h1,h2,p{margin:6px 0 12px}h1{font-size:clamp(27px,4vw,42px);letter-spacing:-.025em}h2{font-size:20px}
+small,label,.muted{color:#48626b;font-size:14px}label{display:block}select,button{font:inherit;color:inherit;background:white;border:1px solid #9aaea8;padding:7px;border-radius:5px}
+a,button{color:#0c6272}button{border:none;background:none;text-decoration:underline;cursor:pointer;padding:0}
+nav,.cards{display:flex;flex-wrap:wrap;gap:14px;margin:22px 0}section,.cards div{padding:18px;background:white;border:1px solid #d7dfd9;border-radius:9px;min-width:0}
+.cards div{flex:1 1 170px}.cards b{display:block;font-size:26px}.cards div:first-child{background:#153d46;color:white}.cards div:first-child small{color:#c7e0de}
+#bar{display:flex;height:16px;background:#e9e6df;border-radius:5px;overflow:hidden;margin:9px 0}
+#bar span:first-child{background:#237a73}#bar span:last-child{background:#d9a25a}
+.scroll{overflow:auto;max-height:540px}table{width:100%;white-space:nowrap;font-size:14px;text-align:right;border-collapse:collapse}
+td,th{padding:9px 11px;border-bottom:1px solid #ddd}thead{position:sticky;top:0;background:#e6ece7}tr.active{background:#f6edcf}
+td:first-child,th:first-child{text-align:left}section{margin:20px 0}.loss{color:#9a391f}.profit{color:#066761}
+@media(max-width:600px){main{padding:18px 12px}.cards{gap:6px}.cards div{padding:12px;flex-basis:140px}.cards b{font-size:22px}section{padding:12px}nav{gap:10px}}
+</style>
+<main>
+<small>沪深股票研究　/　L-236　/　2015 — 2023</small>
+<h1>报价和到手收益差多少？</h1>
+<p>到期前第 5 个交易日收盘折价，次日限价买入，每次预算 2 万元。用同一笔买单比较三种退出方式。未成交按零计，收益按信号日等权。</p>
+<nav>
+<label>执行假设　<select id="mode"><option value="main">原计划</option><option value="late">晚一天买卖</option><option value="stress">滑点翻倍、申报费率升至 0.5%</option></select></label>
+<label>事后敏感性　<select id="cut"><option value="0">保留全部</option><option value="1">去掉申报最佳 1 天</option><option value="3">去掉申报最佳 3 天</option></select></label>
+</nav>
+<div class="cards">
+<div><small>按比例申报 · 净均</small><b id="actual"></b></div>
+<div><small>不申报 · 净均</small><b id="direct"></b></div>
+<div><small>误当全部收购 · 净均</small><b id="naive"></b></div>
+<div><small>申报合计盈亏 · 元</small><b id="total"></b></div>
+</div>
+<p id="summary"></p>
+<section aria-live="polite">
+<h2>单笔拆解　<select aria-label="案例" id="sample"></select></h2>
+<div id="note"></div><div id="bar"></div><div id="split"></div><p id="links"></p>
+</section>
+<h2>逐笔对照</h2>
+<p class="muted">点代码查看该笔。获收购比例按结算后股数计算，买入时未知。橙色表示留在市场卖出的股数。</p>
+<div class="scroll"><table><thead><tr><th>代码</th><th>买入日</th><th>获收购比例</th><th>申报净收益</th><th>不申报</th><th>误按全部</th><th>申报盈亏 / 元</th></tr></thead><tbody id="entries"></tbody></table></div>
+<p class="muted">本页可离线使用，打开巨潮原文需联网。按历史最终申报量估算，假设申报成功并按时解冻。历史日线无法核实个人成交和实际到账。五项探索均未通过，移除最佳日仅用于检查集中度。</p>
+</main>
+<script>
+const all=__DATA__, el=id=>document.getElementById(id);
+const pct=n=>(n>0?'+':'')+(n*100).toFixed(3)+'%', yuan=n=>n.toFixed(2);
+let shown=[];
+function show(id){
+ const r=shown.find(x=>x.id===id)||shown[0];el('sample').value=r.id;
+ document.querySelectorAll('#entries tr').forEach(tr=>tr.classList.toggle('active',tr.dataset.id===r.id));
+ const a=r.qty?r.accepted/r.qty:0,b=r.qty?1-a:0;
+ el('bar').innerHTML='<span style="width:'+a*100+'%"></span><span style="width:'+b*100+'%"></span>';
+ el('note').textContent='开盘 '+yuan(r.opening)+' 元，限价 '+yuan(r.limit)+' 元，要约价 '+yuan(r.offer)+' 元，到期日 '+r.expiry+'。';
+ el('split').textContent=r.qty?'买入 '+r.qty+' 股，含费成本 '+yuan(r.paid)+' 元。按报价收购 '+r.accepted+' 股，分摊成本后盈亏 '+yuan(r.tender_cash-r.paid*a)+' 元。'+(b?'余下 '+(r.qty-r.accepted)+' 股按 '+r.exit+' 开盘 '+yuan(r.exit_open)+' 元模拟卖出，盈亏 '+yuan(r.market-r.paid*b)+' 元。':'没有余股。')+'合计 '+yuan(r.pnl)+' 元（'+pct(r.net)+'）。':'开盘加滑点超过限价，未成交。';
+ el('links').innerHTML=[['idUrl','要约报告书'],['revisionUrl','修订公告'],['result_idUrl','结果公告']].filter(([k])=>r[k]).map(([k,s])=>'<a target="_blank" rel="noopener" href="'+r[k]+'">'+s+'</a>').join('　');
+}
+function draw(){
+ const prev=el('sample').value||'1205443242';
+ shown=all.filter(x=>x.scenario===el('mode').value).sort((a,b)=>b.net-a.net).slice(+el('cut').value).sort((a,b)=>a.entry.localeCompare(b.entry));
+ const sum=k=>shown.reduce((s,r)=>s+r[k],0);
+ for(const [key,field] of [['actual','net'],['direct','direct'],['naive','naive']])el(key).textContent=pct(sum(field)/shown.length);
+ el('total').textContent=yuan(sum('pnl'));
+ const bought=shown.filter(x=>x.qty);
+ el('summary').textContent=shown.length+' 笔信号，成交 '+bought.length+' 笔，其中 '+bought.filter(x=>x.accepted===x.qty).length+' 笔全部获收购。申报盈利 '+bought.filter(x=>x.net>0).length+' 笔。';
+ el('sample').innerHTML=shown.map(r=>'<option value="'+r.id+'">'+r.code+' · '+r.entry+'</option>').join('');
+ el('entries').innerHTML=shown.map(r=>'<tr data-id="'+r.id+'"><td><button>'+r.code+'</button></td><td>'+r.entry+'</td><td>'+(r.qty?(100*r.accepted/r.qty).toFixed(1)+'%':'未成交')+'</td><td class="'+(r.net<0?'loss':'profit')+'">'+pct(r.net)+'</td><td>'+pct(r.direct)+'</td><td>'+pct(r.naive)+'</td><td>'+yuan(r.pnl)+'</td></tr>').join('');
+ show(prev);
+}
+el('entries').onclick=e=>{if(e.target.closest('button')){show(e.target.closest('tr').dataset.id);el('sample').scrollIntoView({block:'center'})}};
+el('sample').onchange=e=>show(e.target.value);
+el('cut').onchange=el('mode').onchange=draw;draw();
+</script></html>
