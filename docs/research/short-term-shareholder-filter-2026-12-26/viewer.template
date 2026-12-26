@@ -1,0 +1,72 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>股东户数增加时跳过买入？｜三组历史模拟</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#1c343d;font:16px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:910px;margin:auto;padding:4vw}header{border-top:4px solid #194d65;padding:24px 0}h1,h2,p{margin:0 0 14px}h1{font:700 clamp(29px,5vw,44px)/1.4 serif}h2{font-size:21px}a{color:#175d73}section{border:1px solid #d6e0e5;border-radius:10px;padding:clamp(14px,3vw,26px);background:white;margin-bottom:20px}small{display:block;color:#50636b;font-size:14px;margin:8px 0}
+select{display:block;font:inherit;padding:8px;background:white;color:inherit;border:1px solid #93aeb9;border-radius:6px;margin:3px 0 16px;max-width:100%}
+.grid{display:flex;flex-wrap:wrap;gap:0 23px}label{max-width:100%;font-size:14px}
+#result,#account{font-size:18px;border-left:4px solid #b56831;padding-left:13px;margin:16px 0}
+b{float:right} .bar{height:15px;background:#e3eaed;border-radius:4px;overflow:hidden;margin:5px 0 15px}.bar span{display:block;height:100%}
+#saved{background:#157665}#missed{background:#b56831}
+svg{width:100%;height:210px;display:block}input{width:100%;accent-color:#194d65}#now{text-align:center}table{width:100%;border-collapse:collapse}td,th{text-align:right;border-bottom:1px solid #e6ecef;padding:6px 0}td:first-child,th:first-child{text-align:left}
+@media(max-width:530px){.grid label,select{width:100%}table{font-size:13px}svg{height:148px}#now{font-size:14px}}
+</style>
+<main>
+<header><small>历史回测　/　2010.01 — 2023.09　/　百万元账户</small>
+<h1>股东户数急增时，跳过买入能避险吗？</h1>
+<p>只跳过最近两季总股本不变、股东户数环比增加至少 20% 的原订单。没有可用记录时照买。三组均为已有历史盈利的账户，未作独立验证。</p>
+</header>
+<section><div class="grid"><label>原账户<select id="book"><option value="G">财报高开</option><option value="E">财报高开且利润改善</option><option value="U">首发原股东解禁</option></select></label>
+<label>交易情景<select id="mode"><option value="base">按计划交易</option><option value="late">推迟一个交易日</option><option value="stress">双倍滑点</option></select></label></div>
+<h2>01　躲开的亏损和错过的盈利</h2><p id="counts"></p>
+避免的亏损<b id="savedV"></b><div class="bar"><span id="saved"></span></div>
+放弃的盈利<b id="missedV"></b><div class="bar"><span id="missed"></span></div>
+<div id="result" aria-live="polite"></div><small>两条按同一尺度显示。跳过的订单不递补，现金无息。账户净值变化会影响其他订单的预算和整手数量。</small>
+</section>
+<section><h2>02　本金和风险</h2>
+<table><thead><tr><th>模拟账户</th><th>终值（元）</th><th>最大回撤</th><th>平均仓位</th></tr></thead><tbody id="table"></tbody></table>
+<div id="account"></div>
+<span style="color:#194d65">━━ 原账户</span>　<span style="color:#b56831">━━ 过滤后</span>
+<svg id="plot" viewBox="0 0 730 210" preserveAspectRatio="none" role="img" aria-label="账户净值对比，横向虚线为本金一百万元"></svg>
+<input type="range" min="0" id="cursor" aria-label="查看历史账户日期">
+<div id="now"></div>
+<small>横向虚线为本金 100 万元，纵轴随账户情景调整。每天最多五笔，每笔不超过净值 2%，十个交易日后尝试卖出。账户持有到可卖，未验证真实成交深度。</small>
+</section>
+<section><h2>03　抽查财报的户数</h2>
+<label>财报账户中被过滤的样本，独立于上方选择<select id="pdf"></select></label>
+<p id="desc"></p><a id="url" target="_blank" rel="noreferrer">查看财报原文 ↗</a>
+<small>按文档编号哈希抽查 12 份，仅核对当季值。前季值取自数据库。户数数据源缺少部分退市股票，缺失本身不能用来筛选。</small></section>
+<a href="RESULTS.md">完整结果和局限</a>　<a href="PLAN.md">预设规则</a>　<a href="CHECK.md">追加核查</a>
+</main>
+<script>
+const data=__DATA__,el=id=>document.getElementById(id),money=x=>Math.round(x).toLocaleString('zh-CN'),pct=x=>(100*x).toFixed(3)+'%'
+let path
+function draw(){
+ const d=data.books[el('book').value],a=d.accounts[el('mode').value],u=a.attribution
+ el('counts').textContent=d.orders+' 个原订单中，'+d.eligible+' 个能配齐户数。跳过 '+d.skipped+' 个，其中原账户会成交 '+u.blocked+' 笔，盈利 '+u.positive+' 笔。'
+ for(const k of ['saved','missed']){el(k+'V').textContent=money(u[k])+' 元';el(k).style.width=100*u[k]/Math.max(u.saved,u.missed)+'%'}
+ el('result').textContent='被跳过交易直接影响 '+money(u.direct)+' 元，其他交易变化 '+money(u.other+u.common)+' 元。'
+ el('table').innerHTML=['original','filtered'].map((k,i)=>'<tr><td>'+(i?'过滤后':'原账户')+'</td><td>'+money(a[k].end)+'</td><td>'+pct(a[k].dd)+'</td><td>'+pct(a[k].exposure)+'</td></tr>').join('')
+ el('account').textContent='终值变化 '+money(a.gain)+' 元。最大回撤'+(Math.abs(a.dd_diff)<1e-8?'不变':(a.dd_diff>0?'减轻':'加深')+' '+(Math.abs(a.dd_diff)*100).toFixed(3)+' 个百分点')+'。'
+ path=a.path
+ const flat=path.flat(),lo=Math.min(...flat),hi=Math.max(...flat),y=x=>200-190*(x-lo)/(hi-lo)
+ const pts=k=>path.map((v,i)=>(730*i/(path.length-1)).toFixed(2)+','+y(v[k]).toFixed(2)).join(' ')
+ el('plot').innerHTML='<path d="M0 '+y(1e6)+'H730" stroke="#81949a" stroke-dasharray="6 5"/>'+['#194d65','#b56831'].map((c,k)=>'<polyline stroke="'+c+'" stroke-width="2" fill="none" points="'+pts(k)+'"/>').join('')+'<path id="at" stroke="#4d616a"/>'
+ cursor()
+}
+function cursor(){
+ let i=+el('cursor').value
+ el('at').setAttribute('d','M'+730*i/(path.length-1)+' 0V210')
+ el('now').textContent=data.cal[i]+'　原账户 '+money(path[i][0])+' 元　过滤后 '+money(path[i][1])+' 元'
+}
+function paper(){
+ const d=data.paper[el('pdf').value]
+ el('desc').textContent='上一季 '+money(d.prev_n)+' 户，本季 '+money(d.holders)+' 户，增加 '+pct(d.growth)+'。财报第 '+d.page+' 页，信号日 '+d.day+'。'
+ el('url').href=d.url
+}
+el('pdf').replaceChildren(...data.paper.map((d,i)=>new Option(d.code+'　'+d.period,i)))
+el('cursor').max=data.cal.length-1;el('cursor').value=el('cursor').max
+el('book').onchange=el('mode').onchange=draw;el('cursor').oninput=cursor;el('pdf').onchange=paper
+draw();paper()
+</script></html>
