@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>五分钟量价配对｜沪深事件研究</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#202f39;font:16px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:980px;margin:auto;padding:clamp(14px,4vw,42px)}header{border-top:4px solid #15556b;padding:20px 0}h1{font:700 clamp(28px,5vw,42px)/1.35 serif;margin:8px 0}p{margin:10px 0}section{padding:clamp(12px,3vw,25px);background:white;border:1px solid #dcdedc;border-radius:10px;margin:0 0 18px}small,label{font-size:14px;color:#405a65}select{font:inherit;background:white;color:#192d38;padding:6px;max-width:100%;margin:4px 0 12px;border:1px solid #92a4aa;border-radius:6px}label{display:inline-block;margin-right:16px;max-width:100%}select{display:block}.scroll{overflow:auto}svg{display:block;width:100%;min-width:680px}#scores{font-weight:650;color:#154e67}#profit{border-left:3px solid #b97731;padding-left:12px}a{color:#15556b}strong{color:#164c53}
+</style>
+<main><header><small>沪深个股　／　2020 年至 2023 年 8 月　／　信号日</small>
+<h1>阳线成交量更大，后来赚了吗？</h1>
+<p>量价配合在财报高开的股票中很常见。六组筛选都未显示稳定的选股优势。下方可逐笔查看当时的五分钟走势和模拟盈亏。</p></header>
+<section><label>名单<select id="book"><option value="G">财报高开</option><option value="E">高开且利润改善</option><option value="U">首发原股东解禁</option></select></label>
+<label>信号日期及股票代码<select id="pick"></select></label>
+<div id="scores"></div><div class="scroll"><svg viewBox="0 0 840 345" id="chart" role="img" aria-label="五分钟价格及成交量"></svg></div>
+<small>红色为阳线，绿色为阴线。每个底色区间为半小时。灰色的首末两根不参与评分，橙色表示数据异常。上方价格单位为元，下方为成交股数。</small>
+<p id="profit"></p></section>
+<section><strong>怎么看分数</strong><p>在同一半小时内两两比较。A 只配对一阳一阴，阳线股数较多得 1 分，较少扣 1 分。B 看收盘在本根高低区间的位置，位置较高的一根股数更多得 1 分，更少扣 1 分。持平不计分。各自总分为正才买。</p>
+<p>次日开盘模拟买入，十个交易日后开盘尝试卖出。每笔预算 2 万元，未成交记零。分时图不显示交易者身份。</p>
+<a href="RESULTS.md">查看六组对照和局限</a></section></main>
+<script>
+const data=__DATA__,get=id=>document.getElementById(id)
+function load(){
+const rows=data.events.map(([code,date,k],i)=>k===get('book').value?'<option value="'+i+'">'+date+'　'+code+'</option>':'')
+get('pick').innerHTML=rows.join(''); draw()
+}
+function draw(){
+const [code,date,k,net]=data.events[+get('pick').value],r=data.candles[code+date],bars=r.bars
+const hi=Math.max(...bars.map(x=>x[1])),lo=Math.min(...bars.map(x=>x[2])),max=Math.max(...bars.map(x=>x[4]))
+const y=p=>20+165*(hi-p)/(hi-lo||1)
+let svg=''
+for(let i=0;i<8;i++)svg+='<rect x="'+(62+96*i)+'" y="5" width="96" height="300" fill="'+(i%2?'#f6f2eb':'#eef5f7')+'"/><text x="'+(110+96*i)+'" y="330" text-anchor="middle">'+['10:00','10:30','11:00','11:30','13:30','14:00','14:30','15:00'][i]+'</text>'
+for(const val of [hi,(hi+lo)/2,lo])svg+='<text x="57" y="'+(y(val)+5)+'" text-anchor="end" font-size="14">'+val.toFixed(2)+'</text>'
+svg+='<text x="59" y="234" text-anchor="end" font-size="13">'+(max/10000).toFixed(1)+'万</text>'
+bars.forEach(([o,h,l,c,v,ok],i)=>{
+let x=70+i*16,col=i===0||i===47?'#9aa3af':!ok?'#d67a18':c>o?'#b63b37':c<o?'#13785b':'#4d6073',height=v/max*72
+svg+='<g fill="'+col+'"><title>'+data.clock[i]+' 开 '+o+' 高 '+h+' 低 '+l+' 收 '+c+' 股数 '+v+'</title><path stroke="'+col+'" d="M'+x+' '+y(l)+'V'+y(h)+'"/><rect x="'+(x-5)+'" y="'+Math.min(y(o),y(c))+'" width="10" height="'+Math.max(1,Math.abs(y(c)-y(o)))+'"/><rect x="'+(x-5)+'" y="'+(305-height)+'" width="10" height="'+height+'"/></g>'
+})
+get('chart').innerHTML=svg
+get('scores').textContent=r.ok?'A 阳线量大 '+r.s[0]+' 分　 B 收盘靠上 '+r.s[1]+' 分':'存在异常数据，两种规则都跳过'
+const money=n=>(n*20000).toFixed(0)+' 元'
+get('profit').textContent='原名单盈亏 '+money(net)+'。A 筛选后 '+money(r.s[0]>0?net:0)+'，B 筛选后 '+money(r.s[1]>0?net:0)+'。'
+}
+get('book').onchange=load;get('pick').onchange=draw;load()
+</script></html>
