@@ -1,5 +1,7 @@
 /* 短线题材（/invest/short-term-theme）。颜色取站点变量；A 股红涨绿跌。 */
 .st-page { display: flex; flex-direction: column; gap: 24px; }
+.st-research { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 0.94rem; }
+.st-research a { text-decoration: underline; text-underline-offset: 3px; }
 .st-head h1 { margin: 0 0 6px; }
 .st-head p, .st-lead, .st-section p { line-height: 1.7; }
 .st-head p, .st-note, .st-pending, .st-code { color: var(--text-secondary); }

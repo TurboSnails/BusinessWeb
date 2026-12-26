@@ -1,0 +1,60 @@
+// Only the two published reviews, their reports and finished interactive figures.
+// Data, scripts and plans stay in the repository. Relative links work under either site base.
+import { globSync, readFileSync } from 'node:fs'
+import { join, posix, resolve } from 'node:path'
+import { marked } from 'marked'
+
+const root = resolve(import.meta.dirname, '../docs/research')
+const prefix = 'research/short-term/'
+const repo = 'https://github.com/TurboSnails/BusinessWeb/blob/main/docs/research/'
+const reviews = ['short-term-review-2026-12-26.md', 'short-term-review-2026-12-25.md']
+
+function files() {
+  const sources = globSync('short-term-*-2026-12-2[56]/{RESULTS.md,viewer.html,inspect.html,chart.html,matrix.html}', { cwd: root })
+  return new Map([...reviews, ...sources].map(file => [file.replace(/\.md$/, '.html'), file]))
+}
+
+function render(name, pages) {
+  const file = pages.get(name)
+  const source = readFileSync(join(root, file), 'utf8')
+  const dir = posix.dirname(name)
+  const link = url => {
+    if (!url || /^(?:[a-z]+:|[/#])/i.test(url)) return url
+    const path = posix.join(dir, url.split(/[?#]/)[0])
+    const page = path.replace(/\.md$/, '.html')
+    return pages.get(page) === path ? posix.relative(dir, page) + url.slice(url.split(/[?#]/)[0].length) : new URL(url, repo + file).href
+  }
+  const rewrite = html => html.replace(/(<a\b[^>]*?\shref=)(["'])([^"']*)\2/gi, (_, start, quote, href) => start + quote + link(href) + quote)
+  if (file.endsWith('.html')) return rewrite(source)
+  const body = rewrite(marked.parse(source))
+  const title = source.split('\n')[0].replace(/^#\s*/, '').replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+  return `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:980px;padding:24px 5% 80px;font:16px/1.8 system-ui,sans-serif;color:#223340;overflow-wrap:anywhere}nav{display:flex;gap:8px 20px;flex-wrap:wrap;font-size:15px}a{color:#075d92;text-underline-offset:3px}h1,h2,h3{line-height:1.4}h1{font-size:clamp(24px,4vw,34px)}h2{font-size:22px;border-top:1px solid #dae2e6;padding-top:24px;margin-top:32px}table,pre{display:block;overflow:auto;background:#f6f9fb}table{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}th,td{padding:8px 12px;border:1px solid #dae2e6;min-width:7em;vertical-align:top}th{background:#e9f1f5}pre{padding:12px}img{max-width:100%}ul,ol{padding-left:1.5em}
+</style>
+<nav><a href="${posix.relative(dir,'../../invest/short-term-theme')}/">短线情绪分与打法</a>
+<a href="${link(posix.relative(dir,reviews[0]))}">12 月 26 日汇总</a>
+<a href="${link(posix.relative(dir,reviews[1]))}">12 月 25 日汇总</a></nav>
+<main>${body}</main></html>`
+}
+
+export function shortTermReportsPlugin() {
+  return {
+    name: 'short-term-reports',
+    configureServer(server) {
+      const pages = files()
+      const base = server.config.base + prefix
+      server.middlewares.use((req, res, next) => {
+        const path = req.url?.split('?')[0] ?? ''
+        if (!path.startsWith(base) || !pages.has(path.slice(base.length))) return next()
+        res.setHeader('Content-Type', 'text/html; charset=utf-8')
+        res.end(render(path.slice(base.length), pages))
+      })
+    },
+    generateBundle() {
+      const pages = files()
+      for (const name of pages.keys()) this.emitFile({ type: 'asset', fileName: prefix + name, source: render(name, pages) })
+    },
+  }
+}
