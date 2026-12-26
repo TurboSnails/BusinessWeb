@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>优势从哪里来？｜四种量价组合</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5f0;color:#1b3440;margin:0;font:16px/1.68 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:950px;padding:5vw;margin:auto}header{border-top:4px solid #163e4b;padding:20px 0}small{color:#516770}h1,h2,p{margin:0 0 12px}
+h1{font:700 clamp(27px,5vw,44px)/1.28 serif;margin:14px 0}h2{font-size:19px}
+select{font:inherit;max-width:100%;padding:8px;background:#fff;border:1px solid #8ca2a9;border-radius:6px;color:inherit}
+section{margin:20px 0;padding:22px;background:white;border:1px solid #e2e3dc;border-radius:10px}
+big{display:block;font-weight:650;font-size:24px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+#account,#explain{margin-top:14px}label{display:block}input{width:100%;accent-color:#1c6077}
+a{color:#16586d}#current{display:block;font-weight:700;font-size:22px}svg{width:100%;display:block}#detail{margin:14px 0;padding:14px;background:#f2f6f7;border-left:3px solid #1c6077;overflow-wrap:anywhere}#note{font-size:15px}
+@media(max-width:620px){section{padding:12px}.cards{grid-template-columns:1fr}big{float:right;font-size:17px}svg{margin:10px 0}}
+</style>
+<main>
+<header><small>量价研究　 /　沪深 A 股　2010.01 — 2023.08</small>
+<h1>去掉最好的几天，优势还在吗？</h1>
+<p>放量阳线后连续两天缩量回踩，守住阳线实体中点再转强。这组信号在配得上对照时相对领先，但大多数信号没有可比股票。</p>
+<label>切换组合　<select id="pick"><option value="M">回踩守住中点再转强</option><option value="L">低位横盘连续两段阴缩阳放</option><option value="Z">阴缩阳放后放量滞涨</option><option value="R">大跌日缩量抗跌后转强</option></select></label>
+</header>
+<h2>全部信号 · 五个交易日</h2>
+<div id="summary" class="cards"></div><p id="account"></p>
+<section><h2>相似走势对照 · 双方都扣费</h2><p id="group"></p>
+<label for="cut">按净收益差从高到低，去掉最好的 <b id="num"></b> 个信号日</label>
+<input type="range" id="cut" min="0" max="20" step="1" value="8">
+<output id="current" for="cut"></output>
+<svg id="plot" viewBox="0 0 500 200" role="img" aria-label="去掉零到二十个日期后，每个信号日平均净收益差的变化"></svg>
+<small>横轴为去掉的日期数。纵轴为形态组减对照组的净收益差，单位为百分点。虚线代表双方持平。</small>
+<p id="explain"></p></section>
+<section><h2>哪些日期贡献最大？</h2><label>查看相对收益排名　<select id="case"></select></label><div id="detail"></div><small>每天先让每个匹配信号等权，每个信号的对照为最多三只股票的均值。日期排名反映相对差距，可能来自对照股票大跌。样本数较多时省略代码。</small></section>
+<p id="note">仅供事后检查，按结果去掉日期不能用于交易。所有规则都未达到观察标准。账户按百万元起始资金模拟，个股上限 3%，现金无息。主检验按目标净收益减对照毛收益，这里的双方同费差用于衡量成交量条件的增量。</p>
+<a href="RESULTS.md">完整报告</a>　<a href="PLAN.md">冻结定义</a>
+</main>
+<script>
+const data=__DATA__,get=id=>document.getElementById(id),pc=(v,n=3)=>(100*v).toFixed(n)+'%',pt=v=>(v>0?'+':'')+(100*v).toFixed(3)
+const active=()=>data[get('pick').value]
+function detail(){
+ const [date,d,n,x,y,h,c]=active().top[+get('case').value]
+ get('detail').innerHTML=`<b>${date}　相差 ${pt(d)} 个百分点</b><br>形态组 ${pc(x)} · 对照组 ${pc(y)}<br>${n} 次可比信号 ${h?'（'+h+'）':''}${c?'<br>对照代码 '+c:''}`
+}
+function draw(){
+ const {curve,days}=active(),i=+get('cut').value
+ const lo=Math.min(0,...curve),hi=Math.max(0,...curve),x=i=>70+i*20.5,y=a=>16+144*(hi-a)/(hi-lo)
+ get('num').textContent=i
+ get('current').textContent=`剩余 ${days-i} 日，平均差 ${pt(curve[i])} 个百分点`
+ get('plot').innerHTML=`<path stroke="#abb7bc" stroke-dasharray="5 4" d="M70 ${y(0)}H480"/><path stroke="#1c6077" fill="none" stroke-width="3" d="M${curve.map((v,j)=>x(j)+' '+y(v)).join('L')}"/><circle cx="${x(i)}" cy="${y(curve[i])}" r="6" fill="#bd5223"/>`+
+ [lo,(lo+hi)/2,hi].map(v=>`<text x="62" text-anchor="end" y="${y(v)+5}" font-size="16">${pt(v)}</text>`).join('')+
+ [0,5,10,15,20].map(j=>`<text x="${x(j)}" text-anchor="middle" y="188" font-size="16">${j}</text>`).join('')
+ get('explain').textContent=`保留全部配对日期时相差 ${pt(curve[0])} 个百分点，去掉最佳十日后为 ${pt(curve[10])} 个百分点。`
+}
+function refresh(){
+ const r=active(),a=r.acct
+ get('summary').innerHTML=`<div>信号次数<big>${r.n.toLocaleString()}</big></div><div>五日毛均<big>${pc(r.gross)}</big></div><div>五日净均<big>${pc(r.net)}</big></div>`
+ get('account').textContent=`独立账户年化 ${pc(a.cagr,2)}，最大回撤 ${pc(a.maxdd,2)}，平均仓位 ${pc(a.exposure,2)}。`
+ get('group').textContent=`在同日找符合价格条件、未满足整套成交量条件的股票。可配对 ${r.match} 次，覆盖 ${pc(r.match/r.n,1)}，分布在 ${r.days} 天。`
+ get('case').innerHTML=r.top.map((z,i)=>`<option value="${i}">${i+1}　${z[0]}</option>`).join('')
+ draw();detail()
+}
+get('cut').oninput=draw;get('pick').onchange=refresh;get('case').onchange=detail;refresh()
+</script></html>
