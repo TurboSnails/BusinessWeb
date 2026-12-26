@@ -119,6 +119,20 @@ describe('作者模拟组合', () => {
     expect(cautiousShare(soon, true)).toBeNull()
   })
 
+  it('等到 3 月底还没等到：4 月起贵 5% 以内提醒买一小份，买齐了或超过 5% 就不提', () => {
+    const list = (premium: number, date = '2027-04-01') => [{ code: '161125', name: '易方达标普 500 LOF', kind: 'lof' as const, date, premium, base: 3 }]
+    const april = new Date('2027-04-01T20:00:00+08:00')
+    const task = premiumTask(list(0.045), april, { capital: 1_000_000 })!
+    expect(task).toMatchObject({ title: '标普 500 基金：这个月可以买一小份', tone: 'info' })
+    expect(task.note).toContain('只买长期那份的 6 分之一，约 6.67 万，这个月买过了就不用管')
+    expect(task.note).toContain('最高 3.150 元')
+    expect(premiumTask(list(0.051), april)).toBeNull()
+    expect(premiumTask(list(0.045), april, { holdBought: true })).toBeNull()
+    expect(premiumTask(list(0.045, '2027-03-31'), new Date('2027-03-31T20:00:00+08:00'))).toBeNull()
+    // 降到 3% 以内仍照原来的买法
+    expect(premiumTask(list(0.02), april)).toMatchObject({ title: '标普 500 基金不贵了，可以按方案买', tone: 'watch' })
+  })
+
   it('还没买的人知道哪天能先买什么；两样都买了就不再提', () => {
     const sat = new Date('2026-12-26T09:00:00+08:00')
     expect(startTask([], sat)).toMatchObject({ title: '按方案买还没开始。12 月 28 日可以先买货币基金和红利低波', tone: 'info', kind: 'start' })

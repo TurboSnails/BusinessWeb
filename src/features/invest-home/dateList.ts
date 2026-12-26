@@ -1,5 +1,6 @@
 // 「接下来几件事」：把散在各页的日子排成一张小表，哪天看什么、买什么。只排日子，不判断信号、不改比例。
-import { sharesReadyDay, domesticAmounts, CBOND_LOT, PREMIUM_LINE } from '../investment-plan/ownerPlanDomestic'
+import { addDays } from '../../../scripts/lib/trading-calendar.mjs'
+import { sharesReadyDay, domesticAmounts, CBOND_LOT, FALLBACK, PREMIUM_LINE, fallbackOpen } from '../investment-plan/ownerPlanDomestic'
 import { DOMESTIC_TABLE, PURCHASES, type Purchase } from '../investment-plan/domesticProgress'
 import { beijingDate, nextDomesticWindow } from '../cbond-guide/model'
 import { tierReadyDay } from '../combined-strategy/freshness'
@@ -62,8 +63,17 @@ export function nextDates({ now, officialMonth, monthEnd, bought, capital, premi
     date: report.date, when: `${monthDay(report.date)}${report.estimate ? '前后' : ''}`, what: `${report.name}出财报（模拟组合里有它）`, to: '/invest/my-plan#ip-owner-books-title',
   })
 
+  const waiting = !premiumReady && !(bought.includes('hold') && bought.includes('refill'))
+  const holdBought = bought.includes('hold')
+  if (waiting && !holdBought) {
+    const lastDayToWait = addDays(FALLBACK.from, -1)
+    rows.push({ date: lastDayToWait, when: monthDay(lastDayToWait), what: `标普 500 基金还没降到 ${PREMIUM_LINE * 100}% 以内，就改用后备办法`, to: DOMESTIC_TABLE })
+  }
   const listed = rows.filter(r => r.date! >= today && daysUntil(r.date!, today) <= HORIZON_DAYS).sort((a, b) => a.date!.localeCompare(b.date!))
-  if (!premiumReady && !(bought.includes('hold') && bought.includes('refill'))) listed.push({
+  if (waiting && fallbackOpen(today, holdBought)) listed.push({
+    date: null, when: '每月一次', what: `标普 500 基金贵 ${FALLBACK.line * 100}% 以内，就买长期那份的 ${FALLBACK.parts} 分之一`, to: DOMESTIC_TABLE,
+  })
+  if (waiting) listed.push({
     date: null, when: '等它变便宜', what: `标普 500 基金的溢价降到 ${PREMIUM_LINE * 100}% 以内再买，到了这里会提醒`, to: DOMESTIC_TABLE,
   })
   return listed

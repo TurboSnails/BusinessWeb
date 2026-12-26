@@ -46,6 +46,14 @@ it('没有换档迹象就问变没变；太远的财报先不列；日期没定�
   expect(lines('2026-12-28T10:00:00+08:00', { officialMonth: null }).join()).not.toContain('股票比例')
 })
 
+it('标普一直等不到：3 月底那天列出来，4 月起改成每月一次；长期那份买齐了就不提', () => {
+  const late = { officialMonth: null, monthEnd: null, report: null }
+  expect(lines('2027-03-10T10:00:00+08:00', late)).toContain('3 月 31 日｜标普 500 基金还没降到 3% 以内，就改用后备办法')
+  expect(lines('2027-04-02T10:00:00+08:00', late)).toContain('每月一次｜标普 500 基金贵 5% 以内，就买长期那份的 6 分之一')
+  expect(lines('2027-04-02T10:00:00+08:00', { ...late, bought: ['hold'] }).join()).not.toContain('6 分之一')
+  expect(lines('2026-12-28T10:00:00+08:00').join()).not.toContain('后备')
+})
+
 it('最上面已经在说今天买什么，列表里不重复；还在核对时先占位置', () => {
   const dates = at('2026-12-28T10:00:00+08:00')
   const show = (starting: boolean, list: typeof dates | null = dates) => render(<MemoryRouter><NextDates dates={list} starting={starting}/></MemoryRouter>)

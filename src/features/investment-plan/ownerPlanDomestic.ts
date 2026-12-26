@@ -11,6 +11,13 @@ import { CBOND_COUNT, OWNER_PLAN } from './ownerPlan'
 
 export const DOMESTIC_CAPITAL = 1_000_000
 export const PREMIUM_LINE = PREMIUM_LINE_PCT / 100
+/**
+ * 一直等不到 3% 时的后备办法（2026-12-26 加，是判断，不是历史证明出来的；理由与核算见 docs/research/sp500-premium-wait-2026-12-26/README.md）：
+ * 到 from 还没等到，「一直持有」那份分 parts 份，每月最多买 1 份，最便宜的一只贵 line 以内才买。按月调整那份不用。上限写死，不往上改。
+ */
+export const FALLBACK = { from: '2027-04-01', line: 0.05, parts: 6 } as const
+/** 后备办法是不是已经开始用：到了日子，而且长期那份还没买齐 */
+export const fallbackOpen = (day: string, holdBought: boolean): boolean => day >= FALLBACK.from && !holdBought
 export { CBOND_COUNT } from './ownerPlan'
 /** 1 手 10 张转债大约要多少钱：双低名单里的转债价格多在 80–135 元 */
 export const CBOND_LOT = 1_300
@@ -94,10 +101,10 @@ export function spPremiums(file: unknown): PremiumReading[] {
 export const spPick = (list: readonly PremiumReading[]): PremiumReading | undefined =>
   list.find(p => p.kind === 'etf' && p.premium <= PREMIUM_LINE) ?? list[0]
 
-/** 限价单最高写多少：净值加 3%，往低取到分以下三位 */
-export const maxPrice = (p: PremiumReading): string | null => p.base ? (Math.floor(p.base * (1 + PREMIUM_LINE) * 1000) / 1000).toFixed(3) : null
-export const limitText = (p: PremiumReading): string => {
-  const price = maxPrice(p)
+/** 限价单最高写多少：净值加 3%（后备办法用 5%），往低取到分以下三位 */
+export const maxPrice = (p: PremiumReading, line = PREMIUM_LINE): string | null => p.base ? (Math.floor(p.base * (1 + line) * 1000) / 1000).toFixed(3) : null
+export const limitText = (p: PremiumReading, line = PREMIUM_LINE): string => {
+  const price = maxPrice(p, line)
   return price ? `下单写限价，最高 ${price} 元，超过就不买。前一晚美股跌了，就等这里更新再买。` : ''
 }
 

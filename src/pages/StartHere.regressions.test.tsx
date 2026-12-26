@@ -15,6 +15,7 @@ beforeEach(() => {
 })
 
 afterEach(() => {
+  vi.useRealTimers()
   cleanup()
   vi.unstubAllGlobals()
   window.localStorage.clear()
@@ -365,6 +366,8 @@ describe('P1-2 · 已有计划未带入自测检查日时不隐藏', () => {
   })
 
   it('计划已有检查日：不以自测旧日期覆盖，仍只显示计划检查日', () => {
+    // 检查日是写死的，过了会变成下一次，所以把今天定住
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-26T02:00:00Z') })
     seed({
       review: { id: 'abc-1', anchor: '2026-12-15', intervalMonths: 6, completedDates: [], calendarSequence: 0 },
     })

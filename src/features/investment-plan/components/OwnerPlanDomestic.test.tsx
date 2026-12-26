@@ -45,6 +45,16 @@ describe('100 万、只在境内买', () => {
     expect(domesticPlain([])).toContain('没读到')
   })
 
+  it('后备办法：4 月 1 日起、长期那份没买齐、贵 5% 以内，才说可以买一小份', () => {
+    const at = (premium: number, date = '2027-04-01') => [{ code: '161125', name: '易方达标普 500 LOF', kind: 'lof' as const, date, premium }]
+    const april = new Date('2027-04-01T20:00:00+08:00')
+    expect(domesticPlain(at(0.049), april)).toBe('标普 500 基金贵 4.9%：这个月可以买长期那份的 6 分之一。')
+    expect(domesticPlain(at(0.051), april)).toContain('先不买')
+    expect(domesticPlain(at(0.049), april, true)).toContain('先不买')
+    expect(domesticPlain(at(0.049, '2027-03-31'), new Date('2027-03-31T20:00:00+08:00'))).toContain('先不买')
+    expect(domesticPlain(at(0.02), april)).toContain('可以买标普 500 基金了')
+  })
+
   it('有 ETF 在 3% 以内就选 ETF；只有 LOF 在 3% 以内才选 LOF；都不到就给最低的', () => {
     const at = (code: string, kind: 'etf' | 'lof', premium: number) => ({ code, name: code, kind, date: '2026-12-23', premium })
     expect(spPick([at('161125', 'lof', 0.01), at('513650', 'etf', 0.025)])?.code).toBe('513650')
@@ -71,6 +81,9 @@ describe('100 万、只在境内买', () => {
     expect(screen.getByText(/只填好几年都用不到的钱/).querySelector('a')?.getAttribute('href')).toBe('/invest/start#start-emergency-title')
     expect(table.getByText(/买足 74 万标普约少 7.4 万/)).toBeTruthy()
     expect(screen.getByText(/3% 只是避免多付钱的线/)).toBeTruthy()
+    // 后备办法写清从哪天起、一份多少、超过多少不买、最坏少多少
+    const fallback = screen.getByTestId('ip-domestic-fallback').textContent
+    for (const words of ['从 4 月 1 日起', '分成 6 份，每份约 66,667 元', '贵 5% 以内才买', '那个月就不买', '「按月调整」的那份不用后备办法', '历史证明不了', '会少约 1.9 万']) expect(fallback).toContain(words)
     expect(screen.getByTestId('ip-domestic-tax').querySelectorAll('li')).toHaveLength(3)
     expect(table.getByText('先去可转债页看名单')).toBeTruthy()
   })

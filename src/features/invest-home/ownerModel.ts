@@ -19,7 +19,7 @@ import { broadAction, broadExecution, broadWhen, type BroadFile, type BroadItem 
 import type { MonthlyShares } from '../investment-plan/components/refillReading'
 import { DOMESTIC_TABLE, PURCHASES, type Purchase } from '../investment-plan/domesticProgress'
 import { ASSET_CAP_PCT } from '../plan/decisionLines'
-import { CBOND_COUNT, CBOND_LOT, PREMIUM_LINE, cautiousShare, domesticAmounts, limitText, premiumDate, premiumState, sharesReadyDay, wan, type PremiumReading } from '../investment-plan/ownerPlanDomestic'
+import { CBOND_COUNT, CBOND_LOT, FALLBACK, PREMIUM_LINE, fallbackOpen, cautiousShare, domesticAmounts, limitText, premiumDate, premiumState, sharesReadyDay, wan, type PremiumReading } from '../investment-plan/ownerPlanDomestic'
 import { NOT_STARTED, type DailyRules, type Task } from './dailyHero'
 
 /** 偏离目标多少个百分点算要复核，与持仓表的提示线一致 */
@@ -166,12 +166,17 @@ export function swingExitTasks(marks: OwnerMarks | undefined, day: string): Task
 }
 
 /** 方案里八成的钱在等标普基金变便宜：降到溢价线以内就提醒，旧价提示等更新 */
-export function premiumTask(list: readonly PremiumReading[], now: Date, { careful = null, capital = null }: {
+export function premiumTask(list: readonly PremiumReading[], now: Date, { careful = null, capital = null, holdBought = false }: {
   /** 月底可能降档时，按月那份先按较低的比例买 */
-  careful?: ReturnType<typeof cautiousShare>; capital?: number | null
+  careful?: ReturnType<typeof cautiousShare>; capital?: number | null; holdBought?: boolean
 } = {}): Task | null {
   const { pick, old, reference } = premiumState(list, now)
   if (old && reference) return { title: '标普基金的价格旧了，等更新', note: '先别照旧价买。' + premiumDate(reference), to: DOMESTIC_TABLE, tone: 'unknown' }
+  // 等到 3 月底还没等到：长期那份可以按月买一小份，贵 5% 以内才买
+  if (pick && pick.premium > PREMIUM_LINE && pick.premium <= FALLBACK.line && fallbackOpen(beijingDate(now), holdBought)) return {
+    title: '标普 500 基金：这个月可以买一小份', to: DOMESTIC_TABLE, tone: 'info',
+    note: [`${pick.name}（${pick.code}）比净值贵 ${(pick.premium * 100).toFixed(1)}%。只买长期那份的 ${FALLBACK.parts} 分之一${capital ? `，约 ${wan(domesticAmounts(1, capital).hold / FALLBACK.parts)}` : ''}，这个月买过了就不用管。`, limitText(pick, FALLBACK.line), premiumDate(pick)].filter(Boolean).join('\n'),
+  }
   if (!pick || pick.premium > PREMIUM_LINE) return null
   const less = careful && `按月那份先按较低的 ${Math.round(careful.share * 100)}% 买${capital ? `，约 ${wan(domesticAmounts(careful.share, capital).refillStock)}` : ''}：月底可能降，${careful.ready}看结果再补。`
   return {

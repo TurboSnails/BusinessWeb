@@ -150,7 +150,7 @@ function useDomesticTasks(attempt: number, enabled: boolean, monthEnd: MonthEnd 
   const forward = useRuleFile<unknown>(file('cbond-forward/l093.json', cbondBought), undefined, attempt)
   const alerts = useRuleFile<unknown>(file('cbond-guide/alerts.json', cbondBought), undefined, attempt)
   const premium = useMemo(() => bothBought || !premiums ? null
-    : premiumTask(premiums, now, { careful: cautiousShare(monthEnd, lastReading(refill)?.next?.refill === 1), capital }), [bothBought, premiums, now, monthEnd, refill, capital])
+    : premiumTask(premiums, now, { careful: cautiousShare(monthEnd, lastReading(refill)?.next?.refill === 1), capital, holdBought: bought.includes('hold') }), [bothBought, premiums, now, monthEnd, refill, capital, bought])
   const shares = useMemo(() => monthlyBought && plan ? refillShares(refill, plan.date) : null, [monthlyBought, plan, refill])
   const domestic = useMemo(() => [
     yearlyTask(started, now),

@@ -8,17 +8,20 @@ import { PURCHASES, useDomesticProgress, type Purchase } from '../domesticProgre
 import PlainFold from '../../../components/PlainFold'
 import { TableWrap } from '../../../components/ui'
 import { loadDataJson } from '../../../utils/dataJson'
-import { BROAD_ETFS, CAPITAL_WAN, CASH_LOT, CBOND_COUNT, CBOND_LOT, DOMESTIC_CAPITAL, DOMESTIC_TIERS, PREMIUM_LINE, SP500_FUNDS, cautiousShare, domesticAmounts, limitText, parseCapital, OLD_PREMIUM, premiumDate, premiumState, spPremiums, wan, type PremiumReading } from '../ownerPlanDomestic'
+import { BROAD_ETFS, CAPITAL_WAN, CASH_LOT, CBOND_COUNT, CBOND_LOT, DOMESTIC_CAPITAL, DOMESTIC_TIERS, FALLBACK, PREMIUM_LINE, SP500_FUNDS, cautiousShare, domesticAmounts, fallbackOpen, limitText, parseCapital, OLD_PREMIUM, premiumDate, premiumState, spPremiums, wan, type PremiumReading } from '../ownerPlanDomestic'
 import { refillGap, type useRuleReadings } from './OwnerRulesCard'
 
 const pct = (n: number): string => `${(n * 100).toFixed(1).replace('-', '−')}%`
 const yuan = (n: number): string => `${Math.round(n).toLocaleString('zh-CN')} 元`
 const line = `${PREMIUM_LINE * 100}%`
-export function domesticPlain(premiums: PremiumReading[] | undefined, now = new Date()): string {
+const fallbackLine = `${FALLBACK.line * 100}%`
+export function domesticPlain(premiums: PremiumReading[] | undefined, now = new Date(), holdBought = false): string {
   if (!premiums) return '正在看标普 500 基金现在贵不贵。'
   const { pick, old } = premiumState(premiums, now)
   if (old) return OLD_PREMIUM
   if (!pick) return '没读到标普 500 基金的价格，买之前先在券商软件里看。'
+  if (pick.premium > PREMIUM_LINE && pick.premium <= FALLBACK.line && fallbackOpen(beijingDate(now), holdBought))
+    return `标普 500 基金贵 ${pct(pick.premium)}：这个月可以买长期那份的 ${FALLBACK.parts} 分之一。`
   return pick.premium <= PREMIUM_LINE ? `可以买标普 500 基金了，${pick.name} 只贵 ${pct(pick.premium)}。`
     : `先不买标普 500 基金：最便宜的也贵了 ${pct(pick.premium)}，等降到 ${line} 以内。`
 }
@@ -52,6 +55,8 @@ export function OwnerPlanDomestic({ readings, fetcher }: { readings: Pick<Return
   const month = next ? `${next.t.slice(0, 4)} 年 ${Number(next.t.slice(5, 7))} 月` : ''
   const { pick, old, reference } = premiumState(premiums ?? [], now)
   const cheap = !!pick && pick.premium <= PREMIUM_LINE
+  const fallback = fallbackOpen(beijingDate(now), bought.includes('hold'))
+  const partNow = fallback && !!pick && !cheap && pick.premium <= FALLBACK.line
   // 月底很可能降档时，按月那份先按较低的比例买
   const careful = next ? cautiousShare(readings.outlook, next.refill === 1) : null
   const lower = careful && next && careful.share < next.R2.eq ? careful.share : null
@@ -63,7 +68,7 @@ export function OwnerPlanDomestic({ readings, fetcher }: { readings: Pick<Return
   const whenToBuy: Record<Purchase, string> = {
     cash: '开始那天就买', lowvol: '开始那天就买',
     cbond: window ? `${monthDay(window.start)}到 ${monthDay(window.end)}收盘前买` : '等换仓日期',
-    hold: cheap ? '现在就可以买' : `等标普基金溢价降到 ${line} 以内`,
+    hold: cheap ? '现在就可以买' : partNow ? '这个月可以买 1 份' : `等标普基金溢价降到 ${line} 以内`,
     refill: cheap ? '现在就可以买' : `等标普基金溢价降到 ${line} 以内`,
   }
   const order: Purchase[] = cheap ? ['cash', 'lowvol', 'hold', 'refill', 'cbond'] : ['cash', 'lowvol', 'cbond', 'hold', 'refill']
@@ -87,13 +92,13 @@ export function OwnerPlanDomestic({ readings, fetcher }: { readings: Pick<Return
         <p>没有权限，这笔钱留在货币基金。</p>
         {bondsShort && <p>每只不够买 1 手。总共约 {wan(CBOND_LOT * CBOND_COUNT * 10)}以上才凑得齐 {CBOND_COUNT} 只。</p>}
       </> },
-    { id: 'hold', when: old ? OLD_PREMIUM : `标普基金溢价降到 ${line} 以内`, what: '标普 500 基金，一直持有的部分', amount: yuan(a.hold), note: <>从货币基金转出，买哪只看下面的表。{next && <p>美元兑人民币每跌 10%，买足 {wan(a.spTotal)}标普约少 {wan(a.spTotal * 0.1)}，不换档。</p>}</> },
+    { id: 'hold', when: old ? OLD_PREMIUM : `标普基金溢价降到 ${line} 以内。${monthDay(FALLBACK.from)}起也可以分月买，看下面的后备办法`, what: '标普 500 基金，一直持有的部分', amount: yuan(a.hold), note: <>从货币基金转出，买哪只看下面的表。{next && <p>美元兑人民币每跌 10%，买足 {wan(a.spTotal)}标普约少 {wan(a.spTotal * 0.1)}，不换档。</p>}</> },
     { id: 'refill', when: '和长期那份标普同一天', what: '标普 500 基金，按月调整的部分', amount: next ? yuan(refillNow) : gap ? '等新配置' : '等本月读数', note: next && lower !== null ? `先按较低的 ${Math.round(lower * 100)}% 买。月底比例可能从 ${Math.round(next.R2.eq * 100)}% 降到 ${Math.round(lower * 100)}%，${careful!.ready}看结果，没降再补 ${wan(a.refillStock - refillNow)}。`
       : next ? `${month}放 ${Math.round(next.R2.eq * 100)}% 买标普。买入时看当月比例。余下 ${wan(a.refillCash)}留在货币基金。` : gap ? `${gap}：股票 ${Math.round(readings.refill!.next!.R2.eq * 100)}%。不按它算金额。` : '按当月股票比例，见下表。' },
     { id: 'broad', when: '谁先出现买入信号，下一个交易日就买谁', what: `A 股四只 ETF：${BROAD_ETFS.map(e => `${e.name}（${e.code}）`).join('、')}`, amount: `每只 ${yuan(a.broadEach)}，共 ${yuan(a.broad)}`, note: <>信号看上面第④条。从货币基金转出；出现卖出信号就卖，钱转回去。{tooSmall.length > 0 && <p>{tooSmall.map(e => e.name).join('、')} 不够买 1 手，那份先留在货币基金。</p>}</> },
   ]
   return (
-    <PlainFold id="ip-owner-plan-domestic" title="只在境内买：每一笔买多少" plain={typed === null ? '先填本金，再看每笔金额。' : domesticPlain(premiums, now)} testId="ip-owner-plan-domestic">
+    <PlainFold id="ip-owner-plan-domestic" title="只在境内买：每一笔买多少" plain={typed === null ? '先填本金，再看每笔金额。' : domesticPlain(premiums, now, bought.includes('hold'))} testId="ip-owner-plan-domestic">
       <div className="ip-capital">
         <label htmlFor="ip-capital-input">一共打算投</label>
         <input id="ip-capital-input" type="text" inputMode="decimal" value={text} aria-invalid={!typed} aria-describedby="ip-capital-note" onChange={e => changeCapital(e.target.value)} />
@@ -131,8 +136,8 @@ export function OwnerPlanDomestic({ readings, fetcher }: { readings: Pick<Return
       <p data-testid="ip-domestic-premium">{premiums === undefined ? '正在读取标普基金溢价…'
         : old && reference ? OLD_PREMIUM + premiumDate(reference)
           : !pick ? '没读到价格，先等更新。'
-            : <>{pick.premium <= PREMIUM_LINE ? '可以买了。' : '先不买，继续等。'}{premiumDate(pick)}
-              {pick.name}（{pick.code}）比净值贵 {pct(pick.premium)}。{cheap && limitText(pick)}</>}</p>
+            : <>{cheap ? '可以买了。' : partNow ? `可以买长期那份的 ${FALLBACK.parts} 分之一，这个月买过就不再买。` : '先不买，继续等。'}{premiumDate(pick)}
+              {pick.name}（{pick.code}）比净值贵 {pct(pick.premium)}。{cheap ? limitText(pick) : partNow && limitText(pick, FALLBACK.line)}</>}</p>
       {!!premiums?.length && <TableWrap label="标普 500 基金溢价">
         <table className="ip-table ip-premium-table" data-testid="ip-domestic-premium-table">
           <thead><tr><th scope="col">基金</th><th scope="col" className="ip-num">溢价</th><th scope="col" className="ip-num">每年费用</th></tr></thead>
@@ -147,6 +152,13 @@ export function OwnerPlanDomestic({ readings, fetcher }: { readings: Pick<Return
       </TableWrap>}
       <p className="ip-muted">溢价就是比基金净值多付的钱。{pick && <>有 ETF 在 {line} 以内，先选 ETF。只有易方达 LOF（161125）在线内，就选它。金额大就分几天买。</>}</p>
       <p className="rules-limit">标普没买之前，八成资金在货币基金里，不算照方案持仓，上面的历史收益和回撤都不适用；标普这段时间涨了就会少赚。</p>
+      <h3 className="ip-h3">要等多久，等不到怎么办</h3>
+      <div data-testid="ip-domestic-fallback">
+        <p>2017 年以来，贵过 {line} 以后，不到两个星期就会有一天降回来。这次从 9 月下旬到 12 月 24 日，三个月一天都没有。更早的 2016 年，有一次等了将近 5 个月。所以说不准还要等多久。</p>
+        <p><b>后备办法：</b>到 2027 年 3 月底还没等到，就从 {monthDay(FALLBACK.from)}起，把「一直持有」的那份分成 {FALLBACK.parts} 份，每份约 {yuan(a.hold / FALLBACK.parts)}。每月最多买 1 份，最便宜的一只贵 {fallbackLine} 以内才买。超过 {fallbackLine}，那个月就不买，下个月也不多补。</p>
+        <p>「按月调整」的那份不用后备办法，继续等 {line}。</p>
+        <p className="ip-muted">为什么这样定：标普一年大约比货币基金多赚 5% 到 11%，等三个月就少赚 1% 到 3%，和多付的 2% 差不多。这是判断，历史证明不了。最坏的情况：这份钱全按贵 {fallbackLine} 买，以后溢价全没了，会少约 {wan(a.hold * (1 - 1 / (1 + FALLBACK.line)))}。基金公司要是重新放开申购，溢价会很快掉下来，那时就停用后备办法，照 {line} 买。</p>
+      </div>
       <h3 className="ip-h3">在哪里买，税差很多</h3>
       <ul className="ip-tax" data-testid="ip-domestic-tax">
         <li><b>在境内买基金：</b>卖出赚的钱，现在不收个人所得税。<a href="https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202818/content.html" target="_blank" rel="noreferrer">税务总局 ↗</a></li>

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { afterEach, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { loadBoards } from '../features/invest-desk/model'
 import { emptyLedger } from '../features/return-attribution/types'
 import { serializeBackup, STORAGE_KEY } from '../features/return-attribution/storage'
@@ -19,7 +19,9 @@ vi.mock('../features/invest-desk/model',async original=>({
 }))
 vi.mock('../features/invest-desk/posture',()=>({useDeskPosture:()=>({data:null})}))
 vi.mock('../features/combined-strategy/load',()=>({loadCombinedStrategyDataset:async()=>null}))
-afterEach(()=>{cleanup();localStorage.clear()})
+// 示例里的复查日是写死的，日子一久会多出到期的；把今天定住，免得哪天突然不过
+beforeEach(()=>{vi.useFakeTimers({toFake:['Date'],now:new Date('2026-12-26T02:00:00Z')})})
+afterEach(()=>{cleanup();localStorage.clear();vi.useRealTimers()})
 
 it('图上说清收盘只是一天，月底条件看剩余几天的平均', () => {
   const line = { close: 7349.2, threshold: 7767.5, remaining: 7 }

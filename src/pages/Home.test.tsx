@@ -13,6 +13,7 @@ import { resetPlanRepositoryForTests } from '../features/investment-plan/reposit
 import { createEmptyPlan, PLAN_KEYS } from '../features/investment-plan/types'
 
 afterEach(() => {
+  vi.useRealTimers()
   cleanup()
   localStorage.clear()
   resetPlanRepositoryForTests()
@@ -170,6 +171,8 @@ describe('Home', () => {
   })
 
   it('有计划：显示下次检查日与待办数，不显示个人金额', () => {
+    // 检查日是写死的，半年后会变成下一次，所以把今天定住
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-26T02:00:00Z') })
     const doc = createEmptyPlan('2026-11-14T00:00:00.000Z', 'home-plan')
     doc.wizard = { nextStep: 4, completed: true, skippedSteps: [1, 2, 3, 4] }
     doc.review = {

@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'sp500-fallback-2026-12-26',
+    date: '2026-12-26',
+    title: '标普基金一直不便宜怎么办：加了一条后备办法，明年 4 月起才用',
+    description: '方案里八成的钱在等标普 500 基金的溢价降到 3% 以内。2017 年以来，不到两个星期就能等到一次；这次从 9 月下旬算起，三个月一次都没有。先照原来的等到 3 月底。还没等到，4 月起把长期那份分成 6 份，每月最多买 1 份，贵 5% 以内才买。这是判断，历史证明不了，理由和最坏的情况都写在金额表里。',
+    href: '/invest/my-rules#ip-owner-plan-domestic-title',
+  },
+  {
     id: 'next-dates-2026-12-26',
     date: '2026-12-26',
     title: '首页多了一张「接下来几件事」：哪天买什么、哪天看结果，一眼看完',

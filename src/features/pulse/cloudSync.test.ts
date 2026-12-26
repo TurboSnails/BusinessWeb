@@ -18,8 +18,9 @@ function server(reviews: unknown[], putStatus = 200, etag = '"5"') {
   })
   return { impl: impl as unknown as typeof fetch, calls }
 }
-beforeEach(() => localStorage.clear())
-afterEach(() => localStorage.clear())
+// 删除记录只留 180 天，用例里的日期是写死的，所以把今天定住
+beforeEach(() => { localStorage.clear(); vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-26T02:00:00Z') }) })
+afterEach(() => { localStorage.clear(); vi.useRealTimers() })
 
 describe('复盘云同步：配置', () => {
   it('只接受 HTTPS 地址与至少 32 位 token', async () => {
