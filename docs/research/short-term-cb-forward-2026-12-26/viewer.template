@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>月末新券成交复核</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:960px;padding:4vw;color:#1c353d;background:#f5f4ef;font:15px/1.6 system-ui;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(22px,4vw,36px);margin:8px 0}small,p,footer{color:#4f6670}header{color:#986237;letter-spacing:2px}main{background:white;margin:18px 0;padding:clamp(10px,2vw,22px);border-radius:10px;border:1px solid #d7dedc}nav,section{display:flex;flex-wrap:wrap;gap:9px}section div{flex:1 1 115px}button,select{font:inherit;border:1px solid #cdd6d6;color:inherit;background:white;padding:5px 9px;border-radius:6px;cursor:pointer}button[aria-pressed=true]{background:#105853;color:white}b{display:block;font-size:20px}h2{font-size:17px}table{width:100%;border-collapse:collapse;text-align:right;font-size:clamp(12px,1.8vw,15px)}td,th{padding:6px 1px;border-bottom:1px solid #e1e7e6}tr :first-child{text-align:left}td button{padding:2px 4px;font-size:inherit}aside{padding:11px;margin:15px 0;background:#eff5f2;font-size:14px}footer{font-size:14px}#times{margin-bottom:16px}.good{color:#125b55}.bad{color:#aa4c23}
+</style>
+<header>转债研究　/　L-252</header><h1>开盘后五分钟，价差还在吗？</h1>
+<p>按入场月查看原始机会，买卖两端同时移动。新券每边扣费 0.15%，对照是三只同交易所老券的毛收益。</p>
+<nav id="months"></nav>
+<main><nav id="times"><button id="open">开盘</button><button id="five">晚五分钟</button></nav><section id="stats"></section>
+<h2 id="dates"></h2><table><thead><tr><th>查券</th><th>买入</th><th>卖出</th><th>新券净</th><th>老券毛</th></tr></thead><tbody></tbody></table>
+<aside id="detail"></aside>
+<small>超限未成计零，未到期不计收益。差值单位为百分点。点击代码查看两种成交时点。</small></main>
+<footer>全部为已见历史，12 月仅列入场资料。表内按全部机会等权，独立模拟账户每月最多分配十笔。老券可能重复使用。</footer>
+<script>
+const data=__DATA__,el=id=>document.getElementById(id),pct=v=>v===null?'待定':(v*100).toFixed(2)+'%',fmt=v=>v===null?'—':v.toFixed(3)
+let month='2026-07',mode='open',chosen
+for(let m of new Set(data.map(r=>r.month))){let b=document.createElement('button');b.textContent=Number(m.slice(-2))+' 月';b.id=m;b.onclick=()=>{month=m;chosen=null;render()};el('months').append(b)}
+function render(){
+for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.id===month||b.id===mode)
+const rows=data.filter(r=>r.month===month),avg=i=>rows.reduce((a,r)=>a+r[mode][i],0)/rows.length
+chosen=chosen||rows[0].code
+const current=rows.find(r=>r.code===chosen),pending=current[mode][2]===null
+el('dates').textContent=current.entry+' 至 '+current.exit+(pending?'（未到期）':'')
+el('stats').innerHTML=[['成交 / 机会',rows.filter(r=>r[mode][0]!==null).length+' / '+rows.length],['新券净均',pending?'待定':pct(avg(2))],['老券毛均',pending?'待定':pct(avg(3))],['差值',pending?'待定':((avg(2)-avg(3))*100).toFixed(3)]].map(([x,y])=>'<div><small>'+x+'</small><b>'+y+'</b></div>').join('')
+let body=document.querySelector('tbody');body.innerHTML=''
+for(let r of rows){let [a,b,c,d]=r[mode],tr=document.createElement('tr');tr.innerHTML='<td><button aria-pressed="'+(chosen===r.code)+'">'+r.code+'</button></td><td>'+(a===null?'未成':fmt(a))+'</td><td>'+fmt(b)+'</td><td class="'+(c>=0?'good':'bad')+'">'+pct(c)+'</td><td>'+pct(d)+'</td>';tr.querySelector('button').onclick=()=>{chosen=r.code;render()};body.append(tr)}
+el('detail').innerHTML=chosen+'　限价 '+fmt(current.cap)+'<br>新券开盘净收益 '+pct(current.open[2])+'，晚五分钟 '+pct(current.five[2])+'<br>对照券 '+current.controls.join('、')
+}
+for(let t of ['open','five'])el(t).onclick=()=>{mode=t;render()}
+render()
+</script></html>
