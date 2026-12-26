@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>月末转债 · 同时段比较</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.57 system-ui,sans-serif;margin:32px auto;padding:0 16px 48px;max-width:950px;font-variant-numeric:tabular-nums;background:#f3f5f7;color:#182838}
+small,p{color:#4d6074;font-size:14px}h1{margin:.4em 0;font-size:clamp(24px,4vw,34px);letter-spacing:-.02em}h2{margin:0 0 10px;font-size:19px}p{margin:8px 0}
+section{padding:18px;background:white;border-radius:12px;border:1px solid #d7dfe5;margin:14px 0}select{padding:7px;max-width:100%;font:inherit;background:white;border:1px solid #798f9c;border-radius:5px;color:inherit;margin:6px 4px 6px 0}
+svg{display:block;width:100%}#key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}#key span{border-top:3px solid;padding-top:3px}
+a,.up{color:#006859}.down{color:#a33b21}.scroll{overflow:auto;max-height:450px}table{border-collapse:collapse;white-space:nowrap;width:100%;font-size:14px}th,td{padding:7px 8px;border-bottom:1px solid #e3e9ec;text-align:right}th{font-weight:550;background:white;position:sticky;top:0}td:first-child,th:first-child{text-align:left}
+#cap{font-size:18px;margin:12px 0}summary{cursor:pointer;color:#006859}
+</style>
+<small>短线回测　/　L-262　·　2023.09 — 2026.11</small>
+<h1>月末新券的收益来自哪里？</h1>
+<p>百万元合账原本参与上市新券十日、不提前赎回五日。加入月末新券后，其他交易也可能被挤掉。对照采用相同买卖时段和分批比例。</p>
+<select id="period" aria-label="起点与分段长度"><option value="2023-09-18_60">2023-09 起 · 60 分钟</option><option value="2025-09-15_60">2025-09 起 · 60 分钟</option><option value="2025-09-15_15">2025-09 起 · 15 分钟</option><option value="2026-07-27_60">2026-07 起 · 60 分钟</option><option value="2026-07-27_5">2026-07 起 · 5 分钟</option></select>
+<select id="size" aria-label="单段成交量上限"><option value="100">参与率 1%</option><option value="1000">参与率 0.1%</option></select>
+<section><h2>加入月末新券后的累计差额</h2>
+<div id="key"><span style="color:#61728e">账户利润增量</span><span style="color:#ad591a">减同期 ETF</span><span style="color:#006859">减混合对照</span></div>
+<svg id="chart" role="img" aria-label="以入场月归集的累计利润差额，单位元"></svg><p>按入场月归集最终盈亏。即使不同月份有相同数值，也保留该月。曲线用于收益归因，不代表账户净值。</p>
+<div class="scroll"><table><thead><tr><th>比较口径</th><th>累计（元）</th><th>月均（元）</th><th>月均 95% 区间</th></tr></thead><tbody id="s"></tbody></table></div>
+<p>混合对照用三只相似老券替代月末新券，其余交易对照 511380。区间按三个月循环块重抽，短期档彼此重叠。</p></section>
+<section><h2>只看月末新券，按新老两边的容量缩量</h2>
+<div id="cap" aria-live="polite"></div><p>用事后成交量将每笔新券和三只老券等比例缩小，包含卖出时段和重复使用的老券。金额按原成交价折算，不能用来提前下单。</p>
+<div class="scroll"><table><thead><tr><th>入场月</th><th>新券利润</th><th>减老券</th><th>减 ETF</th></tr></thead><tbody id="m"></tbody></table></div>
+<details><summary>逐笔查看缩量原因与老券代码</summary><div class="scroll"><table><thead><tr><th>入场</th><th>新券</th><th>三只老券</th><th>保留比例</th><th>缩后投入</th><th>新券利润</th><th>减老券</th><th>需求最高的券、时段及占比</th></tr></thead><tbody id="d"></tbody></table></div></details></section>
+<p>单边费用 30 基点，对照零费。所有结果均为历史模拟，不能证明真实成交。<a href="RESULTS.md">报告</a>　<a href="monthly.csv">分月数据</a>　<a href="capacity.csv">逐单明细</a></p>
+<script>
+const data=__DATA__,el=x=>document.getElementById(x),money=n=>Math.round(n).toLocaleString('zh-CN'),pct=x=>(x*100).toFixed(2)+'%',cell=x=>'<td class="'+(x>=0?'up':'down')+'">'+money(x)+'</td>';
+function draw(){
+const z=data[el('period').value+'_'+el('size').value],r=z.monthly,n=r.length,c=z.common;
+const cols=['raw','eto','etf','mix','m_mix'],names=['账户利润增量','减开盘 ETF','减同期 ETF','减混合对照','其中，新券自身减老券'];
+const lines=cols.map((_,i)=>{let s=0;return [0,...r.map(row=>s+=row[i+1])]});
+el('s').innerHTML=cols.map((k,i)=>'<tr><td>'+names[i]+'</td>'+cell(lines[i][n])+cell(lines[i][n]/n)+'<td>'+z.uncertainty[k].map(money).join(' 至 ')+'</td></tr>').join('');
+const svg=el('chart'),w=Math.max(235,svg.clientWidth),a=[0,2,3].map(i=>lines[i]),hi=Math.ceil(Math.max(...a.flat(),1)/10000)*10000,lo=Math.floor(Math.min(...a.flat(),0)/10000)*10000,X=i=>60+i*(w-68)/n,Y=v=>18+175*(hi-v)/(hi-lo);
+svg.setAttribute('viewBox','0 0 '+w+' 232');
+svg.innerHTML=[...new Set([hi,0,lo])].map(v=>'<path stroke="#c5cdd6" d="M60 '+Y(v)+'H'+w+'"/><text x="0" y="'+(Y(v)+4)+'" font-size="12" fill="#536276">'+money(v)+'</text>').join('')+a.map((arr,i)=>'<path fill="none" stroke="'+['#61728e','#ad591a','#006859'][i]+'" stroke-width="2.1" d="M'+arr.map((v,j)=>X(j)+','+Y(v)).join('L')+'"/>').join('')+'<text x="60" y="218" font-size="12">'+r[0][0]+'</text><text x="'+(w-7)+'" y="218" font-size="12" text-anchor="end">'+r.at(-1)[0]+'</text>';
+el('cap').textContent=c.n+' 笔中 '+c.limited+' 笔缩量，保留投入 '+pct(c.cost/c.original)+'。新券利润 '+money(c.pnl)+' 元，比老券多 '+money(c.vs_old)+' 元。';
+el('m').innerHTML=[...z.limits].reverse().map(v=>'<tr><td>'+v[0]+'</td>'+v.slice(1).map(cell).join('')+'</tr>').join('');
+el('d').innerHTML=[...z.orders].reverse().map(v=>'<tr><td>'+v[0]+'</td><td>'+v[1]+'</td><td>'+v[2]+'</td><td>'+pct(v[3])+'</td>'+v.slice(4,7).map(cell).join('')+'<td>'+v.slice(7,10).join(' ')+'　'+pct(v[10])+'</td></tr>').join('');
+}
+el('period').onchange=el('size').onchange=draw;addEventListener('resize',draw);draw();
+</script></html>
