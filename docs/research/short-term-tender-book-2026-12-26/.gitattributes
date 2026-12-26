@@ -1,0 +1,3 @@
+# csv.DictWriter uses the standard CSV CRLF dialect. Preserve the registered bytes.
+attribution.csv text eol=crlf
+sensitivity.csv text eol=crlf
