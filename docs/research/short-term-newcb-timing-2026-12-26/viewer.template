@@ -1,0 +1,69 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新券两笔交易，重复了多少？ · L-223</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:22px clamp(14px,3vw,40px) 40px;max-width:1080px;background:#f6f7f5;color:#172a39;font:15px/1.6 system-ui;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(23px,4vw,34px);letter-spacing:-.04em;margin:6px 0}h2{font-size:19px;margin:0 0 9px}p{color:#495d67;margin:7px 0}
+.small{font-size:13px;color:#4a6469}section{padding:clamp(12px,2vw,20px);background:white;border:1px solid #dee4e4;margin-top:15px;border-radius:12px}
+nav{display:flex;gap:10px 18px;flex-wrap:wrap;margin-top:14px}label{font-size:13px;font-weight:550}select,button{background:white;color:inherit;border-radius:6px;border:1px solid #b1c1c7;padding:7px 9px;font:inherit;cursor:pointer}select{display:block;margin-top:3px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:right}td,th{padding:7px 4px;white-space:nowrap;border-bottom:1px solid #e4eaec}th{font-weight:500;color:#455d6c}td:first-child,th:first-child{text-align:left}tr.main{font-weight:650;background:#e7f5ef;color:#095943}
+.scroll{overflow-x:auto}svg{width:100%;display:block;margin-top:10px}#bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}button{font-size:13px;text-align:left}button b{float:right}button span{display:block;height:4px;background:#f2f5f5;margin-top:6px}button i{display:block;height:4px}button[aria-pressed=true]{outline:2px solid #134a66;background:#eef5fa}a{color:#235578}
+@media(max-width:520px){td,th{font-size:12px;padding:6px 3px}#bars{grid-template-columns:1fr 1fr}button{padding:6px;font-size:12px}nav{gap:10px}select{font-size:13px}}
+</style>
+<header><div class="small">L-223　/　可转债研究　·　2026-12-26</div><h1>新券两条规则，共用一百万元</h1>
+<p>十日组在上市第三日开盘买入。月末组买上市当月的新券，持有最后五个交易日。合账有持仓或当天待卖时跳过同券，不借钱，闲钱零息。</p></header>
+<nav>
+<label>起点<select id="period"><option value="all">2020 年 4 月</option><option value="recent">2024 年重启</option></select></label>
+<label>单边成本<select id="bp"><option value="15">0.15%</option><option value="30">0.30%</option><option value="50">0.50%</option></select></label>
+<label>同日同券优先<select id="joint"><option value="NM">十日组</option><option value="MN">月末组</option></select></label>
+<label>比较对象<select id="solo"><option value="N">只做十日</option><option value="M">只做月末</option></select></label>
+<label>增量口径<select id="basis"><option value="1">净利润</option><option value="2">减同期 511380</option></select></label>
+</nav>
+<section><h2>月末账户权益 · 万元</h2><div class="scroll"><table><thead><tr><th>账户</th><th>成交</th><th>年化</th><th>回撤</th><th>最差24月</th><th>均仓</th></tr></thead><tbody id="summary"></tbody></table></div>
+<svg role="img" aria-label="合账与选中单账的月末权益折线图" id="plot"></svg>
+<p class="small">绿线为合账，蓝线为选中单账。曲线含起始本金和各月最后一个样本日的权益。回撤按日收盘算。首尾年份不完整。</p></section>
+<section><h2 id="heading"></h2><p id="result"></p><p class="small">按入场月份归集每笔完整损益。选择月份查看委托变化。红色为负，绿色为正，条长表示增量绝对值。按 511380 调整只改变下方增量，账户权益不变。</p>
+<div id="bars"></div></section>
+<section><h2 id="detail"></h2><p class="small">金额为该笔净损益，单位元。这里只列新增、跳过或归属发生变化的委托，保留合账新增规则未成交的情况。ETF 参照未分摊到此表。</p>
+<div class="scroll"><table><thead><tr><th>入场</th><th>代码</th><th>规则</th><th>单账</th><th>合账</th></tr></thead><tbody id="orders"></tbody></table></div></section>
+<p>历史模拟 · 日线无法确认开盘成交深度 · <a href="RESULTS.md">完整口径和分时核查</a></p>
+<script>
+const data=__PAYLOAD__;
+const el=id=>document.getElementById(id),opt=id=>el(id).value;
+const pct=x=>(x*100).toFixed(2)+'%',num=x=>(x>0?'+':'')+x.toFixed(2);
+const names={N:'十日',M:'月末',NM:'合账',MN:'合账'},state={held:'已持有',handoff:'当日待卖',cash:'现金不足',same_open:'同券排后',no_fill:'未成交'};
+let month='',current={};
+function plot(a,b){
+ const w=Math.max(300,el('plot').clientWidth),h=210;
+ const lines=[a,b].map(x=>[100,...Object.values(x.months).map(v=>v[0]/1e4)]),all=lines.flat(),lo=10*Math.floor(Math.min(...all)/10),hi=10*Math.ceil(Math.max(...all)/10);
+ const svg=el('plot');svg.setAttribute('viewBox','0 0 '+w+' '+h);
+ const x=i=>38+(w-51)*i/(lines[0].length-1),y=v=>12+165*(hi-v)/(hi-lo);
+ let out='';
+ for(let i=0;i<5;i++){const v=lo+(hi-lo)*i/4;out+='<path stroke="#e0e8ec" d="M38 '+y(v)+'H'+(w-12)+'"/><text x="1" y="'+(y(v)+4)+'" font-size="11" fill="#516570">'+v+'</text>'}
+ const dates=Object.keys(a.months);
+ for(let i of [0,Math.floor(dates.length/2),dates.length-1])out+='<text x="'+(i===0?38:i===dates.length-1?w-12:x(i+1))+'" y="201" text-anchor="'+(i===0?'start':i===dates.length-1?'end':'middle')+'" font-size="12" fill="#526473">'+dates[i]+'</text>';
+ lines.forEach((l,k)=>out+='<polyline fill="none" stroke="'+(k?'#486eaf':'#008260')+'" stroke-width="2.5" points="'+l.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>');svg.innerHTML=out;
+}
+function details(m){
+ month=m;el('detail').textContent=m+' 委托变化';
+ for(const b of el('bars').children)b.setAttribute('aria-pressed',b.dataset.month===m);
+ const rows=x=>new Map(x.rows.filter(r=>r[0].startsWith(m)).map(r=>[r.slice(0,3).join('|'),r]));
+ const a=rows(current.a),b=rows(current.b),str=r=>!r?'—':r[3]==='fill'?num(r[4]):state[r[3]];
+ let out='';for(const k of [...new Set([...a.keys(),...b.keys()])].sort()){
+ const r=a.get(k),s=b.get(k),t=r||s;if(str(r)===str(s))continue;
+ out+='<tr><td>'+t[0].slice(5)+'</td><td>'+t[1]+'</td><td>'+names[t[2]]+'</td><td>'+str(s)+'</td><td>'+str(r)+'</td></tr>'}
+ el('orders').innerHTML=out||'<tr><td colspan="5">本月没有变化</td></tr>';
+}
+function update(){
+ const base=opt('period')+'_'+opt('bp')+'_',a=data[base+opt('joint')],b=data[base+opt('solo')],j=+opt('basis');current={a,b};
+ el('summary').innerHTML=[opt('joint'),'N','M'].map(k=>'<tr class="'+(k.length>1?'main':'')+'"><td>'+names[k]+'</td>'+data[base+k].stats.map((v,i)=>'<td>'+(i?pct(v):v)+'</td>').join('')+'</tr>').join('');
+ plot(a,b);const v=Object.keys(a.months).map(m=>[m,a.months[m][j]-b.months[m][j]]),top=[...v].sort((u,v)=>v[1]-u[1]),max=Math.max(...v.map(t=>Math.abs(t[1]))),sum=l=>l.reduce((s,r)=>s+r[1],0)/1e4;
+ el('heading').textContent='合账比只做'+names[opt('solo')]+'多赚多少？';
+ el('result').textContent='累计 '+num(sum(v))+' 万元，去掉增量最大五个月后 '+num(sum(top.slice(5)))+' 万元。';
+ el('bars').replaceChildren();for(const [m,val] of v){
+ const b=document.createElement('button'),c=val<0?'#aa4636':val>0?'#057956':'#667984';b.dataset.month=m;
+ b.innerHTML=m+'<b style="color:'+c+'">'+num(val/1e4)+' 万</b><span><i style="background:'+c+';width:'+100*Math.abs(val)/max+'%"></i></span>';
+ b.onclick=()=>{details(m);el('detail').scrollIntoView({block:'center'})};el('bars').append(b)}
+ details(month in a.months?month:top[0][0]);
+}
+document.querySelectorAll('select').forEach(s=>s.onchange=update);window.onresize=()=>plot(current.a,current.b);update();
+</script></html>
