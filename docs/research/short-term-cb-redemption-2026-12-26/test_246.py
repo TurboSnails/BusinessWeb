@@ -116,3 +116,13 @@ def test_ledger():
         q = stats["tests"][key]
         for k in "XY":
             assert (g.net - g[k + "gross"]).mean() == pytest.approx(q[k]["mean"])
+
+
+def test_published():
+    from report246 import render
+
+    assert render() == (HERE / "RESULTS.md").read_text()
+    a = json.loads((HERE / "audit.json").read_text())
+    x = json.loads((HERE / "results.json").read_text())
+    assert a["pnl5"] + a["others"] == pytest.approx(x["accounts"]["V"]["nav"] - 1e6)
+    assert a["paired"] == a["same"] + a["partial"] + a["separate"]

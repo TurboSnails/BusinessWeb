@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>强赎之后的正股走势</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#183444;font:16px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:870px;padding:clamp(15px,4vw,44px);margin:auto}section{background:white;border:1px solid #d3dddf;border-radius:12px;padding:clamp(12px,3vw,24px);margin:22px 0}header{border-top:4px solid #19526b;padding-top:18px}h1{font:700 clamp(28px,5vw,40px)/1.4 serif;margin:6px 0}p{margin:10px 0}small,label{font-size:14px;color:#34586a}label{display:inline-block;margin:4px 12px 12px 0;max-width:100%}select{font:inherit;display:block;max-width:100%;padding:8px;color:#163948;border-radius:5px;background:white;border:1px solid #99b4bd}a{color:#125977}#stats{padding:10px 12px;background:#edf5f6;border-left:3px solid #1f6d7b}svg{display:block;width:100%}#source{display:block;margin-top:14px}#legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}#legend b{border-bottom:3px solid currentColor}
+</style>
+<main><header><small>沪深股市　·　2010 至 2023 年 8 月　·　五日持有</small><h1>转债强赎后，正股会反弹吗？</h1>
+<p>对比强赎公司的普通股和两组相似股票。切换事件可核对公告原文、入场日期和模拟收益。</p></header>
+<section><label>交易条件<select id="rule"><option value="A">截止后全部</option><option value="W">截止后近五日偏弱</option><option value="V">偏弱且成交额不低于基准</option><option value="R">结果公告后</option></select></label><label>可比样本<select id="pick"></select></label>
+<div id="stats"></div><div id="legend"><b style="color:#17657a">强赎正股</b><b style="color:#bc5d22">全市场相似股</b><b style="color:#7360ad">同行相似股</b></div>
+<svg viewBox="0 0 650 300" id="plot" role="img" aria-label="相对收盘走势"></svg>
+<small>买入前一日收盘设为 100。横轴为交易日，+1 开盘买，+6 开盘尝试卖。图中展示复权收盘价，交易收益按开盘和成交费用另算。平均线按信号日等权。</small>
+<p id="note"></p><a id="source" target="_blank" rel="noopener"></a><a id="amend" href="https://static.cninfo.com.cn/finalpage/2020-02-04/1207289534.PDF" target="_blank" rel="noopener">查看日期调整公告</a>
+</section><a href="RESULTS.md">查看完整报告与限制</a></main>
+<script>
+const d=__DATA__,get=id=>document.getElementById(id),pct=v=>(100*v).toFixed(3)+'%'
+function load(){
+ const sel=get('pick');sel.replaceChildren(new Option('全部可比事件',''))
+ d.items[get('rule').value].rows.forEach((a,i)=>sel.add(new Option(a.entry+'　'+a.code,i)))
+ draw()
+}
+function draw(){
+ const k=get('rule').value,g=d.items[k],r=g.rows[get('pick').value],t=d.tests[k],a=r?r.curve:g.mean
+ const lo=Math.min(...a.flat())-0.25,hi=Math.max(...a.flat())+0.25,x=i=>80+49*i,y=p=>20+225*(hi-p)/(hi-lo)
+ get('stats').textContent=r?'正股净收益 '+pct(r.net)+'，全市场相似股毛收益 '+pct(r.X)+'，同行相似股毛收益 '+pct(r.Y)+(r.status===1?'。原订单未成交':''):t.n+' 笔，净均 '+pct(t.net)+'。相对全市场和同行的差值为 '+pct(t.X.mean)+' 和 '+pct(t.Y.mean)
+ let s='<rect x="349" width="292" y="15" height="236" fill="#f4f7f7"/>'
+ for(const val of [hi,100,lo])s+='<path stroke="#cad9dc" d="M70 '+y(val)+'h570"/><text x="65" y="'+(y(val)+5)+'" text-anchor="end" font-size="17">'+val.toFixed(1)+'</text>'
+ a.forEach((v,i)=>s+='<text x="'+x(i)+'" y="278" font-size="18" text-anchor="middle">'+(i>5?'+':'')+(i-5)+'</text>')
+ ;['#17657a','#bc5d22','#7360ad'].forEach((color,j)=>{
+ s+='<polyline fill="none" stroke="'+color+'" stroke-width="3" points="'+a.map((v,i)=>x(i)+','+y(v[j])).join(' ')+'"/>'
+ a.forEach((v,i)=>s+='<circle cx="'+x(i)+'" cy="'+y(v[j])+'" r="3.4" fill="'+color+'"><title>'+v[j].toFixed(2)+'</title></circle>')
+ })
+ get('plot').innerHTML=s
+ get('note').textContent=r?'可用日 '+r.date+(r.deadline?'，转股截止代理日 '+r.deadline:'')+'，计划买入 '+r.entry+'。':'点击可比样本查看单笔公告。未成交计零，原文可用时间和实际竞价成交存在不确定性。'
+ get('source').textContent=r?r.title:''
+ if(r)get('source').href='https://static.cninfo.com.cn/'+r.link;else get('source').removeAttribute('href')
+ get('amend').hidden=!(r&&r.update)
+}
+get('pick').onchange=draw;get('rule').onchange=load;load()
+</script></html>
