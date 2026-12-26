@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L-234 · 分批增持的下一笔</title>
+<style>
+*{box-sizing:border-box}body{max-width:1020px;margin:auto;padding:24px 14px;background:#f4f6f2;color:#163440;font:16px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}p,small{color:#49606a}h1{font-size:clamp(25px,4vw,38px);margin:5px 0}section{background:white;border:1px solid #dce4e4;border-radius:14px;padding:18px;margin:16px 0}label{display:block}select,input{font:inherit;max-width:100%;accent-color:#056e60}select{border-radius:6px;background:white;padding:7px;border:1px solid #849ca1;color:#153e43}input{width:100%;margin:8px 0}.summary{display:flex;gap:13px;flex-wrap:wrap;justify-content:space-between}strong{font-size:21px;display:block}h2{font-size:19px;margin:8px 0}a{color:#07645d}.bar{display:grid;align-items:center;grid-template-columns:7em minmax(45px,1fr) 6em;margin:10px 0}.bar b{text-align:right}.track{height:19px;background:linear-gradient(90deg,#fff0e7 49.7%,#627880 49.7%,#627880 50.3%,#e9f5ef 50.3%)}i{display:block;height:100%;background:#007964}i.loss{background:#c4562b}.scroll{overflow:auto;max-height:490px;margin-top:14px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:7px 9px;border-bottom:1px solid #dfe6e5;min-width:6em}td:nth-child(1){white-space:nowrap}td{white-space:nowrap}th{position:sticky;top:0;background:#ebf4f2}tr.removed{background:#fff1e5}output{font-weight:bold;color:#98431d}@media(max-width:550px){section{padding:12px}.bar{font-size:13px;grid-template-columns:6em minmax(46px,1fr) 5em}strong{font-size:18px}select{display:block;margin-top:5px}}
+</style>
+<small>短线研究　/　L-234　/　沪深两市 2015 年至 2023 年 8 月</small>
+<h1>看到分批买入，还会有下一笔吗？</h1>
+<section><h2>披露后十个交易日内，同股同名再次买入的比例</h2>
+<label>统计口径　<select id="kind"><option value="event">每次披露机会等权</option><option value="equal_pair">每组人和股票等权</option><option value="first">每组人和股票仅首次</option><option value="equal_company">每家公司等权</option></select></label>
+<div id="chance" aria-live="polite"></div>
+<small>以最近 20 个交易日已披露的买入天数分组。按组分别统计，频繁买入者可出现多次。后两行只看有完整成交量记录的分批买入。各行参与者可能不同。后续变动仅作核查，交易决策不用未来信息。</small></section>
+<h2>公开后跟进，持有十个交易日</h2>
+<p>公告与填报日期取较晚者，下一交易日开盘买入。比较净收益和同日同类股毛收益。按日内等权再跨日等权。</p>
+<label>买入条件　<select id="rule"><option value="V">分批买入 ＋ 十日阴缩阳放</option><option value="A">全部分批买入</option><option value="S">前笔披露后再买</option><option value="H">末次买价更高</option><option value="L">末次买价持平或更低</option><option value="B">收盘低于买入均价</option></select></label>
+<label>重复信号　<select id="mode"><option value="all">全部机会</option><option value="first">同股间隔至少 20 个交易日</option></select></label>
+<label>成交假设　<select id="scenario"><option value="main">原规则</option><option value="late">延后一天</option><option value="double">目标滑点翻倍</option></select></label>
+<section><div class="summary" id="summary"></div>
+<h2>去掉净收益最高的 <output id="count">0</output> 个入场日</h2>
+<label><input type="range" min="0" max="10" value="0" step="1" id="cut" aria-label="移除收益最高的入场日数量"></label>
+<div id="bars" aria-live="polite"></div>
+<small>三组相对收益单位为百分点。去掉的是同一批日期，报告另列各对照单独剔除最高差值的结果。账户从 100 万元起，每单最多 2%，固定显示原规则全期表现。</small></section>
+<section><h2>可比机会明细</h2>
+<p>按同日净均降序，浅橙表示移除。日期沿用原规则，延后时收益按晚一个交易日计算。阴缩阳放要求近十天阴阳各至少三根，各至少三分之二符合对应量变，阳线均量至少是阴线的 1.3 倍。</p>
+<div class="scroll"><table><thead><tr><th>原入场日</th><th>股票</th><th>十日净收益</th><th>可见日期</th><th>买入天数</th><th>最近买入日</th><th>阴缩阳放</th></tr></thead><tbody id="entries"></tbody></table></div></section>
+<p>同名不能完全核实身份，巨潮历史库缺退市股，日线无法验证真实竞价成交。六项均未通过。<a href="RESULTS.md">完整报告</a></p>
+<script>
+const data=/*ROWS*/,results=/*STATS*/,audit=/*AUDIT*/,el=k=>document.getElementById(k),fmt=x=>(x>0?'+':'')+(100*x).toFixed(3);
+function chance(){
+ const k=el('kind').value;
+ el('chance').innerHTML=[['all','single','仅一天'],['all','repeat','分批买入'],['p2','repeat','分批＋形态'],['other','repeat','分批无形态']].map(([a,b,n],i)=>{
+ const x=k==='event'?results.followup[a][b].rate:audit.followup[a][b][k];
+ return '<div class="bar"><span>'+n+'</span><div style="height:19px;background:#edf3f6"><i style="width:'+100*x+'%;background:'+(i<2?'#086c61':'#406b98')+'"></i></div><b>'+(x*100).toFixed(2)+'%</b></div>'
+ }).join('')
+}
+el('kind').onchange=chance;chance();
+let daily=[],lines=[],fields=[];
+function loadRule(){
+ const k=el('rule').value,s=results.tests[k],groups=new Map(),mode=el('mode').value,last=new Map(),scenario=el('scenario').value;
+ fields=[{main:'net',late:'late_net',double:'stress'}[scenario],...['style','industry','tape'].map(x=>scenario==='main'?x:x+'_'+scenario)];
+ const rows=data.filter(x=>x[k]).sort((a,b)=>a.t-b.t).filter(r=>{
+ if(mode==='first'&&r.t-(last.get(r.code)??-100)<20)return false;
+ last.set(r.code,r.t);return fields.every(f=>r[f]!==null)});
+ for(const r of rows){if(!groups.has(r.buy))groups.set(r.buy,[]);groups.get(r.buy).push(r)}
+ daily=Array.from(groups,([day,g])=>({day,g,v:fields.map(key=>g.reduce((n,r)=>n+r[key],0)/g.length)})).sort((a,b)=>b.v[0]-a.v[0]);
+ el('summary').innerHTML=[['筛后机会 / 日期',rows.length+' / '+daily.length],['原十日净均',fmt(s.net)+'%'],['原账户利润',Math.round(s.account.net_profit).toLocaleString('zh-CN')+' 元'],['最大收盘回撤',fmt(s.account.maxdd)+'%']].map(([t,v])=>'<div><small>'+t+'</small><strong>'+v+'</strong></div>').join('');
+ el('entries').replaceChildren();lines=[];
+ daily.forEach(({day,g},i)=>{for(const r of g){
+ const tr=el('entries').insertRow();lines.push([tr,i]);
+ for(const val of [day,r.code,fmt(r[fields[0]])+'%',r.date,r.buy_days,r.last_trade,r.V?'是':'否'])tr.insertCell().textContent=val
+ }});
+ el('scenario').onchange=loadRule;
+ el('cut').value=0;draw();
+}
+function draw(){
+ const k=+el('cut').value,keep=daily.slice(k),v=fields.map((_,j)=>keep.reduce((s,g)=>s+g.v[j],0)/keep.length),span=Math.max(.025,...v.map(Math.abs));
+ el('count').value=k;
+ el('bars').innerHTML=v.map((x,i)=>{const w=Math.abs(x)*50/span;return '<div class="bar"><span>'+['十日净均','相对风格','相对行业','相对价量'][i]+'</span><div class="track"><i class="'+(x<0?'loss':'')+'" style="width:'+w+'%;margin-left:'+(x<0?50-w:50)+'%"></i></div><b>'+fmt(x)+(i?'':'%')+'</b></div>'}).join('');
+ for(const [tr,i] of lines)tr.classList.toggle('removed',i<k);
+}
+el('mode').onchange=loadRule;el('rule').onchange=loadRule;el('cut').oninput=draw;loadRule()
+</script></html>

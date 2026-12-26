@@ -1,0 +1,91 @@
+{
+  "observations": 18073,
+  "max_error": {
+    "net": 9.974659986866641e-17,
+    "late_net": 9.974659986866641e-17
+  },
+  "within": {
+    "person": {
+      "pairs": 257,
+      "p2_events": 376,
+      "with": 0.44241245136186774,
+      "without": 0.49272617884402087,
+      "difference": -0.050313727482153146,
+      "p2_weighted_difference": -0.01125104196858361
+    },
+    "prior": {
+      "pairs": 4,
+      "p2_events": 492,
+      "with": 0.4376003325306731,
+      "without": 0.46669570921202996,
+      "difference": -0.029095376681356866,
+      "p2_weighted_difference": -0.008527078861360322
+    },
+    "prior_year": {
+      "pairs": 36,
+      "p2_events": 492,
+      "with": 0.46500781946227526,
+      "without": 0.4643741558246628,
+      "difference": 0.0006336636376125712,
+      "p2_weighted_difference": -0.02313234134247391
+    },
+    "firm": {
+      "pairs": 231,
+      "p2_events": 458,
+      "with": 0.38565601065601063,
+      "without": 0.4268171946458193,
+      "difference": -0.04116118398980866,
+      "p2_weighted_difference": -0.012192005484936874
+    }
+  },
+  "followup": {
+    "all": {
+      "single": {
+        "pairs": 7460,
+        "equal_pair": 0.17364087654972374,
+        "first": 0.1769436997319035,
+        "companies": 2042,
+        "equal_company": 0.18024684486360876
+      },
+      "repeat": {
+        "pairs": 2667,
+        "equal_pair": 0.2051262142331047,
+        "first": 0.31158605174353204,
+        "companies": 1149,
+        "equal_company": 0.2612611388750136
+      }
+    },
+    "p2": {
+      "single": {
+        "pairs": 641,
+        "equal_pair": 0.19422776911076442,
+        "first": 0.19500780031201248,
+        "companies": 348,
+        "equal_company": 0.21131781692126522
+      },
+      "repeat": {
+        "pairs": 350,
+        "equal_pair": 0.342952380952381,
+        "first": 0.38857142857142857,
+        "companies": 254,
+        "equal_company": 0.3628735110034323
+      }
+    },
+    "other": {
+      "single": {
+        "pairs": 6456,
+        "equal_pair": 0.17964962976580076,
+        "first": 0.18339529120198264,
+        "companies": 1911,
+        "equal_company": 0.18455887322173287
+      },
+      "repeat": {
+        "pairs": 2450,
+        "equal_pair": 0.2150532541049305,
+        "first": 0.3183673469387755,
+        "companies": 1086,
+        "equal_company": 0.26931280964926335
+      }
+    }
+  }
+}
