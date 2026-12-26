@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>预受要约最后七个交易日 · L-237</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f3ef;color:#153143;font:16px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:900px;padding:32px 5%;margin:auto}h1,h2,p{margin:6px 0 14px}h1{font-size:clamp(27px,5vw,42px);letter-spacing:-.04em}h2{font-size:20px}
+small,label,.note{color:#4c626c;font-size:14px}a{color:#06696a}nav{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}select,button{font:inherit;color:inherit;background:white;border:1px solid #afbec1;border-radius:6px;padding:7px}select{display:block;max-width:100%}section{padding:22px;background:white;border:1px solid #d3dcdd;border-radius:10px}
+#plot{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:10px 0 14px}button{padding:4px 0;font-size:13px;cursor:pointer;border:1px solid transparent}button:hover,button[aria-pressed=true]{border-color:#2a6566;background:#edf5f4}button i{height:164px;position:relative;display:block;margin:0 0 6px}i em{position:absolute;bottom:0;background:#65a6a5;left:10%;right:10%;border-radius:3px 3px 0 0}button:first-child em{background:#105654}button:last-child em{background:#cb7738}i span{position:absolute;left:0;right:0;border-top:1px dashed #102f46}#detail{padding:12px 14px;border-left:4px solid #157977;background:#f1f6f6}
+.metrics{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.metrics div{flex:1 1 140px}.metrics b{display:block;font-size:24px}
+#flag{color:#99421b;font-weight:600}#story{border-top:1px solid #dce6e7;padding-top:15px;margin-top:16px}#foot{margin-top:18px}
+@media(max-width:540px){main{padding:16px 12px}section{padding:12px}#plot{gap:0}button{font-size:11px}.metrics div{flex-basis:120px}.metrics b{font-size:20px}}
+</style>
+<main>
+<small>沪市部分要约　/　2017—2022　/　L-237</small>
+<h1>最后几天，还有多少人会申报？</h1>
+<p>13 次可以买入的机会中，决策时看到的累计申报都没有超额。到期时，10 次只能按比例卖出。下面可以逐日查看申报变化。</p>
+<nav><label>样本<select id="scope"><option value="eligible">可买入的 13 笔</option><option value="selected">预测后选入的 6 笔</option><option value="all">全部 29 份</option></select></label><label>股票代码与到期交易日<select id="case"></select></label></nav>
+<section>
+<h2>累计预受股数 ÷ 收购上限</h2>
+<div class="note">虚线为 100%。深绿为决策时已知，浅绿为之后的数据，橙色为结果公告确认。点柱查看股数。</div>
+<div id="plot"></div>
+<p id="detail" aria-live="polite"></p><p id="flag"></p>
+<div class="metrics"><div><small>只看早期申报</small><b id="early"></b></div><div><small>预测获收购比例</small><b id="pred"></b></div><div><small>最终获收购比例</small><b id="final"></b></div></div>
+<div id="story"></div><div id="links"></div>
+</section>
+<p id="foot" class="note">用决策日前一个交易日的数据，结合此前已结束要约最后六日的净新增量中位数预测。只有预计价差能覆盖余股跌 10% 的交易才入选。收购上限按决策时条款固定。图中比例不计个人尾股取整，模拟收益计入取整和费用。小样本未通过检验。</p>
+</main>
+<script>
+const data=__DATA__,el=id=>document.getElementById(id),pct=x=>(x*100).toFixed(2)+'%',num=x=>x.toLocaleString('zh-CN');
+function draw(){
+ const x=data.find(v=>v.id===el('case').value),final=x.days[6][1],values=x.days.map(([d,v],i)=>i===6?x.count:v);
+ const max=Math.max(x.cap,...values)*1.05;
+ el('plot').innerHTML=x.days.map(([d,v],i)=>'<button aria-label="'+d+'"><i><em style="height:'+values[i]*100/max+'%"></em><span style="bottom:'+x.cap*100/max+'%"></span></i>'+d.slice(5)+'<br>'+Math.round(100*values[i]/x.cap)+'%</button>').join('');
+ const bs=Array.from(el('plot').children);
+ bs.forEach((b,i)=>b.onclick=()=>{bs.forEach(t=>t.setAttribute("aria-pressed",String(t===b)));el("detail").textContent=x.days[i][0]+'　'+(i===0?'决策时已知':i===6?'到期确认':'事后可见')+'。累计 '+num(values[i])+' 股，上限 '+num(x.cap)+' 股。若总量到此为止，可获收购 '+pct(Math.min(1,x.cap/values[i]))+'。'});
+ bs[0].click();
+ el('flag').textContent=final===x.count?'':'交易所末行是 '+num(final)+' 股，结果公告分母为 '+num(x.count)+' 股，橙柱使用公告值。';
+ el('early').textContent=pct(Math.min(1,x.cap/values[0]));el('pred').textContent=x.pred===null?'历史不足':pct(x.pred);el('final').textContent=pct(Math.min(1,x.cap/x.count));
+ el('story').textContent=x.date+' 决策，报价 '+x.offer+' 元，'+(x.close?'收盘 '+x.close+' 元。':'收盘价缺失。')+(x.net===undefined?'未进入原交易池。':(x.take?'入选。':'未入选，策略持币。')+'若参与申报，按原退出日 '+x.exit+' 模拟净收益 '+pct(x.net)+'。公告显示截至 '+x.done+' 已过户，保守按 '+x.shift+' 结算为 '+pct(x.later)+'。');
+ el('links').innerHTML=[['url','上交所明细'],['result','结果公告'],['proof','过户证据']].filter(([k])=>x[k]).map(([k,t])=>'<a href="'+x[k]+'" target="_blank" rel="noopener">'+t+'</a>').join('　');
+}
+function options(){
+ const scope=el('scope').value,prev=el('case').value||'1205139839';
+ const rows=data.filter(x=>scope==='all'||(scope==='selected'?x.take:x.net!==undefined));
+ el('case').innerHTML=rows.map(x=>'<option value="'+x.id+'">'+x.code+'　'+x.end+'</option>').join('');
+ if(rows.some(x=>x.id===prev))el('case').value=prev;
+ draw();
+}
+el('scope').onchange=options;el('case').onchange=draw;options();
+</script></html>
