@@ -1,0 +1,22 @@
+{
+  "DayilyJzj": {
+    "url": "https://www.sge.com.cn/graph/DayilyJzj",
+    "method": "POST instid=Au99.99",
+    "sha256": "20a379da263b8577cfce57fe652fda794af19982ef86ea7cd8a86fc37f215c21"
+  },
+  "Dailyhq": {
+    "url": "https://www.sge.com.cn/graph/Dailyhq",
+    "method": "POST instid=Au99.99",
+    "sha256": "35d8e1c67119eda2188cfb88d0b8715949998f2f43ed73b0e646d39563d0154e"
+  },
+  "518880": {
+    "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh518880&scale=60&ma=no&datalen=5000",
+    "method": "GET",
+    "sha256": "a964b155249d5945ed97a14e1ff4c9c58420131d9aae04260359728cdb757bb7"
+  },
+  "518800": {
+    "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh518800&scale=60&ma=no&datalen=5000",
+    "method": "GET",
+    "sha256": "1513708afd180875922aba5e3989bab796275546772474b998446b7cd028f61a"
+  }
+}
