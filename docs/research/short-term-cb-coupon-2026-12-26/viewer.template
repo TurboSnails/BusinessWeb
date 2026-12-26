@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>付息交易的盈亏平衡点</title>
+<style>
+body{background:#f8f7f1;color:#182d35;font:16px/1.65 system-ui,sans-serif;max-width:860px;margin:4vw auto;padding:0 16px}
+h1{font:600 clamp(24px,4vw,40px)/1.35 serif;margin:.4em 0}
+small{color:#326455}button{font:inherit;cursor:pointer;background:white;border:1px solid #859e9a;border-radius:7px;padding:.35em .75em;margin:4px 4px 4px 0}
+button[aria-pressed=true]{background:#114e47;color:white}
+section{background:white;padding:clamp(12px,3vw,25px);border-radius:10px;margin:16px 0}
+label{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+input{width:min(100%,360px);accent-color:#146652}b{font-variant-numeric:tabular-nums}
+.line{display:grid;grid-template-columns:6.5em 1fr 5.2em;align-items:center;line-height:2.3;font-size:clamp(13px,2vw,16px)}
+.line b{text-align:right}.axis{position:relative;height:20px;border-left:1px solid #ddd;border-right:1px solid #ddd;background:linear-gradient(90deg,transparent 49.75%,#bcc2c0 49.75% 50.25%,transparent 50.25%)}
+i{position:absolute;top:3px;height:14px}
+#balance{display:flex;gap:1em;justify-content:space-between;flex-wrap:wrap;border-top:1px solid #e5e4df;margin-top:12px;padding-top:14px}
+#balance b{display:block;font-size:1.25em}
+</style>
+<small>沪深转债 · 2018 – 2026 · L-254</small>
+<h1>领到票息后，交易成本还能有多高？</h1>
+<p>同一批交易按入场日等权。拖动单边成本，观察收益怎样从价格涨跌变成税费后损益。1 基点为 0.01%。</p>
+<button value="C">登记日</button><button value="H">登记日 · 高息</button><button value="P">除息后</button><button value="R">除息后 · 高息</button>
+<section><label>单边总成本 <input type="range" min="0" max="30" step="0.5" value="15"><b id="fee"></b></label>
+<div id="caption"></div><div id="bars"></div><div id="balance" aria-live="polite"></div></section>
+<p>登记日开盘买，下一交易日开盘卖，利息按个人代扣 20% 计算。除息日开盘买的组合持有五个交易日，拿不到本次利息。高息指该年每百元票息至少一元。</p>
+<p>成本包含交易费及滑点假设。这里只改费用算式，保留原成交和未成记录，未重排资金。基准为同所五只相似转债的毛收益。部分模拟委托超过实际交易量，未验证真实开盘成交。</p>
+<script>
+const data=__DATA__,el=s=>document.querySelector(s),pct=x=>(x>0?'+':'')+(x*100).toFixed(3)+'%';
+let rule="C";
+function show(){
+ const r=data[rule],bp=+el("input").value,c=bp/10000,net=(r.after_tax-c*r.coef)/(1+c);
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',rule===b.value));
+ el("#fee").textContent=bp+" 基点";el("#caption").textContent=r.n+" 次机会，分布在 "+r.days+" 个入场日";
+ el("#bars").innerHTML=[["仅价格",r.price_only],["含税前票息",r.gross],["扣利息税后",r.after_tax],["再扣成本",net],["同期对照",r.B.ctrl]].map(([s,v])=>{
+ const w=Math.min(50,Math.abs(v)*7000);return '<div class="line">'+s+'<div class="axis"><i style="width:'+w+'%;left:'+(v<0?50-w:50)+'%;background:'+(v<0?'#ac512d':'#187467')+'"></i></div><b>'+pct(v)+'</b></div>';
+ }).join('');
+ el("#balance").innerHTML=[["净收益",pct(net)],["盈亏平衡单边成本",(10000*r.breakeven).toFixed(2)+" 基点"],["追平对照的单边成本",r.peer_fee<0?"零费用仍落后":(10000*r.peer_fee).toFixed(2)+" 基点"]].map(([s,v])=>'<div>'+s+'<b>'+v+'</b></div>').join('');
+}
+el("input").oninput=show;document.querySelectorAll("button").forEach(b=>b.onclick=()=>{rule=b.value;show()});show();
+</script></html>
