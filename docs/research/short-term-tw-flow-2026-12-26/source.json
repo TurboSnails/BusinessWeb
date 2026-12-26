@@ -1,0 +1,3290 @@
+{
+ "005020260101": {
+  "sha256": "986d7910cc2b0eb42c318f5a87a6d9bd295d9ced27f91ef9800048205c76eb02",
+  "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260101&stockNo=0050"
+ },
+ "005020260201": {
+  "sha256": "f0fac3e6688e913d64e2cc497191f70f86fc5a6160abfbbedc048b27d8af1434",
+  "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260201&stockNo=0050"
+ },
+ "005020260301": {
+  "sha256": "01a49250fddbdf8eea03174b885d45764df10618f71bf55731c0cf569a5a2183",
+  "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260301&stockNo=0050"
+ },
+ "005020260401": {
+  "sha256": "5b1173a71f0f85ea126aa84edaa6e74f7f5962ee810bb3e9096acf558a948d45",
+  "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260401&stockNo=0050"
+ },
+ "005020260501": {
+  "sha256": "8b60db9708ec4ae1f5af29a5b4d4d92d0dc94c2263d73215a5512bd1774526fc",
+  "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260501&stockNo=0050"
+ },
+ "TWT49U?startDate=20260101&endDate=20260531": {
+  "sha256": "06671b594f2d58bc907a6074e1eb1320f9dd4d4648d07949f7398708f07e8d6f",
+  "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20260101&endDate=20260531&response=json"
+ },
+ "institutional2026-01-02.json": {
+  "sha256": "589b2e7b4d8e96949494c2138a2e6687d0d35033c01b0f00cb369cf5081fdfca",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/01/2026-01-02.json"
+ },
+ "institutional2026-01-05.json": {
+  "sha256": "c0cba2becc478f9161c3f6e70df549b732a2cd55d534c7c70713111fb46bd4da",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/01/2026-01-05.json"
+ },
+ "institutional2026-01-06.json": {
+  "sha256": "8f89b16b79a15aadae1535db180e0b4847ebe47f5b2d214453f328487df51d58",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/01/2026-01-06.json"
+ },
+ "institutional2026-01-07.json": {
+  "sha256": "156bc0e2cea4d19175d5afdccf4c5d53f666faf908d7030b397448190a793e37",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/01/2026-01-07.json"
+ },
+ "institutional2026-01-08.json": {
+  "sha256": "b4aa6b4086f402b034987f60b9ff7eba2f969be297a22963922495ffcfc012d0",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/01/2026-01-08.json"
+ },
+ "institutional2026-01-09.json": {
+  "sha256": "84b81ca5d3bd6ccc572374741ea44f02bf76fc5c0de9443abba11e4dc2badb8b",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/01/2026-01-09.json"
+ },
+ "institutional2026-01-12.json": {
+  "sha256": "06aedb5a51ffdadf2217f3b96dadc13fd4b5b7938a704c9a48f07f21d3316fbb",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/01/2026-01-12.json"
+ },
+ "institutional2026-01-13.json": {
+  "sha256": "384d8efae4fa88afeb4f69ee1a1072b48ad3de99dfc3291d6921ebd8dc5287a3",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/01/2026-01-13.json"
+ },
+ "institutional2026-01-14.json": {
+  "sha256": "96b69f80a1e682b13bc42eeac8ac80ad369ffd04c71852a45b6e3e18cb3567d9",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/01/2026-01-14.json"
+ },
+ "institutional2026-01-15.json": {
+  "sha256": "ff22ed33adff3819eec8fdbd67f349578bd2e5ee268cfb2c68b4b842258c625c",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/01/2026-01-15.json"
+ },
+ "institutional2026-01-16.json": {
+  "sha256": "4a37e25f5e8e3d68776bdaf428cc79774989080acde1456c1ad852259c9c73d1",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/01/2026-01-16.json"
+ },
+ "institutional2026-01-19.json": {
+  "sha256": "d6335eb09c1f0ec1609dfa895dff76450df57d32723f1b0cc5913dd013d4efb7",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/01/2026-01-19.json"
+ },
+ "institutional2026-01-20.json": {
+  "sha256": "23df0adaa6b0bcf5034b939f648370248d759396363aa503eed7fc060bfbc380",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/01/2026-01-20.json"
+ },
+ "institutional2026-01-21.json": {
+  "sha256": "c498fe878dd747d5b25e630b1ca1aa3bb0f9e47843245b92bb7d20ebe976e291",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/01/2026-01-21.json"
+ },
+ "institutional2026-01-22.json": {
+  "sha256": "559619d5a9880f5761a128c38885a1b7a189d0203ae07a825d46d6ca087fa5f6",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/01/2026-01-22.json"
+ },
+ "institutional2026-01-23.json": {
+  "sha256": "ce453662b57cb446fc0c52cc48ecb0a67d3d155ede4285e7c92d4226f7326c8f",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/01/2026-01-23.json"
+ },
+ "institutional2026-01-26.json": {
+  "sha256": "dfaa046a0809fe09e0cf82760a98c8cf95c3b771cfc941193384e579d8561e2a",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/01/2026-01-26.json"
+ },
+ "institutional2026-01-27.json": {
+  "sha256": "1b5d217e40ba50aefec2edfaf674ba66e99b23a35489a55732a57b4d8d010d3b",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/01/2026-01-27.json"
+ },
+ "institutional2026-01-28.json": {
+  "sha256": "0c3c5e453ba2467f12bb54cd810cd41c11da5b39d52298eafaea41dc87c1bde4",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/01/2026-01-28.json"
+ },
+ "institutional2026-01-30.json": {
+  "sha256": "4cb28192559b7f9fc348b93c434bcf0dc3318783d5c622eaf519a64bf283d002",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/01/2026-01-30.json"
+ },
+ "institutional2026-02-02.json": {
+  "sha256": "3af7ea11f4305985d6afd797eb350d923b4d4b049960a8748f8b73316510b5e1",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/02/2026-02-02.json"
+ },
+ "institutional2026-02-03.json": {
+  "sha256": "a47c0c15d7cbed668d24942988018059d94f2cd150f67e0fca5d034b91bc861e",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/02/2026-02-03.json"
+ },
+ "institutional2026-02-04.json": {
+  "sha256": "3b3f53d1dfa489914acadced34b9778abcb7c74d697b8abae3f33f184f8cc6d0",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/02/2026-02-04.json"
+ },
+ "institutional2026-02-05.json": {
+  "sha256": "55783cd81af2698174dcd3205bf63ae8e56c4f13de110ad8b7075e511bb94f63",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/02/2026-02-05.json"
+ },
+ "institutional2026-02-06.json": {
+  "sha256": "2dedee17c8a96053709a7cd25b90bc4194b7ce3a3cb7750404ac4f6986bdc34b",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/02/2026-02-06.json"
+ },
+ "institutional2026-02-09.json": {
+  "sha256": "81999b36403944af2c05e76722ce4558d4442707123a688d75972def5302aa35",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/02/2026-02-09.json"
+ },
+ "institutional2026-02-10.json": {
+  "sha256": "dfbabdf53aef0bece076ae880790677bca96aa0b1c3b9ee33c5f346d704f2602",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/02/2026-02-10.json"
+ },
+ "institutional2026-02-11.json": {
+  "sha256": "8e27037503be0372d9f803da43df3348ca20a29fa8040c32fb5cc092bdd0116b",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/02/2026-02-11.json"
+ },
+ "institutional2026-02-24.json": {
+  "sha256": "b31b9216c8624511231eacf93441216a1af076911ef00648109fd6921add04e2",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/02/2026-02-24.json"
+ },
+ "institutional2026-03-02.json": {
+  "sha256": "f820a6b341f26477e7e2166251914212e46b02eda082a36e1378f7cf6f6f022f",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/03/2026-03-02.json"
+ },
+ "institutional2026-03-03.json": {
+  "sha256": "a6a899bdb977b0e24d4df07bc92b5d779b68eed00542e35f8141dc837eaf25a8",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/03/2026-03-03.json"
+ },
+ "institutional2026-03-04.json": {
+  "sha256": "d72b95f3df80db9e19c04d89e2c3f7143da7d04e346ee0a63992523c7e7d32a9",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/03/2026-03-04.json"
+ },
+ "institutional2026-03-05.json": {
+  "sha256": "47717553944e99138ad5c2f9b426d5d72aa64e15647c6f7ba4d7a82b8ead11a6",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/03/2026-03-05.json"
+ },
+ "institutional2026-03-09.json": {
+  "sha256": "68aa66ca865fc7704faeb90cc8c6ef3d2f9c406f9b2c2c45d3b95ac9057fdb76",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/03/2026-03-09.json"
+ },
+ "institutional2026-03-10.json": {
+  "sha256": "d5e7cf5cf4e46b2a54fed02b2e01bc261992f8dc56b0a2fecf9e80d0dc8ba7c8",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/03/2026-03-10.json"
+ },
+ "institutional2026-03-11.json": {
+  "sha256": "e497aa93b20d651162a1369bf94b804eee61da0612007c73b6e2e2ba62b3e34e",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/03/2026-03-11.json"
+ },
+ "institutional2026-03-12.json": {
+  "sha256": "5dc84032e66a3eb9264aed636c2673f361dfbfc712276bb79e3339ba53279167",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/03/2026-03-12.json"
+ },
+ "institutional2026-03-13.json": {
+  "sha256": "8cf68449152e9e00d4ffc22c10ee9fd9a5c0cd4eb679143cc24c43604010b5d7",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/03/2026-03-13.json"
+ },
+ "institutional2026-03-16.json": {
+  "sha256": "927b7b963cb2e2141a9bda67b773e6352b85ecdcd099ef48ed5701f77580ee32",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/03/2026-03-16.json"
+ },
+ "institutional2026-03-17.json": {
+  "sha256": "6718b1d7c1e4f185cc36dbd4592f9aa7f45e9d7d6b1af0c66071c7fac22abe2f",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/03/2026-03-17.json"
+ },
+ "institutional2026-03-18.json": {
+  "sha256": "e756e6cf921583f27dbef4e4d212b87c0668d6ec4d9859cfc5dc0922cef48214",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/03/2026-03-18.json"
+ },
+ "institutional2026-03-19.json": {
+  "sha256": "bfade29d5658e6728fc696830e0f58943d3a33038f39b3f9ad4a8da6ee80254a",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/03/2026-03-19.json"
+ },
+ "institutional2026-03-20.json": {
+  "sha256": "c64bbb6a11a1c582b96671b94cba2be7489383dda003612a57feef7ea4cbcc09",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/03/2026-03-20.json"
+ },
+ "institutional2026-03-23.json": {
+  "sha256": "4390ac9836e8eba71c666016b998277b66a26cc2ac50f30e0dcb46e1c7cae916",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/03/2026-03-23.json"
+ },
+ "institutional2026-03-24.json": {
+  "sha256": "9ad23c9b1ec37cb594e05610ee4eb773203644b549143eba2db74c5554e7eb5e",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/03/2026-03-24.json"
+ },
+ "institutional2026-03-25.json": {
+  "sha256": "f676f0274909b95d80229e62a743dddc6b6c1ff1cb081484d29e7a76653ad3c8",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/03/2026-03-25.json"
+ },
+ "institutional2026-03-26.json": {
+  "sha256": "a56f9c472d6ece06c24ed5dccd9db1e8aa3c80d0cc90b56fe4a06e48d3992acc",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/03/2026-03-26.json"
+ },
+ "institutional2026-03-27.json": {
+  "sha256": "de9166460900c14242a80428ca44d154d788e819a90e947f67c7132f34cc3695",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/03/2026-03-27.json"
+ },
+ "institutional2026-03-30.json": {
+  "sha256": "ebe4800dfaf06aa18175df4bfe367a623780a2217a972ad2506abe2aaa01247a",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/03/2026-03-30.json"
+ },
+ "institutional2026-03-31.json": {
+  "sha256": "a7269f8031b06a6292c088a77ba06b01ad8fd63fe1b6bc78eec799abdea15951",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/03/2026-03-31.json"
+ },
+ "institutional2026-04-01.json": {
+  "sha256": "e8e69c672dbc365496d9f448524ee29fba02f429635157042f351e32cfa89065",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/04/2026-04-01.json"
+ },
+ "institutional2026-04-02.json": {
+  "sha256": "bed95657ac116e6e4bd8cc94343586a31e7353c717518c1fd600a71d4134bfbe",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/04/2026-04-02.json"
+ },
+ "institutional2026-04-07.json": {
+  "sha256": "a2452585629491d3d6ea7c2f490c3d1a03c505f2bdb929add32c45353ecc93e8",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/04/2026-04-07.json"
+ },
+ "institutional2026-04-08.json": {
+  "sha256": "778de26f4230bbee3b31e5e04fb8c6c866e48d2483d33db3e54531230bf7dbf4",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/04/2026-04-08.json"
+ },
+ "institutional2026-04-09.json": {
+  "sha256": "7e166fa7a8687085c517c731bea368d3c0d199ccb68f8f8e723b22b097d93786",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/04/2026-04-09.json"
+ },
+ "institutional2026-04-10.json": {
+  "sha256": "fb9adbabe8d4b29b863864b40e9c0baa945e63a8dad3849f9a913906ddf30806",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/04/2026-04-10.json"
+ },
+ "institutional2026-04-13.json": {
+  "sha256": "63e91b88e4ac8ff36703ac914d0f3066ec87a0e3d40ebc24f38b7478dfccd913",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/04/2026-04-13.json"
+ },
+ "institutional2026-04-14.json": {
+  "sha256": "c6b21ecf4aa37d8e99acc204688c29eabd326ae7299bd63d90a8f3bf1db2d53c",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/04/2026-04-14.json"
+ },
+ "institutional2026-04-15.json": {
+  "sha256": "9f79910097e462ffeb5a69044bd5137c14f8d01affaf9f71582a273acbf5fb2b",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/04/2026-04-15.json"
+ },
+ "institutional2026-04-16.json": {
+  "sha256": "c9f8101c365af8a975d306e6fb5bb5413f2344a08aa2a7c7a732cf32f6247a5e",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/04/2026-04-16.json"
+ },
+ "institutional2026-04-17.json": {
+  "sha256": "4d542cdc78feed4911588715732611ccf7fc5f76d5ca382d56efd558f913978d",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/04/2026-04-17.json"
+ },
+ "institutional2026-04-20.json": {
+  "sha256": "d887d76925130238c27b0eab1cdf2d0875a4e7a27921ea53a6280408f236b310",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/04/2026-04-20.json"
+ },
+ "institutional2026-04-21.json": {
+  "sha256": "d636db6b9bff0424b7855ab31244849c7adf68dfe18912520f2d2295da82cd52",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/04/2026-04-21.json"
+ },
+ "institutional2026-04-22.json": {
+  "sha256": "4dc4b83e8d75be89c32a7cba6f6759fd19866f4478f76b140141edc4eb73d82d",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/04/2026-04-22.json"
+ },
+ "institutional2026-04-23.json": {
+  "sha256": "3e69ee25e7e3172c1aba52aa2c282f9bca4c11187738a6c968cad43331e7ecaa",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/04/2026-04-23.json"
+ },
+ "institutional2026-04-24.json": {
+  "sha256": "6fcfe6417818e9be396764127c783e84e9adb7c898402c846f76c281fa06a355",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/04/2026-04-24.json"
+ },
+ "institutional2026-04-27.json": {
+  "sha256": "1cdbd677c5935c99187935a8c392be5c4060c0d30d6c4a7a0fc41c82d27f56ce",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/04/2026-04-27.json"
+ },
+ "institutional2026-04-28.json": {
+  "sha256": "aca6571f0a57c75f3e2b57bea20d5c4fe5cd56a4679cf6a1183c925d646c7e59",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/04/2026-04-28.json"
+ },
+ "institutional2026-04-29.json": {
+  "sha256": "6c1706367a017dab81116411ecabc4d3c07a764725631ea95d7b2ad51993de77",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/04/2026-04-29.json"
+ },
+ "institutional2026-04-30.json": {
+  "sha256": "c1fb745e73a4742e07a73e91463d88adaa3d58b8068e010c123f87a65fd0f070",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/04/2026-04-30.json"
+ },
+ "institutional2026-05-04.json": {
+  "sha256": "7448c733c221f58887c00be40d38771ccd0770af2ec7a0186bd5c1e2f3cd5b8f",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/05/2026-05-04.json"
+ },
+ "institutional2026-05-05.json": {
+  "sha256": "701c32575e82771dbb16a5e1388b91d21f84de16d6fb4f3860e281b32226732a",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/05/2026-05-05.json"
+ },
+ "institutional2026-05-06.json": {
+  "sha256": "0c0e99cc1a57dd54f905e976302d54105e6ef7839ab6be8005afec6d76355496",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/05/2026-05-06.json"
+ },
+ "institutional2026-05-07.json": {
+  "sha256": "43a3c3f847b46768a76c10791b338f643f7ff16f0a0d5af89ea3599ec1ae2d57",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/05/2026-05-07.json"
+ },
+ "institutional2026-05-08.json": {
+  "sha256": "bf46e8eca6a1574b4648f6c5c8b5a1a59e58f6f7f815aa70099b6fd4b45745e3",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/05/2026-05-08.json"
+ },
+ "institutional2026-05-11.json": {
+  "sha256": "d7617af9f456f9ede0f6c2963e59387963e400093d1d7242079743840306a186",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/05/2026-05-11.json"
+ },
+ "institutional2026-05-12.json": {
+  "sha256": "506d42febea8b5a0bc6496dbc01380e90a7f30b1eb4ec7b3860a76dbb7d700f0",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/05/2026-05-12.json"
+ },
+ "institutional2026-05-13.json": {
+  "sha256": "d97fbd96f32419dc4017e09a5074d3f27854cc95620b945d4f7b11fd1bb4a94d",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/05/2026-05-13.json"
+ },
+ "institutional2026-05-14.json": {
+  "sha256": "a1740e8ceeeedb98edd7be547e564c432a167d2620926d0609847ce10c4ae42e",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/05/2026-05-14.json"
+ },
+ "institutional2026-05-15.json": {
+  "sha256": "e48c477304641ef39e3e739d78862318eb5278204585de9dd8709ff30b921796",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/05/2026-05-15.json"
+ },
+ "institutional2026-05-18.json": {
+  "sha256": "3fabf6cc1a18bc3e347ddce9d7eb4e1ea929ff5417788c152ebd6b85b9f47471",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/05/2026-05-18.json"
+ },
+ "institutional2026-05-19.json": {
+  "sha256": "10ad04c508af8e07ea5851dc937c41b417ac9f8c6d7e518abc0d12e1859db9bc",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/05/2026-05-19.json"
+ },
+ "institutional2026-05-20.json": {
+  "sha256": "aacca4f5d0551f74d25468f0f0d6af9f3835d673e9349fab55af8726a0c4f6f7",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/05/2026-05-20.json"
+ },
+ "institutional2026-05-21.json": {
+  "sha256": "a303ab563280a458abde6ea417b290c2d4c945d4aff2a286b07ea7e9ff2a0ea5",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/05/2026-05-21.json"
+ },
+ "institutional2026-05-22.json": {
+  "sha256": "5d42c73d70cd6f954650678c3ca26f3e391d306f4fbfe210633607f05ac25145",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/05/2026-05-22.json"
+ },
+ "institutional2026-05-25.json": {
+  "sha256": "1215445974c16a0e4dc02c23b108266ccd0c58e93ce4a4d7abc7e0b96b5a18d9",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/05/2026-05-25.json"
+ },
+ "institutional2026-05-26.json": {
+  "sha256": "cc4d7acdec61470310ee5e88df227d4d4ee72158bdcf85c6e39b5fa716845023",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/institutional/2026/05/2026-05-26.json"
+ },
+ "institutional20260102": {
+  "archive": 1059,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1059,
+  "overlap": 1059,
+  "reason": "sample",
+  "sha256": "0be1ab45dfe0508afe2175aa88ee70fd9f0d1842a0daf897a6f80537dda2939f",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260102&response=json"
+ },
+ "institutional20260106": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1046,
+  "overlap": 0,
+  "reason": "short",
+  "sha256": "cbf7b4cb9f8e56fefd36a877d1fc01027a59aeb5207bb891b9fd50d8ac79d6b3",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260106&response=json"
+ },
+ "institutional20260107": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1048,
+  "overlap": 0,
+  "reason": "short",
+  "sha256": "39ea91526d72c55c1415c38ed92c2fd4a691d764d385fee469eabc32caf12e90",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260107&response=json"
+ },
+ "institutional20260108": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1039,
+  "overlap": 0,
+  "reason": "invalid",
+  "sha256": "3d7cb24d3f6d5128836d8eaf339b96b17a642e2d37c0d0a08e168417e32a02a0",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260108&response=json"
+ },
+ "institutional20260114": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1047,
+  "overlap": 0,
+  "reason": "invalid",
+  "sha256": "ba2a19573c31763593bfb7dd4ff374f1c693e085eda68315759d635da1a3a65d",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260114&response=json"
+ },
+ "institutional20260115": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1057,
+  "overlap": 0,
+  "reason": "invalid",
+  "sha256": "20b797b5d64f260b4f8f72bc667256f51545a02dae28696397474e4b87fe38b5",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260115&response=json"
+ },
+ "institutional20260116": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1053,
+  "overlap": 0,
+  "reason": "invalid",
+  "sha256": "624af8a86818a4e740e4b6b621b48eab24a4a696b4c04e649829310a8574b1f5",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260116&response=json"
+ },
+ "institutional20260120": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1053,
+  "overlap": 0,
+  "reason": "invalid",
+  "sha256": "b61082453ae00d12b70231b5cc6fd6bd54ff171ce25680b433284a6329d6b335",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260120&response=json"
+ },
+ "institutional20260128": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1058,
+  "overlap": 0,
+  "reason": "invalid",
+  "sha256": "bf403ba818731f191411609ce3c8ffdc2b976e4ec531198bd0a387403b1d30c2",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260128&response=json"
+ },
+ "institutional20260129": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1044,
+  "overlap": 0,
+  "reason": "absent",
+  "sha256": "81a3cbb0fb2edb6f26727d475134cc171dc0a3f9e471f97b51d16ec703da5000",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260129&response=json"
+ },
+ "institutional20260130": {
+  "archive": 1046,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1046,
+  "overlap": 1046,
+  "reason": "sample",
+  "sha256": "03a190a1d4030a4c37a2e1c27bf79ed1d824e02c76358e05b22705979de1b63c",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260130&response=json"
+ },
+ "institutional20260202": {
+  "archive": 1045,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1045,
+  "overlap": 1045,
+  "reason": "sample",
+  "sha256": "4b61990c8b06c6b7c0cd09c9c64dd518d2673d014388fba7930eea77eda686db",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260202&response=json"
+ },
+ "institutional20260210": {
+  "archive": 1062,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1062,
+  "overlap": 1062,
+  "reason": "sample",
+  "sha256": "64438907f997c79f1d99d9271d7ca6e61efcde5cb27bf6c69068e41d62f03360",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260210&response=json"
+ },
+ "institutional20260223": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1061,
+  "overlap": 0,
+  "reason": "absent",
+  "sha256": "91b4fb3fbff0dabb7c0d33f10be5424fa90249aded57072564f9479ae41c7492",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260223&response=json"
+ },
+ "institutional20260224": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1060,
+  "overlap": 0,
+  "reason": "short",
+  "sha256": "cc46d0b48fe9b9f532e2b083f63413408ff9bff138690858c77633db6361ab1e",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260224&response=json"
+ },
+ "institutional20260225": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1061,
+  "overlap": 0,
+  "reason": "absent",
+  "sha256": "38d34bf14b17b38edaa5d85b3b658a9b518cf8e8a22f4be8d7145ecd9bb5aa06",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260225&response=json"
+ },
+ "institutional20260226": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1061,
+  "overlap": 0,
+  "reason": "absent",
+  "sha256": "504c079d2f27118ae0124e120373b718ec4d66506d21d797b9adedcabbd66a73",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260226&response=json"
+ },
+ "institutional20260302": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1060,
+  "overlap": 0,
+  "reason": "invalid",
+  "sha256": "a7b8dce95f6f2291ba07e0cadade3692ae11dcad5547b9fd337a4e6ac8ba4789",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260302&response=json"
+ },
+ "institutional20260306": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1064,
+  "overlap": 0,
+  "reason": "absent",
+  "sha256": "b3bae3409fa381f2fdcce7f95a9fd07f942be4bce83c0549de05d1cdf4a6486d",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260306&response=json"
+ },
+ "institutional20260311": {
+  "archive": 1058,
+  "bad": [],
+  "exampleCheck": true,
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1058,
+  "overlap": 1058,
+  "reason": "example",
+  "sha256": "c046ea7bbab67d34d94270fc4ac1f50fd490dc3310fbfd003bf7678045d79ae0",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260311&response=json"
+ },
+ "institutional20260312": {
+  "archive": 1062,
+  "bad": [],
+  "exampleCheck": true,
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1062,
+  "overlap": 1062,
+  "reason": "example",
+  "sha256": "9a8c338ceadcb1596d7d2bede932cfff4c8e30d8c880f2bb9061847b82dfc908",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260312&response=json"
+ },
+ "institutional20260313": {
+  "archive": 1063,
+  "bad": [],
+  "exampleCheck": true,
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1063,
+  "overlap": 1063,
+  "reason": "example",
+  "sha256": "f5d21e99a3a113f5825e324bd2711b8ed250e013fa0bb89336f99fdf0b675c77",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260313&response=json"
+ },
+ "institutional20260316": {
+  "archive": 1067,
+  "bad": [],
+  "exampleCheck": true,
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1067,
+  "overlap": 1067,
+  "reason": "example",
+  "sha256": "9d7d7b4cba0e525e915f2f2a123cab2712de2515a90d03d8863763e8cff87330",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260316&response=json"
+ },
+ "institutional20260317": {
+  "archive": 1061,
+  "bad": [],
+  "exampleCheck": true,
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1061,
+  "overlap": 1061,
+  "reason": "sample",
+  "sha256": "e749b986ef86069dac6ddba78342e6d6aee590a7f7b4d34b15bb6e0ef6bb0d3e",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260317&response=json"
+ },
+ "institutional20260318": {
+  "archive": 1060,
+  "bad": [],
+  "exampleCheck": true,
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1060,
+  "overlap": 1060,
+  "reason": "example",
+  "sha256": "d7626c7456d8870cbdc37df18a7c5ed016db31495fe7fad755b23443ccec3bd0",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260318&response=json"
+ },
+ "institutional20260319": {
+  "archive": 1059,
+  "bad": [],
+  "exampleCheck": true,
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1059,
+  "overlap": 1059,
+  "reason": "example",
+  "sha256": "b9510fab424ca9f4bb193c2410b8bba15b8da3676b8860a760d97eb9826c27e7",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260319&response=json"
+ },
+ "institutional20260320": {
+  "archive": 0,
+  "bad": [],
+  "exampleCheck": true,
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1056,
+  "overlap": 0,
+  "reason": "invalid",
+  "sha256": "159acef9ff377ae1b766b3089468d349512b93e74d998a7df38e50480b2fc033",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260320&response=json"
+ },
+ "institutional20260323": {
+  "archive": 1063,
+  "bad": [],
+  "exampleCheck": true,
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1063,
+  "overlap": 1063,
+  "reason": "example",
+  "sha256": "73f224df1beac0af215216e4f0b543f074d785d92639d0423a540f9853969a6b",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260323&response=json"
+ },
+ "institutional20260324": {
+  "archive": 1048,
+  "bad": [],
+  "exampleCheck": true,
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1048,
+  "overlap": 1048,
+  "reason": "example",
+  "sha256": "a8483afe8faf32cea0962e033ac143daacecc0014133d66d2144bdede69ca6d8",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260324&response=json"
+ },
+ "institutional20260325": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1055,
+  "overlap": 0,
+  "reason": "invalid",
+  "sha256": "f34562dc36605a310180bbea699d4d81616a833a5df9081c69e990e6d0b6b92f",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260325&response=json"
+ },
+ "institutional20260326": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1050,
+  "overlap": 0,
+  "reason": "invalid",
+  "sha256": "4a0ae1c4feea1e0d14d88d54f81653b9d72d46fd594d0e4167aa1d6c31bee53b",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260326&response=json"
+ },
+ "institutional20260331": {
+  "archive": 1060,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1060,
+  "overlap": 1060,
+  "reason": "sample",
+  "sha256": "7bd2faaf97ec40f6fba105febc1539b93cc336a5ebd2998a579df4ebeabf0f03",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260331&response=json"
+ },
+ "institutional20260401": {
+  "archive": 1064,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1064,
+  "overlap": 1064,
+  "reason": "sample",
+  "sha256": "06deb0acfe7fa9153f5f266b06e3f07d929ac1606c5cb5c8210fc670333a6b62",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260401&response=json"
+ },
+ "institutional20260408": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1062,
+  "overlap": 0,
+  "reason": "short",
+  "sha256": "a6330eade3131944ab1295c2173a7369eeeb601100f02c2f4ccde163d29f97cc",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260408&response=json"
+ },
+ "institutional20260410": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1064,
+  "overlap": 0,
+  "reason": "short",
+  "sha256": "6cf6f514b1316a964bc3a1d2eed0b4e511a8f9c43b7933863b765980d228c6b3",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260410&response=json"
+ },
+ "institutional20260413": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1056,
+  "overlap": 0,
+  "reason": "invalid",
+  "sha256": "e743c8b7a646eab058eaa30d96e55f0cc22f2c546f8787179a55b89bf3e45f6a",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260413&response=json"
+ },
+ "institutional20260415": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1068,
+  "overlap": 0,
+  "reason": "invalid",
+  "sha256": "6fd19ff4b86b43f9d73e3cabc945ad4f2173ddace4ed0ec4ce2a51055eb3ff59",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260415&response=json"
+ },
+ "institutional20260417": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1067,
+  "overlap": 0,
+  "reason": "invalid",
+  "sha256": "6fde816bed4cb171c5e7678b4f6a9e2b28cc02a4aad053863a6584e4c43d6972",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260417&response=json"
+ },
+ "institutional20260422": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1063,
+  "overlap": 0,
+  "reason": "invalid",
+  "sha256": "cf62dbb87e5427bbcbb92462ff7c6979d95be24b545ede3b8f5b60be2a627634",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260422&response=json"
+ },
+ "institutional20260423": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1064,
+  "overlap": 0,
+  "reason": "short",
+  "sha256": "71614bbffd12523aa8ffc1ee638d76891abaf9d73164607edb54e19aecc03deb",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260423&response=json"
+ },
+ "institutional20260430": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1063,
+  "overlap": 0,
+  "reason": "short",
+  "sha256": "66a95da6c5cf598ba9ee505f983e608d1dbe530f2439a53f331c9c80b9e450ff",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260430&response=json"
+ },
+ "institutional20260504": {
+  "archive": 1068,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1068,
+  "overlap": 1068,
+  "reason": "sample",
+  "sha256": "33ae69dad21cfeb9b6bad7e4b93d26c33a43be432c2a6a2f8bc7f2e7eba37b65",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260504&response=json"
+ },
+ "institutional20260511": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1068,
+  "overlap": 0,
+  "reason": "invalid",
+  "sha256": "e2b11fe462dfeb383901b47ff195d34de20d0abbe94f5fab99e8c7f36199b215",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260511&response=json"
+ },
+ "institutional20260518": {
+  "archive": 1066,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1066,
+  "overlap": 1066,
+  "reason": "sample",
+  "sha256": "ac81b4e7c6d5b1092e08bb3879be4ae97f43ae19e78e1ea53d62f64acff74b07",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260518&response=json"
+ },
+ "institutional20260525": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1069,
+  "overlap": 0,
+  "reason": "short",
+  "sha256": "30bf32df29d039b12bc05a3ba0c3c1d06a5275cceed94aed68c1df0b58379057",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260525&response=json"
+ },
+ "institutional20260526": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1073,
+  "overlap": 0,
+  "reason": "short",
+  "sha256": "f8a03835eac82af478573cd8f76836463f407bc7559ac2b2b45e0b6f5ac545b5",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260526&response=json"
+ },
+ "institutional20260527": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1073,
+  "overlap": 0,
+  "reason": "absent",
+  "sha256": "69a01b659d658a1f5bef1f2747e77a6d7a3c4cedbdff2d215ff7402ed49329a0",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260527&response=json"
+ },
+ "institutional20260528": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1069,
+  "overlap": 0,
+  "reason": "absent",
+  "sha256": "4efd66553d2cf5f135e5686fd20820155bf7cfbbc726f45542fcd0ad2b87da9b",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260528&response=json"
+ },
+ "institutional20260529": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1073,
+  "overlap": 0,
+  "reason": "absent",
+  "sha256": "04708f0e27600bd64d96da456e7f3809d4cce0a54653693dfd9f043bebe46bb9",
+  "source": "https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&date=20260529&response=json"
+ },
+ "price2026-01-02.json": {
+  "sha256": "51c4cb3922697315e2a63f14942e14f441e69f4d5b65da5ca7dd975c18292f39",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/01/2026-01-02.json"
+ },
+ "price2026-01-05.json": {
+  "sha256": "e830166f7e438a0716e7e32b7e8cf39d2b30dcdd3240a309e9ebbbc64e4e5556",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/01/2026-01-05.json"
+ },
+ "price2026-01-06.json": {
+  "sha256": "44da71dbbb89c23c87e8d2349f282000796d91111119a49c6677beb1862c3cdc",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/01/2026-01-06.json"
+ },
+ "price2026-01-07.json": {
+  "sha256": "df7e457f4c938a27afa43adec5052b0b404bc92ee3bfdf2b486ab84aed31a63a",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/01/2026-01-07.json"
+ },
+ "price2026-01-08.json": {
+  "sha256": "4bc0d66941403aa8ed43a7dcaed9942f8250797f675f4b5433e628571c8591ec",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/01/2026-01-08.json"
+ },
+ "price2026-01-09.json": {
+  "sha256": "c0c36a852b9ca6d41495b5ac29a9629df2f11910bef90f56f6dfb9b5ab3a5ae8",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/01/2026-01-09.json"
+ },
+ "price2026-01-12.json": {
+  "sha256": "152707272ceed1e99771fd4f6fab08d56ca228ba1383e407fe36eb0e08d711f0",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/01/2026-01-12.json"
+ },
+ "price2026-01-13.json": {
+  "sha256": "b0f60cdbaaea641d542cf1d164b13e75e80ded70dee9b7467384e41513895fa0",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/01/2026-01-13.json"
+ },
+ "price2026-01-14.json": {
+  "sha256": "cec5a3d3629da743437694c3e60faac61a7e606e7f87814af0509d72f8e9f0fc",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/01/2026-01-14.json"
+ },
+ "price2026-01-15.json": {
+  "sha256": "fa67d650b3348969e40b419de6591b32929947fc91fdade6baf2e292ee2ba9f3",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/01/2026-01-15.json"
+ },
+ "price2026-01-16.json": {
+  "sha256": "e9e14c708b6326426193608ae23b361d654757e9b6af887d025f9633c2d348a9",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/01/2026-01-16.json"
+ },
+ "price2026-01-19.json": {
+  "sha256": "9e3a455ba3e6508152719be3c7c97d6e049dec3ade59690ed69021c6bbf58dfa",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/01/2026-01-19.json"
+ },
+ "price2026-01-20.json": {
+  "sha256": "3b37d32e7965416dea7b5ed27b0827303016f651edc2e6510895eed4f5e231b6",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/01/2026-01-20.json"
+ },
+ "price2026-01-21.json": {
+  "sha256": "0a91cf708aa3380e03829eb076df17e21fe11851db1dc35a75aa0b5991297f7c",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/01/2026-01-21.json"
+ },
+ "price2026-01-22.json": {
+  "sha256": "8911cbf17ec36aa000c03acc4a6b31da069c149b80999b13ad073ee2bfe621cf",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/01/2026-01-22.json"
+ },
+ "price2026-01-23.json": {
+  "sha256": "fcd8eee00a7adff30fb42a398029bf7f48a365a7ad4222b1bc8194e14da831f1",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/01/2026-01-23.json"
+ },
+ "price2026-01-26.json": {
+  "sha256": "e6f5588e4e06ddf68c24aedda906cd43b95a03091b7623983ab473b0a668d6d8",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/01/2026-01-26.json"
+ },
+ "price2026-01-27.json": {
+  "sha256": "6e195e6d8f52b3694dab5302b8a3476793ce57ecd7420f65a6d5588c94ba6539",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/01/2026-01-27.json"
+ },
+ "price2026-01-28.json": {
+  "sha256": "2259f5c9fb530fb27ccf9267f6772e3cdc2bc85fc196d7bf6defcdb1d185fb8f",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/01/2026-01-28.json"
+ },
+ "price2026-01-29.json": {
+  "sha256": "7459aa90fbb03f8244124bd68a1019a936e2bb6cd283875ef2a9f6215ece7155",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/01/2026-01-29.json"
+ },
+ "price2026-01-30.json": {
+  "sha256": "861716c87194c4e1a9ca1e517d2fe3be0b1a3e819b26b80bd29c0d954655e57b",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/01/2026-01-30.json"
+ },
+ "price2026-02-02.json": {
+  "sha256": "e5be8d6ede5908bc4fcdca5a4f1b2b44f02b99453be519047f6fed96f9917010",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/02/2026-02-02.json"
+ },
+ "price2026-02-03.json": {
+  "sha256": "0cc521767f9d3340722e850b94748954ecdff7967544a9c1c216081d559e2a31",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/02/2026-02-03.json"
+ },
+ "price2026-02-04.json": {
+  "sha256": "5e1a259445f90d512d7c7314f7a399ec6e7710a6f21720c557d41f5557b4b10b",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/02/2026-02-04.json"
+ },
+ "price2026-02-05.json": {
+  "sha256": "d538a7936f8228a4c23c30b9ee5746dd96f7107a291c0b63f60ec2d4085f8554",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/02/2026-02-05.json"
+ },
+ "price2026-02-06.json": {
+  "sha256": "a8f805c89f277ccfb1c0183666775fe1393b582af12196c8558cac495696e37b",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/02/2026-02-06.json"
+ },
+ "price2026-02-09.json": {
+  "sha256": "22dbb7612f867772b5937b91e3a4a7bca5766b7621cedc7e6c990a6e21c8ff0d",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/02/2026-02-09.json"
+ },
+ "price2026-02-10.json": {
+  "sha256": "e17b262e7834c409ede071fc55844fd670878b004b1fb410572dc3a07e6c7a13",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/02/2026-02-10.json"
+ },
+ "price2026-02-11.json": {
+  "sha256": "595041d411bccb289531f15f77909e2c7940ba482d6a708816fe246e9def5800",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/02/2026-02-11.json"
+ },
+ "price2026-02-23.json": {
+  "sha256": "938c4f268ff5a49abe26937ade371c7861ecee789f4d63ae8d5190908ef3f224",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/02/2026-02-23.json"
+ },
+ "price2026-02-24.json": {
+  "sha256": "3f53076c01a14841dc799d1636539427146c9a55c447f940766f218c9188791a",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/02/2026-02-24.json"
+ },
+ "price2026-02-26.json": {
+  "sha256": "6a3f6f5b836001905ff84458428396617202589fe27b53389d0399d0c95f03de",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/02/2026-02-26.json"
+ },
+ "price2026-03-02.json": {
+  "sha256": "23234e2fb4c943e3cd12de3d7892b71414f1cb1c4ad7f400a8b3cbe20522a441",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/03/2026-03-02.json"
+ },
+ "price2026-03-03.json": {
+  "sha256": "b2e8d1068acaefc9796986fd403783874711223582a01ce0c5588b0d16a0fe80",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/03/2026-03-03.json"
+ },
+ "price2026-03-04.json": {
+  "sha256": "1849ab922cff7c99ba8037c74a358d98af858c5500a1c3ce72a8e0018e35fb72",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/03/2026-03-04.json"
+ },
+ "price2026-03-05.json": {
+  "sha256": "a0edcf77d93f9188898f1cf79037614d67cf805e04a88d3b966d31e41c840014",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/03/2026-03-05.json"
+ },
+ "price2026-03-06.json": {
+  "sha256": "285a69c6731318eb5792b4f191038fb7679d5fb6960175fa08ee270ecbef0367",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/03/2026-03-06.json"
+ },
+ "price2026-03-09.json": {
+  "sha256": "7cd888e5f610d6b78380996f440876bf4f780ead101714a52d54b2be63d23bac",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/03/2026-03-09.json"
+ },
+ "price2026-03-10.json": {
+  "sha256": "912b8878e4deebeb8e61e99c50211ffe311f0abef52d559dadb87992d4188369",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/03/2026-03-10.json"
+ },
+ "price2026-03-11.json": {
+  "sha256": "13261af969791fff56e74354bcc4a904119a72de16093f52e49f061aeddb8bd1",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/03/2026-03-11.json"
+ },
+ "price2026-03-12.json": {
+  "sha256": "f15ac50def3e3832f2bd9e73af2ed5bf47d72c708cfe50a35c5f93ba183074ea",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/03/2026-03-12.json"
+ },
+ "price2026-03-13.json": {
+  "sha256": "e52b309481be3bc1346c5a8c46156cb300222f92320cbbedac7e0c0ec7716c7d",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/03/2026-03-13.json"
+ },
+ "price2026-03-16.json": {
+  "sha256": "bad101f58d5e96925e6dc54be2863fdaa1c92a35fc376a3f8c7d0a638bf5ce18",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/03/2026-03-16.json"
+ },
+ "price2026-03-17.json": {
+  "sha256": "a18d4744dbbec56412f03fc8d73e93db4d405e20f7098e46899b601ec5433f10",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/03/2026-03-17.json"
+ },
+ "price2026-03-18.json": {
+  "sha256": "d5c3465fb0ebb2132d2a8306294ccf8bea3b480c80b29e7c0f4d72f56f503dd5",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/03/2026-03-18.json"
+ },
+ "price2026-03-19.json": {
+  "sha256": "b00e340d3c5949c3959deaf9c164711efa77e4837b8456fcc35c48641ede0a16",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/03/2026-03-19.json"
+ },
+ "price2026-03-20.json": {
+  "sha256": "ef5133c3be202f8f74e684b8144d9cfe457a6a264e3ad8eb9cd3a8f538bf59ab",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/03/2026-03-20.json"
+ },
+ "price2026-03-23.json": {
+  "sha256": "97d85459bb16f9eabb0b12d986f74e55a5925b72ade83a9a5755535861a99714",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/03/2026-03-23.json"
+ },
+ "price2026-03-24.json": {
+  "sha256": "7f542d5c570cea61a42ec0403a793560527a50739250ab5d394f506b48c1b368",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/03/2026-03-24.json"
+ },
+ "price2026-03-25.json": {
+  "sha256": "be513e29bd6e7e08b539d4ca74abaeb3f8690c095da74da8ca7434e8581c9c65",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/03/2026-03-25.json"
+ },
+ "price2026-03-26.json": {
+  "sha256": "dbd87cf2c2aea450fd24da3661b9fd2cea2eb76e8049a5d698bb0cee9db4d1dd",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/03/2026-03-26.json"
+ },
+ "price2026-03-27.json": {
+  "sha256": "3fa2027dc89df65c1bcf98b87d3e5ef22269917d84f4a4fc6fb5836c4ec5b0eb",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/03/2026-03-27.json"
+ },
+ "price2026-03-30.json": {
+  "sha256": "be82a2efdc856af206f7fb6adf54138b94ee1bd7c5de9aafc673d913b714e557",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/03/2026-03-30.json"
+ },
+ "price2026-03-31.json": {
+  "sha256": "49ee17a4c94ec3b56f0486aec0b1aa96ec90696b0fbcd10760da3a6233cbcb19",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/03/2026-03-31.json"
+ },
+ "price2026-04-01.json": {
+  "sha256": "12b363f13e5bb02012c69b4352a441573554827ef73c8126c17e76d33a2a29ff",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/04/2026-04-01.json"
+ },
+ "price2026-04-02.json": {
+  "sha256": "f17718fa7b75d7ce2bcfb5ba02101f3ccc710b1e04e1a74f2675df3b50b5ab4a",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/04/2026-04-02.json"
+ },
+ "price2026-04-07.json": {
+  "sha256": "73a9d1f7cc9b3a6d323c96f654069bfb2ea5cd09b866e32466791c9fc007d37a",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/04/2026-04-07.json"
+ },
+ "price2026-04-08.json": {
+  "sha256": "c42760d6043ba3d0966113cd442825e408e67f80f1ddc6f5f69f5dfe57ae6c1b",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/04/2026-04-08.json"
+ },
+ "price2026-04-09.json": {
+  "sha256": "7f4c5f0dae626b6c088354652e3d0548bc0a39e9f3ba3b65b61a93a137fe4bdf",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/04/2026-04-09.json"
+ },
+ "price2026-04-10.json": {
+  "sha256": "0be688e08d17c27d1016c830295ba2b69a7c235601c65fad3e35fad491805841",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/04/2026-04-10.json"
+ },
+ "price2026-04-13.json": {
+  "sha256": "32110a07fb73b672f1f393f95184101ac0765773930fa2df3b1a5d5343b97f01",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/04/2026-04-13.json"
+ },
+ "price2026-04-14.json": {
+  "sha256": "71ed00ba0768cf69890b046ca629c58d6aafcdd9635e33e64508403c687a9617",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/04/2026-04-14.json"
+ },
+ "price2026-04-15.json": {
+  "sha256": "4f550a44bf3e2b2e038a7796cc0db72a06c6abcc396fb6dcb54e43b26529ad43",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/04/2026-04-15.json"
+ },
+ "price2026-04-16.json": {
+  "sha256": "ebd77718014763cc14d83dca72279580419936fa8e41168551d2bbbc6b37300b",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/04/2026-04-16.json"
+ },
+ "price2026-04-17.json": {
+  "sha256": "1181b69fe7f2860dbf21308f6963fd1b223ae52fcf5f9499924230ae0930c161",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/04/2026-04-17.json"
+ },
+ "price2026-04-20.json": {
+  "sha256": "f0b486329fbd03fc235149011867a7e965ff14d6d46184f3994c48d62ce3841c",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/04/2026-04-20.json"
+ },
+ "price2026-04-21.json": {
+  "sha256": "db1cd87599afda553f9871e824644f5b68af01cdcfe08b4fb97b80a567810800",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/04/2026-04-21.json"
+ },
+ "price2026-04-22.json": {
+  "sha256": "29e3eeca48267e502ab45695de7898ff8db82b0214710ab33f2d9ac344c4e63e",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/04/2026-04-22.json"
+ },
+ "price2026-04-23.json": {
+  "sha256": "d3faa41b7f5f3570e52eba9755f24d8d5ad250187896c6341e92edf76ad6b719",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/04/2026-04-23.json"
+ },
+ "price2026-04-24.json": {
+  "sha256": "1ca4d3a67edfbbb70bfe1777302790b8315556389dfc151bf36a3960d2da21d2",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/04/2026-04-24.json"
+ },
+ "price2026-04-27.json": {
+  "sha256": "cb10ae5e91ff1911987c19c7579be0910e3ca3d75d0a8a66cf6063abdf4989f4",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/04/2026-04-27.json"
+ },
+ "price2026-04-28.json": {
+  "sha256": "e903944b45eb49f22d5d0f1a200dfef3d1582543116ad8b12066094e8118f0c1",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/04/2026-04-28.json"
+ },
+ "price2026-04-29.json": {
+  "sha256": "85df1ecf82fd56be19f8fd8faf838027acc6c363b398c612e29ecc5e9eb8a44f",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/04/2026-04-29.json"
+ },
+ "price2026-04-30.json": {
+  "sha256": "b0eb6e92b68b3a7fc96058c287a5a64e0990c977b953456b3352b244becee4f4",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/04/2026-04-30.json"
+ },
+ "price2026-05-04.json": {
+  "sha256": "a57904063e6aae55fcb8846d2c924855a85c8358af0eeab7070ef1db60654f8c",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/05/2026-05-04.json"
+ },
+ "price2026-05-05.json": {
+  "sha256": "fa837470e3a2b665f4c30ee62b93d69e1643cd967813a87de435312c6cd17ced",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/05/2026-05-05.json"
+ },
+ "price2026-05-06.json": {
+  "sha256": "69a4346049ec664abe3664c9be1d61e6deee327e13017fe7d3475645196557d6",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/05/2026-05-06.json"
+ },
+ "price2026-05-07.json": {
+  "sha256": "581dafb87e13cc43b9b64a0db3e8c5641f64aa72e5f54699fc19edd28fb8f417",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/05/2026-05-07.json"
+ },
+ "price2026-05-08.json": {
+  "sha256": "399909ea7a459d4ed64338b56d96ea896b03aecd69a88e452bb33528eb64bfeb",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/05/2026-05-08.json"
+ },
+ "price2026-05-11.json": {
+  "sha256": "fce3ec860e994cda9d9eabe13e8339a757637e4d1e97d34260670cc731fe44aa",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/05/2026-05-11.json"
+ },
+ "price2026-05-12.json": {
+  "sha256": "ad4ed4cc8972ae2992278482a91abb1152acbe42f70a5c75061ca8a3207ed217",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/05/2026-05-12.json"
+ },
+ "price2026-05-13.json": {
+  "sha256": "ba5e66bfa5419ae54306eedfe79302cdfc6368797238fe69dd61d42d1ed8363a",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/05/2026-05-13.json"
+ },
+ "price2026-05-14.json": {
+  "sha256": "396214effaaf77ecce477537e4eb923c53276640b4de83d23d69b35299a90fc3",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/05/2026-05-14.json"
+ },
+ "price2026-05-15.json": {
+  "sha256": "7f0bdcef8d07786e5c9bf4eb4fe93be9475ee6bf82dd57768879c4d95591e146",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/05/2026-05-15.json"
+ },
+ "price2026-05-18.json": {
+  "sha256": "c1f7759ad57298fd8d9a2c43ffaeb08231ccd8ae058696b365d1d7c11bc26c30",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/05/2026-05-18.json"
+ },
+ "price2026-05-19.json": {
+  "sha256": "32f62afd2d8a1b92c167c2cbce84fede6f34999b5dcc2d638ea0ddf171ea87a7",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/05/2026-05-19.json"
+ },
+ "price2026-05-20.json": {
+  "sha256": "1e267f50ab044f6808c20807836f5c74309b14d4f6b42049f20bb30b2fc51cc2",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/05/2026-05-20.json"
+ },
+ "price2026-05-21.json": {
+  "sha256": "06598aa59d1a78a58dfe5d3e9ee4996e7ad6e14a3d5e7fccc4139d7e553b3b74",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/05/2026-05-21.json"
+ },
+ "price2026-05-22.json": {
+  "sha256": "949d2fc50da6eb6cba94dbea945dbbe2dd4958022ba3ae0f570f082eaca4cda2",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/05/2026-05-22.json"
+ },
+ "price2026-05-25.json": {
+  "sha256": "5fa0256f12a82c6e1a7766b5abe4ab1b274989d82e6b11790f1ab4884be4c7d7",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/05/2026-05-25.json"
+ },
+ "price2026-05-26.json": {
+  "sha256": "4927d2a698c8ade585992783ad9d780f85399fe068f4db0c8292e536737a99d8",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/05/2026-05-26.json"
+ },
+ "price2026-05-27.json": {
+  "sha256": "7136484954c119faf578d91df3288381359754af2fd76ca4ab68adbf5c125652",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/05/2026-05-27.json"
+ },
+ "price2026-05-28.json": {
+  "sha256": "c488e5344e87259e42d863f09755e8736cce83b154200bf830cc3bae6c0cb929",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/05/2026-05-28.json"
+ },
+ "price2026-05-29.json": {
+  "sha256": "b7495ec950b354806d7012924a3e5605ccd128b4922212ee462fc2b682f8c3a5",
+  "source": "https://raw.githubusercontent.com/twcs-analysis/tw-stock-collector/a6533b8043d1a5ff61bf5faab6ae9d356c478672/data/raw/price/2026/05/2026-05-29.json"
+ },
+ "price20260102": {
+  "archive": 1066,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1066,
+  "overlap": 1066,
+  "reason": "sample",
+  "sha256": "5b05f3100be55b2e8f3a499e320a182f199e8b965231f783214638de3410c74f",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260102&response=json"
+ },
+ "price20260105": {
+  "archive": 1066,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1066,
+  "overlap": 1066,
+  "reason": "full",
+  "sha256": "7e98f2418efbcdcdc01cdd576557b6a7f522a6150d1ca1ad7dda6602f55d11ba",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260105&response=json"
+ },
+ "price20260106": {
+  "archive": 1066,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1066,
+  "overlap": 1066,
+  "reason": "full",
+  "sha256": "836af215dadec35c0f5401da0e8f3c7ad347763aca296343e2cc0b26d532512f",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260106&response=json"
+ },
+ "price20260107": {
+  "archive": 1066,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1066,
+  "overlap": 1066,
+  "reason": "full",
+  "sha256": "8ff178a6feeda276f1505d7df8214ef204acfc4e983c5aa756b727decb771dc9",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260107&response=json"
+ },
+ "price20260108": {
+  "archive": 1066,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1066,
+  "overlap": 1066,
+  "reason": "full",
+  "sha256": "a767164ea7e81352eda11aa07cefb742e952b0f63f28b08d2dd20869ea45c3b4",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260108&response=json"
+ },
+ "price20260109": {
+  "archive": 1065,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1065,
+  "overlap": 1065,
+  "reason": "full",
+  "sha256": "95c2561072080c0d77e9dd7ee1c0f4d04c7d3f7678731f96becad41da4308275",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260109&response=json"
+ },
+ "price20260112": {
+  "archive": 1066,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1066,
+  "overlap": 1066,
+  "reason": "full",
+  "sha256": "efc2bce23ebddd520a86300a7bb15d6ad2c4c879a3a724a3a935faf698fc8fcb",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260112&response=json"
+ },
+ "price20260113": {
+  "archive": 1066,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1066,
+  "overlap": 1066,
+  "reason": "full",
+  "sha256": "ae8d2b623535f917811c16ca4b341b003e4a2d243eb564b6ce7f638afe92fce5",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260113&response=json"
+ },
+ "price20260114": {
+  "archive": 1066,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1066,
+  "overlap": 1066,
+  "reason": "full",
+  "sha256": "40e12869c46e532073d51ea82a8d0d96cb4251a1725b39bf45c10a8fc4bc1dee",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260114&response=json"
+ },
+ "price20260115": {
+  "archive": 1066,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1066,
+  "overlap": 1066,
+  "reason": "full",
+  "sha256": "0fdd5dc5f6a937c91cba7457ed37f6d4ff78c50124e1ca2b99a4cda2c0e7862e",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260115&response=json"
+ },
+ "price20260116": {
+  "archive": 1068,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1068,
+  "overlap": 1068,
+  "reason": "sample",
+  "sha256": "c2e5c5d74dad2e40b51cfe7711605ff4eafeefb04f22d5f7d07ffd903108ab12",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260116&response=json"
+ },
+ "price20260119": {
+  "archive": 1069,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1069,
+  "overlap": 1069,
+  "reason": "full",
+  "sha256": "3e5e99448c550432e2eb37ba93a0bbc7f69187a49257c11ac78716d1bbad1a17",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260119&response=json"
+ },
+ "price20260120": {
+  "archive": 1069,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1069,
+  "overlap": 1069,
+  "reason": "full",
+  "sha256": "8ef22722c14dcdc81ceefe8977cc4a98536859d814e7608dd927ac203edfc59e",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260120&response=json"
+ },
+ "price20260121": {
+  "archive": 1069,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1069,
+  "overlap": 1069,
+  "reason": "full",
+  "sha256": "9a51cf51f50aad778dc7dd15dc7d7fcdfc409f37b75f8ada172f2dd550661a47",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260121&response=json"
+ },
+ "price20260122": {
+  "archive": 1069,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1069,
+  "overlap": 1069,
+  "reason": "full",
+  "sha256": "f2a819b248d7b34277d5f43329adc7233c0982b84554ccfa938662cd47faafe9",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260122&response=json"
+ },
+ "price20260123": {
+  "archive": 1069,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1069,
+  "overlap": 1069,
+  "reason": "full",
+  "sha256": "2b2dd6f64b1b7fa914781b54b317fdbba913106b2b4cb166ecd652f29d4e875a",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260123&response=json"
+ },
+ "price20260126": {
+  "archive": 1069,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1069,
+  "overlap": 1069,
+  "reason": "full",
+  "sha256": "19527147894bda162a0a2f9f01697a779094bd7b18d2786c58f2f131eaf54436",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260126&response=json"
+ },
+ "price20260127": {
+  "archive": 1069,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1069,
+  "overlap": 1069,
+  "reason": "full",
+  "sha256": "02eae92e1b1c53c77f2fe6049d290d7f2acc0d0f26a5649d2d249e2ab21a670b",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260127&response=json"
+ },
+ "price20260128": {
+  "archive": 1069,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1069,
+  "overlap": 1069,
+  "reason": "full",
+  "sha256": "919318e3605e7479ff7905f6c581b2677f4008eae362f4fe7b2f52f60925b3a1",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260128&response=json"
+ },
+ "price20260129": {
+  "archive": 1070,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1070,
+  "overlap": 1070,
+  "reason": "full",
+  "sha256": "e90fb00f343fd6249f534deb43582fa7051148410a92fc58f5efe4787b7e20f5",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260129&response=json"
+ },
+ "price20260130": {
+  "archive": 1070,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1070,
+  "overlap": 1070,
+  "reason": "sample",
+  "sha256": "9a4d21957f3a94becb13c4670505b54068f887427a3c5ef7ea8476d62cd4e212",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260130&response=json"
+ },
+ "price20260202": {
+  "archive": 1071,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1071,
+  "overlap": 1071,
+  "reason": "sample",
+  "sha256": "b3b9ee229650a314990d1f3351297cde4bd2e69099e77ec98ccaad9a2a46eb1c",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260202&response=json"
+ },
+ "price20260203": {
+  "archive": 1071,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1071,
+  "overlap": 1071,
+  "reason": "full",
+  "sha256": "6cfba2b023eefb9469ce4f5e919b451db932cbafa509ccdc75f9099e86a5e43c",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260203&response=json"
+ },
+ "price20260204": {
+  "archive": 1071,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1071,
+  "overlap": 1071,
+  "reason": "full",
+  "sha256": "3d6b06e3d9b19fb5b932c2566ae2ae3847301c577a34700d21bc17b5f096d1ee",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260204&response=json"
+ },
+ "price20260205": {
+  "archive": 1072,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1072,
+  "overlap": 1072,
+  "reason": "full",
+  "sha256": "6d4c691804e09888a6dd6d5cbbf39a4c949cacde576b8f41a1d6585d93a98396",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260205&response=json"
+ },
+ "price20260206": {
+  "archive": 1072,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1072,
+  "overlap": 1072,
+  "reason": "full",
+  "sha256": "5ea8d9dcf71b8da9c6bdc067d317a0b7ce5950adb8308efe3346176314167548",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260206&response=json"
+ },
+ "price20260209": {
+  "archive": 1072,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1072,
+  "overlap": 1072,
+  "reason": "full",
+  "sha256": "5426f6bfa33c86c57cd660301a3b54c2a84e373693970997f25536d87223f29a",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260209&response=json"
+ },
+ "price20260210": {
+  "archive": 1072,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1072,
+  "overlap": 1072,
+  "reason": "sample",
+  "sha256": "ef627efaaa2bd23db02f90c507187688667e9352ed2b38bde0b3eabd475f1b69",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260210&response=json"
+ },
+ "price20260211": {
+  "archive": 1072,
+  "bad": [
+   "1402",
+   "2059",
+   "2301",
+   "2308",
+   "2330"
+  ],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   32,
+   32
+  ],
+  "mismatch": 32,
+  "official": 1072,
+  "overlap": 1072,
+  "reason": "full",
+  "sha256": "cb9d58aec1378a8dc5eeec69b5fc86a952eca117c8525927271f9845fc7b1bc8",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260211&response=json"
+ },
+ "price20260223": {
+  "archive": 1072,
+  "bad": [
+   "1101",
+   "1216",
+   "1303",
+   "1402",
+   "1503"
+  ],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   106,
+   106
+  ],
+  "mismatch": 106,
+  "official": 1072,
+  "overlap": 1072,
+  "reason": "full",
+  "sha256": "508f4926fa2dd455419778773f6033fe1b57bfe7d2162c5a0cf82d81cf8d4858",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260223&response=json"
+ },
+ "price20260224": {
+  "archive": 1072,
+  "bad": [
+   "1590",
+   "1773",
+   "2301",
+   "2330",
+   "2345"
+  ],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   13,
+   13
+  ],
+  "mismatch": 13,
+  "official": 1072,
+  "overlap": 1072,
+  "reason": "full",
+  "sha256": "b3205bf8e70e22f35ed35c681f10e6c5795c492f1af2beaba2e5bfdc3f6d62b1",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260224&response=json"
+ },
+ "price20260225": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1072,
+  "overlap": 0,
+  "reason": "absent",
+  "sha256": "8f44d8abc6e2d9ec1c0271d3b9e003f68b87073d3b73fc03656da933bc473376",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260225&response=json"
+ },
+ "price20260226": {
+  "archive": 1072,
+  "bad": [
+   "1101",
+   "1102",
+   "1103",
+   "1104",
+   "1108"
+  ],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   1067,
+   1067
+  ],
+  "mismatch": 1067,
+  "official": 1072,
+  "overlap": 1072,
+  "reason": "sample",
+  "sha256": "243ed054e3656a4edc0270f9a9aa88ba972c1ab239362924e17b46276e621f2e",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260226&response=json"
+ },
+ "price20260302": {
+  "archive": 1072,
+  "bad": [
+   "1216",
+   "1227",
+   "1301",
+   "1303",
+   "1316"
+  ],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   73,
+   73
+  ],
+  "mismatch": 73,
+  "official": 1072,
+  "overlap": 1072,
+  "reason": "sample",
+  "sha256": "2babe629a9d35ae20c0b2519740e1dfce062b99e5776f67968daeb992e4fc00b",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260302&response=json"
+ },
+ "price20260303": {
+  "archive": 1072,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1072,
+  "overlap": 1072,
+  "reason": "full",
+  "sha256": "baf7be7bd0b6628739da614d0d695dc3a1f1e35b3400e3834d2f7332c5d34419",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260303&response=json"
+ },
+ "price20260304": {
+  "archive": 1072,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1072,
+  "overlap": 1072,
+  "reason": "full",
+  "sha256": "9875abf134580103d3e882f3d29d85c69b44d639b3529f7bbf50c135d669e523",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260304&response=json"
+ },
+ "price20260305": {
+  "archive": 1072,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1072,
+  "overlap": 1072,
+  "reason": "full",
+  "sha256": "c13b08bee3c26003ea44c85b0888316e7450899ebaae033cea479290aec9ab5a",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260305&response=json"
+ },
+ "price20260306": {
+  "archive": 1072,
+  "bad": [
+   "2303",
+   "2308",
+   "2330",
+   "2352",
+   "3017"
+  ],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   9,
+   9
+  ],
+  "mismatch": 9,
+  "official": 1072,
+  "overlap": 1072,
+  "reason": "full",
+  "sha256": "4e8cb93b3410e4aa1f0d7da6ccdcd22b90bfbbadcd0988238748bb64f64b3e94",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260306&response=json"
+ },
+ "price20260309": {
+  "archive": 1072,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1072,
+  "overlap": 1072,
+  "reason": "full",
+  "sha256": "9ea270772f5f30fda8791f3055d4b985ffb7b2980aff393fb07d66ae5c4e70f6",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260309&response=json"
+ },
+ "price20260310": {
+  "archive": 1072,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1072,
+  "overlap": 1072,
+  "reason": "full",
+  "sha256": "c0446156983840677ba06467b0445b585dd9dae350c7d84313d3df46fcd349ac",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260310&response=json"
+ },
+ "price20260311": {
+  "archive": 1072,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1072,
+  "overlap": 1072,
+  "reason": "full",
+  "sha256": "30397e9a8f78fc83ddd9267012f9b8ee411c4e142e9ac85e48c2cdd0cf959689",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260311&response=json"
+ },
+ "price20260312": {
+  "archive": 1072,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1072,
+  "overlap": 1072,
+  "reason": "full",
+  "sha256": "c6f80df39d3ec0d6ae0d352b77c3dd4bb2e3524174e5d2f48980f0c43805d3a3",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260312&response=json"
+ },
+ "price20260313": {
+  "archive": 1072,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1072,
+  "overlap": 1072,
+  "reason": "full",
+  "sha256": "e940d97c91d2a4b8425187b7f86217fdd7998bb305e011fd5dd0f3540aac5837",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260313&response=json"
+ },
+ "price20260316": {
+  "archive": 1072,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1072,
+  "overlap": 1072,
+  "reason": "full",
+  "sha256": "7af06d0ae21cd18e03b6b7efb4d3db4fc6baab19944be081304241eddce408f3",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260316&response=json"
+ },
+ "price20260317": {
+  "archive": 1072,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1072,
+  "overlap": 1072,
+  "reason": "sample",
+  "sha256": "78497c64222e603a6b29eaa8be456f570c604502dc3669d6f7d0a376babd2b62",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260317&response=json"
+ },
+ "price20260318": {
+  "archive": 1072,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1072,
+  "overlap": 1072,
+  "reason": "full",
+  "sha256": "3a04b4408cc145b4b4d553390e2d51e97bb261c3151cc15ab70f71a04247db93",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260318&response=json"
+ },
+ "price20260319": {
+  "archive": 1071,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1071,
+  "overlap": 1071,
+  "reason": "full",
+  "sha256": "76b5e17749a6376bde48d95bedb274e456d263db308b142bb9b9bf639b26cc67",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260319&response=json"
+ },
+ "price20260320": {
+  "archive": 1071,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1071,
+  "overlap": 1071,
+  "reason": "full",
+  "sha256": "7b29d3b747dd9293daf67db1eaf1faae548c7a35706bc68dbad010d851b0970a",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260320&response=json"
+ },
+ "price20260323": {
+  "archive": 1071,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1071,
+  "overlap": 1071,
+  "reason": "full",
+  "sha256": "6d9ab3e1b9889b05d9643e487a747b23c6e7c1e657441bceefbb02ec11d37668",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260323&response=json"
+ },
+ "price20260324": {
+  "archive": 1071,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1071,
+  "overlap": 1071,
+  "reason": "full",
+  "sha256": "0d02b5bbd366042935e800b3e06ff6f1d82eb6f5c328ff9427af757fbcfe76d4",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260324&response=json"
+ },
+ "price20260325": {
+  "archive": 1072,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1072,
+  "overlap": 1072,
+  "reason": "full",
+  "sha256": "b85b4b062942f7d0c01b82e7abecd1327aa24938cb85a620db61978d2ac426d0",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260325&response=json"
+ },
+ "price20260326": {
+  "archive": 1073,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1073,
+  "overlap": 1073,
+  "reason": "full",
+  "sha256": "6bed7e383b934050ab284754c3f6571789508db7655eba210f591d2310023835",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260326&response=json"
+ },
+ "price20260327": {
+  "archive": 1073,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1073,
+  "overlap": 1073,
+  "reason": "full",
+  "sha256": "7447a616c04dd5d250ce69cea6ced39b6e45095a89ad64c68ba45d9c90e8cede",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260327&response=json"
+ },
+ "price20260330": {
+  "archive": 1074,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1074,
+  "overlap": 1074,
+  "reason": "full",
+  "sha256": "a3decebf60a0293c6a1d589a2711eb96316d739f084e5339c00d36823a26fe04",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260330&response=json"
+ },
+ "price20260331": {
+  "archive": 1074,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1074,
+  "overlap": 1074,
+  "reason": "sample",
+  "sha256": "07d5691f89b937eba068750e888bb692be7e321c493c73e45045534305e968b9",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260331&response=json"
+ },
+ "price20260401": {
+  "archive": 1074,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1074,
+  "overlap": 1074,
+  "reason": "sample",
+  "sha256": "68f23bfdd8ba4e0d686ed25d385a7cdf41082fb2661495011caa24bdb8194f8e",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260401&response=json"
+ },
+ "price20260402": {
+  "archive": 1074,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1074,
+  "overlap": 1074,
+  "reason": "full",
+  "sha256": "a286996211ac6b6ac85c6af8f5d287ea2b3f8e0934fde003b7eb4dc3a5e87fc6",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260402&response=json"
+ },
+ "price20260407": {
+  "archive": 1073,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1073,
+  "overlap": 1073,
+  "reason": "full",
+  "sha256": "727f379612fa7f72137789e7cd754b3be1ec8253bb0c4fecdbc2f07251ccd782",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260407&response=json"
+ },
+ "price20260408": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1074,
+  "overlap": 0,
+  "reason": "short",
+  "sha256": "53877bbfee0c5fe860d54e8aadb2b731896a00b11b63739787a6a41a7e5dffea",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260408&response=json"
+ },
+ "price20260409": {
+  "archive": 1074,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1074,
+  "overlap": 1074,
+  "reason": "full",
+  "sha256": "bc595ccca89d3ef739f77aa68aeb989100d1a95a0483d6aaeea333b922b9c8ee",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260409&response=json"
+ },
+ "price20260410": {
+  "archive": 1074,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1074,
+  "overlap": 1074,
+  "reason": "full",
+  "sha256": "9a5fb2202d8c5e0ec193608bbe216ea48ad8c96dc1e216f1b0f142dd2c1eb714",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260410&response=json"
+ },
+ "price20260413": {
+  "archive": 1074,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1074,
+  "overlap": 1074,
+  "reason": "full",
+  "sha256": "16a72985e741fb9444cd3216e055b7039cef09c4ae5ba7a9a777ea28f43cd486",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260413&response=json"
+ },
+ "price20260414": {
+  "archive": 1074,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1074,
+  "overlap": 1074,
+  "reason": "full",
+  "sha256": "082a65d9f68d6b321ed3d4bc2da561c2dc7a5fc1fdc7225e3f8b98a939d75d06",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260414&response=json"
+ },
+ "price20260415": {
+  "archive": 1074,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1074,
+  "overlap": 1074,
+  "reason": "full",
+  "sha256": "029156fe47d81ba23653a13daf182cb62ec299bc10ca95be9c62628433c8f2df",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260415&response=json"
+ },
+ "price20260416": {
+  "archive": 1074,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1074,
+  "overlap": 1074,
+  "reason": "full",
+  "sha256": "edb405c93ac3b59485c9c75e61e6338c802e769414ab95d96ea33e169af38f20",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260416&response=json"
+ },
+ "price20260417": {
+  "archive": 1074,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1074,
+  "overlap": 1074,
+  "reason": "sample",
+  "sha256": "17b585fa322b42442c6d95f6883201467081b78682d73cc7f466019cc38b691c",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260417&response=json"
+ },
+ "price20260420": {
+  "archive": 1075,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1075,
+  "overlap": 1075,
+  "reason": "full",
+  "sha256": "40dae2a39ea2297648cb7fb6b697fc1e39f45b45843f134f31151d0d000aebe9",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260420&response=json"
+ },
+ "price20260421": {
+  "archive": 1075,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1075,
+  "overlap": 1075,
+  "reason": "full",
+  "sha256": "df5ff9601cd746fcb99e75efe8673d0a7acf38c6baa462dd1295d3c55beb52ab",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260421&response=json"
+ },
+ "price20260422": {
+  "archive": 1075,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1075,
+  "overlap": 1075,
+  "reason": "full",
+  "sha256": "d18032544d31df42f6ae204b618dfb43b6fe63b14253e98dbca15a802b787504",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260422&response=json"
+ },
+ "price20260423": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1075,
+  "overlap": 0,
+  "reason": "short",
+  "sha256": "04b2093fb32f56e0fa347988d2655780d49431b9e77419a611eb9219e9d94cae",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260423&response=json"
+ },
+ "price20260424": {
+  "archive": 1075,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1075,
+  "overlap": 1075,
+  "reason": "full",
+  "sha256": "06ddd7c0f7cad7e49b7b97c1bc54e5759fa8b3e3330e65ab76d1bcdf4d6c28ad",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260424&response=json"
+ },
+ "price20260427": {
+  "archive": 1075,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1075,
+  "overlap": 1075,
+  "reason": "full",
+  "sha256": "be855c2dfd3ceec5b91260bcc9a5c38f66979bdb56e5d03456625154d2cf9c50",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260427&response=json"
+ },
+ "price20260428": {
+  "archive": 1076,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1076,
+  "overlap": 1076,
+  "reason": "full",
+  "sha256": "39913262f8df3d5b3b0f44253a5d2c10a6ada98e390a6552047f2ec54f2358d1",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260428&response=json"
+ },
+ "price20260429": {
+  "archive": 1075,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1075,
+  "overlap": 1075,
+  "reason": "full",
+  "sha256": "ac15600a1ede6f52547b851f8b1f1d24edc3d8ed662abef9b0c7944c022e04f2",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260429&response=json"
+ },
+ "price20260430": {
+  "archive": 1076,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1076,
+  "overlap": 1076,
+  "reason": "sample",
+  "sha256": "06aa2832c826d120d90689640023dff5dab063dd14cac8be35d075c4abb6b76c",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260430&response=json"
+ },
+ "price20260504": {
+  "archive": 1076,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1076,
+  "overlap": 1076,
+  "reason": "sample",
+  "sha256": "1926cb6745e97fb133ffe6de44c7d15b4dac33eec933a566f192bafcf05f4351",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260504&response=json"
+ },
+ "price20260505": {
+  "archive": 1076,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1076,
+  "overlap": 1076,
+  "reason": "full",
+  "sha256": "5f13df3054cd75d9b68a42e4c81cba6a5882e29b6f5e206645f22ab3cd4e837f",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260505&response=json"
+ },
+ "price20260506": {
+  "archive": 1076,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1076,
+  "overlap": 1076,
+  "reason": "full",
+  "sha256": "5fd98fc193218f292294ba33226fdd758b508be3f0742bd19d1c945aa3e77b0e",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260506&response=json"
+ },
+ "price20260507": {
+  "archive": 1077,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1077,
+  "overlap": 1077,
+  "reason": "full",
+  "sha256": "5b324289be0f87f1652a0cbc6b1ee49c1d8a20bb2eca310d4b2066647359edee",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260507&response=json"
+ },
+ "price20260508": {
+  "archive": 1077,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1077,
+  "overlap": 1077,
+  "reason": "full",
+  "sha256": "070300ceb21763c5136e0aeda9892268ee3035e6750f7f34bfb0bd652ca6c619",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260508&response=json"
+ },
+ "price20260511": {
+  "archive": 1078,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1078,
+  "overlap": 1078,
+  "reason": "full",
+  "sha256": "c653fec9d14e165f92f5ec76762c7cb1e2b19e2c1f9743670335a26d4a547b80",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260511&response=json"
+ },
+ "price20260512": {
+  "archive": 1078,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1078,
+  "overlap": 1078,
+  "reason": "full",
+  "sha256": "ec1b485574ffbbb8c9c03c918a4971fced4d4e1058b14882094d7c8b4612b870",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260512&response=json"
+ },
+ "price20260513": {
+  "archive": 1078,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1078,
+  "overlap": 1078,
+  "reason": "full",
+  "sha256": "558ed9521fc7870da39ba27a9fa2c7db45cab3514fdec4b26964bde2ee01c6c7",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260513&response=json"
+ },
+ "price20260514": {
+  "archive": 1078,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1078,
+  "overlap": 1078,
+  "reason": "full",
+  "sha256": "80de946f51b01a01f9b80445c75a86e7f12a22e7e26fd67b2e19f811bfb9d357",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260514&response=json"
+ },
+ "price20260515": {
+  "archive": 1078,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1078,
+  "overlap": 1078,
+  "reason": "full",
+  "sha256": "97cb08fb96f6f2e75d898ee7117499c39dce99f4874658d5265035e8028b7c02",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260515&response=json"
+ },
+ "price20260518": {
+  "archive": 1079,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1079,
+  "overlap": 1079,
+  "reason": "sample",
+  "sha256": "5341521d041968311b84d59e6731e47f9c080a47b840bc3387f6a69a5fad3fe9",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260518&response=json"
+ },
+ "price20260519": {
+  "archive": 1079,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1079,
+  "overlap": 1079,
+  "reason": "full",
+  "sha256": "b6acc794b7ce5d0fb5f1cbaeaa557894ebf6feb40be762b9a0dcb902b1a55520",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260519&response=json"
+ },
+ "price20260520": {
+  "archive": 1080,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1080,
+  "overlap": 1080,
+  "reason": "full",
+  "sha256": "dc0c9c1a72bdfcee03db3a6cfca5df701906561f4b626f2a4fac4421a20afdc0",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260520&response=json"
+ },
+ "price20260521": {
+  "archive": 1080,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1080,
+  "overlap": 1080,
+  "reason": "full",
+  "sha256": "cd63d5bd1558a14dcf3855eef5ed5440e755b97ac47d07afdbf12f464f2e08ce",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260521&response=json"
+ },
+ "price20260522": {
+  "archive": 1081,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1081,
+  "overlap": 1081,
+  "reason": "full",
+  "sha256": "bbf173f98153b933aff8b83f402e4b11e421d8349bb19e1bfa48b07c933e86b2",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260522&response=json"
+ },
+ "price20260525": {
+  "archive": 1081,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1081,
+  "overlap": 1081,
+  "reason": "full",
+  "sha256": "ad86a02222cf7ca80f00fb2bbbaf0b6af3af35f28562bc2134bc371d0fec4947",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260525&response=json"
+ },
+ "price20260526": {
+  "archive": 1081,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1081,
+  "overlap": 1081,
+  "reason": "full",
+  "sha256": "3a5db756118be23b1b18635a47bba89d841b8603f0d4aaa883e8753b9dfa72b9",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260526&response=json"
+ },
+ "price20260527": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1081,
+  "overlap": 0,
+  "reason": "short",
+  "sha256": "13ade7c91f71b305a0c91224477a4e6595128fe5e33d9ea777dd7bb3ce38720c",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260527&response=json"
+ },
+ "price20260528": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1081,
+  "overlap": 0,
+  "reason": "short",
+  "sha256": "590e2a97aaf2578670fce2de77389d3a72bbb31f67d7fb284a6da821dc5dd7dd",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260528&response=json"
+ },
+ "price20260529": {
+  "archive": 0,
+  "bad": [],
+  "fields": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mismatch": 0,
+  "official": 1082,
+  "overlap": 0,
+  "reason": "short",
+  "sha256": "e321c059fae767a0a9f02f305d3c3a111ce5d326520f6ca2a2f91557a7332e19",
+  "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&date=20260529&response=json"
+ }
+}

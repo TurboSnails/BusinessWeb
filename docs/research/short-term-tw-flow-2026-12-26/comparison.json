@@ -1,0 +1,22 @@
+{
+  "initial": {
+    "dates": 4,
+    "changedRows": 160,
+    "before": 3673,
+    "after": 3673,
+    "added": 0,
+    "lost": 0,
+    "eligibleBefore": 26994,
+    "eligibleAfter": 26998
+  },
+  "allAvailable": {
+    "dates": 6,
+    "changedRows": 1300,
+    "before": 3681,
+    "after": 3673,
+    "added": 1,
+    "lost": 9,
+    "eligibleBefore": 26994,
+    "eligibleAfter": 26998
+  }
+}
