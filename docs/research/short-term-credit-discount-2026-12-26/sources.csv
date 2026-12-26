@@ -1,0 +1,7 @@
+file,url,sha256
+HYG.html,https://www.ishares.com/us/products/239565/ishares-iboxx-high-yieldcorporate-bond-etf,b3b9a271c4a0190b8f6ab756f14c50b8c7c17d1e95487553367f6ce2d6720615
+HYG.download,https://www.blackrock.com/varnish-api/blk-one01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=us-ishares&locale=en_US&portfolioId=239565&component=fundDownload&userType=individual,465164c0fdc3addea0b4998aee91a7bab7beebc94b320ee2e69d56f1c63a4867
+HYG.json,https://query1.finance.yahoo.com/v8/finance/chart/HYG?period1=1009843200&period2=1796083200&interval=1d&events=div%2Csplit%2CcapitalGains,eca1a23db6b6366a3198cbe18197cc486dc4f0212ba2b6e961d92a1baf26984b
+LQD.html,https://www.ishares.com/us/products/239566/ishares-iboxx-investment-grade-corporate-bond-etf,1ae21f66deed561966a5993f56b077029c4b1331b01ba70f7e94f70cebe1ee03
+LQD.download,https://www.blackrock.com/varnish-api/blk-one01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=us-ishares&locale=en_US&portfolioId=239566&component=fundDownload&userType=individual,7310ce75eb13b0dbac01f089609adac79372b5832cb3b6dd82b4e21d769af4e9
+LQD.json,https://query1.finance.yahoo.com/v8/finance/chart/LQD?period1=1009843200&period2=1796083200&interval=1d&events=div%2Csplit%2CcapitalGains,41e146dfc0eb5aae58fad606d0d45dcf450101e570d6fb881c54b55abd7eb952

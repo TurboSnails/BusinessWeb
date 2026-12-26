@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>折价收窄，能赚到多少？｜L-260</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:930px;background:#f5f4ef;color:#182f36;font:16px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums;padding:4vw 18px}
+h1,h2,p{margin:8px 0}h1{font-size:clamp(24px,4vw,36px)}h2{font-size:19px;margin-top:22px}small,p,th{color:#49626a}p{font-size:14px}small{letter-spacing:1.3px}
+select{max-width:100%;font:inherit;background:white;color:inherit;border:1px solid #82989b;border-radius:6px;padding:8px;margin:6px 6px 6px 0}
+section{background:#fff;border:1px solid #d7dfdc;border-radius:12px;margin:15px 0;padding:0 3% 16px}
+table{border-collapse:collapse;width:100%;font-size:clamp(12px,2vw,15px);white-space:nowrap}td,th{text-align:right;padding:7px 4px;border-bottom:1px solid #dee5e5}td:first-child,th:first-child{text-align:left}th{font-weight:500}
+.good{color:#006958}.bad{color:#9b3e1e}.scroll{overflow-x:auto}svg{width:100%;display:block}a{color:#006958}strong{font-weight:650}#summary{font-size:17px}
+</style>
+<small>短线研究　/　L-260　·　美国公司债 ETF</small>
+<h1>折价收窄，能赚到多少？</h1>
+<p>信号收盘后等待一个交易日，第 2 天开盘买，第 6 天收盘卖。每边计 5 基点，现金分派税前。六组均未达到观察门槛。</p>
+<select id="fund" aria-label="基金"><option value="HYG">HYG　高收益债</option><option value="LQD">LQD　投资级债</option></select>
+<select id="rule" aria-label="信号"><option value="D">极端折价</option><option value="R">极端折价且份额减少</option><option value="P">极端溢价</option></select>
+<section><h2>信号出现后，价格如何变化？</h2>
+<div class="scroll"><table><thead><tr><th>至收盘</th><th>价差贡献</th><th>净值含息贡献</th><th>市价含息</th><th>收窄比例</th></tr></thead><tbody id="parts"></tbody></table></div>
+<p>以上均从信号日收盘算起，前两列相加得到市价含息收益。收窄比例按市价相对净值的偏离绝对值统计。</p>
+<p id="summary" aria-live="polite"></p></section>
+<section><h2>10 万美元模拟账户</h2>
+<p id="acct"></p>
+<svg id="chart" role="img" aria-label="每日收盘账户余额，虚线为初始本金"></svg>
+<p id="risk"></p></section>
+<section><h2>各信号年份的表现</h2><p>对照差为每次信号净收益减同年 20 个走势与波动接近的普通日毛收益。账户跳过持仓重叠信号，按信号年归集已实现利润。</p>
+<div class="scroll"><table><thead><tr><th>年份</th><th>信号数</th><th>净均</th><th>对照差</th><th>利润（美元）</th></tr></thead><tbody id="years"></tbody></table></div></section>
+<p>截至 2026-11-27 · 历史探索，未验证真实成交与历史披露时间。<a href="RESULTS.md">完整研究</a>　<a href="events.csv">逐笔数据</a></p>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id), pct=x=>(x>0?'+':'')+(100*x).toFixed(3)+'%', usd=x=>Math.round(x).toLocaleString('en-US'), cell=(x,fmt=pct)=>'<td class="'+(x<0?'bad':'good')+'">'+fmt(+x)+'</td>';
+function draw(){
+ const s=data[el('fund').value+'-'+el('rule').value], a=s.account;
+ el('parts').innerHTML=[1,6].map(i=>'<tr><td>第 '+i+' 天</td>'+['gap','nav','market'].map(k=>cell(s[k+i])).join('')+'<td>'+(100*s['narrow'+i]).toFixed(1)+'%</td></tr>').join('');
+ el('summary').innerHTML='买入前含息均值 <strong>'+pct(s.missed)+'</strong>　入场后五日净均 <strong>'+pct(s.net)+'</strong>（'+s.n+' 次信号）';
+ el('acct').textContent='成交 '+a.n+' 笔　年化 '+pct(a.cagr)+'　最大回撤 '+pct(a.mdd)+'　期末 '+usd(1e5+a.profit)+' 美元';
+ el('risk').textContent='扣除盈利最高的五笔后，累计利润为 '+usd(a.drop5)+' 美元。此处直接扣减原账户利润，未重新分配仓位。';
+ el('years').innerHTML=s.annual.slice().reverse().map(r=>'<tr><td>'+r.year+'</td><td>'+r.n+'</td>'+cell(r.net)+cell(r.diff_B)+cell(r.profit,usd)+'</tr>').join('');
+ const svg=el('chart'),w=Math.max(240,svg.clientWidth),v=s.curve,lo=Math.floor(Math.min(1e5,...v.map(r=>r[1]))/5000)*5000,hi=Math.ceil(Math.max(1e5,...v.map(r=>r[1]))/5000)*5000;
+ const t=Date.parse(v[0][0]),dt=Date.parse(v.at(-1)[0])-t,X=d=>54+(w-60)*(Date.parse(d)-t)/dt,Y=p=>16+158*(hi-p)/(hi-lo);
+ svg.setAttribute('viewBox','0 0 '+w+' 208');
+ svg.innerHTML=[...new Set([lo,1e5,hi])].map(p=>'<path d="M54 '+Y(p)+'H'+w+'" stroke="'+(p===1e5?'#85928e':'#d6dddb')+'" stroke-dasharray="4 3"/><text x="0" y="'+(Y(p)+4)+'" font-size="12" fill="#49626a">'+usd(p)+'</text>').join('')+'<path fill="none" stroke="#126d66" stroke-width="1.7" d="M'+v.map(([d,p])=>X(d).toFixed(2)+','+Y(p).toFixed(2)).join('L')+'"/><text x="54" y="199" font-size="12">'+v[0][0]+'</text><text text-anchor="end" x="'+(w-4)+'" y="199" font-size="12">'+v.at(-1)[0]+'</text>';
+}
+addEventListener('resize',draw);el('fund').onchange=el('rule').onchange=draw;draw();
+</script></html>
