@@ -905,6 +905,10 @@ const notesBase = (process.env.NOTES_SITE || 'https://businessweb-c0u.pages.dev/
     border-radius: 12px;
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
   }
+  /* 分组还没读出来时先占住位置，免得下面的内容被顶走 */
+  #group-filters:empty { min-height: 564px; }
+  @media (min-width: 768px) { #group-filters:empty { min-height: 285px; } }
+  @media (min-width: 1280px) { #group-filters:empty { min-height: 210px; } }
   .review-toolbar__header {
     display: flex;
     align-items: center;

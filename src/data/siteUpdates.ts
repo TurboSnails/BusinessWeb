@@ -17,6 +17,13 @@ export const SITE_UPDATES: readonly SiteUpdate[] = [
     href: '/invest/my-rules#ip-owner-plan-domestic-title',
   },
   {
+    id: 'optic-recheck-2026-12-26',
+    date: '2026-12-26',
+    title: '中际旭创的便宜价从 348 元下调到 333 元：离便宜还差约 8%',
+    description: '它是离便宜价最近的公司，所以又重算了一遍。光模块这一行以前变冷时，几家美国同行的利润跌掉五成半到八成多，原来的坏年景算得太松，也比同行新易盛松。改严以后，港股的便宜价约 390 港元。就算跌到了，也先等美国四家云公司 1 月底、2 月初说清 2027 年花多少钱。',
+    href: '/research-notes/cn/300308',
+  },
+  {
     id: 'steady-pages-2026-12-26',
     date: '2026-12-26',
     title: '二十几个页面打开时，内容不再往下跳',

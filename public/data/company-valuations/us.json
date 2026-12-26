@@ -73,7 +73,7 @@
     }
   ],
   "asOf": "2026-12-25",
-  "generatedAt": "2026-12-25T23:29:06.771Z",
+  "generatedAt": "2026-12-26T02:57:43.122Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -1967,13 +1967,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -2997,13 +2997,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -3205,13 +3205,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -3550,13 +3550,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -4266,13 +4266,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -4583,13 +4583,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -5687,13 +5687,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -5867,13 +5867,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -7001,13 +7001,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -7181,13 +7181,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -7658,13 +7658,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -7995,13 +7995,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -8202,13 +8202,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -9599,13 +9599,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -10347,13 +10347,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -12163,13 +12163,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -12343,13 +12343,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -12680,13 +12680,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -13696,13 +13696,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -14315,13 +14315,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -14754,13 +14754,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -14926,13 +14926,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -15098,13 +15098,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -15409,13 +15409,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -15581,13 +15581,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -15753,13 +15753,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -15925,13 +15925,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -16097,13 +16097,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -18390,7 +18390,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -18703,7 +18703,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -18886,7 +18886,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -19494,7 +19494,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -19677,7 +19677,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -20271,7 +20271,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -20728,7 +20728,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -20911,7 +20911,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -21094,7 +21094,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -21537,7 +21537,7 @@
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -25427,13 +25427,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -25607,13 +25607,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -25944,13 +25944,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -26772,13 +26772,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -27650,13 +27650,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -27857,13 +27857,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -28448,13 +28448,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -28628,13 +28628,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -28938,13 +28938,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -29282,13 +29282,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -29490,13 +29490,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -31381,13 +31381,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -32256,13 +32256,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -32603,13 +32603,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -35414,13 +35414,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -36313,13 +36313,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -38153,13 +38153,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -41320,13 +41320,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -41511,13 +41511,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -47535,13 +47535,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -48193,13 +48193,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -48384,13 +48384,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -56951,13 +56951,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -57131,13 +57131,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -62577,13 +62577,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -66346,13 +66346,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
@@ -70570,13 +70570,13 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         },
         {
           "id": "dcf-auto",
           "title": "DCF 旧自动值（字段口径未核，仅存档）",
           "url": "data/dcf-auto.json",
-          "asOf": "2026-12-25"
+          "asOf": "2026-12-26"
         }
       ],
       "review": {
