@@ -442,6 +442,12 @@ export const catalog: StrategyGroup[] = [
     sources: [298],
   },
   {
+    title: 'BTC、ETH 季度与永续合约的十日价差', market: '期货期权', level: '亏损或落后',
+    metric: { days: 10, net: -0.058 },
+    finding: 'BTC 卖季度买永续 90 天，价差平均赚 10.00 基点，资金费和交易成本合计支出 15.75 基点。两币两个方向净均全负。每分钟最多占两腿较小成交量的 1% 时，129 笔模拟交易仅 11 笔能在五分钟内覆盖开仓和平仓。',
+    sources: [337],
+  },
+  {
     title: 'BTC 跨平台做空高费率永续、做多低费率永续', market: '期货期权', level: '亏损或落后',
     metric: { days: 10, net: -0.051 },
     finding: 'Binance 与 Bybit 日费差超过 2.7 基点后配对，BTC 192 个起点，ETH 162 个起点。十天只收到按当日费差外推的约 18%，未覆盖成本。两所各放 5,000 USDT，BTC 账户亏 269.72，ETH 亏 232.65。',
