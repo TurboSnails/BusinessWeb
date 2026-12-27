@@ -1,0 +1,710 @@
+{
+  "rules": {
+    "F": {
+      "bestDates": [
+        "2021-07-02",
+        "2022-02-07"
+      ],
+      "bestCodes": [
+        "300343",
+        "002667"
+      ],
+      "noOne": {
+        "net": 0.0008375789186540909,
+        "industry": -0.007305131023760466
+      },
+      "noTwo": {
+        "net": -0.0007899631559871684,
+        "industry": -0.008920756352263623
+      },
+      "accountMinusOne": 41288.57102278533,
+      "accountMinusTwo": 25395.497022785246,
+      "ratings": 1,
+      "exRating": {
+        "net": 0.003817547726039371,
+        "industry": -0.004415942375275291
+      }
+    },
+    "FY": {
+      "bestDates": [
+        "2020-02-11",
+        "2021-04-30"
+      ],
+      "bestCodes": [
+        "300102",
+        "600733"
+      ],
+      "noOne": {
+        "net": -0.002437162307000091,
+        "industry": -0.0077332017507248715
+      },
+      "noTwo": {
+        "net": -0.004745243708725591,
+        "industry": -0.009984799115397888
+      },
+      "accountMinusOne": -8576.125504611264,
+      "accountMinusTwo": -15278.799204611263,
+      "ratings": 0,
+      "exRating": {
+        "net": 0.0005652300212095571,
+        "industry": -0.006062973644153432
+      }
+    },
+    "FN": {
+      "bestDates": [
+        "2021-07-02",
+        "2022-02-07"
+      ],
+      "bestCodes": [
+        "300343",
+        "002667"
+      ],
+      "noOne": {
+        "net": 0.00374279648165298,
+        "industry": -0.005620600288081865
+      },
+      "noTwo": {
+        "net": 0.0016010555819677217,
+        "industry": -0.007749734937936837
+      },
+      "accountMinusOne": 39711.67793824599,
+      "accountMinusTwo": 23818.60393824597,
+      "ratings": 1,
+      "exRating": {
+        "net": 0.007665599175161113,
+        "industry": -0.0018144115112166393
+      }
+    },
+    "FV": {
+      "bestDates": [
+        "2021-07-02",
+        "2020-02-11"
+      ],
+      "bestCodes": [
+        "300343",
+        "300102"
+      ],
+      "noOne": {
+        "net": 0.005701978222292864,
+        "industry": -0.009760575316891899
+      },
+      "noTwo": {
+        "net": -0.0030526286697340416,
+        "industry": -0.014747811732195939
+      },
+      "accountMinusOne": 7362.222370000007,
+      "accountMinusTwo": -1916.5305299999964,
+      "ratings": 0,
+      "exRating": {
+        "net": 0.031245883632228962,
+        "industry": 0.01609132464660647
+      }
+    },
+    "C": {
+      "bestDates": [
+        "2023-04-20",
+        "2021-06-24"
+      ],
+      "bestCodes": [
+        "300157",
+        "601975"
+      ],
+      "noOne": {
+        "net": -0.008200585244773694,
+        "industry": -0.007608580520205757
+      },
+      "noTwo": {
+        "net": -0.008684772551768088,
+        "industry": -0.008071228092795223
+      },
+      "accountMinusOne": -127441.83803186967,
+      "accountMinusTwo": -137873.55030186963,
+      "ratings": 7,
+      "exRating": {
+        "net": -0.0071832416398616575,
+        "industry": -0.006964090576431211
+      }
+    },
+    "CY": {
+      "bestDates": [
+        "2019-02-01",
+        "2020-02-05"
+      ],
+      "bestCodes": [
+        "600988",
+        "600979"
+      ],
+      "noOne": {
+        "net": -0.014648282867169913,
+        "industry": -0.014622605416192726
+      },
+      "noTwo": {
+        "net": -0.016160931076129068,
+        "industry": -0.015349407891770573
+      },
+      "accountMinusOne": -39053.2886489276,
+      "accountMinusTwo": -42908.45704892764,
+      "ratings": 4,
+      "exRating": {
+        "net": -0.0133571321845669,
+        "industry": -0.015097994571272116
+      }
+    },
+    "CN": {
+      "bestDates": [
+        "2023-04-20",
+        "2021-06-24"
+      ],
+      "bestCodes": [
+        "300157",
+        "601975"
+      ],
+      "noOne": {
+        "net": -0.007343179299152148,
+        "industry": -0.007141512793149961
+      },
+      "noTwo": {
+        "net": -0.007887139290320923,
+        "industry": -0.007661750564012465
+      },
+      "accountMinusOne": -95453.56256464258,
+      "accountMinusTwo": -106245.16146464244,
+      "ratings": 3,
+      "exRating": {
+        "net": -0.006306964417893312,
+        "industry": -0.0063489343258399545
+      }
+    },
+    "CV": {
+      "bestDates": [
+        "2018-10-26",
+        "2020-02-05"
+      ],
+      "bestCodes": [
+        "600683",
+        "600509"
+      ],
+      "noOne": {
+        "net": -0.010231383904414842,
+        "industry": -0.00463265345911707
+      },
+      "noTwo": {
+        "net": -0.012813207856923085,
+        "industry": -0.005780615981804667
+      },
+      "accountMinusOne": -15803.881391885463,
+      "accountMinusTwo": -19628.852211885467,
+      "ratings": 0,
+      "exRating": {
+        "net": -0.007296751891332994,
+        "industry": -0.0023620941559696616
+      }
+    },
+    "S": {
+      "bestDates": [
+        "2022-04-26",
+        "2022-03-18"
+      ],
+      "bestCodes": [
+        "002183",
+        "000626"
+      ],
+      "noOne": {
+        "net": -0.009325393268901151,
+        "industry": -0.009244015709000058
+      },
+      "noTwo": {
+        "net": -0.010025067648291508,
+        "industry": -0.009885858801979043
+      },
+      "accountMinusOne": -171496.36421454675,
+      "accountMinusTwo": -180886.20753454673,
+      "ratings": 0,
+      "exRating": {
+        "net": -0.008500731012742558,
+        "industry": -0.008534299676193124
+      }
+    },
+    "SY": {
+      "bestDates": [
+        "2015-03-31",
+        "2021-12-24"
+      ],
+      "bestCodes": [
+        "002356",
+        "603398"
+      ],
+      "noOne": {
+        "net": -0.020464341353404733,
+        "industry": -0.022269359489290975
+      },
+      "noTwo": {
+        "net": -0.022016978749681587,
+        "industry": -0.023537089017093303
+      },
+      "accountMinusOne": -66600.98406813512,
+      "accountMinusTwo": -71201.06977813512,
+      "ratings": 0,
+      "exRating": {
+        "net": -0.01843295551348154,
+        "industry": -0.020553636965206727
+      }
+    },
+    "SN": {
+      "bestDates": [
+        "2022-04-26",
+        "2022-03-18"
+      ],
+      "bestCodes": [
+        "002183",
+        "000626"
+      ],
+      "noOne": {
+        "net": -0.007411013365994695,
+        "industry": -0.007222159068723579
+      },
+      "noTwo": {
+        "net": -0.008221318975986434,
+        "industry": -0.007965114977269202
+      },
+      "accountMinusOne": -118739.58834963088,
+      "accountMinusTwo": -128129.43166963081,
+      "ratings": 0,
+      "exRating": {
+        "net": -0.0064558429924831085,
+        "industry": -0.006400651621404685
+      }
+    },
+    "SV": {
+      "bestDates": [
+        "2016-06-13",
+        "2021-12-24"
+      ],
+      "bestCodes": [
+        "002418",
+        "603398"
+      ],
+      "noOne": {
+        "net": -0.02278008718504775,
+        "industry": -0.024113003249147134
+      },
+      "noTwo": {
+        "net": -0.02504433626000045,
+        "industry": -0.02586849190840367
+      },
+      "accountMinusOne": -36418.34646799001,
+      "accountMinusTwo": -41018.43217799002,
+      "ratings": 0,
+      "exRating": {
+        "net": -0.019786621131998333,
+        "industry": -0.02173692203142123
+      }
+    }
+  },
+  "tape": {
+    "300343": [
+      {
+        "day": "2021-07-05",
+        "open": 3.37,
+        "high": 3.4,
+        "low": 3.34,
+        "volume": 2434000,
+        "dayLow": 3.32,
+        "dayHigh": 4.03,
+        "dayVol": 238635226,
+        "dailyOpen": 3.37,
+        "volumeDiff": 0,
+        "closeOK": true,
+        "highOK": true,
+        "lowOK": true,
+        "reference": 3.36
+      },
+      {
+        "day": "2021-07-06",
+        "open": 4.41,
+        "high": 4.82,
+        "low": 4.26,
+        "volume": 120462744,
+        "dayLow": 4.26,
+        "dayHigh": 4.84,
+        "dayVol": 381934424,
+        "dailyOpen": 4.41,
+        "volumeDiff": 0,
+        "closeOK": true,
+        "highOK": true,
+        "lowOK": true,
+        "reference": 4.03
+      },
+      {
+        "day": "2021-07-07",
+        "open": 5.01,
+        "high": 5.45,
+        "low": 5.01,
+        "volume": 114200793,
+        "dayLow": 5.01,
+        "dayHigh": 5.81,
+        "dayVol": 353047245,
+        "dailyOpen": 5.01,
+        "volumeDiff": 0,
+        "closeOK": true,
+        "highOK": true,
+        "lowOK": true,
+        "reference": 4.84
+      },
+      {
+        "day": "2021-07-08",
+        "open": 6.11,
+        "high": 6.11,
+        "low": 5.67,
+        "volume": 76348329,
+        "dayLow": 5.56,
+        "dayHigh": 6.11,
+        "dayVol": 362766203,
+        "dailyOpen": 6.11,
+        "volumeDiff": 0,
+        "closeOK": true,
+        "highOK": true,
+        "lowOK": true,
+        "reference": 5.81
+      },
+      {
+        "day": "2021-07-09",
+        "open": 5.83,
+        "high": 5.88,
+        "low": 5.61,
+        "volume": 31816025,
+        "dayLow": 5.52,
+        "dayHigh": 5.98,
+        "dayVol": 261296854,
+        "dailyOpen": 5.83,
+        "volumeDiff": 0,
+        "closeOK": true,
+        "highOK": true,
+        "lowOK": true,
+        "reference": 5.95
+      },
+      {
+        "day": "2021-07-12",
+        "open": 6.07,
+        "high": 6.47,
+        "low": 6.07,
+        "volume": 59620653,
+        "dayLow": 5.73,
+        "dayHigh": 7.05,
+        "dayVol": 355769734,
+        "dailyOpen": 6.07,
+        "volumeDiff": 0,
+        "closeOK": true,
+        "highOK": true,
+        "lowOK": true,
+        "reference": 5.9
+      },
+      {
+        "day": "2021-07-13",
+        "open": 6.43,
+        "high": 6.69,
+        "low": 6.36,
+        "volume": 34108254,
+        "dayLow": 6.36,
+        "dayHigh": 7.55,
+        "dayVol": 280743138,
+        "dailyOpen": 6.43,
+        "volumeDiff": 0,
+        "closeOK": true,
+        "highOK": true,
+        "lowOK": true,
+        "reference": 6.56
+      },
+      {
+        "day": "2021-07-14",
+        "open": 7.1,
+        "high": 7.11,
+        "low": 6.83,
+        "volume": 24757269,
+        "dayLow": 6.46,
+        "dayHigh": 7.26,
+        "dayVol": 238473983,
+        "dailyOpen": 7.1,
+        "volumeDiff": 0,
+        "closeOK": true,
+        "highOK": true,
+        "lowOK": true,
+        "reference": 7.06
+      },
+      {
+        "day": "2021-07-15",
+        "open": 6.91,
+        "high": 7.15,
+        "low": 6.91,
+        "volume": 35642036,
+        "dayLow": 6.91,
+        "dayHigh": 7.98,
+        "dayVol": 241492729,
+        "dailyOpen": 6.91,
+        "volumeDiff": 0,
+        "closeOK": true,
+        "highOK": true,
+        "lowOK": true,
+        "reference": 6.65
+      },
+      {
+        "day": "2021-07-16",
+        "open": 8.64,
+        "high": 8.64,
+        "low": 8.01,
+        "volume": 58687273,
+        "dayLow": 8.01,
+        "dayHigh": 9.3,
+        "dayVol": 269738634,
+        "dailyOpen": 8.64,
+        "volumeDiff": 0,
+        "closeOK": true,
+        "highOK": true,
+        "lowOK": true,
+        "reference": 7.98
+      },
+      {
+        "day": "2021-07-19",
+        "open": 8.42,
+        "high": 8.91,
+        "low": 8.42,
+        "volume": 38257281,
+        "dayLow": 8.24,
+        "dayHigh": 9.07,
+        "dayVol": 223947764,
+        "dailyOpen": 8.42,
+        "volumeDiff": 0,
+        "closeOK": true,
+        "highOK": true,
+        "lowOK": true,
+        "reference": 8.54
+      }
+    ],
+    "300102": [
+      {
+        "day": "2020-02-12",
+        "open": 4.14,
+        "high": 4.21,
+        "low": 4.11,
+        "volume": 688300,
+        "dayLow": 4.11,
+        "dayHigh": 4.47,
+        "dayVol": 17285214,
+        "dailyOpen": 4.14,
+        "volumeDiff": 0,
+        "closeOK": true,
+        "highOK": true,
+        "lowOK": true,
+        "reference": 4.12
+      },
+      {
+        "day": "2020-02-13",
+        "open": 4.36,
+        "high": 4.36,
+        "low": 4.13,
+        "volume": 2200100,
+        "dayLow": 4.13,
+        "dayHigh": 4.67,
+        "dayVol": 26175732,
+        "dailyOpen": 4.36,
+        "volumeDiff": 0,
+        "closeOK": true,
+        "highOK": true,
+        "lowOK": true,
+        "reference": 4.32
+      },
+      {
+        "day": "2020-02-14",
+        "open": 4.44,
+        "high": 4.54,
+        "low": 4.44,
+        "volume": 1342600,
+        "dayLow": 4.44,
+        "dayHigh": 4.98,
+        "dayVol": 45257268,
+        "dailyOpen": 4.44,
+        "volumeDiff": 0,
+        "closeOK": true,
+        "highOK": true,
+        "lowOK": true,
+        "reference": 4.53
+      },
+      {
+        "day": "2020-02-17",
+        "open": 5.48,
+        "high": 5.48,
+        "low": 5.48,
+        "volume": 4633595,
+        "dayLow": 5.25,
+        "dayHigh": 5.48,
+        "dayVol": 30341895,
+        "dailyOpen": 5.48,
+        "volumeDiff": 0,
+        "closeOK": true,
+        "highOK": true,
+        "lowOK": true,
+        "reference": 4.98
+      },
+      {
+        "day": "2020-02-18",
+        "open": 5.95,
+        "high": 6.03,
+        "low": 5.81,
+        "volume": 25800622,
+        "dayLow": 5.81,
+        "dayHigh": 6.03,
+        "dayVol": 29045571,
+        "dailyOpen": 5.95,
+        "volumeDiff": 0,
+        "closeOK": true,
+        "highOK": true,
+        "lowOK": true,
+        "reference": 5.48
+      },
+      {
+        "day": "2020-02-19",
+        "open": 6.63,
+        "high": 6.63,
+        "low": 6.63,
+        "volume": 6708800,
+        "dayLow": 6.21,
+        "dayHigh": 6.63,
+        "dayVol": 71895213,
+        "dailyOpen": 6.63,
+        "volumeDiff": 0,
+        "closeOK": true,
+        "highOK": true,
+        "lowOK": true,
+        "reference": 6.03
+      },
+      {
+        "day": "2020-02-20",
+        "open": 7.0,
+        "high": 7.29,
+        "low": 7.0,
+        "volume": 53015400,
+        "dayLow": 7.0,
+        "dayHigh": 7.29,
+        "dayVol": 64133464,
+        "dailyOpen": 7.0,
+        "volumeDiff": 0,
+        "closeOK": true,
+        "highOK": true,
+        "lowOK": true,
+        "reference": 6.63
+      },
+      {
+        "day": "2020-02-21",
+        "open": 8.02,
+        "high": 8.02,
+        "low": 8.02,
+        "volume": 4888226,
+        "dayLow": 8.02,
+        "dayHigh": 8.02,
+        "dayVol": 6950746,
+        "dailyOpen": 8.02,
+        "volumeDiff": 0,
+        "closeOK": true,
+        "highOK": true,
+        "lowOK": true,
+        "reference": 7.29
+      },
+      {
+        "day": "2020-02-24",
+        "open": 7.51,
+        "high": 7.81,
+        "low": 7.48,
+        "volume": 37762060,
+        "dayLow": 7.24,
+        "dayHigh": 8.35,
+        "dayVol": 179180621,
+        "dailyOpen": 7.51,
+        "volumeDiff": 0,
+        "closeOK": true,
+        "highOK": true,
+        "lowOK": true,
+        "reference": 8.02
+      },
+      {
+        "day": "2020-02-25",
+        "open": 8.2,
+        "high": 8.4,
+        "low": 7.75,
+        "volume": 23863903,
+        "dayLow": 7.75,
+        "dayHigh": 9.02,
+        "dayVol": 186053804,
+        "dailyOpen": 8.2,
+        "volumeDiff": 0,
+        "closeOK": true,
+        "highOK": true,
+        "lowOK": true,
+        "reference": 8.2
+      },
+      {
+        "day": "2020-02-26",
+        "open": 7.6,
+        "high": 7.6,
+        "low": 7.6,
+        "volume": 9168900,
+        "dayLow": 7.6,
+        "dayHigh": 7.6,
+        "dayVol": 13091300,
+        "dailyOpen": 7.6,
+        "volumeDiff": 0,
+        "closeOK": true,
+        "highOK": true,
+        "lowOK": true,
+        "reference": 8.44
+      },
+      {
+        "day": "2020-02-27",
+        "open": 6.84,
+        "high": 7.1,
+        "low": 6.84,
+        "volume": 39110900,
+        "dayLow": 6.84,
+        "dayHigh": 7.32,
+        "dayVol": 118801152,
+        "dailyOpen": 6.84,
+        "volumeDiff": 0,
+        "closeOK": true,
+        "highOK": true,
+        "lowOK": true,
+        "reference": 7.6
+      },
+      {
+        "day": "2020-02-28",
+        "open": 6.16,
+        "high": 6.35,
+        "low": 6.16,
+        "volume": 18728700,
+        "dayLow": 6.16,
+        "dayHigh": 6.49,
+        "dayVol": 104332858,
+        "dailyOpen": 6.16,
+        "volumeDiff": 0,
+        "closeOK": true,
+        "highOK": true,
+        "lowOK": true,
+        "reference": 6.84
+      },
+      {
+        "day": "2020-03-02",
+        "open": 6.24,
+        "high": 6.3,
+        "low": 6.1,
+        "volume": 12577700,
+        "dayLow": 5.98,
+        "dayHigh": 6.46,
+        "dayVol": 91809780,
+        "dailyOpen": 6.24,
+        "volumeDiff": 0,
+        "closeOK": true,
+        "highOK": true,
+        "lowOK": true,
+        "reference": 6.16
+      }
+    ]
+  }
+}

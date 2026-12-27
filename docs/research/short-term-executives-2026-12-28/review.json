@@ -1,0 +1,482 @@
+[
+  {
+    "id": "1206361030",
+    "kind": "CN",
+    "roleResigned": true,
+    "formal": "notConfirmed",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1207490561",
+    "kind": "CN",
+    "roleResigned": true,
+    "formal": "notConfirmed",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1206928216",
+    "kind": "CN",
+    "roleResigned": true,
+    "formal": "notConfirmed",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1207087721",
+    "kind": "CN",
+    "roleResigned": true,
+    "formal": "notConfirmed",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1201777739",
+    "kind": "CN",
+    "roleResigned": true,
+    "formal": "notConfirmed",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1208616424",
+    "kind": "CN",
+    "roleResigned": true,
+    "formal": "notConfirmed",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1212740387",
+    "kind": "CN",
+    "roleResigned": true,
+    "formal": "notConfirmed",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1210526138",
+    "kind": "CN",
+    "roleResigned": true,
+    "formal": "notConfirmed",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1207547989",
+    "kind": "CN",
+    "roleResigned": true,
+    "formal": "notConfirmed",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1215127115",
+    "kind": "CN",
+    "roleResigned": true,
+    "formal": "notConfirmed",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1210638042",
+    "kind": "CY",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": false,
+    "note": "评级机构转述董事长离职和接任，非公司首次披露"
+  },
+  {
+    "id": "1209167298",
+    "kind": "CY",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1207186795",
+    "kind": "CY",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1204236887",
+    "kind": "CY",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1215185577",
+    "kind": "CY",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1205711244",
+    "kind": "CY",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1202324633",
+    "kind": "CY",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1214410488",
+    "kind": "CY",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1207292346",
+    "kind": "CY",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1216237350",
+    "kind": "CY",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1205871111",
+    "kind": "FN",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": true,
+    "note": "正文明确聘任副总裁兼财务总监"
+  },
+  {
+    "id": "1206911040",
+    "kind": "FN",
+    "roleResigned": true,
+    "formal": "notConfirmed",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1214260363",
+    "kind": "FN",
+    "roleResigned": true,
+    "formal": "uncertain",
+    "issuer": true,
+    "note": "新聘总会计师，无法确认是否同时兼任财务负责人"
+  },
+  {
+    "id": "1202089350",
+    "kind": "FN",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": true,
+    "note": "正文披露已聘任新财务总监"
+  },
+  {
+    "id": "1210898652",
+    "kind": "FN",
+    "roleResigned": true,
+    "formal": "notConfirmed",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1205013132",
+    "kind": "FN",
+    "roleResigned": true,
+    "formal": "notConfirmed",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1205110644",
+    "kind": "FN",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": true,
+    "note": "标题仅写高级管理人员，正文含财务总监任命"
+  },
+  {
+    "id": "1202387992",
+    "kind": "FN",
+    "roleResigned": true,
+    "formal": "notConfirmed",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1204299089",
+    "kind": "FN",
+    "roleResigned": true,
+    "formal": "notConfirmed",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1202186037",
+    "kind": "FN",
+    "roleResigned": true,
+    "formal": "notConfirmed",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1217302794",
+    "kind": "FY",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1208276106",
+    "kind": "FY",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1211875561",
+    "kind": "FY",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1213288957",
+    "kind": "FY",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1214923402",
+    "kind": "FY",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1207976615",
+    "kind": "FY",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1206908280",
+    "kind": "FY",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1207863460",
+    "kind": "FY",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1210293430",
+    "kind": "FY",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1215856038",
+    "kind": "FY",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1209186283",
+    "kind": "SN",
+    "roleResigned": true,
+    "formal": "notConfirmed",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1200670514",
+    "kind": "SN",
+    "roleResigned": true,
+    "formal": "notConfirmed",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1208570275",
+    "kind": "SN",
+    "roleResigned": true,
+    "formal": "notConfirmed",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1212709830",
+    "kind": "SN",
+    "roleResigned": true,
+    "formal": "notConfirmed",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1205560013",
+    "kind": "SN",
+    "roleResigned": true,
+    "formal": "notConfirmed",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1206021751",
+    "kind": "SN",
+    "roleResigned": true,
+    "formal": "notConfirmed",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1203669101",
+    "kind": "SN",
+    "roleResigned": true,
+    "formal": "notConfirmed",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1205556840",
+    "kind": "SN",
+    "roleResigned": true,
+    "formal": "notConfirmed",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1207417333",
+    "kind": "SN",
+    "roleResigned": true,
+    "formal": "notConfirmed",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1207179790",
+    "kind": "SN",
+    "roleResigned": true,
+    "formal": "notConfirmed",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1212071640",
+    "kind": "SY",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1202057204",
+    "kind": "SY",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1211780576",
+    "kind": "SY",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1208142845",
+    "kind": "SY",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1209216391",
+    "kind": "SY",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1217394448",
+    "kind": "SY",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1214977346",
+    "kind": "SY",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1211403803",
+    "kind": "SY",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1216560995",
+    "kind": "SY",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": true,
+    "note": ""
+  },
+  {
+    "id": "1205955149",
+    "kind": "SY",
+    "roleResigned": true,
+    "formal": "yes",
+    "issuer": true,
+    "note": ""
+  }
+]

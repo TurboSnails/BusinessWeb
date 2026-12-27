@@ -1,0 +1,68 @@
+[
+  {
+    "id": "1210429053",
+    "kind": "context",
+    "code": "300343",
+    "path": "finalpage/2021-07-06/1210429053.PDF",
+    "title": "股票交易异常波动公告",
+    "date": "2021-07-06",
+    "sha256": "12eae1803f15358047ca6089674dfbde064b0e41e8ad2015575cd996b7b4bd91",
+    "codeFound": true,
+    "length": 1524
+  },
+  {
+    "id": "1210417764",
+    "kind": "context",
+    "code": "300343",
+    "path": "finalpage/2021-07-05/1210417764.PDF",
+    "title": "2021年半年度业绩预告",
+    "date": "2021-07-05",
+    "sha256": "1a719f85b522afef7dc309ba49cf1f74d6df7f811c0100eedf5a66bd593a7220",
+    "codeFound": true,
+    "length": 568
+  },
+  {
+    "id": "1210399626",
+    "kind": "context",
+    "code": "300343",
+    "path": "finalpage/2021-07-02/1210399626.PDF",
+    "title": "关于公司财务总监辞职的公告",
+    "date": "2021-07-02",
+    "sha256": "28aa6757b5ca73a7ecf112dd96096b3e04e6ae3830d35eaae7447f6dd203101f",
+    "codeFound": true,
+    "length": 586
+  },
+  {
+    "id": "1207310091",
+    "kind": "context",
+    "code": "300102",
+    "path": "finalpage/2020-02-17/1207310091.PDF",
+    "title": "股价异动公告",
+    "date": "2020-02-17",
+    "sha256": "7c4ce341ae67f9bea0f74d153c68782ba73c6c07f1859af7a16bb19c72fe34a8",
+    "codeFound": true,
+    "length": 1169
+  },
+  {
+    "id": "1207307300",
+    "kind": "context",
+    "code": "300102",
+    "path": "finalpage/2020-02-14/1207307300.PDF",
+    "title": "关于出售参股公司股权的完成公告",
+    "date": "2020-02-14",
+    "sha256": "f3e752b343eaad6cde3aa258e3d9962e7036574a7adc4d08835d426602cc3eaf",
+    "codeFound": true,
+    "length": 477
+  },
+  {
+    "id": "1207302349",
+    "kind": "context",
+    "code": "300102",
+    "path": "finalpage/2020-02-11/1207302349.PDF",
+    "title": "关于公司财务负责人辞职暨聘任副总经理兼财务负责人的公告",
+    "date": "2020-02-11",
+    "sha256": "7743638f518e403c793d96b75c42500b5ac0517dcce6bdc24156dbe6de72a4ce",
+    "codeFound": true,
+    "length": 864
+  }
+]
