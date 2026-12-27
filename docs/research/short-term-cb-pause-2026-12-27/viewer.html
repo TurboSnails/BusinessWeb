@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分红期间的转股窗口 · L-306</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#142f44;background:#f0f5f6;font:16px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:960px;margin:auto;padding:32px 4vw}
+a{color:#08645f;text-underline-offset:4px}
+h1{font-size:clamp(24px,4vw,36px);letter-spacing:-.03em;margin:0}
+p{margin:6px 0 18px}
+header{background:#14354f;color:white;padding:20px 4%;border-radius:14px 14px 0 0}
+h2{font-size:18px;margin:0}
+#days{font-size:14px;color:#cfe1e8;font-weight:400}
+#sequence{display:grid;grid-template-columns:1fr 1fr 1.1fr;margin-top:20px}
+#sequence div{border-top:2px dashed #91afc0;padding-top:10px;position:relative;color:#d3e3eb}
+#sequence div:before{position:absolute;content:"";top:-5px;left:0;width:8px;height:8px;background:currentColor;border-radius:50%}
+#sequence div:last-child{color:#87f0d8;border-top:2px solid}
+strong{display:block;font-size:clamp(19px,3vw,30px);line-height:1.4}
+#note{margin:12px 0 0;font-size:14px}
+section{background:white;padding:18px 3%;border-radius:0 0 14px 14px}
+label{display:flex;align-items:center;justify-content:space-between;font-weight:600}
+select,button{cursor:pointer;font:inherit;color:inherit;background:white;border:0}
+select{font-size:15px;border:1px solid #9bafbb;border-radius:6px;padding:7px}
+button:focus-visible,select:focus-visible{outline:3px solid #ac460c;outline-offset:1px}
+button,.axis{display:grid;align-items:center;grid-template-columns:30% 1fr 6em;gap:12px;width:100%;padding:8px 12px;text-align:left;min-height:45px}
+button:hover{background:#f1f6f9}
+button[aria-pressed=true]{background:#e1f5ef;border-radius:6px;font-weight:bold;box-shadow:inset 4px 0 #08756d}
+.axis,footer{font-size:14px;color:#486376}
+.axis{font-size:inherit;margin-top:8px}
+.axis small:nth-child(2){display:flex;justify-content:space-between}
+.axis small:last-child,b{text-align:right}
+.track{position:relative;background:linear-gradient(90deg,transparent calc(50% - .5px),#708596 0 calc(50% + .5px),transparent 0);height:26px}
+i{position:absolute;top:7px;height:12px;border-radius:2px;background:#08766a}
+.neg{background:#b55c31}
+footer{padding-top:15px}
+@media(max-width:590px){
+ main{padding:16px 10px}section{padding:12px 6px}body{font-size:14px}
+ button,.axis{padding:6px;gap:5px;grid-template-columns:39% 1fr 4.95em}
+ select{font-size:14px}label{padding-inline:6px}header{padding:14px 10px}
+ #sequence{font-size:12px}#days{display:block}#note{font-size:13px}
+}
+#rows button:nth-child(4){border-top:1px solid #bdcfd7}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}
+td,th{padding:6px 4px;border-bottom:1px solid #dbe4e8}
+th:first-child,td:first-child{text-align:left}
+caption{text-align:left;font-size:17px;font-weight:600;margin:18px 0 5px}
+td:last-child{color:#00665c}td.loss:last-child{color:#a64b20}
+@media(max-width:480px){td,th{padding:6px 1px;font-size:12px}select{max-width:62%}}
+</style>
+<main>
+<h1>分红期间，暂停转股值得买吗？</h1>
+<p>深市可转债 · 暂停或恢复转股首日开盘买，五个交易日后开盘卖。选择一行，查看当组收益由哪些年份贡献。</p>
+<header aria-live="polite">
+<h2><span id="rule"></span>　<span id="days"></span></h2>
+<div id="sequence">
+<div>五日毛均<strong id="gross"></strong></div>
+<div>五日净均<strong id="net"></strong></div>
+<div>净收益中位数<strong id="median"></strong></div>
+</div>
+<p id="note"></p>
+<p id="orders" style="font-size:14px;color:#a6edda;margin:6px 0 0"></p>
+</header>
+<section>
+<label>比较六组
+<select aria-label="切换比较指标">
+<option value="net">五日净均</option>
+<option value="gross">五日毛均</option>
+<option value="median">净收益中位数</option>
+<option value="A">净均减同转股价值毛均</option>
+<option value="B">净均减同类券毛均</option>
+<option value="equal">同费率净均差</option>
+<option value="drop">去最大五笔差值后</option>
+<option value="double">双倍费用差值</option>
+<option value="delay">晚一天交易差值</option>
+</select>
+</label>
+<div class="axis"><small>入场日</small><small><span id="lo"></span><span>0</span><span id="hi"></span></small><small id="unit"></small></div>
+<div id="rows"></div>
+<table><caption id="yearTitle"></caption>
+<thead><tr><th>年份</th><th>笔数</th><th>五日净均</th><th>差值¹</th><th>盈亏²（元）</th></tr></thead>
+<tbody id="years"></tbody></table>
+</section>
+<footer>
+<p>¹ 默认差值为目标净均减同日五只同类券的毛均，单位为百分点。同类券按价格、转股价值、发行规模和近期涨幅匹配。低溢价指前一日转股溢价率不超过 10%。</p>
+<p>² 百万账户每份十万元，扣费及占款成本，按买入年归属。剔除最大五笔盈利只扣掉已成交订单的贡献，不重新分配资金。表中仅列有信号的年份。</p>
+<p>六组均未通过观察标准。历史模拟无法保证开盘成交。</p>
+<a href="RESULTS.md">查看 L-306 回测报告</a>
+</footer>
+</main>
+<script>
+const data={"IN":{"n":487,"net":-0.0006019572858563667,"gross":0.002400740889549176,"equal":-0.00021393632971233113,"median":-0.003408118396729276,"positive":191,"double":-0.006199889349481606,"delay":-0.0014578216738539754,"A":-0.0029656242261273838,"B":-0.0032061723251491734,"drop":-0.0054049438824432935,"after":-22504.275894151553,"accepted":416,"remaining":-115964.08104867044,"years":{"2018":{"n":4,"net":0.0008078669820190676,"B":-0.00262229358759033,"pnl":152.13331762000712},"2019":{"n":7,"net":0.017444780015808386,"B":0.009481761230761606,"pnl":11323.046875123306},"2020":{"n":15,"net":0.0056561963234105,"B":-0.004348616231392048,"pnl":7296.947568968474},"2021":{"n":37,"net":0.009351976176016834,"B":0.0020261391834705497,"pnl":31049.227846952883},"2022":{"n":46,"net":0.009224787706601035,"B":2.1434427945251977e-05,"pnl":38696.48712165161},"2023":{"n":62,"net":0.004946926081997979,"B":0.00010366776223069201,"pnl":19903.749392706326},"2024":{"n":130,"net":-0.006135460957392957,"B":-0.006643941510891217,"pnl":-57187.47763317239},"2025":{"n":130,"net":-0.0023292666382335957,"B":-0.005287242922520987,"pnl":-28438.28629281237},"2026":{"n":56,"net":-0.008571415245904218,"B":-0.0014890427058990127,"pnl":-45300.104091188805}}},"INlow":{"n":69,"net":0.014417594945509902,"gross":0.017465419467128863,"equal":0.015455477275864224,"median":-0.000580017293816959,"positive":34,"double":0.009432797874265805,"delay":0.021629625282529118,"A":0.008255398525288891,"B":0.012471506270695357,"drop":-0.0022727947374389552,"after":91671.68834580445,"accepted":69,"remaining":-1419.2653981279927,"years":{"2019":{"n":3,"net":0.024728554816447756,"B":0.015654336883920792,"pnl":6949.337449978083},"2020":{"n":6,"net":0.03648254826281472,"B":0.04169464867877173,"pnl":20430.94064649751},"2021":{"n":8,"net":0.03774519854604588,"B":0.03664317701596304,"pnl":28192.69723704797},"2022":{"n":4,"net":0.039115713176390454,"B":0.03095367506410059,"pnl":14814.55619503725},"2023":{"n":3,"net":0.007281405350710053,"B":-0.010392503780061868,"pnl":1928.652955962479},"2024":{"n":9,"net":0.004327603821097796,"B":-0.010079932615970004,"pnl":3375.6555900840845},"2025":{"n":30,"net":-0.002899364073766031,"B":-0.007514627982821344,"pnl":-9132.534963106811},"2026":{"n":6,"net":0.04491615465183222,"B":0.08229644298967266,"pnl":25112.383234303263}}},"INhigh":{"n":418,"net":-0.003081261362325918,"gross":-8.601227277857194e-05,"equal":-0.002800514173695064,"median":-0.0034327606558707813,"positive":157,"double":-0.008780404704597806,"delay":-0.005268907415457883,"A":-0.004817898316672175,"B":-0.005794114485707241,"drop":-0.007369756117525719,"after":-104137.5124773696,"accepted":363,"remaining":-160722.42302384193,"years":{"2018":{"n":4,"net":0.0008078669820190676,"B":-0.00262229358759033,"pnl":152.13331762000712},"2019":{"n":4,"net":0.01198194891532886,"B":0.004852329490892216,"pnl":4373.709425145224},"2020":{"n":9,"net":-0.014894704969525644,"B":-0.03504412617150123,"pnl":-13133.993077529036},"2021":{"n":29,"net":0.0015193631084226154,"B":-0.007523388494458415,"pnl":2856.5306099049126},"2022":{"n":42,"net":0.006378032899954422,"B":-0.00292449325168859,"pnl":23881.930926614365},"2023":{"n":59,"net":0.004828223746300754,"B":0.0006373713999743816,"pnl":16805.887508919444},"2024":{"n":121,"net":-0.006913705445049294,"B":-0.006388371924563043,"pnl":-56672.68069598005},"2025":{"n":100,"net":-0.002158237407573865,"B":-0.00461902740443088,"pnl":-10502.451230040564},"2026":{"n":50,"net":-0.014989923633632591,"B":-0.011543300989367615,"pnl":-71898.57926202277}}},"OUT":{"n":674,"net":-0.0009400163641024082,"gross":0.0020438352098635653,"equal":-0.0021933945641745803,"median":-0.0018651222215573804,"positive":303,"double":-0.008167678450848209,"delay":-0.004242251421004924,"A":-0.004353545745342409,"B":-0.005192751657263097,"drop":-0.00692948497786081,"after":-65318.589182853495,"accepted":509,"remaining":-155071.7246926106,"years":{"2018":{"n":9,"net":0.007231866656177859,"B":-0.010042941683730976,"pnl":5850.29971315235},"2019":{"n":21,"net":-0.016788983478686906,"B":-0.01316144823087575,"pnl":-33702.87859545215},"2020":{"n":33,"net":-0.007142685553094897,"B":-0.009965170882621801,"pnl":-23572.062589551293},"2021":{"n":72,"net":-0.00363974122082443,"B":-0.008835883950540122,"pnl":-8210.913443766132},"2022":{"n":68,"net":0.00492920467227458,"B":-0.010236162198104802,"pnl":37899.71605535075},"2023":{"n":93,"net":-0.0023906851554291457,"B":-0.005003418702991916,"pnl":-26902.292956969737},"2024":{"n":158,"net":-0.005775308073158112,"B":-0.004717797213870112,"pnl":-31885.679443230736},"2025":{"n":157,"net":0.006902644489045793,"B":-0.002980779974026873,"pnl":8984.09735704345},"2026":{"n":63,"net":-0.002101395120439314,"B":0.0032804434783352617,"pnl":6221.12472056965}}},"OUTlow":{"n":98,"net":0.0035272184139605255,"gross":0.006542322725669972,"equal":-0.0048846106582371325,"median":-0.0005556744748984044,"positive":47,"double":-0.01091434522278934,"delay":-0.006200346517896259,"A":-0.00704157107362453,"B":-0.007908259169240636,"drop":-0.017342221159891154,"after":16890.483428776926,"accepted":97,"remaining":-64251.2572076991,"years":{"2019":{"n":7,"net":-0.02891798075933521,"B":-0.021750184979487094,"pnl":-18950.28320932718},"2020":{"n":11,"net":0.0028932958338187087,"B":-0.007234790737911308,"pnl":2662.9072657589104},"2021":{"n":19,"net":0.004807254995772947,"B":-0.00708155404754591,"pnl":8094.050766261386},"2022":{"n":3,"net":0.051616082364571936,"B":0.005115222824165176,"pnl":14684.031056810954},"2023":{"n":9,"net":-0.003630875398064479,"B":-0.010159541612505398,"pnl":-3388.948989457273},"2024":{"n":10,"net":-0.00413753429840733,"B":-0.020661780836538805,"pnl":-4593.811136169619},"2025":{"n":35,"net":0.0009169768701003246,"B":-0.018841674427812812,"pnl":-11883.95890242727},"2026":{"n":4,"net":0.07800998870280315,"B":0.13338518516752831,"pnl":30266.496577326598}}},"OUThigh":{"n":576,"net":-0.001700066725647838,"gross":0.0012784675422437251,"equal":-0.0017355140481708825,"median":-0.002304979027958509,"positive":256,"double":-0.007700363618122113,"delay":-0.003909103296881052,"A":-0.003896208102683296,"B":-0.004730738226405807,"drop":-0.006232514529653559,"after":-86861.51924597238,"accepted":452,"remaining":-148714.9686817681,"years":{"2018":{"n":9,"net":0.007231866656177859,"B":-0.010042941683730976,"pnl":5850.29971315235},"2019":{"n":14,"net":-0.010724484838362755,"B":-0.008867079856570079,"pnl":-14752.595386124975},"2020":{"n":22,"net":-0.0121606762465517,"B":-0.011330360954977046,"pnl":-26234.969855310203},"2021":{"n":53,"net":-0.006667909675831037,"B":-0.009464794670481443,"pnl":-35840.06578199381},"2022":{"n":65,"net":0.002774425701860856,"B":-0.010944687660671108,"pnl":24543.460296430236},"2023":{"n":84,"net":-0.0022578076294325028,"B":-0.0044509769626869,"pnl":-31942.38038704839},"2024":{"n":148,"net":-0.005885968463343976,"B":-0.0036405010231492546,"pnl":-17674.904543610468},"2025":{"n":122,"net":0.008619844215792443,"B":0.0015694766315674537,"pnl":34337.785052129475},"2026":{"n":59,"net":-0.0075326753796421935,"B":-0.005540216975169352,"pnl":-25148.148353596665}}}}
+const names={IN:'暂停 · 全部',INlow:'暂停 · 低溢价',INhigh:'暂停 · 高溢价',OUT:'恢复 · 全部',OUTlow:'恢复 · 低溢价',OUThigh:'恢复 · 高溢价'}
+const cash=x=>Math.round(x).toLocaleString('zh-CN')
+const el=id=>document.getElementById(id)
+const value=(x,suffix='%')=>(x<0?'−':'+')+Math.abs(x*100).toFixed(3)+suffix
+let active='INlow'
+const select=document.querySelector('select')
+for(const [k,name] of Object.entries(names)){
+ const button=document.createElement('button')
+ button.dataset.rule=k
+ button.innerHTML='<span>'+name+'</span><span class="track"><i></i></span><b></b>'
+ button.onclick=()=>{active=k;draw()}
+ el('rows').append(button)
+}
+function draw(){
+ const metric=select.value
+ const pct=['net','gross','median'].includes(metric)
+ const extent=Math.max(1,Math.ceil(100*Math.max(...Object.values(data).map(d=>Math.abs(d[metric])))))
+ el('lo').textContent='−'+extent
+ el('hi').textContent='+'+extent
+ el('unit').textContent=pct?'收益率':'百分点'
+ for(const button of el('rows').children){
+  const k=button.dataset.rule,x=data[k][metric],width=Math.abs(x)*5000/extent
+  const bar=button.querySelector('i')
+  button.setAttribute('aria-pressed',String(k===active))
+  bar.className=x<0?'neg':''
+  bar.style.width=width+'%'
+  bar.style.left=(x<0?50-width:50)+'%'
+  button.querySelector('b').textContent=value(x,pct?'%':'')
+ }
+ const a=data[active]
+ el('rule').textContent=names[active]
+ el('days').textContent=a.n+' 笔信号，'+a.positive+' 笔净赚'
+ for(const id of ['gross','net','median'])el(id).textContent=value(a[id])
+ el('note').textContent='与同类券毛均相差 '+value(a.B,' 个百分点。')+'去掉差值最大的五笔后，剩余差值均值为 '+value(a.drop,' 个百分点。')
+ el('orders').textContent='百万账户成交 '+a.accepted+' 笔，累计盈亏 '+cash(a.after)+' 元。去掉盈利最高的五笔后为 '+cash(a.remaining)+' 元。'
+ el('yearTitle').textContent=names[active]+' · 逐年表现'
+ el('years').innerHTML=Object.entries(a.years).map(([y,r])=>'<tr><td>'+y+'</td><td>'+r.n+'</td><td>'+value(r.net)+'</td><td>'+value(r.B,'')+'</td><td class="'+(r.pnl<0?'loss':'')+'">'+cash(r.pnl)+'</td></tr>').join('')
+}
+select.onchange=draw
+draw()
+</script>
+</html>
