@@ -6,7 +6,7 @@ import { catalog, levels, markets, selectStrategies } from './strategyCatalog'
 describe('短线策略回测分类', () => {
   it('每份报告只归入一组，复核不额外占用名额，分组分级完整', () => {
     const sources = catalog.flatMap(group => group.sources).sort((a, b) => a - b)
-    expect(sources).toEqual(Array.from({ length: 156 }, (_, i) => 159 + i))
+    expect(sources).toEqual(Array.from({ length: 157 }, (_, i) => 159 + i))
     expect(new Set(catalog.map(row => row.market))).toEqual(new Set(markets))
     expect(new Set(catalog.map(row => row.level))).toEqual(new Set(levels))
     const sorted = selectStrategies('', '', 'evidence')
@@ -31,8 +31,10 @@ describe('短线策略回测分类', () => {
     expect(selectStrategies('', '做 T', 'evidence').some(item => item.sources.includes(159))).toBe(true)
     expect(selectStrategies('A 股选股', '阴缩阳放', 'evidence').some(item => item.sources.includes(173))).toBe(true)
     expect(selectStrategies('', '', 'recent').slice(0, 10).map(row => row.sources)).toEqual([
-      [314], [313], [203, 163, 187, 194, 202, 311, 312], [310], [309], [308], [307], [306], [305], [304],
+      [265, 281, 315], [314], [313], [203, 163, 187, 194, 202, 311, 312], [310], [309], [308], [307], [306], [305],
     ])
+    expect(selectStrategies('现金管理', 'L-315', 'evidence')[0].sources).toEqual([265, 281, 315])
+    expect(selectStrategies('', 'L-315', '5')).toHaveLength(0)
     expect(selectStrategies('可转债', '中签', 'evidence').find(row => row.sources[0] === 314)).toMatchObject({
       level: '有收益但未过线', sources: [314], metric: { value: '+65.09 元' },
     })
