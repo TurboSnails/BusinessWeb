@@ -1,0 +1,3078 @@
+{
+  "summary": {
+    "IC": {
+      "fMatch": 0,
+      "fOhlc": 0,
+      "fRange": 11,
+      "etfOhlc": 8,
+      "total": 17,
+      "days": 34,
+      "etfVol": 29,
+      "maxFrac": 0.006075705115774208,
+      "minVol": 459,
+      "worstVol": 71972.0,
+      "endHour": {
+        "n": 17,
+        "avgs": [
+          -0.5587636142982475,
+          16.85069496059517,
+          -10.416632683104918,
+          6.992825891788493
+        ],
+        "win": 12
+      },
+      "following": {
+        "n": 17,
+        "avgs": [
+          -0.5587636142982475,
+          16.773349274036114,
+          -10.051402952129742,
+          7.280709936204619
+        ],
+        "win": 12
+      }
+    },
+    "IM": {
+      "fMatch": 1,
+      "fOhlc": 6,
+      "fRange": 13,
+      "etfOhlc": 27,
+      "total": 30,
+      "days": 60,
+      "etfVol": 51,
+      "maxFrac": 0.007170399088183295,
+      "minVol": 552,
+      "worstVol": 195936.0,
+      "endHour": {
+        "n": 30,
+        "avgs": [
+          8.790189075794444,
+          -7.592204359258087,
+          28.653182598238637,
+          12.270789163186102
+        ],
+        "win": 23
+      },
+      "following": {
+        "n": 30,
+        "avgs": [
+          8.790189075794444,
+          -8.049371080634174,
+          29.840641662812946,
+          13.00108150638433
+        ],
+        "win": 23
+      }
+    }
+  },
+  "detail": {
+    "IC2209": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20220907",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -161.0,
+          "etfOhlc": true,
+          "etfVolDiff": 0.0,
+          "frac": 0.005076527897333842,
+          "volume": 18760,
+          "opening": [
+            6258.0,
+            6.264
+          ],
+          "endHour": [
+            6289.2,
+            6.297
+          ],
+          "following": [
+            6289.2,
+            6.298
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20220915",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": 0.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.0035658958857434234,
+          "volume": 26653,
+          "opening": [
+            6279.6,
+            6.264
+          ],
+          "endHour": [
+            6186.8,
+            6.186
+          ],
+          "following": [
+            6186.8,
+            6.185
+          ]
+        }
+      ],
+      "endHour": [
+        15.121545318332041,
+        -181.95776921217234,
+        191.78177215197945,
+        -5.297542378524963
+      ],
+      "following": [
+        15.121545318332041,
+        -181.95776921217234,
+        194.96380729073996,
+        -2.1155072397643955
+      ]
+    },
+    "IC2401": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20240111",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -229.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.00260451708356436,
+          "volume": 18509,
+          "opening": [
+            5138.8,
+            5.24
+          ],
+          "endHour": [
+            5172.8,
+            5.271
+          ],
+          "following": [
+            5172.6,
+            5.271
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20240118",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -2095.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.0011718019580506586,
+          "volume": 21228,
+          "opening": [
+            5009.6,
+            5.136
+          ],
+          "endHour": [
+            4966.4,
+            5.066
+          ],
+          "following": [
+            4965.6,
+            5.066
+          ]
+        }
+      ],
+      "endHour": [
+        -71.71350646500464,
+        -221.3799132157376,
+        120.72862798895282,
+        -28.93777876178015
+      ],
+      "following": [
+        -71.71350646500464,
+        -222.5428463858049,
+        120.72862798895282,
+        -30.100711931847478
+      ]
+    },
+    "IC2402": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20240201",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": 39351.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.0011140248760733826,
+          "volume": 31948,
+          "opening": [
+            4650.0,
+            4.756
+          ],
+          "endHour": [
+            4738.4,
+            4.841
+          ],
+          "following": [
+            4738.4,
+            4.841
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20240208",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": true,
+          "fVolDiff": -588.0,
+          "etfOhlc": false,
+          "etfVolDiff": -11600.0,
+          "frac": 0.0002426452959877942,
+          "volume": 17816,
+          "opening": [
+            5179.2,
+            5.297
+          ],
+          "endHour": [
+            5384.6,
+            5.46
+          ],
+          "following": [
+            5384.6,
+            5.459
+          ]
+        }
+      ],
+      "endHour": [
+        -25.000184799593956,
+        224.0334495782422,
+        -188.48997781553263,
+        60.54365656230354
+      ],
+      "following": [
+        -25.000184799593956,
+        224.0334495782422,
+        -186.39760016010146,
+        62.63603421773468
+      ]
+    },
+    "IC2406": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20240613",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -12494.0,
+          "etfOhlc": false,
+          "etfVolDiff": -295500.0,
+          "frac": 0.0027761776489643782,
+          "volume": 8814,
+          "opening": [
+            5215.6,
+            5.279
+          ],
+          "endHour": [
+            5183.2,
+            5.248
+          ],
+          "following": [
+            5183.0,
+            5.248
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20240620",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": 71972.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.0035130837592615553,
+          "volume": 48926,
+          "opening": [
+            5171.6,
+            5.219
+          ],
+          "endHour": [
+            5148.6,
+            5.202
+          ],
+          "following": [
+            5148.4,
+            5.202
+          ]
+        }
+      ],
+      "endHour": [
+        10.273144054608208,
+        28.246838830771004,
+        -16.206910323864935,
+        1.766784452297861
+      ],
+      "following": [
+        10.273144054608208,
+        28.246838830769263,
+        -16.206910323864935,
+        1.7667844522961231
+      ]
+    },
+    "IC2408": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20240808",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": true,
+          "fVolDiff": -50.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.0031392078035415555,
+          "volume": 13973,
+          "opening": [
+            4721.0,
+            4.811
+          ],
+          "endHour": [
+            4706.6,
+            4.791
+          ],
+          "following": [
+            4706.6,
+            4.79
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20240815",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -1440.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.0008297876269347615,
+          "volume": 17005,
+          "opening": [
+            4648.0,
+            4.724
+          ],
+          "endHour": [
+            4736.4,
+            4.805
+          ],
+          "following": [
+            4736.4,
+            4.806
+          ]
+        }
+      ],
+      "endHour": [
+        7.248659021650309,
+        223.56573871603052,
+        -202.2090509962128,
+        14.108028698167452
+      ],
+      "following": [
+        7.248659021650309,
+        223.56573871603052,
+        -206.35472536380402,
+        9.962354330576225
+      ]
+    },
+    "IC2503": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20250313",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -8002.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.002385655473513129,
+          "volume": 24881,
+          "opening": [
+            6013.4,
+            6.03
+          ],
+          "endHour": [
+            5970.2,
+            5.995
+          ],
+          "following": [
+            5970.2,
+            5.995
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20250320",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -19131.0,
+          "etfOhlc": true,
+          "etfVolDiff": 0.0,
+          "frac": 0.0017283605691992578,
+          "volume": 7490,
+          "opening": [
+            6091.6,
+            6.099
+          ],
+          "endHour": [
+            6070.0,
+            6.08
+          ],
+          "following": [
+            6069.8,
+            6.08
+          ]
+        }
+      ],
+      "endHour": [
+        -4.161412546019429,
+        31.607995169934156,
+        -30.577781927545484,
+        5.191625788408108
+      ],
+      "following": [
+        -4.161412546019429,
+        31.276896586490082,
+        -30.577781927545484,
+        4.860527204964033
+      ]
+    },
+    "IC2504": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20250410",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -13838.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.0013546566382778675,
+          "volume": 15002,
+          "opening": [
+            5545.0,
+            5.503
+          ],
+          "endHour": [
+            5585.8,
+            5.604
+          ],
+          "following": [
+            5587.2,
+            5.604
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20250417",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": true,
+          "fVolDiff": -124.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.002262466069500564,
+          "volume": 16916,
+          "opening": [
+            5523.0,
+            5.524
+          ],
+          "endHour": [
+            5591.6,
+            5.587
+          ],
+          "following": [
+            5592.0,
+            5.587
+          ]
+        }
+      ],
+      "endHour": [
+        -98.87922361452044,
+        -47.79427005396645,
+        -29.125311869688236,
+        21.959641690865745
+      ],
+      "following": [
+        -98.87922361452044,
+        -49.632858141849546,
+        -29.125311869688236,
+        20.121053602982652
+      ]
+    },
+    "IC2505": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20250508",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -3379.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.0027257489962041292,
+          "volume": 6735,
+          "opening": [
+            5704.6,
+            5.729
+          ],
+          "endHour": [
+            5753.2,
+            5.768
+          ],
+          "following": [
+            5753.2,
+            5.768
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20250515",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": 24254.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.002304300410424448,
+          "volume": 8904,
+          "opening": [
+            5785.0,
+            5.781
+          ],
+          "endHour": [
+            5751.6,
+            5.754
+          ],
+          "following": [
+            5752.0,
+            5.754
+          ]
+        }
+      ],
+      "endHour": [
+        29.879952162421173,
+        -112.72413517854834,
+        144.754817451847,
+        2.1507301108774834
+      ],
+      "following": [
+        29.879952162421173,
+        -112.02860516102464,
+        144.754817451847,
+        2.8462601284011835
+      ]
+    },
+    "IC2506": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20250612",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": 34235.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.006075705115774208,
+          "volume": 14707,
+          "opening": [
+            5752.8,
+            5.809
+          ],
+          "endHour": [
+            5766.4,
+            5.816
+          ],
+          "following": [
+            5766.8,
+            5.817
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20250619",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -140.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.0019299725728807347,
+          "volume": 13672,
+          "opening": [
+            5729.2,
+            5.763
+          ],
+          "endHour": [
+            5712.8,
+            5.755
+          ],
+          "following": [
+            5712.0,
+            5.754
+          ]
+        }
+      ],
+      "endHour": [
+        19.07014220398292,
+        -32.71654802237012,
+        44.861504319217545,
+        -6.925185907135484
+      ],
+      "following": [
+        19.07014220398292,
+        -34.78794658192985,
+        48.30016920579143,
+        -5.557919580121328
+      ]
+    },
+    "IC2507": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20250710",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": true,
+          "fVolDiff": -9906.0,
+          "etfOhlc": true,
+          "etfVolDiff": 0.0,
+          "frac": 0.0050707357402186865,
+          "volume": 9495,
+          "opening": [
+            5930.0,
+            6.005
+          ],
+          "endHour": [
+            5946.6,
+            6.02
+          ],
+          "following": [
+            5946.4,
+            6.021
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20250717",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": true,
+          "fVolDiff": -2491.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.004892689640354233,
+          "volume": 9916,
+          "opening": [
+            6010.0,
+            6.075
+          ],
+          "endHour": [
+            6036.8,
+            6.101
+          ],
+          "following": [
+            6037.4,
+            6.102
+          ]
+        }
+      ],
+      "endHour": [
+        -1.58062661428504,
+        15.544883191984493,
+        -19.945502190564568,
+        -2.819992384295038
+      ],
+      "following": [
+        -1.58062661428504,
+        16.888549517282897,
+        -19.94816550368034,
+        -1.478989372112399
+      ]
+    },
+    "IC2508": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20250807",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -2834.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.003180529269335146,
+          "volume": 9424,
+          "opening": [
+            6333.8,
+            6.428
+          ],
+          "endHour": [
+            6270.6,
+            6.37
+          ],
+          "following": [
+            6270.6,
+            6.371
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20250814",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -2493.0,
+          "etfOhlc": true,
+          "etfVolDiff": 0.0,
+          "frac": 0.0037948246151202733,
+          "volume": 7260,
+          "opening": [
+            6522.0,
+            6.561
+          ],
+          "endHour": [
+            6510.0,
+            6.589
+          ],
+          "following": [
+            6510.0,
+            6.589
+          ]
+        }
+      ],
+      "endHour": [
+        69.6836182595418,
+        150.23185379756296,
+        -64.06692697318582,
+        16.481308564835317
+      ],
+      "following": [
+        69.6836182595418,
+        150.23185379756296,
+        -62.512498472248666,
+        18.035737065772466
+      ]
+    },
+    "IC2509": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20250911",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -54107.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.0025054881140922566,
+          "volume": 30648,
+          "opening": [
+            6863.0,
+            7.0
+          ],
+          "endHour": [
+            6941.2,
+            7.051
+          ],
+          "following": [
+            6941.8,
+            7.051
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20250918",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": true,
+          "fVolDiff": -3602.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.0022709018354773506,
+          "volume": 22694,
+          "opening": [
+            7238.2,
+            7.352
+          ],
+          "endHour": [
+            7341.6,
+            7.441
+          ],
+          "following": [
+            7343.0,
+            7.44
+          ]
+        }
+      ],
+      "endHour": [
+        19.22193779699601,
+        55.54832851012636,
+        -35.179722650060725,
+        1.1466680630696178
+      ],
+      "following": [
+        19.22193779699601,
+        56.70201781304883,
+        -33.751165193737506,
+        3.728914822315333
+      ]
+    },
+    "IC2512": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20251211",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": true,
+          "fVolDiff": -8301.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.0048001189064988,
+          "volume": 23833,
+          "opening": [
+            7140.8,
+            7.275
+          ],
+          "endHour": [
+            7137.6,
+            7.272
+          ],
+          "following": [
+            7137.8,
+            7.273
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20251218",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": true,
+          "fVolDiff": -2615.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.0025587173017684425,
+          "volume": 22003,
+          "opening": [
+            7106.0,
+            7.225
+          ],
+          "endHour": [
+            7147.0,
+            7.26
+          ],
+          "following": [
+            7148.2,
+            7.262
+          ]
+        }
+      ],
+      "endHour": [
+        1.1169657213237132,
+        62.878127063828764,
+        -51.22407313365576,
+        10.537088208849305
+      ],
+      "following": [
+        1.1169657213237132,
+        64.27534735216328,
+        -52.60384511222365,
+        10.554536518615912
+      ]
+    },
+    "IC2603": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20260312",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": true,
+          "fVolDiff": -7992.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.0012759558538053772,
+          "volume": 24448,
+          "opening": [
+            8355.0,
+            8.452
+          ],
+          "endHour": [
+            8339.0,
+            8.446
+          ],
+          "following": [
+            8339.0,
+            8.446
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20260319",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -36175.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.0010272451509368995,
+          "volume": 15720,
+          "opening": [
+            7985.6,
+            8.04
+          ],
+          "endHour": [
+            7934.8,
+            8.007
+          ],
+          "following": [
+            7934.2,
+            8.008
+          ]
+        }
+      ],
+      "endHour": [
+        28.30056513311004,
+        -13.103675804708915,
+        60.21047513307185,
+        18.80623419525289
+      ],
+      "following": [
+        28.30056513311004,
+        -13.817559467495325,
+        59.02904634234441,
+        16.91092174173903
+      ]
+    },
+    "IC2606": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20260611",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -40583.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.002714425140337018,
+          "volume": 38487,
+          "opening": [
+            8007.4,
+            8.133
+          ],
+          "endHour": [
+            7946.2,
+            8.092
+          ],
+          "following": [
+            7946.2,
+            8.093
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20260618",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": true,
+          "fVolDiff": -2895.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.0022915688617023674,
+          "volume": 26902,
+          "opening": [
+            8580.6,
+            8.726
+          ],
+          "endHour": [
+            8686.6,
+            8.834
+          ],
+          "following": [
+            8686.6,
+            8.834
+          ]
+        }
+      ],
+      "endHour": [
+        -34.17520781600625,
+        173.16404046496658,
+        -216.52125978314933,
+        -9.182011502176525
+      ],
+      "following": [
+        -34.17520781600625,
+        173.16404046496658,
+        -215.2988795445949,
+        -7.959631263622069
+      ]
+    },
+    "IC2608": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20260813",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": true,
+          "fVolDiff": -3249.0,
+          "etfOhlc": true,
+          "etfVolDiff": 0.0,
+          "frac": 0.0025797293569521026,
+          "volume": 9356,
+          "opening": [
+            8043.6,
+            8.085
+          ],
+          "endHour": [
+            8071.8,
+            8.128
+          ],
+          "following": [
+            8071.8,
+            8.128
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20260820",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -1597.0,
+          "etfOhlc": true,
+          "etfVolDiff": -8800.0,
+          "frac": 0.0013762265826058103,
+          "volume": 11063,
+          "opening": [
+            7840.8,
+            7.855
+          ],
+          "endHour": [
+            7858.0,
+            7.886
+          ],
+          "following": [
+            7859.0,
+            7.886
+          ]
+        }
+      ],
+      "endHour": [
+        14.719509875941366,
+        1.041292380282404,
+        29.546606905139914,
+        15.868389409480946
+      ],
+      "following": [
+        14.719509875941366,
+        2.284128268520396,
+        29.546606905139914,
+        17.111225297718942
+      ]
+    },
+    "IC2609": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20260910",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -13560.0,
+          "etfOhlc": true,
+          "etfVolDiff": -1166400.0,
+          "frac": 0.002116755815685806,
+          "volume": 34882,
+          "opening": [
+            7696.8,
+            7.741
+          ],
+          "endHour": [
+            7723.6,
+            7.764
+          ],
+          "following": [
+            7724.2,
+            7.764
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20260917",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -50710.0,
+          "etfOhlc": true,
+          "etfVolDiff": -200100.0,
+          "frac": 0.0007277586319296297,
+          "volume": 459,
+          "opening": [
+            7678.4,
+            7.699
+          ],
+          "endHour": [
+            7642.2,
+            7.665
+          ],
+          "following": [
+            7642.0,
+            7.665
+          ]
+        }
+      ],
+      "endHour": [
+        11.37514086445197,
+        -69.72442188610782,
+        84.57995810046806,
+        3.480395349908271
+      ],
+      "following": [
+        11.37514086445197,
+        -70.75433831618649,
+        84.57995810046806,
+        2.4504789198295955
+      ]
+    },
+    "IM2209": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20220907",
+          "fMatch": false,
+          "fOhlc": true,
+          "fRange": true,
+          "fVolDiff": -48.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.0030357501478479494,
+          "volume": 10973,
+          "opening": [
+            6851.0,
+            2.759
+          ],
+          "endHour": [
+            6930.6,
+            2.785
+          ],
+          "following": [
+            6930.6,
+            2.785
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20220915",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": 0.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.0014724268515233488,
+          "volume": 12357,
+          "opening": [
+            6855.4,
+            2.731
+          ],
+          "endHour": [
+            6699.0,
+            2.678
+          ],
+          "following": [
+            6699.0,
+            2.678
+          ]
+        }
+      ],
+      "endHour": [
+        88.56632550277742,
+        -252.48045637016813,
+        374.23488773847697,
+        33.18810586553142
+      ],
+      "following": [
+        88.56632550277742,
+        -252.48045637016813,
+        374.23488773847697,
+        33.18810586553142
+      ]
+    },
+    "IM2210": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20221013",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": 0.0,
+          "etfOhlc": false,
+          "etfVolDiff": -110200.0,
+          "frac": 0.0013555099413383187,
+          "volume": 17318,
+          "opening": [
+            6147.6,
+            2.456
+          ],
+          "endHour": [
+            6237.2,
+            2.499
+          ],
+          "following": [
+            6237.8,
+            2.5
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20221020",
+          "fMatch": true,
+          "fOhlc": true,
+          "fRange": true,
+          "fVolDiff": 0.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.0009700360059939629,
+          "volume": 13857,
+          "opening": [
+            6435.2,
+            2.563
+          ],
+          "endHour": [
+            6385.0,
+            2.552
+          ],
+          "following": [
+            6384.0,
+            2.552
+          ]
+        }
+      ],
+      "endHour": [
+        12.028243791472658,
+        -213.72952109540094,
+        230.3609551512081,
+        4.603190264334496
+      ],
+      "following": [
+        12.028243791472658,
+        -216.31322794931376,
+        234.40283510152986,
+        6.061363360743476
+      ]
+    },
+    "IM2310": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20231012",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": true,
+          "fVolDiff": -3485.0,
+          "etfOhlc": true,
+          "etfVolDiff": 0.0,
+          "frac": 0.002670828720618649,
+          "volume": 10984,
+          "opening": [
+            6078.0,
+            2.448
+          ],
+          "endHour": [
+            6054.0,
+            2.439
+          ],
+          "following": [
+            6054.0,
+            2.439
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20231019",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -4751.0,
+          "etfOhlc": true,
+          "etfVolDiff": 0.0,
+          "frac": 0.004500141491179696,
+          "volume": 12671,
+          "opening": [
+            5884.2,
+            2.369
+          ],
+          "endHour": [
+            5906.8,
+            2.378
+          ],
+          "following": [
+            5906.6,
+            2.379
+          ]
+        }
+      ],
+      "endHour": [
+        -14.699643083533967,
+        62.205813412909116,
+        -88.57823273290458,
+        -11.672776236461523
+      ],
+      "following": [
+        -14.699643083533967,
+        61.8758303007173,
+        -92.68588231741089,
+        -16.110408933159626
+      ]
+    },
+    "IM2311": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20231109",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -4532.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.004079932072905662,
+          "volume": 15436,
+          "opening": [
+            6102.0,
+            2.463
+          ],
+          "endHour": [
+            6078.8,
+            2.455
+          ],
+          "following": [
+            6078.8,
+            2.455
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20231116",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -679.0,
+          "etfOhlc": true,
+          "etfVolDiff": -20000.0,
+          "frac": 0.005955145656071582,
+          "volume": 9509,
+          "opening": [
+            6182.8,
+            2.487
+          ],
+          "endHour": [
+            6168.6,
+            2.484
+          ],
+          "following": [
+            6167.4,
+            2.484
+          ]
+        }
+      ],
+      "endHour": [
+        15.088831325548407,
+        29.75545607399838,
+        -5.123334361741479,
+        9.543290386708497
+      ],
+      "following": [
+        15.088831325548407,
+        27.80088347528386,
+        -5.123334361741479,
+        7.588717787993985
+      ]
+    },
+    "IM2312": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20231207",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": true,
+          "fVolDiff": -7186.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.005074231100332006,
+          "volume": 11679,
+          "opening": [
+            5985.0,
+            2.417
+          ],
+          "endHour": [
+            5958.2,
+            2.408
+          ],
+          "following": [
+            5957.4,
+            2.408
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20231214",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -4333.0,
+          "etfOhlc": true,
+          "etfVolDiff": 0.0,
+          "frac": 0.003775182030808053,
+          "volume": 10514,
+          "opening": [
+            6041.2,
+            2.437
+          ],
+          "endHour": [
+            6028.8,
+            2.428
+          ],
+          "following": [
+            6029.0,
+            2.427
+          ]
+        }
+      ],
+      "endHour": [
+        -8.553319463913803,
+        15.358315111182838,
+        -8.49391514066557,
+        15.417719434431072
+      ],
+      "following": [
+        -8.553319463913803,
+        17.018478688882247,
+        -4.365314674913364,
+        21.20648347788269
+      ]
+    },
+    "IM2401": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20240111",
+          "fMatch": false,
+          "fOhlc": true,
+          "fRange": true,
+          "fVolDiff": -580.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.0039033075481517358,
+          "volume": 22837,
+          "opening": [
+            5485.2,
+            2.215
+          ],
+          "endHour": [
+            5541.8,
+            2.235
+          ],
+          "following": [
+            5540.6,
+            2.236
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20240118",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -663.0,
+          "etfOhlc": true,
+          "etfVolDiff": 0.0,
+          "frac": 0.0025874317393077455,
+          "volume": 23103,
+          "opening": [
+            5335.0,
+            2.168
+          ],
+          "endHour": [
+            5271.6,
+            2.126
+          ],
+          "following": [
+            5271.4,
+            2.126
+          ]
+        }
+      ],
+      "endHour": [
+        -79.82556822129732,
+        -297.5284852203407,
+        199.76769521571697,
+        -17.9352217833264
+      ],
+      "following": [
+        -79.82556822129732,
+        -295.714012288309,
+        204.27237757727664,
+        -11.616066489735031
+      ]
+    },
+    "IM2402": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20240201",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": 64582.0,
+          "etfOhlc": true,
+          "etfVolDiff": 0.0,
+          "frac": 0.0014339859822314843,
+          "volume": 50188,
+          "opening": [
+            4701.8,
+            1.92
+          ],
+          "endHour": [
+            4826.0,
+            1.95
+          ],
+          "following": [
+            4827.2,
+            1.951
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20240208",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -1474.0,
+          "etfOhlc": true,
+          "etfVolDiff": -721600.0,
+          "frac": 0.0005960252468934466,
+          "volume": 20915,
+          "opening": [
+            4880.0,
+            1.96
+          ],
+          "endHour": [
+            5066.4,
+            2.036
+          ],
+          "following": [
+            5066.4,
+            2.036
+          ]
+        }
+      ],
+      "endHour": [
+        145.51645213657886,
+        275.44024365981176,
+        -93.14053991697456,
+        36.78325160625833
+      ],
+      "following": [
+        145.51645213657886,
+        272.93221445540973,
+        -87.96603408294904,
+        39.44972823588184
+      ]
+    },
+    "IM2403": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20240307",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -363.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.0034909849274903154,
+          "volume": 34182,
+          "opening": [
+            5358.2,
+            2.162
+          ],
+          "endHour": [
+            5381.8,
+            2.171
+          ],
+          "following": [
+            5381.8,
+            2.171
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20240314",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -361.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.003603489654113474,
+          "volume": 25130,
+          "opening": [
+            5510.0,
+            2.214
+          ],
+          "endHour": [
+            5483.6,
+            2.205
+          ],
+          "following": [
+            5483.2,
+            2.204
+          ]
+        }
+      ],
+      "endHour": [
+        21.77143410365141,
+        -71.13970765177217,
+        105.05739800303259,
+        12.146256247609024
+      ],
+      "following": [
+        21.77143410365141,
+        -71.8829075906745,
+        109.68809759583819,
+        16.033755901512276
+      ]
+    },
+    "IM2404": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20240411",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -1727.0,
+          "etfOhlc": true,
+          "etfVolDiff": 0.0,
+          "frac": 0.004000462239905437,
+          "volume": 34466,
+          "opening": [
+            5300.4,
+            2.144
+          ],
+          "endHour": [
+            5383.4,
+            2.173
+          ],
+          "following": [
+            5383.0,
+            2.174
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20240418",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -9232.0,
+          "etfOhlc": false,
+          "etfVolDiff": -191600.0,
+          "frac": 0.001991928837253453,
+          "volume": 19655,
+          "opening": [
+            5267.0,
+            2.115
+          ],
+          "endHour": [
+            5297.8,
+            2.13
+          ],
+          "following": [
+            5298.0,
+            2.129
+          ]
+        }
+      ],
+      "endHour": [
+        52.94924737081187,
+        -44.33209068963513,
+        117.68575896041366,
+        20.404420899966645
+      ],
+      "following": [
+        52.94924737081187,
+        -43.21406537518047,
+        126.95714295296631,
+        30.79383020697396
+      ]
+    },
+    "IM2405": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20240509",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -3717.0,
+          "etfOhlc": true,
+          "etfVolDiff": 0.0,
+          "frac": 0.0029797634847253825,
+          "volume": 17147,
+          "opening": [
+            5529.8,
+            2.218
+          ],
+          "endHour": [
+            5597.4,
+            2.252
+          ],
+          "following": [
+            5599.0,
+            2.252
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20240516",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -6626.0,
+          "etfOhlc": true,
+          "etfVolDiff": -2100.0,
+          "frac": 0.003499103569675259,
+          "volume": 8217,
+          "opening": [
+            5519.0,
+            2.213
+          ],
+          "endHour": [
+            5515.0,
+            2.218
+          ],
+          "following": [
+            5515.0,
+            2.218
+          ]
+        }
+      ],
+      "endHour": [
+        -16.395833660697154,
+        -145.72716867699393,
+        114.01626865588044,
+        -15.315066360416342
+      ],
+      "following": [
+        -16.395833660697154,
+        -148.61726900645323,
+        114.01626865588044,
+        -18.20516668987561
+      ]
+    },
+    "IM2406": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20240613",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -19505.0,
+          "etfOhlc": false,
+          "etfVolDiff": -1344100.0,
+          "frac": 0.00446185598236921,
+          "volume": 14016,
+          "opening": [
+            5199.8,
+            2.111
+          ],
+          "endHour": [
+            5150.8,
+            2.094
+          ],
+          "following": [
+            5150.4,
+            2.094
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20240620",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": true,
+          "fVolDiff": 91204.0,
+          "etfOhlc": true,
+          "etfVolDiff": 0.0,
+          "frac": 0.0032260871581539564,
+          "volume": 70245,
+          "opening": [
+            5155.2,
+            2.083
+          ],
+          "endHour": [
+            5126.6,
+            2.075
+          ],
+          "following": [
+            5126.6,
+            2.076
+          ]
+        }
+      ],
+      "endHour": [
+        27.9832330801972,
+        67.10505549546745,
+        -14.649052940481841,
+        24.472769474788397
+      ],
+      "following": [
+        27.9832330801972,
+        67.8719545929794,
+        -19.4003215206031,
+        20.488399992179104
+      ]
+    },
+    "IM2407": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20240711",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -1455.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.001312136820317915,
+          "volume": 41908,
+          "opening": [
+            4840.0,
+            1.961
+          ],
+          "endHour": [
+            4870.2,
+            1.981
+          ],
+          "following": [
+            4870.2,
+            1.981
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20240718",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -442.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.0006363881140203876,
+          "volume": 26393,
+          "opening": [
+            4763.6,
+            1.935
+          ],
+          "endHour": [
+            4737.2,
+            1.929
+          ],
+          "following": [
+            4738.0,
+            1.928
+          ]
+        }
+      ],
+      "endHour": [
+        -45.45915194857968,
+        -163.92737566041393,
+        88.70920668223681,
+        -29.75901702959744
+      ],
+      "following": [
+        -45.45915194857968,
+        -162.2531327953589,
+        93.87588207000903,
+        -22.918098776770208
+      ]
+    },
+    "IM2408": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20240808",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -171.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.003843499081631459,
+          "volume": 29536,
+          "opening": [
+            4701.2,
+            1.918
+          ],
+          "endHour": [
+            4674.4,
+            1.907
+          ],
+          "following": [
+            4676.2,
+            1.907
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20240815",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -3499.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.0011493824015938053,
+          "volume": 26809,
+          "opening": [
+            4635.8,
+            1.88
+          ],
+          "endHour": [
+            4732.4,
+            1.918
+          ],
+          "following": [
+            4733.0,
+            1.918
+          ]
+        }
+      ],
+      "endHour": [
+        40.08020053084152,
+        300.2158413462036,
+        -214.5661876160806,
+        45.569453199281426
+      ],
+      "following": [
+        40.08020053084152,
+        297.6855941189982,
+        -214.5661876160806,
+        43.039205972076054
+      ]
+    },
+    "IM2409": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20240910",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": 182364.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.002937857105999521,
+          "volume": 103952,
+          "opening": [
+            4471.0,
+            1.82
+          ],
+          "endHour": [
+            4413.6,
+            1.8
+          ],
+          "following": [
+            4412.8,
+            1.8
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20240919",
+          "fMatch": false,
+          "fOhlc": true,
+          "fRange": true,
+          "fVolDiff": 195936.0,
+          "etfOhlc": true,
+          "etfVolDiff": 0.0,
+          "frac": 0.0007929949016845307,
+          "volume": 162554,
+          "opening": [
+            4422.2,
+            1.793
+          ],
+          "endHour": [
+            4524.8,
+            1.836
+          ],
+          "following": [
+            4525.8,
+            1.837
+          ]
+        }
+      ],
+      "endHour": [
+        19.653990631728885,
+        377.14322319670663,
+        -326.5891947594172,
+        30.900037805560505
+      ],
+      "following": [
+        19.653990631728885,
+        381.16497971637887,
+        -332.08790910220296,
+        29.42307998244704
+      ]
+    },
+    "IM2501": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20250109",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -5781.0,
+          "etfOhlc": true,
+          "etfVolDiff": 0.0,
+          "frac": 0.0015657116312120089,
+          "volume": 25142,
+          "opening": [
+            5625.8,
+            2.284
+          ],
+          "endHour": [
+            5661.6,
+            2.308
+          ],
+          "following": [
+            5662.8,
+            2.308
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20250116",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -28608.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.0009107170572263977,
+          "volume": 10737,
+          "opening": [
+            5790.2,
+            2.318
+          ],
+          "endHour": [
+            5847.8,
+            2.338
+          ],
+          "following": [
+            5848.8,
+            2.338
+          ]
+        }
+      ],
+      "endHour": [
+        -37.876858139465284,
+        0.6104265108189799,
+        -20.632596221082387,
+        17.854688429201875
+      ],
+      "following": [
+        -37.876858139465284,
+        0.2567390920768886,
+        -20.632596221082387,
+        17.501001010459785
+      ]
+    },
+    "IM2503": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20250313",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": true,
+          "fVolDiff": -19729.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.0024763782407735634,
+          "volume": 64183,
+          "opening": [
+            6507.0,
+            2.622
+          ],
+          "endHour": [
+            6434.2,
+            2.592
+          ],
+          "following": [
+            6434.2,
+            2.592
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20250320",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -34405.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.003722101648905183,
+          "volume": 15826,
+          "opening": [
+            6540.0,
+            2.621
+          ],
+          "endHour": [
+            6537.2,
+            2.623
+          ],
+          "following": [
+            6537.4,
+            2.623
+          ]
+        }
+      ],
+      "endHour": [
+        34.892954556805776,
+        141.4986209769863,
+        -86.77054920931513,
+        19.835117210865402
+      ],
+      "following": [
+        34.892954556805776,
+        141.80309939076847,
+        -86.77054920931513,
+        20.13959562464756
+      ]
+    },
+    "IM2504": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20250410",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -23155.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.0007941667925564869,
+          "volume": 22764,
+          "opening": [
+            5750.0,
+            2.295
+          ],
+          "endHour": [
+            5842.2,
+            2.345
+          ],
+          "following": [
+            5842.2,
+            2.345
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20250417",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -215.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.002002924061074732,
+          "volume": 20187,
+          "opening": [
+            5798.8,
+            2.323
+          ],
+          "endHour": [
+            5885.0,
+            2.352
+          ],
+          "following": [
+            5885.0,
+            2.352
+          ]
+        }
+      ],
+      "endHour": [
+        -57.473613890201115,
+        -68.12019680379605,
+        35.24002880228227,
+        24.59344588868734
+      ],
+      "following": [
+        -57.473613890201115,
+        -68.12019680379605,
+        35.24002880228227,
+        24.59344588868734
+      ]
+    },
+    "IM2505": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20250508",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -5210.0,
+          "etfOhlc": true,
+          "etfVolDiff": 0.0,
+          "frac": 0.0024652468832853784,
+          "volume": 10633,
+          "opening": [
+            6062.6,
+            2.439
+          ],
+          "endHour": [
+            6122.8,
+            2.463
+          ],
+          "following": [
+            6122.8,
+            2.462
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20250515",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": 37157.0,
+          "etfOhlc": true,
+          "etfVolDiff": 0.0,
+          "frac": 0.0026417820691648974,
+          "volume": 25506,
+          "opening": [
+            6139.0,
+            2.462
+          ],
+          "endHour": [
+            6095.0,
+            2.443
+          ],
+          "following": [
+            6093.6,
+            2.443
+          ]
+        }
+      ],
+      "endHour": [
+        11.559184127614277,
+        -158.94189621361124,
+        187.4760391688116,
+        16.974958827586075
+      ],
+      "following": [
+        11.559184127614277,
+        -161.23241596368817,
+        183.38784209101104,
+        10.59624199970855
+      ]
+    },
+    "IM2506": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20250612",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -175.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.0057856300672089024,
+          "volume": 37223,
+          "opening": [
+            6122.6,
+            2.477
+          ],
+          "endHour": [
+            6150.4,
+            2.488
+          ],
+          "following": [
+            6151.8,
+            2.489
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20250619",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": 65010.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.004328758214395155,
+          "volume": 30027,
+          "opening": [
+            6105.0,
+            2.462
+          ],
+          "endHour": [
+            6095.2,
+            2.459
+          ],
+          "following": [
+            6095.2,
+            2.459
+          ]
+        }
+      ],
+      "endHour": [
+        12.706901724266654,
+        -48.07338933473308,
+        68.972985100489,
+        8.192694041489263
+      ],
+      "following": [
+        12.706901724266654,
+        -50.336619406865076,
+        72.99061248082869,
+        9.947091349696947
+      ]
+    },
+    "IM2507": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20250710",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -15754.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.004521599907148941,
+          "volume": 14955,
+          "opening": [
+            6356.6,
+            2.577
+          ],
+          "endHour": [
+            6373.0,
+            2.582
+          ],
+          "following": [
+            6373.2,
+            2.582
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20250717",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -4349.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.007170399088183295,
+          "volume": 12939,
+          "opening": [
+            6441.0,
+            2.605
+          ],
+          "endHour": [
+            6476.8,
+            2.618
+          ],
+          "following": [
+            6476.8,
+            2.618
+          ]
+        }
+      ],
+      "endHour": [
+        4.142703208184147,
+        34.492211366119015,
+        -26.940617476096623,
+        3.408890681838248
+      ],
+      "following": [
+        4.142703208184147,
+        34.179245144250665,
+        -26.940617476096623,
+        3.0959244599698925
+      ]
+    },
+    "IM2508": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20250807",
+          "fMatch": false,
+          "fOhlc": true,
+          "fRange": true,
+          "fVolDiff": -7103.0,
+          "etfOhlc": true,
+          "etfVolDiff": 0.0,
+          "frac": 0.0034564849415985965,
+          "volume": 16277,
+          "opening": [
+            6840.0,
+            2.774
+          ],
+          "endHour": [
+            6791.6,
+            2.753
+          ],
+          "following": [
+            6791.6,
+            2.752
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20250814",
+          "fMatch": false,
+          "fOhlc": true,
+          "fRange": true,
+          "fVolDiff": -5126.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.003302338587214872,
+          "volume": 12993,
+          "opening": [
+            7072.0,
+            2.857
+          ],
+          "endHour": [
+            7070.2,
+            2.857
+          ],
+          "following": [
+            7070.0,
+            2.856
+          ]
+        }
+      ],
+      "endHour": [
+        19.160943196115397,
+        87.08537277653433,
+        -56.55988966536885,
+        11.364539915050058
+      ],
+      "following": [
+        19.160943196115397,
+        86.7938832079989,
+        -56.5541158399953,
+        11.078824171888199
+      ]
+    },
+    "IM2509": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20250911",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -79677.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.003965308501241718,
+          "volume": 64390,
+          "opening": [
+            7144.0,
+            2.91
+          ],
+          "endHour": [
+            7211.0,
+            2.937
+          ],
+          "following": [
+            7215.0,
+            2.937
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20250918",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -6914.0,
+          "etfOhlc": true,
+          "etfVolDiff": 0.0,
+          "frac": 0.002425816319413184,
+          "volume": 41510,
+          "opening": [
+            7520.0,
+            3.059
+          ],
+          "endHour": [
+            7645.2,
+            3.093
+          ],
+          "following": [
+            7644.2,
+            3.093
+          ]
+        }
+      ],
+      "endHour": [
+        -9.48805062344333,
+        70.98144884046934,
+        -33.61719948969374,
+        46.85229997421893
+      ],
+      "following": [
+        -9.48805062344333,
+        64.06556528147044,
+        -33.61719948969374,
+        39.93641641522002
+      ]
+    },
+    "IM2511": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20251113",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": true,
+          "fVolDiff": -6380.0,
+          "etfOhlc": true,
+          "etfVolDiff": 0.0,
+          "frac": 0.004105314786784727,
+          "volume": 15880,
+          "opening": [
+            7462.2,
+            3.026
+          ],
+          "endHour": [
+            7523.6,
+            3.061
+          ],
+          "following": [
+            7525.0,
+            3.061
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20251120",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -7461.0,
+          "etfOhlc": true,
+          "etfVolDiff": 0.0,
+          "frac": 0.00480180136648912,
+          "volume": 11713,
+          "opening": [
+            7436.0,
+            3.008
+          ],
+          "endHour": [
+            7362.4,
+            2.979
+          ],
+          "following": [
+            7362.8,
+            2.979
+          ]
+        }
+      ],
+      "endHour": [
+        5.353053419564563,
+        -174.97289062519957,
+        216.23764873182213,
+        35.91170468705802
+      ],
+      "following": [
+        5.353053419564563,
+        -176.3089173842034,
+        216.23764873182213,
+        34.57567792805418
+      ]
+    },
+    "IM2512": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20251211",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -12345.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.0030392843560780518,
+          "volume": 42651,
+          "opening": [
+            7390.2,
+            3.004
+          ],
+          "endHour": [
+            7363.4,
+            2.996
+          ],
+          "following": [
+            7364.4,
+            2.997
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20251218",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -30802.0,
+          "etfOhlc": true,
+          "etfVolDiff": 0.0,
+          "frac": 0.003477493188917781,
+          "volume": 36562,
+          "opening": [
+            7260.0,
+            2.935
+          ],
+          "endHour": [
+            7319.6,
+            2.966
+          ],
+          "following": [
+            7319.2,
+            2.965
+          ]
+        }
+      ],
+      "endHour": [
+        35.4058748604935,
+        152.02824852961206,
+        -94.68628733070862,
+        21.936086338409922
+      ],
+      "following": [
+        35.4058748604935,
+        150.13839446972884,
+        -88.01804044251217,
+        26.714479166723155
+      ]
+    },
+    "IM2601": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20260108",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -24512.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.0038130605357350055,
+          "volume": 14397,
+          "opening": [
+            7867.0,
+            3.196
+          ],
+          "endHour": [
+            7940.6,
+            3.227
+          ],
+          "following": [
+            7939.0,
+            3.227
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20260115",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": true,
+          "fVolDiff": -32940.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.0007710214836888874,
+          "volume": 552,
+          "opening": [
+            8200.2,
+            3.318
+          ],
+          "endHour": [
+            8211.2,
+            3.321
+          ],
+          "following": [
+            8211.4,
+            3.319
+          ]
+        }
+      ],
+      "endHour": [
+        21.294161453604737,
+        -57.892689232294025,
+        108.6116457258785,
+        29.42479503997975
+      ],
+      "following": [
+        21.294161453604737,
+        -55.61593186296723,
+        114.85966796603388,
+        37.94957464946192
+      ]
+    },
+    "IM2603": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20260312",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -11068.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.004647449233217825,
+          "volume": 38554,
+          "opening": [
+            8297.0,
+            3.332
+          ],
+          "endHour": [
+            8294.8,
+            3.339
+          ],
+          "following": [
+            8294.6,
+            3.34
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20260319",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -46537.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.0024713569409206626,
+          "volume": 28792,
+          "opening": [
+            7991.4,
+            3.195
+          ],
+          "endHour": [
+            7954.6,
+            3.187
+          ],
+          "following": [
+            7954.8,
+            3.187
+          ]
+        }
+      ],
+      "endHour": [
+        25.52901826334814,
+        -15.836429754627227,
+        70.3599897937796,
+        28.994541775804237
+      ],
+      "following": [
+        25.52901826334814,
+        -15.358162574016127,
+        73.346170980996,
+        32.458990143631745
+      ]
+    },
+    "IM2605": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20260507",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -4662.0,
+          "etfOhlc": true,
+          "etfVolDiff": 0.0,
+          "frac": 0.0020544706935740056,
+          "volume": 11481,
+          "opening": [
+            8583.4,
+            3.448
+          ],
+          "endHour": [
+            8610.0,
+            3.457
+          ],
+          "following": [
+            8610.2,
+            3.456
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20260514",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -14426.0,
+          "etfOhlc": true,
+          "etfVolDiff": 0.0,
+          "frac": 0.0014474427957132442,
+          "volume": 21196,
+          "opening": [
+            8999.6,
+            3.61
+          ],
+          "endHour": [
+            8859.2,
+            3.563
+          ],
+          "following": [
+            8860.4,
+            3.563
+          ]
+        }
+      ],
+      "endHour": [
+        -5.895563572037165,
+        -200.6445394956885,
+        157.3034685411125,
+        -37.44550738253884
+      ],
+      "following": [
+        -5.895563572037165,
+        -199.47847328771437,
+        154.39311143340916,
+        -39.189798282268015
+      ]
+    },
+    "IM2606": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20260611",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -76532.0,
+          "etfOhlc": true,
+          "etfVolDiff": 0.0,
+          "frac": 0.002590217013328044,
+          "volume": 58949,
+          "opening": [
+            8145.0,
+            3.279
+          ],
+          "endHour": [
+            8089.2,
+            3.273
+          ],
+          "following": [
+            8089.4,
+            3.273
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20260618",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -8341.0,
+          "etfOhlc": false,
+          "etfVolDiff": 0.0,
+          "frac": 0.004024003456233106,
+          "volume": 35936,
+          "opening": [
+            8666.8,
+            3.501
+          ],
+          "endHour": [
+            8766.8,
+            3.549
+          ],
+          "following": [
+            8767.4,
+            3.55
+          ]
+        }
+      ],
+      "endHour": [
+        -55.06658536945443,
+        134.95764157418074,
+        -218.64254128356362,
+        -28.61831433992844
+      ],
+      "following": [
+        -55.06658536945443,
+        135.44540046053484,
+        -221.67226383913805,
+        -31.160278009148783
+      ]
+    },
+    "IM2608": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20260813",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -6432.0,
+          "etfOhlc": true,
+          "etfVolDiff": 0.0,
+          "frac": 0.0017749343490855833,
+          "volume": 14102,
+          "opening": [
+            7809.6,
+            3.169
+          ],
+          "endHour": [
+            7825.4,
+            3.18
+          ],
+          "following": [
+            7824.2,
+            3.181
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20260820",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": true,
+          "fVolDiff": -1939.0,
+          "etfOhlc": true,
+          "etfVolDiff": -1700.0,
+          "frac": 0.000898597674455423,
+          "volume": 16303,
+          "opening": [
+            7600.0,
+            3.076
+          ],
+          "endHour": [
+            7604.6,
+            3.081
+          ],
+          "following": [
+            7604.6,
+            3.081
+          ]
+        }
+      ],
+      "endHour": [
+        6.852861093107653,
+        -7.520319252033065,
+        25.819930079574874,
+        11.446749734434151
+      ],
+      "following": [
+        6.852861093107653,
+        -5.980425001318268,
+        28.985332159224715,
+        16.152046064798792
+      ]
+    },
+    "IM2609": {
+      "legs": [
+        {
+          "status": "ok",
+          "d": "20260910",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -20300.0,
+          "etfOhlc": true,
+          "etfVolDiff": -2859100.0,
+          "frac": 0.0020210413635838665,
+          "volume": 54280,
+          "opening": [
+            7575.0,
+            3.081
+          ],
+          "endHour": [
+            7594.6,
+            3.088
+          ],
+          "following": [
+            7594.8,
+            3.088
+          ]
+        },
+        {
+          "status": "ok",
+          "d": "20260917",
+          "fMatch": false,
+          "fOhlc": false,
+          "fRange": false,
+          "fVolDiff": -12169.0,
+          "etfOhlc": true,
+          "etfVolDiff": -1504100.0,
+          "frac": 0.0012467736950484399,
+          "volume": 45352,
+          "opening": [
+            7570.0,
+            3.075
+          ],
+          "endHour": [
+            7551.6,
+            3.065
+          ],
+          "following": [
+            7550.4,
+            3.065
+          ]
+        }
+      ],
+      "endHour": [
+        -6.095754130256503,
+        -55.77689357203547,
+        48.73170974053793,
+        -0.9494297012410371
+      ],
+      "following": [
+        -6.095754130256503,
+        -57.60718115447723,
+        48.73170974053793,
+        -2.7797172836828072
+      ]
+    }
+  }
+}
