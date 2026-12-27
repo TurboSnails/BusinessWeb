@@ -13,7 +13,7 @@ from fetch332 import KEYS
 
 HERE = Path(__file__).resolve().parent
 
-ISSUE = r"(?:非公开发行|向特定对象发行)(?:人民币)?A?股(?:票|份)"
+ISSUE = r"(?:非公开发行|向特定对象发行)(?:人民币)?(?:A股?)?股(?:票|份)"
 
 
 def tag(code, title):
