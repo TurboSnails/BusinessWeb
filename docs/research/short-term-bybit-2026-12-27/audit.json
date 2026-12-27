@@ -1,0 +1,42 @@
+{
+  "BTC": {
+    "quality": {
+      "spot": {
+        "zero": 0,
+        "conflict": 162
+      },
+      "linear": {
+        "zero": 7,
+        "conflict": 26
+      }
+    },
+    "maxReturnError": 2.226951262285226e-16,
+    "maxPnlError": 1.2732925824820995e-11,
+    "missing": 20,
+    "dd": -0.005389275430209617,
+    "latePnl": 322.6312028046117,
+    "lateN": 26,
+    "overOne": 12,
+    "overFull": 0
+  },
+  "ETH": {
+    "quality": {
+      "spot": {
+        "zero": 0,
+        "conflict": 245
+      },
+      "linear": {
+        "zero": 7,
+        "conflict": 11
+      }
+    },
+    "maxReturnError": 2.0339632755828063e-16,
+    "maxPnlError": 9.094947017729282e-12,
+    "missing": 6,
+    "dd": -0.00937503398938444,
+    "latePnl": 286.6344715776853,
+    "lateN": 26,
+    "overOne": 10,
+    "overFull": 2
+  }
+}

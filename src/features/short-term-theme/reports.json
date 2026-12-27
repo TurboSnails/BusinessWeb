@@ -140,5 +140,6 @@
   "297": {"title": "低溢价转债暂卖，算上底仓与换仓资金后剩多少？", "dir": "short-term-cb-capital-2026-12-27", "chart": "viewer.html"},
   "298": {"title": "亚太休市时，美股挂牌的当地 ETF 隔夜反弹吗？", "dir": "short-term-asia-closed-2026-12-27", "chart": "viewer.html"},
   "299": {"title": "年报问询函回复与延期，公告后还能赚到反弹吗？", "dir": "short-term-annual-letter-2026-12-27", "chart": "viewer.html"},
-  "300": {"title": "资金费高时买现货、卖永续，能覆盖双边成本吗？", "dir": "short-term-funding-2026-12-27", "chart": "viewer.html"}
+  "300": {"title": "资金费高时买现货、卖永续，能覆盖双边成本吗？", "dir": "short-term-funding-2026-12-27", "chart": "viewer.html"},
+  "301": {"title": "高资金费配对换到 Bybit，十日收益能复现吗？", "dir": "short-term-bybit-2026-12-27", "chart": "viewer.html"}
 }

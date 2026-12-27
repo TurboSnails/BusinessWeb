@@ -1,0 +1,84 @@
+{
+  "BTC": {
+    "all": {
+      "orders": 26,
+      "completed": 24,
+      "partial": 2,
+      "skipped": 0,
+      "fill": 0.959073774905762,
+      "meanFill": 0.9597770345596432,
+      "extra": 0,
+      "sold": true,
+      "net": 302.5352055870572,
+      "baseline": 293.92272674904825,
+      "tailExit": 9
+    },
+    "since23": {
+      "orders": 16,
+      "completed": 16,
+      "partial": 0,
+      "skipped": 0,
+      "fill": 1.0,
+      "meanFill": 1.0,
+      "extra": 0,
+      "sold": true,
+      "net": 161.29614546050158,
+      "baseline": 167.03847541136213,
+      "tailExit": 1
+    },
+    "since25": {
+      "orders": 1,
+      "completed": 1,
+      "partial": 0,
+      "skipped": 0,
+      "fill": 1.0,
+      "meanFill": 1.0,
+      "extra": 0,
+      "sold": true,
+      "net": -4.0133587614385835,
+      "baseline": -3.680266563504775,
+      "tailExit": 0
+    }
+  },
+  "ETH": {
+    "all": {
+      "orders": 26,
+      "completed": 23,
+      "partial": 3,
+      "skipped": 0,
+      "fill": 0.9280695884911341,
+      "meanFill": 0.9215942569433497,
+      "extra": 2,
+      "sold": true,
+      "net": 288.96790138206524,
+      "baseline": 309.8260327829262,
+      "tailExit": 43
+    },
+    "since23": {
+      "orders": 17,
+      "completed": 17,
+      "partial": 0,
+      "skipped": 0,
+      "fill": 1.0,
+      "meanFill": 1.0,
+      "extra": 0,
+      "sold": true,
+      "net": 173.23091137779898,
+      "baseline": 179.81738224567863,
+      "tailExit": 1
+    },
+    "since25": {
+      "orders": 1,
+      "completed": 1,
+      "partial": 0,
+      "skipped": 0,
+      "fill": 1.0,
+      "meanFill": 1.0,
+      "extra": 0,
+      "sold": true,
+      "net": -4.315805727973111,
+      "baseline": -4.0307237649920005,
+      "tailExit": 0
+    }
+  }
+}
