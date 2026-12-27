@@ -16,11 +16,18 @@ KEYS = {"stock": "授予限制性股票", "option": "授予股票期权"}
 EXCLUDE = "登记|结果|完成|上市|名单|调整|董事会决议|董事会会议|律师|法律|监事|核查|意见|审核|独立董事|顾问|归属|行权|解除|回购|注销|解锁|作废|暂缓|修订|更正|澄清|补充|变更|撤销|不予|取消|终止|放弃|未授予|尚未|延迟|延期|预案|草案|提示|拟|失效|实施情况|问询|回复|公示|决议|资格|到期|未获|部分失效|核实|已授予|已获授|不再|暂停|中止|报告|失败|原因|不授予|无法|未能|进展|条件未成就"
 
 
-def tag(code, title):
+CORRECTION = "不实施|处置|不进行|不向|暂不|未予|未实施|未向|撤回|收回|未成就"
+
+
+def tag(code, title, *, initial=False):
     if not re.fullmatch("(00|30|60|68)[0-9]{4}", code):
         return "market"
     s = re.sub(r"[\s《》]", "", unicodedata.normalize("NFKC", title))
-    if "公告" not in s or re.search(EXCLUDE, s):
+    if (
+        "公告" not in s
+        or re.search(EXCLUDE, s)
+        or (not initial and re.search(CORRECTION, s))
+    ):
         return "exclude"
     if not re.search(
         "向.{1,60}授予|授予.{0,14}(限制性股票|股票期权|权益)|授予的?公告$", s
@@ -55,10 +62,17 @@ def source():
         d = max(
             r["stamp"][:10], date.fromisoformat(r["path"].split("/")[1]).isoformat()
         )
-        kind = tag(r["code"], r["title"]) if d <= "2023-07-31" else "late"
+        kind = tag(r["code"], r["title"], initial=True) if d <= "2023-07-31" else "late"
         tags[kind] += 1
         if kind in [*KINDS, "mixed"]:
-            out.append(dict(**r, date=d, kind=kind))
+            out.append(
+                dict(
+                    **r,
+                    date=d,
+                    kind=kind,
+                    rejected=tag(r["code"], r["title"]) == "exclude",
+                )
+            )
     return pd.DataFrame(out), {"unique": len(docs), "counts": counts, "tags": tags}
 
 
@@ -67,7 +81,9 @@ def events(z, cal):
     z["date"] = pd.to_datetime(z.date)
     z["t"] = cal.searchsorted(z.date)
     z["day"] = cal[z.t]
-    z = z.sort_values(["code", "t", "kind", "date", "id"]).drop_duplicates(
+    if "rejected" not in z:
+        z["rejected"] = False
+    z = z.sort_values(["code", "t", "kind", "rejected", "date", "id"]).drop_duplicates(
         ["code", "t", "kind"]
     )
     z["mixed"] = z.kind.eq("mixed") | z.duplicated(["code", "t"], keep=False)
