@@ -1,0 +1,26 @@
+{
+  "minute": {
+    "url": "https://api.bybit.com/v5/market/kline?symbol=BTCUSDT&category=spot&interval=1&start=1684602000000&end=1684602299999&limit=1000",
+    "sha256": "95fd37f57f891f888328cc6c3535d685eb05dc9e330addbc246ae03f40711e11",
+    "rows": [
+      [
+        "BTC",
+        "spot",
+        1684602000000,
+        "26914.41",
+        "26920.54",
+        "26914.4",
+        "26920.53",
+        "14.635032",
+        "393996.69602252"
+      ]
+    ]
+  },
+  "ticks": {
+    "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2023-05-20.csv.gz",
+    "sha256": "0b5d30062d22a0e043375a4d7e1d1fcc5fe430cbed90ba6f6f2a2201f81f76a0",
+    "n": 117,
+    "volume": "2.755032",
+    "turnover": "74162.23602252"
+  }
+}

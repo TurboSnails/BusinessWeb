@@ -1,0 +1,60 @@
+{
+  "BTCspot": {
+    "url": "https://api.bybit.com/v5/market/instruments-info?category=spot&symbol=BTCUSDT",
+    "lot": {
+      "basePrecision": "0.000001",
+      "quotePrecision": "0.0000001",
+      "minOrderQty": "0.000001",
+      "maxOrderQty": "210",
+      "minOrderAmt": "5",
+      "maxOrderAmt": "8000000",
+      "maxLimitOrderQty": "210",
+      "maxMarketOrderQty": "70",
+      "postOnlyMaxLimitOrderSize": "1050"
+    },
+    "tick": "0.1",
+    "hours": 0.0
+  },
+  "BTClinear": {
+    "url": "https://api.bybit.com/v5/market/instruments-info?category=linear&symbol=BTCUSDT",
+    "lot": {
+      "maxOrderQty": "1500.000",
+      "minOrderQty": "0.001",
+      "qtyStep": "0.001",
+      "postOnlyMaxOrderQty": "1500.000",
+      "maxMktOrderQty": "150.000",
+      "minNotionalValue": "5"
+    },
+    "tick": "0.10",
+    "hours": 8.0
+  },
+  "ETHspot": {
+    "url": "https://api.bybit.com/v5/market/instruments-info?category=spot&symbol=ETHUSDT",
+    "lot": {
+      "basePrecision": "0.00001",
+      "quotePrecision": "0.0000001",
+      "minOrderQty": "0.00001",
+      "maxOrderQty": "2400",
+      "minOrderAmt": "5",
+      "maxOrderAmt": "7000000",
+      "maxLimitOrderQty": "2400",
+      "maxMarketOrderQty": "800",
+      "postOnlyMaxLimitOrderSize": "12000"
+    },
+    "tick": "0.01",
+    "hours": 0.0
+  },
+  "ETHlinear": {
+    "url": "https://api.bybit.com/v5/market/instruments-info?category=linear&symbol=ETHUSDT",
+    "lot": {
+      "maxOrderQty": "10000.00",
+      "minOrderQty": "0.01",
+      "qtyStep": "0.01",
+      "postOnlyMaxOrderQty": "10000.00",
+      "maxMktOrderQty": "2000.00",
+      "minNotionalValue": "5"
+    },
+    "tick": "0.01",
+    "hours": 8.0
+  }
+}
