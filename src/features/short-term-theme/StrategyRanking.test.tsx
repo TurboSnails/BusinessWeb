@@ -6,7 +6,7 @@ import { catalog, levels, markets, selectStrategies } from './strategyCatalog'
 describe('短线策略回测分类', () => {
   it('每份报告只归入一组，复核不额外占用名额，分组分级完整', () => {
     const sources = catalog.flatMap(group => group.sources).sort((a, b) => a - b)
-    expect(sources).toEqual(Array.from({ length: 158 }, (_, i) => 159 + i))
+    expect(sources).toEqual(Array.from({ length: 159 }, (_, i) => 159 + i))
     expect(new Set(catalog.map(row => row.market))).toEqual(new Set(markets))
     expect(new Set(catalog.map(row => row.level))).toEqual(new Set(levels))
     const sorted = selectStrategies('', '', 'evidence')
@@ -31,8 +31,12 @@ describe('短线策略回测分类', () => {
     expect(selectStrategies('', '做 T', 'evidence').some(item => item.sources.includes(159))).toBe(true)
     expect(selectStrategies('A 股选股', '阴缩阳放', 'evidence').some(item => item.sources.includes(173))).toBe(true)
     expect(selectStrategies('', '', 'recent').slice(0, 10).map(row => row.sources)).toEqual([
-      [316], [265, 281, 315], [314], [313], [203, 163, 187, 194, 202, 311, 312], [310], [309], [308], [307], [306],
+      [317], [316], [265, 281, 315], [314], [313], [203, 163, 187, 194, 202, 311, 312], [310], [309], [308], [307],
     ])
+    expect(selectStrategies('A 股选股', '一致性评价', '10')[0]).toMatchObject({
+      level: '有收益但未过线', sources: [317], metric: { days: 10, net: 0.252 },
+    })
+    expect(selectStrategies('', 'L-317', '5')).toHaveLength(0)
     expect(selectStrategies('期货期权', 'L-316', '10')[0]).toMatchObject({
       level: '亏损或落后', sources: [316], metric: { days: 10, net: -0.051 },
     })
@@ -135,7 +139,7 @@ describe('短线策略回测分类', () => {
     expect(container.querySelector('.sr-return')).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: '观察中 4' }))
     expect(lit()).toBe(4)
-    fireEvent.click(screen.getByRole('button', { name: '全部 61' }))
+    fireEvent.click(screen.getByRole('button', { name: '全部 62' }))
     fireEvent.change(screen.getByLabelText('排序方式'), { target: { value: '10' } })
     const width = () => screen.getByText('+1.81%').parentElement!.querySelector('.sr-positive')!.getAttribute('width')!
     const globalWidth = width()
@@ -143,7 +147,8 @@ describe('短线策略回测分类', () => {
     fireEvent.change(screen.getByLabelText('策略分类'), { target: { value: 'A 股选股' } })
     expect(width()).toBe(globalWidth)
     expect(screen.getByText('+2.39%')).toBeTruthy()
-    expect(container.querySelectorAll('.sr-negative')).toHaveLength(1)
+    expect(screen.getByText('+0.252%')).toBeTruthy()
+    expect(container.querySelectorAll('.sr-negative')).toHaveLength(0)
     fireEvent.click(screen.getByRole('button', { name: /展开其余/ }))
     expect(container.querySelectorAll('.sr-negative')).toHaveLength(7)
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'L-289' } })
