@@ -1,6 +1,6 @@
 // 每组第一份报告给出展示指标，其余报告列出相关变体和复核。
 // 只允许同一持有期的扣费后平均收益进入数值排序，绝对盈亏、年化和相对差额分开显示。
-import reports from './reports.json'
+import reports from './reports.json' with { type: 'json' }
 
 export const markets = ['A 股选股', '可转债', '基金与指数', '期货期权', '现金管理', '海外市场'] as const
 export const levels = ['观察中', '有收益但未过线', '亏损或落后'] as const

@@ -31,6 +31,7 @@
 | 记录与复查 | 候选池：备注、排序、决策记录、复查日、条件价提醒，可选云同步 | `/candidates` |
 | 交易工具 | 网格交易：模拟、参数求解、回测、记录，可选云同步 | `/grid-trading` |
 | | Train 策略（同步自朋友的 ETF 复盘与网格页，见 [train/README.md](train/README.md)）、ETF 清单与研究笔记、ETF 流派地图 | `/train/`、`/industry-etf`、`/notes`、`/invest/etf` |
+| 短线策略 | [回测分类总览](docs/research/short-term-index.md) · [策略组表](docs/research/short-term-groups.csv) · [逐项研究明细](docs/research/short-term-studies.csv) | `/invest/short-term-theme/` |
 | 实验观察 | ETF 资金流、主升浪、择时与三方案回测（未验证，不是买卖指令） | `/lab/*` |
 
 另有两个本机运行的服务：
@@ -82,6 +83,8 @@ npm run build         # 含 prebuild，会重新生成 changelog、sitemap 等�
 ```
 
 推送到 `main` 时，Pages 工作流会跑前端测试、typecheck、lint、脚本测试、估值服务与知识中心测试、Obsidian 插件检查，全部通过后再构建发布。`npm run build` 的 prebuild 会改写 `public/changelog.json` 等生成文件，本地验证后不要把这些无关改动混进提交。
+
+短线研究归档以 [策略分类](src/features/short-term-theme/strategyCatalog.ts)、[报告清单](src/features/short-term-theme/reports.json) 和 [登记簿](docs/research/LEDGER.md) 为准。更新后运行 `node scripts/short-term-archive.mjs` 同步总览和两张 CSV 表。表内路径相对 `docs/research/`。
 
 ## 目录结构
 

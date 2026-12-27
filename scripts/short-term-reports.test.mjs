@@ -3,16 +3,29 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { shortTermReportsPlugin } from '../vite-plugins/shortTermReports.mjs'
+import { shortTermArchive } from './short-term-archive.mjs'
+
+test('分类总览和两张 CSV 与登记簿及页面分组一致', () => {
+  for (const [file, content] of Object.entries(shortTermArchive())) {
+    assert.ok(readFileSync('docs/research/' + file, 'utf8') === content,
+      file + ' 需要更新，请运行 node scripts/short-term-archive.mjs')
+  }
+})
 
 test('两站的短线报告、交互图与仓库附件都有对应目标', () => {
   const pages = new Map()
   shortTermReportsPlugin().generateBundle.call({
     emitFile({ fileName, source }) {
-      assert.match(fileName, /^research\/short-term\/.+\.html$/)
+      assert.match(fileName, /^research\/short-term\/.+\.(?:html|csv)$/)
       pages.set(fileName, source)
     },
   })
   const catalog = JSON.parse(readFileSync('src/features/short-term-theme/reports.json', 'utf8'))
+  const index = pages.get('research/short-term/short-term-index.html')
+  for (const file of ['short-term-groups.csv', 'short-term-studies.csv']) {
+    assert.ok(index.includes('href="' + file + '"'))
+    assert.equal(pages.get('research/short-term/' + file), readFileSync('docs/research/' + file, 'utf8'))
+  }
   const ledger = readFileSync('docs/research/LEDGER.md', 'utf8').split('\n')
   for (let id = 159; id <= 314; id++) {
     const { title, dir, chart } = catalog[id]
@@ -20,7 +33,12 @@ test('两站的短线报告、交互图与仓库附件都有对应目标', () =>
     assert.ok(line?.includes(`[${title}](${dir}/`), `L-${id} 登记簿和目录应一致`)
     const folder = 'research/short-term/' + dir + '/'
     assert.ok(pages.has(folder + 'RESULTS.html'), dir)
-    if (chart) assert.ok(pages.has(folder + chart), dir)
+    assert.ok(index.includes('href="' + dir + '/RESULTS.html">L-' + id + ' ' + title + '</a>'), dir)
+    assert.ok(readFileSync('docs/research/' + dir + '/PLAN.md', 'utf8').length > 0)
+    if (chart) {
+      assert.ok(pages.has(folder + chart), dir)
+      assert.ok(index.includes('href="' + dir + '/' + chart + '"'), dir)
+    }
   }
   const latest = pages.get('research/short-term/short-term-review-2026-12-26.html')
   assert.match(latest, /L-263/)

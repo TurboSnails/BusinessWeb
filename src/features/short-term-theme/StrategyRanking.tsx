@@ -75,7 +75,9 @@ export default function StrategyRanking() {
         <header>
           <h2 id="st-ranking-title">短线策略回测排名</h2>
           <time dateTime="2026-12-27">截至 2026 年 12 月 27 日</time>
-          <p className="sr-intro">共 {catalog.length} 组，{cohorts[0].total} 组仅作模拟观察，尚无新增策略通过独立验证。</p>
+          <p className="sr-intro">共 {catalog.length} 组，{cohorts[0].total} 组仅作模拟观察，尚无新增策略通过独立验证。{' '}
+            <a href={base + 'short-term-index.html'}>分类总览与下载</a>
+          </p>
         </header>
         <div className="sr-distribution">
           <div className="sr-ticks" aria-hidden="true">

@@ -122,6 +122,8 @@ describe('短线策略回测分类', () => {
 
   it('概览按组计数，筛选后只点亮匹配的组，同期限净收益条的零轴和刻度不变', () => {
     const { container } = render(<StrategyRanking />)
+    expect(screen.getByRole('link', { name: '分类总览与下载' }).getAttribute('href'))
+      .toBe(import.meta.env.BASE_URL + 'research/short-term/short-term-index.html')
     const lit = () => container.querySelectorAll('.sr-ticks [data-lit=true]').length
     expect(lit()).toBe(catalog.length)
     expect(container.querySelector('.sr-return')).toBeNull()

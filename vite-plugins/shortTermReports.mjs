@@ -8,6 +8,7 @@ const root = resolve(import.meta.dirname, '../docs/research')
 const prefix = 'research/short-term/'
 const repo = 'https://github.com/TurboSnails/BusinessWeb/blob/main/docs/research/'
 const days = [27, 26, 25]
+const archive = ['short-term-index.md', 'short-term-groups.csv', 'short-term-studies.csv']
 const reviews = days.map(day => `short-term-review-2026-12-${day}.md`)
 
 function files() {
@@ -15,12 +16,13 @@ function files() {
     globSync(`short-term-*-2026-12-${day}/{RESULTS.md,viewer.html,inspect.html,chart.html,matrix.html}`, { cwd: root })
   )
   const early = ['short-term-theme', 'mood-composite', 'short-term-scan'].map(dir => dir + '-2026-12-23/RESULTS.md')
-  return new Map([...reviews, ...early, ...sources].map(file => [file.replace(/\.md$/, '.html'), file]))
+  return new Map([...archive, ...reviews, ...early, ...sources].map(file => [file.replace(/\.md$/, '.html'), file]))
 }
 
 function render(name, pages) {
   const file = pages.get(name)
   const source = readFileSync(join(root, file), 'utf8')
+  if (file.endsWith('.csv')) return source
   const dir = posix.dirname(name)
   const link = url => {
     if (!url || /^(?:[a-z]+:|[/#])/i.test(url)) return url
@@ -39,10 +41,23 @@ function render(name, pages) {
 <title>${title}</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:980px;padding:24px 5% 80px;font:16px/1.8 system-ui,sans-serif;color:#223340;overflow-wrap:anywhere}nav{display:flex;gap:8px 20px;flex-wrap:wrap;font-size:15px}a{color:#075d92;text-underline-offset:3px}h1,h2,h3{line-height:1.4}h1{font-size:clamp(24px,4vw,34px)}h2{font-size:22px;border-top:1px solid #dae2e6;padding-top:24px;margin-top:32px}table,pre{display:block;overflow:auto;background:#f6f9fb}table{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}th,td{padding:8px 12px;border:1px solid #dae2e6;min-width:7em;vertical-align:top}th{background:#e9f1f5}pre{padding:12px}img{max-width:100%}ul,ol{padding-left:1.5em}
+.archive table{display:table;width:100%}
+.archive :is(th,td){min-width:0}
+.archive th{vertical-align:middle}
+.archive table:first-of-type tbody tr:last-child{font-weight:700;background:#e9f1f5}
+@media(max-width:600px){
+  .archive table{font-size:13px;line-height:1.5}
+  .archive :is(th,td){padding:8px 4px;vertical-align:middle}
+  .archive table:first-of-type :is(th,td):first-child,.archive table:first-of-type th:last-child{white-space:nowrap}
+  .archive table:first-of-type th:nth-child(3){width:5em}
+  .archive table:not(:first-of-type) :is(th,td):nth-child(2){width:5.5em;white-space:nowrap}
+  .archive table:not(:first-of-type) th:last-child{width:5em}
+}
 </style>
 <nav><a href="${posix.relative(dir,'../../invest/short-term-theme')}/">短线策略回测与情绪分</a>
+${file === archive[0] ? '' : `<a href="${link(posix.relative(dir, archive[0]))}">分类总览与下载</a>`}
 ${reviews.map((review, i) => `<a href="${link(posix.relative(dir, review))}">12 月 ${days[i]} 日汇总</a>`).join('\n')}</nav>
-<main>${body}</main></html>`
+<main${file === archive[0] ? ' class="archive"' : ''}>${body}</main></html>`
 }
 
 export function shortTermReportsPlugin() {
@@ -54,7 +69,7 @@ export function shortTermReportsPlugin() {
       server.middlewares.use((req, res, next) => {
         const path = req.url?.split('?')[0] ?? ''
         if (!path.startsWith(base) || !pages.has(path.slice(base.length))) return next()
-        res.setHeader('Content-Type', 'text/html; charset=utf-8')
+        res.setHeader('Content-Type', path.endsWith('.csv') ? 'text/csv; charset=utf-8' : 'text/html; charset=utf-8')
         res.end(render(path.slice(base.length), pages))
       })
     },
