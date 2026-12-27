@@ -172,5 +172,6 @@
   "329": {"title": "高管辞职、接任安排与阴缩阳放", "dir": "short-term-executives-2026-12-28", "chart": "viewer.html"},
   "330": {"title": "短线账户的利息与选股盈亏", "dir": "short-term-repo-balance-2026-12-28", "chart": "viewer.html"},
   "331": {"title": "同类公告中阴缩阳放的增量", "dir": "short-term-volume-events-2026-12-28", "chart": "viewer.html"},
-  "332": {"title": "定增终止、获批与阴缩阳放", "dir": "short-term-seo-stop-2026-12-28", "chart": "viewer.html"}
+  "332": {"title": "定增终止、获批与阴缩阳放", "dir": "short-term-seo-stop-2026-12-28", "chart": "viewer.html"},
+  "333": {"title": "币本位永续对冲与资金费", "dir": "short-term-inverse-carry-2026-12-28", "chart": "viewer.html"}
 }
