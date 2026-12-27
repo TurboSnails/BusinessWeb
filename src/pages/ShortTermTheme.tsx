@@ -203,8 +203,10 @@ export default function ShortTermTheme(): JSX.Element {
         <h1>短线情绪分与打法</h1>
         <p>这里用过去的股价检验短线做法。</p>
         <nav className="st-research" aria-label="短线研究报告">
+          <a href={`${import.meta.env.BASE_URL}research/short-term/short-term-review-2026-12-27.html`}>12 月 27 日研究汇总</a>
           <a href={`${import.meta.env.BASE_URL}research/short-term/short-term-review-2026-12-26.html`}>12 月 26 日研究汇总</a>
           <a href={`${import.meta.env.BASE_URL}research/short-term/short-term-review-2026-12-25.html`}>12 月 25 日研究汇总</a>
+          <a href={`${import.meta.env.BASE_URL}research/short-term/short-term-seats-2026-12-27/viewer.html`}>阴缩阳放与龙虎榜机构对照图</a>
           <a href={`${import.meta.env.BASE_URL}research/short-term/short-term-north-holdings-2026-12-26/viewer.html`}>阴缩阳放与北向持股对照图</a>
         </nav>
       </header>

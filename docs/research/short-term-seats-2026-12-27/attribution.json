@@ -1,0 +1,40 @@
+{
+  "P0": {
+    "raw_gap": 0.015918370068136012,
+    "components": {
+      "selection": 0.005905160109482277,
+      "matched": 0.022200392927308465,
+      "within_sign": -0.018442251279713773,
+      "sign_mix": 0.006255068311059042
+    },
+    "reweighted": 0.5448666127728375,
+    "up_share": {
+      "hit": 0.9852991452991453,
+      "matched_hit": 1.0,
+      "matched_peer": 1.0,
+      "nonhit": 0.9648985959438378
+    },
+    "board_buy": 1671,
+    "institution_sell_in_board_buy": 682,
+    "sell_share": 0.40813883901855175
+  },
+  "P2": {
+    "raw_gap": 0.08811374247606402,
+    "components": {
+      "selection": -0.015280730699232858,
+      "matched": -0.0006177606177606432,
+      "within_sign": 0.018069948121337664,
+      "sign_mix": 0.08594228567171985
+    },
+    "reweighted": 0.5277215576701682,
+    "up_share": {
+      "hit": 0.9084329767149151,
+      "matched_hit": 0.9308880308880308,
+      "matched_peer": 0.9308880308880308,
+      "nonhit": 0.5783927070537273
+    },
+    "board_buy": 1911,
+    "institution_sell_in_board_buy": 705,
+    "sell_share": 0.36891679748822603
+  }
+}
