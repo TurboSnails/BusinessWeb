@@ -6,7 +6,7 @@ import { catalog, levels, markets, selectStrategies } from './strategyCatalog'
 describe('短线策略回测分类', () => {
   it('每份报告只归入一组，复核不额外占用名额，分组分级完整', () => {
     const sources = catalog.flatMap(group => group.sources).sort((a, b) => a - b)
-    expect(sources).toEqual(Array.from({ length: 154 }, (_, i) => 159 + i))
+    expect(sources).toEqual(Array.from({ length: 155 }, (_, i) => 159 + i))
     expect(new Set(catalog.map(row => row.market))).toEqual(new Set(markets))
     expect(new Set(catalog.map(row => row.level))).toEqual(new Set(levels))
     const sorted = selectStrategies('', '', 'evidence')
@@ -31,8 +31,13 @@ describe('短线策略回测分类', () => {
     expect(selectStrategies('', '做 T', 'evidence').some(item => item.sources.includes(159))).toBe(true)
     expect(selectStrategies('A 股选股', '阴缩阳放', 'evidence').some(item => item.sources.includes(173))).toBe(true)
     expect(selectStrategies('', '', 'recent').slice(0, 10).map(row => row.sources)).toEqual([
-      [203, 163, 187, 194, 202, 311, 312], [310], [309], [308], [307], [306], [305], [304], [303], [302],
+      [313], [203, 163, 187, 194, 202, 311, 312], [310], [309], [308], [307], [306], [305], [304], [303],
     ])
+    expect(selectStrategies('海外市场', 'EIA', 'evidence')[0]).toMatchObject({
+      level: '有收益但未过线', sources: [313], metric: { value: '+28.62 基点' },
+    })
+    expect(selectStrategies('', 'L-313', '5')).toHaveLength(0)
+    expect(selectStrategies('', 'L-313', '10')).toHaveLength(0)
     expect(selectStrategies('基金与指数', '内地春节换仓的净值', 'evidence')[0]).toMatchObject({
       level: '有收益但未过线', sources: [203, 163, 187, 194, 202, 311, 312],
     })
@@ -117,7 +122,7 @@ describe('短线策略回测分类', () => {
     expect(container.querySelector('.sr-return')).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: '观察中 4' }))
     expect(lit()).toBe(4)
-    fireEvent.click(screen.getByRole('button', { name: '全部 58' }))
+    fireEvent.click(screen.getByRole('button', { name: '全部 59' }))
     fireEvent.change(screen.getByLabelText('排序方式'), { target: { value: '10' } })
     const width = () => screen.getByText('+1.81%').parentElement!.querySelector('.sr-positive')!.getAttribute('width')!
     const globalWidth = width()
