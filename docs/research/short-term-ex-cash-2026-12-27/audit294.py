@@ -73,9 +73,15 @@ def check():
     purchase = get(days[i + 1])
 
     def ok(q, day, code, buy):
-        if q.is_suspended or not q.volume > 0 or not q.open > 0 or not q.ref_close > 0:
+        if (
+            pd.isna(q.is_suspended)
+            or q.is_suspended
+            or not q.volume > 0
+            or not q.open > 0
+            or not q.ref_close > 0
+        ):
             return False
-        ratio = 5 if q.is_st else 10
+        ratio = 5 if pd.notna(q.is_st) and q.is_st else 10
         if code.startswith("68") or (
             code.startswith("30") and day >= pd.Timestamp("2020-08-24")
         ):
