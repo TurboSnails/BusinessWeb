@@ -137,5 +137,6 @@
   "294": {"title": "现金分红除息后的填息与五日交易", "dir": "short-term-ex-cash-2026-12-27", "chart": "viewer.html"},
   "295": {"title": "业绩预增公告，月初和月底有区别吗？", "dir": "short-term-preview-2026-12-27", "chart": "viewer.html"},
   "296": {"title": "周五换黄金或国债 ETF，还是续做逆回购？", "dir": "short-term-weekend-2026-12-27", "chart": "viewer.html"},
-  "297": {"title": "低溢价转债暂卖，算上底仓与换仓资金后剩多少？", "dir": "short-term-cb-capital-2026-12-27", "chart": "viewer.html"}
+  "297": {"title": "低溢价转债暂卖，算上底仓与换仓资金后剩多少？", "dir": "short-term-cb-capital-2026-12-27", "chart": "viewer.html"},
+  "298": {"title": "亚太休市时，美股挂牌的当地 ETF 隔夜反弹吗？", "dir": "short-term-asia-closed-2026-12-27", "chart": "viewer.html"}
 }
