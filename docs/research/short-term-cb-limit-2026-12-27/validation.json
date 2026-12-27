@@ -1,0 +1,36 @@
+{
+  "constant_feature": [
+    {
+      "target": "cb_day",
+      "method": "base",
+      "n": 5,
+      "max_abs_diff": 0.0014679760388850685
+    },
+    {
+      "target": "cb_day",
+      "method": "plus",
+      "n": 5,
+      "max_abs_diff": 0.0011381633505831408
+    },
+    {
+      "target": "equity_gap",
+      "method": "base",
+      "n": 5,
+      "max_abs_diff": 0.0005198648085954316
+    },
+    {
+      "target": "equity_gap",
+      "method": "plus",
+      "n": 5,
+      "max_abs_diff": 0.000769618776900204
+    }
+  ],
+  "without_new_board": {
+    "cb_day": 0.02467165060084575,
+    "equity_gap": 0.020517638080811973
+  },
+  "checked_outcomes": 7558,
+  "checked_predictions": 13956,
+  "price_reconciliation_gt_50bp": 4,
+  "stock_signal_sha256": "b470b168d71f7966af1fceef94ecfd74070e3c88a7e587568ece82513afa6c5a"
+}
