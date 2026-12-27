@@ -1,0 +1,438 @@
+[
+  {
+    "id": "62551888",
+    "title": "终止筹划本次非公开发行事项暨复牌公告",
+    "code": "000590",
+    "date": "2013-06-04",
+    "path": "finalpage/2013-06-04/62551888.PDF",
+    "sha256": "5ba3771b024792051d50a2eefbcd20856426e283273bc6a83c474d8608dd1f63",
+    "textLength": 452,
+    "rules": [
+      "STOP",
+      "LAG"
+    ],
+    "resume": "2013-06-04",
+    "codeHit": true,
+    "near": true
+  },
+  {
+    "id": "1205109241",
+    "title": "关于终止筹划重大事项暨公司股票复牌的公告",
+    "code": "300013",
+    "date": "2018-06-30",
+    "path": "finalpage/2018-06-30/1205109241.PDF",
+    "sha256": "94181ec853a1b693157b77b7c6f17beaaea5c4dd645567e0e30703ce6bf089b6",
+    "textLength": 917,
+    "rules": [
+      "STOP"
+    ],
+    "resume": "2018-07-02",
+    "codeHit": true,
+    "near": true
+  },
+  {
+    "id": "61688611",
+    "title": "关于终止筹划非公开发行事项暨复牌公告",
+    "code": "601111",
+    "date": "2012-10-23",
+    "path": "finalpage/2012-10-23/61688611.PDF",
+    "sha256": "e917801116e0175591228a7761a106f6c0a0a5138d69f79c8b8bf1fcd04e25ec",
+    "textLength": 570,
+    "rules": [
+      "STOP"
+    ],
+    "resume": "2012-10-23",
+    "codeHit": true,
+    "near": true
+  },
+  {
+    "id": "1202123862",
+    "title": "关于终止本次重大资产重组并复牌的提示性公告",
+    "code": "600858",
+    "date": "2016-04-01",
+    "path": "finalpage/2016-04-01/1202123862.PDF",
+    "sha256": "7a48ad67de35e77e58374b6cdf7dcdc7f5dbe4846f79f5163ec97d30241b269f",
+    "textLength": 414,
+    "rules": [
+      "STOP"
+    ],
+    "resume": "2016-04-01",
+    "codeHit": true,
+    "near": true
+  },
+  {
+    "id": "1203747664",
+    "title": "终止筹划重大事项暨复牌公告",
+    "code": "600410",
+    "date": "2017-08-01",
+    "path": "finalpage/2017-08-01/1203747664.PDF",
+    "sha256": "5194a7bb1449c98a512222a922c93900acbd3d610a2a223772a9b1d278d85174",
+    "textLength": 937,
+    "rules": [
+      "STOP"
+    ],
+    "resume": "2017-08-01",
+    "codeHit": true,
+    "near": true
+  },
+  {
+    "id": "1202825419",
+    "title": "关于终止筹划重大事项暨复牌的公告",
+    "code": "300149",
+    "date": "2016-11-14",
+    "path": "finalpage/2016-11-14/1202825419.PDF",
+    "sha256": "60cd4f871295ed40d08dfce9dcea2d18106c513121191ce2d1117861c2ab9c32",
+    "textLength": 1020,
+    "rules": [
+      "STOP"
+    ],
+    "resume": "2016-11-14",
+    "codeHit": true,
+    "near": true
+  },
+  {
+    "id": "1214985769",
+    "title": "诺德新材料股份有限公司关于终止本次筹划以发行股份及支付现金的方式购买资产事项暨复牌的公告",
+    "code": "600110",
+    "date": "2022-11-01",
+    "path": "finalpage/2022-11-01/1214985769.PDF",
+    "sha256": "71ab9d32da53ca2fcdbddc5d4ff5553acf11c281da7d7801d0e60ce329921101",
+    "textLength": 1171,
+    "rules": [
+      "STOP"
+    ],
+    "resume": "2022-11-01",
+    "codeHit": true,
+    "near": true
+  },
+  {
+    "id": "1201743840",
+    "title": "关于终止筹划非公开发行股票事项暨复牌公告",
+    "code": "601010",
+    "date": "2015-10-31",
+    "path": "finalpage/2015-10-31/1201743840.PDF",
+    "sha256": "586f92c757b57bebc9492ee1b34104c490595c086103bf164579a55ad2631a3d",
+    "textLength": 1076,
+    "rules": [
+      "STOP"
+    ],
+    "resume": "2015-11-02",
+    "codeHit": true,
+    "near": true
+  },
+  {
+    "id": "1201287268",
+    "title": "关于终止筹划重大事项暨公司股票复牌公告",
+    "code": "002322",
+    "date": "2015-07-14",
+    "path": "finalpage/2015-07-14/1201287268.PDF",
+    "sha256": "ca97c419464e2437bb16c15a6159e2c04543a1d7b68ffe452146521437001577",
+    "textLength": 566,
+    "rules": [
+      "STOP"
+    ],
+    "resume": "2015-07-14",
+    "codeHit": true,
+    "near": true
+  },
+  {
+    "id": "1201760343",
+    "title": "关于终止调整重大资产重组方案暨股票复牌的公告",
+    "code": "600589",
+    "date": "2015-11-10",
+    "path": "finalpage/2015-11-10/1201760343.PDF",
+    "sha256": "7af53eaf0e3b1a984489112bf93b9e733fb70b39b990e52413c4564dd2656916",
+    "textLength": 1450,
+    "rules": [
+      "STOP"
+    ],
+    "resume": "2015-11-10",
+    "codeHit": true,
+    "near": true
+  },
+  {
+    "id": "1201282716",
+    "title": "关于重大事项进展暨复牌公告",
+    "code": "601928",
+    "date": "2015-07-13",
+    "path": "finalpage/2015-07-13/1201282716.PDF",
+    "sha256": "d2e982b9678d987416571dd9fdc8f7e1bae0f52621b5384c98571c15ba519d76",
+    "textLength": 703,
+    "rules": [
+      "LAG"
+    ],
+    "resume": "2015-07-13",
+    "codeHit": true,
+    "near": true
+  },
+  {
+    "id": "1210322653",
+    "title": "关于发行股份及支付现金购买资产并募集配套资金暨关联交易事项获得中国证监会并购重组委员会审核有条件通过暨股票复牌的公告",
+    "code": "001896",
+    "date": "2021-06-24",
+    "path": "finalpage/2021-06-24/1210322653.PDF",
+    "sha256": "792bbdc576bd4a116b316e974c4a615ab47c7826fd1e133d513df3aa062b170c",
+    "textLength": 593,
+    "rules": [
+      "LAG"
+    ],
+    "resume": "2021-06-24",
+    "codeHit": true,
+    "near": true
+  },
+  {
+    "id": "1201288683",
+    "title": "重大事项复牌公告",
+    "code": "000523",
+    "date": "2015-07-14",
+    "path": "finalpage/2015-07-14/1201288683.PDF",
+    "sha256": "b5f5c7fee7443dcac301dd00742d376bf1ea9cad6b57ba1adfa60016cd59097b",
+    "textLength": 457,
+    "rules": [
+      "LAG"
+    ],
+    "resume": "2015-07-14",
+    "codeHit": true,
+    "near": true
+  },
+  {
+    "id": "1205857995",
+    "title": "关于发行股份及支付现金购买资产并募集配套资金暨关联交易事项获得中国证监会上市公司并购重组审核委员会审核有条件通过暨公司股票复牌的公告",
+    "code": "300132",
+    "date": "2019-03-01",
+    "path": "finalpage/2019-03-01/1205857995.PDF",
+    "sha256": "a76a65e0ccb6ac099d43b1d48eff86bcb0fbbd99d357103517374a5a040ba926",
+    "textLength": 536,
+    "rules": [
+      "LAG"
+    ],
+    "resume": "2019-03-01",
+    "codeHit": true,
+    "near": true
+  },
+  {
+    "id": "1214926722",
+    "title": "关于筹划控制权变更进展暨公司股票复牌的提示性公告",
+    "code": "002388",
+    "date": "2022-10-27",
+    "path": "finalpage/2022-10-27/1214926722.PDF",
+    "sha256": "b58b23a023efc0ce8e1d1e29e328a4821a4625cd5a8e59870cf33b8d81b37594",
+    "textLength": 1119,
+    "rules": [
+      "LAG"
+    ],
+    "resume": "2022-10-27",
+    "codeHit": true,
+    "near": true
+  },
+  {
+    "id": "1207462683",
+    "title": "关于公司控股股东要约收购公司股份结果暨公司股票复牌公告",
+    "code": "600039",
+    "date": "2020-04-08",
+    "path": "finalpage/2020-04-08/1207462683.PDF",
+    "sha256": "699f9116aedb316d3ee10a30cbf4ab03a6ebc78ec0cc29973d2e63769a937ace",
+    "textLength": 2151,
+    "rules": [
+      "LAG"
+    ],
+    "resume": "2020-04-08",
+    "codeHit": true,
+    "near": true
+  },
+  {
+    "id": "1207173381",
+    "title": "关于重大资产置换及发行股份购买资产暨关联交易事项获得中国证监会上市公司并购重组审核委员会审核有条件通过暨公司股票复牌的公告",
+    "code": "002793",
+    "date": "2019-12-18",
+    "path": "finalpage/2019-12-18/1207173381.PDF",
+    "sha256": "79730138937d856fba15500d86b477dae2edd113287d2455738b00061bd5f9de",
+    "textLength": 595,
+    "rules": [
+      "LAG"
+    ],
+    "resume": "2019-12-18",
+    "codeHit": true,
+    "near": true
+  },
+  {
+    "id": "1202613976",
+    "title": "关于股票复牌的提示性公告",
+    "code": "600223",
+    "date": "2016-08-25",
+    "path": "finalpage/2016-08-25/1202613976.PDF",
+    "sha256": "a825227dbb16b720dbb4a89673784e7b78c5c00db20c9136b39d96abb6ff1e39",
+    "textLength": 565,
+    "rules": [
+      "LAG"
+    ],
+    "resume": "2016-08-25",
+    "codeHit": true,
+    "near": true
+  },
+  {
+    "id": "1215317261",
+    "title": "关于公司股票复牌的公告",
+    "code": "000975",
+    "date": "2022-12-12",
+    "path": "finalpage/2022-12-12/1215317261.PDF",
+    "sha256": "830394ffa4f6da80e29f6fe1c2e4962ed90a79b7a26f98dc9e15c55e2115df49",
+    "textLength": 719,
+    "rules": [
+      "LAG"
+    ],
+    "resume": "2022-12-12",
+    "codeHit": true,
+    "near": true
+  },
+  {
+    "id": "1202388106",
+    "title": "关于公司发行股份支付现金购买资产并募集配套资金暨关联交易事项获得中国证监会上市公司并购重组审核委员会审核通过暨公司股票复牌的公告",
+    "code": "300238",
+    "date": "2016-06-23",
+    "path": "finalpage/2016-06-23/1202388106.PDF",
+    "sha256": "a9b3e2b104abc749cbe0d25c58ed3f1119767173f13d128060cf8f519f774127",
+    "textLength": 495,
+    "rules": [
+      "LEAD"
+    ],
+    "resume": "2016-06-23",
+    "codeHit": true,
+    "near": true
+  },
+  {
+    "id": "1202562169",
+    "title": "复牌公告",
+    "code": "300215",
+    "date": "2016-08-15",
+    "path": "finalpage/2016-08-15/1202562169.PDF",
+    "sha256": "627b2bc8646808ad39cf08adb4de9e56962fe96a5c843df2756ba91c7ea0efb8",
+    "textLength": 571,
+    "rules": [
+      "LEAD"
+    ],
+    "resume": "2016-08-15",
+    "codeHit": true,
+    "near": true
+  },
+  {
+    "id": "1200643829",
+    "title": "关于公司发行股份购买资产暨关联交易获得中国证监会并购重组委审核有条件通过暨公司股票复牌的公告",
+    "code": "002203",
+    "date": "2015-02-17",
+    "path": "finalpage/2015-02-17/1200643829.PDF",
+    "sha256": "69dada152476ea113d4c1854045888b76dac6a5b9b506eefd09bfabe47f70897",
+    "textLength": 400,
+    "rules": [
+      "LEAD"
+    ],
+    "resume": "2015-02-17",
+    "codeHit": true,
+    "near": true
+  },
+  {
+    "id": "1200999431",
+    "title": "举办“田田圈互联网联盟大会”暨复牌公告",
+    "code": "002215",
+    "date": "2015-05-12",
+    "path": "finalpage/2015-05-12/1200999431.PDF",
+    "sha256": "bb98336ebe813936a42e54ad346b41690b113d7ece320b0eba22cddae87fd195",
+    "textLength": 772,
+    "rules": [
+      "LEAD"
+    ],
+    "resume": "2015-05-12",
+    "codeHit": true,
+    "near": true
+  },
+  {
+    "id": "1211878864",
+    "title": "长江电力关于重大资产重组一般风险提示暨股票复牌公告",
+    "code": "600900",
+    "date": "2021-12-11",
+    "path": "finalpage/2021-12-11/1211878864.PDF",
+    "sha256": "500180b54a9254b70c2974a2e7e8d1a6f3f734d9aebe7b1fbb18cd7ae1a3c46d",
+    "textLength": 1006,
+    "rules": [
+      "LEAD"
+    ],
+    "resume": "2021-12-13",
+    "codeHit": true,
+    "near": true
+  },
+  {
+    "id": "1202462819",
+    "title": "股票复牌公告",
+    "code": "601899",
+    "date": "2016-07-09",
+    "path": "finalpage/2016-07-09/1202462819.PDF",
+    "sha256": "9be37e40946e260a1d8daa11e80d6a84d6509d6cc94a2462fc32aa3b7efaf5d0",
+    "textLength": 405,
+    "rules": [
+      "LEAD"
+    ],
+    "resume": "2016-07-11",
+    "codeHit": true,
+    "near": true
+  },
+  {
+    "id": "1202989985",
+    "title": "关于公司发行股份及支付现金购买资产并募集配套资金暨关联交易事项获得中国证监会并购重组委员会无条件审核通过暨公司股票复牌公告",
+    "code": "300184",
+    "date": "2017-01-05",
+    "path": "finalpage/2017-01-05/1202989985.PDF",
+    "sha256": "dd6f30e63496485efb0ee15319b9fd88ef1d243b129e3fe90d945a51949a50b7",
+    "textLength": 431,
+    "rules": [
+      "LEAD"
+    ],
+    "resume": "2017-01-05",
+    "codeHit": true,
+    "near": true
+  },
+  {
+    "id": "1203908219",
+    "title": "关于发行股份购买资产并募集配套资金暨关联交易获得中国证监会并购重组委员会审核通过暨公司股票复牌的公告",
+    "code": "002526",
+    "date": "2017-08-31",
+    "path": "finalpage/2017-08-31/1203908219.PDF",
+    "sha256": "3db23e4fdbef91465c53f41b2ce321e4e8526a3505ca4ab67adbf74d877b6603",
+    "textLength": 442,
+    "rules": [
+      "LEAD"
+    ],
+    "resume": "2017-08-31",
+    "codeHit": true,
+    "near": true
+  },
+  {
+    "id": "62006221",
+    "title": "诉讼事项暨复牌申请公告",
+    "code": "002456",
+    "date": "2013-01-11",
+    "path": "finalpage/2013-01-11/62006221.PDF",
+    "sha256": "336e334334fd8feb3097947c2c3e3bacc916b3483167f6769affaa0b53c1e2ce",
+    "textLength": 1506,
+    "rules": [
+      "LEAD"
+    ],
+    "resume": "2013-01-11",
+    "codeHit": true,
+    "near": true
+  },
+  {
+    "id": "1202825190",
+    "title": "关于公司股票复牌的提示性公告",
+    "code": "600325",
+    "date": "2016-11-12",
+    "path": "finalpage/2016-11-12/1202825190.PDF",
+    "sha256": "642eb111a5b59bb24e5f3108274af4f42d4c2940b2abd5caf51f2c5789c9b29d",
+    "textLength": 607,
+    "rules": [
+      "LEAD"
+    ],
+    "resume": "2016-11-14",
+    "codeHit": true,
+    "near": true
+  }
+]

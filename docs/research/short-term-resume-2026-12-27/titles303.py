@@ -45,4 +45,9 @@ def source():
         tags[k] += 1
         if k in ("stop", "other"):
             out.append({**r, "kind": k})
-    return out, dict(years=years, pages=len(pages), distinct=len(rows), counts=tags)
+    return out, {
+        "years": years,
+        "pages": len(pages),
+        "distinct": len(rows),
+        "counts": tags,
+    }

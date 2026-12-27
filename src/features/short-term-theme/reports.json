@@ -142,5 +142,6 @@
   "299": {"title": "年报问询函回复与延期，公告后还能赚到反弹吗？", "dir": "short-term-annual-letter-2026-12-27", "chart": "viewer.html"},
   "300": {"title": "资金费高时买现货、卖永续，能覆盖双边成本吗？", "dir": "short-term-funding-2026-12-27", "chart": "viewer.html"},
   "301": {"title": "高资金费配对换到 Bybit，十日收益能复现吗？", "dir": "short-term-bybit-2026-12-27", "chart": "viewer.html"},
-  "302": {"title": "欧洲央行公告后，美股与美债还能跟涨吗？", "dir": "short-term-ecb-2026-12-27", "chart": "viewer.html"}
+  "302": {"title": "欧洲央行公告后，美股与美债还能跟涨吗？", "dir": "short-term-ecb-2026-12-27", "chart": "viewer.html"},
+  "303": {"title": "A 股复牌两日后，停牌期间的行业涨幅还能补吗？", "dir": "short-term-resume-2026-12-27", "chart": "viewer.html"}
 }
