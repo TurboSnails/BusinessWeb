@@ -135,5 +135,6 @@
   "292": {"title": "可转债回售窗口和保护到期后的五日交易", "dir": "short-term-cb-put-2026-12-27", "chart": "viewer.html"},
   "293": {"title": "转债日成交达到原发行量后，次日暂卖", "dir": "short-term-cb-turnover-2026-12-27", "chart": "viewer.html"},
   "294": {"title": "现金分红除息后的填息与五日交易", "dir": "short-term-ex-cash-2026-12-27", "chart": "viewer.html"},
-  "295": {"title": "业绩预增公告，月初和月底有区别吗？", "dir": "short-term-preview-2026-12-27", "chart": "viewer.html"}
+  "295": {"title": "业绩预增公告，月初和月底有区别吗？", "dir": "short-term-preview-2026-12-27", "chart": "viewer.html"},
+  "296": {"title": "周五换黄金或国债 ETF，还是续做逆回购？", "dir": "short-term-weekend-2026-12-27", "chart": "viewer.html"}
 }

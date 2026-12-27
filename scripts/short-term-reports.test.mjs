@@ -14,7 +14,7 @@ test('两站的短线报告、交互图与仓库附件都有对应目标', () =>
   })
   const catalog = JSON.parse(readFileSync('src/features/short-term-theme/reports.json', 'utf8'))
   const ledger = readFileSync('docs/research/LEDGER.md', 'utf8').split('\n')
-  for (let id = 159; id <= 295; id++) {
+  for (let id = 159; id <= 296; id++) {
     const { title, dir, chart } = catalog[id]
     const line = ledger.find(row => row.startsWith(`| L-${id} |`))
     assert.ok(line?.includes(`[${title}](${dir}/`), `L-${id} 登记簿和目录应一致`)
@@ -43,6 +43,8 @@ test('两站的短线报告、交互图与仓库附件都有对应目标', () =>
   assert.match(pages.get('research/short-term/short-term-ex-cash-2026-12-27/viewer.html'), /href="RESULTS.html"/)
   assert.match(review, /href="short-term-preview-2026-12-27\/viewer.html"/)
   assert.match(pages.get('research/short-term/short-term-preview-2026-12-27/viewer.html'), /href="RESULTS.html"/)
+  assert.match(review, /href="short-term-weekend-2026-12-27\/viewer.html"/)
+  assert.match(pages.get('research/short-term/short-term-weekend-2026-12-27/viewer.html'), /href="RESULTS.html"/)
   const tracked = new Set(execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8', maxBuffer: 20_000_000 }).split('\0'))
   const repo = /^\/TurboSnails\/BusinessWeb\/(blob|tree)\/main\/(.+)$/
   for (const [name, html] of pages) {

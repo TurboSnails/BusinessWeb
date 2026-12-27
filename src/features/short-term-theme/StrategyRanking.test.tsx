@@ -6,7 +6,7 @@ import { catalog, levels, markets, selectStrategies } from './strategyCatalog'
 describe('短线策略回测分类', () => {
   it('每份报告只归入一组，复核不额外占用名额，分组分级完整', () => {
     const sources = catalog.flatMap(group => group.sources).sort((a, b) => a - b)
-    expect(sources).toEqual(Array.from({ length: 137 }, (_, i) => 159 + i))
+    expect(sources).toEqual(Array.from({ length: 138 }, (_, i) => 159 + i))
     expect(new Set(catalog.map(row => row.market))).toEqual(new Set(markets))
     expect(new Set(catalog.map(row => row.level))).toEqual(new Set(levels))
     const sorted = selectStrategies('', '', 'evidence')
@@ -30,7 +30,10 @@ describe('短线策略回测分类', () => {
     expect(selectStrategies('', 'l-284', 'evidence')[0].sources[0]).toBe(283)
     expect(selectStrategies('', '做 T', 'evidence').some(item => item.sources.includes(159))).toBe(true)
     expect(selectStrategies('A 股选股', '阴缩阳放', 'evidence').some(item => item.sources.includes(173))).toBe(true)
-    expect(selectStrategies('', '', 'recent')[0].sources[0]).toBe(295)
+    expect(selectStrategies('', '', 'recent')[0].sources[0]).toBe(296)
+    expect(selectStrategies('基金与指数', 'L-296', 'evidence')[0].level).toBe('亏损或落后')
+    expect(selectStrategies('', 'L-296', '5')).toHaveLength(0)
+    expect(selectStrategies('', 'L-296', '10')).toHaveLength(0)
     expect(selectStrategies('A 股选股', '业绩预增', '10')[0].metric).toEqual({ days: 10, net: -0.102 })
     expect(selectStrategies('', 'L-295', '5')).toHaveLength(0)
     expect(selectStrategies('A 股选股', '填息', '5')[0].metric).toEqual({ days: 5, net: -0.278 })
@@ -49,7 +52,7 @@ describe('短线策略回测分类', () => {
     expect(container.querySelector('.sr-return')).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: '观察中 3' }))
     expect(lit()).toBe(3)
-    fireEvent.click(screen.getByRole('button', { name: '全部 45' }))
+    fireEvent.click(screen.getByRole('button', { name: '全部 46' }))
     fireEvent.change(screen.getByLabelText('排序方式'), { target: { value: '10' } })
     const width = () => screen.getByText('+1.81%').parentElement!.querySelector('.sr-positive')!.getAttribute('width')!
     const globalWidth = width()
