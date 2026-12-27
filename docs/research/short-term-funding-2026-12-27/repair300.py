@@ -6,6 +6,7 @@ import json
 import time
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
+from datetime import timedelta
 
 import pandas as pd
 import requests
@@ -100,7 +101,7 @@ def main():
             assert not times.duplicated().any()
             expected = pd.DatetimeIndex(
                 [
-                    d + pd.Timedelta(seconds=3600 * h)
+                    d + timedelta(seconds=3600 * h)
                     for d in days
                     for h in {
                         "spot": [17, 18],

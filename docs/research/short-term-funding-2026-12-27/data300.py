@@ -1,6 +1,7 @@
 """Reconcile 8h funding and hourly marks and construct the daily observation panel."""
 
 import json
+from datetime import timedelta
 
 import pandas as pd
 
@@ -69,7 +70,7 @@ def read(coin, frame):
     for k in ["spot", "perp"]:
         z = x[x.kind == k].set_index("ts").sort_index()
         for hour in [17, 18]:
-            u = z.reindex(DAYS + pd.Timedelta(seconds=3600 * hour))
+            u = z.reindex(DAYS + timedelta(seconds=3600 * hour))
             d[k + str(hour)] = (u.b / u.a.where(u.a > 0)).values
             d[k + "Vol" + str(hour)] = u.a.values
     stat["missingPrices"] = {
