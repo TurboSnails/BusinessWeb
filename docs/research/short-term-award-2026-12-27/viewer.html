@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中标公示到通知书 · L-305</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#142f44;background:#f0f5f6;font:16px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:960px;margin:auto;padding:32px 4vw}
+a{color:#08645f;text-underline-offset:4px}
+h1{font-size:clamp(24px,4vw,36px);letter-spacing:-.03em;margin:0}
+p{margin:6px 0 18px}
+header{background:#14354f;color:white;padding:20px 4%;border-radius:14px 14px 0 0}
+h2{font-size:18px;margin:0}
+#days{font-size:14px;color:#cfe1e8;font-weight:400}
+#sequence{display:grid;grid-template-columns:1fr 1fr 1.4fr;margin-top:20px}
+#sequence div{border-top:2px dashed #91afc0;padding-top:10px;position:relative;color:#d3e3eb}
+#sequence div:before{position:absolute;content:"";top:-5px;left:0;width:8px;height:8px;background:currentColor;border-radius:50%}
+#sequence div:last-child{color:#87f0d8;border-top:2px solid}
+strong{display:block;font-size:clamp(19px,3vw,30px);line-height:1.4}
+#note{margin:12px 0 0;font-size:14px}
+section{background:white;padding:18px 3%;border-radius:0 0 14px 14px}
+label{display:flex;align-items:center;justify-content:space-between;font-weight:600}
+select,button{cursor:pointer;font:inherit;color:inherit;background:white;border:0}
+select{font-size:15px;border:1px solid #9bafbb;border-radius:6px;padding:7px}
+button:focus-visible,select:focus-visible{outline:3px solid #ac460c;outline-offset:1px}
+button,.axis{display:grid;align-items:center;grid-template-columns:30% 1fr 6em;gap:12px;width:100%;padding:8px 12px;text-align:left;min-height:45px}
+button:hover{background:#f1f6f9}
+button[aria-pressed=true]{background:#e1f5ef;border-radius:6px;font-weight:bold;box-shadow:inset 4px 0 #08756d}
+.axis,footer{font-size:14px;color:#486376}
+.axis{font-size:inherit;margin-top:8px}
+.axis small:nth-child(2){display:flex;justify-content:space-between}
+.axis small:last-child,b{text-align:right}
+.track{position:relative;background:linear-gradient(90deg,transparent calc(50% - .5px),#708596 0 calc(50% + .5px),transparent 0);height:26px}
+i{position:absolute;top:7px;height:12px;border-radius:2px;background:#08766a}
+.neg{background:#b55c31}
+footer{padding-top:15px}
+@media(max-width:590px){
+ main{padding:16px 10px}section{padding:12px 6px}body{font-size:14px}
+ button,.axis{padding:6px;gap:5px;grid-template-columns:39% 1fr 4.95em}
+ select{font-size:14px}label{padding-inline:6px}header{padding:14px 10px}
+ #sequence{font-size:12px}#days{display:block}#note{font-size:13px}
+}
+</style>
+<main>
+<h1>中标消息公布后，还能赚到吗？</h1>
+<p>按公告日期确定信号日，次日开盘买入，持有十个交易日。</p>
+<header aria-live="polite">
+<h2><span id="rule"></span>　<span id="days"></span></h2>
+<div id="sequence">
+<div>信号日涨跌<strong id="ret"></strong></div>
+<div>隔夜跳空<strong id="overnight"></strong></div>
+<div>买入后十日净均<strong id="net"></strong></div>
+</div>
+<p id="note"></p>
+<p id="orders" style="font-size:14px;color:#a6edda;margin:6px 0 0"></p>
+</header>
+<section>
+<label>比较十组信号
+<select aria-label="切换比较指标">
+<option value="net">十日净均</option>
+<option value="early">2021 年前净均</option>
+<option value="recent">2021 年起净均</option>
+<option value="drop10">去最佳十日净均</option>
+<option value="gross">十日毛均</option>
+<option value="style">净均减同风格毛均</option>
+<option value="industry">净均减同行业毛均</option>
+<option value="tape">净均减同量价毛均</option>
+<option value="peers">与相似股净均之差</option>
+</select>
+</label>
+<div class="axis"><small>信号</small><small><span id="lo"></span><span>0</span><span id="hi"></span></small><small id="unit"></small></div>
+<div id="rows"></div>
+</section>
+<footer>
+<p>候选按此前 365 天内是否见过该公司的中标标题拆分。通知书按此前 60 天是否见过候选拆分，可能涉及不同项目。</p>
+<p>电网分组参考公告中的订单金额占营业收入比例，无法提取的留在总组。部分原文混有历史订单，详见报告中的比例复核。同日指同一信号日。</p>
+<p>前两段均在买入前。各组可能重叠，未买入按零收益计。仅供历史研究。</p>
+<a href="RESULTS.md">查看 L-305 回测报告</a>
+</footer>
+</main>
+<script>
+const data={"P":{"n":1453,"matched":1453,"dates":936,"net":-0.002537318032239269,"late":-0.004850717847960015,"gross":0.0037169232058460763,"holm":1.0,"win":0.44691186675919503,"watch":false,"style":-0.006687948873762303,"industry":-0.005901215737963982,"tape":-0.006828428086185956,"ret":0.00673763595678924,"overnight":-0.0004150863688054931,"missed":12,"recent":0.002971315793367597,"recentDays":308,"early":-0.005239004685562376,"earlyDays":628,"drop10":-0.006138457632849149,"peers":-0.001246969405401136,"net_profit":-64771.84665222617,"maxdd":-0.1141412319335866},"PN":{"n":197,"matched":197,"dates":155,"net":-0.010299182559476708,"late":-0.005784224002642482,"gross":-0.004202055228822832,"holm":1.0,"win":0.4564102564102564,"watch":false,"style":-0.01337831938012482,"industry":-0.020249070816568807,"tape":-0.01430495283071234,"ret":0.012830785390209314,"overnight":-0.0013645988848257015,"missed":2,"recent":-0.010403616630104534,"recentDays":53,"early":-0.010244917797287725,"earlyDays":102,"drop10":-0.02168896242561337,"peers":-0.004000770374260851,"net_profit":-20908.374975745566,"maxdd":-0.04063699385607267},"PR":{"n":1256,"matched":1256,"dates":847,"net":-0.002052608834773182,"late":-0.005283415394788689,"gross":0.004228813784586893,"holm":1.0,"win":0.44542536115569825,"watch":false,"style":-0.005859580446052641,"industry":-0.003978367462896346,"tape":-0.0058473880597746525,"ret":0.005768757235607614,"overnight":-0.00023824398191980912,"missed":10,"recent":0.004455212538876962,"recentDays":280,"early":-0.005266347784723863,"earlyDays":567,"drop10":-0.0060308742806394824,"peers":-0.0013005253355202993,"net_profit":-40105.89520914608,"maxdd":-0.0890680899434475},"N":{"n":1331,"matched":1331,"dates":962,"net":-0.010657505266489812,"late":-0.011281637698625988,"gross":-0.0046713353530963035,"holm":1.0,"win":0.4141566265060241,"watch":false,"style":-0.011994019360418181,"industry":-0.011381514871927107,"tape":-0.011507711362945709,"ret":0.006388828053859577,"overnight":0.0006609611644181555,"missed":3,"recent":-0.004919818455554776,"recentDays":312,"early":-0.01341159493573862,"earlyDays":650,"drop10":-0.014423590020436163,"peers":-0.006431698936856481,"net_profit":-146108.38813316636,"maxdd":-0.17334665457815446},"NP":{"n":439,"matched":439,"dates":397,"net":-0.012483294920013809,"late":-0.016366013099412057,"gross":-0.006442302207205512,"holm":1.0,"win":0.4155251141552511,"watch":false,"style":-0.012730181875820574,"industry":-0.013386702490648258,"tape":-0.0115980946189842,"ret":0.002045830471010913,"overnight":6.150530847855263e-05,"missed":1,"recent":-0.0037605141323552712,"recentDays":108,"early":-0.015743019228204532,"earlyDays":289,"drop10":-0.019114255829252514,"peers":-0.0033847698545049734,"net_profit":-71305.99636350595,"maxdd":-0.08202225613030556},"N0":{"n":892,"matched":892,"dates":714,"net":-0.009805599936793252,"late":-0.008393727692975495,"gross":-0.0038465033980161923,"holm":1.0,"win":0.4134831460674157,"watch":false,"style":-0.011692712286607957,"industry":-0.010867988948492153,"tape":-0.011598505998604906,"ret":0.008222959362962743,"overnight":0.0008487962661428451,"missed":2,"recent":-0.006347464330790755,"recentDays":252,"early":-0.011691855721885509,"earlyDays":462,"drop10":-0.01453389927117978,"peers":-0.007649705486787079,"net_profit":-77381.80300753692,"maxdd":-0.11117063793416104},"G":{"n":256,"matched":256,"dates":196,"net":-0.009498583130960608,"late":-0.012907786357501533,"gross":-0.002847136814068713,"holm":1.0,"win":0.3937007874015748,"watch":false,"style":-0.009284785547099519,"industry":-0.008191395857014252,"tape":-0.008550896242679651,"ret":0.009462023857622232,"overnight":-7.892365574855487e-05,"missed":2,"recent":-0.00995964342313821,"recentDays":70,"early":-0.00924243852419526,"earlyDays":126,"drop10":-0.026305490118157138,"peers":-0.004762758452441568,"net_profit":-49233.351638637716,"maxdd":-0.056508796858321886},"GH":{"n":60,"matched":60,"dates":53,"net":0.013619831864220158,"late":0.004153152304069429,"gross":0.020695598779666296,"holm":1.0,"win":0.43333333333333335,"watch":false,"style":-0.0030754616337328716,"industry":0.0012393024955201415,"tape":-0.002263595944899945,"ret":0.009386539510544512,"overnight":-0.0017836558567724749,"missed":0,"recent":-0.007003302939184747,"recentDays":26,"early":0.033479146860091555,"earlyDays":27,"drop10":-0.024256198828466087,"held":6,"limit":0,"kept":0.011093962406215742,"otherProfit":-880.076634815041,"peers":-0.009133468030931775,"net_profit":17246.325435184757,"maxdd":-0.01937275940245775},"GL":{"n":141,"matched":141,"dates":118,"net":-0.01326821721328195,"late":-0.0065177964518590556,"gross":-0.006654427543575422,"holm":1.0,"win":0.3669064748201439,"watch":false,"style":-0.011158475222215712,"industry":-0.012984813521946902,"tape":-0.011017346638618525,"ret":0.009594963518836581,"overnight":0.0009131252867193912,"missed":2,"recent":-0.02060748324139172,"recentDays":47,"early":-0.008409829842561388,"earlyDays":71,"drop10":-0.03714115552438088,"peers":-0.002107650121684848,"net_profit":-41588.53597638325,"maxdd":-0.044307864817993314},"GC":{"n":76,"matched":76,"dates":36,"net":0.01464455230454371,"late":0.017158856540163914,"gross":0.021523856987403552,"holm":1.0,"win":0.42105263157894735,"watch":false,"style":0.02244431918084953,"industry":0.022798479647601247,"tape":0.020532634288863556,"ret":0.011433234419824124,"overnight":-0.0015826506322671953,"missed":0,"recent":-0.0003821453149500897,"recentDays":15,"early":0.02537790774703929,"earlyDays":21,"drop10":-0.049620534401751036,"held":8,"limit":1,"kept":-0.009121089533473785,"otherProfit":-19181.34759017858,"peers":0.022466160709418634,"net_profit":-12302.035345577286,"maxdd":-0.02190071159866669}}
+const names={P:'候选公示',PN:'候选 · 一年内首见',PR:'候选 · 一年内重复',N:'中标通知书',NP:'通知 · 见过候选',N0:'通知 · 未见候选',G:'电网订单',GH:'电网 · ≥10%',GL:'电网 · <10%',GC:'电网 · 同日 ≥3 家'}
+const el=id=>document.getElementById(id)
+const value=(x,suffix='%')=>(x<0?'−':'+')+Math.abs(x*100).toFixed(3)+suffix
+let active='GC'
+const select=document.querySelector('select')
+for(const [k,name] of Object.entries(names)){
+ const button=document.createElement('button')
+ button.dataset.rule=k
+ button.innerHTML='<span>'+name+'</span><span class="track"><i></i></span><b></b>'
+ button.onclick=()=>{active=k;draw()}
+ el('rows').append(button)
+}
+function draw(){
+ const metric=select.value
+ const pct=['net','gross','recent','early','drop10'].includes(metric)
+ const extent=Math.max(1,Math.ceil(100*Math.max(...Object.values(data).map(d=>Math.abs(d[metric])))))
+ el('lo').textContent='−'+extent
+ el('hi').textContent='+'+extent
+ el('unit').textContent=pct?'收益率':'百分点'
+ for(const button of el('rows').children){
+  const k=button.dataset.rule,x=data[k][metric],width=Math.abs(x)*5000/extent
+  const bar=button.querySelector('i')
+  button.setAttribute('aria-pressed',String(k===active))
+  bar.className=x<0?'neg':''
+  bar.style.width=width+'%'
+  bar.style.left=(x<0?50-width:50)+'%'
+  button.querySelector('b').textContent=value(x,pct?'%':'')
+ }
+ const a=data[active]
+ el('rule').textContent=names[active]
+ el('days').textContent=a.matched+' 个匹配事件，全期 '+a.dates+' 个交易日'
+ for(const id of ['ret','overnight','net'])el(id).textContent=value(a[id])
+ el('note').textContent='单独模拟各事件时未买入 '+a.missed+' 笔。十日净均与同行毛均相差 '+value(a.industry,' 个百分点。')+'2021 年前 '+a.earlyDays+' 日净均 '+value(a.early)+'，2021 年起 '+a.recentDays+' 日净均 '+value(a.recent)+'。'
+ const detail=el('orders')
+ detail.hidden=a.kept===undefined
+ detail.textContent=detail.hidden?'':'按账户规则另跳过 '+a.held+' 笔重复持仓'+(a.limit?'和 '+a.limit+' 笔超限价委托':'')+'。这些信号按零计后，十日净均 '+value(a.kept)+'。百万账户累计盈亏 '+Math.round(a.net_profit).toLocaleString('zh-CN')+' 元，扣除风范股份的贡献后为 '+Math.round(a.otherProfit).toLocaleString('zh-CN')+' 元。'
+}
+select.onchange=draw
+draw()
+</script>
+</html>

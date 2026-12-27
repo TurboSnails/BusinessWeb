@@ -144,5 +144,6 @@
   "301": {"title": "高资金费配对换到 Bybit，十日收益能复现吗？", "dir": "short-term-bybit-2026-12-27", "chart": "viewer.html"},
   "302": {"title": "欧洲央行公告后，美股与美债还能跟涨吗？", "dir": "short-term-ecb-2026-12-27", "chart": "viewer.html"},
   "303": {"title": "A 股复牌两日后，停牌期间的行业涨幅还能补吗？", "dir": "short-term-resume-2026-12-27", "chart": "viewer.html"},
-  "304": {"title": "季度合约临近交割，买现货卖期货能留下多少溢价？", "dir": "short-term-quarterly-2026-12-27", "chart": "viewer.html"}
+  "304": {"title": "季度合约临近交割，买现货卖期货能留下多少溢价？", "dir": "short-term-quarterly-2026-12-27", "chart": "viewer.html"},
+  "305": {"title": "中标之后还有收益吗？候选公示、通知书和电网订单", "dir": "short-term-award-2026-12-27", "chart": "viewer.html"}
 }

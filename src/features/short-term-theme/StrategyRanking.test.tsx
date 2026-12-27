@@ -6,7 +6,7 @@ import { catalog, levels, markets, selectStrategies } from './strategyCatalog'
 describe('短线策略回测分类', () => {
   it('每份报告只归入一组，复核不额外占用名额，分组分级完整', () => {
     const sources = catalog.flatMap(group => group.sources).sort((a, b) => a - b)
-    expect(sources).toEqual(Array.from({ length: 146 }, (_, i) => 159 + i))
+    expect(sources).toEqual(Array.from({ length: 147 }, (_, i) => 159 + i))
     expect(new Set(catalog.map(row => row.market))).toEqual(new Set(markets))
     expect(new Set(catalog.map(row => row.level))).toEqual(new Set(levels))
     const sorted = selectStrategies('', '', 'evidence')
@@ -30,39 +30,44 @@ describe('短线策略回测分类', () => {
     expect(selectStrategies('', 'l-284', 'evidence')[0].sources[0]).toBe(283)
     expect(selectStrategies('', '做 T', 'evidence').some(item => item.sources.includes(159))).toBe(true)
     expect(selectStrategies('A 股选股', '阴缩阳放', 'evidence').some(item => item.sources.includes(173))).toBe(true)
-    expect(selectStrategies('', '', 'recent')[0].sources).toEqual([304])
+    expect(selectStrategies('', '', 'recent')[0].sources).toEqual([305])
+    expect(selectStrategies('A 股选股', '电网订单', '10')[0]).toMatchObject({
+      level: '亏损或落后', sources: [305], metric: { days: 10, net: -0.254 },
+    })
+    expect(selectStrategies('', 'L-305', '5')).toHaveLength(0)
+    expect(selectStrategies('', '', 'recent')[1].sources).toEqual([304])
     expect(selectStrategies('期货期权', '季度合约', '10')[0]).toMatchObject({
       level: '有收益但未过线', sources: [304], metric: { days: 10, net: 0.072 },
     })
     expect(selectStrategies('', 'L-304', '5')).toHaveLength(0)
-    expect(selectStrategies('', '', 'recent')[1].sources).toEqual([303])
+    expect(selectStrategies('', '', 'recent')[2].sources).toEqual([303])
     expect(selectStrategies('A 股选股', '复牌', '10')[0]).toMatchObject({
       level: '亏损或落后', sources: [303], metric: { days: 10, net: -0.75 },
     })
     expect(selectStrategies('', 'L-303', '5')).toHaveLength(0)
-    expect(selectStrategies('', '', 'recent')[2].sources).toEqual([302])
+    expect(selectStrategies('', '', 'recent')[3].sources).toEqual([302])
     expect(selectStrategies('海外市场', '欧洲央行', 'evidence')[0]).toMatchObject({
       level: '有收益但未过线', sources: [302], metric: { value: '+6.31 基点' },
     })
     expect(selectStrategies('', 'L-302', '5')).toHaveLength(0)
     expect(selectStrategies('', 'L-302', '10')).toHaveLength(0)
-    expect(selectStrategies('', '', 'recent')[3].sources).toEqual([300, 301])
+    expect(selectStrategies('', '', 'recent')[4].sources).toEqual([300, 301])
     expect(selectStrategies('期货期权', '资金费', '10')[0]).toMatchObject({
       level: '观察中', metric: { days: 10, net: 0.265 }, sources: [300, 301],
     })
     expect(selectStrategies('', 'L-300', '5')).toHaveLength(0)
     expect(selectStrategies('期货期权', 'Bybit', 'evidence')[0].sources).toEqual([300, 301])
     expect(selectStrategies('', 'L-301', '10')[0].metric).toEqual({ days: 10, net: 0.265 })
-    expect(selectStrategies('', '', 'recent')[4].sources).toEqual([299])
+    expect(selectStrategies('', '', 'recent')[5].sources).toEqual([299])
     expect(selectStrategies('A 股选股', '年报问询函', '10')[0]).toMatchObject({
       level: '有收益但未过线', metric: { days: 10, net: 2.39 }, sources: [299],
     })
     expect(selectStrategies('', 'L-299', '5')).toHaveLength(0)
-    expect(selectStrategies('', '', 'recent')[5].sources).toEqual([298])
+    expect(selectStrategies('', '', 'recent')[6].sources).toEqual([298])
     expect(selectStrategies('海外市场', '亚太休市', 'evidence')[0].level).toBe('亏损或落后')
     expect(selectStrategies('', 'L-298', '5')).toHaveLength(0)
     expect(selectStrategies('', 'L-298', '10')).toHaveLength(0)
-    expect(selectStrategies('', '', 'recent')[6].sources).toEqual([283, 284, 297])
+    expect(selectStrategies('', '', 'recent')[7].sources).toEqual([283, 284, 297])
     expect(selectStrategies('可转债', 'L-297', 'evidence')[0].level).toBe('观察中')
     expect(selectStrategies('', 'L-297', '5')).toHaveLength(0)
     expect(selectStrategies('基金与指数', 'L-296', 'evidence')[0].level).toBe('亏损或落后')
@@ -86,7 +91,7 @@ describe('短线策略回测分类', () => {
     expect(container.querySelector('.sr-return')).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: '观察中 4' }))
     expect(lit()).toBe(4)
-    fireEvent.click(screen.getByRole('button', { name: '全部 52' }))
+    fireEvent.click(screen.getByRole('button', { name: '全部 53' }))
     fireEvent.change(screen.getByLabelText('排序方式'), { target: { value: '10' } })
     const width = () => screen.getByText('+1.81%').parentElement!.querySelector('.sr-positive')!.getAttribute('width')!
     const globalWidth = width()
@@ -96,7 +101,7 @@ describe('短线策略回测分类', () => {
     expect(screen.getByText('+2.39%')).toBeTruthy()
     expect(container.querySelectorAll('.sr-negative')).toHaveLength(2)
     fireEvent.click(screen.getByRole('button', { name: /展开其余/ }))
-    expect(container.querySelectorAll('.sr-negative')).toHaveLength(5)
+    expect(container.querySelectorAll('.sr-negative')).toHaveLength(6)
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'L-289' } })
     expect(lit()).toBe(1)
     expect(container.querySelector('.sr-positive')).toBeNull()
