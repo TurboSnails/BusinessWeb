@@ -1,0 +1,5554 @@
+{
+  "all": {
+    "raw": 286,
+    "base": {
+      "yuan": 117806.139535,
+      "sold": 280,
+      "blocked": 4,
+      "stale": 0
+    },
+    "both": {
+      "grid": [
+        {
+          "yuan": 117806.139535,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 115610.447175,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 113488.772145,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 111362.83454,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 109245.089465,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 107120.952815,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 104997.487775,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 102870.48693,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 100756.97349,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 98625.38176,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 96517.645645,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 94379.41782,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 92264.372745,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 90132.641795,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 88016.04233,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 85894.20109,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 83772.07443,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 81644.396015,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 79524.48953,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 77401.08248,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 75294.87359,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 73151.47314,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 71030.60564,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 68910.03019,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 66791.652045,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 64672.16811,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 62543.042975,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 60417.114845,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 58300.084855,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 56172.056095,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 54064.804565,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 51927.526875,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 49809.233885,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 47678.325515,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 45562.66251,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 43441.674015,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 41318.4308,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 39193.52813,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 37070.499935,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 34944.06155,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 32840.505045,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 30698.906245,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 28579.431695,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 26456.97676,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 24332.993305,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 22213.68091,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 20090.75593,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 17963.433885,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 15843.63142,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 13715.68815,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 11619.07779,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 9474.228945,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 7356.01973,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 5228.19991,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 3105.971625,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 988.56715,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -1134.352435,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -3264.33292,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -5384.156015,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -7507.55551,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -9611.456785,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -11754.3405,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -13871.705065,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -15997.643,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -18120.170115,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -20238.704035,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -22366.78479,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -24491.704105,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -26610.238145,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -28735.804085,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -30842.44176,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -32979.189075,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -35099.328245,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -37223.90162,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -39346.43374,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -41464.266135,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -43590.74419,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -45723.380655,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -47837.36702,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -49961.382525,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -52069.596335,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -54208.88053,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -56328.866445,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -58455.014575,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -60573.106935,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -54530.33632,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -56610.19764,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -58693.168255,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -60774.66712,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -62857.419175,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -64921.041195,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -67018.890965,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -69096.457805,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -71179.46995,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -73259.846175,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -75336.48717,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -77419.940755,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -79505.501355,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -81586.31428,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -83668.51986,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -85711.471175,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -87826.55171,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -89903.370305,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -91987.409465,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -94065.219695,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -96145.986955,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -98226.707405,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -100314.511185,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -102390.221775,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -104475.442915,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -106539.598815,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -108636.952275,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -110711.516565,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -112800.55258,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -114876.79837,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -116955.603475,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -119036.741705,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -121122.35613,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -123202.54453,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -125284.215295,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -127345.26661,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -129448.087775,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -131526.18391,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -133606.48373,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -135684.07099,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -137758.25903,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -139844.991895,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -141931.56866,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -144009.25106,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -146090.83361,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -148155.643575,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -150256.215685,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -152330.823155,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -154419.306185,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -156497.812665,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -158572.65006,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -160652.81225,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -162740.860825,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -164820.20446,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -166901.573725,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -168965.06693,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -171065.55637,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -173142.58786,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -175224.56573,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -177302.984715,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -179384.30067,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -181464.56478,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -183550.70637,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -185628.02964,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -187713.145355,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -189772.15829,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -191874.599755,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -193948.69691,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -196033.203265,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -198115.834425,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -200193.822465,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -202272.710445,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -204360.329305,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -206438.196115,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -208518.758995,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -210580.79049,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -212683.871235,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -214760.24752,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -216845.84959,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -218921.662635,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -221002.24546,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -223085.384355,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -225167.72813,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -227246.6956,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -229329.468375,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -231394.710935,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -233493.243225,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -235568.85777,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -237653.506705,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -239731.16431,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -241805.666025,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -243894.511515,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -245979.56114,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -248054.901895,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -250136.48588,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -252200.406705,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -254305.593715,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -256380.60952,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -258464.61,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -260540.26305,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -262617.316335,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -264701.1731,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -266785.424795,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -268866.810825,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -270945.190375,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -273012.62046,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -275108.101715,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -277190.293235,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -279273.056325,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -281352.062595,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -283427.111205,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -285511.08062,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -287598.774415,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -289676.701885,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -291755.75079,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -293799.27164,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        }
+      ],
+      "jumps": [
+        [
+          85,
+          6042.7706
+        ]
+      ],
+      "first": 56
+    },
+    "sell": {
+      "grid": [
+        {
+          "yuan": 117806.139535,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 116694.06016,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 115619.823935,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 114540.984625,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 113468.72543,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 112393.80024,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 111315.34036,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 110237.050225,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 109166.358675,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 108086.07154,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 107022.48931,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 105934.254115,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 104863.342895,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 103782.726255,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 102709.16901,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 101636.9198,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 100559.668105,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 99480.229695,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 98407.361415,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 97329.600485,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 96267.70572,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 95177.76309,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 94101.42003,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 93027.87277,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 91952.98752,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 90879.4802,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 89801.55951,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 88722.89993,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 87649.302745,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 86569.804425,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 85508.26912,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 84420.46328,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 83347.23554,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 82266.169575,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 81194.259855,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 80121.52138,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 79045.89724,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 77965.929625,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 76892.07283,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 75813.243505,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 74751.877945,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 73662.28479,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 72588.987155,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 71510.99657,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 70435.082865,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 69364.48118,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 68286.270925,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 67208.22043,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 66134.064085,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 65052.77845,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 63996.16575,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 62904.96501,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 61833.85409,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 60751.48009,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 59678.05265,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 58605.7635,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 57529.090935,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 56449.193215,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 55375.23657,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 54298.29441,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 53238.34672,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 52146.417075,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 51074.17785,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 49995.448375,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 48921.481745,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 47848.44372,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 46769.58444,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 45691.82351,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 44618.825425,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 43539.61667,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 42477.102835,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 41389.436785,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 40317.347335,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 39237.77912,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 38162.144995,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 37092.2822,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 36013.32307,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 34930.759355,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 33860.806695,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 32782.226995,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 31720.97127,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 30630.998685,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 29557.90075,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 28479.131335,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 27405.79376,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 26331.956935,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 25255.334295,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 24176.92434,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 23102.25876,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 22024.43792,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 20963.082345,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 19873.62898,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 18799.991855,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 17722.330775,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 16647.086065,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 15575.555775,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 14497.894695,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 13418.18669,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 12341.88357,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 11265.510555,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 10214.23983,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 9116.439005,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 8043.76044,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 6964.591625,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 5891.962985,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 4817.12766,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 3739.7861,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 2660.018185,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 1588.8174,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": 509.45887,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -554.20324,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -1642.178825,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -2715.166925,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -3794.545425,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -4867.873015,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -5939.11374,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -7017.403875,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -8095.863755,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -9170.030085,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -10247.74109,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -11308.04824,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -12399.518575,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -13473.65495,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -14550.7369,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -15624.24422,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -16695.53487,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -17775.07313,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -18853.23346,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -19928.148665,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -21005.22063,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -22067.854285,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -23157.88678,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -24229.83644,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -25309.93386,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -26384.1601,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -27455.98994,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -28532.47279,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -29614.097915,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -30686.0975,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -31764.15798,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -32825.054245,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -33915.935465,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -34987.75532,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -36066.325035,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -37139.672595,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -38215.216855,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -39291.11059,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -40370.778655,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -41445.224565,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -42523.005465,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -43581.754955,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -44672.935725,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -45744.73561,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -46825.07267,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -47899.79816,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -48972.98596,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -50046.902665,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -51128.218255,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -52201.75553,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -53278.208425,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -54338.94493,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -55430.68486,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -56503.9126,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -57582.8917,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -58656.91824,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -59729.80649,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -60805.540465,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -61885.917465,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -62959.784245,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -64037.37543,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -65099.36006,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -66188.314175,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -67261.741615,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -68341.28986,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -69414.7173,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -70484.939555,
+          "sold": 280,
+          "blocked": 4,
+          "stale": 0
+        },
+        {
+          "yuan": -63679.814345,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -64740.900325,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -65793.42916,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -66854.664915,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -67894.802365,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -68970.146925,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -70024.163525,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -71084.44072,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -72136.36047,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -73192.23428,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -74250.34473,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -75310.342345,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -76367.46428,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -77425.245225,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -78470.714665,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -79539.79863,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -80595.49271,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -81654.28214,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -82710.13598,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -83763.23396,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -84823.850645,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -85884.86673,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -86939.78198,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -87998.1121,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        },
+        {
+          "yuan": -89031.389855,
+          "sold": 277,
+          "blocked": 5,
+          "stale": 0
+        }
+      ],
+      "jumps": [
+        [
+          176,
+          6805.1252
+        ]
+      ],
+      "first": 110
+    },
+    "random": {
+      "0.1": {
+        "quantile": [
+          78535.8670245,
+          107331.98881,
+          134836.959873875
+        ],
+        "loss": 0.0
+      },
+      "0.25": {
+        "quantile": [
+          48323.894213125,
+          89799.7289975,
+          130093.64813287498
+        ],
+        "loss": 0.0001
+      },
+      "0.5": {
+        "quantile": [
+          11253.425018625001,
+          58733.737215,
+          107506.223761625
+        ],
+        "loss": 0.0068
+      }
+    },
+    "day": {
+      "1": 102260.562835,
+      "5": 67390.37635,
+      "10": 34432.66603
+    },
+    "month": {
+      "1": 107038.522665,
+      "3": 87987.691685,
+      "6": 63746.954985
+    },
+    "skip": {
+      "first": 17,
+      "witness": [
+        "2019-02-22-127008",
+        "2019-02-26-127008",
+        "2019-03-18-123013",
+        "2019-04-18-128052",
+        "2019-04-23-128052",
+        "2019-05-30-113507",
+        "2019-08-20-128068",
+        "2019-10-30-128039",
+        "2020-02-07-123018",
+        "2020-03-17-123037",
+        "2020-10-22-113576",
+        "2020-12-03-113016",
+        "2021-09-22-123071",
+        "2022-02-24-128013",
+        "2022-02-22-128040",
+        "2022-02-24-128040",
+        "2022-11-18-113649"
+      ],
+      "at": {
+        "yuan": -884.275565,
+        "sold": 266,
+        "blocked": 2,
+        "stale": 0
+      },
+      "curve": {
+        "0": 117806.139535,
+        "1": 102260.562835,
+        "2": 90714.974035,
+        "3": 80972.643285,
+        "4": 72865.877605,
+        "5": 65231.64799,
+        "6": 57648.0456,
+        "7": 50139.25245,
+        "8": 42843.62565,
+        "9": 35692.07813,
+        "10": 30344.32813,
+        "11": 25593.428785,
+        "12": 20655.47413,
+        "13": 15904.574785,
+        "14": 11634.659785,
+        "15": 7441.773085,
+        "16": 3266.299435,
+        "17": -884.275565,
+        "18": -4956.391275,
+        "19": -8872.800275,
+        "20": -12788.337775,
+        "21": -16680.606775,
+        "22": -20556.518275,
+        "23": -24416.268275,
+        "24": -27908.237675,
+        "25": -31381.393725,
+        "26": -34846.989525,
+        "27": -38287.227625,
+        "28": -41661.491875,
+        "29": -44908.490175,
+        "30": -48132.569475,
+        "31": -51282.881975,
+        "32": -54397.331975,
+        "33": -57474.985025,
+        "34": -60451.258475,
+        "35": -63380.589675,
+        "36": -66263.02206,
+        "37": -69068.63006,
+        "38": -71856.73006,
+        "39": -74624.161345,
+        "40": -77388.982145,
+        "41": -79825.872545,
+        "42": -82242.078025,
+        "43": -84649.840825,
+        "44": -86918.828325,
+        "45": -89179.157925,
+        "46": -91363.922925,
+        "47": -93531.018975,
+        "48": -95664.338975,
+        "49": -97790.852975,
+        "50": -99800.132225,
+        "51": -101782.027015,
+        "52": -103763.414815,
+        "53": -105686.857115,
+        "54": -107593.981815,
+        "55": -109495.105715,
+        "56": -111290.914275,
+        "57": -113030.854685,
+        "58": -114751.932485,
+        "59": -116463.552785,
+        "60": -118126.887785,
+        "61": -119730.258385,
+        "62": -121316.559185,
+        "63": -122861.837185,
+        "64": -124417.638985,
+        "65": -125962.916985,
+        "66": -127493.322785,
+        "67": -129021.219785,
+        "68": -130532.679785,
+        "69": -132034.778885,
+        "70": -133502.666385,
+        "71": -134911.568385,
+        "72": -136312.910665,
+        "73": -137704.64979,
+        "74": -139006.90704,
+        "75": -140302.95234,
+        "76": -141555.32814,
+        "77": -142795.29794,
+        "78": -143995.401405,
+        "79": -145174.887805,
+        "80": -146353.838305,
+        "81": -147523.188305,
+        "82": -148611.61993,
+        "83": -149774.801305,
+        "84": -150863.23293,
+        "85": -151935.59578,
+        "86": -153007.516,
+        "87": -154058.39625,
+        "88": -155100.94625,
+        "89": -156141.58845,
+        "90": -157160.64545,
+        "91": -158148.86164,
+        "92": -159127.88569,
+        "93": -160098.17694,
+        "94": -161065.22399,
+        "95": -162030.88304,
+        "96": -162961.64404,
+        "97": -163889.80088,
+        "98": -164799.58768,
+        "99": -165705.499805,
+        "100": -166607.697725,
+        "101": -167507.9466,
+        "102": -168395.5851,
+        "103": -169275.1211,
+        "104": -170148.8751,
+        "105": -171015.0015,
+        "106": -171865.454655,
+        "107": -172712.752905,
+        "108": -173545.870905,
+        "109": -174317.742855,
+        "110": -175085.987355,
+        "111": -175830.884105,
+        "112": -176572.809005,
+        "113": -177311.372405,
+        "114": -178045.218905,
+        "115": -178764.003205,
+        "116": -179479.483205,
+        "117": -180181.348205,
+        "118": -180850.790005,
+        "119": -181514.376505,
+        "120": -182161.113895,
+        "121": -182787.705145,
+        "122": -183410.616745,
+        "123": -184030.285545,
+        "124": -184643.39767,
+        "125": -185245.44067,
+        "126": -185845.55928,
+        "127": -186434.36553,
+        "128": -187014.57854,
+        "129": -187589.19104,
+        "130": -188156.01554,
+        "131": -188686.45804,
+        "132": -189211.15722,
+        "133": -189730.17297,
+        "134": -190243.68961,
+        "135": -190756.75021,
+        "136": -191255.67916,
+        "137": -191751.88006,
+        "138": -192213.34145,
+        "139": -192659.44265,
+        "140": -193083.56765,
+        "141": -193487.81015,
+        "142": -193872.5687,
+        "143": -194255.62254,
+        "144": -194632.67712,
+        "145": -195005.90842,
+        "146": -195365.971375,
+        "147": -195719.233375,
+        "148": -196065.340095,
+        "149": -196400.374095,
+        "150": -196734.957095,
+        "151": -197068.562055,
+        "152": -197400.619155,
+        "153": -197730.954155,
+        "154": -198021.320855,
+        "155": -198301.134155,
+        "156": -198577.768955,
+        "157": -198845.370555,
+        "158": -199108.023435,
+        "159": -199358.393085,
+        "160": -199596.847095,
+        "161": -199820.083095,
+        "162": -200027.485095,
+        "163": -200201.099705,
+        "164": -200373.793055,
+        "165": -200529.888155,
+        "166": -200670.158155,
+        "167": -200807.45815,
+        "168": -200908.5419,
+        "169": -201002.86815,
+        "170": -201088.9698,
+        "171": -201169.5985,
+        "172": -201245.2111,
+        "173": -201304.2451,
+        "174": -201361.89685,
+        "175": -201413.34149,
+        "176": -201440.18649,
+        "177": -201450.95589,
+        "178": -201457.64724,
+        "179": -201445.51884,
+        "180": -201425.70884,
+        "181": -201405.16754,
+        "182": -201383.41904,
+        "183": -201313.83359,
+        "184": -201238.17059,
+        "185": -201162.21359,
+        "186": -201085.60234,
+        "187": -201002.54359,
+        "188": -200913.74859,
+        "189": -200820.69774,
+        "190": -200691.99114,
+        "191": -200559.87734,
+        "192": -200427.51238,
+        "193": -200268.10838,
+        "194": -200094.19464,
+        "195": -199899.13719,
+        "196": -199688.39274,
+        "197": -199451.81334,
+        "198": -199210.11984,
+        "199": -198967.88529,
+        "200": -198722.16779,
+        "201": -198467.70029,
+        "202": -198211.99279,
+        "203": -197936.35529,
+        "204": -197658.11779,
+        "205": -197355.9688,
+        "206": -197041.92255,
+        "207": -196722.1125,
+        "208": -196395.666125,
+        "209": -196068.557075,
+        "210": -195712.019075,
+        "211": -195347.238685,
+        "212": -194979.732585,
+        "213": -194611.845085,
+        "214": -194234.794135,
+        "215": -193850.054935,
+        "216": -193424.692435,
+        "217": -192985.387435,
+        "218": -192540.082135,
+        "219": -192092.375135,
+        "220": -191617.399235,
+        "221": -191131.065835,
+        "222": -190603.618215,
+        "223": -190045.87615,
+        "224": -189479.69615,
+        "225": -188891.27442,
+        "226": -188269.5762,
+        "227": -187642.261975,
+        "228": -187008.9709,
+        "229": -186363.76515,
+        "230": -185693.84015,
+        "231": -185015.59489,
+        "232": -184318.01989,
+        "233": -183594.17721,
+        "234": -182858.56581,
+        "235": -182122.66456,
+        "236": -181373.70622,
+        "237": -180619.46622,
+        "238": -179810.430525,
+        "239": -178926.032725,
+        "240": -178020.506475,
+        "241": -177060.239475,
+        "242": -176000.957925,
+        "243": -174854.136535,
+        "244": -173702.655285,
+        "245": -172478.507685,
+        "246": -171211.924185,
+        "247": -169889.270435,
+        "248": -168472.426685,
+        "249": -167039.914625,
+        "250": -165606.517205,
+        "251": -164126.236805,
+        "252": -162527.881605,
+        "253": -160836.126405,
+        "254": -159040.795155,
+        "255": -157169.868955,
+        "256": -154971.818305,
+        "257": -152726.255805,
+        "258": -150476.405805,
+        "259": -148159.077855,
+        "260": -145757.765235,
+        "261": -143292.246735,
+        "262": -140709.446835,
+        "263": -138070.563835,
+        "264": -135314.484835,
+        "265": -132492.278035,
+        "266": -129091.576735,
+        "267": -125553.0822,
+        "268": -121955.3509,
+        "269": -118334.7697,
+        "270": -114276.3487,
+        "271": -109672.2244,
+        "272": -104578.7743,
+        "273": -99372.5467,
+        "274": -94001.17095,
+        "275": -88391.1747,
+        "276": -82656.4287,
+        "277": -76233.1827,
+        "278": -69438.64755,
+        "279": -62604.12765,
+        "280": -55722.32175,
+        "281": -48702.218,
+        "282": -41299.439,
+        "283": -33838.18,
+        "284": -23707.2,
+        "285": -12910.31,
+        "286": 0.0
+      }
+    },
+    "miss": {
+      "first": 13,
+      "witness": [
+        "2019-02-14-123012",
+        "2019-02-12-127008",
+        "2019-06-28-113526",
+        "2019-12-19-128038",
+        "2020-03-03-123037",
+        "2020-05-14-128054",
+        "2020-07-14-113554",
+        "2020-10-12-113576",
+        "2021-05-17-113559",
+        "2021-07-09-123089",
+        "2021-07-05-128050",
+        "2021-07-08-128051",
+        "2021-07-05-128082"
+      ],
+      "at": {
+        "yuan": -4205.736625,
+        "sold": 268,
+        "blocked": 16,
+        "stale": 0
+      },
+      "curve": {
+        "0": 117806.139535,
+        "1": 101662.499335,
+        "2": 90096.364885,
+        "3": 79961.675935,
+        "4": 70475.718895,
+        "5": 61112.884895,
+        "6": 51842.897395,
+        "7": 42723.503645,
+        "8": 34406.377065,
+        "9": 26186.960715,
+        "10": 18275.455815,
+        "11": 10443.346205,
+        "12": 2978.435405,
+        "13": -4205.736625,
+        "14": -11067.013075,
+        "15": -17658.141775,
+        "16": -23777.993975,
+        "17": -29575.59135,
+        "18": -35189.8076,
+        "19": -40523.25125,
+        "20": -45776.76,
+        "21": -50908.38453,
+        "22": -55508.04141,
+        "23": -60015.76701,
+        "24": -64386.08466,
+        "25": -68741.52545,
+        "26": -73029.52895,
+        "27": -77219.44209,
+        "28": -80867.74584,
+        "29": -84236.24058,
+        "30": -87538.81183,
+        "31": -90725.42031,
+        "32": -93893.25406,
+        "33": -96858.530885,
+        "34": -99755.127885,
+        "35": -102626.213385,
+        "36": -105411.274545,
+        "37": -107949.737595,
+        "38": -110297.498395,
+        "39": -112490.51052,
+        "40": -114603.33882,
+        "41": -116681.52522,
+        "42": -118498.05825,
+        "43": -120313.95697,
+        "44": -122121.446455,
+        "45": -123850.135105,
+        "46": -125541.467865,
+        "47": -127219.03686,
+        "48": -128881.19567,
+        "49": -130497.51502,
+        "50": -132056.31277,
+        "51": -133614.30187,
+        "52": -135137.49927,
+        "53": -136563.94552,
+        "54": -137892.18152,
+        "55": -139172.48152,
+        "56": -140444.87862,
+        "57": -141715.97247,
+        "58": -142965.48281,
+        "59": -144193.78391,
+        "60": -145414.41966,
+        "61": -146609.50966,
+        "62": -147674.07056,
+        "63": -148628.25056,
+        "64": -149407.84405,
+        "65": -150183.38385,
+        "66": -150952.43642,
+        "67": -151674.51227,
+        "68": -152369.71367,
+        "69": -153041.15237,
+        "70": -153678.71461,
+        "71": -154278.72441,
+        "72": -154731.794535,
+        "73": -155182.576275,
+        "74": -155618.385675,
+        "75": -156002.304375,
+        "76": -156289.437375,
+        "77": -156570.574875,
+        "78": -156827.216745,
+        "79": -157069.850745,
+        "80": -157309.947385,
+        "81": -157513.570385,
+        "82": -157713.852335,
+        "83": -157871.229165,
+        "84": -158023.496665,
+        "85": -158164.234165,
+        "86": -158217.364865,
+        "87": -158201.765365,
+        "88": -158144.107915,
+        "89": -158084.333965,
+        "90": -158016.48472,
+        "91": -157940.47502,
+        "92": -157825.0163,
+        "93": -157687.0291,
+        "94": -157534.17211,
+        "95": -157346.7489,
+        "96": -157079.26395,
+        "97": -156734.583975,
+        "98": -156378.000475,
+        "99": -155998.535725,
+        "100": -155583.050525,
+        "101": -155121.57365,
+        "102": -154656.65049,
+        "103": -154172.20324,
+        "104": -153670.26784,
+        "105": -153166.382365,
+        "106": -152623.771765,
+        "107": -152035.594315,
+        "108": -151435.672655,
+        "109": -150804.99362,
+        "110": -150132.32987,
+        "111": -149449.62927,
+        "112": -148752.052685,
+        "113": -148030.630685,
+        "114": -147308.80372,
+        "115": -146569.96347,
+        "116": -145830.80007,
+        "117": -145077.54627,
+        "118": -144251.58997,
+        "119": -143408.745685,
+        "120": -142519.094355,
+        "121": -141572.329855,
+        "122": -140564.610025,
+        "123": -139517.192225,
+        "124": -138436.045665,
+        "125": -137322.370265,
+        "126": -136207.967765,
+        "127": -134997.214165,
+        "128": -133776.027965,
+        "129": -132539.230465,
+        "130": -131294.00743,
+        "131": -130030.58943,
+        "132": -128757.62043,
+        "133": -127459.20933,
+        "134": -126137.02683,
+        "135": -124741.46487,
+        "136": -123313.51937,
+        "137": -121873.31723,
+        "138": -120418.42223,
+        "139": -118899.59173,
+        "140": -117366.89077,
+        "141": -115806.51727,
+        "142": -114164.58327,
+        "143": -112356.54827,
+        "144": -110516.585395,
+        "145": -108618.893905,
+        "146": -106719.565705,
+        "147": -104750.499455,
+        "148": -102682.102705,
+        "149": -100552.6798,
+        "150": -98374.5304,
+        "151": -96046.53715,
+        "152": -93663.2512,
+        "153": -91195.62981,
+        "154": -88633.35971,
+        "155": -86006.89616,
+        "156": -83164.06704,
+        "157": -80173.51122,
+        "158": -77135.06542,
+        "159": -74091.50932,
+        "160": -70950.19244,
+        "161": -67802.45619,
+        "162": -64623.80424,
+        "163": -61441.77604,
+        "164": -57890.09354,
+        "165": -54310.06229,
+        "166": -50595.49814,
+        "167": -46875.15034,
+        "168": -43098.047035,
+        "169": -39305.164535,
+        "170": -35390.844535,
+        "171": -31400.669785,
+        "172": -27234.23269,
+        "173": -22966.65329,
+        "174": -18445.11939,
+        "175": -13893.52014,
+        "176": -9090.18342,
+        "177": -4034.33342,
+        "178": 1052.06478,
+        "179": 6504.15168,
+        "180": 12343.01068,
+        "181": 18320.41068,
+        "182": 24787.62507,
+        "183": 33006.88157
+      }
+    }
+  },
+  "new": {
+    "raw": 24,
+    "base": {
+      "yuan": 9865.31398,
+      "sold": 24,
+      "blocked": 1,
+      "stale": 0
+    },
+    "both": {
+      "grid": [
+        {
+          "yuan": 9865.31398,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 9695.00103,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 9530.9688,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 9364.87726,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 9202.434295,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 9038.19166,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 8873.070195,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 8709.377575,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 8544.595,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 8378.98343,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 8216.559715,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 8051.43744,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 7886.64566,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 7723.25415,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 7558.12114,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 7394.398475,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 7229.347865,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 7065.56358,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 6900.013,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 6736.310335,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 6573.016155,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 6407.4555,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 6243.36249,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 6078.39098,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 5914.35803,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 5750.875755,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 5586.603915,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 5421.010875,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 5257.779065,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 5092.47793,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 4928.74306,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 4763.921985,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 4599.40052,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 4434.84745,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 4271.59564,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 4107.38299,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 3941.240745,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 3778.01817,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 3612.7263,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 3448.71245,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 3285.490685,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 3120.658845,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 2956.1366,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 2791.64668,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 2626.761705,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 2463.31943,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 2297.978415,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 2133.704205,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 1969.973925,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 1804.91174,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 1642.17831,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 1477.116875,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 1312.022995,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 1147.78354,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 983.54933,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 819.47557,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 655.495695,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 490.95267,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 325.630725,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 161.620115,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -1.015625,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -167.47589,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -331.179305,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -496.529615,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -659.75384,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -824.00562,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -988.307475,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -1153.100875,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -1316.54234,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -1482.683835,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -1645.098405,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -1810.169765,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -1976.021665,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -2139.492365,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -2303.79578,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -2467.54837,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -2632.570675,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -2795.863235,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -2961.62587,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -3125.908505,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -3288.85156,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -3454.512155,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -3618.244805,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -3783.04588,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -3946.749295,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -4111.602665,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -4275.82302,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -4440.645565,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -4605.179445,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -4769.72169,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -4932.882705,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -5097.254545,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -5262.53799,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -5426.82905,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -5591.332825,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -5755.345085,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -5919.675335,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -6083.929545,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -6248.9502,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -6412.70363,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -6575.49778,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -6741.28806,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -6905.050665,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -7070.861755,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -7234.42634,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -7397.347055,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -7562.678865,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -7727.50231,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -7891.95448,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -8057.50596,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -8219.530515,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -8384.561215,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -8549.10262,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -8713.624985,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -8877.62867,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -9041.3806,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -9207.522005,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -9371.18542,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -9536.306885,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -9700.280705,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -9862.972485,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -10028.09476,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -10192.896555,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -10357.367255,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -10521.95187,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -10685.16449,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -10850.225115,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -11014.74895,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -11179.02079,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -11343.301865,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -11506.794905,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -11672.61748,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -11837.4701,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -12000.8808,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -12165.184185,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -12329.74574,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -12494.49827,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -12657.79095,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -12823.34315,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -12985.9758,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -13150.319215,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -13316.16104,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -13479.63324,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -13645.273175,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -13808.987355,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -13973.54879,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -14137.78066,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -14302.344375,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -14466.62554,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -14631.408925,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -14794.35114,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -14959.472575,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -15124.225255,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -15288.24513,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -15451.749715,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -15615.761945,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -15782.115375,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -15945.085985,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -16110.099055,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -16274.9625,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -16437.104325,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -16603.734935,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -16767.508425,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -16932.258645,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -17095.252435,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -17259.81627,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -17424.82691,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -17589.69959,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -17753.622615,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -17918.16324,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -18081.947465,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -18246.738495,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -18411.509555,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -18576.35222,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -18739.535605,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -18904.088585,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -19068.89125,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -19232.653075,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -19397.4358,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -19561.96641,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -19724.62062,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -19890.822025,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -20053.753505,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -20219.324955,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -20382.3096,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -20547.350945,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -20712.93325,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -20876.98623,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -21040.8969,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -21206.02997,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -21370.032185,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -21533.27398,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -21698.64582,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -21863.349265,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -22027.13106,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -22191.394505,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -22356.465175,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -22519.979025,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -22685.269995,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -22848.4735,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -23011.52648,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        }
+      ],
+      "jumps": [],
+      "first": 60
+    },
+    "sell": {
+      "grid": [
+        {
+          "yuan": 9865.31398,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 9777.935245,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 9693.45216,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 9607.710965,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 9524.26632,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 9439.81319,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 9354.531305,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 9270.34777,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 9185.605075,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 9100.113505,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 9016.92847,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 8931.91618,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 8846.90389,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 8762.500685,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 8677.728035,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 8593.5445,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 8508.01299,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 8424.33869,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 8338.54757,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 8254.37402,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 8170.909405,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 8085.138255,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 8000.884825,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 7915.692805,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 7831.44936,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 7747.25584,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 7662.52313,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 7577.53081,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 7493.307335,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 7407.82575,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 7324.37112,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 7239.109205,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 7154.12687,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 7069.663755,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 6985.430295,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 6900.997135,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 6815.465625,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 6731.50176,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 6646.2698,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 6562.33589,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 6478.10243,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 6393.09014,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 6308.367415,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 6222.88583,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 6138.89201,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 6054.71846,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 5969.176965,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 5885.23307,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 5800.250735,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 5715.238445,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 5631.803785,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 5546.54187,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 5462.078755,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 5376.567215,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 5292.64329,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 5208.64947,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 5123.407525,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 5038.934425,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 4953.71245,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 4868.70016,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 4786.08427,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 4699.73399,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 4615.810065,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 4530.02893,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 4446.61424,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 4361.871545,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 4277.12885,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 4192.65575,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 4108.212605,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 4022.43147,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 3939.536,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 3854.24413,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 3768.742575,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 3684.029835,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 3599.80636,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 3515.582885,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 3430.630505,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 3346.6267,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 3261.41471,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 3176.94161,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 3093.277295,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 3007.43625,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 2923.24273,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 2837.9908,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 2754.066875,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 2669.553835,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 2584.35183,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 2499.57918,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 2415.395645,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 2330.662935,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 2246.209805,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 2161.42717,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 2076.724415,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 1991.72211,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 1907.518605,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 1823.05549,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 1737.76362,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 1653.82971,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 1568.328155,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 1484.38426,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 1401.159285,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 1315.148495,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 1230.92502,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 1145.17384,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 1061.709225,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 977.276065,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 892.004165,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 807.531065,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 722.818325,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 637.326755,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 554.621,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 469.12943,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 384.11714,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 299.434355,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 215.45052,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 131.007375,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": 45.196285,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -38.70767,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -123.989555,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -207.91348,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -291.877345,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -376.889635,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -461.901925,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -547.113915,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -631.07778,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -715.021675,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -800.553185,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -884.746705,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -969.479415,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -1054.471735,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -1138.41563,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -1223.677545,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -1308.44021,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -1393.122995,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -1477.356455,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -1562.328805,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -1647.0715,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -1731.035365,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -1816.287295,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -1899.93164,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -1984.175085,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -2069.69661,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -2153.9101,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -2239.96083,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -2323.63513,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -2408.64742,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -2493.350175,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -2577.603605,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -2662.56597,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -2747.03907,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -2830.982965,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -2916.274835,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -3000.967605,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -3086.22952,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -3169.66418,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -3254.13728,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -3339.379225,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -3423.872295,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -3508.565065,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -3593.058135,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -3676.732435,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -3763.05276,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -3846.98667,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -3932.49821,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -4015.942855,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -4100.156345,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -4185.6579,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -4270.41058,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -4354.574145,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -4439.846045,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -4523.540315,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -4608.80223,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -4694.044175,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -4778.78687,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -4862.46117,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -4946.95424,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -5031.676965,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -5116.16005,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -5200.85282,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -5286.12472,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -5369.25983,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -5455.100875,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -5539.28441,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -5624.79595,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -5707.95103,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -5793.232915,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -5878.464875,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -5962.70832,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -6047.650715,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -6132.403395,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -6216.876495,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -6301.109955,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -6386.39184,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -6470.80503,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -6555.308085,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -6639.501605,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -6725.02313,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -6808.707415,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -6894.238925,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -6977.88327,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        },
+        {
+          "yuan": -7061.627465,
+          "sold": 24,
+          "blocked": 1,
+          "stale": 0
+        }
+      ],
+      "jumps": [],
+      "first": 117
+    },
+    "random": {
+      "0.1": {
+        "quantile": [
+          1648.309625,
+          9649.88136,
+          12805.32073
+        ],
+        "loss": 0.0097
+      },
+      "0.25": {
+        "quantile": [
+          -1644.5188,
+          8228.437745,
+          13605.8292295
+        ],
+        "loss": 0.0543
+      },
+      "0.5": {
+        "quantile": [
+          -3470.008253125,
+          4841.2873625,
+          13346.439377624998
+        ],
+        "loss": 0.1731
+      }
+    },
+    "day": {
+      "1": 2713.76646,
+      "5": -4660.96584,
+      "10": -8663.72861
+    },
+    "month": {
+      "1": 1901.453565,
+      "3": -2433.55217,
+      "6": -5242.93098
+    },
+    "skip": {
+      "first": 2,
+      "witness": [
+        "2022-11-18-113649",
+        "2022-12-14-127028"
+      ],
+      "at": {
+        "yuan": -1201.77104,
+        "sold": 22,
+        "blocked": 1,
+        "stale": 0
+      },
+      "curve": {
+        "0": 9865.31398,
+        "1": 2713.76646,
+        "2": -1201.77104,
+        "3": -2593.510165,
+        "4": -3681.94179,
+        "5": -4660.96584,
+        "6": -5589.12268,
+        "7": -6491.3206,
+        "8": -7338.61885,
+        "9": -8083.5156,
+        "10": -8663.72861,
+        "11": -8995.78571,
+        "12": -9133.085705,
+        "13": -9184.530345,
+        "14": -9010.616605,
+        "15": -8708.467615,
+        "16": -8343.687225,
+        "17": -7816.239605,
+        "18": -7227.817875,
+        "19": -6530.242875,
+        "20": -5794.341625,
+        "21": -4985.30593,
+        "22": -3833.82468,
+        "23": -2401.31262,
+        "24": 0.0
+      }
+    },
+    "miss": {
+      "first": 4,
+      "witness": [
+        "2022-11-18-113649",
+        "2022-11-02-128022",
+        "2023-01-10-128087",
+        "2023-03-16-128049"
+      ],
+      "at": {
+        "yuan": -551.37754,
+        "sold": 23,
+        "blocked": 5,
+        "stale": 0
+      },
+      "curve": {
+        "0": 9865.31398,
+        "1": 5265.6571,
+        "2": 3072.644975,
+        "3": 1256.111945,
+        "4": -551.37754,
+        "5": -1330.97103,
+        "6": -1968.53327,
+        "7": -2568.54307,
+        "8": -3019.32481,
+        "9": -3176.70164,
+        "10": -3161.10214,
+        "11": -3103.44469,
+        "12": -3043.67074,
+        "13": -2582.193865,
+        "14": -2117.270705,
+        "15": -1517.349045,
+        "16": -77.146905,
+        "17": 1441.683595,
+        "18": 3909.304985,
+        "19": 7702.187485
+      }
+    }
+  }
+}
