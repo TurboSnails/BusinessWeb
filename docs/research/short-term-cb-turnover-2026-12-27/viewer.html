@@ -84,7 +84,7 @@ function render(){
  const name=document.querySelector('[data-key="'+key+'"]').textContent;
  $('sum').innerHTML='<b>'+name+' · '+(trim?'剔除后':'原模拟')+'累计增益</b><strong class="'+tone(total)+'">'+amount(total)+' 元</strong>';
  $('bars').innerHTML=values.map((v,j)=>'<div class="line"><span>'+(2018+j)+'</span><span>'+years[j][0]+'</span><div class="track" aria-hidden="true"><i class="'+tone(v)+'" style="left:'+((Math.min(0,v)-min)*scale)+'%;width:'+Math.abs(v)*scale+'%"></i></div><b class="'+tone(v)+'">'+amount(v)+'</b></div>').join('');
- $('note').textContent=trim?'原模拟累计 '+amount(value)+' 元。各年分别扣除五个卖出日，未重新选券或调整其余交易。':'原模拟共卖出 '+n+' 笔，相对持有年均增加 '+(100*annual).toFixed(2)+' 个百分点。月度 t 值为 '+t.toFixed(2)+'，观察门槛为 3。';
+ $('note').textContent=trim?'原模拟累计 '+amount(value)+' 元。各年分别扣除最多五个卖出日，不足五日则全部扣除。未调整其余交易。':'原模拟共卖出 '+n+' 笔，相对持有年均增加 '+(100*annual).toFixed(2)+' 个百分点。月度 t 值为 '+t.toFixed(2)+'，观察门槛为 3。';
 }
 document.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
  key=btn.dataset.key;
