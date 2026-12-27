@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import moodUi from '../../docs/research/mood-composite-2026-12-23/ui.json'
@@ -106,6 +106,11 @@ describe('短线策略页：收起后的结论', () => {
     await waitFor(() => expect(plain('st-today')).toContain(`涨停 ${reading.mood.limitUp} 只、跌停 ${reading.mood.limitDown} 只。只看不买。`))
     for (const id of ['st-mood', 'st-results', 'st-scan', 'st-today', 'st-method']) expect(document.querySelector<HTMLDetailsElement>(`#${id} > details`)!.open).toBe(false)
     expect(plain('st-results')).toContain('一种都没通过。只看不买。')
+    const toggle = document.querySelector<HTMLButtonElement>('.st-research-toggle')!
+    expect(toggle.getAttribute('aria-expanded')).toBe('false')
+    fireEvent.click(toggle)
+    expect(toggle.getAttribute('aria-expanded')).toBe('true')
+    expect(document.getElementById(toggle.getAttribute('aria-controls')!)!.querySelectorAll('a')).toHaveLength(5)
   })
 
   it('读取失败：写还没有数据，重试按钮不藏起来', async () => {

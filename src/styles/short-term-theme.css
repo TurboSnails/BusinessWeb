@@ -1,8 +1,32 @@
 /* 短线策略（/invest/short-term-theme）。颜色取站点变量；A 股红涨绿跌。 */
-.st-page { display: flex; flex-direction: column; gap: 24px; }
-.st-research { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 0.94rem; }
-.st-research a { text-decoration: underline; text-underline-offset: 3px; }
-.st-head h1 { margin: 0 0 6px; }
+.st-page { display: flex; flex-direction: column; gap: 16px; }
+.st-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 24px; }
+.st-head h1 { margin: 0; }
+.st-research-toggle { display: none; }
+.st-research { display: flex; gap: 4px 16px; flex-wrap: wrap; font-size: .86rem; }
+.st-research a { padding-block: 4px; text-decoration: underline; text-decoration-color: #9fb5ac; text-underline-offset: 4px; }
+.st-research a:hover { text-decoration-color: currentColor; }
+.st-page .invest-outline { margin: 0; }
+@media (max-width: 1120px) {
+  .st-head { justify-content: space-between; gap: 8px; align-items: center; }
+  .st-research-toggle {
+    display: inline-flex; align-items: center; gap: 4px; padding: 0 6px; min-height: 40px;
+    background: none; border: 0; color: var(--accent-ink); font: 550 .88rem var(--font-sans); cursor: pointer;
+  }
+  .st-research-toggle[aria-expanded=true] svg { transform: rotate(180deg); }
+  .st-research-toggle[aria-expanded=false] + .st-research { display: none; }
+  .st-research { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); padding: 6px 14px; background: var(--bg-card); border-radius: 10px; }
+  .st-research a { display: flex; align-items: center; min-height: 40px; }
+}
+@media (max-width: 640px) {
+  .st-page { gap: 12px; }
+  .st-research { gap: 0; }
+  .st-page .invest-outline__scroll { gap: 2px; }
+  .st-page .invest-outline__link { flex-grow: 1; justify-content: center; padding-inline: 4px; font-size: .82rem; }
+}
+@media (max-width: 365px) {
+  .st-page .invest-outline__link { padding-inline: 2px; font-size: .77rem; }
+}
 .st-head p, .st-lead, .st-section p { line-height: 1.7; }
 .st-head p, .st-note, .st-pending, .st-code { color: var(--text-secondary); }
 .st-note, .st-code { font-size: 0.82rem; }

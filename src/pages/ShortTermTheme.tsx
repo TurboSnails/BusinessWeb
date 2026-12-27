@@ -1,6 +1,7 @@
 // 短线策略分类、回测依据、早期两批打法与每日情绪读数。
 // 结论读 docs/research/short-term-theme-2026-12-23/ui.json（回测跑完后才有）；读数读 public/data/short-term-theme.json。
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { ChevronDown } from 'lucide-react'
 import { useLocation } from 'react-router-dom'
 import { Callout, Card, LoadError, Page, PageDataFreshness, TableWrap } from '../components/ui'
 import { glueNumbers } from '../utils/plainWrap'
@@ -186,6 +187,7 @@ export function plainConclusion(ui: UiData | null, scan: UiData | null): { title
 export default function ShortTermTheme(): JSX.Element {
   const { result, error, retry } = useReading()
   const { hash } = useLocation()
+  const [showReports, setShowReports] = useState(false)
   useEffect(() => {
     if (!/^#st-\w+$/.test(hash)) return
     const target = document.getElementById(hash.slice(1))
@@ -202,7 +204,11 @@ export default function ShortTermTheme(): JSX.Element {
     <Page className="st-page">
       <header className="st-head">
         <h1>短线策略</h1>
-        <nav className="st-research" aria-label="短线研究报告">
+        <button className="st-research-toggle" type="button" aria-expanded={showReports}
+          aria-controls="st-research" onClick={() => setShowReports(open => !open)}>
+          研究报告与图表 <ChevronDown size={16} aria-hidden="true" />
+        </button>
+        <nav className="st-research" id="st-research" aria-label="短线研究报告">
           <a href={`${import.meta.env.BASE_URL}research/short-term/short-term-review-2026-12-27.html`}>12 月 27 日研究汇总</a>
           <a href={`${import.meta.env.BASE_URL}research/short-term/short-term-review-2026-12-26.html`}>12 月 26 日研究汇总</a>
           <a href={`${import.meta.env.BASE_URL}research/short-term/short-term-review-2026-12-25.html`}>12 月 25 日研究汇总</a>

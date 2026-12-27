@@ -6,7 +6,7 @@ import './strategy-ranking.css'
 const base = import.meta.env.BASE_URL + 'research/short-term/'
 const limit = 6
 
-function Entry({ group, rank }: { group: StrategyGroup; rank?: number }) {
+function Entry({ group, rank, scale }: { group: StrategyGroup; rank?: number; scale: number }) {
   const { title, metric, level, market, finding, sources } = group
   const label = 'days' in metric ? `${metric.days} 日平均净收益` : metric.label
   const value = 'net' in metric ? `${metric.net > 0 ? '+' : '−'}${Math.abs(metric.net)}%` : metric.value
@@ -16,7 +16,15 @@ function Entry({ group, rank }: { group: StrategyGroup; rank?: number }) {
         <div className="sr-meta"><span data-level={level}>{level}</span>{market}</div>
         <h3>{rank && <span className="sr-rank">{rank}.</span>}{title}</h3>
       </div>
-      <div className="sr-number"><strong>{value}</strong><span>{label}</span></div>
+      <div className="sr-number">
+        <strong>{value}</strong>
+        <span>{label}</span>
+        {scale > 0 && 'net' in metric && (
+          <div className="sr-return" aria-hidden="true">
+            <i className={metric.net < 0 ? 'sr-negative' : 'sr-positive'} style={{ width: `${50 * Math.abs(metric.net) / scale}%` }} />
+          </div>
+        )}
+      </div>
       <p>{finding}</p>
       <details>
         <summary className="summary-plain"><ChevronDown size={15} aria-hidden="true" />查看回测依据 · {sources.length} 份报告</summary>
@@ -44,6 +52,13 @@ export default function StrategyRanking() {
   const available = selectStrategies(market, query, order)
   const rows = available.filter(row => !level || row.level === level)
   const byNet = order === '5' || order === '10'
+  // 色带始终按完整目录分配一格一组。净收益条只在同期限排名中显示，切换分类时保留相同刻度。
+  const cohorts = levels.map(key => ({
+    key, total: catalog.filter(entry => entry.level === key).length,
+    count: available.filter(entry => entry.level === key).length,
+  }))
+  const scale = byNet ? Math.max(0, ...catalog.map(({ metric }) =>
+    'days' in metric && metric.days === Number(order) ? Math.abs(metric.net) : 0)) : 0
   function reset() {
     setMarket('')
     setQuery('')
@@ -53,13 +68,30 @@ export default function StrategyRanking() {
   }
   return (
     <section id="st-ranking" className="sr-board" aria-labelledby="st-ranking-title">
-      <header>
-        <h2 id="st-ranking-title">短线策略回测排名</h2>
-        <span>截至 2026 年 12 月 27 日</span>
-      </header>
-      <p className="sr-intro">共 {catalog.length} 组，{catalog.filter(row => row.level === levels[0]).length} 组达到观察线，尚无新增策略通过独立验证。观察期内只跟踪模拟表现。</p>
+      <div className="sr-overview">
+        <header>
+          <h2 id="st-ranking-title">短线策略回测排名</h2>
+          <time dateTime="2026-12-27">截至 2026 年 12 月 27 日</time>
+          <p className="sr-intro">共 {catalog.length} 组，{cohorts[0].total} 组仅作模拟观察，尚无新增策略通过独立验证。</p>
+        </header>
+        <div className="sr-distribution">
+          <div className="sr-ticks" aria-hidden="true">
+            {cohorts.map(({ key, count, total }) => Array.from({ length: total }, (_, index) =>
+              <i key={key + index} data-level={key} data-lit={index < count && (!level || level === key)} />
+            ))}
+          </div>
+          <div className="sr-levels" role="group" aria-label="按回测结论筛选">
+            {[{ key: '', count: available.length }, ...cohorts].map(({ key, count }) =>
+              <button key={key} data-level={key} type="button" aria-pressed={key === level}
+                onClick={() => { setLevel(key); setExpanded(false) }}>
+                {key || '全部'} <b>{count}</b>
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
       <div className="sr-filters">
-        <label><Search size={17} aria-hidden="true" /><input type="search" aria-label="搜索策略或报告" placeholder="搜策略或编号，如阴缩阳放、L-289" value={query}
+        <label><Search size={17} aria-hidden="true" /><input type="search" aria-label="搜索策略或报告" placeholder="搜策略或编号，如 L-289" value={query}
           onChange={event => { setQuery(event.target.value); setExpanded(false) }} /></label>
         <select aria-label="策略分类" value={market} onChange={event => { setMarket(event.target.value); setExpanded(false) }}>
           <option value="">全部分类</option>
@@ -72,19 +104,13 @@ export default function StrategyRanking() {
           <option value="recent">按最近研究编号</option>
         </select>
       </div>
-      <div className="sr-levels" role="group" aria-label="按回测结论筛选">
-        {['', ...levels].map(key => <button key={key} type="button" aria-pressed={key === level}
-          onClick={() => { setLevel(key); setExpanded(false) }}>
-          {key || '全部'} <b>{key ? available.filter(row => row.level === key).length : available.length}</b>
-        </button>)}
-      </div>
       <p className="sr-explain" aria-live="polite">找到 {rows.length} 组。{byNet
-        ? `仅列出展示指标为 ${order} 日扣费后平均收益的组。不同市场、样本期和权重仍有差异。数字越高不代表越可靠。`
+        ? `仅列出展示指标为 ${order} 日扣费后平均收益的组。色条中点为零，同期限刻度一致。市场和样本不同，排名不代表可靠性。`
         : order === 'recent' ? '按每组最新报告编号降序排列，含后续复核。'
-          : '先看是否达到原报告的观察线，再按代表规则的盈亏或相对表现分组。同档不分高低。'}</p>
+          : '每个亮格代表一组。按回测结论分档，同档不分高低。'}</p>
       {rows.length > 0 ? <>
         <ol className="sr-rows">
-          {(expanded ? rows : rows.slice(0, limit)).map((row, i) => <Entry key={row.sources[0]} group={row} rank={byNet ? i + 1 : undefined} />)}
+          {(expanded ? rows : rows.slice(0, limit)).map((row, i) => <Entry key={row.sources[0]} group={row} rank={byNet ? i + 1 : undefined} scale={scale} />)}
         </ol>
         {rows.length > limit && <button className="sr-more" type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
           {expanded ? '收起列表' : `展开其余 ${rows.length - limit} 组`}
@@ -92,7 +118,7 @@ export default function StrategyRanking() {
       </> : <button className="sr-more" type="button" onClick={reset}>没有符合条件的策略，清除筛选</button>}
       <details className="sr-method">
         <summary>如何看排名和回测数字</summary>
-        <p>收录 L-159 至 L-289。L-168 起累计 503 项交易探索，含变体和现金基准。相近规则、成交检查和风险复核合并展示，数字来自每组第一份报告，后续报告用来说明局限。</p>
+        <p>顶部每格代表一组策略，亮起的部分符合当前筛选。收录 L-159 至 L-289。L-168 起累计 503 项交易探索，含变体和现金基准。相近规则、成交检查和风险复核合并展示，数字来自每组第一份报告，后续报告用来说明局限。</p>
         <p>观察中包括交易、持仓调整和现金管理三种用途。其余两档都没达到观察线。有的策略扣费后盈利，但没能稳定跑赢对照，或依赖少数交易。1 基点是 0.01 个百分点。</p>
         <p>五日和十日排名只比较所列规则在对应持有期内的平均净收益，排除年化、相对差额和金额。历史数据有重复使用，成交按模拟估算。</p>
       </details>

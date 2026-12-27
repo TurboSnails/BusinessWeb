@@ -33,6 +33,26 @@ describe('短线策略回测分类', () => {
     expect(selectStrategies('', '', 'recent')[0].sources[0]).toBe(289)
   })
 
+  it('概览按组计数，筛选后只点亮匹配的组，同期限净收益条的零轴和刻度不变', () => {
+    const { container } = render(<StrategyRanking />)
+    const lit = () => container.querySelectorAll('.sr-ticks [data-lit=true]').length
+    expect(lit()).toBe(catalog.length)
+    expect(container.querySelector('.sr-return')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: '观察中 3' }))
+    expect(lit()).toBe(3)
+    fireEvent.click(screen.getByRole('button', { name: '全部 40' }))
+    fireEvent.change(screen.getByLabelText('排序方式'), { target: { value: '10' } })
+    const width = () => screen.getByText('+1.81%').parentElement!.querySelector<HTMLElement>('.sr-positive')!.style.width
+    const globalWidth = width()
+    expect(Number.parseFloat(globalWidth)).toBeCloseTo(50 * 1.81 / 3.03)
+    fireEvent.change(screen.getByLabelText('策略分类'), { target: { value: 'A 股选股' } })
+    expect(width()).toBe(globalWidth)
+    expect(container.querySelectorAll('.sr-negative')).toHaveLength(3)
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'L-289' } })
+    expect(lit()).toBe(1)
+    expect(container.querySelector('.sr-positive')).toBeNull()
+  })
+
   it('展开后按市场、期限和结论交叉筛选，空结果可一键恢复', () => {
     render(<StrategyRanking />)
     const count = () => document.querySelectorAll('.sr-entry').length
