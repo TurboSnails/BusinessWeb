@@ -1,6 +1,6 @@
 # 短线策略分类总览
 
-L-159 至 L-315 · 60 组策略 · 157 个研究编号 · 156 份结果文档 · 116 张交互图。L-178 与 L-179 共用一份报告。
+L-159 至 L-316 · 61 组策略 · 158 个研究编号 · 157 份结果文档 · 117 张交互图。L-178 与 L-179 共用一份报告。
 
 [策略组表](short-term-groups.csv) · [逐项研究明细](short-term-studies.csv) · [研究登记簿](LEDGER.md)
 
@@ -11,10 +11,10 @@ L-159 至 L-315 · 60 组策略 · 157 个研究编号 · 156 份结果文档 ·
 |[A 股选股](#market-0)|0|7|13|20|
 |[可转债](#market-1)|1|7|5|13|
 |[基金与指数](#market-2)|0|3|4|7|
-|[期货期权](#market-3)|2|1|3|6|
+|[期货期权](#market-3)|2|1|4|7|
 |[现金管理](#market-4)|1|0|1|2|
 |[海外市场](#market-5)|0|7|5|12|
-|全部|4|25|31|60|
+|全部|4|25|32|61|
 
 ## 观察中的策略
 
@@ -61,13 +61,14 @@ L-159 至 L-315 · 60 组策略 · 157 个研究编号 · 156 份结果文档 ·
 |7|+0.265%|[BTC 高资金费时买现货、卖等量永续合约](short-term-funding-2026-12-27/RESULTS.md)|观察中|
 |8|+0.072%|[BTC 季度合约溢价超 36 基点时买现货、卖期货](short-term-quarterly-2026-12-27/RESULTS.md)|有收益但未过线|
 |9|+0.031%|[股东补充质押公告后买入](short-term-pledge-2026-12-27/RESULTS.md)|有收益但未过线|
-|10|-0.102%|[一月业绩预增公告后跟买](short-term-preview-2026-12-27/RESULTS.md)|亏损或落后|
-|11|-0.254%|[中标候选公示后次日开盘买入](short-term-award-2026-12-27/RESULTS.md)|亏损或落后|
-|12|-0.414%|[减持结束或卖压缓解后买入](short-term-sale-stop-2026-12-26/RESULTS.md)|亏损或落后|
-|13|-0.419%|[跟随公司回购和股东增持](short-term-first-buy-2026-12-25/RESULTS.md)|亏损或落后|
-|14|-0.715%|[龙虎榜总榜与机构同时净买后跟单](short-term-seats-2026-12-27/RESULTS.md)|亏损或落后|
-|15|-0.75%|[停牌期间同行上涨，买入复牌两日仍落后的股票](short-term-resume-2026-12-27/RESULTS.md)|亏损或落后|
-|16|-2.097%|[ST 摘帽后次日买入](short-term-uncap-2026-12-27/RESULTS.md)|亏损或落后|
+|10|-0.051%|[BTC 跨平台做空高费率永续、做多低费率永续](short-term-perp-gap-2026-12-27/RESULTS.md)|亏损或落后|
+|11|-0.102%|[一月业绩预增公告后跟买](short-term-preview-2026-12-27/RESULTS.md)|亏损或落后|
+|12|-0.254%|[中标候选公示后次日开盘买入](short-term-award-2026-12-27/RESULTS.md)|亏损或落后|
+|13|-0.414%|[减持结束或卖压缓解后买入](short-term-sale-stop-2026-12-26/RESULTS.md)|亏损或落后|
+|14|-0.419%|[跟随公司回购和股东增持](short-term-first-buy-2026-12-25/RESULTS.md)|亏损或落后|
+|15|-0.715%|[龙虎榜总榜与机构同时净买后跟单](short-term-seats-2026-12-27/RESULTS.md)|亏损或落后|
+|16|-0.75%|[停牌期间同行上涨，买入复牌两日仍落后的股票](short-term-resume-2026-12-27/RESULTS.md)|亏损或落后|
+|17|-2.097%|[ST 摘帽后次日买入](short-term-uncap-2026-12-27/RESULTS.md)|亏损或落后|
 
 <a id="market-0"></a>
 
@@ -475,7 +476,7 @@ L-159 至 L-315 · 60 组策略 · 157 个研究编号 · 156 份结果文档 ·
 
 <a id="market-3"></a>
 
-## 期货期权（6 组）
+## 期货期权（7 组）
 
 ### 春节六日做多中证 500、做空沪深 300
 
@@ -535,6 +536,14 @@ L-159 至 L-315 · 60 组策略 · 157 个研究编号 · 156 份结果文档 ·
 - [L-285 股指期权到期周与到期日卖看跌](short-term-putwrite-2026-12-27/RESULTS.md) · [方案](short-term-putwrite-2026-12-27/PLAN.md) · [交互图](short-term-putwrite-2026-12-27/viewer.html)
 - [L-286 统计局公布 CPI 与 PMI 前买跨式](short-term-option-event-2026-12-27/RESULTS.md) · [方案](short-term-option-event-2026-12-27/PLAN.md) · [交互图](short-term-option-event-2026-12-27/viewer.html)
 - [L-250 股指期权看跌看涨成交与持仓比](short-term-pcr-2026-12-26/RESULTS.md) · [方案](short-term-pcr-2026-12-26/PLAN.md) · [交互图](short-term-pcr-2026-12-26/viewer.html)
+
+### BTC 跨平台做空高费率永续、做多低费率永续
+
+**亏损或落后** · 10 日净均 -0.051%
+
+Binance 与 Bybit 日费差超过 2.7 基点后配对，BTC 192 个起点，ETH 162 个起点。十天只收到按当日费差外推的约 18%，未覆盖成本。两所各放 5,000 USDT，BTC 账户亏 269.72，ETH 亏 232.65。
+
+- [L-316 跨平台收取永续合约的资金费差](short-term-perp-gap-2026-12-27/RESULTS.md) · [方案](short-term-perp-gap-2026-12-27/PLAN.md) · [交互图](short-term-perp-gap-2026-12-27/viewer.html)
 
 <a id="market-4"></a>
 

@@ -364,6 +364,12 @@ export const catalog: StrategyGroup[] = [
     sources: [298],
   },
   {
+    title: 'BTC 跨平台做空高费率永续、做多低费率永续', market: '期货期权', level: '亏损或落后',
+    metric: { days: 10, net: -0.051 },
+    finding: 'Binance 与 Bybit 日费差超过 2.7 基点后配对，BTC 192 个起点，ETH 162 个起点。十天只收到按当日费差外推的约 18%，未覆盖成本。两所各放 5,000 USDT，BTC 账户亏 269.72，ETH 亏 232.65。',
+    sources: [316],
+  },
+  {
     title: 'VIX 上升、VVIX 下降后买标普 500 ETF', market: '海外市场', level: '亏损或落后',
     metric: { days: 5, net: 0.030 },
     finding: '336 次信号，次日开盘买 SPY。按相同费用，比两项指标一起上升的相似交易日低 22.03 基点。跳过重叠交易后，账户最大回撤 22.95%。两个方向分别买股票和长债均未过线。',

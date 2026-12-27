@@ -155,5 +155,6 @@
   "312": {"title": "内地春节换仓的净值与折溢价归因", "dir": "short-term-cny-nav-2026-12-27", "chart": "viewer.html"},
   "313": {"title": "美国石油库存周报后买能源股", "dir": "short-term-oil-2026-12-27", "chart": "viewer.html"},
   "314": {"title": "中签可转债，首日开盘卖还是次日卖？", "dir": "short-term-cb-sale-2026-12-27", "chart": "viewer.html"},
-  "315": {"title": "股票收盘前后十分钟的一天期逆回购", "dir": "short-term-repo-fill-2026-12-27", "chart": "viewer.html"}
+  "315": {"title": "股票收盘前后十分钟的一天期逆回购", "dir": "short-term-repo-fill-2026-12-27", "chart": "viewer.html"},
+  "316": {"title": "跨平台收取永续合约的资金费差", "dir": "short-term-perp-gap-2026-12-27", "chart": "viewer.html"}
 }
