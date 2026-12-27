@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>质押公告后的十日交易 · L-310</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#112e42;background:#f1f5f6;font:16px/1.58 "PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:860px;padding:28px 24px;margin:auto}a{color:#07685f;text-underline-offset:4px}
+h1{margin:6px 0;font-size:clamp(22px,4vw,34px);letter-spacing:-.03em}
+h2{font-size:18px;margin:0}p{margin:6px 0 16px}nav,label,.legend{display:flex;justify-content:space-between;align-items:center;gap:6px}
+nav,footer,.legend{font-size:14px;color:#415b6b}
+section{background:white;padding:20px;border-radius:14px 14px 0 0}
+label{font-weight:bold}button,select{font:inherit;color:inherit;background:white;border:1px solid #c4d4db;border-radius:7px;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid #ae531e;outline-offset:2px}
+select{max-width:63%;font-weight:400;padding:7px;font-size:15px}
+.matrix{display:grid;grid-template-columns:22% 1fr 1fr;gap:6px 10px;align-items:center;margin:14px 0 10px}
+.matrix span{color:#456171}.matrix b{text-align:center}
+button{position:relative;display:grid;gap:3px;padding:5px 8px;font-weight:600;line-height:1.4}
+button:hover{background:#f2f8f7}
+button[aria-pressed=true]{border-color:#006d61;box-shadow:inset 0 0 0 1px #006d61;background:#dcf5ec}
+.track{position:relative;height:13px;background:linear-gradient(90deg,transparent calc(50% - .5px),#7e99a9 0 calc(50% + .5px),transparent 0)}
+i{position:absolute;height:8px;top:2px;border-radius:1px;background:#02796a}i.neg{background:#b65428}
+.legend{flex-wrap:wrap}
+article{background:#10354f;color:white;padding:20px 24px}
+#count{font-size:14px;color:#c8e3ef;margin:4px 0 16px}
+#metrics{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid #4b6a7f;padding:12px 0 6px;color:#d6e6ef;font-size:14px}
+strong{display:block;font-size:clamp(18px,3vw,27px);color:white}
+#metrics div:nth-child(2) strong{color:#95eed2}
+article p{font-size:14px;margin:6px 0 0}
+section:last-of-type{border-radius:0 0 14px 14px}
+#match{border-left:3px solid #08756d;padding:4px 12px;margin:6px 0 16px;color:#25495a;background:#eff8f6}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:14px}th,td{border-bottom:1px solid #d6e1e5;padding:6px 4px}
+th:first-child,td:first-child{text-align:left}tr.focal{background:#edf4f7}
+td:nth-child(3){width:40%}td .track{display:block}td:last-child{color:#00665a}td:last-child.loss{color:#a04a23}
+caption{font-size:17px;text-align:left;font-weight:bold;padding:4px 0}
+footer{padding:12px 0}
+@media(max-width:550px){body{font-size:14px}main{padding:14px 10px}article,section{padding:14px 10px}.matrix{grid-template-columns:24% 1fr 1fr;gap:7px 5px}.matrix span{font-size:13px}select,article p,#count,footer{font-size:13px}.legend,#metrics{font-size:12px}button{padding:6px 4px}h2{font-size:16px}td:nth-child(3){width:25%}td,th{font-size:13px}strong{font-size:17px}}
+</style>
+<main>
+<nav><span>沪深 A 股　/　L-310</span><a href="RESULTS.md">回测报告</a></nav>
+<h1>补充质押后，阴缩阳放有用吗？</h1>
+<p>2011 年至 2023 年 7 月，确认公告后次日开盘买入，十个交易日后开盘卖出。点选数字，查看该组的对照与年度表现。</p>
+<section>
+<label>比较八组<select aria-label="比较指标">
+<option value="net">十日净均</option><option value="gross">十日毛均</option>
+<option value="style">净均减风格组毛均</option><option value="industry">净均减同行毛均</option><option value="tape">净均减量价组毛均</option>
+<option value="ex2018">去掉 2018 年净均</option><option value="early">2021 年前净均</option><option value="recent">2021 年起净均</option>
+<option value="drop5">去最佳五天净均</option><option value="late">晚一天净均</option><option value="stress">双倍滑点净均</option>
+<option value="gain">账户累计收益</option><option value="dd">账户最大回撤</option>
+</select></label>
+<div class="matrix" id="cells"><span>筛选条件</span><b>补充质押</b><b>再质押</b></div>
+<div class="legend"><span>中线为零，向左为负</span><span id="unit"></span></div>
+</section>
+<article aria-live="polite">
+<h2 id="rule"></h2>
+<div id="count"></div>
+<div id="metrics"><div>十日毛均<strong id="gross"></strong></div><div>十日净均<strong id="net"></strong></div><div>剔除 2018 年<strong id="ex2018"></strong></div></div>
+<p id="account"></p>
+<p id="follow"></p>
+</article>
+<section>
+<h2 id="question">阴缩阳放的额外信息</h2>
+<p id="match"></p>
+<table><caption id="caption"></caption><thead><tr><th>年份</th><th>匹配天数</th><th aria-label="收益条"></th><th>十日净均</th></tr></thead><tbody id="years"></tbody></table>
+</section>
+<footer>
+<p>“重复”指过去 60 天内出现同公司同类公告。“此前大跌”指截至信号日的二十日跌幅至少 10%。阴缩阳放要求十日内至少三阴三阳，阴线缩量和阳线放量各占至少三分之二，阳线均量至少为阴线的 1.3 倍。</p>
+<p>匹配事件先同日等权，再按日期等权。买不到计零。模拟账户每笔最多 2%，每日最多五只。被动减持统计限后续 60 天有完整公告覆盖的样本，不能确认是同一股东。各行有重叠，仅为历史探索。</p>
+</footer>
+</main>
+<script>
+const data={"B": {"n": 3108, "matched": 3108, "dates": 1012, "net": 0.00030636776697292255, "gross": 0.006961797809952542, "late": 0.001540196334364585, "holm": 1.0, "watch": false, "style": -0.004790805448014099, "industry": -0.0033774999930819153, "tape": -0.004272975297082852, "follow": 2929, "active": 19, "positive": 483, "median": -0.0035095984841290173, "early": -0.003105863885350928, "recent": 0.006380890049131865, "ex2018": 0.006863428862220199, "days2018": 227, "drop5": -0.0020774051254668514, "stress": -0.004796542170041056, "gain": 0.009054804211192532, "dd": -0.30137783068471946, "buys": 1837, "annual": {"2012": {"size": 1, "mean": -0.0025564900833225}, "2014": {"size": 3, "mean": 0.0401680394680245}, "2015": {"size": 23, "mean": 0.10785768759741533}, "2016": {"size": 23, "mean": 0.032493175392620234}, "2017": {"size": 125, "mean": -0.016215738676341563}, "2018": {"size": 227, "mean": -0.02236893161526985}, "2019": {"size": 145, "mean": 0.018818695032104656}, "2020": {"size": 101, "mean": -0.009728843992526642}, "2021": {"size": 152, "mean": 0.018876539273854586}, "2022": {"size": 148, "mean": -0.003117287280920167}, "2023": {"size": 64, "mean": -0.001331741783839265}}}, "BR": {"n": 1435, "matched": 1435, "dates": 579, "net": -0.002881411118608409, "gross": 0.003871061457339068, "late": -0.0022299009037280446, "holm": 1.0, "watch": false, "style": -0.0071570817230435235, "industry": -0.004223571786161011, "tape": -0.005543652835218881, "follow": 1377, "active": 10, "positive": 278, "median": -0.003008828188996171, "early": -0.0077093373051827, "recent": 0.00835600328117658, "ex2018": 0.006470647946946141, "days2018": 204, "drop5": -0.005988833843853571, "stress": -0.008086422379656889, "gain": 0.04288664839529642, "dd": -0.16883715441072067, "buys": 822, "annual": {"2015": {"size": 6, "mean": 0.09015672903998778}, "2016": {"size": 8, "mean": 0.011456316515088424}, "2017": {"size": 85, "mean": -0.01496909321271374}, "2018": {"size": 204, "mean": -0.020072696165583676}, "2019": {"size": 70, "mean": 0.015125188960645183}, "2020": {"size": 32, "mean": 0.01729897495796716}, "2021": {"size": 67, "mean": 0.022308290304284405}, "2022": {"size": 80, "mean": 0.006190760885371498}, "2023": {"size": 27, "mean": -0.019850805566372257}}}, "BD": {"n": 1740, "matched": 1740, "dates": 543, "net": 0.005650697723738031, "gross": 0.012089096210332993, "late": 0.00512597354794099, "holm": 1.0, "watch": false, "style": -0.003236517109638054, "industry": 0.00028855605729542836, "tape": -0.0008618211107560207, "follow": 1624, "active": 17, "positive": 264, "median": -0.001709598131766743, "early": 0.002310976197828872, "recent": 0.012113510190091971, "ex2018": 0.01406628477721714, "days2018": 156, "drop5": 0.0012153943276181683, "stress": 0.0007613804548120656, "gain": 0.1735181701963176, "dd": -0.143299182057538, "buys": 912, "annual": {"2014": {"size": 1, "mean": 0.0}, "2015": {"size": 19, "mean": 0.10502324433888051}, "2016": {"size": 10, "mean": 0.045676763936381405}, "2017": {"size": 68, "mean": -0.012978375507985336}, "2018": {"size": 156, "mean": -0.01522643169739283}, "2019": {"size": 62, "mean": 0.025508207268767215}, "2020": {"size": 42, "mean": 0.0012253387069740445}, "2021": {"size": 76, "mean": 0.026788485530128144}, "2022": {"size": 80, "mean": 0.0035169957708121773}, "2023": {"size": 29, "mean": -0.002630523337506831}}, "sameDrop": {"n": 1655, "days": 517, "net": 0.0046735621255463685, "peerNet": 0.0022924289332913552, "ret20": -0.1791995954497351, "peer20": -0.1679028898082194, "diff": 0.002381133192255014, "t": 0.7182081445190233}}, "BV": {"n": 142, "matched": 142, "dates": 131, "net": -0.009616852050969139, "gross": -0.0029652220815992035, "late": -0.010389261310380473, "holm": 1.0, "watch": false, "style": -0.013860297023782725, "industry": -0.012846062329306095, "tape": -0.014258241319419409, "follow": 134, "active": 0, "positive": 57, "median": -0.011694131139208586, "early": -0.0126788988178509, "recent": 0.000260718164778494, "ex2018": 0.010650812041414512, "days2018": 47, "drop5": -0.020352534966769982, "twins": 102, "twinOwn": -0.009126029702795262, "twinNet": -0.0016401910237966574, "twinDiff": -0.007485838678998606, "overlap": 90, "delta": -0.01621443015296792, "stress": -0.014720849049459663, "gain": -0.024221256491887035, "dd": -0.053305545415250344, "buys": 139, "annual": {"2015": {"size": 5, "mean": 0.09583043240990691}, "2016": {"size": 1, "mean": 0.0064127332502519}, "2017": {"size": 12, "mean": -0.03660453523980856}, "2018": {"size": 47, "mean": -0.04583991127991009}, "2019": {"size": 23, "mean": 0.018729163172495712}, "2020": {"size": 12, "mean": 0.0341253935817667}, "2021": {"size": 11, "mean": 0.017336851494005847}, "2022": {"size": 16, "mean": -0.008785545826232215}, "2023": {"size": 4, "mean": -0.010513592526553924}}}, "R": {"n": 2355, "matched": 2354, "dates": 1466, "net": 0.0009154897809158372, "gross": 0.007109033158313965, "late": -0.0011714962929326794, "holm": 1.0, "watch": false, "style": -0.0029993380207805663, "industry": -0.0023184718409256727, "tape": -0.002761177050084746, "follow": 1663, "active": 7, "positive": 683, "median": -0.0036609366645532675, "early": -0.0002129430536633864, "recent": 0.0037352252888023458, "ex2018": 0.0033315013782898428, "days2018": 139, "drop5": -0.00045582928177387825, "stress": -0.00373512663443849, "gain": -0.07267616944258125, "dd": -0.20636258383560846, "buys": 2021, "annual": {"2011": {"size": 20, "mean": -0.018173700904639784}, "2012": {"size": 38, "mean": -0.0030330162455573947}, "2013": {"size": 54, "mean": -0.011212448972796983}, "2014": {"size": 69, "mean": 0.025853487803370018}, "2015": {"size": 97, "mean": 0.012026187944127006}, "2016": {"size": 133, "mean": 0.007288983205644045}, "2017": {"size": 157, "mean": -0.010306891667739388}, "2018": {"size": 139, "mean": -0.022149599353726637}, "2019": {"size": 168, "mean": 0.0037101041432496236}, "2020": {"size": 172, "mean": 0.0059015270543203045}, "2021": {"size": 179, "mean": 0.010050782992986056}, "2022": {"size": 144, "mean": -0.00221155006259661}, "2023": {"size": 96, "mean": 0.0008795046799749134}}}, "RR": {"n": 721, "matched": 721, "dates": 614, "net": 0.000989173927413573, "gross": 0.007073271427063751, "late": -0.00018428197483409296, "holm": 1.0, "watch": false, "style": -0.00392251875625061, "industry": -0.004370904194443425, "tape": -0.004894939391408571, "follow": 495, "active": 1, "positive": 274, "median": -0.007394975965961281, "early": -0.0005494761669090122, "recent": 0.004787988002097014, "ex2018": 0.002332516741816286, "days2018": 55, "drop5": -0.001938418809215966, "stress": -0.003551952084135116, "gain": -0.01924396107668581, "dd": -0.056053097863012824, "buys": 570, "annual": {"2011": {"size": 3, "mean": -0.015083552685378135}, "2012": {"size": 6, "mean": -0.0500168029077401}, "2013": {"size": 13, "mean": -0.005740059898979359}, "2014": {"size": 26, "mean": 0.008158674493738414}, "2015": {"size": 45, "mean": 0.034400383261824215}, "2016": {"size": 65, "mean": 0.012185398440328244}, "2017": {"size": 61, "mean": -0.014400240662729163}, "2018": {"size": 55, "mean": -0.012664073949879463}, "2019": {"size": 73, "mean": -0.0030977378528140634}, "2020": {"size": 90, "mean": -0.006347432245169752}, "2021": {"size": 78, "mean": 0.011619703520324673}, "2022": {"size": 56, "mean": 0.009352805591478264}, "2023": {"size": 43, "mean": -0.013549304914812434}}}, "RD": {"n": 348, "matched": 348, "dates": 303, "net": 0.00782938663307791, "gross": 0.013725034224489632, "late": 0.003382263276790181, "holm": 1.0, "watch": false, "style": -0.00376122644316523, "industry": 0.0010578342951552458, "tape": -0.0016578278409217152, "follow": 251, "active": 1, "positive": 150, "median": -0.00010002820610544028, "early": 0.007337078877314749, "recent": 0.00901313786603652, "ex2018": 0.0074435525384619755, "days2018": 39, "drop5": 0.0017382666499481019, "stress": 0.0034922205822988227, "gain": 0.03950013889480708, "dd": -0.046710228544941224, "buys": 319, "annual": {"2011": {"size": 6, "mean": -0.008884865933707284}, "2012": {"size": 6, "mean": 0.04120281926164281}, "2013": {"size": 9, "mean": -0.004610824982119245}, "2014": {"size": 7, "mean": 0.037457039815377756}, "2015": {"size": 19, "mean": -0.0559881093304106}, "2016": {"size": 24, "mean": 0.015249771386708293}, "2017": {"size": 35, "mean": 0.0006455820897293474}, "2018": {"size": 39, "mean": 0.010441186658170369}, "2019": {"size": 32, "mean": 0.02600832165292412}, "2020": {"size": 37, "mean": 0.01597937632981705}, "2021": {"size": 40, "mean": 0.01948341971856509}, "2022": {"size": 36, "mean": 0.019838493280112324}, "2023": {"size": 13, "mean": -0.053181021288415134}}, "sameDrop": {"n": 311, "days": 274, "net": 0.0062026464092939555, "peerNet": 0.004541139138165567, "ret20": -0.17218123944157662, "peer20": -0.1667858857190785, "diff": 0.0016615072711283884, "t": 0.35460218334634896}}, "RV": {"n": 246, "matched": 246, "dates": 232, "net": -0.0008793213208977968, "gross": 0.005162662733531559, "late": -0.004419027312709103, "holm": 1.0, "watch": false, "style": -0.00429458896022452, "industry": -0.005696213784800319, "tape": -0.0066487623536198885, "follow": 179, "active": 0, "positive": 99, "median": -0.009784705640648594, "early": 0.001114974929512502, "recent": -0.006003128610413489, "ex2018": 0.0012218434725282216, "days2018": 23, "drop5": -0.006767582785337082, "twins": 203, "twinOwn": 0.0005425831367358357, "twinNet": -0.0018918821562606638, "twinDiff": 0.002434465292996499, "overlap": 133, "delta": 0.0019570285644853083, "stress": -0.005386458352462531, "gain": -0.007900626600682735, "dd": -0.028607573943521425, "buys": 225, "annual": {"2011": {"size": 1, "mean": 0.0766525903996799}, "2012": {"size": 6, "mean": 0.00318601216020235}, "2013": {"size": 3, "mean": -0.0595227559850438}, "2014": {"size": 7, "mean": -0.022472175718392613}, "2015": {"size": 9, "mean": 0.04098609192830347}, "2016": {"size": 24, "mean": -0.001343413624850658}, "2017": {"size": 27, "mean": -0.01891296418915847}, "2018": {"size": 23, "mean": -0.019972514443768984}, "2019": {"size": 32, "mean": 0.0049780465482528805}, "2020": {"size": 35, "mean": 0.025725517807518083}, "2021": {"size": 24, "mean": 0.0017337195789881178}, "2022": {"size": 22, "mean": -0.010876193846788293}, "2023": {"size": 19, "mean": -0.010133492891749928}}}}
+const el=id=>document.getElementById(id)
+const groups={B:'补充质押',R:'解押后再质押'}
+const names={'':'全部',R:'重复',D:'此前大跌',V:'阴缩阳放'}
+const pct=(n,unit='%')=>n==null?'—':(n<0?'−':n>0?'+':'')+Math.abs(n*100).toFixed(3)+unit
+const select=document.querySelector('select')
+const full=k=>groups[k[0]]+' · '+names[k.slice(1)]
+let active='BV'
+for(const [suffix,label] of Object.entries(names)){
+ const title=document.createElement('span')
+ title.textContent=label
+ el('cells').append(title)
+ for(const group of Object.keys(groups)){
+  const button=document.createElement('button')
+  const k=group+suffix
+  button.dataset.rule=k
+  button.onclick=()=>{active=k;draw()}
+  el('cells').append(button)
+ }
+}
+function bar(x,max){
+ const width=50*Math.abs(x)/max
+ return '<span aria-hidden="true" class="track"><i class="'+(x<0?'neg':'')+'" style="left:'+(x<0?50-width:50)+'%;width:'+width+'%"></i></span>'
+}
+function draw(){
+ const key=select.value
+ const point=['style','industry','tape'].includes(key)
+ const size=Math.max(1,Math.ceil(100*Math.max(...Object.values(data).map(d=>Math.abs(d[key])))))
+ el('unit').textContent='两端为 ±'+size+(point?' 个百分点':'%')
+ for(const btn of document.querySelectorAll('button')){
+  const k=btn.dataset.rule
+  const n=data[k][key]
+  const unit=pct(n,point?'':'%')
+  btn.innerHTML=unit+bar(n,size/100)
+  btn.setAttribute('aria-label',full(k)+' '+unit+(point?' 个百分点':''))
+  btn.setAttribute('aria-pressed',String(k===active))
+ }
+ const x=data[active]
+ el('rule').textContent=full(active)
+ el('count').textContent=x.n+' 条信号，匹配 '+x.matched+' 条 · '+x.dates+' 天，其中 '+x.days2018+' 天在 2018 年'
+ for(const key of ['gross','net','ex2018'])el(key).textContent=pct(x[key])
+ el('account').textContent='模拟账户买入 '+x.buys+' 笔，累计收益 '+pct(x.gain)+'，最大回撤 '+pct(x.dd)+'。'
+ el('follow').textContent='可追踪的 '+x.follow+' 条信号中，'+x.active+' 条在之后 60 天出现同股被动减持或进展公告。'
+ const v=data[active[0]+'V']
+ el('match').textContent=groups[active[0]]+'叠加阴缩阳放后，在 '+v.twins+' 个有同形态对照的日期，净均 '+pct(v.twinOwn)+'，同日同形态且规模、动量相近的非事件股净均 '+pct(v.twinNet)+'。在 '+v.overlap+' 个可同时比较的日期，同类公告中命中组减未命中组的净均差为 '+pct(v.delta,' 个百分点')+'。'
+ el('question').textContent='阴缩阳放的额外信息'
+ if(x.sameDrop){
+  const y=x.sameDrop
+  el('question').textContent='与同样跌了至少 10% 的股票相比'
+  el('match').textContent='在 '+y.days+' 个仍能配对的日期，公告组十日净均 '+pct(y.net)+'，同样超跌的近邻净均 '+pct(y.peerNet)+'。双方扣费后相差 '+pct(y.diff,' 个百分点')+'，t 值为 '+y.t.toFixed(2)+'。这是事后核查，差异的统计证据较弱。'
+ }
+ el('caption').textContent=full(active)+' · 逐年净收益'
+ const max=Math.max(.0001,...Object.values(x.annual).map(z=>Math.abs(z.mean)))
+ el('years').innerHTML=Object.entries(x.annual).map(([year,a])=>'<tr class="'+(year==='2018'?'focal':'')+'"><td>'+year+'</td><td>'+a.size+'</td><td>'+bar(a.mean,max)+'</td><td class="'+(a.mean<0?'loss':'')+'">'+pct(a.mean)+'</td></tr>').join('')
+}
+select.onchange=draw
+draw()
+</script>
+</html>
