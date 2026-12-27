@@ -48,8 +48,8 @@ export const catalog: StrategyGroup[] = [
   {
     title: 'BTC 高资金费时用现货抵押、卖出币本位永续', market: '期货期权', level: '观察中',
     metric: { days: 10, net: 0.216 },
-    finding: 'ETH 十日净均 +0.217%。两币与线性合约持仓日高度重合。每户起始 1 万 USDT，2023 年起按同方向成交量限量、再扣年化 4% 占款，BTC 亏 75.11、ETH 亏 43.17 USDT。2025 年起各只触发一天。',
-    sources: [333],
+    finding: 'ETH 十日净均 +0.217%。两币与线性合约持仓日高度重合。BTC、ETH 分钟最大回撤为 0.865%、4.306%。每户起始 1 万 USDT，2023 年起限量并扣年化 4% 占款后分别亏 75.11、43.17 USDT。2025 年起各只触发一天。',
+    sources: [333, 335],
   },
   {
     title: '股东承诺不减持、自愿锁定与阴缩阳放', market: 'A 股选股', level: '有收益但未过线',

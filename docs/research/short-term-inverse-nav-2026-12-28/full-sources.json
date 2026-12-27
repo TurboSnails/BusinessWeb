@@ -1,0 +1,1262 @@
+[
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-09-01",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-09-01.zip",
+    "key": "BTC-p-2020-09-01",
+    "sha256": "00018c95d06c44be4d60dd41cbcc51abd15fce860cb57cc0b1db7e9931978ac1",
+    "size": 261626
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-09-02",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-09-02.zip",
+    "key": "BTC-p-2020-09-02",
+    "sha256": "14a3d67a75e954c8f40f3dec042fe217eff1fb2bbd6f2faf0f678341782cff7d",
+    "size": 424631
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-09-03",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-09-03.zip",
+    "key": "BTC-p-2020-09-03",
+    "sha256": "7f0efb6b458c1437d00fde8687ef0c48f7b195b0d02fb4556cc83bc20d23a834",
+    "size": 735857
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-09-04",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-09-04.zip",
+    "key": "BTC-p-2020-09-04",
+    "sha256": "e5d2a4d09d6016950832aa25cf43c5c72c58f0b0d493e9d2898004577632f98d",
+    "size": 560778
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-09-05",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-09-05.zip",
+    "key": "BTC-p-2020-09-05",
+    "sha256": "dc1b453f5a3178332699cab6269de6fef8be55315331a51150ec19989b9a70c0",
+    "size": 569579
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-09-06",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-09-06.zip",
+    "key": "BTC-p-2020-09-06",
+    "sha256": "617ef3f0ceafc00fcfaae2858bc1092b7f9f8a323e74840e44e8607d6c3b0615",
+    "size": 313443
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-09-07",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-09-07.zip",
+    "key": "BTC-p-2020-09-07",
+    "sha256": "f702897f7160ac77de2c170471993e0b3996634b32be700b5d7ef36cb97c29cb",
+    "size": 316085
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-09-08",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-09-08.zip",
+    "key": "BTC-p-2020-09-08",
+    "sha256": "26241a26a77b56a2959289496df28e0b63e861c14de7ded06513d09256a306c5",
+    "size": 342046
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-09-09",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-09-09.zip",
+    "key": "BTC-p-2020-09-09",
+    "sha256": "f0283baa58c5bf87adef8578a48d5062901e565dba58dc526aebab0a2967ad81",
+    "size": 211621
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-09-10",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-09-10.zip",
+    "key": "BTC-p-2020-09-10",
+    "sha256": "787fcb1788870554ca651978360a3c16cd2668e5a0c7a226566f8c4994d11eb0",
+    "size": 240115
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-09-11",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-09-11.zip",
+    "key": "BTC-p-2020-09-11",
+    "sha256": "9c9b3c5ad221ed6b89350b5eca97403991ce4e51bf16e834710ecef79340750c",
+    "size": 157584
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-10-11",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-10-11.zip",
+    "key": "BTC-p-2020-10-11",
+    "sha256": "b7b56602f03fea984fc956475a4f20ef7c90614e65ae1b6e32bb97ffad74055d",
+    "size": 237757
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-10-12",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-10-12.zip",
+    "key": "BTC-p-2020-10-12",
+    "sha256": "9fe64e664669775d89c0ba7aa711de820b612b991911b76872f67ffbcda9a10c",
+    "size": 453191
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-10-13",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-10-13.zip",
+    "key": "BTC-p-2020-10-13",
+    "sha256": "b428379a45f77c4cb9eda43f07c05e39d4741c674a5a6de5f1e457a2cec1c6b6",
+    "size": 316356
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-10-14",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-10-14.zip",
+    "key": "BTC-p-2020-10-14",
+    "sha256": "aa9245c6ef1f12eca0a7a6fbe3865f15e4d439adf206933d9eb5afe403b173ca",
+    "size": 321376
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-10-15",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-10-15.zip",
+    "key": "BTC-p-2020-10-15",
+    "sha256": "cc4736addf8a25511970cc0f19f74aa55cb7af0f151fed56636f3c16c9694038",
+    "size": 365164
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-10-16",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-10-16.zip",
+    "key": "BTC-p-2020-10-16",
+    "sha256": "4279f75febc90fdd99345163e1044ab6ce1f90619dc4b6de7b859af2019ac427",
+    "size": 413468
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-10-17",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-10-17.zip",
+    "key": "BTC-p-2020-10-17",
+    "sha256": "297477baa8b74dfc9095ea4e209297822be242573384c148f2683c4748fa0224",
+    "size": 166333
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-10-18",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-10-18.zip",
+    "key": "BTC-p-2020-10-18",
+    "sha256": "55710245daae84c050a0cd40aafdba15877ceb4a7240ee6e8f8401a904429744",
+    "size": 216282
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-10-19",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-10-19.zip",
+    "key": "BTC-p-2020-10-19",
+    "sha256": "2fe426b23f0ad0806be3374bea71673c74dae1847f18e8d03cc05a3ec7e24e19",
+    "size": 418549
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-10-20",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-10-20.zip",
+    "key": "BTC-p-2020-10-20",
+    "sha256": "e0b231cc68d8854bf97787653cc8c1eb5b6853279e9503d0bd57e765e5f0805b",
+    "size": 574757
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-10-21",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-10-21.zip",
+    "key": "BTC-p-2020-10-21",
+    "sha256": "6763fa7f43ddb66543e2aee5fc22f0f709551dd484b1ef49c5a51f13e8103ef0",
+    "size": 1074774
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-10-23",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-10-23.zip",
+    "key": "BTC-p-2020-10-23",
+    "sha256": "7f1895c5d88efe1197c3734268369f7423fd030f6030362c44f3c30963a9e933",
+    "size": 408277
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-10-24",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-10-24.zip",
+    "key": "BTC-p-2020-10-24",
+    "sha256": "2a2d4a13f142c31124447914cf862a96860db285ea0052a36d3cd53313f142b0",
+    "size": 291873
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-10-25",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-10-25.zip",
+    "key": "BTC-p-2020-10-25",
+    "sha256": "4df723385e2270c8b5e039a085a01ee927729bc23bc7236c267d447c63108bf8",
+    "size": 425273
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-10-26",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-10-26.zip",
+    "key": "BTC-p-2020-10-26",
+    "sha256": "4d695cc9d02ec449c2ca103d9ba0374e5ddb4dcbd3c736d75d1df44440a0ae92",
+    "size": 588614
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-10-27",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-10-27.zip",
+    "key": "BTC-p-2020-10-27",
+    "sha256": "12605fa8696ac26fa3417743566aba931dc7e4d08fd221db31affa6150f9cd3b",
+    "size": 762163
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-10-28",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-10-28.zip",
+    "key": "BTC-p-2020-10-28",
+    "sha256": "1440821c1acd95ced012bb9df04efe388362eb94fdebfd6c1f1257e50ac6847d",
+    "size": 984253
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-10-31",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-10-31.zip",
+    "key": "BTC-p-2020-10-31",
+    "sha256": "1372068f652d775ae4c3c8eee1e892f448c32f80607e04b0c97511076cc3f44c",
+    "size": 1117170
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-11-01",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-11-01.zip",
+    "key": "BTC-p-2020-11-01",
+    "sha256": "1c6b76557898650acbb3d2fb1872ea43132acb66e7799228e9f67fd55a765208",
+    "size": 519689
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-11-08",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-11-08.zip",
+    "key": "BTC-p-2020-11-08",
+    "sha256": "ea86e2baf540e4c6d4f2b96d9331c31bc2838e62fdd77470c9fd5474047fb977",
+    "size": 940806
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-11-12",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-11-12.zip",
+    "key": "BTC-p-2020-11-12",
+    "sha256": "59ea7abde7b34fc14050fdf3aac0630c7dba1f8829318382e2c4bd530d86323f",
+    "size": 1579144
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-11-14",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-11-14.zip",
+    "key": "BTC-p-2020-11-14",
+    "sha256": "bacf817db4645af8514843b8a6628683f18e320d36e48d00c6801d0bef1d1e29",
+    "size": 861274
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-11-15",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-11-15.zip",
+    "key": "BTC-p-2020-11-15",
+    "sha256": "30a64ac1f2b5e115d2a77130f89889f12fe67e37b755ab797eb46230cd78b9a8",
+    "size": 635675
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-11-16",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-11-16.zip",
+    "key": "BTC-p-2020-11-16",
+    "sha256": "3417358c0dc2ce3dda3480d9bb9f8907c57da041532734956a4a336bdaf0c819",
+    "size": 1246816
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-12-08",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-12-08.zip",
+    "key": "BTC-p-2020-12-08",
+    "sha256": "d4abf88b51536564eaf2b3e54e85975a03e7cd5f273f919fcbd61532ac5ae9f4",
+    "size": 1668108
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2020-12-10",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2020-12-10.zip",
+    "key": "BTC-p-2020-12-10",
+    "sha256": "41a8d0f94113282d4e20bc53ddeefbb2c546beced3a0b1eddf0de01a8df7a4a0",
+    "size": 1328925
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2021-01-04",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2021-01-04.zip",
+    "key": "BTC-p-2021-01-04",
+    "sha256": "ff6dbf6c2bacdee10ea2f3a315ba094a76811640af5305ea6451396edb78d470",
+    "size": 10642047
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2021-01-05",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2021-01-05.zip",
+    "key": "BTC-p-2021-01-05",
+    "sha256": "000c681b5864bb87e93a36d5b216e985643c7b68dbeb46445b91807d02f80715",
+    "size": 9150121
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2021-01-06",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2021-01-06.zip",
+    "key": "BTC-p-2021-01-06",
+    "sha256": "37d8ac1aae9da426feb92e9bcdca3ffa894be81b3ca2d10ed5996ada933fd4ac",
+    "size": 9724986
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2021-01-11",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2021-01-11.zip",
+    "key": "BTC-p-2021-01-11",
+    "sha256": "03f2d5c214dc4c5a5a05bf62cc8ddcd029f4400e978b9a46f08a34976161775e",
+    "size": 22101236
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2021-09-09",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2021-09-09.zip",
+    "key": "BTC-p-2021-09-09",
+    "sha256": "4440e10b7b867dbcd0a9b2f0c5b41a682034312d4a12783c0f8c907ac23d0895",
+    "size": 6941913
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2023-02-18",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2023-02-18.zip",
+    "key": "BTC-p-2023-02-18",
+    "sha256": "365f3f8e93440332c859a9972213cab0826ef31560b4cb7f533969dc0b14ffa6",
+    "size": 2142029
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2023-02-19",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2023-02-19.zip",
+    "key": "BTC-p-2023-02-19",
+    "sha256": "f8f20f3e8dde4f480260401d4410210e2999f8597b54d9b626e07f16b625aa83",
+    "size": 3930900
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2023-02-23",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2023-02-23.zip",
+    "key": "BTC-p-2023-02-23",
+    "sha256": "f214f25bfbaefa294193c2d2d6249887edc70b0250bfb139ad48ac301c890383",
+    "size": 4819312
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2023-02-25",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2023-02-25.zip",
+    "key": "BTC-p-2023-02-25",
+    "sha256": "bcf7a769184001efdec7fc8a2a9fb70b9e0447d2f9bad847bd92ca1995a7ae9b",
+    "size": 1840369
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2023-02-26",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2023-02-26.zip",
+    "key": "BTC-p-2023-02-26",
+    "sha256": "cc82e487327bf52dea29054bcfad7eab2813d82037dd3027a8a846b06a5928c7",
+    "size": 2110870
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2023-11-04",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2023-11-04.zip",
+    "key": "BTC-p-2023-11-04",
+    "sha256": "dab934cd2d1666f1f65059ba669f51823f739db988bf8cfd7a2716a44a58bf1b",
+    "size": 1110269
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2023-11-05",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2023-11-05.zip",
+    "key": "BTC-p-2023-11-05",
+    "sha256": "579e0210a424f2cb619bf23fbaa5c7e74044843436ecd5925ca7cf467d3e5d94",
+    "size": 1902691
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2023-11-06",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2023-11-06.zip",
+    "key": "BTC-p-2023-11-06",
+    "sha256": "a2fc161ddad8fcdc9d7f2cb971512c747f94137fddee03fb1cbe6d8a28fc5b66",
+    "size": 1839644
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2023-11-07",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2023-11-07.zip",
+    "key": "BTC-p-2023-11-07",
+    "sha256": "8938e8b52be1ea0ebd9f346da4b8229998c720514a3002a47969dea1e60b15c4",
+    "size": 2977271
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2023-11-11",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2023-11-11.zip",
+    "key": "BTC-p-2023-11-11",
+    "sha256": "b0deb9acd8febbba5e7605ed06da3befb17898c4e8654079caa431edc17cbd19",
+    "size": 1843035
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2023-11-18",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2023-11-18.zip",
+    "key": "BTC-p-2023-11-18",
+    "sha256": "c636c8b16cd122a54c17596376e2bc010a49cb736534fd83d5c93a7ecda62ed2",
+    "size": 1417250
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2023-11-19",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2023-11-19.zip",
+    "key": "BTC-p-2023-11-19",
+    "sha256": "3ee0e88b1f99f11f316dfa1b272f6b488f3c859f068dcad66c645546fa5bd371",
+    "size": 1729497
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2023-12-11",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2023-12-11.zip",
+    "key": "BTC-p-2023-12-11",
+    "sha256": "a1822c5a8adb52ef47b95abc37eda3823e1d5ff48d176fb497432783413d5b41",
+    "size": 8885016
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2023-12-28",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2023-12-28.zip",
+    "key": "BTC-p-2023-12-28",
+    "sha256": "0a298b094ccd3b48ff7dcb88630e100de43100157b18f80c870f1d2db374037f",
+    "size": 3669375
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2024-01-03",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2024-01-03.zip",
+    "key": "BTC-p-2024-01-03",
+    "sha256": "db8ef4a64b84d9c6d0932c3c1f0ecf6d3a3ad1f825a191e88d4a44e572f8ce57",
+    "size": 9396830
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2024-03-30",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2024-03-30.zip",
+    "key": "BTC-p-2024-03-30",
+    "sha256": "d969b9b63d38d71e8b6e905659e850c6a0dad62507033bad3c47cac365bde86a",
+    "size": 2741816
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2024-07-02",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2024-07-02.zip",
+    "key": "BTC-p-2024-07-02",
+    "sha256": "7f39c7357ae7ee5c5fedd49313ab36b3e1baa5387f8ff67b1ec460b727707322",
+    "size": 2086511
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2025-07-19",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2025-07-19.zip",
+    "key": "BTC-p-2025-07-19",
+    "sha256": "5d240af3e772bc1aa11faf972a1597d48a00110a53259de855151a15e3a083cd",
+    "size": 1473756
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2025-07-20",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2025-07-20.zip",
+    "key": "BTC-p-2025-07-20",
+    "sha256": "e62dd79b4cc1e4800af9cc624395ed18d6f78ab6bbc89def9873978f33f05881",
+    "size": 2016345
+  },
+  {
+    "coin": "BTC",
+    "kind": "p",
+    "period": "2025-07-22",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/BTCUSD_PERP/BTCUSD_PERP-trades-2025-07-22.zip",
+    "key": "BTC-p-2025-07-22",
+    "sha256": "e28222ebb8aa6d5aa8b6fa4471ac522ae3d856982a924c3379dbe7cd8f8d1285",
+    "size": 4316391
+  },
+  {
+    "coin": "BTC",
+    "kind": "s",
+    "period": "2020-12-21",
+    "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2020-12-21.zip",
+    "key": "BTC-s-2020-12-21",
+    "sha256": "1a8afbb9894e8ae20dc0a8c85ac4a146a524c0083348e954beb36a9464302c6d",
+    "size": 26294765
+  },
+  {
+    "coin": "BTC",
+    "kind": "s",
+    "period": "2021-01-04",
+    "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2021-01-04.zip",
+    "key": "BTC-s-2021-01-04",
+    "sha256": "ee9a397bf4900de649a0b154c46a6f2c2aec72ef6621e3e3b084e6a8f239019c",
+    "size": 46354794
+  },
+  {
+    "coin": "BTC",
+    "kind": "s",
+    "period": "2021-01-05",
+    "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2021-01-05.zip",
+    "key": "BTC-s-2021-01-05",
+    "sha256": "8f8aec50e670f65fd5e99ec10e1178ed2bab37f62471343ddc6889b9e886dd6d",
+    "size": 44281367
+  },
+  {
+    "coin": "BTC",
+    "kind": "s",
+    "period": "2021-01-06",
+    "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2021-01-06.zip",
+    "key": "BTC-s-2021-01-06",
+    "sha256": "4857d3efdd9eb1a58eee7c1549e19851549d7d2dae9340731e1e9fd2e9b7509f",
+    "size": 45361594
+  },
+  {
+    "coin": "BTC",
+    "kind": "s",
+    "period": "2021-01-11",
+    "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2021-01-11.zip",
+    "key": "BTC-s-2021-01-11",
+    "sha256": "8da1006eef504e0e7b0869092408f0a5009918f9ba72d7e858fde79b0b9875ee",
+    "size": 78303299
+  },
+  {
+    "coin": "BTC",
+    "kind": "s",
+    "period": "2021-02-11",
+    "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2021-02-11.zip",
+    "key": "BTC-s-2021-02-11",
+    "sha256": "bac373963d2976fe0e85e58822f48aaa756553380df95ab212db274f9b9eac00",
+    "size": 45448870
+  },
+  {
+    "coin": "BTC",
+    "kind": "s",
+    "period": "2021-03-06",
+    "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2021-03-06.zip",
+    "key": "BTC-s-2021-03-06",
+    "sha256": "af279ee874c8a01f49423e55e9a8b119cd85def266791cd7714679dd5930a1a5",
+    "size": 25022506
+  },
+  {
+    "coin": "BTC",
+    "kind": "s",
+    "period": "2021-04-25",
+    "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2021-04-25.zip",
+    "key": "BTC-s-2021-04-25",
+    "sha256": "36ab0d1f692d9f6564beca7698fc8c093c62e987acdda15a4fceecb05e358995",
+    "size": 24708021
+  },
+  {
+    "coin": "BTC",
+    "kind": "s",
+    "period": "2023-12-11",
+    "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2023-12-11.zip",
+    "key": "BTC-s-2023-12-11",
+    "sha256": "fc1a3abfe00fec4125feef75fc13540ddf1decaa80ed3149c2ef028e57bc7eef",
+    "size": 28629342
+  },
+  {
+    "coin": "BTC",
+    "kind": "s",
+    "period": "2023-12-28",
+    "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2023-12-28.zip",
+    "key": "BTC-s-2023-12-28",
+    "sha256": "6cf72bc4d282e2e1bc5c978bc770fa025ecfdbb67bf22e2c7fb26943bf443055",
+    "size": 18274914
+  },
+  {
+    "coin": "BTC",
+    "kind": "s",
+    "period": "2024-01-03",
+    "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2024-01-03.zip",
+    "key": "BTC-s-2024-01-03",
+    "sha256": "6c9f34d8ca9c7d0f623d713a23cfe35fe2903905f8129efee8ffc1cd355539f0",
+    "size": 35860249
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-09-01",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-09-01.zip",
+    "key": "ETH-p-2020-09-01",
+    "sha256": "236e149aa3428dec90d844f7c19863154eb1617800da6bb9776c9f75524dca27",
+    "size": 565184
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-09-03",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-09-03.zip",
+    "key": "ETH-p-2020-09-03",
+    "sha256": "6191763b181f58ffa6b8332280c40cb9f568cb7a32f08a668b5e2bd85f0bdae9",
+    "size": 1095500
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-09-04",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-09-04.zip",
+    "key": "ETH-p-2020-09-04",
+    "sha256": "ace488e9548c93bd73141ca81e882d5ba08b93491765c2a2cd9d6d392b4d91aa",
+    "size": 828422
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-09-07",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-09-07.zip",
+    "key": "ETH-p-2020-09-07",
+    "sha256": "d54d91fdf30541902dedcdfbbb961e6570a3d19b73b4e2e80ea10b0580116d4b",
+    "size": 409590
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-09-08",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-09-08.zip",
+    "key": "ETH-p-2020-09-08",
+    "sha256": "e24cf9f0061fb70def9d26b978568af848790741f518477b3ccb506f0935f622",
+    "size": 363375
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-09-09",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-09-09.zip",
+    "key": "ETH-p-2020-09-09",
+    "sha256": "8e75e2556805e80f780e7db1c130e604d1daa754a001ac0176f1aca92a90faf5",
+    "size": 134908
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-10-19",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-10-19.zip",
+    "key": "ETH-p-2020-10-19",
+    "sha256": "7777d3a1371d967ce12b9fcc2e64a78b0c1fb0ecdae0261593bb46f56677a885",
+    "size": 240785
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-10-20",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-10-20.zip",
+    "key": "ETH-p-2020-10-20",
+    "sha256": "e612fe36485b9517d5dc994a8e200d76ac9ec724be9b857267d6ae45d33a6124",
+    "size": 295380
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-10-21",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-10-21.zip",
+    "key": "ETH-p-2020-10-21",
+    "sha256": "a06a479e2ca51fddf66a0f7cd250d20beec6f437281e8275fb12f6a6907e7961",
+    "size": 544148
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-10-22",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-10-22.zip",
+    "key": "ETH-p-2020-10-22",
+    "sha256": "ad177927fa0cb6ea9e669c3113550df4caf17b574f50cd1c3769aa0e96784072",
+    "size": 550247
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-10-23",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-10-23.zip",
+    "key": "ETH-p-2020-10-23",
+    "sha256": "8bd411f817ea3f905938fb754de882827b8879cc41b1e6a14198821a687dd7fa",
+    "size": 349264
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-10-24",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-10-24.zip",
+    "key": "ETH-p-2020-10-24",
+    "sha256": "f22846c0fb3057b54a1c011fc6df862663a9ee4a6875d4aa6aa7f9bc2db07a68",
+    "size": 245419
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-10-25",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-10-25.zip",
+    "key": "ETH-p-2020-10-25",
+    "sha256": "705364e8b033c43c96fe2ea4a6bf4e0cd79ab5bd8c3a05ec22cedb0417792760",
+    "size": 269397
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-10-26",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-10-26.zip",
+    "key": "ETH-p-2020-10-26",
+    "sha256": "37ce8eead30e628d8234e5d1bb9f8b141d8768d42545242a34678cf34c2b4921",
+    "size": 469044
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-10-27",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-10-27.zip",
+    "key": "ETH-p-2020-10-27",
+    "sha256": "3aa210a47c7ea79999893a5916db44699fdd6bddd92f10291761327ab816c616",
+    "size": 345516
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-10-28",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-10-28.zip",
+    "key": "ETH-p-2020-10-28",
+    "sha256": "c651149e1dfc523b0b2c1a3520e7e147a95d7a4c2abd0b9cc1da19917f922372",
+    "size": 528480
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-10-29",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-10-29.zip",
+    "key": "ETH-p-2020-10-29",
+    "sha256": "c2804812cd74ce0aa66e0a3b6c105147fb21ffd0fb9e7b9e14b1376974e4fe04",
+    "size": 340458
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-11-05",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-11-05.zip",
+    "key": "ETH-p-2020-11-05",
+    "sha256": "e340594b5aa787bc01156c994b7f8980352deb222ef4d44e14beddf831af3279",
+    "size": 823122
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-11-06",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-11-06.zip",
+    "key": "ETH-p-2020-11-06",
+    "sha256": "9324a71683733fd2443296347488c0dc1997ec06863d5a2dd748461ce40fdf48",
+    "size": 1084038
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-11-07",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-11-07.zip",
+    "key": "ETH-p-2020-11-07",
+    "sha256": "a7c1117f37e836f111b24819ac207ea08fcc73acc21040f7a92a3a614f52cf71",
+    "size": 1455563
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-11-08",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-11-08.zip",
+    "key": "ETH-p-2020-11-08",
+    "sha256": "616b0bf1925bd2db82c70a479f2a97d316262fa2200fe6036ce3d2eabb047487",
+    "size": 612848
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-11-09",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-11-09.zip",
+    "key": "ETH-p-2020-11-09",
+    "sha256": "bd1d97ac16eccf484292066325764763be5bb6e1e5e0191bef6b65521762b0fc",
+    "size": 728338
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-11-10",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-11-10.zip",
+    "key": "ETH-p-2020-11-10",
+    "sha256": "35641b874128d6e0cfc707a676fd7d6a4e573ce52a95009362b09ca83b41e947",
+    "size": 535068
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-11-11",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-11-11.zip",
+    "key": "ETH-p-2020-11-11",
+    "sha256": "5f6d9e5208cde78b8ac952c0f25d5de0d2c74c77bf65723316eb755e89a380b5",
+    "size": 886317
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-11-12",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-11-12.zip",
+    "key": "ETH-p-2020-11-12",
+    "sha256": "d85f5cefe3501bb907b5be69e058a491ef2d51af22e738b0f2a6d69dd0f2e968",
+    "size": 716460
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-11-13",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-11-13.zip",
+    "key": "ETH-p-2020-11-13",
+    "sha256": "a12797c5579ddf5a5bd58e48e8be7dae6a22f4dbba5f0e18f81246dc610a63ce",
+    "size": 736082
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-11-14",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-11-14.zip",
+    "key": "ETH-p-2020-11-14",
+    "sha256": "c3b61abe51355cbec143e9a2224208247efbde0155b1f43abfede1f60c807f67",
+    "size": 577596
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-11-15",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-11-15.zip",
+    "key": "ETH-p-2020-11-15",
+    "sha256": "e22807064e2b9137fac4ae869caf9f58d8b76fae9f5384ad12b3bc560c744bcb",
+    "size": 490906
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-11-18",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-11-18.zip",
+    "key": "ETH-p-2020-11-18",
+    "sha256": "886c7cebaada4c6b943b6500a2a566e2eb2684281e6ba7b8ee97e76de2804147",
+    "size": 1824741
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-11-19",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-11-19.zip",
+    "key": "ETH-p-2020-11-19",
+    "sha256": "65a25f87169b4419c33f6b0716c0e607061936cc9943af09a6744841159c0daa",
+    "size": 623739
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-11-20",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-11-20.zip",
+    "key": "ETH-p-2020-11-20",
+    "sha256": "f1d49eb45cba4db4915acdeca46288f1e18ebe73d8d8695fe2aa57b94a7ba9af",
+    "size": 1396086
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-11-24",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-11-24.zip",
+    "key": "ETH-p-2020-11-24",
+    "sha256": "8bee6f01f6a2b7f688a0b163cc01203a2f2d226e06eebbaa7b0c6792e3f82d62",
+    "size": 2591552
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-11-25",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-11-25.zip",
+    "key": "ETH-p-2020-11-25",
+    "sha256": "b16a568b41e00a48f9db66645894538ca26b2ce43882e7fd9ad557e1723dab42",
+    "size": 1918425
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-12-08",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-12-08.zip",
+    "key": "ETH-p-2020-12-08",
+    "sha256": "565a8461f5fdb54e9fce6a3c84fe9d5c0166c4f2eb64e56650809443a85c5668",
+    "size": 1558430
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-12-14",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-12-14.zip",
+    "key": "ETH-p-2020-12-14",
+    "sha256": "516291cac023e897bfa5981ed6f5bcdfd4d70bade2b571b394f5f42b3f3d0cbd",
+    "size": 953840
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2020-12-16",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2020-12-16.zip",
+    "key": "ETH-p-2020-12-16",
+    "sha256": "9f15c94a5287809b10f36c2d90fddb51515f6e6d493bb8d49bcee2702482fb53",
+    "size": 2201193
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2021-05-19",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2021-05-19.zip",
+    "key": "ETH-p-2021-05-19",
+    "sha256": "b4afeb7427a7abbf8681c87158de95194dcd7b78eadc8fcdb8cce7affc457928",
+    "size": 39313901
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2021-08-23",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2021-08-23.zip",
+    "key": "ETH-p-2021-08-23",
+    "sha256": "bd4f9095559596b99dbf4b1f63a38aa3729b82ad0240bcaf61520d7cb28689e1",
+    "size": 7765886
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2021-09-09",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2021-09-09.zip",
+    "key": "ETH-p-2021-09-09",
+    "sha256": "da7229c3250b167e287ced4619af96a92dc3255582612590b8b198dce30b2578",
+    "size": 9268594
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2022-05-21",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2022-05-21.zip",
+    "key": "ETH-p-2022-05-21",
+    "sha256": "7b85c7de1dd8c99abda80bab7989124e5a851a49cf650b2bde223ae60d3db0e6",
+    "size": 2687952
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2022-05-22",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2022-05-22.zip",
+    "key": "ETH-p-2022-05-22",
+    "sha256": "2e817215c4fe86f438e8bbf095c384ce9cbb54ec0745b9d4103aea737a023e56",
+    "size": 2952903
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2023-01-14",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2023-01-14.zip",
+    "key": "ETH-p-2023-01-14",
+    "sha256": "9decdafe80bfc6592e7d8e1da4cce4227cddccbcb1621403d7ae9e20edc6ffbe",
+    "size": 6782256
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2023-01-15",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2023-01-15.zip",
+    "key": "ETH-p-2023-01-15",
+    "sha256": "dd396d5309c65b2a0b56428dfeac300ef6aa406cd55e681901b5287ad1276fc9",
+    "size": 3314352
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2023-01-16",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2023-01-16.zip",
+    "key": "ETH-p-2023-01-16",
+    "sha256": "7e6dfa90933adbeae5e324a1f0bfee60cdfd10b8d6caf398b0a3b1c55e1db289",
+    "size": 4584423
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2023-01-20",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2023-01-20.zip",
+    "key": "ETH-p-2023-01-20",
+    "sha256": "25ef225732b3192b600de9043d98594cfedc80911b64eaaeb1f838700302fbba",
+    "size": 4142341
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2023-01-21",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2023-01-21.zip",
+    "key": "ETH-p-2023-01-21",
+    "sha256": "2c3ac3223d1d69e747ec4854537b8774f32a0bfb3a91b1f9d016b8c68150340d",
+    "size": 3708273
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2023-01-22",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2023-01-22.zip",
+    "key": "ETH-p-2023-01-22",
+    "sha256": "420afe1549fb4ad6549a731dcf1496214d95b5613c598f818df5a9bde6449314",
+    "size": 3109969
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2023-01-23",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2023-01-23.zip",
+    "key": "ETH-p-2023-01-23",
+    "sha256": "3ec2dc85ed3b7c5e7b7739bdcb7eb0fada7f5ce1f2420f458638affb1014145d",
+    "size": 3170407
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2023-01-24",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2023-01-24.zip",
+    "key": "ETH-p-2023-01-24",
+    "sha256": "f6094c076996c84a51b8ea554995d67889eeb86c9322d5259bf0c1f77b55e604",
+    "size": 3281223
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2023-11-04",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2023-11-04.zip",
+    "key": "ETH-p-2023-11-04",
+    "sha256": "d3448effffa7f71e5bde5c100343e0084385d8abb28ffd011454ff513b6ede98",
+    "size": 1190844
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2023-11-07",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2023-11-07.zip",
+    "key": "ETH-p-2023-11-07",
+    "sha256": "a0cf8384dc05544e6832978bdaacf17dbcc36ec669f9d14a6e69f104b9ebb6f4",
+    "size": 2787777
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2023-11-18",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2023-11-18.zip",
+    "key": "ETH-p-2023-11-18",
+    "sha256": "640fce2fb63a2e436abd870b41f470b19cc05ca2853a000b2e31c196a7355780",
+    "size": 1816520
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2023-12-16",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2023-12-16.zip",
+    "key": "ETH-p-2023-12-16",
+    "sha256": "96a4ebd8161f7d0f0e7c9763a29cdee5f9cd12c51877f4ff5ab4d41913fd64dd",
+    "size": 1706965
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2024-01-03",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2024-01-03.zip",
+    "key": "ETH-p-2024-01-03",
+    "sha256": "029c7157da663a46ff64c773f442dfbc3591b45262d0da1fe19f832accc829b3",
+    "size": 8439107
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2024-02-15",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2024-02-15.zip",
+    "key": "ETH-p-2024-02-15",
+    "sha256": "cf6a777f187a50e28376bc2cdfea28022ec6e0d33b51c251fd8c64c109067846",
+    "size": 5862768
+  },
+  {
+    "coin": "ETH",
+    "kind": "p",
+    "period": "2024-02-27",
+    "url": "https://data.binance.vision/data/futures/cm/daily/trades/ETHUSD_PERP/ETHUSD_PERP-trades-2024-02-27.zip",
+    "key": "ETH-p-2024-02-27",
+    "sha256": "38914a08fd6c4f673863fe47b70cdd26d7a1aab3ef8a6e7abc96815be0e31c7e",
+    "size": 7073095
+  },
+  {
+    "coin": "ETH",
+    "kind": "s",
+    "period": "2020-12-21",
+    "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2020-12-21.zip",
+    "key": "ETH-s-2020-12-21",
+    "sha256": "9ee4208b094a49126670e655a1ece06096ecc65e6c94be44d58f657e6d9db255",
+    "size": 8709125
+  },
+  {
+    "coin": "ETH",
+    "kind": "s",
+    "period": "2021-01-11",
+    "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2021-01-11.zip",
+    "key": "ETH-s-2021-01-11",
+    "sha256": "9cdf96b88abb6919947f3c576809a5ed920d6393dfce8b85eb0710797cab0fcc",
+    "size": 43782606
+  },
+  {
+    "coin": "ETH",
+    "kind": "s",
+    "period": "2021-02-11",
+    "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2021-02-11.zip",
+    "key": "ETH-s-2021-02-11",
+    "sha256": "2c2ea205f17f00190702d50a125f753f0951e9986b41314d57df0bc8eb3b048e",
+    "size": 15906744
+  },
+  {
+    "coin": "ETH",
+    "kind": "s",
+    "period": "2021-03-06",
+    "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2021-03-06.zip",
+    "key": "ETH-s-2021-03-06",
+    "sha256": "f09f2c8be7ef824fe34ea6736ebdf22481408cfc92be74874e87763b98d2e41a",
+    "size": 19329152
+  },
+  {
+    "coin": "ETH",
+    "kind": "s",
+    "period": "2021-04-20",
+    "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2021-04-20.zip",
+    "key": "ETH-s-2021-04-20",
+    "sha256": "d725f22471b289fed367220480e44bf759168cbeb3325db5cd2e2617399f502b",
+    "size": 24747270
+  },
+  {
+    "coin": "ETH",
+    "kind": "s",
+    "period": "2021-04-25",
+    "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2021-04-25.zip",
+    "key": "ETH-s-2021-04-25",
+    "sha256": "4363628825312cfb6317ba13026c0c578d1c9c8d9b0fc74d9197487d4d0a8335",
+    "size": 21114459
+  },
+  {
+    "coin": "ETH",
+    "kind": "s",
+    "period": "2021-05-19",
+    "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2021-05-19.zip",
+    "key": "ETH-s-2021-05-19",
+    "sha256": "e6b89deb45ba2854573abeed06300b0575dffceeb4f9b8745e1e1178ee142b2f",
+    "size": 92495040
+  },
+  {
+    "coin": "ETH",
+    "kind": "s",
+    "period": "2021-08-23",
+    "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2021-08-23.zip",
+    "key": "ETH-s-2021-08-23",
+    "sha256": "888570d264d2cda75846ef6fe9477785bf449fd2e14291f9b1e0d0c3b0c7cedf",
+    "size": 22002161
+  },
+  {
+    "coin": "ETH",
+    "kind": "s",
+    "period": "2024-01-03",
+    "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2024-01-03.zip",
+    "key": "ETH-s-2024-01-03",
+    "sha256": "19ccbff6fac833f738a9a97bc14ae2cce31cf26ccd33de026fa17b9d2fcfcd94",
+    "size": 19139811
+  },
+  {
+    "coin": "ETH",
+    "kind": "s",
+    "period": "2024-02-15",
+    "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2024-02-15.zip",
+    "key": "ETH-s-2024-02-15",
+    "sha256": "cc755a34548d054af405508866a173deba748c4b4b8232c8e6497dca22995780",
+    "size": 16849770
+  },
+  {
+    "coin": "ETH",
+    "kind": "s",
+    "period": "2024-02-27",
+    "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2024-02-27.zip",
+    "key": "ETH-s-2024-02-27",
+    "sha256": "41b1b671c9c6ae32ace023ee571af54639b7999dc6988efe277b112bc0c85007",
+    "size": 20798429
+  }
+]

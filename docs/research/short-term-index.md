@@ -1,6 +1,6 @@
 # 短线策略分类总览
 
-L-159 至 L-334 · 73 组策略 · 176 个研究编号 · 175 份结果文档 · 135 张交互图。L-178 与 L-179 共用一份报告。
+L-159 至 L-335 · 73 组策略 · 177 个研究编号 · 176 份结果文档 · 136 张交互图。L-178 与 L-179 共用一份报告。
 
 [策略组表](short-term-groups.csv) · [逐项研究明细](short-term-studies.csv) · [研究登记簿](LEDGER.md)
 
@@ -573,9 +573,10 @@ Binance 十日净均，ETH +0.331%、BCH +0.345%、XRP +0.441%。Bybit 复核未
 
 **观察中** · 10 日净均 +0.216%
 
-ETH 十日净均 +0.217%。两币与线性合约持仓日高度重合。每户起始 1 万 USDT，2023 年起按同方向成交量限量、再扣年化 4% 占款，BTC 亏 75.11、ETH 亏 43.17 USDT。2025 年起各只触发一天。
+ETH 十日净均 +0.217%。两币与线性合约持仓日高度重合。BTC、ETH 分钟最大回撤为 0.865%、4.306%。每户起始 1 万 USDT，2023 年起限量并扣年化 4% 占款后分别亏 75.11、43.17 USDT。2025 年起各只触发一天。
 
 - [L-333 币本位永续对冲与资金费](short-term-inverse-carry-2026-12-28/RESULTS.md) · [方案](short-term-inverse-carry-2026-12-28/PLAN.md) · [交互图](short-term-inverse-carry-2026-12-28/viewer.html)
+- [L-335 币本位对冲的分钟净值与回撤](short-term-inverse-nav-2026-12-28/RESULTS.md) · [方案](short-term-inverse-nav-2026-12-28/PLAN.md) · [交互图](short-term-inverse-nav-2026-12-28/viewer.html)
 
 ### BTC 季度合约溢价超 36 基点时买现货、卖期货
 

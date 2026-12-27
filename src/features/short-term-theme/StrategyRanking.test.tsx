@@ -6,7 +6,7 @@ import { catalog, levels, markets, selectStrategies } from './strategyCatalog'
 describe('短线策略回测分类', () => {
   it('每份报告只归入一组，复核不额外占用名额，分组分级完整', () => {
     const sources = catalog.flatMap(group => group.sources).sort((a, b) => a - b)
-    expect(sources).toEqual(Array.from({ length: 176 }, (_, i) => 159 + i))
+    expect(sources).toEqual(Array.from({ length: 177 }, (_, i) => 159 + i))
     expect(new Set(catalog.map(row => row.market))).toEqual(new Set(markets))
     expect(new Set(catalog.map(row => row.level))).toEqual(new Set(levels))
     const sorted = selectStrategies('', '', 'evidence')
@@ -31,7 +31,7 @@ describe('短线策略回测分类', () => {
     expect(selectStrategies('', '做 T', 'evidence').some(item => item.sources.includes(159))).toBe(true)
     expect(selectStrategies('A 股选股', '阴缩阳放', 'evidence').some(item => item.sources.includes(173))).toBe(true)
     expect(selectStrategies('', '', 'recent').slice(0, 10).map(row => row.sources)).toEqual([
-      [334], [333], [332], [173, 239, 241, 232, 238, 263, 331], [265, 281, 315, 330], [329], [328], [327], [267, 271, 268, 287, 290, 326], [325],
+      [333, 335], [334], [332], [173, 239, 241, 232, 238, 263, 331], [265, 281, 315, 330], [329], [328], [327], [267, 271, 268, 287, 290, 326], [325],
     ])
     expect(selectStrategies('A 股选股', '政府补助', '10')[0]).toMatchObject({
       level: '亏损或落后', sources: [323], metric: { days: 10, net: -0.006 },
@@ -87,11 +87,13 @@ describe('短线策略回测分类', () => {
       level: '亏损或落后', sources: [332], metric: { days: 10, net: -1.254 },
     })
     expect(selectStrategies('期货期权', '币本位', '10')[0]).toMatchObject({
-      level: '观察中', sources: [333], metric: { days: 10, net: 0.216 },
+      level: '观察中', sources: [333, 335], metric: { days: 10, net: 0.216 },
     })
     expect(selectStrategies('A 股选股', '承诺不减持', '10')[0]).toMatchObject({
       level: '有收益但未过线', sources: [334], metric: { days: 10, net: 0.202 },
     })
+    expect(selectStrategies('', 'L-335', '10')[0].finding).toContain('4.306%')
+    expect(selectStrategies('', 'L-335', '5')).toHaveLength(0)
     expect(selectStrategies('', 'L-334', '5')).toHaveLength(0)
     expect(selectStrategies('', 'L-333', '5')).toHaveLength(0)
     expect(selectStrategies('', 'L-332', '5')).toHaveLength(0)
