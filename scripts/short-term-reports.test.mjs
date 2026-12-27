@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
@@ -11,6 +12,16 @@ test('两站的短线报告、交互图与仓库附件都有对应目标', () =>
       pages.set(fileName, source)
     },
   })
+  const catalog = JSON.parse(readFileSync('src/features/short-term-theme/reports.json', 'utf8'))
+  const ledger = readFileSync('docs/research/LEDGER.md', 'utf8').split('\n')
+  for (let id = 159; id <= 289; id++) {
+    const { title, dir, chart } = catalog[id]
+    const line = ledger.find(row => row.startsWith(`| L-${id} |`))
+    assert.ok(line?.includes(`[${title}](${dir}/`), `L-${id} 登记簿和目录应一致`)
+    const folder = 'research/short-term/' + dir + '/'
+    assert.ok(pages.has(folder + 'RESULTS.html'), dir)
+    if (chart) assert.ok(pages.has(folder + chart), dir)
+  }
   const latest = pages.get('research/short-term/short-term-review-2026-12-26.html')
   assert.match(latest, /L-263/)
   assert.match(latest, /href="short-term-north-holdings-2026-12-26\/viewer.html"/)

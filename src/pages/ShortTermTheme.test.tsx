@@ -9,7 +9,7 @@ import { asMoodVerdict, asReading, asUiData, SCAN_IDS, SCANS, STRATEGIES } from 
 import ShortTermTheme, { Conclusions, plainConclusion, plainRows, Scan, Today } from './ShortTermTheme'
 import { resetDataJsonCache } from '../utils/dataJson'
 
-describe('短线题材页', () => {
+describe('短线策略页', () => {
   it('顶部大白话跟着结果变：没结果写还在算，有通过的写几种能用，仓库里的结果是一种都没通过', () => {
     expect(plainRows(null, null, undefined).map(r => r.word)).toEqual(['读取中', '还在算', '还在算'])
     const data = asUiData(ui)!, r = asReading(reading)!
@@ -81,7 +81,7 @@ describe('短线题材页', () => {
   })
 })
 
-describe('短线题材页：收起后的结论', () => {
+describe('短线策略页：收起后的结论', () => {
   afterEach(() => { vi.unstubAllGlobals(); resetDataJsonCache() })
   const page = () => render(<MemoryRouter><ShortTermTheme /></MemoryRouter>)
   const plain = (id: string) => document.querySelector(`#${id} .pf-plain`)!.textContent

@@ -1,0 +1,57 @@
+import { fireEvent, render, screen, within } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
+import StrategyRanking from './StrategyRanking'
+import { catalog, levels, markets, selectStrategies } from './strategyCatalog'
+
+describe('短线策略回测分类', () => {
+  it('每份报告只归入一组，复核不额外占用名额，分组分级完整', () => {
+    const sources = catalog.flatMap(group => group.sources).sort((a, b) => a - b)
+    expect(sources).toEqual(Array.from({ length: 131 }, (_, i) => 159 + i))
+    expect(new Set(catalog.map(row => row.market))).toEqual(new Set(markets))
+    expect(new Set(catalog.map(row => row.level))).toEqual(new Set(levels))
+    const sorted = selectStrategies('', '', 'evidence')
+    expect(sorted.slice(0, 3).map(group => group.sources[0])).toEqual([267, 265, 283])
+    expect(sorted.filter(row => row.level === '观察中')).toHaveLength(3)
+    expect(sorted.map(row => levels.indexOf(row.level))).toEqual(sorted.map(row => levels.indexOf(row.level)).sort())
+  })
+
+  it.each(['5', '10'])('%s 日收益只排同一持有期的净均，排除年化、相对差额与金额', days => {
+    const values = selectStrategies('', '', days).map(row => {
+      if (!('days' in row.metric)) throw Error(row.title)
+      expect(row.metric.days).toBe(Number(days))
+      return row.metric.net
+    })
+    expect(values).toEqual([...values].sort((a, b) => b - a))
+    expect(values[0]).toBe(days === '5' ? 1.957 : 3.03)
+    expect(values.at(-1)).toBeLessThan(0)
+  })
+
+  it('复核编号、旧策略和主题词都能定位，最新复核排在最前', () => {
+    expect(selectStrategies('', 'l-284', 'evidence')[0].sources[0]).toBe(283)
+    expect(selectStrategies('', '做 T', 'evidence').some(item => item.sources.includes(159))).toBe(true)
+    expect(selectStrategies('A 股选股', '阴缩阳放', 'evidence').some(item => item.sources.includes(173))).toBe(true)
+    expect(selectStrategies('', '', 'recent')[0].sources[0]).toBe(289)
+  })
+
+  it('展开后按市场、期限和结论交叉筛选，空结果可一键恢复', () => {
+    render(<StrategyRanking />)
+    const count = () => document.querySelectorAll('.sr-entry').length
+    expect(count()).toBe(6)
+    fireEvent.click(screen.getByRole('button', { name: /展开其余/ }))
+    expect(count()).toBe(catalog.length)
+    fireEvent.change(screen.getByLabelText('策略分类'), { target: { value: 'A 股选股' } })
+    fireEvent.change(screen.getByLabelText('排序方式'), { target: { value: '10' } })
+    fireEvent.click(screen.getByRole('button', { name: /亏损或落后/ }))
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: '龙虎榜' } })
+    expect(count()).toBe(1)
+    const group = within(document.querySelector<HTMLElement>('.sr-entry')!)
+    expect(group.getByText('−0.715%')).toBeTruthy()
+    fireEvent.click(group.getByText(/查看回测依据/))
+    expect(group.getByRole('link', { name: /L-289.*龙虎榜/ }).getAttribute('href'))
+      .toBe(import.meta.env.BASE_URL + 'research/short-term/short-term-seats-2026-12-27/RESULTS.html')
+    fireEvent.click(screen.getByRole('button', { name: /观察中/ }))
+    fireEvent.click(screen.getByRole('button', { name: /清除筛选/ }))
+    expect(count()).toBe(6)
+    expect(screen.getByText('春节六日做多中证 500、做空沪深 300')).toBeTruthy()
+  })
+})

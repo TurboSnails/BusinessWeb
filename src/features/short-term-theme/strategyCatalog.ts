@@ -1,0 +1,281 @@
+// 每组第一份报告给出展示指标，其余报告列出相关变体和复核。
+// 只允许同一持有期的扣费后平均收益进入数值排序，绝对盈亏、年化和相对差额分开显示。
+import reports from './reports.json'
+
+export const markets = ['A 股选股', '可转债', '基金与指数', '期货期权', '现金管理', '海外市场'] as const
+export const levels = ['观察中', '有收益但未过线', '亏损或落后'] as const
+type NumericKey<T> = T extends `${infer N extends number}` ? N : never
+export type ReportId = NumericKey<keyof typeof reports>
+type Metric = { days: 5 | 10; net: number } | { label: string; value: string }
+export type StrategyGroup = {
+  title: string
+  market: typeof markets[number]
+  level: typeof levels[number]
+  metric: Metric
+  finding: string
+  sources: [ReportId, ...ReportId[]]
+}
+
+export function report(id: ReportId): { title: string; dir: string; chart?: string } {
+  return reports[`${id}` as const]
+}
+
+export const catalog: StrategyGroup[] = [
+  {
+    title: '春节六日做多中证 500、做空沪深 300', market: '期货期权', level: '观察中',
+    metric: { label: '每次净均 · 各一手', value: '+28,511 元' },
+    finding: '2016–2026 年用三月期指合约，11 次中 9 次盈利。去掉最佳两年仍平均赚 21,216 元。两边同步成交未验证，与春节 ETF 承担相近风险。',
+    sources: [267, 271, 268, 287],
+  },
+  {
+    title: '闲置现金午后做一天期逆回购', market: '现金管理', level: '观察中',
+    metric: { label: '每 10 万元每年多得', value: '约 150 元' },
+    finding: '988 个交易日，沪深 13 点后出借比 15 点后年化多约 15 基点。两三天期也有时点差，但追最高报价换期限的 80 次都少赚。只适用于当天确定不用的钱。',
+    sources: [265, 281],
+  },
+  {
+    title: '正股封板后暂卖低溢价转债', market: '可转债', level: '观察中',
+    metric: { label: '原持仓年均增益', value: '+2.08 个百分点' },
+    finding: '已有持仓次日开盘卖、收盘买回，280 笔达到历史观察线。新规后仅 24 笔。可核对的 71 笔晚卖、早买各一小时，增益从 32,523 元变为 −6,847 元。',
+    sources: [283, 284],
+  },
+  {
+    title: '春节前后从大盘 ETF 换到中盘', market: '基金与指数', level: '有收益但未过线',
+    metric: { label: '六日净差 · 分钟模拟', value: '+0.494 个百分点' },
+    finding: '百万元先卖沪深 300、再买中证 500，12 年中 7 年领先。去掉最佳两年落后 0.327 个百分点，且换仓账户回撤更深。',
+    sources: [203, 163, 187, 194, 202],
+  },
+  {
+    title: '月末五天买当月新转债', market: '可转债', level: '有收益但未过线',
+    metric: { days: 5, net: 1.957 },
+    finding: '72 个月，模拟账户年化 8.61%，最大回撤 9.64%。限制成交量为市场的 0.1% 并去掉最佳三个月后，比独立老券组合少赚 10,237 元。',
+    sources: [207, 208, 252, 256, 262, 273],
+  },
+  {
+    title: '新转债上市第二天收盘买入', market: '可转债', level: '有收益但未过线',
+    metric: { days: 10, net: 0.97 },
+    finding: '首段 544 个可比上市日，新规后至 2023 年 9 月净均 −0.126%。后续净均 +1.526%，174 只中只模拟买到 123 只。',
+    sources: [195, 196, 197, 198, 199, 230, 247],
+  },
+  {
+    title: '公告不提前赎回后买转债', market: '可转债', level: '有收益但未过线',
+    metric: { days: 5, net: 1.289 },
+    finding: '账户年化 7.57%。去掉盈利最高的 20 个入场日，利润从 91.45 万元降至 5 万元。多重检验后未过线。',
+    sources: [209, 220, 253],
+  },
+  {
+    title: '新券、月末与不赎回共用资金', market: '可转债', level: '有收益但未过线',
+    metric: { label: '三组共用账户年化', value: '+17.83%' },
+    finding: '全期最大收盘回撤 7.26%。分批成交复核中，把参与率从 1% 降到 0.1%，年化从 10.49% 降至 7.11%。这是已有规则的组合模拟。',
+    sources: [251, 210, 211, 223, 226, 255],
+  },
+  {
+    title: 'A 股净利改善、财报公布后高开走强', market: 'A 股选股', level: '有收益但未过线',
+    metric: { days: 10, net: 1.81 },
+    finding: '473 个信号日，公告对应交易日的下一次开盘买，晚一天只剩 +0.84%。模拟账户年化 1.92%。控制成交额后，利润门槛组比同日随机少赚 2,775 元。',
+    sources: [162, 183, 191, 192, 242, 243, 244, 245, 275],
+  },
+  {
+    title: '首发原股东解禁后买入', market: 'A 股选股', level: '有收益但未过线',
+    metric: { days: 10, net: 0.90 },
+    finding: '比风格对照多 0.31 个百分点。去掉最好的十天后优势消失，百万账户平均只投入 8.48%。',
+    sources: [171],
+  },
+  {
+    title: '全市场急跌后买创业板 ETF', market: '基金与指数', level: '有收益但未过线',
+    metric: { days: 5, net: 1.51 },
+    finding: '账户年化 16.02%，最大回撤 37.72%。更早的指数样本未能复现，重复触发的窗口也不能当成独立机会。',
+    sources: [175, 176, 177, 178, 179],
+  },
+  {
+    title: '港股利润改善且公告后高开', market: '海外市场', level: '有收益但未过线',
+    metric: { days: 10, net: 3.03 },
+    finding: '112 个可比日相对对照多 1.98 个百分点，去掉最佳十天仅剩 0.011 个百分点。单账户年化 0.86%。',
+    sources: [184],
+  },
+  {
+    title: '美股行业分化时买弱势行业', market: '海外市场', level: '有收益但未过线',
+    metric: { days: 5, net: 0.75 },
+    finding: '市场没涨且分化明显时买入，361 笔。早期美国样本落后等权，A 股样本的主要收益来自整体反弹。',
+    sources: [170, 172],
+  },
+  {
+    title: '转股开始前买折价转债', market: '可转债', level: '有收益但未过线',
+    metric: { days: 5, net: 1.758 },
+    finding: '75 只中有 72 只在 2022 年以前。折价收窄的 55 笔中仍有 23 笔亏损。',
+    sources: [212, 227, 261],
+  },
+  {
+    title: '买入调入中证 500 的股票', market: 'A 股选股', level: '有收益但未过线',
+    metric: { days: 5, net: 1.656 },
+    finding: '相对相似股票毛收益多 0.225 个百分点。换成调样公告后买宽基 ETF，最近六批两组净均都为负。',
+    sources: [221, 222],
+  },
+  {
+    title: '折价买入后申报要约收购', market: 'A 股选股', level: '有收益但未过线',
+    metric: { label: '按实际收购比例净均', value: '+0.996%' },
+    finding: '25 次机会成交 24 笔。假设全部按报价收购会误算为 +9.282%，按实际比例并去最佳三日后为 −0.017%。',
+    sources: [236, 237],
+  },
+  {
+    title: '行业 ETF 轮动与同指数选基', market: '基金与指数', level: '有收益但未过线',
+    metric: { label: '强势低申赎年化', value: '+7.24%' },
+    finding: '同期等权年化 3.39%，但主池最大回撤 41.92%。交易费用翻倍后，两个股票基金池均亏损。',
+    sources: [164, 188],
+  },
+  {
+    title: '港股通暂停期间持有港股', market: '海外市场', level: '有收益但未过线',
+    metric: { label: '暂停期间净均', value: '+0.714%' },
+    finding: '46 段假期。互联互通开通前已有类似现象，重开首日日内净均 −0.606%。',
+    sources: [257, 258, 259, 165],
+  },
+  {
+    title: '月末买美国长期国债 ETF', market: '海外市场', level: '有收益但未过线',
+    metric: { label: '末三日净均', value: '+25.15 基点' },
+    finding: 'TLT 共 291 个月。2019 年起优势减弱，沪市两只国债 ETF 净均均负。',
+    sources: [180, 181, 249, 260],
+  },
+  {
+    title: '台股阴缩阳放后买入', market: '海外市场', level: '有收益但未过线',
+    metric: { days: 5, net: 1.148 },
+    finding: '3,145 对样本，三类机构合计净买占比高 6.24 个百分点。五日净收益仅多 0.32 个百分点，样本只覆盖五个月。',
+    sources: [266],
+  },
+  {
+    title: '调查公告后买相对抗跌股', market: 'A 股选股', level: '有收益但未过线',
+    metric: { days: 10, net: 1.147 },
+    finding: '243 次信号中 45 次符合条件。事后去掉第三方转述和午间、盘后标注的公告，十日净均变为 −1.556%。',
+    sources: [218],
+  },
+  {
+    title: '龙虎榜总榜与机构同时净买后跟单', market: 'A 股选股', level: '亏损或落后',
+    metric: { days: 10, net: -0.715 },
+    finding: '8,153 次信号，按信号日等权，四组跟买都亏损。另看十日阴缩阳放，匹配相近走势后机构净买率低 0.06 个百分点。跟单回测没有用形态筛选。',
+    sources: [289],
+  },
+  {
+    title: '买折价货币 ETF 代替逆回购', market: '现金管理', level: '亏损或落后',
+    metric: { label: '11 万元比纯回购少赚', value: '264.93 元' },
+    finding: '近九年半，周五以 100 元限价买华宝添益最接近纯逆回购，三种做法都落后。回购倒挂后转买国债的账户也落后。',
+    sources: [224, 186, 225],
+  },
+  {
+    title: '阴线缩量、阳线放量后买入', market: 'A 股选股', level: '亏损或落后',
+    metric: { days: 5, net: -0.604 },
+    finding: '十日形态共 557,087 次信号。两日形态净均 −0.692%。北向持股抽样中，十日增持率为 50.05%，对照为 50.95%。不能据此认定建仓。',
+    sources: [173, 239, 241, 232, 238, 263],
+  },
+  {
+    title: '缩量二次探底与放量后回踩', market: 'A 股选股', level: '亏损或落后',
+    metric: { days: 5, net: -0.811 },
+    finding: '二次探底缩量的五日净收益为负。三次探底逐次缩量净均 −0.878%，放量后守住均价且缩量为 −0.589%。',
+    sources: [217, 174, 190],
+  },
+  {
+    title: '冰点龙头、首板、做 T 与缠论', market: 'A 股选股', level: '亏损或落后',
+    metric: { label: '首两批完整通过', value: '0 / 10' },
+    finding: '验证段冰点买上上个龙头 17 笔净均 −0.71%，冰点新题材首板落后对照 1.50 个百分点。情绪分只描述市场热度。',
+    sources: [159, 160, 161],
+  },
+  {
+    title: '跟随大宗交易和北向资金', market: 'A 股选股', level: '亏损或落后',
+    metric: { days: 5, net: -0.188 },
+    finding: '北向大幅减持但强于同行的股票，扣费后仍亏。跟随大宗机构净买十日净均仅 +0.018%，十个账户均亏。',
+    sources: [264, 182, 216],
+  },
+  {
+    title: '跟随公司回购和股东增持', market: 'A 股选股', level: '亏损或落后',
+    metric: { days: 10, net: -0.419 },
+    finding: '首次实际回购公告后买入，十日净收益为负。股东大额增持公告后 550 次机会净均 −0.175%，叠加量价形态后结果依赖少数大涨日。',
+    sources: [185, 215, 234, 240],
+  },
+  {
+    title: '减持结束或卖压缓解后买入', market: 'A 股选股', level: '亏损或落后',
+    metric: { days: 10, net: -0.414 },
+    finding: '提前终止减持共 763 次。员工持股计划卖完后净均 −0.058%，被动减持的三个阶段也都亏损。',
+    sources: [228, 233, 235],
+  },
+  {
+    title: '龙头放量后买落后的同行', market: 'A 股选股', level: '亏损或落后',
+    metric: { label: '四组五日净均', value: '全部为负' },
+    finding: '14,166 个同行信号，五日净均在 −0.323% 至 −0.065% 之间。改用财报高开作触发条件，四个账户也都亏损。',
+    sources: [219, 193],
+  },
+  {
+    title: '正股封板后追买溢价扩大的转债', market: '可转债', level: '亏损或落后',
+    metric: { label: '次日日内净均', value: '−2.798%' },
+    finding: '595 对匹配中，正股多高开 1.44 个百分点，转债日内却少赚 1.43 个百分点。六种追买方式都未过线。',
+    sources: [282],
+  },
+  {
+    title: '抢权配售转债', market: '可转债', level: '亏损或落后',
+    metric: { label: '每笔扣占款后', value: '−476 元' },
+    finding: '760 笔，平均每笔转债赚 1,397 元，正股亏 1,853 元。只看获配收益会漏掉隔夜风险。',
+    sources: [189],
+  },
+  {
+    title: '转债减持、评级与付息事件', market: '可转债', level: '亏损或落后',
+    metric: { days: 5, net: -0.288 },
+    finding: '股东减持转债公告后共 631 次机会。付息登记日和除息后两组也都亏损。',
+    sources: [231, 248, 254, 246],
+  },
+  {
+    title: '早盘急跌后买宽基 ETF', market: '基金与指数', level: '亏损或落后',
+    metric: { label: '早盘急跌净均', value: '−23.52 基点' },
+    finding: '402 次直接买入，加入量价确认后 176 次净均 −39.25 基点。已有底仓做 T 的盈利主要来自延后卖出。',
+    sources: [205, 200, 204, 206, 167],
+  },
+  {
+    title: '基金跨息与除息交易', market: '基金与指数', level: '亏损或落后',
+    metric: { label: '股票 ETF 跨息净均', value: '−0.035%' },
+    finding: '447 次机会。改用开盘价的优势到首小时结束已消失，公募 REITs 的跨息交易也依赖卖出时点。',
+    sources: [213, 214, 276, 277],
+  },
+  {
+    title: '股票急跌后买黄金或国债避险', market: '基金与指数', level: '亏损或落后',
+    metric: { label: '黄金午后一小时净均', value: '−7.03 基点' },
+    finding: '股票早盘下跌至少 0.5% 的 186 天，十年国债净均 −6.01 基点。金价偏离和豆粕月报后的开盘追买也未过线。',
+    sources: [201, 272, 274],
+  },
+  {
+    title: '股指期货贴水、展期与替换 ETF', market: '期货期权', level: '亏损或落后',
+    metric: { label: '固定替换扣费后', value: '4 组均负' },
+    finding: '中证 1000 期指贴水至少 30 基点仅 31 笔，后半段净差只剩 +0.31 基点。交割和移仓相关规则均未过线。',
+    sources: [278, 169, 229, 269, 270],
+  },
+  {
+    title: '期权到期卖看跌与数据公布前买跨式', market: '期货期权', level: '亏损或落后',
+    metric: { label: '中证 1000 五日卖看跌 · 一张累计', value: '−149,095 元' },
+    finding: '看跌期权卖方各组胜率在 61.5% 至 70.2% 之间，仍可能大亏。CPI 和 PMI 前买跨式的六组净均都为负。',
+    sources: [285, 286, 250],
+  },
+  {
+    title: '美国就业、通胀和议息公告后追涨', market: '海外市场', level: '亏损或落后',
+    metric: { label: '就业与 CPI 日内净均', value: '6 组均负' },
+    finding: '279 个就业报告日，标普 500 ETF 平均高开 6.70 基点，开盘后至收盘毛均 −2.94 基点。隔夜涨幅无法在开盘后补买。',
+    sources: [288, 166, 168],
+  },
+  {
+    title: '跨月轮动与行业卖压反弹', market: '海外市场', level: '亏损或落后',
+    metric: { label: '跨月相对同费对照', value: '−0.07 基点' },
+    finding: '美国以外十二地的跨月研究均未过线。美股行业反弹组合去掉相对表现最好的十个月后也落后。',
+    sources: [280, 279],
+  },
+]
+
+export function selectStrategies(market: string, query: string, order: string): StrategyGroup[] {
+  const keyword = query.trim().toLowerCase().replace(/\s+/g, '')
+  const rows = catalog.filter(row => {
+    if (market && row.market !== market) return false
+    if (order === '5' || order === '10') {
+      if (!('days' in row.metric) || row.metric.days !== Number(order)) return false
+    }
+    const terms = [row.title, row.market, row.finding, ...row.sources.map(id => `L-${id} L${id} ${report(id).title}`)]
+    return !keyword || terms.some(s => s.toLowerCase().replace(/\s+/g, '').includes(keyword))
+  })
+  return rows.sort((a, b) => {
+    if (order === 'recent') return Math.max(...b.sources) - Math.max(...a.sources)
+    if (order === 'evidence') return levels.indexOf(a.level) - levels.indexOf(b.level)
+    return 'net' in a.metric && 'net' in b.metric ? b.metric.net - a.metric.net : 0
+  })
+}

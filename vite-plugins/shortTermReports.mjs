@@ -14,7 +14,8 @@ function files() {
   const sources = days.flatMap(day =>
     globSync(`short-term-*-2026-12-${day}/{RESULTS.md,viewer.html,inspect.html,chart.html,matrix.html}`, { cwd: root })
   )
-  return new Map([...reviews, ...sources].map(file => [file.replace(/\.md$/, '.html'), file]))
+  const early = ['short-term-theme', 'mood-composite', 'short-term-scan'].map(dir => dir + '-2026-12-23/RESULTS.md')
+  return new Map([...reviews, ...early, ...sources].map(file => [file.replace(/\.md$/, '.html'), file]))
 }
 
 function render(name, pages) {
@@ -39,7 +40,7 @@ function render(name, pages) {
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:980px;padding:24px 5% 80px;font:16px/1.8 system-ui,sans-serif;color:#223340;overflow-wrap:anywhere}nav{display:flex;gap:8px 20px;flex-wrap:wrap;font-size:15px}a{color:#075d92;text-underline-offset:3px}h1,h2,h3{line-height:1.4}h1{font-size:clamp(24px,4vw,34px)}h2{font-size:22px;border-top:1px solid #dae2e6;padding-top:24px;margin-top:32px}table,pre{display:block;overflow:auto;background:#f6f9fb}table{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}th,td{padding:8px 12px;border:1px solid #dae2e6;min-width:7em;vertical-align:top}th{background:#e9f1f5}pre{padding:12px}img{max-width:100%}ul,ol{padding-left:1.5em}
 </style>
-<nav><a href="${posix.relative(dir,'../../invest/short-term-theme')}/">短线情绪分与打法</a>
+<nav><a href="${posix.relative(dir,'../../invest/short-term-theme')}/">短线策略回测与情绪分</a>
 ${reviews.map((review, i) => `<a href="${link(posix.relative(dir, review))}">12 月 ${days[i]} 日汇总</a>`).join('\n')}</nav>
 <main>${body}</main></html>`
 }

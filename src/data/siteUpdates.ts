@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'short-term-ranking-2026-12-27',
+    date: '2026-12-27',
+    title: '短线策略按回测结果分成 40 组',
+    description: '可以按市场筛选，也能按五日或十日平均净收益排序。每组都能查看原始报告和复核结果。春节期指、逆回购时点和已有转债暂卖三组达到观察线，仍需验证。',
+    href: '/invest/short-term-theme#st-ranking',
+  },
+  {
     id: 'sp500-fallback-2026-12-26',
     date: '2026-12-26',
     title: '标普基金一直不便宜怎么办：加了一条后备办法，明年 4 月起才用',

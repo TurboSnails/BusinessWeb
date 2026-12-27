@@ -1,4 +1,4 @@
-// 短线题材（/invest/short-term-theme）：短线情绪分 + 七条短线与中线打法的回测结论 + 今天的读数。
+// 短线策略分类、回测依据、早期两批打法与每日情绪读数。
 // 结论读 docs/research/short-term-theme-2026-12-23/ui.json（回测跑完后才有）；读数读 public/data/short-term-theme.json。
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
@@ -9,6 +9,7 @@ import PlainCard, { type PlainRow } from '../components/PlainCard'
 import PlainFold, { openAround } from '../components/PlainFold'
 import More from '../features/short-term-theme/More'
 import { iceState, SCANS, STRATEGIES, type Reading, type StrategyResult, type StrategyText, type UiData } from '../features/short-term-theme/model'
+import StrategyRanking from '../features/short-term-theme/StrategyRanking'
 import MoodScore from '../features/short-term-theme/MoodScore'
 import { MOOD_UI, SCAN_UI, UI, useReading } from '../features/short-term-theme/useReading'
 import '../styles/short-term-theme.css'
@@ -200,8 +201,7 @@ export default function ShortTermTheme(): JSX.Element {
   return (
     <Page className="st-page">
       <header className="st-head">
-        <h1>短线情绪分与打法</h1>
-        <p>这里用过去的股价检验短线做法。</p>
+        <h1>短线策略</h1>
         <nav className="st-research" aria-label="短线研究报告">
           <a href={`${import.meta.env.BASE_URL}research/short-term/short-term-review-2026-12-27.html`}>12 月 27 日研究汇总</a>
           <a href={`${import.meta.env.BASE_URL}research/short-term/short-term-review-2026-12-26.html`}>12 月 26 日研究汇总</a>
@@ -210,12 +210,13 @@ export default function ShortTermTheme(): JSX.Element {
           <a href={`${import.meta.env.BASE_URL}research/short-term/short-term-north-holdings-2026-12-26/viewer.html`}>阴缩阳放与北向持股对照图</a>
         </nav>
       </header>
+      <InvestmentOutline label="短线策略目录" items={[{ id: 'st-ranking', label: '回测排名' }, { id: 'st-mood', label: '情绪分' }, { id: 'st-results', label: '第一批' }, { id: 'st-scan', label: '第二批' }, { id: 'st-today', label: '今天的读数' }, { id: 'st-method', label: '说明' }]} />
+      <StrategyRanking />
       <PlainCard testId="st-plain" tone={card.tone === 'missing' ? 'mid' : card.tone}
-        title={card.title}
+        title={`早期两批 · ${card.title}`}
         action={card.action}
         rows={plainRows(UI, SCAN_UI, r?.composite, !!error)}
         note="热不热只说今天，不能拿来猜明天。" />
-      <InvestmentOutline label="短线题材目录" items={[{ id: 'st-mood', label: '情绪分' }, { id: 'st-results', label: '打法结论' }, { id: 'st-scan', label: '第二批' }, { id: 'st-today', label: '今天的读数' }, { id: 'st-method', label: '说明' }]} />
       <div className="st-folds">
       <PlainFold id="st-mood" className="st-section" title="今天短线有多热" plain={moodPlain} defaultOpen={!!error}>
         {error ? <LoadError detail={error} onRetry={retry} /> : result ? <MoodScore r={result.data} verdict={MOOD_UI} /> : <p className="st-pending hold-screen" role="status">读取中…</p>}
@@ -230,7 +231,7 @@ export default function ShortTermTheme(): JSX.Element {
         {error ? <LoadError detail={error} onRetry={retry} /> : result ? <Today r={result.data} /> : <p className="st-pending" role="status">读取中…</p>}
       </PlainFold>
 
-      <PlainFold id="st-method" className="st-section" title="说明" plain="先定规则再看收益；当天追涨停这类没法测。">
+      <PlainFold id="st-method" className="st-section" title="早期打法的回测说明" plain="先确定规则再看收益。日线无法验证当天追涨停的成交。">
         <h3>规则是怎么定的</h3>
         <ul className="st-list">
           <li>先把每条打法写成电脑能照做的规则，定稿之后才看买了会赚多少。定稿前只数过信号出现了几次，避免看着收益改规则。</li>

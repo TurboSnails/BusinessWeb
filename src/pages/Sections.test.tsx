@@ -114,7 +114,7 @@ describe('十个工作区', () => {
   it('导航列出十个工作区，当前项标 aria-current，主入口下方是它的页签', () => {
     const { container } = open('/invest?section=company')
     const nav = within(screen.getByRole('navigation', { name: '投资分类' }))
-    expect(nav.getAllByRole('link').map(a => a.getAttribute('aria-label'))).toEqual(['持仓与风控', '公司研究', '产业链', '热门题材', '短线题材', '市场观察', '新闻与事件', '指数与基金', '策略验证', '方法与档案'])
+    expect(nav.getAllByRole('link').map(a => a.getAttribute('aria-label'))).toEqual(['持仓与风控', '公司研究', '产业链', '热门题材', '短线策略', '市场观察', '新闻与事件', '指数与基金', '策略验证', '方法与档案'])
     expect(nav.getByRole('link', { name: '公司研究' }).getAttribute('aria-current')).toBe('page')
     const candidates = container.querySelector('#invest-candidates')!
     const subs = within(candidates.querySelector('.inv-subs')!).getAllByRole('link').map(a => a.getAttribute('href'))
@@ -125,7 +125,7 @@ describe('十个工作区', () => {
   it.each([
     ['industry', '产业链', '/industry-landscape'],
     ['midterm', '热门题材', '/invest/mid-term/ai'],
-    ['shortterm', '短线题材', '/invest/short-term-theme'],
+    ['shortterm', '短线策略', '/invest/short-term-theme'],
   ])('%s 是独立一级入口，旧公司研究锚点也选中新分类', (id, title, path) => {
     const { container } = open('/invest?section=company')
     const nav = within(screen.getByRole('navigation', { name: '投资分类' }))

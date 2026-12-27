@@ -1,4 +1,5 @@
-// 投资首页「短线题材」分类的首屏：今天的状态 + 七条打法的结论，点进去看明细。
+// 投资分类和独立页面共用同一份策略排名。
+import StrategyRanking from './StrategyRanking'
 import { Link } from 'react-router-dom'
 import { iceState, SCANS, STRATEGIES } from './model'
 import { SCAN_UI, UI, useReading } from './useReading'
@@ -12,6 +13,7 @@ export default function ShortTermDesk(): JSX.Element {
   const leader = r?.leaders.find(l => l.rank === 2)
   return (
     <div className="st-desk">
+      <StrategyRanking />
       {r ? <>
         <div className="st-stats">
           <div><span>短线情绪分（0–100）</span><strong>{r.composite ? `${r.composite.score.toFixed(0)} · ${r.composite.stage}` : '—'}</strong><small>{r.composite ? `${r.composite.asOf} 收盘，越高越热` : '天数还不够'}</small></div>
@@ -22,7 +24,7 @@ export default function ShortTermDesk(): JSX.Element {
         <p className="st-note"><Link to={PAGE + '#st-today'}>看今天的完整读数</Link>，<Link to={PAGE + '#st-mood'}>看情绪分怎么来的</Link>。这个分只描述今天有多热，不预测明天。</p>
       </> : error ? <p className="st-pending" role="alert">今天的读数没载入（{error}）。<button type="button" className="rf-btn" onClick={retry}>重试</button></p>
         : <p className="st-pending" role="status">读取今天的读数…</p>}
-      <h3 className="rf-h2">七条打法，回测结论</h3>
+      <h3 className="rf-h2">早期七条打法</h3>
       {UI?.summary && <p className="st-lead">{UI.summary}</p>}
       <ul className="st-verdicts">
         {STRATEGIES.map(s => <li key={s.id}>

@@ -1,4 +1,4 @@
-/* 短线题材（/invest/short-term-theme）。颜色取站点变量；A 股红涨绿跌。 */
+/* 短线策略（/invest/short-term-theme）。颜色取站点变量；A 股红涨绿跌。 */
 .st-page { display: flex; flex-direction: column; gap: 24px; }
 .st-research { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 0.94rem; }
 .st-research a { text-decoration: underline; text-underline-offset: 3px; }
