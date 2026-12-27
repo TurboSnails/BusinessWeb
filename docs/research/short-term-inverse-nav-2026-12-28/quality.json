@@ -1,0 +1,332 @@
+{
+  "markets": {
+    "BTC": {
+      "minutes": 605490,
+      "spot": {
+        "missing": 686,
+        "gaps": [
+          {
+            "start": "2020-12-21 14:09:00",
+            "end": "2020-12-21 17:59:00",
+            "n": 231
+          },
+          {
+            "start": "2021-02-11 03:40:00",
+            "end": "2021-02-11 04:59:00",
+            "n": 80
+          },
+          {
+            "start": "2021-03-06 02:00:00",
+            "end": "2021-03-06 03:29:00",
+            "n": 90
+          },
+          {
+            "start": "2021-04-25 04:00:00",
+            "end": "2021-04-25 08:44:00",
+            "n": 285
+          }
+        ],
+        "zero": 137,
+        "compared": 3108,
+        "absMax": [
+          2.2737367544323206e-13,
+          1.4901161193847656e-08,
+          2.2737367544323206e-13,
+          7.450580596923828e-09
+        ],
+        "mismatch": 0
+      },
+      "perp": {
+        "missing": 0,
+        "gaps": [],
+        "zero": 1664,
+        "compared": 3108,
+        "absMax": [
+          0.0,
+          2.0000015865662135e-08,
+          0.0,
+          2.0000015865662135e-08
+        ],
+        "mismatch": 0
+      },
+      "mark": {
+        "missing": 30,
+        "gaps": [
+          {
+            "start": "2024-06-07 09:19:00",
+            "end": "2024-06-07 09:48:00",
+            "n": 30
+          }
+        ]
+      }
+    },
+    "ETH": {
+      "minutes": 648785,
+      "spot": {
+        "missing": 837,
+        "gaps": [
+          {
+            "start": "2020-12-21 14:08:00",
+            "end": "2020-12-21 17:59:00",
+            "n": 232
+          },
+          {
+            "start": "2021-02-11 03:40:00",
+            "end": "2021-02-11 04:59:00",
+            "n": 80
+          },
+          {
+            "start": "2021-03-06 02:00:00",
+            "end": "2021-03-06 03:29:00",
+            "n": 90
+          },
+          {
+            "start": "2021-04-20 02:00:00",
+            "end": "2021-04-20 04:29:00",
+            "n": 150
+          },
+          {
+            "start": "2021-04-25 04:00:00",
+            "end": "2021-04-25 08:44:00",
+            "n": 285
+          }
+        ],
+        "zero": 136,
+        "compared": 3330,
+        "absMax": [
+          3.637978807091713e-12,
+          1.4901161193847656e-08,
+          3.637978807091713e-12,
+          1.862645149230957e-09
+        ],
+        "mismatch": 0
+      },
+      "perp": {
+        "missing": 0,
+        "gaps": [],
+        "zero": 1300,
+        "compared": 3330,
+        "absMax": [
+          0.0,
+          2.000888343900442e-08,
+          0.0,
+          2.0001607481390238e-08
+        ],
+        "mismatch": 0
+      },
+      "mark": {
+        "missing": 30,
+        "gaps": [
+          {
+            "start": "2024-06-07 09:19:00",
+            "end": "2024-06-07 09:48:00",
+            "n": 30
+          }
+        ]
+      }
+    }
+  },
+  "fixes": [
+    {
+      "coin": "BTC",
+      "kind": "spot",
+      "period": "2020-12-21",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2020-12-21.zip",
+      "key": "BTC-spot-2020-12-21",
+      "sha256": "59543b0862faf5953ce8c4e4efe3892d681711de345ced3ec5cf4dd9185a7154",
+      "size": 63352,
+      "incomplete": [
+        [
+          1608558420000,
+          1608558440521
+        ]
+      ],
+      "recovered": 0
+    },
+    {
+      "coin": "BTC",
+      "kind": "spot",
+      "period": "2021-02-11",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2021-02-11.zip",
+      "key": "BTC-spot-2021-02-11",
+      "sha256": "f2c2fb98b3ac6a4839163f9e10d83a9d7a987ecd3a7d31ca1784ff52ead5aeae",
+      "size": 70429,
+      "incomplete": [
+        [
+          1613014800000,
+          1613014854773
+        ]
+      ],
+      "recovered": 0
+    },
+    {
+      "coin": "BTC",
+      "kind": "spot",
+      "period": "2021-03-06",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2021-03-06.zip",
+      "key": "BTC-spot-2021-03-06",
+      "sha256": "d182cd1db767dc90ceefd8060b53a871a9009bbbbc80a7546851ea190659ea5e",
+      "size": 72031,
+      "incomplete": [],
+      "recovered": 0
+    },
+    {
+      "coin": "BTC",
+      "kind": "spot",
+      "period": "2021-04-25",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2021-04-25.zip",
+      "key": "BTC-spot-2021-04-25",
+      "sha256": "064e666cfb7fe26fcf97da0942bf5383669f8f7dcd059b343db6970af8defcb9",
+      "size": 61916,
+      "incomplete": [
+        [
+          1619323200000,
+          1619323258146
+        ]
+      ],
+      "recovered": 0
+    },
+    {
+      "coin": "BTC",
+      "kind": "mark",
+      "period": "2024-06-07",
+      "url": "https://data.binance.vision/data/futures/cm/daily/markPriceKlines/BTCUSD_PERP/1m/BTCUSD_PERP-1m-2024-06-07.zip",
+      "key": "BTC-mark-2024-06-07",
+      "sha256": "885e252403321092dad810f72e2e2118aa0abcb874ebfb9c105a9b3e5ba5f815",
+      "size": 36386,
+      "incomplete": [],
+      "recovered": 0
+    },
+    {
+      "coin": "ETH",
+      "kind": "spot",
+      "period": "2020-12-21",
+      "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2020-12-21.zip",
+      "key": "ETH-spot-2020-12-21",
+      "sha256": "fba682f359515d0663a3d3d684ab290d971d181a7449c268c10c60a7d10c4bc2",
+      "size": 57461,
+      "incomplete": [
+        [
+          1608558420000,
+          1608558440528
+        ]
+      ],
+      "recovered": 0
+    },
+    {
+      "coin": "ETH",
+      "kind": "spot",
+      "period": "2021-02-11",
+      "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2021-02-11.zip",
+      "key": "ETH-spot-2021-02-11",
+      "sha256": "bf1f68bbbf00c6721ffe8584061aac5070fd95b9361246b2c6904d0d69ed44f6",
+      "size": 65036,
+      "incomplete": [
+        [
+          1613014800000,
+          1613014855829
+        ]
+      ],
+      "recovered": 0
+    },
+    {
+      "coin": "ETH",
+      "kind": "spot",
+      "period": "2021-03-06",
+      "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2021-03-06.zip",
+      "key": "ETH-spot-2021-03-06",
+      "sha256": "239d7a61dedf6913d3f7738c428fe957ca27d5f781a6f2c82a45520642f0bf46",
+      "size": 67994,
+      "incomplete": [],
+      "recovered": 0
+    },
+    {
+      "coin": "ETH",
+      "kind": "spot",
+      "period": "2021-04-20",
+      "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2021-04-20.zip",
+      "key": "ETH-spot-2021-04-20",
+      "sha256": "b80da903310e205d11b4ef8e7baaff1b5516493fea729c4f5b45036c899214c9",
+      "size": 66271,
+      "incomplete": [],
+      "recovered": 0
+    },
+    {
+      "coin": "ETH",
+      "kind": "spot",
+      "period": "2021-04-25",
+      "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2021-04-25.zip",
+      "key": "ETH-spot-2021-04-25",
+      "sha256": "35c85c1f3ee7695a551b94b1f87483b0864770f9d921ad55968411fda3915918",
+      "size": 59316,
+      "incomplete": [
+        [
+          1619323200000,
+          1619323259271
+        ]
+      ],
+      "recovered": 0
+    },
+    {
+      "coin": "ETH",
+      "kind": "mark",
+      "period": "2024-06-07",
+      "url": "https://data.binance.vision/data/futures/cm/daily/markPriceKlines/ETHUSD_PERP/1m/ETHUSD_PERP-1m-2024-06-07.zip",
+      "key": "ETH-mark-2024-06-07",
+      "sha256": "496ad97ea2bb25fc594499b99a15b1990db90dca3fc00bfbae370a8f512d52f5",
+      "size": 32988,
+      "incomplete": [],
+      "recovered": 0
+    }
+  ],
+  "partial": {
+    "BTC-spot-2020-12": [
+      [
+        1608559740000,
+        1608558440521
+      ]
+    ],
+    "BTC-spot-2021-02": [
+      [
+        1613014800000,
+        1613014854773
+      ]
+    ],
+    "BTC-spot-2021-04": [
+      [
+        1619323200000,
+        1619323258146
+      ]
+    ],
+    "ETH-spot-2020-12": [
+      [
+        1608559680000,
+        1608558440528
+      ]
+    ],
+    "ETH-spot-2021-02": [
+      [
+        1613014800000,
+        1613014855829
+      ]
+    ],
+    "ETH-spot-2021-04": [
+      [
+        1619323200000,
+        1619323259271
+      ]
+    ],
+    "ETH-spot-2021-08": [
+      [
+        1628819940000,
+        1628819999000
+      ]
+    ],
+    "ETH-spot-2021-12": [
+      [
+        1640321940000,
+        1640321996158
+      ]
+    ]
+  }
+}
