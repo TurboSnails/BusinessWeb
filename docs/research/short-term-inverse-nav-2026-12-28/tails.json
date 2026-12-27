@@ -1,0 +1,482 @@
+{
+  "BTC": {
+    "2021-01-04 10:16": {
+      "perp": {
+        "stalenessMs": 53,
+        "id": 18270564,
+        "price": 27760.9,
+        "trades": {
+          "1": 60,
+          "5": 383,
+          "60": 8908
+        },
+        "close": 27760.9,
+        "zero": false,
+        "aligned": true
+      },
+      "spot": {
+        "stalenessMs": 1,
+        "id": 543837124,
+        "price": 28235.47,
+        "trades": {
+          "1": 162,
+          "5": 861,
+          "60": 15943
+        },
+        "close": 28235.47,
+        "zero": false,
+        "aligned": true
+      }
+    },
+    "2021-01-04 10:17": {
+      "perp": {
+        "stalenessMs": 12,
+        "id": 18275627,
+        "price": 28245.2,
+        "trades": {
+          "1": 112,
+          "5": 473,
+          "60": 5063
+        },
+        "close": 28245.2,
+        "zero": false,
+        "aligned": true
+      },
+      "spot": {
+        "stalenessMs": 31,
+        "id": 543847121,
+        "price": 28658.63,
+        "trades": {
+          "1": 155,
+          "5": 933,
+          "60": 9997
+        },
+        "close": 28658.63,
+        "zero": false,
+        "aligned": true
+      }
+    },
+    "2021-01-05 23:15": {
+      "perp": {
+        "stalenessMs": 92,
+        "id": 19715321,
+        "price": 34155.6,
+        "trades": {
+          "1": 74,
+          "5": 367,
+          "60": 512
+        },
+        "close": 34155.6,
+        "zero": false,
+        "aligned": true
+      },
+      "spot": {
+        "stalenessMs": 74,
+        "id": 547814886,
+        "price": 33994.31,
+        "trades": {
+          "1": 83,
+          "5": 333,
+          "60": 1252
+        },
+        "close": 33994.31,
+        "zero": false,
+        "aligned": true
+      }
+    },
+    "2021-01-06 04:24": {
+      "perp": {
+        "stalenessMs": 15,
+        "id": 19891492,
+        "price": 35487.2,
+        "trades": {
+          "1": 115,
+          "5": 622,
+          "60": 8553
+        },
+        "close": 35487.2,
+        "zero": false,
+        "aligned": true
+      },
+      "spot": {
+        "stalenessMs": 1,
+        "id": 548269034,
+        "price": 35150.0,
+        "trades": {
+          "1": 231,
+          "5": 1607,
+          "60": 17138
+        },
+        "close": 35150.0,
+        "zero": false,
+        "aligned": true
+      }
+    },
+    "2021-01-11 08:08": {
+      "perp": {
+        "stalenessMs": 417,
+        "id": 25547052,
+        "price": 35343.0,
+        "trades": {
+          "1": 35,
+          "5": 139,
+          "60": 2391
+        },
+        "close": 35343.0,
+        "zero": false,
+        "aligned": true
+      },
+      "spot": {
+        "stalenessMs": 38,
+        "id": 562381378,
+        "price": 35425.73,
+        "trades": {
+          "1": 72,
+          "5": 382,
+          "60": 6338
+        },
+        "close": 34350.37,
+        "zero": true,
+        "aligned": false
+      }
+    },
+    "2023-12-11 02:12": {
+      "perp": {
+        "stalenessMs": 11,
+        "id": 695420124,
+        "price": 40918.4,
+        "trades": {
+          "1": 755,
+          "5": 3634,
+          "60": 18971
+        },
+        "close": 40918.4,
+        "zero": false,
+        "aligned": true
+      },
+      "spot": {
+        "stalenessMs": 1,
+        "id": 3315163514,
+        "price": 41290.0,
+        "trades": {
+          "1": 734,
+          "5": 6422,
+          "60": 38041
+        },
+        "close": 41290.0,
+        "zero": false,
+        "aligned": true
+      }
+    },
+    "2023-12-28 04:33": {
+      "perp": {
+        "stalenessMs": 6,
+        "id": 703278594,
+        "price": 43650.0,
+        "trades": {
+          "1": 26,
+          "5": 48,
+          "60": 469
+        },
+        "close": 43650.0,
+        "zero": false,
+        "aligned": true
+      },
+      "spot": {
+        "stalenessMs": 1,
+        "id": 3340118298,
+        "price": 43547.55,
+        "trades": {
+          "1": 44,
+          "5": 72,
+          "60": 637
+        },
+        "close": 43547.55,
+        "zero": false,
+        "aligned": true
+      }
+    },
+    "2024-01-03 12:03": {
+      "perp": {
+        "stalenessMs": 61,
+        "id": 705973084,
+        "price": 43032.8,
+        "trades": {
+          "1": 83,
+          "5": 1131,
+          "60": 8836
+        },
+        "close": 43032.8,
+        "zero": false,
+        "aligned": true
+      },
+      "spot": {
+        "stalenessMs": 1,
+        "id": 3349051181,
+        "price": 43000.0,
+        "trades": {
+          "1": 181,
+          "5": 1099,
+          "60": 10117
+        },
+        "close": 43000.0,
+        "zero": false,
+        "aligned": true
+      }
+    },
+    "2024-01-03 12:09": {
+      "perp": {
+        "stalenessMs": 3,
+        "id": 706047412,
+        "price": 40510.5,
+        "trades": {
+          "1": 1595,
+          "5": 3121,
+          "60": 29945
+        },
+        "close": 40510.5,
+        "zero": false,
+        "aligned": true
+      },
+      "spot": {
+        "stalenessMs": 1,
+        "id": 3349165216,
+        "price": 40887.99,
+        "trades": {
+          "1": 595,
+          "5": 2914,
+          "60": 45013
+        },
+        "close": 40887.99,
+        "zero": false,
+        "aligned": true
+      }
+    }
+  },
+  "ETH": {
+    "2021-05-19 13:10": {
+      "perp": {
+        "stalenessMs": 30,
+        "id": 110073397,
+        "price": 1730.65,
+        "trades": {
+          "1": 37,
+          "5": 350,
+          "60": 5950
+        },
+        "close": 1730.65,
+        "zero": false,
+        "aligned": true
+      },
+      "spot": {
+        "stalenessMs": 35,
+        "id": 430121277,
+        "price": 1981.07,
+        "trades": {
+          "1": 167,
+          "5": 1195,
+          "60": 13397
+        },
+        "close": 1981.07,
+        "zero": false,
+        "aligned": true
+      }
+    },
+    "2021-05-19 13:11": {
+      "perp": {
+        "stalenessMs": 14,
+        "id": 110079322,
+        "price": 1920.1,
+        "trades": {
+          "1": 156,
+          "5": 419,
+          "60": 5925
+        },
+        "close": 1920.1,
+        "zero": false,
+        "aligned": true
+      },
+      "spot": {
+        "stalenessMs": 49,
+        "id": 430132751,
+        "price": 2149.98,
+        "trades": {
+          "1": 200,
+          "5": 762,
+          "60": 11474
+        },
+        "close": 2149.98,
+        "zero": false,
+        "aligned": true
+      }
+    },
+    "2021-05-19 13:46": {
+      "perp": {
+        "stalenessMs": 8,
+        "id": 110205943,
+        "price": 2316.79,
+        "trades": {
+          "1": 79,
+          "5": 447,
+          "60": 3919
+        },
+        "close": 2316.79,
+        "zero": false,
+        "aligned": true
+      },
+      "spot": {
+        "stalenessMs": 3,
+        "id": 430452756,
+        "price": 2365.12,
+        "trades": {
+          "1": 110,
+          "5": 799,
+          "60": 10354
+        },
+        "close": 2365.12,
+        "zero": false,
+        "aligned": true
+      }
+    },
+    "2021-08-23 03:45": {
+      "perp": {
+        "stalenessMs": 171,
+        "id": 185096898,
+        "price": 3358.46,
+        "trades": {
+          "1": 13,
+          "5": 154,
+          "60": 2002
+        },
+        "close": 3358.46,
+        "zero": false,
+        "aligned": true
+      },
+      "spot": {
+        "stalenessMs": 3,
+        "id": 573167636,
+        "price": 3349.09,
+        "trades": {
+          "1": 28,
+          "5": 172,
+          "60": 4360
+        },
+        "close": 3349.09,
+        "zero": false,
+        "aligned": true
+      }
+    },
+    "2024-01-03 12:02": {
+      "perp": {
+        "stalenessMs": 29,
+        "id": 688345285,
+        "price": 2262.37,
+        "trades": {
+          "1": 85,
+          "5": 362,
+          "60": 8922
+        },
+        "close": 2262.37,
+        "zero": false,
+        "aligned": true
+      },
+      "spot": {
+        "stalenessMs": 1,
+        "id": 1268407744,
+        "price": 2262.99,
+        "trades": {
+          "1": 184,
+          "5": 831,
+          "60": 9081
+        },
+        "close": 2262.99,
+        "zero": false,
+        "aligned": true
+      }
+    },
+    "2024-01-03 12:09": {
+      "perp": {
+        "stalenessMs": 1,
+        "id": 688418603,
+        "price": 2087.39,
+        "trades": {
+          "1": 498,
+          "5": 1918,
+          "60": 26166
+        },
+        "close": 2087.39,
+        "zero": false,
+        "aligned": true
+      },
+      "spot": {
+        "stalenessMs": 1,
+        "id": 1268478498,
+        "price": 2137.25,
+        "trades": {
+          "1": 140,
+          "5": 1045,
+          "60": 21040
+        },
+        "close": 2137.25,
+        "zero": false,
+        "aligned": true
+      }
+    },
+    "2024-02-15 15:41": {
+      "perp": {
+        "stalenessMs": 517,
+        "id": 704066899,
+        "price": 2831.08,
+        "trades": {
+          "1": 13,
+          "5": 98,
+          "60": 1303
+        },
+        "close": 2831.08,
+        "zero": false,
+        "aligned": true
+      },
+      "spot": {
+        "stalenessMs": 1,
+        "id": 1306888748,
+        "price": 2824.68,
+        "trades": {
+          "1": 58,
+          "5": 222,
+          "60": 2069
+        },
+        "close": 2824.68,
+        "zero": false,
+        "aligned": true
+      }
+    },
+    "2024-02-27 02:08": {
+      "perp": {
+        "stalenessMs": 29,
+        "id": 711185408,
+        "price": 3270.94,
+        "trades": {
+          "1": 36,
+          "5": 150,
+          "60": 8053
+        },
+        "close": 3270.94,
+        "zero": false,
+        "aligned": true
+      },
+      "spot": {
+        "stalenessMs": 1,
+        "id": 1320627352,
+        "price": 3254.84,
+        "trades": {
+          "1": 172,
+          "5": 796,
+          "60": 13954
+        },
+        "close": 3254.84,
+        "zero": false,
+        "aligned": true
+      }
+    }
+  }
+}
