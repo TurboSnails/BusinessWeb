@@ -42,8 +42,8 @@ export const catalog: StrategyGroup[] = [
   {
     title: 'BTC 高资金费时买现货、卖等量永续合约', market: '期货期权', level: '观察中',
     metric: { days: 10, net: 0.265 },
-    finding: '表列 Binance 十个自然日净均，ETH 同规则 +0.331%。Bybit 复核未过线，两币双倍成本账户均亏，2025 年起各只触发一次。两所 2023 年起按年化 4% 计持仓资金成本后均亏损，未核实双腿同步成交。',
-    sources: [300, 301],
+    finding: 'Binance 十日净均，ETH +0.331%、BCH +0.345%、XRP +0.441%。Bybit 复核未过线。2023 年起四币双倍成本均亏，BCH 和 XRP 限量扣占款后去最佳一笔也均亏。未验证同步成交。',
+    sources: [300, 301, 319],
   },
   {
     title: 'BTC 季度合约溢价超 36 基点时买现货、卖期货', market: '期货期权', level: '有收益但未过线',

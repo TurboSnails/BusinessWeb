@@ -1,6 +1,6 @@
 # 短线策略分类总览
 
-L-159 至 L-318 · 62 组策略 · 160 个研究编号 · 159 份结果文档 · 119 张交互图。L-178 与 L-179 共用一份报告。
+L-159 至 L-319 · 62 组策略 · 161 个研究编号 · 160 份结果文档 · 120 张交互图。L-178 与 L-179 共用一份报告。
 
 [策略组表](short-term-groups.csv) · [逐项研究明细](short-term-studies.csv) · [研究登记簿](LEDGER.md)
 
@@ -503,10 +503,11 @@ L-159 至 L-318 · 62 组策略 · 160 个研究编号 · 159 份结果文档 ·
 
 **观察中** · 10 日净均 +0.265%
 
-表列 Binance 十个自然日净均，ETH 同规则 +0.331%。Bybit 复核未过线，两币双倍成本账户均亏，2025 年起各只触发一次。两所 2023 年起按年化 4% 计持仓资金成本后均亏损，未核实双腿同步成交。
+Binance 十日净均，ETH +0.331%、BCH +0.345%、XRP +0.441%。Bybit 复核未过线。2023 年起四币双倍成本均亏，BCH 和 XRP 限量扣占款后去最佳一笔也均亏。未验证同步成交。
 
 - [L-300 资金费高时买现货、卖永续，能覆盖双边成本吗？](short-term-funding-2026-12-27/RESULTS.md) · [方案](short-term-funding-2026-12-27/PLAN.md) · [交互图](short-term-funding-2026-12-27/viewer.html)
 - [L-301 高资金费配对换到 Bybit，十日收益能复现吗？](short-term-bybit-2026-12-27/RESULTS.md) · [方案](short-term-bybit-2026-12-27/PLAN.md) · [交互图](short-term-bybit-2026-12-27/viewer.html)
+- [L-319 高资金费配对扩展至 BCH 与 XRP](short-term-funding-risk-2026-12-27/RESULTS.md) · [方案](short-term-funding-risk-2026-12-27/PLAN.md) · [交互图](short-term-funding-risk-2026-12-27/viewer.html)
 
 ### BTC 季度合约溢价超 36 基点时买现货、卖期货
 
