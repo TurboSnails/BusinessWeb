@@ -1,0 +1,5186 @@
+[
+  {
+    "coin": "BTC",
+    "month": "2020-03",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2020-03.zip",
+    "sha": "18e19c32d81eba36afc03029bd124b2468a4ae07d68a780a81fd3453a5784265",
+    "rows": 8903
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-03",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2020-03.zip",
+    "sha": "99dc47a65cd2eb29e7006ef9004a6359a3f8791299c2ba23318b78e76c286c5a",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-03",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2020-03.zip",
+    "sha": "cbaf3993eb744aed603e271a0e184c946fd8d09e62b8af53e55d03211f3d9e94",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-03",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2020-03.zip",
+    "sha": "eee845fde6336e29d25889563cba3d2cff2d4d640e51fb1f82ae9b28cedaee77",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-04",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2020-04.zip",
+    "sha": "0284b9c8e7fc2545249637bc76a5f0eecc267f2cb7374f8b0f0648d8feaf7587",
+    "rows": 8610
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-04",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2020-04.zip",
+    "sha": "382fd1a511f54b86d4638ba2541ceff76f9e96d7e6f25b1b8badbd23ed66458c",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-04",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2020-04.zip",
+    "sha": "d5f762b652cb327d99ca313c48446c5bf031161ae1367526bab7fb35b48b6e86",
+    "rows": 720
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-04",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2020-04.zip",
+    "sha": "d009ce034d08c3dcf3e7f874b0f8b0ec76ba507bc6bb4e007e541df537bafbce",
+    "rows": 90
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-05",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2020-05.zip",
+    "sha": "798617aa2af58b8f350e27807e9816e0c86f9f5f606a4bb945c8a6f9a90cc8e1",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-05",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2020-05.zip",
+    "sha": "ff949185457826051fb06b2a865a40c8dbfe604d935b404f8482824223e9441e",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-05",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2020-05.zip",
+    "sha": "4b14e23cd617e9e1699a88bf33039ea8fc2b56801c8aeab37a91e4d55c91a3da",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-05",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2020-05.zip",
+    "sha": "3f2b56dd6b9a42457009bb367d0adadd3cf7e2216cd325172d0089e3883125a8",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-06",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2020-06.zip",
+    "sha": "854b542e3c20cf4c106bbcb9fe761e35de756f1d061f0ef887c9f84a7a37f930",
+    "rows": 8598
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-06",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2020-06.zip",
+    "sha": "67e2dea8a50b47b559a5295581c7039c7813cf09e155308037ca5c16efaa9350",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-06",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2020-06.zip",
+    "sha": "fed6ae91866015c4541932d1dd80f2d9cde78a3cf470b8bb83bdccdff03e14e8",
+    "rows": 720
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-06",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2020-06.zip",
+    "sha": "30b3470ff98576578973d75e3c157a5cbf1778b11e4c26b4b4ff70a3cbb348ec",
+    "rows": 90
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-07",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2020-07.zip",
+    "sha": "99f3c881214d0b940f562d4b4a8660a5bfee17b34a114a0aa01d3f1b064ea4eb",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-07",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2020-07.zip",
+    "sha": "c7e72576d5e3ad0ee5c2d837dd63bcaa6aa0461799bae4d2f6ca6b0e78d6f08f",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-07",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2020-07.zip",
+    "sha": "5a254b225a32475bb72422639899a1cb181ab2951198277976d39ed73728651f",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-07",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2020-07.zip",
+    "sha": "18dae7b11075fc0fba79ad47df46683415cba5d027caa69c66bc2a5c9d9b459a",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-08",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2020-08.zip",
+    "sha": "21435bfdff6477504a5611c4749d3c6dd35a4ba52db6ecc5adf05ce25b2faebf",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-08",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2020-08.zip",
+    "sha": "028476815685deabd0ff6d659ab604ac4e116a572d7c9acfbe74508da2441470",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-08",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2020-08.zip",
+    "sha": "59c92bd7ec0fe26379d7dec4726623b4ac602b5c050f3f65de0ae226ddc3354c",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-08",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2020-08.zip",
+    "sha": "e6f6d1749f674c85d4766e0eb36af6ea40d91a0674234d30df80eb9876b094e3",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-09",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2020-09.zip",
+    "sha": "7d74fdf334c4a334857dede2224d214bb9c40c07d5fc20eeeb57f5022b4a2616",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-09",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2020-09.zip",
+    "sha": "f7a9c4e7f24e91d9dd7cbaf8f1e58f45d5fe4d1c623895e746ceb7c4c78d9918",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-09",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2020-09.zip",
+    "sha": "cc9895f87e3463858fc76b4e85eac86a7ac5970fdec5991bec319ea9e9a7b60a",
+    "rows": 720
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-09",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2020-09.zip",
+    "sha": "7ae9a3b6afb2dc06e46080582908ec8c27063b707a14c7f1e679dc991ff48032",
+    "rows": 90
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-10",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2020-10.zip",
+    "sha": "c7a6731dfa5f936f626c28090a4e76cd952a0998958d4f717ee76cea1b8d2135",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-10",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2020-10.zip",
+    "sha": "547b5a7e9703dbd7ff6f1eb7c97a86b852fa8e42287557cb2c0e3fd675875d34",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-10",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2020-10.zip",
+    "sha": "50e4a24e195bc226add515835532e229d910ea73068cec0c519b1bc1ed8e6033",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-10",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2020-10.zip",
+    "sha": "4c55b191c101f39c7fb193a6529665dd9e83302ca21876521e4c93b3902e9fb1",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-11",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2020-11.zip",
+    "sha": "b6eaa1dc16993083d794cf2445c5596dbc298df5b8ab4d891a45435564d1bb92",
+    "rows": 8628
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-11",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2020-11.zip",
+    "sha": "e39d8fe1138aeb7053aa83e442b38c78d5ef87f929597ab5aa5d7009b12a4216",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-11",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2020-11.zip",
+    "sha": "869e694ca769b5f29dd3ce1ac8933b60c1c3d981001c7a94e270a76603fe351d",
+    "rows": 720
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-11",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2020-11.zip",
+    "sha": "676356a2d075caa51b4f8ada026e9430dc320ffd23d2343b13b7aa25324ed6d1",
+    "rows": 90
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-12",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2020-12.zip",
+    "sha": "c169b2a72cc188c8089abc9f3c6f9699e4759a5e7d0d7a7c69d9117b0da68049",
+    "rows": 8870
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-12",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2020-12.zip",
+    "sha": "d53eeacb3597e303b6fdef51e14ad5a86fb776d2bb823f6c1bb2c02ee168445b",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-12",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2020-12.zip",
+    "sha": "86b8cc6577833ee09fa55a4a8db8ae2a81db98bc29141b00ff01a73919a1f9b4",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2020-12",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2020-12.zip",
+    "sha": "d7390f90edf54cc4ad9bbe78e2f6b291ae06ad9539f591a2d0fce445873bbd63",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-01",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-01.zip",
+    "sha": "5eda1c9f22259d37f6602ca3ee8072a670131939c7a4bc7e048a2a0077e03d6f",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-01",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-01.zip",
+    "sha": "121bc9248a2be75f5a3e0bb53ec00ae3a0fbd23cede41d6998073818438d5eb4",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-01",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2021-01.zip",
+    "sha": "df709e82ca000cb568a0fc854d76762ebcf5186db68a4c18e38a5162f32fea18",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-01",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2021-01.zip",
+    "sha": "cff916dc4b638ec3de97828e8911cd91cf7d7a3d0836ec0175869c374e66823d",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-02",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-02.zip",
+    "sha": "64cacfee55b7e73d6728a6e7cf32b03be2f205c06ad27a99889f002d0c853769",
+    "rows": 8049
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-02",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-02.zip",
+    "sha": "ddbde3144a64213c84aa79e67ae034f9811e78b36e59c1090780e37529097c14",
+    "rows": 8064
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-02",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2021-02.zip",
+    "sha": "bbea9b6b55a831436a8828150b1581367969a5e8e86d0677c1a5c65ed6bc5870",
+    "rows": 672
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-02",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2021-02.zip",
+    "sha": "819a7b107443686adb313fc5fc223302a29f3981e1d1bd9828ad0ade65a8a8af",
+    "rows": 84
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-03",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-03.zip",
+    "sha": "d67c748616c67d16d92695e42c32084818adf53100931f7d6bb01d1c6a21cf65",
+    "rows": 8910
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-03",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-03.zip",
+    "sha": "1e0fd641ec408939e73f4c534de2c2319087071fd9d2cc90c1b97a9d0ebd9b33",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-03",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2021-03.zip",
+    "sha": "c728b7686c6e671ea473b71c5e6b7d77150f72bde6358c4e9b432f6928a6df42",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-03",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2021-03.zip",
+    "sha": "2125fd300848938c7b992b8f7b7b5007d5b277a4ff1ebda7da083b40242729da",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-04",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-04.zip",
+    "sha": "e365a42f9b3cd6262110977b37d341f90e339ef5b617de2d90c945c53a930854",
+    "rows": 8554
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-04",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-04.zip",
+    "sha": "da129801ed2f00ba8221b12671705bef80beba69db396c3151f645a0732c6e5e",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-04",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2021-04.zip",
+    "sha": "dc5c906151d629706cffe85ff793cb0a91c1d43695fc8587241cd4563720c1b9",
+    "rows": 720
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-04",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2021-04.zip",
+    "sha": "9cd888e3b0a1954813d0062c2e60426fdc8e34a7f258f6838371ec67f535b028",
+    "rows": 90
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-05",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-05.zip",
+    "sha": "1c6ef655c4cd33fa6777ad02e60a78ffc254a69a217a22a56e57c125faf20b6b",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-05",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-05.zip",
+    "sha": "428263c2f50edb06a169cba58b6d9a39ab739ca23d97bbad00fd1080e04a0a09",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-05",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2021-05.zip",
+    "sha": "d4ffc2a08c947f972f49e868831edc5d83a3aed2c2845dd0175c786a58648676",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-05",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2021-05.zip",
+    "sha": "ed934afb9cf84df6ecae742e755147333a84244836a66b51523abc66dd5f63af",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-06",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-06.zip",
+    "sha": "de8a478e5e30da06250976df98bf0a8b3aa040c4667334263f7c126097665bdb",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-06",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-06.zip",
+    "sha": "7efaefaa65732c36e21f346cb7e15a75cea427c99f927fed9556ea637829f231",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-06",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2021-06.zip",
+    "sha": "582c1e1c0928949e7b916a1685894b90f3b1afd8db8861f062fdb55456ceac4e",
+    "rows": 720
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-06",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2021-06.zip",
+    "sha": "7b8d9bfb8816636b800764dafb2aa2307d19166c695bfa245adbf7d01d61f766",
+    "rows": 90
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-07",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-07.zip",
+    "sha": "fbd9221353c0471581c7b7e3bec7538c79e3472da2bf30cfdee4f766dbf28e73",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-07",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-07.zip",
+    "sha": "327d4f4df85f6f04e0ca2b46ccaf1d2481f47a91d34f79e98c978d21abe9c4ac",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-07",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2021-07.zip",
+    "sha": "569b41a00797933a3e2dd9ceaed3e2d4f7bc0526ce2dd06d1190835732958ca7",
+    "rows": 624
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-07",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2021-07.zip",
+    "sha": "8ab3df641d3bcf40527491f8e26d046ad2b662d1950ead9555ad32975571b7fe",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-08",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-08.zip",
+    "sha": "ad8168331b2f0c83e7d4dea149b09881d5f4ecb0e6c7049f8637f2ef5a6dbf78",
+    "rows": 8874
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-08",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-08.zip",
+    "sha": "fc1a03e5be460ddb7af70cc7dd48a5d5ede5ddbe51ccac5f7959ffd67eb8a68a",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-08",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2021-08.zip",
+    "sha": "305ee21ca167ead156efdb0380a81644b46273e1bdbe13dfa5f5256737f19f52",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-08",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2021-08.zip",
+    "sha": "7eb681cc45b94176f4b9192a62c3a1925d79031ba001cea2d8dec6ff6e5b9c35",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-09",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-09.zip",
+    "sha": "73eef8294b704bcde8f35cf26098c79cc50591e49a65a970eff97ac10e78fac1",
+    "rows": 8616
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-09",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-09.zip",
+    "sha": "fa29041cdda0decb7ab16ff3c98709459bbcb999761897ef4417d96dfcd23295",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-09",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2021-09.zip",
+    "sha": "601ddd081139f3c5f256a823c7965130c7aeb2a2ac39dbdef059efdbc8669218",
+    "rows": 720
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-09",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2021-09.zip",
+    "sha": "03f25a7c25eef18d5f5b5b7bb0b664cab7a210b409f37e95a54e141808a0752d",
+    "rows": 90
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-10",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-10.zip",
+    "sha": "cf28329e5f490ccb0e6759b8f66930a7397e65c2d8f5c4dfd727f44a54bbfae4",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-10",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-10.zip",
+    "sha": "f21933019b6d1a328843ec09f6b4f2e646e006965300851d1b94f451e2d3cd18",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-10",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2021-10.zip",
+    "sha": "d1b1800f086a78ce21282d4363a4fccb817b210bde9f6773c08d94c50c7336b2",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-10",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2021-10.zip",
+    "sha": "f25820d6add687addbca3ef43bee58f70853a6da53832a0c1bc22d00dc8ec64a",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-11",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-11.zip",
+    "sha": "69725bd82baef5339e32c773937966ec413648dfaf985741f9be730b9cddd915",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-11",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-11.zip",
+    "sha": "d41d8bafe40585dc42fe0c05232b0cfc32edbc2b670daa8bef6410453991b1dd",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-11",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2021-11.zip",
+    "sha": "0a1e1b534300846caaa2e5abaf91f1ad349cd5d269aa6814b4d70c69456c8d1e",
+    "rows": 720
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-11",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2021-11.zip",
+    "sha": "e2e6b2d7218607e7e4a38137d50f553c2cfb901275c19edf567024c1cc6de85f",
+    "rows": 90
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-12",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-12.zip",
+    "sha": "17c2731a870d09d0ea1345b9af40234fae47c947ff373499799169cdfda3b41c",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-12",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-12.zip",
+    "sha": "fdde03f0cd8b608b82319e08b3e4d1e21810aebbf84a2cc10a913ed811ec105b",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-12",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2021-12.zip",
+    "sha": "6f48453d80e4222086ecae9ddddf701402b0ca591171e9ae4ca5ce98813612e7",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2021-12",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2021-12.zip",
+    "sha": "bf3ce484faf41d7dccfd38c5cc3d8de34d8297df30ab10784e874cc10fd1b310",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-01",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-01.zip",
+    "sha": "be1f2f943b365b9b00c1be4cbcb7c631990318baf36e7a4d8410ea9dc7bc1cda",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-01",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-01.zip",
+    "sha": "b2ff8cd047d5ca6177a26cb1c2942e35550f0ebbfcb872921feb49dd570d02ee",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-01",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2022-01.zip",
+    "sha": "b03860574c80a3d7c58fce3afd24bd9e7d72d29ad8538adf00d9fdef78a8e0d5",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-01",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2022-01.zip",
+    "sha": "22ee19079b620f5c6d820e7d7f8bafa7fde866d89bd664863b8bd527749c12cb",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-02",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-02.zip",
+    "sha": "3cdb10f37876bb53487a5f68bdb00f87a2fa0dba0706133264bfcb5170d35cdd",
+    "rows": 8064
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-02",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-02.zip",
+    "sha": "ec30e9e7f6591ec291223aaaf3b477f09524ac0bdd6b299da513fb489463bdb7",
+    "rows": 8064
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-02",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2022-02.zip",
+    "sha": "fc03caff19988fb80d5b1dbaaf18839a25d28454925e5f5aee0a919f750623c3",
+    "rows": 672
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-02",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2022-02.zip",
+    "sha": "fa95088258a905c79ab79e8984d2f6f66933ec2e814dbab4ef9da89b01ab484a",
+    "rows": 84
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-03",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-03.zip",
+    "sha": "e980799352cf0447752d97a20704ffdcce18544525743a4d3ec9dc076cc25765",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-03",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-03.zip",
+    "sha": "63a72d0c0fcbeeb4e790cc9ef0e78eecfc44246ceb1f23fd19ed16860e5e6830",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-03",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2022-03.zip",
+    "sha": "7f9d6033c1726a5afa377bcb5c514caa5a83be96f812fb11371d5fe06311d628",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-03",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2022-03.zip",
+    "sha": "4cf0883bc07f4ed4cdd3b0d8c0d166b4d15d21e666ab752f9f44401af4d6172f",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-04",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-04.zip",
+    "sha": "a738199ee22e198fd9e51a7ecbcbd656c11603a530750ba26efa4c13d891ecd6",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-04",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-04.zip",
+    "sha": "346ca3f3996b08b4e92e206cce36abbcb0b168f9654150664c61a6d957d6c086",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-04",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2022-04.zip",
+    "sha": "6673291c1e33cf5981f73da458c266a75761d6a20b5eeee870b3c7bff925f910",
+    "rows": 720
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-04",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2022-04.zip",
+    "sha": "57e2776cc68b3169fc9f8632dad67278f470cd453407a8ebe6c87963c8a31357",
+    "rows": 90
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-05",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-05.zip",
+    "sha": "9e342e114551ef3598fb1bf9d385878861878b9c9c42714eca82e867a9feda81",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-05",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-05.zip",
+    "sha": "ec60078c916ea98658765941bd2ab795fd27f594f1dae6e121d5e6ae59b6b1ee",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-05",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2022-05.zip",
+    "sha": "23e180c67ba5f89cfd02416561efb35a14481a5dc984ebf061f1534b31d5baa8",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-05",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2022-05.zip",
+    "sha": "bced8a5013d09742b96682e6fd01ad4456213515a03d7586ec2b1f2689af5255",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-06",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-06.zip",
+    "sha": "5d4ef9d9fd134a239daebe1cd9261da7379991503d3093a0848d85c6172c9ab0",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-06",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-06.zip",
+    "sha": "9481735add90721ba8ab745ef95807cf16d2a9dad736998a4f5cfc41d82da657",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-06",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2022-06.zip",
+    "sha": "10ea39d94c31e514023010078383f22a0eb98628897a9f2a6a7a1b1941da435a",
+    "rows": 720
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-06",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2022-06.zip",
+    "sha": "0cd0708f8903829eb46f98cf60f4b2516c986e1ccddf6620a5912b48e16baf93",
+    "rows": 90
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-07",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-07.zip",
+    "sha": "f55cca50df856fdf179a2193e1bcf4507bc27a296042486e023814c3b21c62c7",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-07",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-07.zip",
+    "sha": "8b4ab117b3abb19f9a23decf76fd090c7e25c7875ab3a951b03fa761847fe416",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-07",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2022-07.zip",
+    "sha": "baafc36bfebd44d4356b8c5cae3a92dba09e03a841e7ef13a358ebe6960e4903",
+    "rows": 720
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-07",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2022-07.zip",
+    "sha": "29d58cce0cd45f74c6a112039835c6d9ee5a7e60e7c38c2503beb7930453a4fe",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-08",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-08.zip",
+    "sha": "d65ea001b11191e31f6637f5893155273fcd02da3b269b9296007fbc1d49513e",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-08",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-08.zip",
+    "sha": "9ef0dc1f953cb61abfd1584245e9a99afa44d1b9fbabba73de647239870e51cb",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-08",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2022-08.zip",
+    "sha": "1925c38ceee17ea2142ce019f360db7c8549bc39998bb1bd63fc2027df5712bb",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-08",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2022-08.zip",
+    "sha": "6f4f0c6c84c05694b4b4a5c085776730fd4059723eecd98ee6ffeb3fde4da811",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-09",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-09.zip",
+    "sha": "87208eb2b3b67f105b40ebff1a5eb81ca1d377ddd70936eecf224bafcee4e5b9",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-09",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-09.zip",
+    "sha": "a9c069838ca77434a529dcb4bc6653e92e27b8dc85232a1c89fb647e03a22ec9",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-09",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2022-09.zip",
+    "sha": "9483f95974442901ee8a277d1eae52af4dd70010c6fb4409d616990685a96158",
+    "rows": 720
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-09",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2022-09.zip",
+    "sha": "d62cd4e13009de37add446dc4f63ead4c56dcc4955a1e60f6726bcadc5a68fa9",
+    "rows": 90
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-10",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-10.zip",
+    "sha": "b94e591ff353f2001d801ffcd2d7e2e2649f9efed49ac636f19a241ead90e19e",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-10",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-10.zip",
+    "sha": "7fa18fa46d73ae9d5ebab357fffe96a507176322166cd2476fd889be495e99bf",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-10",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2022-10.zip",
+    "sha": "9804dbd86adbd447d60edf955fd668de3e426fa3c6596a13d69ae539a2549864",
+    "rows": 720
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-10",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2022-10.zip",
+    "sha": "ad9efed10d4ca1567b865d7a158790977cec1b925395634217069df6696c8bc9",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-11",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-11.zip",
+    "sha": "928433fc8313bc1616a2c5ca79b78525bb09ea2ca84a81c66500cdfb6bcccc40",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-11",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-11.zip",
+    "sha": "a5c3ad428d15aec6f91580f061c66928a6af5925f7bd0e80d404787da936c43a",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-11",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2022-11.zip",
+    "sha": "9ff271bbd7bf9a1cb1fc271776a086f66ae38d489a5210ecd3a15d453732273b",
+    "rows": 720
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-11",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2022-11.zip",
+    "sha": "8febe5bec1a029e993bbf27490761f8c47c32849bf7dd13441b2b2f6ec1ffb51",
+    "rows": 90
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-12",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-12.zip",
+    "sha": "3e1195cefa671991251ab5e1f606b9d7f7b7279dfd7efd033ae1aca2190ff698",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-12",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-12.zip",
+    "sha": "a633f5abbfdeb0ac0a3d183d81c06401d1a6541a3da666a73ca54ecdfcfd7294",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-12",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2022-12.zip",
+    "sha": "321ea021c1d07ec31f5f029aa3e55c94f56d4595360b20027a004b7dc3083630",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2022-12",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2022-12.zip",
+    "sha": "4218c78331bcc4dbeb5768fa112242a880971c1f2cfd1d3f32aaa26ca34069af",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-01",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-01.zip",
+    "sha": "0b77520b2fc89c896430fd885bda345a808d61a512ef34ce62cf6a150b81e9ff",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-01",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-01.zip",
+    "sha": "583e2d1f1779434d0876ac5c84a55dd5c9e8700f21420762fe50483fab839dd0",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-01",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-01.zip",
+    "sha": "74e6f880fbc39d87fd27a248c79f761572f2ecb67560e2346d28460d8aac8228",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-01",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-01.zip",
+    "sha": "05e3df32f28d0d50f4c5a280adee9368b4a66fc68c6ddca1b3277087ac0d19f5",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-02",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-02.zip",
+    "sha": "337dd3741251bafe88c6e6faf39bcb89b75b6504f9d5ddc67221ee9371a7e7d4",
+    "rows": 8064
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-02",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-02.zip",
+    "sha": "23afe68a8d8fb826b86a174fdefdb42aa750504221092c9456ad770935feeed2",
+    "rows": 8064
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-02",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-02.zip",
+    "sha": "f15d23370f252082d8741819800b82f62ac8bbc9001b53ab6abb5d65ccb3ed3d",
+    "rows": 648
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-02",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-02.zip",
+    "sha": "5227accd9aaa59f71f5e682abffb58be5f99573ed208ab968b1704c81ac11345",
+    "rows": 84
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-03",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-03.zip",
+    "sha": "840da3f1dba73d44c483b2c600528ee845366a8f2dec3db1d0be9e128741ec19",
+    "rows": 8912
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-03",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-03.zip",
+    "sha": "2ea92cf315951301af005c4cd14ade06d7bd2dba546eb088f43773c52c85eaee",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-03",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-03.zip",
+    "sha": "6c7ccf6e60ccf5b06905b3c7b82d6d53009105208f93621154de621f2642f251",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-03",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-03.zip",
+    "sha": "ab022adff9b853d2f33cf80154e77c770f57c3392f0bbc36564b2e2cdbd0e872",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-04",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-04.zip",
+    "sha": "0ce744f9e9712a818b0090572d5541b83c2acec7d67de808ee5a66ff4299b008",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-04",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-04.zip",
+    "sha": "9fc287898ccd0c82506dd82e57faf1d0d9ae6102555af21364a36dea1b42d817",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-04",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-04.zip",
+    "sha": "c12b3fc18d15bb91005493e6afedb49a6c776ff821e7fe607c87f41f7747d70e",
+    "rows": 720
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-04",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-04.zip",
+    "sha": "2931039d26818edc65d4faefba84945fd1ba52989dd58fb127dc3cd7a12c7fbf",
+    "rows": 90
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-05",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-05.zip",
+    "sha": "d288014d0cde16c31d524dc63a9ed779de6c1a65e08df6b069ced8b688da21e4",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-05",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-05.zip",
+    "sha": "def79dfc73dc7031f961a7cdd83eb9f815a0775502829201e793876b61065eeb",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-05",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-05.zip",
+    "sha": "ca28c2dfcdadb7b7e4b7e82e12e8adfff0892447594235a04f8df1952124ffcf",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-05",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-05.zip",
+    "sha": "5d026fece46df86293054c8c56c2c8de575d30161b82979b11831831217a246e",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-06",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-06.zip",
+    "sha": "781415877a1eaf4b376351bb3dc3cc31bc941b009a7b89a6a833cb6fb757279f",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-06",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-06.zip",
+    "sha": "daa3032bf548140b54baeb8515c1801e46af1cf3d8a9546d66e0e9c4e3adcbe7",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-06",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-06.zip",
+    "sha": "a4d224d8558feb10d7d9e08ca7d970cf8879659257e876861dd398d52ae5da46",
+    "rows": 720
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-06",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-06.zip",
+    "sha": "3ffdde6f1dc9c3c065d77ae43f3ba64d19d4cb76512d4bc1d541933d4fb2e6f7",
+    "rows": 90
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-07",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-07.zip",
+    "sha": "88859cd91277f3e0c9df85bb66f5c2d91273612a7ccd60e2a4be86ea3cc4b84c",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-07",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-07.zip",
+    "sha": "0054f032805e0e903cb2c73212a5d271dc2c1cd6fba4a74729587b8ad08c27fb",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-07",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-07.zip",
+    "sha": "0ce8be53516729ebfb7fe4b7f4d0c45c118247d41484baa29e5b770f6a7daa96",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-07",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-07.zip",
+    "sha": "0304baed9fd407293a8a8040b30a1b68bd344803b630d33530375b421733a930",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-08",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-08.zip",
+    "sha": "a36e0b195d907bf100788f48ebae360ade5a31066bdee8469f610b802ff8e8f0",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-08",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-08.zip",
+    "sha": "92635591e3c813ff17a3d3c55dbef62e7379f6f17a54b0bcbe64f909f0fc052b",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-08",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-08.zip",
+    "sha": "fb077979ed1b31ed6532728c9ba2c0eb1f66a9d16c9ccadc69c64461d63fc25a",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-08",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-08.zip",
+    "sha": "516a8f50631c6ede6a9642f6d1590b6a22c33ba09935501d2ace8dc1396501fd",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-09",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-09.zip",
+    "sha": "4058d18e256eb96841c67cb6e27375f0dcee6d2d425b4ad5907f055890ca5761",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-09",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-09.zip",
+    "sha": "7f44a35a1dc7f23c82a35c9afcaa8c64bf533734c913ab7c5f85eb0e5fbc76e1",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-09",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-09.zip",
+    "sha": "273e01ef7c664bdbe750fad4ed92716ab18bb298b26dee86b1fbf4a8bb09a29f",
+    "rows": 720
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-09",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-09.zip",
+    "sha": "3fd9df6fd1eef33cf5fe625c27012359bc6d64a68c109305d7b44a0354f533c2",
+    "rows": 90
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-10",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-10.zip",
+    "sha": "6a14d2b75ad5020d56c12cd17e90e6661023f34a12fa4173364fd26a9879ae56",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-10",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-10.zip",
+    "sha": "41fd943f5349a7417b17684c3d0fd1c13df779fea921a00742f3f4af3986f8ba",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-10",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-10.zip",
+    "sha": "507040896ca3cfec2a70aa7206e592f3597447f5e24d3cf0e56bafd586f6249d",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-10",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-10.zip",
+    "sha": "03105cc140150bffca834bcccbddc6cfee245e079d2df1759653243bd6e92448",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-11",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-11.zip",
+    "sha": "dcf1c619885ca4fc351b4c990afe850141563f09e61b386a8d9151ea402575e2",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-11",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-11.zip",
+    "sha": "c386879e037bdac37634b2cfd43d0e00033bcf9eef5d8a42284927314d727cfb",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-11",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-11.zip",
+    "sha": "079a2b1817b8a94aa2f8187a2fbcc77cf61e8a92615459fceae667c8f69fccd3",
+    "rows": 720
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-11",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-11.zip",
+    "sha": "8015d2997f8d5e757ff3707ee87800ca30a74da0129daa747b64117f07bcc186",
+    "rows": 90
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-12",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-12.zip",
+    "sha": "8e3b780eddcff7f19f24f25d799b2affe03113b90457b8caa22a454f065fbf56",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-12",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-12.zip",
+    "sha": "2c6f4d22a095de8df65e7661231eaeb8344345674e65c478ba1efa2f1e0fb5c5",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-12",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-12.zip",
+    "sha": "908aeb683f82c557a4f032cdaa9d472b2821282803f62fe7a8603c82660b9bda",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2023-12",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-12.zip",
+    "sha": "8f02fdd2a2da261bbf13ab301c74bdb57fae005f19d5088e9ece5f8824c1a2a7",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-01",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-01.zip",
+    "sha": "a375f811f672ad70de97af533f6e70181647a9e978838b451ac17d5c17313ad8",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-01",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-01.zip",
+    "sha": "b04981f250c65b97b7fc1b4b699401c0f54b46e98c2f2e30bb14a387a45e9a82",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-01",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-01.zip",
+    "sha": "759f86a22dadb455c87a3f90f6a9134c73d24a55a7596f0b96e193b5d45cdb49",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-01",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2024-01.zip",
+    "sha": "3e0d30870672aa8f0f937881056e3cfd55913ae5c780cd50b33f2763aa0ba58e",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-02",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-02.zip",
+    "sha": "4bbed105653be96229f6678b3ce3df7366a6ced5aea32285da2bf62ac5f890ed",
+    "rows": 8352
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-02",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-02.zip",
+    "sha": "1f55bd1995df1173ca96d430b485b721554aca5eaa4d7c644ab4afd695990c2f",
+    "rows": 8352
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-02",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-02.zip",
+    "sha": "edb8b7e0174e386accbdf09a022192ddadf3cc0cb874fc079ff38bf808b3be88",
+    "rows": 696
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-02",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2024-02.zip",
+    "sha": "daf1e4901e3d6436d82ad60f90d007eb5300be8047cfef121007203a7212cde6",
+    "rows": 87
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-03",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-03.zip",
+    "sha": "fd3670210b38640ee9562b7761879fae8cfed3beec7d7313b868cf618ca4c72a",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-03",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-03.zip",
+    "sha": "e58017be4762e3b93511dc5ca255c1ddf7c1c4ccbbbb1c313b174e033e2b891e",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-03",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-03.zip",
+    "sha": "dd72fa2fa1cafeef6f0b4f937b8388ef7f88b84e95ca13e15ce9d4ea3fcec86c",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-03",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2024-03.zip",
+    "sha": "711dcaf2a341aedfd06447b4117b540f60adb0784c5e64a313c718e4cf092bc3",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-04",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-04.zip",
+    "sha": "b41c6d2703ee9e4c8167de082dcd363fac39ed176ebe9eacf7f0109e284a5948",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-04",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-04.zip",
+    "sha": "ea177b76e07782ae13e2a26f4a262296e89b3ffd549947c3d6d8bd0c07e3fc2b",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-04",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-04.zip",
+    "sha": "98d2e92206505233959a467018ff1d094f234ee875a4ef3306c86f3a81bba793",
+    "rows": 720
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-04",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2024-04.zip",
+    "sha": "6d220b8e2815362a11d294d35dbca28568370d8295351937eceec10f2b359b85",
+    "rows": 90
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-05",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-05.zip",
+    "sha": "3a9c810274f38b18abda912c3446df51cb160c4c0e376655fb7defb1cacf5de2",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-05",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-05.zip",
+    "sha": "219ce6bc8e85a9fa9088eda56a92f5c56361751dd8301dff5ed9fc1232b5c1a2",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-05",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-05.zip",
+    "sha": "4cd99fc326ea26513e995e09018a6303ca51581503dd01b7c79188f8fea100fe",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-05",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2024-05.zip",
+    "sha": "aef8c5fdce1493fd570b5829a72f2f17c7e459483390f25544d16c2a30be592e",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-06",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-06.zip",
+    "sha": "627dd48125d89759e498d2db2e523166787bda4dd9a64ca56abf9fba235ba71e",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-06",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-06.zip",
+    "sha": "f49fdf9f3add26ba70f301cac7d9d3b2e0211eeaaf99f32fa1c92730deae6e8d",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-06",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-06.zip",
+    "sha": "f725086a0492f3a8be3234413fc6902d8191a4ed074c5a15d4bf0e53d8f37efb",
+    "rows": 720
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-06",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2024-06.zip",
+    "sha": "43fc4473820d1fb4fe340d1b1951a87555f6841aa352e684fa95d6adffce04c6",
+    "rows": 90
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-07",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-07.zip",
+    "sha": "7fcfb7aa22c344f0c6bb0a7d2ae2dbfd1a1e597fc80806daa341068dfdab6586",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-07",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-07.zip",
+    "sha": "657f79d55b809ca18f242e950c916bbbe93c3d09697f0e330ba26b5a6a75a4e6",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-07",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-07.zip",
+    "sha": "1841595033d00f777e1fa1229a30d121e8953deee29c1150d9ae7f0c650604f3",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-07",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2024-07.zip",
+    "sha": "acab0593c1452660ce74a6c239fb215c1192b0a9c6e8c1689e6495de40a0174b",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-08",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-08.zip",
+    "sha": "4ead243e5f862df551e12815d8ddc4c67da711fda253325c36f83a1ff3ef36d7",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-08",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-08.zip",
+    "sha": "5804758756c980445eb6bbba96f10bd98bb7da471b6041bc31337cb0c7236a16",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-08",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-08.zip",
+    "sha": "445f615d788151be98e4d021ba11ebb29ebc26ae2fe2ae6aeedc3e1ac0c7afab",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-08",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2024-08.zip",
+    "sha": "7003d29a43dd5f9357f838da8766834954939e22c1d80af682d9f33984f67b71",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-09",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-09.zip",
+    "sha": "a9989fa72ee8eba72cdd79b0e251652fcd456a31548a3014a8660b65405bc67a",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-09",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-09.zip",
+    "sha": "15ffdcf3d23f9fb6743c54d9d783cdc20373aaf8f60fd949a85653e7bee29170",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-09",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-09.zip",
+    "sha": "cea573092cc212d76601450db3abe4dda8a801ae8cb770df771352ff4779e2af",
+    "rows": 720
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-09",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2024-09.zip",
+    "sha": "6ef23b02392b481ef9c3855434bf3644289fb6e228b4f7d9a0dfc6d3cdff1116",
+    "rows": 90
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-10",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-10.zip",
+    "sha": "5cd2d0dcc2dc193fc7b31be69166021fca41b9fce61ab6a0771ce00db864c327",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-10",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-10.zip",
+    "sha": "024d574aec22d830443dfe557c12137d24423c18b228e2c10045851cd056434d",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-10",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-10.zip",
+    "sha": "d9e8037e4548658b9e6827e92d358188c645de1f52c9f74287c9e711a71a201e",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-10",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2024-10.zip",
+    "sha": "26db65ac8020d80ece35df79c254c5f7e24427529bcceeb2972748c4fe2d2707",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-11",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-11.zip",
+    "sha": "72851d323b0d43f7c8cdf177ca85ded66ec511ed3b1a53e63cca0d2501c75bc0",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-11",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-11.zip",
+    "sha": "bf2ff598c07f5f78a4265c376b3a8f3277e39b42d66bf79610b8b3199a34fa45",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-11",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-11.zip",
+    "sha": "528ecd74cc4a5eeaf9cce05a93c80a4c54f988270d0e9ef0b67d6f0e2e005c0d",
+    "rows": 720
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-11",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2024-11.zip",
+    "sha": "e1b19cccfe2cdcba48b022790789b7b01edd86c075f39bc152e44c267d43bd51",
+    "rows": 90
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-12",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-12.zip",
+    "sha": "0a2f70744f9244a066ab4ced934a725d85b247e917cfe22ada218435c1573301",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-12",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-12.zip",
+    "sha": "261ced4d4a389f680ae730c53ba82b42f97f656b630352713e2d7fd738f57b8c",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-12",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-12.zip",
+    "sha": "8ad10135afb8ace28b881ac893c1ae2ee2b9ba3c6ca2b613d057b0608909de01",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2024-12",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2024-12.zip",
+    "sha": "069409f525ebf6370ee1c7defe475167de4b97284c5ac8e68768652968cd3dc9",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-01",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-01.zip",
+    "sha": "4ed2edba26630a98b6ac6102b41dad00e1542640336f0d571c5a7394b39df983",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-01",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-01.zip",
+    "sha": "0c99422d64fa3cc58564cf77969fc5a96d6f44783c79ecfcf94b103753bf7570",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-01",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2025-01.zip",
+    "sha": "1b4f5ae462ecf75233c4be7aa5fad3b983d2ab218bf5a1b33d042195635401ff",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-01",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2025-01.zip",
+    "sha": "df725010d55458866eb5a47e9ee708c6796c9d7e77b14c38342cea11f381815e",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-02",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-02.zip",
+    "sha": "a4859a5b4ad31f41f3ffad1d9a044154ff529c41983b76432ef3f10981b32415",
+    "rows": 8064
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-02",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-02.zip",
+    "sha": "fdd6fb92b75bae5c02dd583b5be44ca6673d1807ce4b0c08160d3c5cf7677a46",
+    "rows": 8064
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-02",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2025-02.zip",
+    "sha": "990b7c1a559e383c0e9c13860036e16452189069ef853be9047bccf199b83e07",
+    "rows": 672
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-02",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2025-02.zip",
+    "sha": "e918b90fb33df3a3317feea13807a892047f1ec86eeac100bdb7b3dd83285d46",
+    "rows": 84
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-03",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-03.zip",
+    "sha": "1eb1fb0c76a0e8302abdec42d54b844bd3c3d6d7e6e69ae434aaa1dea445d54d",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-03",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-03.zip",
+    "sha": "46f83773b9cec38a09be429727a5a300ccca6d11c8e8ca5fa9545fad6eda131f",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-03",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2025-03.zip",
+    "sha": "e5e33e15e23a039dc6b17aedf2d1ad75bcec563e78bdebf19cef51461d5eecb6",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-03",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2025-03.zip",
+    "sha": "a3b95cfb315641fbfddc61eb32adf2a2588afb7a3973a61f464aca007ad43e3f",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-04",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-04.zip",
+    "sha": "3ba9f1fd519bad5f190dfe0acda0dd57f904ad5eb848378be329b43cf69b5041",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-04",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-04.zip",
+    "sha": "9eda69fd858e9ced7e72cfbb75bffe34458763c37c8ee73910e572b4baba21ed",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-04",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2025-04.zip",
+    "sha": "68e58503283af83c7a03b7724d5aec0c8a1c92413c59b86421d1c8c75e54f2b0",
+    "rows": 720
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-04",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2025-04.zip",
+    "sha": "01dbb7bd0135f98bd63bdde6b943cde1accc1770cabf92f68a1ec0653ced3888",
+    "rows": 90
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-05",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-05.zip",
+    "sha": "a1f4381240c422cda18464a054b34f75bb32bc5bb9137306e6c9d412e1b160aa",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-05",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-05.zip",
+    "sha": "073da284f178e72777abbfbcf79faa99fcf77bd69c4a678938abbf6cd7d14f5b",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-05",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2025-05.zip",
+    "sha": "eb0f3a60274e2ed18c724f295846d787ead5f5f084d6b776ad2cd095e32ba9cd",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-05",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2025-05.zip",
+    "sha": "e7355e2775b88009c984db1783bb8ed6b5f24ede2b52bb764151b5722d6a5e42",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-06",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-06.zip",
+    "sha": "7c005bb32458cc9c797244c49d2be734f626561fb40031fba4b86831e95f06d9",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-06",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-06.zip",
+    "sha": "da39c04e24a90c87406b9030e1aaf376655ad59d4bc0496f38e4162a9babf514",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-06",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2025-06.zip",
+    "sha": "af4ef4580eef01d1c2347e1278510e45ba88117c16d47c8bf3fe4b6bd6855a56",
+    "rows": 720
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-06",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2025-06.zip",
+    "sha": "a1f4a40953740fa83ee9ad97776ff8325d1958654a67f1325614071a983819d4",
+    "rows": 90
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-07",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-07.zip",
+    "sha": "8e4890be772dee102d3f5051fc9da5786f1f5203fd5bf251f47d5d8abcf79209",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-07",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-07.zip",
+    "sha": "2cea4750d51d9c064d674ec8d0d8d1f39448960284272fdc74698562c873bf0f",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-07",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2025-07.zip",
+    "sha": "588be1d9cfe5eeebb669d68641bf6191261dc094064862d212ac0038300bb3a2",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-07",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2025-07.zip",
+    "sha": "b097dff828f6e43fece23db0d3cb98042a9d7bc19693b8cbfd051d88eb973b7b",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-08",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-08.zip",
+    "sha": "532cd96e6dad9950b359f43bd308dc7e72b36c236875002b594d1eb5dc4d7639",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-08",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-08.zip",
+    "sha": "7f78f6f88ae1946f8bd8312a37d1d74b24e24d6b13bc37d2909ad7c8c0c7e9ae",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-08",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2025-08.zip",
+    "sha": "d2dfb094239345d21becd886ae48f951b0b2c5ed7ac8205a51cb79468848ecd7",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-08",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2025-08.zip",
+    "sha": "1180129860b6e196e8d70bb9719e81573aa6b4acb423ba5ee7f82f10c836f7ab",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-09",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-09.zip",
+    "sha": "5ff19de79c102825f41d85810660c2ea339c6c6ef407bae5991870741b975fd8",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-09",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-09.zip",
+    "sha": "dbfb8bc2f9343107c7a702acd6919d77060a8f7ea4b25359c71e5fc018a85209",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-09",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2025-09.zip",
+    "sha": "f9a0fefe071a465d2652a327c4409910f9da9e4376c0fa3f592272f6725fbcbf",
+    "rows": 720
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-09",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2025-09.zip",
+    "sha": "21dc6570fc6bffad0e7b5f9e99211b82ad07c95ab4f18c3a2daa3b95ec98344c",
+    "rows": 90
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-10",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-10.zip",
+    "sha": "079e33529c01dfd219ce79428d3c5ff5ef9814005be6ccd091ffe73580607fd2",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-10",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-10.zip",
+    "sha": "fab262ca4318f8f65164ae33a020458439adc6f7bc2e59bbfce1886118d05a48",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-10",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2025-10.zip",
+    "sha": "ace54498f3731143c4a7dd334c808c311c08557521625156c090c3690c4ef8ba",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-10",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2025-10.zip",
+    "sha": "9ecdedab6344fc4cdb154763266b8e09627a71c3cc5574cf868158b541c259c2",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-11",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-11.zip",
+    "sha": "470e5eecf5c2fb18390f5234897f71d9cec61e2bf31d0152948ce985e0ae583d",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-11",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-11.zip",
+    "sha": "2759d4be0fe68cc2be3d4d91940fcd95abc69f0c31f25d0b6cb5e0629c625d2d",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-11",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2025-11.zip",
+    "sha": "d67edc34a7bc7169b65027ad7846d4d7c108681aa84b31d8ddba2d27f28d86ea",
+    "rows": 720
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-11",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2025-11.zip",
+    "sha": "23735400405627d610123e3a43db3e98ae7addb93459cd670e65a7659a5f081b",
+    "rows": 90
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-12",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-12.zip",
+    "sha": "5f1f3ad19c8f79fe1f5f8e009bf55fcef306c60990a18d0a75d3b568628c2083",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-12",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-12.zip",
+    "sha": "0e923a3d2ac4f6711d8c841220f4e5d2e479c1bdb40b41515eb250e16808304f",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-12",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2025-12.zip",
+    "sha": "15b9d96a269cbcc35ec444d092f7317d4b940fc9e135ed17a682ebfad602bc29",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2025-12",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2025-12.zip",
+    "sha": "35318b789f020b0e04c9043112480743855554e52e1d188437cbdaa67246d51d",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-01",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2026-01.zip",
+    "sha": "0b95c0dd7a22e374604527581a896930058e6d5426e55d34c9ec3e118a6b979e",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-01",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2026-01.zip",
+    "sha": "c092f3b26036f203bb5b11c28958574aa8501315ed26dd0f8c017051b9fb3abf",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-01",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2026-01.zip",
+    "sha": "996a9448726db911eac8db4fcddd6412c3c81ad1dad1f8b1dee7e7f5e1e1eb58",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-01",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2026-01.zip",
+    "sha": "fcdc796484f395830d418588a34a26baed8849dbef0ff2b56173247e493ff51f",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-02",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2026-02.zip",
+    "sha": "329314be85423f40b4ddcc77bde1c78c71bd8a7ff5915f342bf972b949e71e34",
+    "rows": 8064
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-02",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2026-02.zip",
+    "sha": "8be83befce2cd9bf0959c872d91108debd03e1b51a451bac3a56b8ddca196bb4",
+    "rows": 8064
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-02",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2026-02.zip",
+    "sha": "a8a6bad5c733f23da93166abec33a19a226b90c47078828d89b414e18bd2092e",
+    "rows": 672
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-02",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2026-02.zip",
+    "sha": "80df1dd669dc1e3afc360c9da8b9a949a127fce088eedbf5bf708bd37b0a1f58",
+    "rows": 84
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-03",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2026-03.zip",
+    "sha": "e4a615e1558cd80acff53593a4659d3addc933bdbed1149ed252b8588aaccb3c",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-03",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2026-03.zip",
+    "sha": "0302ccef9b3e5e38c35bc8667a1e890138c9136e89145688220eea99b748200e",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-03",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2026-03.zip",
+    "sha": "f5f15aedeece7ff54412e83def94c9788fbb184ad9b707af0f89bc9a50df918f",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-03",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2026-03.zip",
+    "sha": "5c069d5e9597a44fd0e213395082e59ff223fb99c9eab3a2a5a2a5622ba7867c",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-04",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2026-04.zip",
+    "sha": "396a694802d5ce56b78e770d534182ba2b0931932fdd0ced5d5ebbf18fa6398a",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-04",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2026-04.zip",
+    "sha": "e2934467bdb6a000124948f4c8fef176e2066520a6b2e5a0522450fed51396f7",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-04",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2026-04.zip",
+    "sha": "bf1abad992eb1107ee5f3a05003e3a806ed06e22385ea3e594857fe7c9a40716",
+    "rows": 720
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-04",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2026-04.zip",
+    "sha": "51cdeb4de7d5ef1d4eece80b6115e391bdf7a2d0803bf9ad8371ab23340b22d3",
+    "rows": 90
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-05",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2026-05.zip",
+    "sha": "06525e8a806eb976d9a9e1e71ccd324033e7cb95f69c8c9b8adf8265ac1e0194",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-05",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2026-05.zip",
+    "sha": "b1a73378796bb62084c32ca5865903beeaf87d521d950d5e7776343f682dea93",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-05",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2026-05.zip",
+    "sha": "4930e4401f6d663cf9fe2fb082738b011e619e77972bfe764b2600f05fc91b72",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-05",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2026-05.zip",
+    "sha": "445b65fd6b17bfcfb5e4d035db29fad34f729fa078f0449024db42621be84e6e",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-06",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2026-06.zip",
+    "sha": "963dd95de6dc9c49727d1c3fb8c4746a22709b2f2abc014f088cdf4571be3b3b",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-06",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2026-06.zip",
+    "sha": "782c555963c852ca768335de21d5743147e5d50bff449600f8fceb9ebe5273de",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-06",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2026-06.zip",
+    "sha": "7d1d36168726c482372301b51ac2b035a974a82b6ece309c3dbcd196b872edba",
+    "rows": 696
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-06",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2026-06.zip",
+    "sha": "cff97ce688329592bccbbf5873b5c7021649e093f5f5806e332c5b4fb7fd6a00",
+    "rows": 90
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-07",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2026-07.zip",
+    "sha": "425f6e1a0de85dc99d8a7f17924bcb210c8f92100fb71e5993e1d197577b7053",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-07",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2026-07.zip",
+    "sha": "ec750f7aa69c8f842fa1464a90ad4aa92452cfa767df9e8d70dc484e466c8fc3",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-07",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2026-07.zip",
+    "sha": "1b9a914bf005f439cc83d953ab65cd098703aba1436914bddd0ffd5638e17212",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-07",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2026-07.zip",
+    "sha": "e36fcc66f493d7d9ec348c852fc22e9f318c79cf7adae17398a3994ae0adc41e",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-08",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2026-08.zip",
+    "sha": "85b174d0c091ab904341f1cce2f31fd88ebd0f10631678238756aa72d5d9897a",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-08",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2026-08.zip",
+    "sha": "14fd408e5d2902665c66b701e861b173568b66399e3fa462b94c766d209567d1",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-08",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2026-08.zip",
+    "sha": "b51fcdc17ed10a3f91a0711944eae97978c0b9c57999a0dfce65ce64e1259540",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-08",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2026-08.zip",
+    "sha": "7c108b3a02bd6dc7345ca7323e3a49664edcea0afdcf780ffb3b44762c45a964",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-09",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2026-09.zip",
+    "sha": "4106fc73698fd1851b1821cd0293adc6304f86f0c2e72244e15c41f63c2bde08",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-09",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2026-09.zip",
+    "sha": "3a2d163a2bd28ca614fa0840a92ecbcde0d9c4962b278dd619d5bf81a9918e26",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-09",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2026-09.zip",
+    "sha": "bd300f5ec76b11de2c7c3779bcf85d6c1178e29f703b0b150ced75b0e754d29f",
+    "rows": 720
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-09",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2026-09.zip",
+    "sha": "913cd31b8f924a06717a2fac17f3df6132c24ccded209eb3e4ae7d83e1b247f2",
+    "rows": 90
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-10",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2026-10.zip",
+    "sha": "c7f1aaa8f8b709eab248d447c8f54e60dfc2134909db6fe9ec31408fd8d63490",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-10",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2026-10.zip",
+    "sha": "31dcc9c67516101f495ef9e290d271dd87b592d323dcb9aba50a5535c50d1d8d",
+    "rows": 8928
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-10",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2026-10.zip",
+    "sha": "b1dd5e8ee903b78f5e6a740c22a311b1b4ded1a573352ed5e5c268d944aad001",
+    "rows": 744
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-10",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2026-10.zip",
+    "sha": "9c09b0bc6d8a57da06c34ec41add7dc9917dcb45dd83f7393ab0b3c2a2c34e5e",
+    "rows": 93
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-11",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2026-11.zip",
+    "sha": "f7ac48c7b863c431e25e80ff51eb0683138bb3ae2afdbc8d7f5c2c69a803033b",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-11",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2026-11.zip",
+    "sha": "31f7e716ad098363e4ee8a16a62925e5832cc97d9e856a59149b79d96fccfca8",
+    "rows": 8640
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-11",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2026-11.zip",
+    "sha": "d70aa5a282b213d105f073af96a99369a88b53c756c5acd790872acd139876d9",
+    "rows": 720
+  },
+  {
+    "coin": "BTC",
+    "month": "2026-11",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2026-11.zip",
+    "sha": "984610400ab023b5f275c6cb8fcc748270d56738524f70809111349d462fe6d2",
+    "rows": 90
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-03",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2020-03.zip",
+    "sha": "b6c61ecdb1e30b57ff0ad5d54ad7ceca26c4e786789a6811a95afcfdd9ae2e46",
+    "rows": 8903
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-03",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2020-03.zip",
+    "sha": "3e887a347ce3742d23539fb7d26ed01892f54bea24db7ffb0db7e96739d832a5",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-03",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2020-03.zip",
+    "sha": "a11b0c3d7f69a3b0e52290144063f720a7152e63e47a55205fbdeb4bdde9b75f",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-03",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2020-03.zip",
+    "sha": "0b9edb31ec6aedad0248d54e89b7ea5ff3cc4ab719519751db3de334caf54303",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-04",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2020-04.zip",
+    "sha": "d137a9365561b90af8a5d18ccc0e16e74d163950e4f304b5a096ef1814340c74",
+    "rows": 8610
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-04",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2020-04.zip",
+    "sha": "ade829ccbfcb11d6415bc2b7223756d46f1264a425fcc516c3a9045dad13c2ac",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-04",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2020-04.zip",
+    "sha": "481593e9d94f38aa24dbea3cce80cf2c3038ee36900644fa45dad9ab45a5b61d",
+    "rows": 720
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-04",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2020-04.zip",
+    "sha": "ce2208113358208182eaae41971fb5762e1794a04b4a606368416d08eea2d41b",
+    "rows": 90
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-05",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2020-05.zip",
+    "sha": "65b0bdad583b2c1c252c2e086dfaaeca5cd4367791a8b7bda49cf40689d7b946",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-05",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2020-05.zip",
+    "sha": "1e37fb36087fe4d92954a7ac2aa123e0e1e4475987aa5c02aecf0e1496e1e1bd",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-05",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2020-05.zip",
+    "sha": "705f7ae15d442db26a36094385b0893f25183f69a359c2b0cb49947fe3e2f63e",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-05",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2020-05.zip",
+    "sha": "77f5790ae26f95caee52b58317ee65d13b0eeb61f73d83482fd5d3aa153ab300",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-06",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2020-06.zip",
+    "sha": "0e2829a74fa6a86d960bfadb0cfc4614194680f0ba0ebf0add52481a8edcdb88",
+    "rows": 8598
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-06",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2020-06.zip",
+    "sha": "3149794997cd15fa1e1508b320aad6d7fdfdf9d13b536d50964c2eedde923d67",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-06",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2020-06.zip",
+    "sha": "3de5ba039bb256b2f0032af6cbbd6adea776ee6d2daa4a4a492d52c757ea0867",
+    "rows": 720
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-06",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2020-06.zip",
+    "sha": "2e6af078edbe3e0df30d12d0d381652949572ce514222a257efe1f4eb145dae0",
+    "rows": 90
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-07",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2020-07.zip",
+    "sha": "f0f51d17eb524c2332f6aa4190bdfd58b8a83a878e30ed5274ddc449f2c3c94b",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-07",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2020-07.zip",
+    "sha": "e25ba6c6a8298ff1cb1f2951e7707536232a6236102476789bab050964a7d62a",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-07",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2020-07.zip",
+    "sha": "c942cbef88ef2b164390d83eb2b046f7f597621d5b73b497e8f7b62b4921b0ff",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-07",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2020-07.zip",
+    "sha": "1983ad90e1d1f98eefd2c23b9eb209d26e4e2efba2f4e8b5e662e8a7d563bc56",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-08",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2020-08.zip",
+    "sha": "3a858a527aea394a79af04eddc42e82c4a2420a8304b8c26df687201f2ab1e26",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-08",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2020-08.zip",
+    "sha": "c12064c6cdf84616039035be71792fb61b57715e9fb9a828d1e85b8bc0667303",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-08",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2020-08.zip",
+    "sha": "ffa2a06471a5b0d5faaa3b26268bc36fb2d258707d0cc1d6dc118d1e3efd6641",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-08",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2020-08.zip",
+    "sha": "d4e766270a078741387ba564103d285ad9a2c05c7e6df9ad0b03619248bb041f",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-09",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2020-09.zip",
+    "sha": "1487127dde3409176206218993fd1abad309fdea75d8c2d6b887a215218bea8b",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-09",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2020-09.zip",
+    "sha": "4e32c60c5eeb35a13e2e027157483f1f32097c285e1eb75a11d3988785d4e5c1",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-09",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2020-09.zip",
+    "sha": "eff468de98933d0f8654f5965512dddaa423a8ea82d498cad3fc6c43166591e5",
+    "rows": 720
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-09",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2020-09.zip",
+    "sha": "cdee5c299c22dda85a5d5449e19250f7bc66c0d52759f9de0a49cc233520510d",
+    "rows": 90
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-10",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2020-10.zip",
+    "sha": "c41bc44926334bddab99bfdd546457fdbc7d22790ac7faaaeb66f2602cd9ac07",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-10",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2020-10.zip",
+    "sha": "b15dcd667491f7a5529b296f70515b312474d6bc0c2cd8263059c386a0c2b135",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-10",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2020-10.zip",
+    "sha": "b35b15281b761feec33d9abb1702507246cc5087546bedf2055c189a403088c0",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-10",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2020-10.zip",
+    "sha": "47749a38b41b185d786af96bf41c796edf8ea517cf76d6d61402974c629e0239",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-11",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2020-11.zip",
+    "sha": "4a75afc2b9c878b7d46d5b624e627b3f9a0670f053095888afccb88d70ba7e6c",
+    "rows": 8628
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-11",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2020-11.zip",
+    "sha": "059f6b8585dd66322bdfb1f8c8f75077a9e66c0def11631f225468bcaefbc472",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-11",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2020-11.zip",
+    "sha": "9ee2c0d87745f8325d922ff83292b30d908c49643a4cd03b1a2108ca9eeb73b3",
+    "rows": 720
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-11",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2020-11.zip",
+    "sha": "9b02376eaa04be4ec2e201b492ef2a3c34dc61542492c715b5cea5dec5f01d36",
+    "rows": 90
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-12",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2020-12.zip",
+    "sha": "c927008a5339f14ba2e20e63d2335512b731a152f2eb0d5b38aad8520abce05c",
+    "rows": 8870
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-12",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2020-12.zip",
+    "sha": "2c097c2db6f33d4517f5ab1a6f43140538b752bb7d1a7f48337b478e12cbdeb2",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-12",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2020-12.zip",
+    "sha": "ad4c3a63d21e4c055faa7c33f1da2f0ce4a0270b0406300c88c9b8feddb5fa03",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2020-12",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2020-12.zip",
+    "sha": "f99267a3fef35dd201e76c8338be877fb52883376b4cd0acb890a1387de0b0d4",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-01",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-01.zip",
+    "sha": "db96dc51d4a85d6d3c125592ade0af58b6379f14b87daa04ffc4e70e93f7193a",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-01",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-01.zip",
+    "sha": "8dc831f63e33755739d465e586cbe3e520c1bbe1227b1790b17cd21bb9a547cd",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-01",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2021-01.zip",
+    "sha": "28112bf60b5cec120406b92a235ee107cdafbec89c22ed9b90bfe69d3e8a6d51",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-01",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2021-01.zip",
+    "sha": "4c18c1df8904dea9770aeba5326d26b3fa9a3ffac4891f5f7125d4be2da847c0",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-02",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-02.zip",
+    "sha": "fa4d766b72174fc35d443700f5101d8b48c17f1665187947066bd7d426f05da3",
+    "rows": 8049
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-02",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-02.zip",
+    "sha": "4fc5a26b0132d58de647b392826fd56edf4e627d83d1ddb8fb0c06c25afd1fa6",
+    "rows": 8064
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-02",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2021-02.zip",
+    "sha": "521e74c84cda16cb189d02c83ee4b7c9ae74430721f0020fc65a312a8134b8ba",
+    "rows": 672
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-02",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2021-02.zip",
+    "sha": "15e9a939f253a11fc1af2858bb3844f3d39019ccf7efa66a9456f0f60afba3dd",
+    "rows": 84
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-03",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-03.zip",
+    "sha": "b8c191e1f3980583518f3340e181f4f3b125d313ed329d64e7b6e772b1a5b0e8",
+    "rows": 8910
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-03",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-03.zip",
+    "sha": "524028d905ad2ed73ed6bb38d16191741c8338a48d1765310f25b567e2837723",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-03",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2021-03.zip",
+    "sha": "5b0b6acb24c77a35d8f4459cbaa5c1b45fde7e9b062e6054d2c9277baf2fcaf2",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-03",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2021-03.zip",
+    "sha": "2bcaadc8206cb8d76a26f0f3cbf97020b747545b0e75c3dd8a3b195b435478a5",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-04",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-04.zip",
+    "sha": "463e140802908fdea8cfda06baa26096c4f66f25add9bfaeca849fbd342cb194",
+    "rows": 8554
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-04",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-04.zip",
+    "sha": "312d810fa2e03b6640aeceab01cfc95ad64a3333ccf9c353950c08ae3a125e16",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-04",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2021-04.zip",
+    "sha": "eb0b77c2f3f483a1b311ea54f9f9200ea0745dbbc44f601a14d015a69a10b3eb",
+    "rows": 720
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-04",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2021-04.zip",
+    "sha": "2fee34e8b9b6e828d01bab0df1c67104f7a98f3c063668c8db627b802ffa5a95",
+    "rows": 90
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-05",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-05.zip",
+    "sha": "49a3717b41ccc98fa82e3dbc0c6ec98e707db1f6779a90839a4d02de4ae5741f",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-05",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-05.zip",
+    "sha": "37072bf05f50f78cb73f81918a864718aadae38f74195e0e19348e9eae085cbe",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-05",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2021-05.zip",
+    "sha": "74c0131b01e5bb2d9df34995f06c12b201504f9da7b1906986fc153369cfcb37",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-05",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2021-05.zip",
+    "sha": "21809ef6691a1441bd55ba4af4494a038d1a399ae0ae432e80cb41b47d71f3bd",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-06",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-06.zip",
+    "sha": "178eed2c979e8dc81c7e3b6eb53ba875f944d79fefee83260039612a333436bf",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-06",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-06.zip",
+    "sha": "005912a99d12ce0f09310d63b8c98563db2befad017ecf2b2b1776c047cff39f",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-06",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2021-06.zip",
+    "sha": "01f470842a7ff6d48f9ef2fdfa5b6b1d080f4abfc36f1df9b1c29cbc0fa4aef3",
+    "rows": 720
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-06",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2021-06.zip",
+    "sha": "8e58ccf8f52c69c55754492daafadab92d4ca8c8bd027f4532582d06e9f36063",
+    "rows": 90
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-07",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-07.zip",
+    "sha": "30ffa7ac32984df30f49f6852cf24ecf964fcd815f593dbce9992e18827deb03",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-07",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-07.zip",
+    "sha": "2d13ae8d38a6c413d4f9d3627eb89e12396087742353ff8fd9190a534f0148d1",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-07",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2021-07.zip",
+    "sha": "f151ba5903a4697f559cc711d554688cdd2891251d586492f441b02cf50791fa",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-07",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2021-07.zip",
+    "sha": "f8f538bedf642052e428cd25f3134784de6e62a136e76f6a07ea6e79dfc9c39d",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-08",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-08.zip",
+    "sha": "1f30d155249567e4e9b491ec12ad5daffff7539786ec02df69531efdec594614",
+    "rows": 8874
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-08",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-08.zip",
+    "sha": "4d5138de39a1c8bc57f99a43f178994de3dbd8446f068d394861d4b2ac356460",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-08",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2021-08.zip",
+    "sha": "5082896f63283d0555203db4bdd044c219bf2120bc01eee6494424f8c10dc922",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-08",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2021-08.zip",
+    "sha": "0120b284bde23d077e1e26e5e4b56fd3e2d1d82a3a7fe0e9de26825b9fc9c0db",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-09",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-09.zip",
+    "sha": "9adfc48da0974f4e407eb2e02cc88c3c65937e2e3fc4aef56e15fcfa9ce8c34c",
+    "rows": 8616
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-09",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-09.zip",
+    "sha": "37b66bd6ea6139333d8beae841b02779bcfa48d04c5c4c960653f7c4616abbeb",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-09",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2021-09.zip",
+    "sha": "797a255197404d82ef73b8c6151b67db8e6356d394f0cdcf8a319984d480f06b",
+    "rows": 720
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-09",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2021-09.zip",
+    "sha": "4b4a94cdafbb8fea7762c266aa79b183700b7c9dcf7e981f7fdbe9372f2eec66",
+    "rows": 90
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-10",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-10.zip",
+    "sha": "fe980c4e21efe5194dc832467e8c4f4da917a10592505408ff102d694d58b8d5",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-10",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-10.zip",
+    "sha": "f49d0dcda7d4569cfcdd9fbec1915d6b57f05249ee2d92f756578a1f68e34d41",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-10",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2021-10.zip",
+    "sha": "ad209b848a25b07ac18b0eac05ea69933f8d1f06c302a860623cf34e26a36fbb",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-10",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2021-10.zip",
+    "sha": "4dfb8698f6951b2c66229e1c687977eae0778bb703d6268232da2ceb3e9b5e6d",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-11",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-11.zip",
+    "sha": "c52f4ab9882607ee8c89366dd189b410eb38df3b02a444031668f4763d0045e0",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-11",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-11.zip",
+    "sha": "92612214268e486f1757bca694955b79702d26391891e43d817ae3e6ad81217a",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-11",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2021-11.zip",
+    "sha": "4c98669c386bfb0ceb90056005ded404a7d2bc68df89ebfa2caaeefffad4160f",
+    "rows": 720
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-11",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2021-11.zip",
+    "sha": "d9a7e22a237717f23d4b0505f14613359b7ea7831b23a78653a891cbbe3d521c",
+    "rows": 90
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-12",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-12.zip",
+    "sha": "db0dd70c525f0eb5a2d644ae82a06a106fee0d917e29465c79138ef6488fda00",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-12",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-12.zip",
+    "sha": "c3f112a6f469d032544ad70e3dd79134bafa1e575ba93c840307f29bf3781c00",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-12",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2021-12.zip",
+    "sha": "7c15a005c4dd21a0b41d767b1c0e881f7687ffe9fe580d37632965b2c797b52e",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2021-12",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2021-12.zip",
+    "sha": "788d5c57e7cbc8e6b94ed4d7672618a85311edf1d7f0888083410d0d3389d811",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-01",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-01.zip",
+    "sha": "f13baa436610014997db575fd3ae55a37020befd3b5e53ca8dac90f4981ee475",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-01",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-01.zip",
+    "sha": "52edac4dd740a1473a60784e5386ecc5afe869c32bf3d14241f8592c61f2b87a",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-01",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2022-01.zip",
+    "sha": "da76759ea210e7e9d33bd6be1576dd6fdd32f7a47b37b7c439c3fcceb025c5d9",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-01",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2022-01.zip",
+    "sha": "9f5bd01450b05a8c5e48cdc99fa147e85c82ecf7ee7919fa543a4e6039a2b98d",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-02",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-02.zip",
+    "sha": "f1371857dfb25448ad06ba35b4223a6344d56fde3036961fd497e215bed74294",
+    "rows": 8064
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-02",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-02.zip",
+    "sha": "58ecd62425e420864ae10cdd360235baa62b0d06b27b3b9e3e3812af531c53a2",
+    "rows": 8064
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-02",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2022-02.zip",
+    "sha": "c37f3bba2c61f63f78ba60aeed23067694fe64d7c2ef67e99201932560a7e1f7",
+    "rows": 672
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-02",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2022-02.zip",
+    "sha": "9c35e30327ac8915cc1333415b7d5018425781c81918e349d26b734525fcdfe5",
+    "rows": 84
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-03",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-03.zip",
+    "sha": "d9ce96e52990ca65357b56577ab044ff9b3667ec8880e21a18ae4cb0452ec394",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-03",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-03.zip",
+    "sha": "dcafa67a48e69dd71503f57bada44466a2c4d189da65f712fd60114cbdb4865d",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-03",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2022-03.zip",
+    "sha": "9f85c7467b29c35f71e8d55c39e00e042d511cedb4270799a06f94bd706fe5e1",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-03",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2022-03.zip",
+    "sha": "3de0714a2b2582029b32147815298b6e67e972e776ca3f68a4208823b4109404",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-04",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-04.zip",
+    "sha": "89bef0dddc196eed5daf8fa10f76911a73c3b193cc34be50e69dcf00dd2a0164",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-04",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-04.zip",
+    "sha": "083b9d65a1037d2070e19ec143d28fc235956d998b317e9e77dd0ff860db97a3",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-04",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2022-04.zip",
+    "sha": "b3004ffea66d1e27160d8355ab8692254d272d2fb9a0f6969f5afa4ab033cba3",
+    "rows": 720
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-04",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2022-04.zip",
+    "sha": "7c306ac8b6275a857b064916080e0b6ec502b25a4501c84c3fd2c0b077425de3",
+    "rows": 90
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-05",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-05.zip",
+    "sha": "631ca856c4b909bc9c45a033a3f6eba7231fcad80239af8c184503484e1e6f10",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-05",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-05.zip",
+    "sha": "389ba3691e715db0a97a41be127a9a7db1b69cf61107f7f3152105a2bc9e9dd4",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-05",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2022-05.zip",
+    "sha": "713dd69910c2d39209e1e3be00c415044c0df017126cb2e0df914dbeb62fbae2",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-05",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2022-05.zip",
+    "sha": "c458330243c9d8e048ffc7168c9e3c077c01bb82b1644097a4893fee34069b78",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-06",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-06.zip",
+    "sha": "b4a00669269b1b9d7dae3f0290c9520969878e59c81d11e45e6290dd22a228a5",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-06",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-06.zip",
+    "sha": "6cc0e7353832b0f010dcad1810004cbf4c1d5e3edf0060d1fb938c01ab1f8042",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-06",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2022-06.zip",
+    "sha": "7baa832f63d629692d6f57c7840ff4c77649c2f717ca1a8fe485a17f67e1d33f",
+    "rows": 720
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-06",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2022-06.zip",
+    "sha": "f6f3a69b656b91500b41501a230e663ccc3c1a65f46273595b00682d8f6fabb1",
+    "rows": 90
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-07",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-07.zip",
+    "sha": "fb26b59b4e170622098e74e5978251798cb53b34478221a1df97e078a15b284f",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-07",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-07.zip",
+    "sha": "02ec356ca96dafd9fb1d91ce6bd1423e51dd5fb7e9480c7e240fbd980a96b2c6",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-07",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2022-07.zip",
+    "sha": "dcd76948acedd02c2745c7a449ae09579f918cdf60102ccb3e2cb1743ce42729",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-07",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2022-07.zip",
+    "sha": "17826e5591af8660a7fed74d60e24eee77c822cf0d901dd8af355a10a36699aa",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-08",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-08.zip",
+    "sha": "f46bbed97b65e2336f58d54459fbfddfcff4711991186f3b0f9de3aea33b1e8e",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-08",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-08.zip",
+    "sha": "41cc5b96d9b269f13f560360b3fb0266b2f4056ddf93e87012b5aa4b33b75895",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-08",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2022-08.zip",
+    "sha": "31394dcf1a84655a3e003200d228f70dfe35487e22cba54de7cda9245b72b950",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-08",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2022-08.zip",
+    "sha": "a2680549de5e087566f4d323b3a812c2b9863528c6bc49b0e551cb42c381bb4d",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-09",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-09.zip",
+    "sha": "ee4b7d51b8452853f43bb744519d4450e9067684752b94d09742db2017c5342e",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-09",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-09.zip",
+    "sha": "484e19a5b151e8bb58313db8e2a6b52e5bafcbba2161627557299c09ac185160",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-09",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2022-09.zip",
+    "sha": "51f5ada75af692d6e95abdcc2d84dd521d03c52d187d0b870057c430b14e10d9",
+    "rows": 720
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-09",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2022-09.zip",
+    "sha": "816e4de946d9f854cc457c86ca396b9cb49b46e80cf44941b59b9ad2124f2ef8",
+    "rows": 90
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-10",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-10.zip",
+    "sha": "d28bfb55b8f995bdd04818c57c5b2160a3a8f3cffd0b942271cb54c7ac37697a",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-10",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-10.zip",
+    "sha": "34186a7eeedaab16df560f181e9867dad615f7fc66132452fd0f189f6e0e016d",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-10",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2022-10.zip",
+    "sha": "95311f377e0ec8ef14e2c8c81599760b03a5f97dee3d1128c8d5077d29d2c2b1",
+    "rows": 720
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-10",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2022-10.zip",
+    "sha": "e434c29eb544cc57ff574e38685535bb7d04703aee54bc5d52f53cea372810e6",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-11",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-11.zip",
+    "sha": "cf149e49a8b0152c9a13635cef7b61bfafa9180a38e47911f6c73e46e096d19d",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-11",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-11.zip",
+    "sha": "e52ec07a3f67635d8609462e30c61fcafed70283da3ce937a1bf95defcf602a3",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-11",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2022-11.zip",
+    "sha": "38b21c96b1b365f5130178dbbc601f3d45edec573678fbef9cf5c119868bb975",
+    "rows": 720
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-11",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2022-11.zip",
+    "sha": "4f4e52f176f69e99353959d287874a4d4a135b5bb4ea85514dd5a3e65958b2d7",
+    "rows": 90
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-12",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-12.zip",
+    "sha": "5c914207ec0652c4338a9da34d260de93613ec0d290743415015ac0d8eb8fc65",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-12",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-12.zip",
+    "sha": "994d8f327addb8e21befb2eb071154a6b7b437929185f31edd8e6b680503fff0",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-12",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2022-12.zip",
+    "sha": "417a07e86f134f8cc99a0a412653651c577a805af0577282c1af03498ea6b820",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2022-12",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2022-12.zip",
+    "sha": "8cd0e885d63b85ee602d80eaae956f9ee3e0e25db264eb5c74026a9ae0d71f4e",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-01",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-01.zip",
+    "sha": "128846e4dedbedf4692637e9460cd143afe0dc9184cabea74d193373243caa6f",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-01",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-01.zip",
+    "sha": "35559dbeb0ada2a911c393195ee093be3b75af182c86db7606fb675b4fc8069b",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-01",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-01.zip",
+    "sha": "6f3b17e6b2e1c7148dbb5bf81cd7f58252da87f7d0831edba38a4f81a8ae0c46",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-01",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2023-01.zip",
+    "sha": "5647d5978092d220eb14e11c7854d86815d0eb6204197e37b4808cc599e986f3",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-02",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-02.zip",
+    "sha": "17d0ce47f0bc993d8183547fec8e8a08408700da265296b86f44bfa8c574ce79",
+    "rows": 8064
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-02",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-02.zip",
+    "sha": "35450928b97ee857c3141bf12b3ab6e5def5ed5948efd47a2925ab24c378aa3d",
+    "rows": 8064
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-02",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-02.zip",
+    "sha": "47b99057e2ea8bda8a6d266a34066b8c23954c4b1fb2a21d29f3697b2f69358d",
+    "rows": 648
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-02",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2023-02.zip",
+    "sha": "7da37820c15fb08600ae668551d0b724326b8f71d761582990721059280a221b",
+    "rows": 84
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-03",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-03.zip",
+    "sha": "048244294ce3d656c9d29a376cfd244df6f6c604bfe0d070888fa87a528ff0d4",
+    "rows": 8912
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-03",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-03.zip",
+    "sha": "f89bb4b01e41fe8f4810c0e4b9de57ff7b475899c6a22073d1aaf423e1d22032",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-03",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-03.zip",
+    "sha": "05dc0ee541110207cf24ff95b062fc084bb000708000caca25531898f5795a8f",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-03",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2023-03.zip",
+    "sha": "5110b60cbbc5f26048ce02575c26444ea2ed497baed9a5609e118359e1ca3b51",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-04",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-04.zip",
+    "sha": "a7d6f75934374f8b2e60724a84c9818e0ce05cc21aef4369bf8b1e54539a42f1",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-04",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-04.zip",
+    "sha": "4ba229c7197ebe93f03040b2c7a20d87b1d8bffc34e238dbe4c6d4cf59a2bef8",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-04",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-04.zip",
+    "sha": "7627d0f3176e6819455c8ba6a963178bc93f512dbd63cd396d1ecf5699bf76e0",
+    "rows": 720
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-04",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2023-04.zip",
+    "sha": "fa3a3cf7c3b8285687ae8c8014eed8bc58ad3ceb33ccb62ff4298048213c0e6c",
+    "rows": 90
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-05",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-05.zip",
+    "sha": "63f53de454616bd678b7df3a7e66b5172bec0f197d039c3b782fa17df42cd56b",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-05",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-05.zip",
+    "sha": "264912ea6a47169a50f3cc32b68f80777a508e6080e7c47d430e25e631f7bbef",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-05",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-05.zip",
+    "sha": "fb2130fb406eb670b51104a8d216b0e43fc83181bb0f0f4c9f4ca99f7037bee9",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-05",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2023-05.zip",
+    "sha": "bf890ea68d979942ed296b058390eb98b0b495547fee2117d3b76d5e7f629b24",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-06",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-06.zip",
+    "sha": "72ac52281cf604c6b0da9fe5dfe15e47ee2d6f6216c5e9bc9ba1ca6963d58607",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-06",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-06.zip",
+    "sha": "602809959313359c392a4e6f4444abb8fa28101b88654aa96db92e80453273be",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-06",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-06.zip",
+    "sha": "b8576b817b4a585346d64c79d7c0793c9c937bd4b9fc58723d4d0ba6ed1925af",
+    "rows": 720
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-06",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2023-06.zip",
+    "sha": "b3ddac1309f9a684f4e811776a6c09fb2239bb8d1ae0ff4bd342a1c32a5e171f",
+    "rows": 90
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-07",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-07.zip",
+    "sha": "d37fcd84ce94b5bcef25c467cc83caa17187a955333fdd8e2698c06553893cf4",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-07",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-07.zip",
+    "sha": "ab52d58c4fd0107c1e5cf464cf139e99ea23333867761b4b9660910897749cd6",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-07",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-07.zip",
+    "sha": "978c33e4a464eef0cf89152012af0bfdb7486a0eed391596beae33afe7af0e6c",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-07",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2023-07.zip",
+    "sha": "82577976d8acd886fda84179ee38c9e7ef445732c3b6a062d6ffd2a9e3cc30bf",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-08",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-08.zip",
+    "sha": "6b57b67b546d7565361f613985f2006fb6bb2a20b9898932f1a7ed7bd7889da1",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-08",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-08.zip",
+    "sha": "cbf366e29906887a278a2cf43a1592ef3c0c52b01dc5c3bad637d3ab6356d56d",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-08",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-08.zip",
+    "sha": "4010228173913d4aeca143c34aedb3bec99741e4d0548ff94f0d2fa113aedd1f",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-08",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2023-08.zip",
+    "sha": "cf749429c366cef3302a804b3e702937e5f1a77aeddc5b628dca7da547a8935a",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-09",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-09.zip",
+    "sha": "cfa30fa2cfb5b52414e92fd4ec43d15b45ccad829a72bd0ec59dc91b626f8a96",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-09",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-09.zip",
+    "sha": "a0c54377ba4b17c4e1016770cee160c71a5fb0b6fd1041cd5f626e7575f89afa",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-09",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-09.zip",
+    "sha": "94f99da71e69e202b0c854d827e8665175471779376efe5bb2735e5659da19f4",
+    "rows": 720
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-09",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2023-09.zip",
+    "sha": "41ac7eb67a46d14d97daec4c37e8229df5ac6b165639ad4b2c54bc7374930341",
+    "rows": 90
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-10",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-10.zip",
+    "sha": "cb38c060ae4611abc6c0310a5b54ce43c04a1dee0f29cff796ca3d6f3c7a1ced",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-10",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-10.zip",
+    "sha": "86f85f8e53cf2ab27f7c06589fede27d4329d78b2c7d23de06caece7664dc995",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-10",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-10.zip",
+    "sha": "77c49c7e7a5aff5b9af8f79fac90d60dc34efb83a03dc5cdf21e6ce935169ba5",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-10",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2023-10.zip",
+    "sha": "ccaf4474f0dc94adedd4330c14995f338186caa2cc9fd0d2e2c55f74cf263a5c",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-11",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-11.zip",
+    "sha": "3e228a58bd4eae3e3f8dcca5c3abb05d96bf4b0353593748e5c28ba725f1ea50",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-11",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-11.zip",
+    "sha": "17de88d37e1f3c1c583a2caa2822d9875f6c937470ec05607285854b95a92eb6",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-11",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-11.zip",
+    "sha": "540e1cfc450555f4b4bf66597d2f53d3ef2aeca259628c2e3679a0328cd8cf62",
+    "rows": 720
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-11",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2023-11.zip",
+    "sha": "153ec1450eb5d999ce253e2c7ca2e81b79a523ff52dd18b14faefab8212b999b",
+    "rows": 90
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-12",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-12.zip",
+    "sha": "79f3877894684fc7677abe104a75e1d9517b11a0d03a5fc6a6a7062d18a98dfb",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-12",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-12.zip",
+    "sha": "df31bb309cdecc733892da2317a121af11a05fdeaf134f84de2e64acb661a429",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-12",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-12.zip",
+    "sha": "15f8b317ce9a72b95c2f7b814cf354a3be7899c716b1da4bea5f9741f1a4bc72",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2023-12",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2023-12.zip",
+    "sha": "91bdf41566cebb86c6f0e3646b0037de9c22e14ee2f592c5722c7e4a19c91119",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-01",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-01.zip",
+    "sha": "4d7c7993753a610111eaf642595593bc494018c1a6d9c56fd2e4637947b0c706",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-01",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-01.zip",
+    "sha": "ee18594550f61949407da03e79ff4107c3eb528316b6bba47a395e727b2382c1",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-01",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-01.zip",
+    "sha": "69cbd7f53ebf1ce8f7a10181830a931e08e843d7ce0060e9f173f932f3b7510a",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-01",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2024-01.zip",
+    "sha": "5a71469b0b363886df904e784dddefc484dd943334b1fb7454713ce4ed715a4b",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-02",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-02.zip",
+    "sha": "1d8853dad965a879dfbe1337a34b8dd0f5720ea63d08c111baa6fd80b6d8e3e0",
+    "rows": 8352
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-02",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-02.zip",
+    "sha": "a9a23201cd264997e556edce2a043c96935b6a6c36a36ccc20866bb53c7e6bc2",
+    "rows": 8352
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-02",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-02.zip",
+    "sha": "365bf9687593496872696454674a4a73183112bddcd1c894b000f6a66943a9db",
+    "rows": 696
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-02",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2024-02.zip",
+    "sha": "915fad950c48935f3875d88992b8d78290bc8a6fada44408e3ed14aef9a56670",
+    "rows": 87
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-03",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-03.zip",
+    "sha": "60effd672bfd20e90a660e669ab910a73e1efe15e8da3f03025f886c1311a397",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-03",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-03.zip",
+    "sha": "7f76bd08e541a8364672afab2446a563a549be51ae5066b806d01fffed3691a6",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-03",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-03.zip",
+    "sha": "2e04fe5bc9bfba00ae5d5bf74cccd2cc74c86a64923600715f309a1f20ff316c",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-03",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2024-03.zip",
+    "sha": "e9c1d0f3e7e3b493277c7f826afb223482d56bdc7611144d398ac10e47307907",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-04",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-04.zip",
+    "sha": "3a1dbd4846d83c1d2c41ad79959aaba7f3ff2eb955d554ec0160b427ba7c29f0",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-04",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-04.zip",
+    "sha": "635ec4eca93d49d9352f13e142f73e706b4823411373fd4d10c862d4fa19bba2",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-04",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-04.zip",
+    "sha": "ebbab0cd75059cd87171febce99b34bd9cb78d7d1ae0db76f50a8dcba4726eb7",
+    "rows": 720
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-04",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2024-04.zip",
+    "sha": "b54c9f05af116ccd921b32b25960ae26954c4983992d44f2390bf1de08b2c724",
+    "rows": 90
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-05",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-05.zip",
+    "sha": "96c249da6af9da772b8f46126ee15fa2335e7f8b384b6f0b92ee5e9eaa4fb187",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-05",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-05.zip",
+    "sha": "c89304e9ea46bb4c164bd239593587d40b7b4ccc8bcf41159f7c035cd4f7e61a",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-05",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-05.zip",
+    "sha": "51739079dcec6b65dfc3b108f1f6d009a8e92a3ee60425dd8384e7604974a7be",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-05",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2024-05.zip",
+    "sha": "8350ab4d61b12ec61539611e30809039f54814213bc4c937609360b1ff28b5e0",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-06",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-06.zip",
+    "sha": "15bfae49e9b625e93e3ca8279990b0328e813ddf2fe2d1bc0fb5b052a9c3e547",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-06",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-06.zip",
+    "sha": "8687fe1dec24ec105776408c1e2009f7bce8f3055067504b7fd8366e8992ed67",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-06",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-06.zip",
+    "sha": "e16d550e6995d44bb5820218e1a817012be1495790c1f5074e31d681f13c2cf0",
+    "rows": 720
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-06",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2024-06.zip",
+    "sha": "def13f4a478c28b0111fb24c57f95fcee80e71982ed74f12e465d20d328e2275",
+    "rows": 90
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-07",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-07.zip",
+    "sha": "d53523ecc2c405137b0f4f5b1ee38d88b27f340d8a47ff3eb55e331aecefea96",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-07",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-07.zip",
+    "sha": "6232f987221a762ced83e01a342e20efd1c2512006c3179ce720249f4dcae34e",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-07",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-07.zip",
+    "sha": "7f296e401087e50f3156779ad25a67e29b138cf35aa8afc89971e0862b42011e",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-07",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2024-07.zip",
+    "sha": "9d236281ab6430250ad2b472cbbf03812a40aed42e73c8339fc6be55a2417a82",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-08",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-08.zip",
+    "sha": "8a95cb8a0ed49c9ad09c07d51512edd8449473ef04af6018cf389ee085679ba4",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-08",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-08.zip",
+    "sha": "ac7339c51ee1ddfb193a2ed60b94c37f26fd992153697cec5dfd7b3fe8442b7f",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-08",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-08.zip",
+    "sha": "81050d8e794a6c82a728a2ef1aeeea825ded69960aa905742796c5244eb7febe",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-08",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2024-08.zip",
+    "sha": "e17684bc761924eb5e1912c52cfa997eddeb99da303e68e28f6f37369f672b9d",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-09",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-09.zip",
+    "sha": "4a6895e3f5a34f41998487460a6d2aa7aace8985bff0e7acd1cc541d92da9a35",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-09",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-09.zip",
+    "sha": "eada3d2be75540fcb1b5c460ae54dd8e6d19acf663999d1e74588f540af5c3ac",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-09",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-09.zip",
+    "sha": "5c98619433ccccb9484dbe9e278dac80b40944f63440941ca60142f4efa415b2",
+    "rows": 720
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-09",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2024-09.zip",
+    "sha": "ffb6e7441053137cb7ca81cc83bcdd996612f7dbb15aa2e168a7ee521f8cbbca",
+    "rows": 90
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-10",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-10.zip",
+    "sha": "fdc52e4f80900ae74a000d36ea13cb4b43e30851d33a24de8a261c2ed7eae036",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-10",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-10.zip",
+    "sha": "62b30d2d48ce556936a33c7b524dfe2ccf257c514bfd548986da837c4b641e8c",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-10",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-10.zip",
+    "sha": "b9a714d6dfbf51f58b0fd8d0124929b05c59a57fb607b04ea383b6262650e85d",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-10",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2024-10.zip",
+    "sha": "2124978c335473a5d9c0f0e9f238193d56c21ac7e250e065a36e9d1201beb049",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-11",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-11.zip",
+    "sha": "f8108737e97a93373c9bf0a4e159222ebf7ba6b6f2d6e04c562563d61a3dcb41",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-11",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-11.zip",
+    "sha": "f6d6855da5a73afba5e8e6b349fbeb7dd676ba7799583c1652032843230b9310",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-11",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-11.zip",
+    "sha": "3c0cf3885dce26b780090fdf7d6b7573648ba3c33fc17ad6bd20df7226e4ebf3",
+    "rows": 720
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-11",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2024-11.zip",
+    "sha": "636a4c7c86445c2774b4eae8598c480fcbc57de7dde5d40f6937c7fac510797c",
+    "rows": 90
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-12",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-12.zip",
+    "sha": "f02545d5f40476d577c86560ef93d69aa0ac75c03c92eacec3950abb3d4b5c0d",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-12",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-12.zip",
+    "sha": "13f2c88d1a8a110262deae477c45b90550f1dbc3d74e3ad93fdc76232562d763",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-12",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-12.zip",
+    "sha": "513d90cb75666a93355d4c6f32928285df9be1c90b34233994e3a66c8c082074",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2024-12",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2024-12.zip",
+    "sha": "11a0847e8aacb32eeb725611fda4fe6a8419c03eb0c16e14dfc3b9287e78ecc9",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-01",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-01.zip",
+    "sha": "356e860d31d3bf5cc7e26c1601716052acaee1352bf7cf01492d4da7b2bdaeb6",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-01",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-01.zip",
+    "sha": "eca9862b43bf3acaf341334d1b2297f800e62ba083ebdd063fc3e01d1c3416cf",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-01",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2025-01.zip",
+    "sha": "37e4e6a5f4333609e3cc790daf51433be168e9a87339c0428318de823f00b118",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-01",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2025-01.zip",
+    "sha": "88c95b99d2784a7baac529fe578563d7e05038a1b8a498b2f59bf81b216fee20",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-02",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-02.zip",
+    "sha": "c68b0d0e7c09715d072e4bb2fa0645db45fbe7fb864c4f5931856be1a9902e18",
+    "rows": 8064
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-02",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-02.zip",
+    "sha": "fd6d5b1919b937798227d73f96ee87c33f0181dd279df4652f2c626344ced507",
+    "rows": 8064
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-02",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2025-02.zip",
+    "sha": "d965ccd306e4749e5e1a0469b0ed1d80d4197b9cd9f4c2b2669555cf081ac8a1",
+    "rows": 672
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-02",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2025-02.zip",
+    "sha": "9e116dd6754484a19ecc41ced40b8dfa7f62c33d41cdc3317336b1e1f043767f",
+    "rows": 84
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-03",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-03.zip",
+    "sha": "21d758ceba0dbb473adfa418dbd5e02b4b9a4acce9979e8b1d210a3d79866989",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-03",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-03.zip",
+    "sha": "9f73747db3c7dd2e48574ddb8696dd2a7b685760ffc62a735d04b758afd09d8b",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-03",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2025-03.zip",
+    "sha": "756e8bb44e3e36ed0073e92427676c6a0399998a4d5c691a8b1ab1eb87f5b47c",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-03",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2025-03.zip",
+    "sha": "62464a8bfb7ba515628acb76d3e2172d33b88805faa2e701a22537c51a17d139",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-04",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-04.zip",
+    "sha": "ed08375d54de44373626013aaaaab1de6bdb808591eef827ec82cd7b27dd6f73",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-04",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-04.zip",
+    "sha": "08402491b8db2e1e7dcb20cef48fb670706640f1ba5345b366de3522a57d3782",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-04",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2025-04.zip",
+    "sha": "8ea8ebfabd20d3cad48ba79c50c9c7de64fe4a366d0b27e8bb447dc6e017357a",
+    "rows": 720
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-04",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2025-04.zip",
+    "sha": "7db62cb5e9f32397dacabb3d571b96397024bda3810bde0799c90f61cb773679",
+    "rows": 90
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-05",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-05.zip",
+    "sha": "dbc0115192fb99b2fe79c143e05caecbbb7cadaed071e582c7b80b32b7fdf234",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-05",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-05.zip",
+    "sha": "478f3a5333295e8a28864ed3561f5597acdc9d2017077d2e9850ea30e435d2a6",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-05",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2025-05.zip",
+    "sha": "f04157e9024c129f0ed90ff9ca7b8c50efd84277397625be01ab8677e3ff9bb6",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-05",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2025-05.zip",
+    "sha": "996aff38f046b50510301532ac5cbdca115afca971c49cb548f50e5d70e18d99",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-06",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-06.zip",
+    "sha": "596ef9b08a4f93bf0f4ac4a209227f3b4244d224003be0a78a75ce688d33360c",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-06",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-06.zip",
+    "sha": "a546295240e8786b3f48670ae5e24f79381b338af97ed904de02adc73c03ce83",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-06",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2025-06.zip",
+    "sha": "0dc2039c33c37922816c55d0a7865895b0fd44a6e12a95e2632508a5d136b84c",
+    "rows": 720
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-06",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2025-06.zip",
+    "sha": "ae7ca242249ca3df06d1222a0c264fe83b18c4b2c19fe656e864f7d081d5e198",
+    "rows": 90
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-07",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-07.zip",
+    "sha": "29fab801a925af6890bdc00d9d8d487c98b52b5efc37fab1d5b4edb8186e6fcc",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-07",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-07.zip",
+    "sha": "fd2af89a8b6dfddd3a2769bb5bd0244454340487a513ba99c86bb7425979c4d6",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-07",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2025-07.zip",
+    "sha": "8f07b4c0665b73e60d25ef331edd350e28cf63c5bd4be6d157a56bfa2a5a11a8",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-07",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2025-07.zip",
+    "sha": "5f2d840c5669ca946529c33f6df32433c5d0cd973eb4adfd40459270c460e7f8",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-08",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-08.zip",
+    "sha": "24a7799001d2f962c45bdfbc20384253ab4ed638d1a603400f1705c97df004af",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-08",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-08.zip",
+    "sha": "f2d7687eecda432ce840b1320f868f56ab9ea0c2304b5fc83cefc5684696b344",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-08",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2025-08.zip",
+    "sha": "bb82a5887e9540f03c1698a6d25e1959fa3d64110ed348bf5b1331a9f7015264",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-08",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2025-08.zip",
+    "sha": "c3fca21c71afb4962e89f8e3d84afe5832019ed8f570ee7c7c299f2436a28b62",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-09",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-09.zip",
+    "sha": "520cc380795d5488a3c4075e2eb5eda2150f36be1fba75ec849a81c41e3af706",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-09",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-09.zip",
+    "sha": "71ee9f99652c07dcea827cd8f870cce49e77203d4c938f80b1c15ac9a4cef473",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-09",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2025-09.zip",
+    "sha": "d0ada9d948691985825094ba218b995bed68df8ead9fc6b599c24fa556941381",
+    "rows": 720
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-09",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2025-09.zip",
+    "sha": "2fa09df245aadc73cf43f837a72c3009fcd7d10c8c4e3db48b2d1021c331841a",
+    "rows": 90
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-10",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-10.zip",
+    "sha": "0b2985915871b2917ba3049b336949dc64f585f0eb85cab388aba8125187f739",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-10",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-10.zip",
+    "sha": "597747fb89e6a6d2ed8029663a7f6310a5b8044b756cc59f4ce83dd3c34e95b2",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-10",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2025-10.zip",
+    "sha": "b66da24edc2aed8e5e53c81d866ca463e3374774f380c2cc83b0b01874ff9255",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-10",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2025-10.zip",
+    "sha": "1ae86c5fb1f15d8792906b746cc7598ebe7e6e7194b74501db79c874e37d7e14",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-11",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-11.zip",
+    "sha": "4cb8b830731e3baff6d671e328953af4143ae91ea0cc9a6e79592fe101d3c897",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-11",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-11.zip",
+    "sha": "49d6fe077f2f2da4febe18952866ff1b607d72a390306cd9fc74863dbfde4b89",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-11",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2025-11.zip",
+    "sha": "ef9cdd5db37a158eb19726ae2242d904546d0bdf1e64b95080b4dcf3a569eaa7",
+    "rows": 720
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-11",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2025-11.zip",
+    "sha": "a3a8abb219373ec1e02e8d1a47015665d180d6130cfe1df71d2fa8fc9de59e59",
+    "rows": 90
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-12",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-12.zip",
+    "sha": "fc28fa37b6e1be77e0a71e6a5759843a9023b9e4c54f0cce89c3bf491451db91",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-12",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-12.zip",
+    "sha": "0723e20236ff44ecc65bc98b7e344fe6d1bcefd204e72684054064c295ca5c5e",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-12",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2025-12.zip",
+    "sha": "f6799bcb0fb888365c9b2598e376451dc2299dfd81e55b674d53c26332f78b3e",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2025-12",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2025-12.zip",
+    "sha": "ef9e84f53a5fa07702958c8700077c8be0a90ec8b3e25110f5611109c3c0090c",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-01",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2026-01.zip",
+    "sha": "f2d482d2611be21f38d0d835b0a5628bc3d5787a10876dd36908529ed19fdb41",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-01",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2026-01.zip",
+    "sha": "c0bd8615649919f64250f8a254b4a282933117e203f8cc9a831d3efd5a4e59d0",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-01",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2026-01.zip",
+    "sha": "115ca21a41c9ab03d82143bbe7a74c0293859466d05f26efa7eb023a58f15671",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-01",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2026-01.zip",
+    "sha": "830cf7797ea6ecdc554ac2d9047a141df1a6a544f4ea58e7028227930462b139",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-02",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2026-02.zip",
+    "sha": "1f583084182d61558324da9e1fc9ee86ab3d76038391197ddc3d7a05bcdae96e",
+    "rows": 8064
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-02",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2026-02.zip",
+    "sha": "606781a505c76025b1be3e7c4a375037f63510293402775efed87a23801398b5",
+    "rows": 8064
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-02",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2026-02.zip",
+    "sha": "65ca765f089e3a1a23f4cbb3a0fc604cd8aef113587ed4983b0f4e50b480f987",
+    "rows": 672
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-02",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2026-02.zip",
+    "sha": "e445f00c81a7fa8361d99b3660f24b4f58e5d952fe301d70bbc72c319bc01a77",
+    "rows": 84
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-03",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2026-03.zip",
+    "sha": "e6576396f0d01b93142b60cd0a2eecc226c78af0ab8cdadaa322b0653354dd13",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-03",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2026-03.zip",
+    "sha": "ec2694016c1d41b815e9c403519c8971a454ef2276987f4ec5ad949bd33674eb",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-03",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2026-03.zip",
+    "sha": "88cdda38aa47458e37af93b7c3117cb38ba2b4eaa1e14bd36a05573894b28531",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-03",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2026-03.zip",
+    "sha": "9f5625846c503a1e94fcdecd2deb37dc8852e341add353fa48c2b9a0cc70df6a",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-04",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2026-04.zip",
+    "sha": "0f46e600fe25093063277f570bce8839eaf8fb0adbc0c852aaa90b8b523e7cbc",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-04",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2026-04.zip",
+    "sha": "94c890bf844ef6c289bcf6d126869a39bbc457aac139a5e0b8cebdf2bef2e078",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-04",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2026-04.zip",
+    "sha": "022c39660a5b6d3a10c77a4f11566e5c2e65792e9b8bfca61231e316c0e967e5",
+    "rows": 720
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-04",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2026-04.zip",
+    "sha": "86160f455478a8b262d96d1516f583355e6e0cec7beeb5784e69dda76f599e98",
+    "rows": 90
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-05",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2026-05.zip",
+    "sha": "d736dcbba5693765ab28580eb29f534206c74a59e13d1dfdb8235827bc8ba924",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-05",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2026-05.zip",
+    "sha": "3a642e9db105c9002210fc4d7f5a99a527d6b52d63823ae17076c1e2d2578eda",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-05",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2026-05.zip",
+    "sha": "8c8eb74b687d1b89f5d50e61970510c528dcb6096e0c63f0c12e011379a721c0",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-05",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2026-05.zip",
+    "sha": "ff926ad3fc48493c26c85af16620b19c695cc1854faa1e7f0ea2ab9fdafc2084",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-06",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2026-06.zip",
+    "sha": "a1ab99b4c178c3a86d4c6dbd234fb52e0ad6f7082440b3ef3223073de9f9b689",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-06",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2026-06.zip",
+    "sha": "f26819283e11870b0b206acea9e084bcd7e3c6a5fb2abb8800ac5a424959e49d",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-06",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2026-06.zip",
+    "sha": "f3321778da750ed4a24ce9907af8956dadd6bf022832b1d54594159ef923100b",
+    "rows": 696
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-06",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2026-06.zip",
+    "sha": "cc6fb028a811bc423b711f6b89de067bf92a2eda61303e1ce0b219b5d3210e47",
+    "rows": 90
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-07",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2026-07.zip",
+    "sha": "b451892abab0f301b31e7c9288bf2c03d7c25cff5e887258e7a721596ed5c0d8",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-07",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2026-07.zip",
+    "sha": "2e9ba157f21fbcb97f108dd263d572cd0b4d6cc1db7cd54446f762f4ce3e6dda",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-07",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2026-07.zip",
+    "sha": "d1d9f24465a6723c4fb59995aa2bfd9d1a768d5c12f2b00278e4bf2128321a52",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-07",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2026-07.zip",
+    "sha": "ece7f6c64d0e45fbd64929dec40bae525fe365381046e367de5ca0827bc623d3",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-08",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2026-08.zip",
+    "sha": "4c19bc7ba07f0f57c2bfcf3ee465d874e630095cf3afadb9d31275d572d20a0a",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-08",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2026-08.zip",
+    "sha": "c7ac44cb1ac58dd231b1a94c9d68907e2b3a8079dbf2dd8a5e744a6234766d47",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-08",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2026-08.zip",
+    "sha": "3bb644e423b6e2d022f671c18a46c7120f064df05ac3b5bf296031afdce2a178",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-08",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2026-08.zip",
+    "sha": "8b843307038b3aedf725b1342003cce39f9526451ed92f407ca80bc637487839",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-09",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2026-09.zip",
+    "sha": "83cf3f7302d0d252898b9fc3175123c7337c796662a58ef24a452024164da92c",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-09",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2026-09.zip",
+    "sha": "143312487ffcc01c174156343fbf05ea48cbfa4e4602937caafb3e0ad3dbca9a",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-09",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2026-09.zip",
+    "sha": "3ce5b66dde611de6f25bc38b17f972aa397a194557e6b1e94abea5c36cd9c9dd",
+    "rows": 720
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-09",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2026-09.zip",
+    "sha": "d1916b9181cf3507ad5a6522ac6587cd84a424941f1a2132ab887f768b5dd4de",
+    "rows": 90
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-10",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2026-10.zip",
+    "sha": "d41c17e9464974ad210de911edc273ae95c3c9fe45104bb0dedd8d2e358040e8",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-10",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2026-10.zip",
+    "sha": "10d747c6a14da77843520e78bbce65f9c2b685f6512cb8cea7fb2de5d3cc3908",
+    "rows": 8928
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-10",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2026-10.zip",
+    "sha": "1249d16d18772b643ad694c8843a29ea530e3959d94a9bf23b5cc71706b05aea",
+    "rows": 744
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-10",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2026-10.zip",
+    "sha": "3aa5114f2e35dfd597354417de9bdb4622bf41e91e667169bd5366e6246e85bc",
+    "rows": 93
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-11",
+    "kind": "spot",
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2026-11.zip",
+    "sha": "16f10fc75c5690f89927db59a95a2c3904046fc97fdb1ea299c880656accbafc",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-11",
+    "kind": "perp",
+    "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2026-11.zip",
+    "sha": "2802f233c1be3ccdb5535d72637dfb0bbe70d307d4f36d521829652ca07bed6d",
+    "rows": 8640
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-11",
+    "kind": "mark",
+    "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2026-11.zip",
+    "sha": "4256ff5e30c3fdd54c909ab8595ba970fa41c2c9f8d592472705da594424185b",
+    "rows": 720
+  },
+  {
+    "coin": "ETH",
+    "month": "2026-11",
+    "kind": "rate",
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2026-11.zip",
+    "sha": "6ae184c75e02e5f3e58daa7d540d83a1dcbd56cc029d89070dc03830b2bc51bd",
+    "rows": 90
+  }
+]

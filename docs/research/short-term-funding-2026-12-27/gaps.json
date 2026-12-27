@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/5m/BTCUSDT-5m-2020-12-21.zip",
+    "sha": "b21d0cdd4d29b8a8cfbfbaafd9f926e12989233290daeb0f4977eefb6489525b",
+    "lastMinute": 825,
+    "nextMinute": 1080
+  },
+  {
+    "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/5m/BTCUSDT-5m-2022-05-28.zip",
+    "sha": "86ddeb4f8d015a74ce14f7ff46c094dec8e179ae7468af7640a331ef1376f2d1",
+    "lastMinute": 995,
+    "nextMinute": 1035
+  },
+  {
+    "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/5m/ETHUSDT-5m-2020-12-21.zip",
+    "sha": "81f8aa24d27cdee0b474b1a31144d596a3dfe96621be7bacd258534ff524c3ac",
+    "lastMinute": 825,
+    "nextMinute": 1080
+  },
+  {
+    "url": "https://data.binance.vision/data/futures/um/daily/klines/ETHUSDT/5m/ETHUSDT-5m-2022-05-28.zip",
+    "sha": "2e53e26c71fd536dc2678f5d6b6b9073b4a717b02001d0bd0dccaa456e18f309",
+    "lastMinute": 995,
+    "nextMinute": 1035
+  }
+]
