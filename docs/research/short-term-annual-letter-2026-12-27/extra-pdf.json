@@ -1,0 +1,317 @@
+[
+  {
+    "id": "1216829817",
+    "title": "关于延期回复深圳证券交易所年报问询函的公告",
+    "code": "300081",
+    "date": "2023-05-16",
+    "path": "finalpage/2023-05-16/1216829817.PDF",
+    "sha256": "c9999010ac348e37794b6577f2f284648dcef40f9b61c1bb79ed927ac2894097",
+    "textLength": 595,
+    "rule": "delay",
+    "paired": "",
+    "numbers": [
+      "2023-97"
+    ],
+    "check": true
+  },
+  {
+    "id": "1216887774",
+    "title": "关于延期回复深圳证券交易所年报问询函的公告",
+    "code": "300081",
+    "date": "2023-05-24",
+    "path": "finalpage/2023-05-24/1216887774.PDF",
+    "sha256": "4aa6eaaaea2a975fadee847880dccac52100ea070e5e3fd020a1e0861cb51347",
+    "textLength": 719,
+    "rule": "delay",
+    "paired": "",
+    "numbers": [
+      "2023-97"
+    ],
+    "check": true
+  },
+  {
+    "id": "1210168659",
+    "title": "金晶科技关于延期回复上海证券交易所《年报问询函》的公告",
+    "code": "600586",
+    "date": "2021-06-05",
+    "path": "finalpage/2021-06-05/1210168659.PDF",
+    "sha256": "b9a396f0b76a070a1458a146b9ad69c40ab7eb6a5346c3de5a35cb1b95d3b0f3",
+    "textLength": 506,
+    "rule": "delay",
+    "paired": "",
+    "numbers": [
+      "2021-534"
+    ],
+    "check": true
+  },
+  {
+    "id": "1210223956",
+    "title": "金晶科技关于再次延期回复上海证券交易所《年报问询函》的公告",
+    "code": "600586",
+    "date": "2021-06-12",
+    "path": "finalpage/2021-06-12/1210223956.PDF",
+    "sha256": "7c18c81c816a5e50664379a92143802af36328b83e6fabde2179c240dab3800a",
+    "textLength": 675,
+    "rule": "delay",
+    "paired": "",
+    "numbers": [
+      "2021-534"
+    ],
+    "check": true
+  },
+  {
+    "id": "1207927506",
+    "title": "关于延期回复深圳证券交易所年报问询函的公告",
+    "code": "000802",
+    "date": "2020-06-16",
+    "path": "finalpage/2020-06-16/1207927506.PDF",
+    "sha256": "e6e20095feb0540ea00ee485e6c1ec703a7ee075d7d97483e2eb9a01335d813c",
+    "textLength": 581,
+    "rule": "delay",
+    "paired": "",
+    "numbers": [
+      "2020-148"
+    ],
+    "check": true
+  },
+  {
+    "id": "1207950253",
+    "title": "关于再次延期回复深圳证券交易所年报问询函的公告",
+    "code": "000802",
+    "date": "2020-06-23",
+    "path": "finalpage/2020-06-23/1207950253.PDF",
+    "sha256": "62dbd889c95db55bcf15332b201a6dffe323cd0c7d08490b1d98c66d16e91693",
+    "textLength": 654,
+    "rule": "delay",
+    "paired": "",
+    "numbers": [
+      "2020-148"
+    ],
+    "check": true
+  },
+  {
+    "id": "1216829787",
+    "title": "关于延期回复深圳证券交易所年报问询函的公告",
+    "code": "002602",
+    "date": "2023-05-17",
+    "path": "finalpage/2023-05-17/1216829787.PDF",
+    "sha256": "4a9ceeb49a30b6b2ba0ddd27a87812da9875d48c4f2c6b181c1f296bd29721ca",
+    "textLength": 540,
+    "rule": "delay",
+    "paired": "",
+    "numbers": [
+      "2023-92"
+    ],
+    "check": true
+  },
+  {
+    "id": "1216896890",
+    "title": "关于延期回复深交所年报问询函的公告",
+    "code": "002602",
+    "date": "2023-05-25",
+    "path": "finalpage/2023-05-25/1216896890.PDF",
+    "sha256": "f7f6581d9c7a67a67c9f3ac9a51cf66dfac4597dc0c613350a758ffb80ede1f3",
+    "textLength": 697,
+    "rule": "delay",
+    "paired": "",
+    "numbers": [
+      "2023-92"
+    ],
+    "check": true
+  },
+  {
+    "id": "1210208587",
+    "title": "关于延期回复深圳证券交易所年报问询函的公告",
+    "code": "300096",
+    "date": "2021-06-09",
+    "path": "finalpage/2021-06-09/1210208587.PDF",
+    "sha256": "e6e40c38271378e7117ec0340820b84ff8443033529b8ecdfd641f0ced47c587",
+    "textLength": 668,
+    "rule": "delay",
+    "paired": "",
+    "numbers": [
+      "2021-434"
+    ],
+    "check": true
+  },
+  {
+    "id": "1210292067",
+    "title": "关于再次延期回复深圳证券交易所年报问询函的公告",
+    "code": "300096",
+    "date": "2021-06-18",
+    "path": "finalpage/2021-06-18/1210292067.PDF",
+    "sha256": "56d5b1405914021d820e6ff7d349589dec0c94e7358677b5aeb1866cd1c0b9ab",
+    "textLength": 737,
+    "rule": "delay",
+    "paired": "",
+    "numbers": [
+      "2021-434"
+    ],
+    "check": true
+  },
+  {
+    "id": "1216819693",
+    "title": "关于延期回复深圳证券交易所年报问询函的公告",
+    "code": "002261",
+    "date": "2023-05-16",
+    "path": "finalpage/2023-05-16/1216819693.PDF",
+    "sha256": "a8e7301fc59ba0831e95d9511aa3c56f1ec847c638daae82ac5417d71cd2b95d",
+    "textLength": 642,
+    "rule": "delay",
+    "paired": "",
+    "numbers": [
+      "2023-74"
+    ],
+    "check": true
+  },
+  {
+    "id": "1216875043",
+    "title": "关于延期回复深圳证券交易所年报问询函的公告",
+    "code": "002261",
+    "date": "2023-05-23",
+    "path": "finalpage/2023-05-23/1216875043.PDF",
+    "sha256": "159941f4da759e9c1eea8257d73ff5af0b9da2dce36db5aeef5a9ea2952118ec",
+    "textLength": 660,
+    "rule": "delay",
+    "paired": "",
+    "numbers": [
+      "2023-74"
+    ],
+    "check": true
+  },
+  {
+    "id": "1216907170",
+    "title": "关于深圳证券交易所对公司2022年年报问询函的回复公告",
+    "code": "002261",
+    "date": "2023-05-26",
+    "path": "finalpage/2023-05-26/1216907170.PDF",
+    "sha256": "976c0f294e5c6bfc4dbd10a089d86ec20abf614484446a2edd7555b6abfa9cca",
+    "textLength": 3246,
+    "rule": "reply",
+    "paired": "",
+    "numbers": [
+      "2023-74"
+    ],
+    "check": true
+  },
+  {
+    "id": "1210292312",
+    "title": "金晶科技2020年报问询函回复之公告",
+    "code": "600586",
+    "date": "2021-06-19",
+    "path": "finalpage/2021-06-19/1210292312.PDF",
+    "sha256": "89ee6e254043891f8962c72ed5f47b7115e49ce76893dcd58e833e7784bcff7a",
+    "textLength": 3353,
+    "rule": "reply",
+    "paired": "",
+    "numbers": [
+      "2021-534"
+    ],
+    "check": true
+  },
+  {
+    "id": "1206305086",
+    "title": "关于延期回复深圳证券交易所年报问询函的公告",
+    "code": "000408",
+    "date": "2019-05-25",
+    "path": "finalpage/2019-05-25/1206305086.PDF",
+    "sha256": "f61007d91a421850ea8bd663c429d51c5684f442e40d010a66128e38d44b1af7",
+    "textLength": 536,
+    "rule": "delay",
+    "paired": "",
+    "numbers": [
+      "2019-49"
+    ],
+    "check": true
+  },
+  {
+    "id": "1206326374",
+    "title": "关于再次延期回复深圳证券交易所年报问询函的公告",
+    "code": "000408",
+    "date": "2019-06-04",
+    "path": "finalpage/2019-06-04/1206326374.PDF",
+    "sha256": "5f3c63132d71656515c38e3f5dc8ab8c19fb167f51408afb3c979dea545ef744",
+    "textLength": 659,
+    "rule": "delay",
+    "paired": "",
+    "numbers": [
+      "2019-49"
+    ],
+    "check": true
+  },
+  {
+    "id": "1206348088",
+    "title": "关于深交所公司部年报问询函【2019】第49号的回复公告",
+    "code": "000408",
+    "date": "2019-06-12",
+    "path": "finalpage/2019-06-12/1206348088.PDF",
+    "sha256": "ccd036c157cb7edd462da0e60ea8b0c61e24361d9f73e48bbe3172d386656468",
+    "textLength": 3073,
+    "rule": "reply",
+    "paired": "",
+    "numbers": [
+      "2019-49"
+    ],
+    "check": true
+  },
+  {
+    "id": "1213255569",
+    "title": "甘肃省敦煌种业集团股份有限公司关于延期回复上海证券交易所对公司2021年年度报告信息披露监管问询函的公告",
+    "code": "600354",
+    "date": "2022-04-30",
+    "path": "finalpage/2022-04-30/1213255569.PDF",
+    "sha256": "d17d79a09cd64a89c4ff6683eef202eef38418f4ec856868be69413a92d267b6",
+    "textLength": 662,
+    "rule": "delay",
+    "paired": "",
+    "numbers": [
+      "2022-260"
+    ],
+    "check": true
+  },
+  {
+    "id": "1213322471",
+    "title": "甘肃省敦煌种业集团股份有限公司关于再次延期回复上海证券交易所对公司2021年年度报告信息披露监管问询函的公告",
+    "code": "600354",
+    "date": "2022-05-12",
+    "path": "finalpage/2022-05-12/1213322471.PDF",
+    "sha256": "49ae080493546d6907a25a4ded3003a92cf3cd889d3758dc4ac5eca40d6d4e7d",
+    "textLength": 666,
+    "rule": "delay",
+    "paired": "",
+    "numbers": [
+      "2022-260"
+    ],
+    "check": true
+  },
+  {
+    "id": "1213385068",
+    "title": "甘肃省敦煌种业集团股份有限公司关于2021年年度报告的信息披露监管问询函的回复公告",
+    "code": "600354",
+    "date": "2022-05-18",
+    "path": "finalpage/2022-05-18/1213385068.PDF",
+    "sha256": "0af1a00f513f2574797b7cb9b931ab54a8cd79573de479d5239ee07c0e898fc9",
+    "textLength": 3915,
+    "rule": "reply",
+    "paired": "",
+    "numbers": [
+      "2022-260"
+    ],
+    "check": true
+  },
+  {
+    "id": "1216935611",
+    "title": "关于2022年年报问询函回复的公告",
+    "code": "002602",
+    "date": "2023-05-30",
+    "path": "finalpage/2023-05-30/1216935611.PDF",
+    "sha256": "bf0f56498d44a9597e7464a94e052eb680b75d6052ed170306cf3b6f9f39dcb3",
+    "textLength": 3513,
+    "rule": "reply",
+    "paired": "",
+    "numbers": [
+      "2023-92"
+    ],
+    "check": true
+  }
+]
