@@ -159,5 +159,6 @@
   "316": {"title": "跨平台收取永续合约的资金费差", "dir": "short-term-perp-gap-2026-12-27", "chart": "viewer.html"},
   "317": {"title": "药企注册、一致性评价与临床试验批准后买入", "dir": "short-term-drug-2026-12-27", "chart": "viewer.html"},
   "318": {"title": "台股阴缩阳放与三大法人净买入跨期复核", "dir": "short-term-tw-replica-2026-12-27", "chart": "viewer.html"},
-  "319": {"title": "高资金费配对扩展至 BCH 与 XRP", "dir": "short-term-funding-risk-2026-12-27", "chart": "viewer.html"}
+  "319": {"title": "高资金费配对扩展至 BCH 与 XRP", "dir": "short-term-funding-risk-2026-12-27", "chart": "viewer.html"},
+  "320": {"title": "股权激励授予公告后买入", "dir": "short-term-grants-2026-12-27", "chart": "viewer.html"}
 }

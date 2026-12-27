@@ -1,0 +1,674 @@
+[
+  {
+    "id": "1211778911",
+    "kind": "R",
+    "code": "688508",
+    "path": "finalpage/2021-12-03/1211778911.PDF",
+    "title": "关于向激励对象首次授予限制性股票的公告",
+    "date": "2021-12-03",
+    "sha256": "7447a167cc89502ffa6d4493eeb433f6ba7ed618084cdaa481e2a475c5238051",
+    "codeFound": true,
+    "length": 5600,
+    "dateCandidates": [
+      "2021-12-02"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1206304757",
+    "kind": "R",
+    "code": "300119",
+    "path": "finalpage/2019-05-25/1206304757.PDF",
+    "title": "关于向激励对象授予限制性股票的公告",
+    "date": "2019-05-25",
+    "sha256": "9732e885622560d81208296ab4bd5bdbf07f5b21df3bc5bb31fb06252bf49415",
+    "codeFound": true,
+    "length": 6532,
+    "dateCandidates": [
+      "2019-05-24"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1211092851",
+    "kind": "R",
+    "code": "603366",
+    "path": "finalpage/2021-09-18/1211092851.PDF",
+    "title": "日出东方控股股份有限公司关于向激励对象授予限制性股票的公告",
+    "date": "2021-09-18",
+    "sha256": "0f7318e5c11ce4f9167d4ec5d66f5dc09eaadc5372ea9fc7fca5566d2c5de7d7",
+    "codeFound": true,
+    "length": 5115,
+    "dateCandidates": [
+      "2021-09-16"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1215791455",
+    "kind": "R",
+    "code": "000768",
+    "path": "finalpage/2023-02-08/1215791455.PDF",
+    "title": "关于向第一期限制性股票激励计划激励对象首次授予限制性股票的公告",
+    "date": "2023-02-08",
+    "sha256": "c4b02ec63d3a014390010e96140d34f0b3581eda0cac564c795751804ac07804",
+    "codeFound": true,
+    "length": 12599,
+    "dateCandidates": [
+      "2023-02-07"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "62115822",
+    "kind": "R",
+    "code": "002126",
+    "path": "finalpage/2013-02-06/62115822.PDF",
+    "title": "关于向激励对象授予限制性股票的公告",
+    "date": "2013-02-06",
+    "sha256": "5cb69e6f97f034fa77944a516b4b8f576723208b09df6ab9e9b6929f23ed5ad3",
+    "codeFound": true,
+    "length": 4617,
+    "dateCandidates": [
+      "2013-02-05"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1208684317",
+    "kind": "R",
+    "code": "600153",
+    "path": "finalpage/2020-11-04/1208684317.PDF",
+    "title": "关于向激励对象授予限制性股票的公告",
+    "date": "2020-11-04",
+    "sha256": "858863caaa8e0775836a323f3df6ae403b87910917d9a1603969e24cd965738f",
+    "codeFound": true,
+    "length": 6865,
+    "dateCandidates": [
+      "2020-11-03"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1213226277",
+    "kind": "R",
+    "code": "688111",
+    "path": "finalpage/2022-04-29/1213226277.PDF",
+    "title": "金山办公关于向2022年限制性股票激励计划激励对象首次授予限制性股票的公告",
+    "date": "2022-04-29",
+    "sha256": "8eb114655271bc2ddda46dfa689bba2380be9314403ee087e237d2596de12038",
+    "codeFound": true,
+    "length": 7657,
+    "dateCandidates": [
+      "2022-04-29"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1206342065",
+    "kind": "R",
+    "code": "603368",
+    "path": "finalpage/2019-06-07/1206342065.PDF",
+    "title": "关于向2019年限制性股票激励计划激励对象首次授予限制性股票的公告",
+    "date": "2019-06-07",
+    "sha256": "2f5a5ba46931a8a69caff895cece31350b50f35998df6baf1a45c5d19824ea8f",
+    "codeFound": true,
+    "length": 7570,
+    "dateCandidates": [
+      "2019-06-06"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1206360741",
+    "kind": "R",
+    "code": "300276",
+    "path": "finalpage/2019-06-17/1206360741.PDF",
+    "title": "关于向激励对象授予限制性股票的公告",
+    "date": "2019-06-17",
+    "sha256": "cedacba4b0cb4cd3659f9c07db78be40603531ae94e0dab3ae1afa880e156244",
+    "codeFound": true,
+    "length": 7759,
+    "dateCandidates": [
+      "2019-06-17"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1204006829",
+    "kind": "R",
+    "code": "002441",
+    "path": "finalpage/2017-09-28/1204006829.PDF",
+    "title": "关于向激励对象授予限制性股票的公告",
+    "date": "2017-09-28",
+    "sha256": "159fd29e33e96d24b42fe103c78fd43a4737eb9cf01362d0beaf83d88302396f",
+    "codeFound": true,
+    "length": 5791,
+    "dateCandidates": [
+      "2017-09-27"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "63290870",
+    "kind": "R",
+    "code": "300110",
+    "path": "finalpage/2013-11-22/63290870.PDF",
+    "title": "关于向激励对象授予限制性股票的公告",
+    "date": "2013-11-22",
+    "sha256": "4be4902573b4230b776a0e8bbe49e58aa71f37ce941e41e78761769c5520a81d",
+    "codeFound": true,
+    "length": 6078,
+    "dateCandidates": [
+      "2013-11-21"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1209725826",
+    "kind": "R",
+    "code": "300661",
+    "path": "finalpage/2021-04-19/1209725826.PDF",
+    "title": "关于向激励对象首次授予2021年限制性股票的公告",
+    "date": "2021-04-19",
+    "sha256": "f1ac045aae4429add7413d3f42a6061677beb0ef8a3e3881937be96959e0f090",
+    "codeFound": true,
+    "length": 7390,
+    "dateCandidates": [
+      "2021-04-19"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1207731704",
+    "kind": "R",
+    "code": "002120",
+    "path": "finalpage/2020-05-12/1207731704.PDF",
+    "title": "关于向激励对象首次授予第三期股权激励计划限制性股票的公告",
+    "date": "2020-05-12",
+    "sha256": "f29c414466d3951de636a51c2818cf8607092b1feb580492ffff017eb06aacc3",
+    "codeFound": true,
+    "length": 7721,
+    "dateCandidates": [
+      "2020-05-11"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1216757857",
+    "kind": "R",
+    "code": "300079",
+    "path": "finalpage/2023-05-06/1216757857.PDF",
+    "title": "数码视讯关于向激励对象授予限制性股票的公告",
+    "date": "2023-05-06",
+    "sha256": "1704e982ee6fb165d4a04f584e92f5ceb4fd3ca8176c33d728fddd3c7b80e1f6",
+    "codeFound": true,
+    "length": 6574,
+    "dateCandidates": [
+      "2023-05-05"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "63504628",
+    "kind": "R",
+    "code": "002269",
+    "path": "finalpage/2014-01-21/63504628.PDF",
+    "title": "董事会关于授予限制性股票的公告",
+    "date": "2014-01-21",
+    "sha256": "e911a6d7c7a48efd4b1ec9f104ff9bca23efd493e66cb1f59068b9dcf89fbc28",
+    "codeFound": true,
+    "length": 3730,
+    "dateCandidates": [
+      "2014-02-07"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1201212456",
+    "kind": "O",
+    "code": "002650",
+    "path": "finalpage/2015-06-30/1201212456.PDF",
+    "title": "关于公司向激励对象授予股票期权的公告",
+    "date": "2015-06-30",
+    "sha256": "75848b575eaa6d12c23459efc0c359f2e2716685d267c3a0492bbf37bac03cbb",
+    "codeFound": true,
+    "length": 5140,
+    "dateCandidates": [
+      "2015-06-29"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1209359505",
+    "kind": "O",
+    "code": "300322",
+    "path": "finalpage/2021-03-09/1209359505.PDF",
+    "title": "关于向2021年股票期权激励计划激励对象授予股票期权的公告",
+    "date": "2021-03-09",
+    "sha256": "b06e2c3ecf136498a75bb69927194e293840247e7b6be5714df65b47de9b8b58",
+    "codeFound": true,
+    "length": 7695,
+    "dateCandidates": [
+      "2021-03-09"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1207850025",
+    "kind": "O",
+    "code": "600933",
+    "path": "finalpage/2020-05-23/1207850025.PDF",
+    "title": "关于向激励对象授予第五期股票期权的公告",
+    "date": "2020-05-23",
+    "sha256": "4f90f17432a37d5221cc1d7c7fa42e550965599826bf764bcb4b21440424f33b",
+    "codeFound": true,
+    "length": 6011,
+    "dateCandidates": [
+      "2020-05-22"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1207206844",
+    "kind": "O",
+    "code": "000717",
+    "path": "finalpage/2019-12-31/1207206844.PDF",
+    "title": "关于向激励对象授予股票期权的公告",
+    "date": "2019-12-31",
+    "sha256": "24e9dfb45ee1825ddfa7e66a73050a2ffc96db296c66d6068a6a457162947479",
+    "codeFound": true,
+    "length": 7138,
+    "dateCandidates": [
+      "2019-12-30"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1215318191",
+    "kind": "O",
+    "code": "300803",
+    "path": "finalpage/2022-12-09/1215318191.PDF",
+    "title": "关于向激励对象首次授予2022年股票期权的公告",
+    "date": "2022-12-09",
+    "sha256": "5451f94e2757b1ca0f07c707ae10ef82199d047f8a93b3634850b22752ded6d2",
+    "codeFound": true,
+    "length": 9054,
+    "dateCandidates": [
+      "2022-12-09"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1213571918",
+    "kind": "O",
+    "code": "600021",
+    "path": "finalpage/2022-06-01/1213571918.PDF",
+    "title": "上海电力股份有限公司关于向公司首期股票期权激励计划激励对象首次授予股票期权的公告",
+    "date": "2022-06-01",
+    "sha256": "931ca523a8d0cb54cb057d57b136048e751bf1cec2d2a8f9b307b483d5cfb721",
+    "codeFound": true,
+    "length": 8145,
+    "dateCandidates": [
+      "2022-05-31"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "61296903",
+    "kind": "O",
+    "code": "000561",
+    "path": "finalpage/2012-07-20/61296903.PDF",
+    "title": "关于向激励对象授予股票期权的公告",
+    "date": "2012-07-20",
+    "sha256": "58abb6defcb2edcce50aebb737982731510788952dedf260a12ddc07251c9213",
+    "codeFound": true,
+    "length": 5418,
+    "dateCandidates": [],
+    "instrument": true
+  },
+  {
+    "id": "1203223270",
+    "kind": "O",
+    "code": "002458",
+    "path": "finalpage/2017-03-30/1203223270.PDF",
+    "title": "关于向激励对象授予股票期权的公告",
+    "date": "2017-03-30",
+    "sha256": "a0d7de01212c109660a9ba33eb0b7539a72555a23768bfaea222a5410385ccb1",
+    "codeFound": true,
+    "length": 5356,
+    "dateCandidates": [
+      "2017-03-28"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1215408294",
+    "kind": "O",
+    "code": "002517",
+    "path": "finalpage/2022-12-21/1215408294.PDF",
+    "title": "关于向公司2022年股票期权激励计划激励对象授予股票期权的公告",
+    "date": "2022-12-21",
+    "sha256": "a4d3d436cd806fa3e64d40f0ab82fbfdf1b518384f560b939ff1452d12a6e27f",
+    "codeFound": true,
+    "length": 5929,
+    "dateCandidates": [
+      "2022-12-20"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1209233366",
+    "kind": "O",
+    "code": "603598",
+    "path": "finalpage/2021-02-03/1209233366.PDF",
+    "title": "2020年股票期权激励计划首次权益授予公告",
+    "date": "2021-02-03",
+    "sha256": "8a9b9e60571d6afb1de0ab794554a124f43a5a408d9015bcb91bd768b161ffdf",
+    "codeFound": true,
+    "length": 5774,
+    "dateCandidates": [
+      "2021-02-01"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1203699569",
+    "kind": "O",
+    "code": "002206",
+    "path": "finalpage/2017-07-13/1203699569.PDF",
+    "title": "关于2017年股票期权激励计划向激励对象首次授予股票期权的公告",
+    "date": "2017-07-13",
+    "sha256": "0571ca8e644de7421e0ea50d22543dd3231a897e365f5a3b9bfebb44fc02ea8b",
+    "codeFound": true,
+    "length": 6076,
+    "dateCandidates": [
+      "2017-07-11"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1206059631",
+    "kind": "O",
+    "code": "002314",
+    "path": "finalpage/2019-04-20/1206059631.PDF",
+    "title": "关于向首次股票期权激励计划激励对象授予股票期权的公告",
+    "date": "2019-04-20",
+    "sha256": "e11b6204d300b1c3700d219d7c1f993347b27013893eeb1e966edccbcc49f152",
+    "codeFound": true,
+    "length": 7450,
+    "dateCandidates": [
+      "2019-04-18"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "61235937",
+    "kind": "O",
+    "code": "300228",
+    "path": "finalpage/2012-07-09/61235937.PDF",
+    "title": "首期股票期权激励计划所涉及股票期权首期授予的公告",
+    "date": "2012-07-09",
+    "sha256": "060e3c43237a93259c3963bc797b4d9d8f47ff608f8b4d5e2349e01571ee8a7e",
+    "codeFound": true,
+    "length": 7736,
+    "dateCandidates": [
+      "2012-07-06"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1204165634",
+    "kind": "O",
+    "code": "002253",
+    "path": "finalpage/2017-11-25/1204165634.PDF",
+    "title": "关于2017年股票期权激励计划向激励对象首次授予股票期权的公告",
+    "date": "2017-11-25",
+    "sha256": "b42097145ada8668333e0040f4e9d8d2377ab0ab623a87c47f9c1266a94f852a",
+    "codeFound": true,
+    "length": 7034,
+    "dateCandidates": [],
+    "instrument": true
+  },
+  {
+    "id": "1206243177",
+    "kind": "O",
+    "code": "600089",
+    "path": "finalpage/2019-05-09/1206243177.PDF",
+    "title": "关于2019年股票期权激励计划首次授予股票期权的公告",
+    "date": "2019-05-09",
+    "sha256": "07dc5a1edefb35a43ed639dc5ca27d9177bbeda7d56039ec246551bde057dfc1",
+    "codeFound": true,
+    "length": 5986,
+    "dateCandidates": [
+      "2019-05-08"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1207344634",
+    "kind": "P",
+    "code": "603501",
+    "path": "finalpage/2020-03-05/1207344634.PDF",
+    "title": "关于向激励对象授予2019年股票期权激励计划预留股票期权的公告",
+    "date": "2020-03-05",
+    "sha256": "7f1bb2f8c296de08322fd42d63d00ec57043f96693558b72351831af70692ab0",
+    "codeFound": true,
+    "length": 5769,
+    "dateCandidates": [
+      "2020-03-04"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1205671353",
+    "kind": "P",
+    "code": "300682",
+    "path": "finalpage/2018-12-15/1205671353.PDF",
+    "title": "关于向激励对象授予预留限制性股票的公告",
+    "date": "2018-12-15",
+    "sha256": "91b4788613c088193594730631b9a67f261728da0d36fb91ee48a9f4571b638e",
+    "codeFound": true,
+    "length": 10087,
+    "dateCandidates": [
+      "2018-12-14"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1215471057",
+    "kind": "P",
+    "code": "300199",
+    "path": "finalpage/2022-12-29/1215471057.PDF",
+    "title": "关于向激励对象授予预留限制性股票的公告",
+    "date": "2022-12-29",
+    "sha256": "3447043644e60c977d1106b7f0009feff769e6c3d4c74a1fd8ecf54a60b1dec7",
+    "codeFound": true,
+    "length": 11680,
+    "dateCandidates": [
+      "2022-12-28"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1215318000",
+    "kind": "P",
+    "code": "300700",
+    "path": "finalpage/2022-12-09/1215318000.PDF",
+    "title": "关于向激励对象授予预留部分限制性股票的公告",
+    "date": "2022-12-09",
+    "sha256": "8607732c041fcf2c63db7af763e8858dbe47b10e2f4ec871fb34b9fdc71e6876",
+    "codeFound": true,
+    "length": 8649,
+    "dateCandidates": [
+      "2022-12-09"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1208626912",
+    "kind": "P",
+    "code": "300662",
+    "path": "finalpage/2020-10-28/1208626912.PDF",
+    "title": "关于向激励对象授予2019年限制性股票激励计划预留限制性股票的公告",
+    "date": "2020-10-28",
+    "sha256": "bb04cd5135eaf2e469ff44b9fd2329f8d0240190a3ce6d6753855af3e3fe985e",
+    "codeFound": true,
+    "length": 6549,
+    "dateCandidates": [
+      "2020-11-02",
+      "2019-12-17"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1216306542",
+    "kind": "P",
+    "code": "300345",
+    "path": "finalpage/2023-04-03/1216306542.PDF",
+    "title": "关于向激励对象授予剩余预留股票期权的公告",
+    "date": "2023-04-03",
+    "sha256": "1f5ea29dd9bdfb656ed36835d8f70b59dc6c8cb9bbffc34e9757568acce9ba81",
+    "codeFound": true,
+    "length": 5795,
+    "dateCandidates": [
+      "2023-03-31"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1207871787",
+    "kind": "P",
+    "code": "603596",
+    "path": "finalpage/2020-05-29/1207871787.PDF",
+    "title": "关于向激励对象授予预留部分限制性股票的公告",
+    "date": "2020-05-29",
+    "sha256": "16a955071ce724ad4ce7be8161cfb74e98fc77a036c742ff436f2770133d0695",
+    "codeFound": true,
+    "length": 5678,
+    "dateCandidates": [
+      "2020-05-27",
+      "2019-10-30"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1208801383",
+    "kind": "P",
+    "code": "002544",
+    "path": "finalpage/2020-11-26/1208801383.PDF",
+    "title": "关于向激励对象授予预留限制性股票的公告",
+    "date": "2020-11-26",
+    "sha256": "feceb893b4eeabcd87f7016b698442f2681f4927c6e0207637920a00c32a8b01",
+    "codeFound": true,
+    "length": 6471,
+    "dateCandidates": [
+      "2020-11-25"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1212730339",
+    "kind": "P",
+    "code": "002241",
+    "path": "finalpage/2022-03-30/1212730339.PDF",
+    "title": "关于向激励对象授予2021年股票期权激励计划预留股票期权的公告",
+    "date": "2022-03-30",
+    "sha256": "496f6193d8d4ee04e45801d2a62d404cda1ac47621af638cb4bf43d4b5296e13",
+    "codeFound": true,
+    "length": 6098,
+    "dateCandidates": [
+      "2022-03-29",
+      "2021-06-02"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1211574142",
+    "kind": "P",
+    "code": "688368",
+    "path": "finalpage/2021-11-13/1211574142.PDF",
+    "title": "上海晶丰明源半导体股份有限公司关于向2021年第二期限制性股票激励计划激励对象授予预留部分限制性股票的公告",
+    "date": "2021-11-13",
+    "sha256": "94d3bca8ff3e14052f51003b874eb47674da701fb7b3e2fba2cb4cf8f17dddc1",
+    "codeFound": true,
+    "length": 7021,
+    "dateCandidates": [
+      "2021-11-11"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1201850361",
+    "kind": "P",
+    "code": "600380",
+    "path": "finalpage/2015-12-22/1201850361.PDF",
+    "title": "关于公司限制性股票激励计划首批预留授予的公告",
+    "date": "2015-12-22",
+    "sha256": "e3bc08d852dcb02e5765b60a6d8009cba2c88fe4e465c09f56fc4c44dd328029",
+    "codeFound": true,
+    "length": 5411,
+    "dateCandidates": [
+      "2015-12-21"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1206914514",
+    "kind": "P",
+    "code": "601369",
+    "path": "finalpage/2019-09-11/1206914514.PDF",
+    "title": "关于向激励对象授予预留限制性股票的公告",
+    "date": "2019-09-11",
+    "sha256": "14f1eebabb73dc4c15344bbe2b12cbc43e4aeaa49565e96c0d8d40368692b910",
+    "codeFound": true,
+    "length": 7753,
+    "dateCandidates": [
+      "2019-09-10"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1203729811",
+    "kind": "P",
+    "code": "002203",
+    "path": "finalpage/2017-07-25/1203729811.PDF",
+    "title": "关于向激励对象授予预留限制性股票的公告",
+    "date": "2017-07-25",
+    "sha256": "165a56c3459f07755b432d3a15ec499750b613565700c283dc420333d0fffa90",
+    "codeFound": true,
+    "length": 6916,
+    "dateCandidates": [
+      "2017-07-24"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1212751916",
+    "kind": "P",
+    "code": "300659",
+    "path": "finalpage/2022-03-31/1212751916.PDF",
+    "title": "中孚信息关于向激励对象授予预留限制性股票的公告",
+    "date": "2022-03-31",
+    "sha256": "46bbbaba6dbdb50e695df042baa5bf095fb894f035f440e8793c645d54b4d628",
+    "codeFound": true,
+    "length": 7561,
+    "dateCandidates": [
+      "2022-03-30"
+    ],
+    "instrument": true
+  },
+  {
+    "id": "1214882638",
+    "kind": "P",
+    "code": "300369",
+    "path": "finalpage/2022-10-25/1214882638.PDF",
+    "title": "关于向激励对象授予部分预留股票期权的公告",
+    "date": "2022-10-25",
+    "sha256": "9f5a6079943f273e39209717fdc5c174b9b3e586617db92a1df21294e6eed22f",
+    "codeFound": true,
+    "length": 10750,
+    "dateCandidates": [],
+    "instrument": true
+  }
+]
