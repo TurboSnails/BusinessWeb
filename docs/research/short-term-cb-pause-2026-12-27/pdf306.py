@@ -1,9 +1,11 @@
 import re
 
+from fetch306 import CACHE, HERE, f
+
+# isort: split
+
 import pdf292 as pdf
 from events209 import read
-
-from fetch306 import CACHE, HERE, f
 
 
 def roster():
