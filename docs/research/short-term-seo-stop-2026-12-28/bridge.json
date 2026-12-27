@@ -1,0 +1,308 @@
+{
+  "T": {
+    "withoutMeetings": {
+      "days": 284,
+      "net": -0.012726655751101639,
+      "industry": -0.013460831699405627
+    },
+    "daily": -0.01253590352358311,
+    "all": -0.01315911655634328,
+    "skips": {
+      "crowded": {
+        "n": 0,
+        "removedNet": null,
+        "remainingNet": -0.01315911655634328
+      },
+      "unfilled": {
+        "n": 8,
+        "removedNet": -0.004025291720105522,
+        "remainingNet": -0.013377237746462394
+      },
+      "above_limit": {
+        "n": 0,
+        "removedNet": null,
+        "remainingNet": -0.013377237746462394
+      },
+      "too_small": {
+        "n": 1,
+        "removedNet": 0.0243294306286416,
+        "remainingNet": -0.01349013196315432
+      }
+    },
+    "estimate": -0.012898122442744277,
+    "paid": 5873972.9149899995,
+    "realized": -0.012970856970944218,
+    "end": -76190.46253153557,
+    "stuck": []
+  },
+  "TW": {
+    "withoutMeetings": {
+      "days": 125,
+      "net": -0.023060819258796997,
+      "industry": -0.023924796145023214
+    },
+    "daily": -0.023060819258796997,
+    "all": -0.022689092323350268,
+    "skips": {
+      "crowded": {
+        "n": 0,
+        "removedNet": null,
+        "remainingNet": -0.022689092323350275
+      },
+      "unfilled": {
+        "n": 0,
+        "removedNet": null,
+        "remainingNet": -0.022689092323350275
+      },
+      "above_limit": {
+        "n": 0,
+        "removedNet": null,
+        "remainingNet": -0.022689092323350275
+      },
+      "too_small": {
+        "n": 0,
+        "removedNet": null,
+        "remainingNet": -0.022689092323350275
+      }
+    },
+    "estimate": -0.02203671784406903,
+    "paid": 2312870.3990200004,
+    "realized": -0.022108290426588156,
+    "end": -51133.610500593,
+    "stuck": []
+  },
+  "TN": {
+    "withoutMeetings": {
+      "days": 171,
+      "net": -0.00513179507855852,
+      "industry": -0.005811549490521119
+    },
+    "daily": -0.005587081540875394,
+    "all": -0.007270310775787069,
+    "skips": {
+      "crowded": {
+        "n": 0,
+        "removedNet": null,
+        "remainingNet": -0.007270310775787068
+      },
+      "unfilled": {
+        "n": 6,
+        "removedNet": -0.02949071076935975,
+        "remainingNet": -0.006623114659469419
+      },
+      "above_limit": {
+        "n": 0,
+        "removedNet": null,
+        "remainingNet": -0.006623114659469419
+      },
+      "too_small": {
+        "n": 1,
+        "removedNet": 0.0243294306286416,
+        "remainingNet": -0.00677410268526508
+      }
+    },
+    "estimate": -0.006386782137415736,
+    "paid": 3697450.5292799994,
+    "realized": -0.006445160756207853,
+    "end": -23830.66304933541,
+    "stuck": []
+  },
+  "TV": {
+    "withoutMeetings": {
+      "days": 34,
+      "net": -0.04814333606460415,
+      "industry": -0.030288482394967325
+    },
+    "daily": -0.050058935565458165,
+    "all": -0.050058935565458165,
+    "skips": {
+      "crowded": {
+        "n": 0,
+        "removedNet": null,
+        "remainingNet": -0.050058935565458165
+      },
+      "unfilled": {
+        "n": 2,
+        "removedNet": 0.00959616979911115,
+        "remainingNet": -0.05356805941043283
+      },
+      "above_limit": {
+        "n": 0,
+        "removedNet": null,
+        "remainingNet": -0.05356805941043283
+      },
+      "too_small": {
+        "n": 0,
+        "removedNet": null,
+        "remainingNet": -0.05356805941043283
+      }
+    },
+    "estimate": -0.053426637317246936,
+    "paid": 603808.0636799999,
+    "realized": -0.053501719359482655,
+    "end": -32304.769569999986,
+    "stuck": []
+  },
+  "A": {
+    "withoutMeetings": {
+      "days": 838,
+      "net": 0.0025586426333219364,
+      "industry": -0.0013134333850919045
+    },
+    "daily": 0.0025586426333219364,
+    "all": -0.0022278470000098027,
+    "skips": {
+      "crowded": {
+        "n": 54,
+        "removedNet": -0.052752791190854346,
+        "remainingNet": -0.0005374213579369358
+      },
+      "unfilled": {
+        "n": 5,
+        "removedNet": 0.0014631564229071,
+        "remainingNet": -0.0005436381938003415
+      },
+      "above_limit": {
+        "n": 6,
+        "removedNet": -0.0007169987267041655,
+        "remainingNet": -0.0005429893084619613
+      },
+      "too_small": {
+        "n": 34,
+        "removedNet": -0.019013524965287236,
+        "remainingNet": -0.0001427355083777931
+      }
+    },
+    "estimate": -0.0006450633015722705,
+    "paid": 27879393.727339998,
+    "realized": -0.0008562493324440076,
+    "end": -23871.712267978524,
+    "stuck": [
+      {
+        "code": "002011",
+        "buy": "2015-12-16",
+        "sell": "2016-02-23",
+        "event": 0.0907223586719663,
+        "pnl": -2225.2649999999994,
+        "realized": -0.11166467316606767
+      }
+    ]
+  },
+  "AC": {
+    "withoutMeetings": {
+      "days": 707,
+      "net": 0.004204874209108815,
+      "industry": 0.0003034283659988864
+    },
+    "daily": 0.004204874209108815,
+    "all": -0.0011963791614047715,
+    "skips": {
+      "crowded": {
+        "n": 38,
+        "removedNet": -0.06946059857151596,
+        "remainingNet": 0.0008672965248197514
+      },
+      "unfilled": {
+        "n": 5,
+        "removedNet": 0.0014631564229071,
+        "remainingNet": 0.000864916892638892
+      },
+      "above_limit": {
+        "n": 4,
+        "removedNet": 0.06840533339214477,
+        "remainingNet": 0.0006484411987302196
+      },
+      "too_small": {
+        "n": 8,
+        "removedNet": -0.01852874434175153,
+        "remainingNet": 0.0007721649764107475
+      }
+    },
+    "estimate": 8.542333428403052e-05,
+    "paid": 22229823.301990002,
+    "realized": -0.00015793145983259997,
+    "end": -3510.788445904029,
+    "stuck": [
+      {
+        "code": "002011",
+        "buy": "2015-12-16",
+        "sell": "2016-02-23",
+        "event": 0.0907223586719663,
+        "pnl": -2225.2649999999994,
+        "realized": -0.11166467316606767
+      }
+    ]
+  },
+  "AR": {
+    "withoutMeetings": {
+      "days": 216,
+      "net": -0.00323813359039317,
+      "industry": -0.008800130736735535
+    },
+    "daily": -0.00323813359039317,
+    "all": -0.005808948477204214,
+    "skips": {
+      "crowded": {
+        "n": 4,
+        "removedNet": -0.0015762066376759226,
+        "remainingNet": -0.0058548318575785034
+      },
+      "unfilled": {
+        "n": 0,
+        "removedNet": null,
+        "remainingNet": -0.0058548318575785034
+      },
+      "above_limit": {
+        "n": 2,
+        "removedNet": -0.13896166296440204,
+        "remainingNet": -0.005129454031383281
+      },
+      "too_small": {
+        "n": 26,
+        "removedNet": -0.019162688234067454,
+        "remainingNet": -0.0040594713649029605
+      }
+    },
+    "estimate": -0.0044389209338926506,
+    "paid": 5816679.89423,
+    "realized": -0.004527505678883072,
+    "end": -26335.05125337131,
+    "stuck": []
+  },
+  "AV": {
+    "withoutMeetings": {
+      "days": 141,
+      "net": 0.0015124936136581791,
+      "industry": -0.005079681291705945
+    },
+    "daily": 0.0015124936136581791,
+    "all": -3.587601159466805e-05,
+    "skips": {
+      "crowded": {
+        "n": 0,
+        "removedNet": null,
+        "remainingNet": -3.587601159467088e-05
+      },
+      "unfilled": {
+        "n": 0,
+        "removedNet": null,
+        "remainingNet": -3.587601159467088e-05
+      },
+      "above_limit": {
+        "n": 0,
+        "removedNet": null,
+        "remainingNet": -3.587601159467088e-05
+      },
+      "too_small": {
+        "n": 4,
+        "removedNet": 0.062165187425070476,
+        "remainingNet": -0.0016620476047100984
+      }
+    },
+    "estimate": -0.0018513758427027994,
+    "paid": 2705146.25511,
+    "realized": -0.0019201691840488972,
+    "end": -5194.338477407498,
+    "stuck": []
+  }
+}
