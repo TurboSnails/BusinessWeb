@@ -129,5 +129,6 @@
   "286": {"title": "统计局公布 CPI 与 PMI 前买跨式", "dir": "short-term-option-event-2026-12-27", "chart": "viewer.html"},
   "287": {"title": "春节期指、转债和回购分账", "dir": "short-term-shared-cash-2026-12-27", "chart": "viewer.html"},
   "288": {"title": "就业和 CPI 公布后的股债 ETF", "dir": "short-term-bls-2026-12-27", "chart": "viewer.html"},
-  "289": {"title": "阴缩阳放和龙虎榜机构分歧", "dir": "short-term-seats-2026-12-27", "chart": "viewer.html"}
+  "289": {"title": "阴缩阳放和龙虎榜机构分歧", "dir": "short-term-seats-2026-12-27", "chart": "viewer.html"},
+  "290": {"title": "春节中盘的前期超跌与市场风险", "dir": "short-term-cny-rebound-2026-12-27", "chart": "viewer.html"}
 }

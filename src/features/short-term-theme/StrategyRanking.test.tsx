@@ -6,7 +6,7 @@ import { catalog, levels, markets, selectStrategies } from './strategyCatalog'
 describe('短线策略回测分类', () => {
   it('每份报告只归入一组，复核不额外占用名额，分组分级完整', () => {
     const sources = catalog.flatMap(group => group.sources).sort((a, b) => a - b)
-    expect(sources).toEqual(Array.from({ length: 131 }, (_, i) => 159 + i))
+    expect(sources).toEqual(Array.from({ length: 132 }, (_, i) => 159 + i))
     expect(new Set(catalog.map(row => row.market))).toEqual(new Set(markets))
     expect(new Set(catalog.map(row => row.level))).toEqual(new Set(levels))
     const sorted = selectStrategies('', '', 'evidence')
@@ -30,7 +30,8 @@ describe('短线策略回测分类', () => {
     expect(selectStrategies('', 'l-284', 'evidence')[0].sources[0]).toBe(283)
     expect(selectStrategies('', '做 T', 'evidence').some(item => item.sources.includes(159))).toBe(true)
     expect(selectStrategies('A 股选股', '阴缩阳放', 'evidence').some(item => item.sources.includes(173))).toBe(true)
-    expect(selectStrategies('', '', 'recent')[0].sources[0]).toBe(289)
+    expect(selectStrategies('', '', 'recent')[0].sources[0]).toBe(267)
+    expect(selectStrategies('', 'L-290', 'evidence')[0].sources[0]).toBe(267)
   })
 
   it('概览按组计数，筛选后只点亮匹配的组，同期限净收益条的零轴和刻度不变', () => {
