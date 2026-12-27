@@ -169,5 +169,6 @@
   "326": {"title": "春节期指五分钟价量核对", "dir": "short-term-cny-quotes-2026-12-28", "chart": "viewer.html"},
   "327": {"title": "股指期货开盘半小时与尾盘方向", "dir": "short-term-intraday-2026-12-28", "chart": "viewer.html"},
   "328": {"title": "金银夜盘方向与日盘尾段", "dir": "short-term-metals-2026-12-28", "chart": "viewer.html"},
-  "329": {"title": "高管辞职、接任安排与阴缩阳放", "dir": "short-term-executives-2026-12-28", "chart": "viewer.html"}
+  "329": {"title": "高管辞职、接任安排与阴缩阳放", "dir": "short-term-executives-2026-12-28", "chart": "viewer.html"},
+  "330": {"title": "短线账户的利息与选股盈亏", "dir": "short-term-repo-balance-2026-12-28", "chart": "viewer.html"}
 }

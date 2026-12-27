@@ -1,6 +1,6 @@
 # 短线策略分类总览
 
-L-159 至 L-329 · 70 组策略 · 171 个研究编号 · 170 份结果文档 · 130 张交互图。L-178 与 L-179 共用一份报告。
+L-159 至 L-330 · 70 组策略 · 172 个研究编号 · 171 份结果文档 · 131 张交互图。L-178 与 L-179 共用一份报告。
 
 [策略组表](short-term-groups.csv) · [逐项研究明细](short-term-studies.csv) · [研究登记簿](LEDGER.md)
 
@@ -618,11 +618,12 @@ Binance 与 Bybit 日费差超过 2.7 基点后配对，BTC 192 个起点，ETH 
 
 **观察中** · 每 10 万元每年多得 约 150 元
 
-988 个交易日，沪深 13 点后出借比 15 点后年化多约 15 基点。追高换期限的 80 次都少赚。另查 89 天，14:55 比 15:05 沪深方向相反。仅限当天确定不用的钱。
+988 个交易日，沪深 13 点后出借比 15 点后年化多约 15 基点。追高换期限的 80 次都少赚。另查 89 天，14:55 比 15:05 沪深方向相反。115 个持股账户中，统一回购时点后，跑赢纯现金的从 65 户降至 51 户。仅限当天确定不用的钱。
 
 - [L-265 一天期逆回购日内时点与跨所选择](short-term-repo-clock-2026-12-26/RESULTS.md) · [方案](short-term-repo-clock-2026-12-26/PLAN.md) · [交互图](short-term-repo-clock-2026-12-26/viewer.html)
 - [L-281 逆回购同到期报价与多日时点](short-term-repo-match-2026-12-27/RESULTS.md) · [方案](short-term-repo-match-2026-12-27/PLAN.md) · [交互图](short-term-repo-match-2026-12-27/viewer.html)
 - [L-315 股票收盘前后十分钟的一天期逆回购](short-term-repo-fill-2026-12-27/RESULTS.md) · [方案](short-term-repo-fill-2026-12-27/PLAN.md) · [交互图](short-term-repo-fill-2026-12-27/viewer.html)
+- [L-330 短线账户的利息与选股盈亏](short-term-repo-balance-2026-12-28/RESULTS.md) · [方案](short-term-repo-balance-2026-12-28/PLAN.md) · [交互图](short-term-repo-balance-2026-12-28/viewer.html)
 
 ### 买折价货币 ETF 代替逆回购
 
