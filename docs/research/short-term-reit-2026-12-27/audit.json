@@ -1,0 +1,109 @@
+{
+ "DL": {
+  "baseline": {
+   "n": 924,
+   "smaller": 0,
+   "deferred": 0,
+   "residual": 0.0,
+   "unresolved": 0,
+   "peak": 0.2350597609561753,
+   "dd": -0.1810333568462783,
+   "net": -174472.7319,
+   "issues": []
+  },
+  "volume": {
+   "n": 892,
+   "smaller": 420,
+   "deferred": 257,
+   "residual": 0.0,
+   "unresolved": 0,
+   "peak": 0.01,
+   "dd": -0.13930449107727416,
+   "net": -132653.373,
+   "issues": []
+  },
+  "gross": -3.8045523614765817
+ },
+ "DH": {
+  "baseline": {
+   "n": 984,
+   "smaller": 0,
+   "deferred": 0,
+   "residual": 0.0,
+   "unresolved": 0,
+   "peak": 1.5714285714285714,
+   "dd": -0.0884622526937805,
+   "net": -58384.6386,
+   "issues": [
+    [
+     "2025-12-03",
+     "508033",
+     6600,
+     4200
+    ]
+   ]
+  },
+  "volume": {
+   "n": 956,
+   "smaller": 262,
+   "deferred": 270,
+   "residual": 0.0,
+   "unresolved": 0,
+   "peak": 0.01,
+   "dd": -0.07660890980896151,
+   "net": -38231.6418,
+   "issues": []
+  },
+  "gross": 7.477234628107826
+ },
+ "UL": {
+  "baseline": {
+   "n": 952,
+   "smaller": 0,
+   "deferred": 1,
+   "residual": 0.0,
+   "unresolved": 0,
+   "peak": 0.22869318181818182,
+   "dd": -0.15523286618770216,
+   "net": -137184.1687,
+   "issues": []
+  },
+  "volume": {
+   "n": 887,
+   "smaller": 424,
+   "deferred": 316,
+   "residual": 0.0,
+   "unresolved": 0,
+   "peak": 0.01,
+   "dd": -0.0993625492389707,
+   "net": -78547.6114,
+   "issues": []
+  },
+  "gross": -2.5742389596427633
+ },
+ "UH": {
+  "baseline": {
+   "n": 892,
+   "smaller": 0,
+   "deferred": 1,
+   "residual": 0.0,
+   "unresolved": 0,
+   "peak": 0.42700729927007297,
+   "dd": -0.14169933090869502,
+   "net": -102989.8142,
+   "issues": []
+  },
+  "volume": {
+   "n": 873,
+   "smaller": 267,
+   "deferred": 257,
+   "residual": 0.0,
+   "unresolved": 0,
+   "peak": 0.01,
+   "dd": -0.11278010995239973,
+   "net": -69820.4194,
+   "issues": []
+  },
+  "gross": -0.5757356908817318
+ }
+}
