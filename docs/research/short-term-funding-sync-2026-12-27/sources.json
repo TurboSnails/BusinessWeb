@@ -1,0 +1,1490 @@
+{
+  "BTC-2023-01-14-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-01-14.zip",
+    "sha256": "94caa36c08dd4ab52254fa8716d95ab6ce5ab8df035e6761bb0588f23bfbe0be",
+    "bytes": 104994632,
+    "action": "date"
+  },
+  "BTC-2023-01-14-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-01-14.zip",
+    "sha256": "4aaabb94f75297796dbbbba90faf8481440d44ea32c967c22b9376645200b881",
+    "bytes": 27577648,
+    "action": "date"
+  },
+  "BTC-2023-01-24-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-01-24.zip",
+    "sha256": "2db4fd4d4295d6790d2fed73d39374e6d35152b5276e6920aa4df85469c614d1",
+    "bytes": 86621587,
+    "action": "exit"
+  },
+  "BTC-2023-01-24-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-01-24.zip",
+    "sha256": "3c06b0388faa43d835fc9f3cb51b28a88ef9d79773a3d37249940fb025ef3df2",
+    "bytes": 13761335,
+    "action": "exit"
+  },
+  "BTC-2023-02-16-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-02-16.zip",
+    "sha256": "f6c7c4105a74763c374d3a7a8afa75f58a3d839f223aa2cf78b7b9276863cb51",
+    "bytes": 129755454,
+    "action": "date"
+  },
+  "BTC-2023-02-16-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-02-16.zip",
+    "sha256": "2880c8b7c8ae1176140f3f0aa312c3ec4619c0b42bfae8e6ec4c98b0269b1f93",
+    "bytes": 27417840,
+    "action": "date"
+  },
+  "BTC-2023-02-26-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-02-26.zip",
+    "sha256": "c2642314629cbd1eb18df56787b0cd0b7f07a1a6734e633cc46ce0cab3febf31",
+    "bytes": 80736609,
+    "action": "exit"
+  },
+  "BTC-2023-02-26-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-02-26.zip",
+    "sha256": "43b258c713f26b932c281ab1671c0c4c9749d2af6be74f70f3428e03ef917e2a",
+    "bytes": 11463258,
+    "action": "exit"
+  },
+  "BTC-2023-03-14-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-03-14.zip",
+    "sha256": "ddcc97cbabe02898171ada5228bc69cd7427d331cd4bb38e5e696593e7e37ab9",
+    "bytes": 181917035,
+    "action": "date"
+  },
+  "BTC-2023-03-14-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-03-14.zip",
+    "sha256": "e2b706339dd5aaeacb944e67e7bf596cfdd0200ebeb460b030afa7dcb758603d",
+    "bytes": 56242402,
+    "action": "date"
+  },
+  "BTC-2023-03-24-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-03-24.zip",
+    "sha256": "e4a0626d79f7476485c8eb71caf466ebb939c6863300cc4456ba27ff13914241",
+    "bytes": 16372366,
+    "action": "exit"
+  },
+  "BTC-2023-03-24-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-03-24.zip",
+    "sha256": "199f42cddc55c50b04e546cbe0ec233215998c04966552301b69b2ee9bd3576c",
+    "bytes": 25512242,
+    "action": "exit"
+  },
+  "BTC-2023-11-09-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-11-09.zip",
+    "sha256": "8fb3f1d2e886b357ce9116c78fe644b287a74565c9996978449143242eb8d1fb",
+    "bytes": 23622898,
+    "action": "date"
+  },
+  "BTC-2023-11-09-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-11-09.zip",
+    "sha256": "e3db7cbc2ab482d07dfde2cbec5a19dbfe3c6031b026289289e596a9d119cf84",
+    "bytes": 34058848,
+    "action": "date"
+  },
+  "BTC-2023-11-19-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-11-19.zip",
+    "sha256": "d50e8d0e0912d2b84848ccfa59707ec8e6f3cdd08bf9c3a031c54b51b27fd405",
+    "bytes": 9655344,
+    "action": "exit"
+  },
+  "BTC-2023-11-19-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-11-19.zip",
+    "sha256": "99b3faf86e3dbd1d8fd13bf50f826536976ae791590126d0d78b2269dba48c17",
+    "bytes": 7974755,
+    "action": "exit"
+  },
+  "BTC-2023-12-08-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-12-08.zip",
+    "sha256": "bb03bbff1dd8e546c24636625d7af51711ddd71a5884f951d74e8a009e27cf4a",
+    "bytes": 14506152,
+    "action": "date"
+  },
+  "BTC-2023-12-08-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-12-08.zip",
+    "sha256": "cc54b8add5d6815e317cb490d2d09ea31313b995558444b4949047317af1f845",
+    "bytes": 12622949,
+    "action": "date"
+  },
+  "BTC-2023-12-18-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-12-18.zip",
+    "sha256": "16f0c0887542570d38b49f1efe2e32ce4acdface79bd83e95925cbdaf24f3e2b",
+    "bytes": 18775660,
+    "action": "exit"
+  },
+  "BTC-2023-12-18-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-12-18.zip",
+    "sha256": "bbb2264ff764313958a29f6db08d47d9280fdfd32df30b5bc1e6dd9467ea5c17",
+    "bytes": 17642828,
+    "action": "exit"
+  },
+  "BTC-2023-12-20-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-12-20.zip",
+    "sha256": "aa644eaf061f5a245a5d64a81dbc5f37e9f22f91211c34f18201197ec6e6c464",
+    "bytes": 20826274,
+    "action": "date"
+  },
+  "BTC-2023-12-20-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-12-20.zip",
+    "sha256": "42803edc44bab9e64ddfabacbcfd0b83c3f77382bcdab94633f2caaa48a4e507",
+    "bytes": 18171216,
+    "action": "date"
+  },
+  "BTC-2023-12-30-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-12-30.zip",
+    "sha256": "2cb2e4e57e74482458419378e4b04fdebb56be6069977cff6f9c7e94b18f5688",
+    "bytes": 10335793,
+    "action": "exit"
+  },
+  "BTC-2023-12-30-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-12-30.zip",
+    "sha256": "a33e022f0dfbc7e3f6892f3df14eb7a170f14ece08d86cdf927c9540fe8fad52",
+    "bytes": 8860252,
+    "action": "exit"
+  },
+  "BTC-2023-12-31-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-12-31.zip",
+    "sha256": "c7beb95acd8dd584d66e27f0a0dc64944a0caabdf233f16b0305d3a11d497517",
+    "bytes": 11300301,
+    "action": "date"
+  },
+  "BTC-2023-12-31-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-12-31.zip",
+    "sha256": "ed3c53de3f1d2d6b2423e255438ea9644848985e5120397579d5def45dc221b5",
+    "bytes": 8312991,
+    "action": "date"
+  },
+  "BTC-2024-01-10-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-01-10.zip",
+    "sha256": "263e7a08c6051d6f9771ac1f993a4f00c0507c65ef6071f216eb0a6df2d13d9d",
+    "bytes": 33643897,
+    "action": "exit"
+  },
+  "BTC-2024-01-10-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-01-10.zip",
+    "sha256": "b141293c084cfeddfb6d872538b2e61b1ea3e1c29637d16f889a3a7e3e31c965",
+    "bytes": 38346920,
+    "action": "exit"
+  },
+  "BTC-2024-02-17-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-02-17.zip",
+    "sha256": "142947e054c40ffed14cfc12a4c98494e65c9a87d890715a466cb3fb6b2d6333",
+    "bytes": 15180678,
+    "action": "date"
+  },
+  "BTC-2024-02-17-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-02-17.zip",
+    "sha256": "dec28883abbcc1cfde08037b4db194b35d3923b5f043f93a815e8581481cb217",
+    "bytes": 11890356,
+    "action": "date"
+  },
+  "BTC-2024-02-27-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-02-27.zip",
+    "sha256": "2a49b89042aa2e3acb932dde98853bc150780e78efc8f392d65f1b096343581b",
+    "bytes": 25865223,
+    "action": "exit"
+  },
+  "BTC-2024-02-27-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-02-27.zip",
+    "sha256": "0fbd8f75cf3e6654f566b28a90a6f0d524fb4ee85bb8a0467b6bb75692c7a45a",
+    "bytes": 27946759,
+    "action": "exit"
+  },
+  "BTC-2024-02-28-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-02-28.zip",
+    "sha256": "f362df436c7fe75338edde13c4a6bd37efbda4e19116c720ff7f33b6a445319e",
+    "bytes": 41761355,
+    "action": "date"
+  },
+  "BTC-2024-02-28-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-02-28.zip",
+    "sha256": "96b7b915e7bbbad7e674f952d833b254bbdb6acf7136feb95dcd3b3f81207db0",
+    "bytes": 53031843,
+    "action": "date"
+  },
+  "BTC-2024-03-09-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-03-09.zip",
+    "sha256": "7a7ed27ec0f8159d5238fd1fca0560631c1a2ddaa9809c67d5605b8825f019f2",
+    "bytes": 14881810,
+    "action": "exit"
+  },
+  "BTC-2024-03-09-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-03-09.zip",
+    "sha256": "1977e3bd8b1bb11b60888743314a8202806f26565751ad9bf4b72573ea4fc121",
+    "bytes": 7769336,
+    "action": "exit"
+  },
+  "BTC-2024-03-10-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-03-10.zip",
+    "sha256": "21b259ba5f8a286750ef4f906d3d27343cf63b32d3a7823a2c674898a68b8609",
+    "bytes": 22814715,
+    "action": "date"
+  },
+  "BTC-2024-03-10-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-03-10.zip",
+    "sha256": "528e25d567db2a0c1a62e154a127f4187acaf832f990669d5597cee665bffc53",
+    "bytes": 17199490,
+    "action": "date"
+  },
+  "BTC-2024-03-20-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-03-20.zip",
+    "sha256": "c83050a350b8098cd773d0ef096cfb800e8d54c3cc2e8d6ab433fa1e4afdbaae",
+    "bytes": 36067260,
+    "action": "exit"
+  },
+  "BTC-2024-03-20-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-03-20.zip",
+    "sha256": "57726c279eb8da2a05d4b9f990b2663019c00a81c528e0a6acc97dabd4c726f9",
+    "bytes": 46598289,
+    "action": "exit"
+  },
+  "BTC-2024-03-21-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-03-21.zip",
+    "sha256": "9d66ef292ce52c646ecd4a5b470ee1885053de91f269a3ba3154eca5702d98ef",
+    "bytes": 24281253,
+    "action": "date"
+  },
+  "BTC-2024-03-21-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-03-21.zip",
+    "sha256": "af2eb4a944a8bc0d8ba1d718e7655e3b9e6e5f8e225588f665e2adc62c12296c",
+    "bytes": 29206051,
+    "action": "date"
+  },
+  "BTC-2024-03-31-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-03-31.zip",
+    "sha256": "fffd083588b262e89f5b57dbaead16d101e662fc98d4f8702b6c052251e86a08",
+    "bytes": 12820655,
+    "action": "exit"
+  },
+  "BTC-2024-03-31-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-03-31.zip",
+    "sha256": "b41832a603af028c17a75ee3c02c3467fe0c80f7d8198e9b4b97966741ca2258",
+    "bytes": 9671241,
+    "action": "exit"
+  },
+  "BTC-2024-04-01-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-04-01.zip",
+    "sha256": "d266bb2e03a425254c14dae837b3b683fc99a8aad0c94dc5b530c84502ca4ae3",
+    "bytes": 19986090,
+    "action": "date"
+  },
+  "BTC-2024-04-01-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-04-01.zip",
+    "sha256": "90aac0ae265b608a7bc25df87f148cb2794c7a075bda4619d46ce137f7b2fc93",
+    "bytes": 19506260,
+    "action": "date"
+  },
+  "BTC-2024-04-11-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-04-11.zip",
+    "sha256": "37f62305e69ad0b1528c9dff05e7220692d22d4918315530d53ee7fee98d28b2",
+    "bytes": 17946353,
+    "action": "exit"
+  },
+  "BTC-2024-04-11-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-04-11.zip",
+    "sha256": "34ca7dd0f583e57f8d6fc06f208cb92cbafafc8195462c774d880f40e3cc9659",
+    "bytes": 19201959,
+    "action": "exit"
+  },
+  "BTC-2024-04-12-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-04-12.zip",
+    "sha256": "7e574934a7ff31025db6b10bb98990e54a8fb05a95a03fb7bb40e2a8cde4b206",
+    "bytes": 26887886,
+    "action": "date"
+  },
+  "BTC-2024-04-12-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-04-12.zip",
+    "sha256": "7f80c464b3d0355095420fed60064c54d1920310ddcb17947592a53b28af439b",
+    "bytes": 27414087,
+    "action": "date"
+  },
+  "BTC-2024-04-22-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-04-22.zip",
+    "sha256": "bcd14ec081ca7dd8b5983482b5389754f7b35bfaa66d30b220d47199745045ea",
+    "bytes": 18546438,
+    "action": "exit"
+  },
+  "BTC-2024-04-22-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-04-22.zip",
+    "sha256": "2d25dd349b82a168c1314464b161dfd4178c21396175322c3352be5277910526",
+    "bytes": 19684768,
+    "action": "exit"
+  },
+  "BTC-2024-05-31-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-05-31.zip",
+    "sha256": "4109b400cd22650cb98166345ab954077f6d59a155eb68077f1891ec42ed88c0",
+    "bytes": 12042705,
+    "action": "date"
+  },
+  "BTC-2024-05-31-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-05-31.zip",
+    "sha256": "c2d335182b729988654d5dedf1f4d1f764f16eec74c9ffac16024eefd7b9ae6b",
+    "bytes": 13708690,
+    "action": "date"
+  },
+  "BTC-2024-06-10-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-06-10.zip",
+    "sha256": "93a7ae3d719ccb4b344fedc30c620c7ba01d679d68b43c3f9cb387277af88cd7",
+    "bytes": 9746285,
+    "action": "exit"
+  },
+  "BTC-2024-06-10-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-06-10.zip",
+    "sha256": "e15a5d040125b17d248c9d72c486a408e95434f29bd82c14b6754e9d8b558257",
+    "bytes": 8110208,
+    "action": "exit"
+  },
+  "BTC-2024-11-10-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-11-10.zip",
+    "sha256": "94a3d9e79941aa3a4f7e8acc0efd77fdef3b44bc65be036feea95b67f4b04625",
+    "bytes": 35711613,
+    "action": "date"
+  },
+  "BTC-2024-11-10-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-11-10.zip",
+    "sha256": "4b42fffd2cee6bc9c529a53168e0fd2b3c5965764f89e5df735c309ae6a36f76",
+    "bytes": 29241501,
+    "action": "date"
+  },
+  "BTC-2024-11-20-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-11-20.zip",
+    "sha256": "53abb27e6acba38e975d5937da0ac90e9699af9f573cfd1f7e59c34e7513f8c5",
+    "bytes": 33837423,
+    "action": "exit"
+  },
+  "BTC-2024-11-20-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-11-20.zip",
+    "sha256": "11f48850e082743597c3db391cecb397b343a6b925eea4ff9688061ca79aefb8",
+    "bytes": 26348240,
+    "action": "exit"
+  },
+  "BTC-2024-11-24-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-11-24.zip",
+    "sha256": "e0b484a0e1774b0e163cc568e040ca8ce19ff76398071333334f7b1f203367e1",
+    "bytes": 27423415,
+    "action": "date"
+  },
+  "BTC-2024-11-24-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-11-24.zip",
+    "sha256": "11ea1969d3a66d66374709cc4e62328ef6c1ccc6cbb409ec207db4ce8a09d197",
+    "bytes": 15607612,
+    "action": "date"
+  },
+  "BTC-2024-12-04-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-12-04.zip",
+    "sha256": "c0faf95fca2eaf450dae7fd1e6bc0be000f58084f511ced8ddf67a530770fab4",
+    "bytes": 34755487,
+    "action": "exit"
+  },
+  "BTC-2024-12-04-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-12-04.zip",
+    "sha256": "58e3f0eb9d861c1c0471081484d86d433079bf5f602f21dc64d628f975a1c8c1",
+    "bytes": 21171017,
+    "action": "exit"
+  },
+  "BTC-2024-12-05-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-12-05.zip",
+    "sha256": "674ba65515ba9e924691a9d22626e046fc2ed89790e9198af83285e565bac053",
+    "bytes": 62296386,
+    "action": "date"
+  },
+  "BTC-2024-12-05-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-12-05.zip",
+    "sha256": "c0f2e0a698bbef6bdefa4feb48398087642092ca46c859e7fb833d517df166a2",
+    "bytes": 51560147,
+    "action": "date"
+  },
+  "BTC-2024-12-15-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-12-15.zip",
+    "sha256": "af26bb9b7fb45f20b989c1d93d0645bf706b482493455bbb5b270cd516c7452f",
+    "bytes": 18836830,
+    "action": "exit"
+  },
+  "BTC-2024-12-15-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-12-15.zip",
+    "sha256": "0a44fc799bee8c7f39141a16b8ba618efaa53ba105215678d8c960904f88a2ad",
+    "bytes": 15269370,
+    "action": "exit"
+  },
+  "ETH-2023-01-14-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-01-14.zip",
+    "sha256": "98b7b9dfd8d5c0b5bc47cef253af413e7f376f9726f3c5a8fa86a24780f29c91",
+    "bytes": 13570451,
+    "action": "date"
+  },
+  "ETH-2023-01-14-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-01-14.zip",
+    "sha256": "fba118084842ffffa6ee212e9a34864885810c0e3e20a43272d1719909f8ee3f",
+    "bytes": 23521320,
+    "action": "date"
+  },
+  "ETH-2023-01-24-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-01-24.zip",
+    "sha256": "4bda97b931c0e366d2cf2ce97982698577af574552337fe5e338be855888b0fb",
+    "bytes": 7359444,
+    "action": "exit"
+  },
+  "ETH-2023-01-24-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-01-24.zip",
+    "sha256": "104e8f14c279a9147adae885637f968af41cd599a762eb4d530f0fbb7e8d7112",
+    "bytes": 11995253,
+    "action": "exit"
+  },
+  "ETH-2023-03-15-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-03-15.zip",
+    "sha256": "cb0c55fdededd1a8d4819311cc8f32a97d029eb551b59db65ea12fd75b8ffa46",
+    "bytes": 14781631,
+    "action": "date"
+  },
+  "ETH-2023-03-15-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-03-15.zip",
+    "sha256": "620c085c40b27db7c84c80e648852e2e42871e0020600715833129a51cf7b3e4",
+    "bytes": 25248043,
+    "action": "date"
+  },
+  "ETH-2023-03-25-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-03-25.zip",
+    "sha256": "4378332d110d2100f2846fe182d2dd65042dd65549ce144e8bbc9459a7af6576",
+    "bytes": 6488416,
+    "action": "exit"
+  },
+  "ETH-2023-03-25-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-03-25.zip",
+    "sha256": "130ffd83c76d26a6653d8a9e6fbb8c74b55e3dc3d0cb1da7313d392305ffcb21",
+    "bytes": 8718419,
+    "action": "exit"
+  },
+  "ETH-2023-11-02-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-11-02.zip",
+    "sha256": "96b219aa8f50abb27418b6f9a025e2aa7a359d21f6b7cbccc112d06894c479cd",
+    "bytes": 8010326,
+    "action": "date"
+  },
+  "ETH-2023-11-02-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-11-02.zip",
+    "sha256": "c30a48db790ab3c7a25a3d2f7792fc625a5823f8952390f3738f40f23320a6e8",
+    "bytes": 11674035,
+    "action": "date"
+  },
+  "ETH-2023-11-12-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-11-12.zip",
+    "sha256": "d9d71d43a465ba4f0e4c0436c089c946b0992d91562359a2f30b0d725067ca90",
+    "bytes": 6058853,
+    "action": "exit"
+  },
+  "ETH-2023-11-12-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-11-12.zip",
+    "sha256": "a550e666fe0c533ed7aaaaa601cf3c93e608fa39fae6b08f570141e8d9d8d9f8",
+    "bytes": 8546674,
+    "action": "exit"
+  },
+  "ETH-2023-11-13-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-11-13.zip",
+    "sha256": "ef850a36197afaf0fd0e9795fc9134e92808e7925a02d1c62cce9bfe60364191",
+    "bytes": 10208970,
+    "action": "date"
+  },
+  "ETH-2023-11-13-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-11-13.zip",
+    "sha256": "77b80f699b7d84419c1917517599524de4126f9273e593b8a0c64589a1e95157",
+    "bytes": 17373282,
+    "action": "date"
+  },
+  "ETH-2023-11-23-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-11-23.zip",
+    "sha256": "908c42cb3113f6e86f1d8657b1cbd7f3da804c4e99c99e8aa5a3c95dfc022eac",
+    "bytes": 5740766,
+    "action": "exit"
+  },
+  "ETH-2023-11-23-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-11-23.zip",
+    "sha256": "061304a00691e41dc2b36a2e441781624179a4faed5c3642e00b931e483af291",
+    "bytes": 8914871,
+    "action": "exit"
+  },
+  "ETH-2023-12-08-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-12-08.zip",
+    "sha256": "13e2ba3d86661221a512ed8878837bb833418e14542904d6994821136321ee8e",
+    "bytes": 7825918,
+    "action": "date"
+  },
+  "ETH-2023-12-08-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-12-08.zip",
+    "sha256": "aa1d0fed7b2f92f95af93be198b21e5a116bafbdd613923be8496e1460e7473c",
+    "bytes": 10618290,
+    "action": "date"
+  },
+  "ETH-2023-12-18-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-12-18.zip",
+    "sha256": "962822d4fcf22110513a1e657b029a1ce58b8cd0c3df1622250d6dd44a3f8e11",
+    "bytes": 8045255,
+    "action": "exit"
+  },
+  "ETH-2023-12-18-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-12-18.zip",
+    "sha256": "d4c433ac8738bac6eff59c4da65d151148aaa3216b28da193732a0bde6d09fd3",
+    "bytes": 12115213,
+    "action": "exit"
+  },
+  "ETH-2023-12-20-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-12-20.zip",
+    "sha256": "17081cffa95f0438372b1cec47b96f0a5740c2d05413ef47c47ed7d4157d4001",
+    "bytes": 8837360,
+    "action": "date"
+  },
+  "ETH-2023-12-20-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-12-20.zip",
+    "sha256": "a5c624d607f8e9c09c0a6f16fe823378032e8dcdf3797d99ee93578e8521579c",
+    "bytes": 13336388,
+    "action": "date"
+  },
+  "ETH-2023-12-30-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-12-30.zip",
+    "sha256": "a3cfda8ae57dcf199c761d8ebd759c3c9f7a99acb3442476a247dbcd4c6e4d2e",
+    "bytes": 6025296,
+    "action": "exit"
+  },
+  "ETH-2023-12-30-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-12-30.zip",
+    "sha256": "752d37117c1d7879d053a0d676b918c0fb1b4d0bb812ac1261d5f630d8cf37d9",
+    "bytes": 7575678,
+    "action": "exit"
+  },
+  "ETH-2023-12-31-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-12-31.zip",
+    "sha256": "511e8b1d8c21ff26261b0cf16adbbe3888b8a62c5f8dc1407b2b641b4f437c02",
+    "bytes": 5927061,
+    "action": "date"
+  },
+  "ETH-2023-12-31-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-12-31.zip",
+    "sha256": "f21e7bf9d36e9d28495ecdc1cd9411998b39ad84f1c68c0e584c65dea6c4feaa",
+    "bytes": 7258569,
+    "action": "date"
+  },
+  "ETH-2024-01-10-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-01-10.zip",
+    "sha256": "0721e3175f2f9f913a2670ee75de6f682291cae3e0e1b55bf7714aa6c2892042",
+    "bytes": 20823528,
+    "action": "exit"
+  },
+  "ETH-2024-01-10-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-01-10.zip",
+    "sha256": "9953de719f24949f50db1569b120e3e913ac3d94496a1ee6083649c1c8f743f8",
+    "bytes": 35225304,
+    "action": "exit"
+  },
+  "ETH-2024-02-15-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-02-15.zip",
+    "sha256": "32c2d1ebb979849955a4f51c5e63cec97ad9da1c5c0fe928e17ab23cc4802a42",
+    "bytes": 13288796,
+    "action": "date"
+  },
+  "ETH-2024-02-15-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-02-15.zip",
+    "sha256": "f4bbcd22fa8636fdcc2524c622a5f4cb333d921172fd5bab55f5f54aa6a34504",
+    "bytes": 16729821,
+    "action": "date"
+  },
+  "ETH-2024-02-25-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-02-25.zip",
+    "sha256": "03f274a07679af92665008f275823dc5ec0a4c33caea7c48a41216cec2eea05d",
+    "bytes": 10698160,
+    "action": "exit"
+  },
+  "ETH-2024-02-25-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-02-25.zip",
+    "sha256": "902a62663ba7c7d13d8f7f917afdabf58669b4b15db84c3b1d833ebc6d9071e7",
+    "bytes": 14509217,
+    "action": "exit"
+  },
+  "ETH-2024-02-26-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-02-26.zip",
+    "sha256": "625005d577be7d7f4fcebb8f6c35c4b01abdf21b3f32d9f5bd2001a102ab291b",
+    "bytes": 12864763,
+    "action": "date"
+  },
+  "ETH-2024-02-26-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-02-26.zip",
+    "sha256": "3bf614d8b834ac0dcf349708027d5b5c2f558f038c74bb115ae02423448b747f",
+    "bytes": 19196854,
+    "action": "date"
+  },
+  "ETH-2024-03-07-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-03-07.zip",
+    "sha256": "56cf67fc404172277536d17f4c6d2a2a09d0ba72bbd29277a5892d4fe9ceae25",
+    "bytes": 16530551,
+    "action": "exit"
+  },
+  "ETH-2024-03-07-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-03-07.zip",
+    "sha256": "973c81272741105aba1de862599c1f1d7f9f05ea840a05d15bc6e5d0ef0ac9f9",
+    "bytes": 21897421,
+    "action": "exit"
+  },
+  "ETH-2024-03-08-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-03-08.zip",
+    "sha256": "07f4e24b2ae7630c4e1c4172e0eb3e9fe56ada647c3af67eab0536a5f19f5eff",
+    "bytes": 17326723,
+    "action": "date"
+  },
+  "ETH-2024-03-08-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-03-08.zip",
+    "sha256": "da32790cda08606cbabf2f7c94951a03cb9ac59b88c7440a422e2178f25fb8d2",
+    "bytes": 25854977,
+    "action": "date"
+  },
+  "ETH-2024-03-18-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-03-18.zip",
+    "sha256": "2d9a30285be8ceffa617c155254d77eb8cd458da0a5a41429bd96ba35491bf20",
+    "bytes": 19434074,
+    "action": "exit"
+  },
+  "ETH-2024-03-18-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-03-18.zip",
+    "sha256": "ac26b462132d708f0f93b45ff1c317bcf2fb4de0251ba8b238b77342ad22942d",
+    "bytes": 24317738,
+    "action": "exit"
+  },
+  "ETH-2024-03-19-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-03-19.zip",
+    "sha256": "2ee148629e73ae287d27f74f17ee2b8f6f63b7f3e9308a0f3046fa77c3fa769b",
+    "bytes": 26699876,
+    "action": "date"
+  },
+  "ETH-2024-03-19-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-03-19.zip",
+    "sha256": "8beff0652cd3c455cfe8fd658290ae55073cbac645a8830b6455827765091cdc",
+    "bytes": 42051705,
+    "action": "date"
+  },
+  "ETH-2024-03-29-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-03-29.zip",
+    "sha256": "56630e06f4c5b7cef9455bd328db434b57782a68b095db287f9efa66b88ea741",
+    "bytes": 9956341,
+    "action": "exit"
+  },
+  "ETH-2024-03-29-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-03-29.zip",
+    "sha256": "1898cafbae2d3a8094b1fe3441473438492aec00f71f6548d5dbf0e8b070bb33",
+    "bytes": 12604873,
+    "action": "exit"
+  },
+  "ETH-2024-03-30-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-03-30.zip",
+    "sha256": "077fe949d6fd2b3e089b732b51273980ec0cc2333f081b2df7d269d68f8bdc56",
+    "bytes": 8174748,
+    "action": "date"
+  },
+  "ETH-2024-03-30-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-03-30.zip",
+    "sha256": "752e7f92f6c0956f8e7703e6a989b16937a6c9b19c1d55795c4d3bd2493d7d37",
+    "bytes": 9359644,
+    "action": "date"
+  },
+  "ETH-2024-04-09-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-04-09.zip",
+    "sha256": "1273d1677450de28a44e3379c05537e1e5faa82dda9240ba94bc013897a2dba2",
+    "bytes": 11491306,
+    "action": "exit"
+  },
+  "ETH-2024-04-09-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-04-09.zip",
+    "sha256": "d495b2a56495659e2b4d4bbc9cd8c6e6d26080cc2c0b6a6503c506b10ebfe3f6",
+    "bytes": 23034189,
+    "action": "exit"
+  },
+  "ETH-2024-04-10-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-04-10.zip",
+    "sha256": "38db240d31b93bf5401433b36c70df10d8270576c101a2a1bf1957b4e836cd8a",
+    "bytes": 9995624,
+    "action": "date"
+  },
+  "ETH-2024-04-10-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-04-10.zip",
+    "sha256": "29178bf0c95dc73fd10827ed10e17303f3b4537c3a714b3361c4eb8fcda67150",
+    "bytes": 21334584,
+    "action": "date"
+  },
+  "ETH-2024-04-20-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-04-20.zip",
+    "sha256": "73c2f688589bbf7e476abe883e2fd163cfdc877bac296a461c9961554d4e02ff",
+    "bytes": 8638585,
+    "action": "exit"
+  },
+  "ETH-2024-04-20-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-04-20.zip",
+    "sha256": "8a553e353b774ec0ca263411746501516c9def059bfb4e26827b37460e4365f9",
+    "bytes": 13113140,
+    "action": "exit"
+  },
+  "ETH-2024-05-21-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-05-21.zip",
+    "sha256": "c50faa5e175cf1609e105545026f26c93bcab22734b26eaa44d5ab95bee677fc",
+    "bytes": 23303541,
+    "action": "date"
+  },
+  "ETH-2024-05-21-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-05-21.zip",
+    "sha256": "ac9de7d9d88a46190b786e9665d0b8f3e501c8be11a3628a04d6d5deb1d23e41",
+    "bytes": 36039072,
+    "action": "date"
+  },
+  "ETH-2024-05-31-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-05-31.zip",
+    "sha256": "8a7c6ab3cb9e00e2c53cc34670843da29c928cdaa6b7f2e26648352465d082b6",
+    "bytes": 7365195,
+    "action": "exit"
+  },
+  "ETH-2024-05-31-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-05-31.zip",
+    "sha256": "e7fe7e63bffb5fb39bf915c3863e7be67bac92bb8064b624ff759fd14216aaad",
+    "bytes": 15947432,
+    "action": "exit"
+  },
+  "ETH-2024-06-01-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-06-01.zip",
+    "sha256": "62574399efaf41ccedb91970926bedca7f6855a29c942bbd0fa356d433f74282",
+    "bytes": 4400671,
+    "action": "date"
+  },
+  "ETH-2024-06-01-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-06-01.zip",
+    "sha256": "24c01c3bc915e7d74bf4bb3caadf50b8d7f44174e101499aff3aebe51f06d2f2",
+    "bytes": 7665547,
+    "action": "date"
+  },
+  "ETH-2024-06-11-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-06-11.zip",
+    "sha256": "b3caa8e7b31db9bd8baaf308f83f57469b4d47db1addf94e97b4c17855d1f600",
+    "bytes": 10667444,
+    "action": "exit"
+  },
+  "ETH-2024-06-11-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-06-11.zip",
+    "sha256": "d4b17a252707cbf5677191a75533360b0c0c9addf78d20f07ef2a55c34b31357",
+    "bytes": 20369321,
+    "action": "exit"
+  },
+  "ETH-2024-11-10-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-11-10.zip",
+    "sha256": "551f31a830ea7c0b330105d269f87c2eb17753542182aeac8eea66badbae8b47",
+    "bytes": 28706562,
+    "action": "date"
+  },
+  "ETH-2024-11-10-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-11-10.zip",
+    "sha256": "7c0fb4be196e609d66a74800ba5d623fe88077645d4b26ba5e35e5e6e92ef4b3",
+    "bytes": 37869482,
+    "action": "date"
+  },
+  "ETH-2024-11-20-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-11-20.zip",
+    "sha256": "ef0d5848d692bc05b8dc31f887b231612853f4c18f33fd70366a84c4ecaabacd",
+    "bytes": 30244107,
+    "action": "exit"
+  },
+  "ETH-2024-11-20-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-11-20.zip",
+    "sha256": "f8e778b8a0bed2d7791fd3e19ba97600a798c1feca919e8344f212fc08e2b014",
+    "bytes": 23794393,
+    "action": "exit"
+  },
+  "ETH-2024-11-21-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-11-21.zip",
+    "sha256": "b81c1660307547d5c185fa2caef96e493cb97766c1cbfc5d5e8b1531b1fcbbdf",
+    "bytes": 43026779,
+    "action": "date"
+  },
+  "ETH-2024-11-21-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-11-21.zip",
+    "sha256": "229f15c0ff5df53c88adfe9d297664fdf86fcb6cdacca965f75ee80182e8fc50",
+    "bytes": 41615575,
+    "action": "date"
+  },
+  "ETH-2024-12-01-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-12-01.zip",
+    "sha256": "a67e5ec1da8b9a62febec1143f77e9dca76ec54b5d20f0d27d26f00f8b8e7eb6",
+    "bytes": 18747195,
+    "action": "exit"
+  },
+  "ETH-2024-12-01-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-12-01.zip",
+    "sha256": "9f4281abe7a082d21c22b38af20a2cc57336ba838cfa45fba5c5068a17d0dc40",
+    "bytes": 18385131,
+    "action": "exit"
+  },
+  "ETH-2024-12-02-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-12-02.zip",
+    "sha256": "d9d024262c50a9740b75310562c25da8deacf60c8f552b2105fcbabbef4de4ba",
+    "bytes": 34346083,
+    "action": "date"
+  },
+  "ETH-2024-12-02-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-12-02.zip",
+    "sha256": "a63d3cbc5a813bb5b860e2a3795d9d8cce57e0c9ce2a635769f5b20603ec9357",
+    "bytes": 32235563,
+    "action": "date"
+  },
+  "ETH-2024-12-12-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-12-12.zip",
+    "sha256": "1eb0db222766c183c9ea4fdfefbd0fd084f9bc4cff35ff2021532a256aa64d6a",
+    "bytes": 32199381,
+    "action": "exit"
+  },
+  "ETH-2024-12-12-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-12-12.zip",
+    "sha256": "b6cf4856b2879ff1060fa06c448db0bf41b3889971fa037539b223ba13c862fc",
+    "bytes": 26220368,
+    "action": "exit"
+  },
+  "BCH-2023-12-04-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2023-12-04.zip",
+    "sha256": "7c25cef090c973e0c8b78f83cfe2143abc25d75c5b6526d59236ce82507ecd09",
+    "bytes": 1260308,
+    "action": "date"
+  },
+  "BCH-2023-12-04-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2023-12-04.zip",
+    "sha256": "8a5db6ae092a130f67770385b71a249ae5cb48bf3e5e87889ce481418f47fd23",
+    "bytes": 6543312,
+    "action": "date"
+  },
+  "BCH-2023-12-14-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2023-12-14.zip",
+    "sha256": "88de115c1efb261ec879cb4eefadc09ed18ae4488bc062c95ac24b45d46cd8b2",
+    "bytes": 294520,
+    "action": "exit"
+  },
+  "BCH-2023-12-14-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2023-12-14.zip",
+    "sha256": "ce527002695459649394ecf5c4bfbb6da5ba187c659246d89c7a557a91ab3f0b",
+    "bytes": 1663613,
+    "action": "exit"
+  },
+  "BCH-2023-12-27-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2023-12-27.zip",
+    "sha256": "0ce8b4108b620a9f441160d982f6b7edaff1e99db47446718f4dd0058a95a2aa",
+    "bytes": 1257496,
+    "action": "date"
+  },
+  "BCH-2023-12-27-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2023-12-27.zip",
+    "sha256": "58fe34c6d34f62e6e588e11e0439788ce513d854c605771bd357029966528919",
+    "bytes": 5779075,
+    "action": "date"
+  },
+  "BCH-2024-01-06-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2024-01-06.zip",
+    "sha256": "bca7c824179d745a2d0dba87d9790cf3c945f080564a71c35a2bacac696ff784",
+    "bytes": 314493,
+    "action": "exit"
+  },
+  "BCH-2024-01-06-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2024-01-06.zip",
+    "sha256": "80778462cc9e00286d79e3137d5ca0ff27055d251201b80d0b63f3b0309eb909",
+    "bytes": 2178417,
+    "action": "exit"
+  },
+  "BCH-2024-02-24-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2024-02-24.zip",
+    "sha256": "28abf34623ceb8d0c3b254005e7ea6c64f90376a19b9b8c0aab1d12ff23284ef",
+    "bytes": 227425,
+    "action": "date"
+  },
+  "BCH-2024-02-24-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2024-02-24.zip",
+    "sha256": "6442b6ae4694686159c9aeabec80a304eb90a4e6708799bab9f056f634218063",
+    "bytes": 1116932,
+    "action": "date"
+  },
+  "BCH-2024-03-05-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2024-03-05.zip",
+    "sha256": "6dc7a69cc9a1d269801e3b120ed69675978f515194e18ad237ef84bb22beef64",
+    "bytes": 4079231,
+    "action": "exit"
+  },
+  "BCH-2024-03-05-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2024-03-05.zip",
+    "sha256": "31e593e23ad4f657eb24ddf506383f45d787b95fa75e8a2917b1d6f163832e82",
+    "bytes": 18589237,
+    "action": "exit"
+  },
+  "BCH-2024-03-14-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2024-03-14.zip",
+    "sha256": "948e2b30de87a9d430bf74f62a1251f1fb26e2d78590300810681a69f86ba687",
+    "bytes": 2584921,
+    "action": "date"
+  },
+  "BCH-2024-03-14-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2024-03-14.zip",
+    "sha256": "4dda046a89a784c5232cef9dbd3f8a732664b0fcb34896a00ffa80aae9966472",
+    "bytes": 10005527,
+    "action": "date"
+  },
+  "BCH-2024-03-24-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2024-03-24.zip",
+    "sha256": "5f45d465c730a2e2a558cea7fa3a2f992c95b2f666c605a1a4ded4b8b07ccfde",
+    "bytes": 2672283,
+    "action": "exit"
+  },
+  "BCH-2024-03-24-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2024-03-24.zip",
+    "sha256": "bfbc9801042564e04823dba1d5ca35fe41468fc16df2e350ef4ddf26185dd8a5",
+    "bytes": 10224904,
+    "action": "exit"
+  },
+  "BCH-2024-03-25-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2024-03-25.zip",
+    "sha256": "abda7116ce76e80c825f9a2ae5ff77aa12452715687a1fae03a1be2a55655ecb",
+    "bytes": 2867935,
+    "action": "date"
+  },
+  "BCH-2024-03-25-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2024-03-25.zip",
+    "sha256": "dd08eb7b5964d2ae33e77b8be0c31e9b6b2427823904161b6182d86a786ffbbd",
+    "bytes": 10514858,
+    "action": "date"
+  },
+  "BCH-2024-04-04-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2024-04-04.zip",
+    "sha256": "1f57ea5830192d0f2a77a30016c583e2e0ef8fffbe1c372fcfe9d0332edca066",
+    "bytes": 4601514,
+    "action": "exit"
+  },
+  "BCH-2024-04-04-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2024-04-04.zip",
+    "sha256": "90f641950e138289bda8bb59e19d2a3ad729df77f4f12f7ac90a5f33df758c61",
+    "bytes": 20581107,
+    "action": "exit"
+  },
+  "BCH-2024-04-05-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2024-04-05.zip",
+    "sha256": "18f4f08bab22416685cbc99c6ef3f4710a5b51d9d53e80334cb7c5bcaf5be27a",
+    "bytes": 4746187,
+    "action": "date"
+  },
+  "BCH-2024-04-05-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2024-04-05.zip",
+    "sha256": "17434ecdca0cd3b7f3973c298d5fd61316b294e23dead06aca1241ffbc2e8714",
+    "bytes": 22659440,
+    "action": "date"
+  },
+  "BCH-2024-04-15-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2024-04-15.zip",
+    "sha256": "d7d3dc073390d52cb13a2e466c897bf70e1ac7d16878ae81fb646177f78ad96d",
+    "bytes": 2016653,
+    "action": "exit"
+  },
+  "BCH-2024-04-15-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2024-04-15.zip",
+    "sha256": "6c1fa0314619b280694ec317aed101e9e0ce9ea3a2595a16d06dd56b6b872a6c",
+    "bytes": 13126321,
+    "action": "exit"
+  },
+  "BCH-2024-11-23-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2024-11-23.zip",
+    "sha256": "69e6ac9dd61712224009fb49be9538fe0ea72087de4f68196f68db32e4f14c50",
+    "bytes": 3829316,
+    "action": "date"
+  },
+  "BCH-2024-11-23-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2024-11-23.zip",
+    "sha256": "e9480a346f4e1d8a23d3933e0ea945f68677fd989cffa115e3eaa3009c3b4f21",
+    "bytes": 12779493,
+    "action": "date"
+  },
+  "BCH-2024-12-03-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2024-12-03.zip",
+    "sha256": "e56a9566703ca3982abf212bee10c2ba8ce141a64c62dc22a59d626418b0c54e",
+    "bytes": 3727196,
+    "action": "exit"
+  },
+  "BCH-2024-12-03-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2024-12-03.zip",
+    "sha256": "d93dc298770aff2d9e8d20545bd55232052d9c72e76664f087a8b4a9d394c492",
+    "bytes": 11716925,
+    "action": "exit"
+  },
+  "BCH-2024-12-04-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2024-12-04.zip",
+    "sha256": "8e62ce6c7523746793c5244de2827f0a4bd95335f9f1191cf50428677dcfd98b",
+    "bytes": 3319197,
+    "action": "date"
+  },
+  "BCH-2024-12-04-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2024-12-04.zip",
+    "sha256": "cf786c962dec2cd42ee46822954b084eb44008af9fa86b2ced4a7e3184bfaabd",
+    "bytes": 9454688,
+    "action": "date"
+  },
+  "BCH-2024-12-14-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2024-12-14.zip",
+    "sha256": "c18849a67b91047b89c9fdc6101c6d85832e7fb5f7abbbfbec450b05d190fd2d",
+    "bytes": 579390,
+    "action": "exit"
+  },
+  "BCH-2024-12-14-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2024-12-14.zip",
+    "sha256": "f2573218b73c19f3586250c8e0392bc69cafc2496f1555630e779e0e49ae859b",
+    "bytes": 4097098,
+    "action": "exit"
+  },
+  "BCH-2025-07-27-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2025-07-27.zip",
+    "sha256": "b4c17f59b364582632f6d92bd2a256158d717ab80ff01615b60983e0124af27b",
+    "bytes": 2030293,
+    "action": "date"
+  },
+  "BCH-2025-07-27-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2025-07-27.zip",
+    "sha256": "0c6c02682802ba0955c2651756ccd45a4e69c263c5af7927c8f32606820dcba6",
+    "bytes": 5532071,
+    "action": "date"
+  },
+  "BCH-2025-08-06-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2025-08-06.zip",
+    "sha256": "a63e35e88f706bacc7b886fd217929ad67ad2353440ddf4524a56bbe22f7e219",
+    "bytes": 703400,
+    "action": "exit"
+  },
+  "BCH-2025-08-06-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2025-08-06.zip",
+    "sha256": "8646351ef309c134e706dc70fd3126ce5ffe366699b58da3e024b8c88f53061c",
+    "bytes": 2898426,
+    "action": "exit"
+  },
+  "BCH-2026-08-21-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2026-08-21.zip",
+    "sha256": "1c4ce5be5c8b577ef1130e4e4e9ebbc65a75d009e9269440ccea5300e333cb52",
+    "bytes": 2625613,
+    "action": "date"
+  },
+  "BCH-2026-08-21-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2026-08-21.zip",
+    "sha256": "1d0540f88667a3ac9ed22dcd49a44edc2618606c51f3f8396fd5555431913b0a",
+    "bytes": 12648144,
+    "action": "date"
+  },
+  "BCH-2026-08-31-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2026-08-31.zip",
+    "sha256": "23dd0bfd65d16397eb3db78ec7ef06887eeaf2461fd037f4c2cdd02331de2d64",
+    "bytes": 282584,
+    "action": "exit"
+  },
+  "BCH-2026-08-31-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BCHUSDT/BCHUSDT-aggTrades-2026-08-31.zip",
+    "sha256": "8d90ee3f11bcda16edffd50dedb26f128bbea9ae9275a8bf7731512bb0c19cd4",
+    "bytes": 1895959,
+    "action": "exit"
+  },
+  "XRP-2023-07-14-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2023-07-14.zip",
+    "sha256": "3fb725c2546ed57126b97058ed31e895cee1a5c19e0dfd01c413feec555bd368",
+    "bytes": 12081678,
+    "action": "date"
+  },
+  "XRP-2023-07-14-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2023-07-14.zip",
+    "sha256": "98edef0810041f36429d0ae18d511a4a95798316c921a449b90979a744dd0cee",
+    "bytes": 23290003,
+    "action": "date"
+  },
+  "XRP-2023-07-24-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2023-07-24.zip",
+    "sha256": "8c1124d49552c3d0416d417d824d4db3067ea4ae83bf87c70fd016218571f607",
+    "bytes": 2892138,
+    "action": "exit"
+  },
+  "XRP-2023-07-24-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2023-07-24.zip",
+    "sha256": "bdd5f43fe198c1ba274e4cb7ffcd0b5f39a5675f6ff2846b89aa915709ecd38c",
+    "bytes": 5454613,
+    "action": "exit"
+  },
+  "XRP-2023-11-02-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2023-11-02.zip",
+    "sha256": "45e62e74ceb04baa178cca8b936e4e3997637c95891d0be967f4f19f6f6a62c1",
+    "bytes": 2347079,
+    "action": "date"
+  },
+  "XRP-2023-11-02-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2023-11-02.zip",
+    "sha256": "7534260a31890cd34d00c7da6f1bde83ca66fb88f55f7b72d83e4d983eb8ad90",
+    "bytes": 3557530,
+    "action": "date"
+  },
+  "XRP-2023-11-12-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2023-11-12.zip",
+    "sha256": "c81e4bbc3c18a8f78fcdff122aca481931bbc35413056840689061c02f1bb956",
+    "bytes": 1511003,
+    "action": "exit"
+  },
+  "XRP-2023-11-12-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2023-11-12.zip",
+    "sha256": "dc231965d975f97f2b0c6a5f59159e8332f1260e848fa382ce9907fb5effb188",
+    "bytes": 2307200,
+    "action": "exit"
+  },
+  "XRP-2023-11-13-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2023-11-13.zip",
+    "sha256": "96ee79b080952ba00600ecb3386aa49655b362c4f1a4662b658a6c78e838f8d8",
+    "bytes": 6765145,
+    "action": "date"
+  },
+  "XRP-2023-11-13-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2023-11-13.zip",
+    "sha256": "c88b5983cb0a0e04f92436d14277392fc2592f9f951544058b570286a4fd4224",
+    "bytes": 9831581,
+    "action": "date"
+  },
+  "XRP-2023-11-23-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2023-11-23.zip",
+    "sha256": "a053ebd9a9d126c084073f96ca2a879d473eabc8617044710724c94c54c41b4e",
+    "bytes": 1664206,
+    "action": "exit"
+  },
+  "XRP-2023-11-23-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2023-11-23.zip",
+    "sha256": "538325c7fbb55cacb2b83fe770134bdc265f859611ac386a55bc5ce21edf9f10",
+    "bytes": 2369128,
+    "action": "exit"
+  },
+  "XRP-2023-12-01-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2023-12-01.zip",
+    "sha256": "a249e089cd12b0298f9ad5e5d0ac3c7571c473dff71dde3dff6c7edf0cce6f19",
+    "bytes": 1243897,
+    "action": "date"
+  },
+  "XRP-2023-12-01-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2023-12-01.zip",
+    "sha256": "43db5ca29738ccf4a66c187c5623c1ab9aea48ffec9652bd3730c0ed9161726d",
+    "bytes": 1643212,
+    "action": "date"
+  },
+  "XRP-2023-12-11-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2023-12-11.zip",
+    "sha256": "54e2697f45a39b63e81b220c07a4e1fa8f746c026e18f9d5c68ef7f2096a5a05",
+    "bytes": 3254948,
+    "action": "exit"
+  },
+  "XRP-2023-12-11-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2023-12-11.zip",
+    "sha256": "b85595aeba3ec5952e4962776c10b1f1bc6a98edd5ab36209aa7d2b702729bab",
+    "bytes": 3900333,
+    "action": "exit"
+  },
+  "XRP-2023-12-15-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2023-12-15.zip",
+    "sha256": "9897403a57a5938383c06b88867b93d47d413ef327311eb5696dd857110659c8",
+    "bytes": 1748221,
+    "action": "date"
+  },
+  "XRP-2023-12-15-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2023-12-15.zip",
+    "sha256": "36e4333de0dd57db179f0fae2f8327793b6577bd8c18a5ef5c63456b21579ab4",
+    "bytes": 1990813,
+    "action": "date"
+  },
+  "XRP-2023-12-25-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2023-12-25.zip",
+    "sha256": "8c7f4f07a686a5cc5e8abaee46fad50b677a816ff712020aa0000881613b3e9b",
+    "bytes": 2425467,
+    "action": "exit"
+  },
+  "XRP-2023-12-25-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2023-12-25.zip",
+    "sha256": "d16b91a2269e1aa4160cdd2c90e846f1802214f18d801a569aa94f5ad60ceb91",
+    "bytes": 2930404,
+    "action": "exit"
+  },
+  "XRP-2023-12-26-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2023-12-26.zip",
+    "sha256": "811d339ef7741b5dce91cceaed58cb09a32cbceacfcf3df7b4e9e2a5ea52aa04",
+    "bytes": 2294154,
+    "action": "date"
+  },
+  "XRP-2023-12-26-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2023-12-26.zip",
+    "sha256": "13deba20e21a93fe5a13b1d9ee61cab09d6d0aec3aed5aaabbd426d63ee82523",
+    "bytes": 2961967,
+    "action": "date"
+  },
+  "XRP-2024-01-05-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-01-05.zip",
+    "sha256": "6167ba6b8ff6c4c220e2009a68b39c22d75ae566f01245153ef19430ad8211be",
+    "bytes": 2030806,
+    "action": "exit"
+  },
+  "XRP-2024-01-05-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-01-05.zip",
+    "sha256": "05d866061f6984661b99fef4569937c72944be7d087a61f8aedb43d26d5914aa",
+    "bytes": 2483535,
+    "action": "exit"
+  },
+  "XRP-2024-02-15-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-02-15.zip",
+    "sha256": "852ef28ebbe4aec7555a0998e2e5ef118ffb59493550efecefc9e95a0792d8ed",
+    "bytes": 2565455,
+    "action": "date"
+  },
+  "XRP-2024-02-15-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-02-15.zip",
+    "sha256": "02c28672e705959031494bd14493e3cf5f98e381bdc075c762b506f51d4c5f75",
+    "bytes": 3346486,
+    "action": "date"
+  },
+  "XRP-2024-02-25-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-02-25.zip",
+    "sha256": "73dee267303e7fb8b1cfc7e77f51b2939a691994cee0ef29750d34421fd9a6e5",
+    "bytes": 975576,
+    "action": "exit"
+  },
+  "XRP-2024-02-25-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-02-25.zip",
+    "sha256": "f942af2aec581dc4d9f034002fe1c1a823d445ecc28aaa70b85b72a3bef2db1c",
+    "bytes": 1275140,
+    "action": "exit"
+  },
+  "XRP-2024-02-26-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-02-26.zip",
+    "sha256": "0dcbea35fa8dade8372ed87d339f76f69943209e6111d25a40696eab26499bc6",
+    "bytes": 1760369,
+    "action": "date"
+  },
+  "XRP-2024-02-26-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-02-26.zip",
+    "sha256": "f2c518fc821e8dbe273847e7ffbf85308c9ad66e9b923591e2261a70545ba870",
+    "bytes": 2357282,
+    "action": "date"
+  },
+  "XRP-2024-03-07-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-03-07.zip",
+    "sha256": "6c10d6f350d97cf7044237b8377f8d73e2c5957949f1412758674116faa57d3a",
+    "bytes": 3396751,
+    "action": "exit"
+  },
+  "XRP-2024-03-07-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-03-07.zip",
+    "sha256": "529a6043c1ca351dd0d7e409202df403c144f21afae21feb16348d268122fca7",
+    "bytes": 4113743,
+    "action": "exit"
+  },
+  "XRP-2024-03-08-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-03-08.zip",
+    "sha256": "4cb535d2e3e50b4727564ad9552cb152c80d1f68ee09a7d5133fa685b1968b28",
+    "bytes": 3246567,
+    "action": "date"
+  },
+  "XRP-2024-03-08-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-03-08.zip",
+    "sha256": "be752f63301770f34e72be4447d404f8763e6abceca53f99bc6561117a3d1db5",
+    "bytes": 3567291,
+    "action": "date"
+  },
+  "XRP-2024-03-18-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-03-18.zip",
+    "sha256": "ebe6094eabece71275bf23513491ccecda55ea572c7f14aead25ab3195407af8",
+    "bytes": 3799156,
+    "action": "exit"
+  },
+  "XRP-2024-03-18-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-03-18.zip",
+    "sha256": "2d8e652263a1de02db78bdb63cc96efc1ac0c6a65d6303a645fbfe288ba806a7",
+    "bytes": 4905927,
+    "action": "exit"
+  },
+  "XRP-2024-03-19-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-03-19.zip",
+    "sha256": "5e6fd5a5e225eb41dfd98dc8069073a99eacb2136239c85382e4faf11c011f13",
+    "bytes": 4968637,
+    "action": "date"
+  },
+  "XRP-2024-03-19-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-03-19.zip",
+    "sha256": "9471bfe59fae734ed0a42ba0216f07910bde8b43ea597f8649cedf716ea007d0",
+    "bytes": 6863644,
+    "action": "date"
+  },
+  "XRP-2024-03-29-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-03-29.zip",
+    "sha256": "013df69aee5ec62449d67e182d5d45d42ff61e1babb1502dd77fd9587edb1bd3",
+    "bytes": 2222789,
+    "action": "exit"
+  },
+  "XRP-2024-03-29-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-03-29.zip",
+    "sha256": "418055a8d01e3cbdf436f394b2d041bb117b375bbc84f61041edec34db60c39b",
+    "bytes": 3329111,
+    "action": "exit"
+  },
+  "XRP-2024-03-30-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-03-30.zip",
+    "sha256": "7b494384c6286f8212775a64aae5009840f268e96032460cbeeea2d418ff2e57",
+    "bytes": 1552614,
+    "action": "date"
+  },
+  "XRP-2024-03-30-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-03-30.zip",
+    "sha256": "76a9ea2d07037dd8808277486c12394588d05acc3254dc2b06af569085b759be",
+    "bytes": 2553798,
+    "action": "date"
+  },
+  "XRP-2024-04-09-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-04-09.zip",
+    "sha256": "b8e87a8c302587dc522ed54caa286bdd8dbdf2d403c1b5b6cd0719a9f8d109d6",
+    "bytes": 2815565,
+    "action": "exit"
+  },
+  "XRP-2024-04-09-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-04-09.zip",
+    "sha256": "878e17e2d65847124f61ab417130bb94ec1a576198e66717b1616a50f1b4e879",
+    "bytes": 3674529,
+    "action": "exit"
+  },
+  "XRP-2024-04-10-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-04-10.zip",
+    "sha256": "18fb6fecb275e54d712f1886aef0b4b2f99e77d234e41b1a48c9e090f0c2cb8f",
+    "bytes": 2235741,
+    "action": "date"
+  },
+  "XRP-2024-04-10-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-04-10.zip",
+    "sha256": "cb6bf5281176d1e0a01f9930eff307ed6796d99ce40ac3fc6e7bb5e0915dfc7e",
+    "bytes": 3123006,
+    "action": "date"
+  },
+  "XRP-2024-04-20-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-04-20.zip",
+    "sha256": "9a6ce449b982e09ffe74f3136df52d8cd7d713d74fc2f6800e731117edc50a76",
+    "bytes": 1598036,
+    "action": "exit"
+  },
+  "XRP-2024-04-20-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-04-20.zip",
+    "sha256": "a8965dac4cb4e2fb6e9c7264bb1863b592f6f456719542a1f9a65ce71a038888",
+    "bytes": 2651167,
+    "action": "exit"
+  },
+  "XRP-2024-05-28-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-05-28.zip",
+    "sha256": "064e89f1ee74fb5311c55873c32361b7b64b805a9abf1c49ecfaa7bfb26916a1",
+    "bytes": 1101058,
+    "action": "date"
+  },
+  "XRP-2024-05-28-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-05-28.zip",
+    "sha256": "b73dd112db9bb104029ac11a03727c25040c6916f92b4de4111d7d85895f84ca",
+    "bytes": 1986671,
+    "action": "date"
+  },
+  "XRP-2024-06-07-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-06-07.zip",
+    "sha256": "c81f980c606ecbe0fb64287cd8a98e6efa282aa566ee895ad5e466a562033442",
+    "bytes": 2459237,
+    "action": "exit"
+  },
+  "XRP-2024-06-07-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-06-07.zip",
+    "sha256": "bc33bfd5ff26500df59f06d5a9cd4d073fb7f14d70b8f86b6a17acc87848b093",
+    "bytes": 3557430,
+    "action": "exit"
+  },
+  "XRP-2024-11-10-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-11-10.zip",
+    "sha256": "dcfc152c3396608aac4a73db91abab440393c08b25772b127a328e4786d7cf28",
+    "bytes": 4862972,
+    "action": "date"
+  },
+  "XRP-2024-11-10-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-11-10.zip",
+    "sha256": "8c5b5c71ec4d19bb0cf8abbd0827e4918915fbcb63a58468c23b674943db5715",
+    "bytes": 5120393,
+    "action": "date"
+  },
+  "XRP-2024-11-20-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-11-20.zip",
+    "sha256": "c235138944287b7c0338a12283b226d9977dd22c8f95bffcceaf6bbe6896ed03",
+    "bytes": 8967524,
+    "action": "exit"
+  },
+  "XRP-2024-11-20-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-11-20.zip",
+    "sha256": "90a632fb302bdaded606db379b046e599b2c533e6364f8dab6be60e47e0abda0",
+    "bytes": 9621838,
+    "action": "exit"
+  },
+  "XRP-2024-11-22-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-11-22.zip",
+    "sha256": "07d889488d730178f4254d73274c6cef6f4b315e7e55dd0ad1fe220fe817de61",
+    "bytes": 28006371,
+    "action": "date"
+  },
+  "XRP-2024-11-22-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-11-22.zip",
+    "sha256": "a092cbff71478e0cae6b7bbe13d73f6ddb15f035c891ac1594893e6afaab387b",
+    "bytes": 26938717,
+    "action": "date"
+  },
+  "XRP-2024-12-02-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-12-02.zip",
+    "sha256": "1659b947fc4906d731827e9f5c2e1bd10c32ad6721476876fe14eb05b6f2aaf1",
+    "bytes": 61456182,
+    "action": "exit"
+  },
+  "XRP-2024-12-02-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-12-02.zip",
+    "sha256": "4837e2779d6f12ddefce8ff9725350222c8de45fc8318eaccefcecaaddbbd959",
+    "bytes": 71276781,
+    "action": "exit"
+  },
+  "XRP-2024-12-03-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-12-03.zip",
+    "sha256": "73bcb7c7a889384cf4e79f8bab33f2983d892511785a51bbe04883c2182e422d",
+    "bytes": 47993942,
+    "action": "date"
+  },
+  "XRP-2024-12-03-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-12-03.zip",
+    "sha256": "332455698b310835ca1789053e55d50c587dde1b7252af6ca658b4ad07f0d049",
+    "bytes": 63788545,
+    "action": "date"
+  },
+  "XRP-2024-12-13-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-12-13.zip",
+    "sha256": "ea30226fb3ff8d00eb287ccdca00cd771e9a3cbaf4986f3b39449535a3cc20be",
+    "bytes": 12605407,
+    "action": "exit"
+  },
+  "XRP-2024-12-13-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2024-12-13.zip",
+    "sha256": "8b75c0e95f6e271554d9b19193d70fb145bd21543a8df907502ba3a1c9fb8fc0",
+    "bytes": 12000933,
+    "action": "exit"
+  },
+  "XRP-2025-07-18-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2025-07-18.zip",
+    "sha256": "c24fbe4511918e7decd2ad21cf41690084997a146b743f3493328796a4d62314",
+    "bytes": 23627223,
+    "action": "date"
+  },
+  "XRP-2025-07-18-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2025-07-18.zip",
+    "sha256": "8c8423cd430e3c255039150c63561ba78654bae14d56ee50420847410499b209",
+    "bytes": 21706949,
+    "action": "date"
+  },
+  "XRP-2025-07-28-s": {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2025-07-28.zip",
+    "sha256": "5cbcaad88281fa7f94914c85aa546e2028c508152232be7e03b9a93e8ee42504",
+    "bytes": 10295631,
+    "action": "exit"
+  },
+  "XRP-2025-07-28-p": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2025-07-28.zip",
+    "sha256": "3d7b2a0930dde377349a4ee5a9f898197cb2ba014bb63982b8e65e785c6905d2",
+    "bytes": 10023735,
+    "action": "exit"
+  }
+}

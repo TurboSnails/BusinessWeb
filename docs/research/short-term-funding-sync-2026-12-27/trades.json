@@ -1,0 +1,3478 @@
+{
+  "counts": [
+    {
+      "idDiscontinuities": 167,
+      "inWindow": 2600,
+      "key": "BCH-2023-12-04-p",
+      "rows": 1176237,
+      "sha256": "4b67814742713439836a54299b09339117815668cecf516a7a1f08ca636aa4af",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 146,
+      "key": "BCH-2023-12-04-s",
+      "rows": 163333,
+      "sha256": "0254c27d4bfa82e53496995a1464ed7282786f31c36afc5de7a619c5a95e63c5",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 54,
+      "inWindow": 50019,
+      "key": "BCH-2023-12-14-p",
+      "rows": 322205,
+      "sha256": "09d7967f85e121ce1839cd1f83ebbbd4be94c88122067fbfd0f8bb9348e60c1f",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 6410,
+      "key": "BCH-2023-12-14-s",
+      "rows": 35456,
+      "sha256": "c489d611b458ee5b33d6beda366676fb82a8d3a2e6978ca44c389ad9e4ff6d90",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 18,
+      "inWindow": 2112,
+      "key": "BCH-2023-12-27-p",
+      "rows": 1114959,
+      "sha256": "e7ee6254458fea20c168488d405de554b5836c6fe68294b1e19acb91cd378d3e",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 285,
+      "key": "BCH-2023-12-27-s",
+      "rows": 177414,
+      "sha256": "e6ce264eef71d461840ab6459f3079a9f9220179499abad3b06186ba97151818",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 3,
+      "inWindow": 21475,
+      "key": "BCH-2024-01-06-p",
+      "rows": 396600,
+      "sha256": "d2d5222ecd7b3052d50d6a0648fe0afdbd18fc8a3984bee49f86be96aa7fafd6",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 1929,
+      "key": "BCH-2024-01-06-s",
+      "rows": 39122,
+      "sha256": "9bb436f325f1c5f6e203284cbdb566a2fb0d6adb7bc6552634a19e4b46820ea4",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 2,
+      "inWindow": 847,
+      "key": "BCH-2024-02-24-p",
+      "rows": 248721,
+      "sha256": "76bf828ca323f50a38164a4f9b25dada61dbb153e92ff7f57bc2ef5c1f767df2",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 58,
+      "key": "BCH-2024-02-24-s",
+      "rows": 27097,
+      "sha256": "bec9a9818635fc1ade9335467531b59475306d6c0d6cfa1a91e4702b31ae56fe",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 1829,
+      "inWindow": 191127,
+      "key": "BCH-2024-03-05-p",
+      "rows": 2671414,
+      "sha256": "3e0d0e9b11f63e9bf4a8074c4e877a218460ef098fad33c854b0dd46350abe49",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 37837,
+      "key": "BCH-2024-03-05-s",
+      "rows": 508832,
+      "sha256": "721c1e1fe03e952016de8edb26b647947756c08fe2b3fb2ed55c2f259a798f96",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 31,
+      "inWindow": 5369,
+      "key": "BCH-2024-03-14-p",
+      "rows": 1552979,
+      "sha256": "278588bfcae1af6072d090a87d84280f35ef4307c7717c5679e820d6316d1f6b",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 550,
+      "key": "BCH-2024-03-14-s",
+      "rows": 351549,
+      "sha256": "514c9707677a0bfe7e48950e4437e8adea3085ead30ab3fc06b8f8cb63406c79",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 141,
+      "inWindow": 162242,
+      "key": "BCH-2024-03-24-p",
+      "rows": 1730539,
+      "sha256": "7125b0a71b0da2f225c32b537329b81a74eb7536a4b308ac27a9cd3540cb1ca4",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 29889,
+      "key": "BCH-2024-03-24-s",
+      "rows": 359743,
+      "sha256": "81becd130681c18a078d7e9fe6c641bde526aa8066c4c3946dc7b64e0bcf8b2a",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 54,
+      "inWindow": 5169,
+      "key": "BCH-2024-03-25-p",
+      "rows": 1736264,
+      "sha256": "ae96ca08df0d4a2bbf9823b26c50d9a96a4e7c96cf20cb6dad076d1c5ada0e76",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 1041,
+      "key": "BCH-2024-03-25-s",
+      "rows": 372069,
+      "sha256": "274462f9f836aaa86b54490752fbf9d77da09ecd1d24b1dd579f79307358b2b0",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 118,
+      "inWindow": 168541,
+      "key": "BCH-2024-04-04-p",
+      "rows": 3284743,
+      "sha256": "e154e63ae62e7a01da84e64256c4630da0ee03e19629a9a9eb08fc124bbea901",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 27973,
+      "key": "BCH-2024-04-04-s",
+      "rows": 618000,
+      "sha256": "8c4c25886b89720a513b1378d4226f0f9910c310a016617366939ea52a6f6459",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 76,
+      "inWindow": 5329,
+      "key": "BCH-2024-04-05-p",
+      "rows": 3760710,
+      "sha256": "84a0a780d47d416149358e9afcc0af2cac7f816de34be20b10c612406f5a6f65",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 473,
+      "key": "BCH-2024-04-05-s",
+      "rows": 634316,
+      "sha256": "832016b6f0ef82f8dc2ee6a52d5ab23c314ac60f4434a701ca07f37fbd606d88",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 13,
+      "inWindow": 230141,
+      "key": "BCH-2024-04-15-p",
+      "rows": 2049832,
+      "sha256": "dbff94ea1da2dd9ba24653141d95a47edcf6ec510bd7485dfc3ddae91639b6af",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 29836,
+      "key": "BCH-2024-04-15-s",
+      "rows": 264741,
+      "sha256": "8336c737ee76609570a80b5eb45d5eeaa4106e4857ac465650c284610ad732ff",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 264,
+      "inWindow": 8367,
+      "key": "BCH-2024-11-23-p",
+      "rows": 1884020,
+      "sha256": "4d90923d4a50cd2492b00a977d51da47a43dd75ec0ee204ccdcd383207b8931c",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 2204,
+      "key": "BCH-2024-11-23-s",
+      "rows": 493464,
+      "sha256": "4524c944a293d48c19c32b994fd4ef2990dee5ee7451cc86a649835f976da4e3",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 136,
+      "inWindow": 84710,
+      "key": "BCH-2024-12-03-p",
+      "rows": 1680611,
+      "sha256": "8a14262e4630d5347c598448f55ea9a0d1c3c9eb45bd5a98af98c2f47e6a165c",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 28197,
+      "key": "BCH-2024-12-03-s",
+      "rows": 474871,
+      "sha256": "081448537f8b8c8f88dd3a54b5c65d01683008296f17ea46fc843709469bf4bc",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 189,
+      "inWindow": 8537,
+      "key": "BCH-2024-12-04-p",
+      "rows": 1457932,
+      "sha256": "0018f736d8b540cf912f3b737e067709d7d83db09c8494b3d7dce13ded383640",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 2570,
+      "key": "BCH-2024-12-04-s",
+      "rows": 436411,
+      "sha256": "173499dcf271e7c735c25821078fbf2b859a1bf3b1c453c2e4d11c5051df5f79",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 28,
+      "inWindow": 82211,
+      "key": "BCH-2024-12-14-p",
+      "rows": 792830,
+      "sha256": "303c78621fc70505fdf9da803d8f3e55f7ca437a6a864d9c64f571fc3b949857",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 8434,
+      "key": "BCH-2024-12-14-s",
+      "rows": 73045,
+      "sha256": "344236d2f529cb3742b2ee551960b1c5d4819b36e245e3682a819c7521ca688b",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 58,
+      "inWindow": 6451,
+      "key": "BCH-2025-07-27-p",
+      "rows": 1071520,
+      "sha256": "e27a4b2c36dbedb2f2545a7b7be01269cff27dca65ea9a93360a70fe0899b47d",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 2864,
+      "key": "BCH-2025-07-27-s",
+      "rows": 433487,
+      "sha256": "46c7a54f91e34564f8f7af30b5b92d7c91d7481ccd732324e657adc1eaf8d682",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 10,
+      "inWindow": 35948,
+      "key": "BCH-2025-08-06-p",
+      "rows": 548951,
+      "sha256": "14a4d51049f4b675a3a9420f26ed45a48d79e15626e20ff277d12e1481b5ade2",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 10506,
+      "key": "BCH-2025-08-06-s",
+      "rows": 159925,
+      "sha256": "bf80abdc7a61eadfde3c0956627286764b45fc1834ea268801c7ff6ca24ef7e1",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 556,
+      "inWindow": 30656,
+      "key": "BCH-2026-08-21-p",
+      "rows": 2903151,
+      "sha256": "27d169b1257fcef9da91fe3a3ce3b71221a433d0dc42b695b7489b1d5dae6d3e",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 5053,
+      "key": "BCH-2026-08-21-s",
+      "rows": 530031,
+      "sha256": "5b6efe50c3068f18f3b57f8643460e0cf2ef596d4eca18e79b9db57fb726a6c8",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 89,
+      "inWindow": 43846,
+      "key": "BCH-2026-08-31-p",
+      "rows": 498664,
+      "sha256": "663dc523480109e125fe1a7b53f06fff325f986940d3a3f61b22dd7f08d9427b",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 4420,
+      "key": "BCH-2026-08-31-s",
+      "rows": 50128,
+      "sha256": "b12303709f0cd593c2cbe36ca7570cfe3f909d33f00abd397a52e2a88280a2a8",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 7568,
+      "inWindow": 5712,
+      "key": "BTC-2023-01-14-p",
+      "rows": 5289343,
+      "sha256": "0a59aa99e72c4a310ed8fa957694ff9cbcabe20a8bf1ff4645761857beb07d86",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 15631,
+      "key": "BTC-2023-01-14-s",
+      "rows": 8659545,
+      "sha256": "4001c9c5479f897d364be0f36c56396d19cb88180ef039f6a0f6e6b24920edb4",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 126,
+      "inWindow": 238979,
+      "key": "BTC-2023-01-24-p",
+      "rows": 2961877,
+      "sha256": "c125b849c08a82060a931088cd50de78f0100b644dc3184889b85911c1930736",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 637397,
+      "key": "BTC-2023-01-24-s",
+      "rows": 7395584,
+      "sha256": "13829dec9c1196625e7d13f5e6a760644eb2d8f25b6b53f9a1587e9745bf4392",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 1023,
+      "inWindow": 31206,
+      "key": "BTC-2023-02-16-p",
+      "rows": 6066350,
+      "sha256": "f85b5ca99c7521fb5476bb5700a96cb0de29bfbadbef6374861a06a14fce86a7",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 53095,
+      "key": "BTC-2023-02-16-s",
+      "rows": 11006793,
+      "sha256": "940aaba2dee055fb5f8f7434aa865a8d401017ff2d6b48a8105fd10c05ca2840",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 5,
+      "inWindow": 391982,
+      "key": "BTC-2023-02-26-p",
+      "rows": 2819306,
+      "sha256": "258be3f03786984071fefa0b2332f8518d164e620face5d1448ee48f15255cc8",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 936733,
+      "key": "BTC-2023-02-26-s",
+      "rows": 9506015,
+      "sha256": "cb9e2a90d40a12fd7a71ebf403fac06044c24031dff9f1177f94f1ead1afebb5",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 8264,
+      "inWindow": 17032,
+      "key": "BTC-2023-03-14-p",
+      "rows": 10980756,
+      "sha256": "7116554d305afbe23f4959f20836fa4e7c40faa79425cec8b94d59562b871c79",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 36496,
+      "key": "BTC-2023-03-14-s",
+      "rows": 15223589,
+      "sha256": "0607eedf076208e557832a96e8bf17c243f5480e3f36bce93d2072ec146cfc62",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 1286,
+      "inWindow": 652304,
+      "key": "BTC-2023-03-24-p",
+      "rows": 5519306,
+      "sha256": "1edec9c8abb7f029e76e3512fd07d1766f07de5b387ff832521caceb1d7863c1",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 206835,
+      "key": "BTC-2023-03-24-s",
+      "rows": 1511137,
+      "sha256": "bceaa0b664b055318c22e509d33c04d532da143e7de41ca2fc3457100439c587",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 6180,
+      "inWindow": 47232,
+      "key": "BTC-2023-11-09-p",
+      "rows": 7145218,
+      "sha256": "6cee0a4b20ee366f176c1380f042219b61a558c6d56be63412bb3c7630f65dc3",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 11592,
+      "key": "BTC-2023-11-09-s",
+      "rows": 2138765,
+      "sha256": "e1b0c914fd6f1f8d7a402f0f568e6b77d4e24e4ec483ddf4557f70323dd4094f",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 49,
+      "inWindow": 185522,
+      "key": "BTC-2023-11-19-p",
+      "rows": 1707461,
+      "sha256": "29b2e4f662dc1b3c9726d6ccdb5634233e3ba233c2b8a067820d0371e28fac9c",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 80906,
+      "key": "BTC-2023-11-19-s",
+      "rows": 862400,
+      "sha256": "7f8c727139c113943c4e06be5e1964c4c8e56432b1f10ff1f0fa1e643fabad96",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 17,
+      "inWindow": 6070,
+      "key": "BTC-2023-12-08-p",
+      "rows": 2689393,
+      "sha256": "e64a4c7755fb4e48e494d5b81bc69d408f898aab67decdd181c54bf7ebb7e71c",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 4236,
+      "key": "BTC-2023-12-08-s",
+      "rows": 1311268,
+      "sha256": "b509835e5977728984873d5d000a51d4772463a80464ace6835554a7d50f6df9",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 68,
+      "inWindow": 232041,
+      "key": "BTC-2023-12-18-p",
+      "rows": 4005918,
+      "sha256": "673f44eef411bba938696b348f32c88c6501e79af1fc459aa3df5ff3ec6d852c",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 100575,
+      "key": "BTC-2023-12-18-s",
+      "rows": 1741647,
+      "sha256": "0b107066cdb9904ee6f37e06b7e7b9b31bc9466ab60255e8210e684a613e7370",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 89,
+      "inWindow": 21856,
+      "key": "BTC-2023-12-20-p",
+      "rows": 3892858,
+      "sha256": "958e1b523c0474194e894a591927c7969efaa935a51f7b610ef58c3fa0dfd968",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 9467,
+      "key": "BTC-2023-12-20-s",
+      "rows": 1934588,
+      "sha256": "70b8db2fc57292614284e36f5f16c9f6c2a637e9e08aeb8dc208ec525c890ba5",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 8,
+      "inWindow": 203565,
+      "key": "BTC-2023-12-30-p",
+      "rows": 1910363,
+      "sha256": "6469e94be22dc213a420fecabd607320b51fff64f4556411875ed4c300e336a0",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 103480,
+      "key": "BTC-2023-12-30-s",
+      "rows": 936545,
+      "sha256": "82b6293ef48179b5c20161afe8614e3e64def74b967da13bd0ebc7e4b39e06b9",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 167,
+      "inWindow": 5159,
+      "key": "BTC-2023-12-31-p",
+      "rows": 1835399,
+      "sha256": "2d8db3e31e4bc42ba721b63c111a9e8b56988c89d9599ea42f09c67259342baa",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 2982,
+      "key": "BTC-2023-12-31-s",
+      "rows": 1016484,
+      "sha256": "e323a63c6d9bec75baf31f97660bf786c0cff6a0db97fdc9c33307f7d6d83050",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 2244,
+      "inWindow": 826407,
+      "key": "BTC-2024-01-10-p",
+      "rows": 7930762,
+      "sha256": "648b9aad9ed55eb0da9d77eae131328731b803c859b8808744c6887f0fb55964",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 299997,
+      "key": "BTC-2024-01-10-s",
+      "rows": 3133588,
+      "sha256": "ef651185e13ddb2cab12e20420b22bfe778eb8320caf2570ffb4e1d2e434e978",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 68,
+      "inWindow": 12105,
+      "key": "BTC-2024-02-17-p",
+      "rows": 2933206,
+      "sha256": "da4be583db66f16763a99c17797d1020442ab5ff3e9534a4851b193dbe63349e",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 5057,
+      "key": "BTC-2024-02-17-s",
+      "rows": 1427773,
+      "sha256": "b5acf7122d56558e33f265c8c1c4e82dfd616dd4461edc7960d465acb844153e",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 3738,
+      "inWindow": 342105,
+      "key": "BTC-2024-02-27-p",
+      "rows": 6037486,
+      "sha256": "c5cf48718a307c50dd3f69808d3c820c332b64001a30e133780fb3efd78ae3ca",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 147574,
+      "key": "BTC-2024-02-27-s",
+      "rows": 2414285,
+      "sha256": "b6dda3eebbe7c35d267f5dae261181447449f1e85b9026dc13d20b9cdce1df7e",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 6127,
+      "inWindow": 105830,
+      "key": "BTC-2024-02-28-p",
+      "rows": 10470544,
+      "sha256": "6dc4f9259ddfa1940a51f264c64bbac7984dc7f382cf0e879eb7fc4c856adbd1",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 32843,
+      "key": "BTC-2024-02-28-s",
+      "rows": 3895062,
+      "sha256": "6c51f3d3bdaa8b3d04c96a0d173595086a00ce2e9975cccebc90dc7123ef4f5c",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 14,
+      "inWindow": 118496,
+      "key": "BTC-2024-03-09-p",
+      "rows": 1537614,
+      "sha256": "67182eba52e2da0bf8d2a03089eea5a2fb3025314622c37f8c32c70d353e540f",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 122269,
+      "key": "BTC-2024-03-09-s",
+      "rows": 1345341,
+      "sha256": "37469df6587df126456d979beb3193f6ecf43ec9fee1a3c1649417898adb4fb3",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 146,
+      "inWindow": 8753,
+      "key": "BTC-2024-03-10-p",
+      "rows": 3375720,
+      "sha256": "900db5faffa3a76325c6f02c5a3577163b743f30045b3105484d3c5aacf48551",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 5466,
+      "key": "BTC-2024-03-10-s",
+      "rows": 2139518,
+      "sha256": "25f3f6d1caf98f70528481253abad61b79d05d36d18b487fc0dba2d12ca4bb6d",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 28,
+      "inWindow": 977719,
+      "key": "BTC-2024-03-20-p",
+      "rows": 8081289,
+      "sha256": "a9cf29109ccc73db3eca50eb788cc2cb2abcbb99c44609fa98fcb7f63a7351a0",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 349988,
+      "key": "BTC-2024-03-20-s",
+      "rows": 3549793,
+      "sha256": "3d3eeeed13c17c57fcbaefdfecc7a4232fb8a14ef2220bb6ba3c3bd319df6117",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 19,
+      "inWindow": 13178,
+      "key": "BTC-2024-03-21-p",
+      "rows": 5314298,
+      "sha256": "9b87da15ddadd48e4f548a833f7257685fb9c5d13915d3606b2206b6801b1348",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 6559,
+      "key": "BTC-2024-03-21-s",
+      "rows": 2388390,
+      "sha256": "3a7da2c0367d283229bfb0d916bc718b4cb8a5d53810db6726b040b1e42a0c7f",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 19,
+      "inWindow": 248986,
+      "key": "BTC-2024-03-31-p",
+      "rows": 1955289,
+      "sha256": "dac2e73062392a5a7cb95ad1509501c3fc05f8eddebc471de9e02077f012c8f1",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 115860,
+      "key": "BTC-2024-03-31-s",
+      "rows": 1181926,
+      "sha256": "ef78947433134c9ecabbcba57c327e80f06c4532cd027b12cd8df5d808f5c974",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 81,
+      "inWindow": 11748,
+      "key": "BTC-2024-04-01-p",
+      "rows": 3855192,
+      "sha256": "0abf1ce5f1e0ba456148cc0533a219077a2afefcc0c1706ef4a811bac89120f0",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 7568,
+      "key": "BTC-2024-04-01-s",
+      "rows": 1893438,
+      "sha256": "359e4d9437bbbc394627592f2f254a1d18a959961ac70057aeda88c068906919",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 14,
+      "inWindow": 318120,
+      "key": "BTC-2024-04-11-p",
+      "rows": 4391518,
+      "sha256": "0ad0ec3c8b8328a15e810a3af91a1bc2d77c4bf1948b8e7cae49a6f906805953",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 113533,
+      "key": "BTC-2024-04-11-s",
+      "rows": 1658995,
+      "sha256": "ae407b83bca56bb45d174f4e66e5412b207d77ce7f5c6220f1ec58428cda9190",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 4042,
+      "inWindow": 20832,
+      "key": "BTC-2024-04-12-p",
+      "rows": 5589326,
+      "sha256": "fd6f1eec0b4fcef54c0255dd6f7f5493dd860add7214544c80ae49dabfe2aafa",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 8477,
+      "key": "BTC-2024-04-12-s",
+      "rows": 2496617,
+      "sha256": "72af2285224b5f69f4e574bab887ad3d34613877558d0b569d64e47cff91cccc",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 82,
+      "inWindow": 362998,
+      "key": "BTC-2024-04-22-p",
+      "rows": 3973101,
+      "sha256": "3749ed5c128cb747ba9335415b9f818d568ba98afc921c9d5acf146e71a56de0",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 172779,
+      "key": "BTC-2024-04-22-s",
+      "rows": 1816591,
+      "sha256": "57c0326d5d65e4b2e092628d1fbe1efbd3984bb62fa0b2afa04514015445b2b9",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 9,
+      "inWindow": 23367,
+      "key": "BTC-2024-05-31-p",
+      "rows": 2633330,
+      "sha256": "23b98379955249999e3eb252db8ad2e1977f64285fa1fc468929657dc09f3bf7",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 11920,
+      "key": "BTC-2024-05-31-s",
+      "rows": 1177860,
+      "sha256": "7211b4edcb541656422e9d8c83551372175026bcb49bf409692469444f4e47f6",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 13,
+      "inWindow": 150018,
+      "key": "BTC-2024-06-10-p",
+      "rows": 1604534,
+      "sha256": "0bdd1ff277dfa0fda03e167aa12ff713b7d1def775564b1e4f81007a34d1c6d0",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 76652,
+      "key": "BTC-2024-06-10-s",
+      "rows": 936731,
+      "sha256": "c72088fc6b3d6737f681e556eb64d2f6947520e05994df8999a2e48311deafad",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 3372,
+      "inWindow": 6142,
+      "key": "BTC-2024-11-10-p",
+      "rows": 5763782,
+      "sha256": "5f9f3d6aa8851b28069684523ce08bb8a7e2788040d15b12498feab603e41364",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 14013,
+      "key": "BTC-2024-11-10-s",
+      "rows": 7128598,
+      "sha256": "53cfca7ab6a648bb0bc70325771ad1ba20c07ab1713664d7daaaa7b86502defc",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 1060,
+      "inWindow": 726308,
+      "key": "BTC-2024-11-20-p",
+      "rows": 4993020,
+      "sha256": "e174e287e007292586b4535097b33d446b23ff1cad27de15d3943a78fef030d0",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 1219946,
+      "key": "BTC-2024-11-20-s",
+      "rows": 7365987,
+      "sha256": "0457fbd0558500f0a32a219bbd0cbb7fbddc168a2a740018921aba199922878c",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 703,
+      "inWindow": 15331,
+      "key": "BTC-2024-11-24-p",
+      "rows": 3273568,
+      "sha256": "2831eacf1bff96ab3f2be5d46ecd1e7d4b0b0151aed1f40706ba521fba3d309d",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 24169,
+      "key": "BTC-2024-11-24-s",
+      "rows": 4964720,
+      "sha256": "a4204a49749682d4167aefd70c9b8aefece116e54a03b6efb9f0b0f6d2d7cf4f",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 725,
+      "inWindow": 441192,
+      "key": "BTC-2024-12-04-p",
+      "rows": 4179149,
+      "sha256": "1193537bba193f5c77a35f23d75339f0e2e21669683a529f4514f623c92ea15a",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 685180,
+      "key": "BTC-2024-12-04-s",
+      "rows": 6648724,
+      "sha256": "af865e9f6322d2cd6a9227baf26c8df1751bb4effc8a27c6091aa4f48443c409",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 6354,
+      "inWindow": 22940,
+      "key": "BTC-2024-12-05-p",
+      "rows": 9642120,
+      "sha256": "d96dc54d8f2b85a8129fb3f6999deb3ad8407527b07639c538d572905a6a4535",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 37209,
+      "key": "BTC-2024-12-05-s",
+      "rows": 12012364,
+      "sha256": "a2e24bd4a2b532b0ae4681b6fb7c18bd48350be414e9a6314fcb5d9fea866d3c",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 633,
+      "inWindow": 158385,
+      "key": "BTC-2024-12-15-p",
+      "rows": 3101360,
+      "sha256": "8db5806283456db4398307baad7ca5526a31b1089bcc31b43464062f65b6ec37",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 205855,
+      "key": "BTC-2024-12-15-s",
+      "rows": 3638809,
+      "sha256": "e54ab914a7c860721c06ae1594fa14a96135f506d19720aa2b3ea38fda29689d",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 6501,
+      "inWindow": 4141,
+      "key": "ETH-2023-01-14-p",
+      "rows": 4120583,
+      "sha256": "00fc54d4b91cd5130214b22b49fd12820ecdbf762fbe41aa779a8dcd6d7fc525",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 1203,
+      "key": "ETH-2023-01-14-s",
+      "rows": 1187799,
+      "sha256": "398f1487da331c4f838005da6a245301dd38bff31603da21e233518e861dd55d",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 1411,
+      "inWindow": 175425,
+      "key": "ETH-2023-01-24-p",
+      "rows": 2537854,
+      "sha256": "e37eb925c77bbd500f2b4ee79fd9abf50cca4d2ba44d6ad6af62c00ef895bb15",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 42393,
+      "key": "ETH-2023-01-24-s",
+      "rows": 664260,
+      "sha256": "95f7564a5e43658ae12134945ad483399d1d6cc1304b9dccd66a3bf1c8f98e22",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 27,
+      "inWindow": 44278,
+      "key": "ETH-2023-03-15-p",
+      "rows": 5456820,
+      "sha256": "f2595cdb0f52f9f5802090aaeb15304639aab71e1e7e82f23d2ca87008144db6",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 12755,
+      "key": "ETH-2023-03-15-s",
+      "rows": 1388384,
+      "sha256": "bf243db30b6dc2dd1decd7b82286d8a3d682fc87d03f13bd20f7fdde9a4c6fc2",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 5,
+      "inWindow": 203013,
+      "key": "ETH-2023-03-25-p",
+      "rows": 2328183,
+      "sha256": "d91c78c1ca53cea2b7f4565e6a538882e6a0e686abe6bc41efb4f7f1c9ef3637",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 54027,
+      "key": "ETH-2023-03-25-s",
+      "rows": 620651,
+      "sha256": "c1f4f0a654b532666a6a8f59751a60c5610e294044ebb3a4b991709b640b0a25",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 42,
+      "inWindow": 9323,
+      "key": "ETH-2023-11-02-p",
+      "rows": 2745069,
+      "sha256": "660664e7f3ee813db92b35e4c9d141772dc4d122aa557db555b53f6e4111620a",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 2843,
+      "key": "ETH-2023-11-02-s",
+      "rows": 790110,
+      "sha256": "a5f0c06252054620aba30a0f68b7777531c0cb51feb6424df82d8b3a9eb4050c",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 23,
+      "inWindow": 125819,
+      "key": "ETH-2023-11-12-p",
+      "rows": 1825830,
+      "sha256": "da8b716dec70f36822f40b447be3c2ea8532cdbf5f1824187494501e773fe51f",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 35945,
+      "key": "ETH-2023-11-12-s",
+      "rows": 556231,
+      "sha256": "b138db956b802523cd2090e6651d3d22e353f61bbee3c4267e7ac1dcf15ad9f1",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 38,
+      "inWindow": 18504,
+      "key": "ETH-2023-11-13-p",
+      "rows": 3808882,
+      "sha256": "18a207d18cecbbbd4bd7adc1cad3cddee6c7a380cac2aec173c177063e5d6998",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 4474,
+      "key": "ETH-2023-11-13-s",
+      "rows": 1025249,
+      "sha256": "edea32de0bd3c7c2a4ee735778b0b8891dc2eb93bb38798dc6db6a7b8e4a9ab8",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 15,
+      "inWindow": 113032,
+      "key": "ETH-2023-11-23-p",
+      "rows": 1966699,
+      "sha256": "ac8e8df77ccdba0482af0cce8701dc00da4f55735827f4b5b7c858095b0596eb",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 33864,
+      "key": "ETH-2023-11-23-s",
+      "rows": 527877,
+      "sha256": "5ffa847c75d9ad9aed6200cb7a532afdc363817d901cf544f971ae207e72affe",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 12,
+      "inWindow": 6585,
+      "key": "ETH-2023-12-08-p",
+      "rows": 2294416,
+      "sha256": "53101b262505989c7aeb31b7acd99c0f5ba4c0b66f9527d04abf246d3af189b5",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 2739,
+      "key": "ETH-2023-12-08-s",
+      "rows": 713431,
+      "sha256": "da286c1d41e8ab2ea54974bee505705342e1e94d957121b3fecf7329fcceb207",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 61,
+      "inWindow": 149343,
+      "key": "ETH-2023-12-18-p",
+      "rows": 2909157,
+      "sha256": "3e1ffba126de3eac26df2eca3bd58b8dc2cb9d482c75359c22345acb33f92c19",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 43358,
+      "key": "ETH-2023-12-18-s",
+      "rows": 769310,
+      "sha256": "79ed04f24a44d892e92de6e7e9783ba11862bb7f15f2fe6d4547d47a88081636",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 47,
+      "inWindow": 21313,
+      "key": "ETH-2023-12-20-p",
+      "rows": 3199614,
+      "sha256": "993adef74a32af0a91a5b2461c5fcf87013e1b23a0794ee789bea8c51a05b474",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 4282,
+      "key": "ETH-2023-12-20-s",
+      "rows": 867198,
+      "sha256": "10aeb37212d82351d6e94fe45206282093c2885a1a9cbead1d9512a55cbe35f8",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 45,
+      "inWindow": 166766,
+      "key": "ETH-2023-12-30-p",
+      "rows": 1702313,
+      "sha256": "cf51119ec3a725ad28d0eb90adcaa0744f8f523ff41af5a8de2012a365a286c1",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 57147,
+      "key": "ETH-2023-12-30-s",
+      "rows": 555932,
+      "sha256": "67e62d38f58034542590dc21b37ddc539b4da932233e7f7d130341bf4aab2893",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 79,
+      "inWindow": 6482,
+      "key": "ETH-2023-12-31-p",
+      "rows": 1659172,
+      "sha256": "156f0701c8f3c5f13ff5fad8bd86f0def6fc7e24838b2e19af98988e615789ac",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 1825,
+      "key": "ETH-2023-12-31-s",
+      "rows": 548848,
+      "sha256": "4a615aa62baff4a4be93b13b824ccae210a02ef63a16abd3a06553bf70bbb3c4",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 325,
+      "inWindow": 577396,
+      "key": "ETH-2024-01-10-p",
+      "rows": 8220834,
+      "sha256": "bf890bc44c440f243174f1b40f1a0184365eab5e04e11f8642a9652ba35c0611",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 142389,
+      "key": "ETH-2024-01-10-s",
+      "rows": 2010707,
+      "sha256": "a944d3cb37bd8f121602976b4683bde534cfadb6da33582f75cbf679ea504100",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 28,
+      "inWindow": 10309,
+      "key": "ETH-2024-02-15-p",
+      "rows": 4121791,
+      "sha256": "77f6dfd962ed6e5eeb44c56297b0fa120dbc356ad5a5fdaf6e2f5bf7dc887074",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 3985,
+      "key": "ETH-2024-02-15-s",
+      "rows": 1347619,
+      "sha256": "cc755a34548d054af405508866a173deba748c4b4b8232c8e6497dca22995780",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 72,
+      "inWindow": 240436,
+      "key": "ETH-2024-02-25-p",
+      "rows": 3673836,
+      "sha256": "78d2998ee6d568ffdac96dece12345d3b4c328c06daac8563bd440749158cb20",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 67656,
+      "key": "ETH-2024-02-25-s",
+      "rows": 1085332,
+      "sha256": "c27a7f06daebb1bd054df0c63a638b8e61ee62666d57c7cb790552e86f87e363",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 50,
+      "inWindow": 17176,
+      "key": "ETH-2024-02-26-p",
+      "rows": 4713313,
+      "sha256": "a4e97eb2befe838ab681bb0e6724a10ce186581e2311113026e8cb90c47e8e37",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 4380,
+      "key": "ETH-2024-02-26-s",
+      "rows": 1391934,
+      "sha256": "8ae1af821ae17888780ba4e41c68d4fa98f80d1a69cd452be547ba3024539aa6",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 11,
+      "inWindow": 369867,
+      "key": "ETH-2024-03-07-p",
+      "rows": 4469723,
+      "sha256": "e5c60de3bbe94a1ff1af170228d34c9c0d8f5b0465c81bcf9257b3339f289921",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 134556,
+      "key": "ETH-2024-03-07-s",
+      "rows": 1636716,
+      "sha256": "0a1cd4bb2166e5dca0ae4a5bb9693fde39d5bf4da1237421f0678fdcf84179d7",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 308,
+      "inWindow": 28498,
+      "key": "ETH-2024-03-08-p",
+      "rows": 5126791,
+      "sha256": "c6e6822f2ec3298575699fe1226c667c81a178e93640012210087a92c25affc4",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 7643,
+      "key": "ETH-2024-03-08-s",
+      "rows": 1657141,
+      "sha256": "2c489a46abb6bee2e2150c6d64a17a72e3b0560304ec228ea0d5a6d914a0aa32",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 17,
+      "inWindow": 615980,
+      "key": "ETH-2024-03-18-p",
+      "rows": 4956817,
+      "sha256": "8ec452cfd2fa7d4a0cc9bc7b26de78f10da814a5b3227cb12399b8a9b56674ed",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 227633,
+      "key": "ETH-2024-03-18-s",
+      "rows": 1906387,
+      "sha256": "0852c94998a3b7ed8605911f466daff0a4fc3843651c818991ac2ba61be07e62",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 110,
+      "inWindow": 31210,
+      "key": "ETH-2024-03-19-p",
+      "rows": 8260303,
+      "sha256": "bf2327b6a685a6d665bedc1d7bb37164a1f55057c48443844a5a7e19fad39db4",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 11139,
+      "key": "ETH-2024-03-19-s",
+      "rows": 2647385,
+      "sha256": "0ca1d5031c46b224cfe0cda2c4b7691d28570e1a56a281210eb7a6384cd756a2",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 12,
+      "inWindow": 227689,
+      "key": "ETH-2024-03-29-p",
+      "rows": 2876273,
+      "sha256": "b17765a7d6358764eecf2960c261edae4510b2848f04e45e313441b62d957dae",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 97404,
+      "key": "ETH-2024-03-29-s",
+      "rows": 951744,
+      "sha256": "5bef148738cb39da73c605309f7d50b564e47637501757298aa960ee37338875",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 4,
+      "inWindow": 6880,
+      "key": "ETH-2024-03-30-p",
+      "rows": 2148077,
+      "sha256": "051eb5dddb51d000ba406dc0a4ca3710fd3be1862c8711833038de34cf53aef0",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 1485,
+      "key": "ETH-2024-03-30-s",
+      "rows": 750249,
+      "sha256": "61afbb1e798fccf0b3e92793ae567baf6ef65adec5d4bc38a806681acbdd4523",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 40,
+      "inWindow": 489072,
+      "key": "ETH-2024-04-09-p",
+      "rows": 5410809,
+      "sha256": "8e88297a00a7bdf17cd8ca9cf66cdd0558a05faa1b4be14bbfdf612530ca1d51",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 84967,
+      "key": "ETH-2024-04-09-s",
+      "rows": 1046479,
+      "sha256": "b123a4f88bfe258fe37e10daae9504c90cddbe56b45285ca0054fa3099b41d01",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 33,
+      "inWindow": 32225,
+      "key": "ETH-2024-04-10-p",
+      "rows": 5219893,
+      "sha256": "af6fb2c3bb7cf4266c82a439e5da61861ad6a16f1d103acd5c64e37b6495bd67",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 4824,
+      "key": "ETH-2024-04-10-s",
+      "rows": 915957,
+      "sha256": "1ac8c47c2d32af0edfe1956a600af0a5ff2c3e5e242682ed87ce1d9334e267a1",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 5,
+      "inWindow": 443988,
+      "key": "ETH-2024-04-20-p",
+      "rows": 2652444,
+      "sha256": "aafe259c362d62177058c8c7779b21e868b98e79ef3e3fd6c016f9758b80b683",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 122502,
+      "key": "ETH-2024-04-20-s",
+      "rows": 812118,
+      "sha256": "bcee9bdc7ecd1e6c190d32fea7b858208a02649eadc5f3966c5af50f63e7d1dd",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 47,
+      "inWindow": 27872,
+      "key": "ETH-2024-05-21-p",
+      "rows": 7464955,
+      "sha256": "1be306746e00f71f1409318e52b698ce17364836af82e7fca4e2edb8ab905b51",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 7010,
+      "key": "ETH-2024-05-21-s",
+      "rows": 2204702,
+      "sha256": "af16f90b0321b624784e578f90cf552e66f656aa4aa0daea2c2f816e28ac1cba",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 73,
+      "inWindow": 261814,
+      "key": "ETH-2024-05-31-p",
+      "rows": 3559476,
+      "sha256": "c0faae618617937d5c225b72015897c4b586ccc542130698523e8fb0fb48f924",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 54923,
+      "key": "ETH-2024-05-31-s",
+      "rows": 680329,
+      "sha256": "c23d4793765db90d91547b53d7f9e508446c15e331ba90c459e9715e50822f3f",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 24,
+      "inWindow": 4228,
+      "key": "ETH-2024-06-01-p",
+      "rows": 1713419,
+      "sha256": "70adb5ce65159f5caf0e9d9cc4eb58fbd613364161882fc77ec7a35b71bdd682",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 1248,
+      "key": "ETH-2024-06-01-s",
+      "rows": 399377,
+      "sha256": "5a2ed9300ef03957f2be1ee05945e2f76fd9b850f7c91c08a6ab270357432edd",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 2061,
+      "inWindow": 341716,
+      "key": "ETH-2024-06-11-p",
+      "rows": 4252218,
+      "sha256": "c22d2280d3fd66f26fdfb845e2338a5237e3b4405ed8acc16d0cee3e73a4ac54",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 91804,
+      "key": "ETH-2024-06-11-s",
+      "rows": 1036229,
+      "sha256": "991bac3b765813c33750e2881a9220940fccba41fb0ebf2a67dc370ab6369046",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 1116,
+      "inWindow": 15688,
+      "key": "ETH-2024-11-10-p",
+      "rows": 8319460,
+      "sha256": "ffc5ac641d1348763b8faa6cde9843d1a0ad0eed50d8d061f40a6766696b4201",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 17150,
+      "key": "ETH-2024-11-10-s",
+      "rows": 6072418,
+      "sha256": "6abece3f5da570ef4f1deb4bff1475cd25ef9c541c1ff1b03a6a64e2c0c0acea",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 395,
+      "inWindow": 759439,
+      "key": "ETH-2024-11-20-p",
+      "rows": 5403260,
+      "sha256": "dd50b6731308e51eadd85b013be4f0532f0763e3120d5f289eb5af3f84de5d61",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 906484,
+      "key": "ETH-2024-11-20-s",
+      "rows": 6338828,
+      "sha256": "514940632ded6f45ad2cda79d3259f9819969c302f24a8a990f48b3722fba0c5",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 858,
+      "inWindow": 32505,
+      "key": "ETH-2024-11-21-p",
+      "rows": 8809931,
+      "sha256": "2fe0fd9c30b5b16ba9e63c1e4a2951816dfa14d79ba7e58657275a02e006d551",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 34558,
+      "key": "ETH-2024-11-21-s",
+      "rows": 8227428,
+      "sha256": "e3ffd3282a96bb0b103c2db78597ccc8d6747210d66e07ba2c19ea688072650f",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 415,
+      "inWindow": 275081,
+      "key": "ETH-2024-12-01-p",
+      "rows": 3980508,
+      "sha256": "8da787c1890daeb101d596e9c5ecbd9744120bcaff46adf852dbeae1e9239fca",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 263053,
+      "key": "ETH-2024-12-01-s",
+      "rows": 3667910,
+      "sha256": "0100a0acec1b3d838f9b953c886f9abaa027a28ddbcd33392111039a400c9433",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 515,
+      "inWindow": 25817,
+      "key": "ETH-2024-12-02-p",
+      "rows": 6989919,
+      "sha256": "c49c2ca9a864cf857d9562412940fe01ec6fa7a8c1216ed67e2e5650fb034c4a",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 30049,
+      "key": "ETH-2024-12-02-s",
+      "rows": 6825848,
+      "sha256": "29ceb2632f9fe11e2ca516446bcfc39f9f18a4bb570f717d600b273e2e802a03",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 503,
+      "inWindow": 373071,
+      "key": "ETH-2024-12-12-p",
+      "rows": 5818628,
+      "sha256": "60221134371c4c6e2d7409169457e3fcdace43e71344ee50d8e1f4f964996f11",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 405452,
+      "key": "ETH-2024-12-12-s",
+      "rows": 7005239,
+      "sha256": "3e8e42ad0962f1c136510c2e06768367e5c56edeae5963ba9117ee113a06a029",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 5805,
+      "inWindow": 50940,
+      "key": "XRP-2023-07-14-p",
+      "rows": 7128730,
+      "sha256": "daded131fb123c2f0821d91925126c0e4f6eeb0898f210d2badd5c37dc91e9ca",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 9789,
+      "key": "XRP-2023-07-14-s",
+      "rows": 1488766,
+      "sha256": "9e0651fc2ede578a0aaedcdf64d4bc85ecdfda7d260dd2216cb1b3b22a97999c",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 2100,
+      "inWindow": 101895,
+      "key": "XRP-2023-07-24-p",
+      "rows": 1544286,
+      "sha256": "42fb04ecc0343ae7ad45966869c3c92ddcf4da998ef1e45ca329881462f39986",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 25358,
+      "key": "XRP-2023-07-24-s",
+      "rows": 396133,
+      "sha256": "0cf58855e95ec71d4a103b27fa33e4deb773209b7b3bc4b8f91beba204e2be1f",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 41,
+      "inWindow": 6913,
+      "key": "XRP-2023-11-02-p",
+      "rows": 1158026,
+      "sha256": "c6bba3643b2358c447604c1f8ac4c5ee7a04cbe141af2e5cf3b26421b12ba9b4",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 1764,
+      "key": "XRP-2023-11-02-s",
+      "rows": 306768,
+      "sha256": "da06fb6f8bd6c10529ecf9338bcab5987507cf8ee1293f964b53f69ec934cd8e",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 18,
+      "inWindow": 51609,
+      "key": "XRP-2023-11-12-p",
+      "rows": 817629,
+      "sha256": "d7ed75e2b9fe809cfa0ffd9f669530da6314295d1f7b2661e7b3c28e110d53ba",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 13213,
+      "key": "XRP-2023-11-12-s",
+      "rows": 190874,
+      "sha256": "23b0f3b281b02323fe6aabc566161d72f0af877fe667c4ce27ff2faa8ab232ac",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 2204,
+      "inWindow": 3662,
+      "key": "XRP-2023-11-13-p",
+      "rows": 3662327,
+      "sha256": "53d8bdc49c338d32e17fb3832d6adc15b5d448bb835756a089943dafc4bf1256",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 836,
+      "key": "XRP-2023-11-13-s",
+      "rows": 879561,
+      "sha256": "f46b3b7fb6433f5ec371de2aceb018bd46585d675c8f637fa9faf4736ed79419",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 2,
+      "inWindow": 56051,
+      "key": "XRP-2023-11-23-p",
+      "rows": 729081,
+      "sha256": "78c3029b76b6de208a59b20f0c5c36bb6163e6c05440a122102da85a83267fea",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 15543,
+      "key": "XRP-2023-11-23-s",
+      "rows": 215385,
+      "sha256": "85b158eba0150b8a2414a1c8541de6d0236e3580a4f98977d1c9eb06361be936",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 4,
+      "inWindow": 2108,
+      "key": "XRP-2023-12-01-p",
+      "rows": 477623,
+      "sha256": "422c664284653044917bee15c8f441848d30ace964f1b0244edba4f674339041",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 573,
+      "key": "XRP-2023-12-01-s",
+      "rows": 146670,
+      "sha256": "29ebee869c749b2dc0995292f61e877c5644aa6c4d7e125e088ed19a34e27f1d",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 2910,
+      "inWindow": 181686,
+      "key": "XRP-2023-12-11-p",
+      "rows": 1380764,
+      "sha256": "294d815a2d8bb98bb6898675c93ccb449d4b0f570e39496172e4026b0c29f6c9",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 54165,
+      "key": "XRP-2023-12-11-s",
+      "rows": 442580,
+      "sha256": "600c8cc327d94ab24d13579503089fb14a140c3da23d231154c11cfbe432593b",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 28,
+      "inWindow": 2742,
+      "key": "XRP-2023-12-15-p",
+      "rows": 630282,
+      "sha256": "253becfae7f4fbaef2b6eec6ce4bef9a8ffc3fa9f6b839761ab38cc9a3fd4ea7",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 1048,
+      "key": "XRP-2023-12-15-s",
+      "rows": 214133,
+      "sha256": "f0841aa32fc6f1f52e123e638d2bed8c9a34e0d90df97e7409ee90faaccde9d6",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 10,
+      "inWindow": 49386,
+      "key": "XRP-2023-12-25-p",
+      "rows": 915347,
+      "sha256": "64aa42a01b18773b66010e10bb406f605c6cd1656e2874aa0e662e780efebae4",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 18739,
+      "key": "XRP-2023-12-25-s",
+      "rows": 326833,
+      "sha256": "9c6d2a71e09d4cc0364c2df6310d3067ed7b463c6443f774bee9bf1f30c38db4",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 874,
+      "inWindow": 2885,
+      "key": "XRP-2023-12-26-p",
+      "rows": 1006288,
+      "sha256": "9c16026e15901fa04cd9f6bf222e7388421330400f14043dc5a97ebe77b8c701",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 953,
+      "key": "XRP-2023-12-26-s",
+      "rows": 302019,
+      "sha256": "6357ad97f303c44184f750c1b5b18f82d65fc6e88ad7d1e687aba51b821a95b2",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 575,
+      "inWindow": 87411,
+      "key": "XRP-2024-01-05-p",
+      "rows": 801920,
+      "sha256": "5cb039beabf2449a112f5657e5bb72b2bc14129064c0e6481fdbf20f8ce7d378",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 24305,
+      "key": "XRP-2024-01-05-s",
+      "rows": 245647,
+      "sha256": "a306a4e8254b4259f2a3ef2de619072a15b58c0325da8ff59a85f901c89b73dc",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 12,
+      "inWindow": 2198,
+      "key": "XRP-2024-02-15-p",
+      "rows": 1116782,
+      "sha256": "4b64d88533e02f8bf17376a5f9405e38b60b1c126e83313f84d9294c8f05b2f6",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 641,
+      "key": "XRP-2024-02-15-s",
+      "rows": 353387,
+      "sha256": "d254336c6e58b831289062dcdd99656dfc7e7410af2e62391fd15a0e7f6754b6",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 32,
+      "inWindow": 22246,
+      "key": "XRP-2024-02-25-p",
+      "rows": 357078,
+      "sha256": "7074ae6d41fb8131fc7194a1a2f83759235afcca3fbcac20b59f792eb38dc4d6",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 6203,
+      "key": "XRP-2024-02-25-s",
+      "rows": 114078,
+      "sha256": "bb1e287119af86f591f5fae6905a9b87722a294da2134740ec29f305caed4f07",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 17,
+      "inWindow": 2978,
+      "key": "XRP-2024-02-26-p",
+      "rows": 691591,
+      "sha256": "4d0db9a3e237cfb9b85568d020e36a805d1ec32b76bb18670d7f419360cf03d8",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 991,
+      "key": "XRP-2024-02-26-s",
+      "rows": 223551,
+      "sha256": "c4d8220d0d80492ede5986544d0150906aeb300700d304328f539e23862b4cde",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 11,
+      "inWindow": 87202,
+      "key": "XRP-2024-03-07-p",
+      "rows": 1594480,
+      "sha256": "3b514ff2ead5c3657657196bc936a9df987617d200b4e11205e982a40dcec198",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 23890,
+      "key": "XRP-2024-03-07-s",
+      "rows": 508718,
+      "sha256": "67965fbf27c34cf97cb2f4de0f47a0fc5b827edfc53faf953d5a06507153b886",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 466,
+      "inWindow": 8057,
+      "key": "XRP-2024-03-08-p",
+      "rows": 1275419,
+      "sha256": "612f9830fee5ab9a3fce421f56128fe6eeb41b994554d16f1b62a285baeb2902",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 2199,
+      "key": "XRP-2024-03-08-s",
+      "rows": 446228,
+      "sha256": "4973fd9788b9cc250850692212d8b86fd8a960de17d5b001f672f614cc51c83b",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 16,
+      "inWindow": 152038,
+      "key": "XRP-2024-03-18-p",
+      "rows": 1989207,
+      "sha256": "08abb4caec47ef8681cfdb893c3956a0f722051e6a15905e79994de70031caaf",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 38749,
+      "key": "XRP-2024-03-18-s",
+      "rows": 586138,
+      "sha256": "2e62b398ffbc78d9693a9f72fc0713924658c90b50566578d2eecb59c9fa3b9c",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 74,
+      "inWindow": 6782,
+      "key": "XRP-2024-03-19-p",
+      "rows": 2813066,
+      "sha256": "0c05a5b8ab75b70525a6482f5d8c6dd97d6e28efbf4b35e04d4d37a5c7345563",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 1672,
+      "key": "XRP-2024-03-19-s",
+      "rows": 785812,
+      "sha256": "4b84000712ac2fc8fab92e15adc83e56aae2cc18f2e0dcca06dc7dfce9bf0d5d",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 6,
+      "inWindow": 134623,
+      "key": "XRP-2024-03-29-p",
+      "rows": 1404653,
+      "sha256": "abec2398e2fe71f1cecee8e17e545077afee5b2c1a871fc26f580f31e3216bb2",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 29797,
+      "key": "XRP-2024-03-29-s",
+      "rows": 329285,
+      "sha256": "9c8483147b6d029ad9daa44cb491d9316ba90e8f327d37c55af0b8af67f887fb",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 3,
+      "inWindow": 2513,
+      "key": "XRP-2024-03-30-p",
+      "rows": 716838,
+      "sha256": "8c88b5c88c315993ad6f96a8dfb71116b50d941a033c3bd09ffa6ab943f5c3d0",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 475,
+      "key": "XRP-2024-03-30-s",
+      "rows": 187299,
+      "sha256": "401870e396a4eadd42bbde134ac7f7c65bf886625b4edfa192ccec75ac1a0053",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 24,
+      "inWindow": 102644,
+      "key": "XRP-2024-04-09-p",
+      "rows": 1509953,
+      "sha256": "5fa9502c677c0502dbbeab7c7698be6f2adc34cd08d5f71dac9ca4b96d804a70",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 25073,
+      "key": "XRP-2024-04-09-s",
+      "rows": 410065,
+      "sha256": "3ccb8c0f5b2dfeca767baad7ec5122a59f97e416f68c1be00bcdd6f6c24fefed",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 49,
+      "inWindow": 10076,
+      "key": "XRP-2024-04-10-p",
+      "rows": 1150525,
+      "sha256": "84e06c9018995be377aee69186cb437e8de84ed8fc09a56a9b10f1cbf81a2d47",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 1895,
+      "key": "XRP-2024-04-10-s",
+      "rows": 312059,
+      "sha256": "f9916c41c04bb95b4de068317da599764dc392ad84f52b630c1478d964e4083b",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 3,
+      "inWindow": 92812,
+      "key": "XRP-2024-04-20-p",
+      "rows": 760518,
+      "sha256": "c6246844bc4b6f103de6749ff173ebe7c6d870994c56eb974c4acd988f076ed3",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 23233,
+      "key": "XRP-2024-04-20-s",
+      "rows": 204386,
+      "sha256": "988c0717cd5eb15779a021960e87a4d1a8b967727d32dc433217801873004038",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 7,
+      "inWindow": 1682,
+      "key": "XRP-2024-05-28-p",
+      "rows": 589412,
+      "sha256": "9ba8203f5a9f4bbdd02a29ad216dbbbf76efb32aca312e16147921e6d7899c81",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 367,
+      "key": "XRP-2024-05-28-s",
+      "rows": 150940,
+      "sha256": "835382e1020d0dc185fa44dc470a14e5be1c2d21ce5ef66aade9c63de8ab5e96",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 2782,
+      "inWindow": 526836,
+      "key": "XRP-2024-06-07-p",
+      "rows": 1007345,
+      "sha256": "61b1a3fa609caa80d74315e7a62f3a4afdaf9f9871809aec9a2e69c6b56d0d9e",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 164278,
+      "key": "XRP-2024-06-07-s",
+      "rows": 303223,
+      "sha256": "96e144d4c75f2626032ee592ca8a934b165cf164f5b00691d608ea93579d21c4",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 479,
+      "inWindow": 4518,
+      "key": "XRP-2024-11-10-p",
+      "rows": 2047856,
+      "sha256": "f92a59fca1bbbedb1fc229539d93a7b9f4883bf8e742e9a77aa516e8214cbd8a",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 3581,
+      "key": "XRP-2024-11-10-s",
+      "rows": 1475074,
+      "sha256": "7c0c7deecce9d52d9c4d9a787612e923d349dafdd2858cfa17e3ad4f417a4f82",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 828,
+      "inWindow": 353459,
+      "key": "XRP-2024-11-20-p",
+      "rows": 3550581,
+      "sha256": "5a19afda3f99262e362d36dc60b799d3ada71f0d7d80c84033659320aec4d58a",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 135985,
+      "key": "XRP-2024-11-20-s",
+      "rows": 1806245,
+      "sha256": "5c9fd721e47f074433c2ebdce3d8f058a70cdd6dffdb0b59555376fb75fc97a7",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 2610,
+      "inWindow": 28508,
+      "key": "XRP-2024-11-22-p",
+      "rows": 8709832,
+      "sha256": "8227087a5e4dd34ea6fbfceca49cb2d6c3b181a0712612841d84de41055b139f",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 11629,
+      "key": "XRP-2024-11-22-s",
+      "rows": 4892084,
+      "sha256": "e3194b6bb1add3f631f2ee8c3d0772fe47279fde3ffdb6d606d565788075ec38",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 8819,
+      "inWindow": 1627750,
+      "key": "XRP-2024-12-02-p",
+      "rows": 18662136,
+      "sha256": "e9c33e775bc2f78735f24e5fc186311a7e35cc71e47ddb164ffe9446a923f125",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 641119,
+      "key": "XRP-2024-12-02-s",
+      "rows": 8939668,
+      "sha256": "ddf47a0295198749de33d940aa046ddd075083d7fc394914c1c4be7bc32c75f6",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 9274,
+      "inWindow": 52072,
+      "key": "XRP-2024-12-03-p",
+      "rows": 16950941,
+      "sha256": "bf13a1866d410bd95d9916ccafeb154b3d8ff095fdf737bc35c7b0922a4e50cc",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 31790,
+      "key": "XRP-2024-12-03-s",
+      "rows": 7807844,
+      "sha256": "41dce9dbdc9328ab27e8cb832b86723ede37c1df41392dff09d524cf9ce38a77",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 821,
+      "inWindow": 318374,
+      "key": "XRP-2024-12-13-p",
+      "rows": 4092844,
+      "sha256": "34f4fb07253bf01f5a43a94a2e73a09fafc061ea575a4e8e002cae409cc1c6aa",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 201269,
+      "key": "XRP-2024-12-13-s",
+      "rows": 2297713,
+      "sha256": "2642acc37df77d42164156695fcd65d4dd193d777751ec99d0281333178e744b",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 1180,
+      "inWindow": 22245,
+      "key": "XRP-2025-07-18-p",
+      "rows": 7482213,
+      "sha256": "06b13cb86e62f70d88548be4abca4fa3798531adbd6b9165cb1bf8fe27365339",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 12520,
+      "key": "XRP-2025-07-18-s",
+      "rows": 5894679,
+      "sha256": "86ef4f390b5018cf405f730f0a3893c1245d663e46f2ae1f9ab9a0e09fd01432",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 453,
+      "inWindow": 329644,
+      "key": "XRP-2025-07-28-p",
+      "rows": 3456926,
+      "sha256": "3fbb843972d1dbb2390fc4ddce68ef105acb52df15bd231bf5158db892102216",
+      "timeBackwards": 0
+    },
+    {
+      "idDiscontinuities": 0,
+      "inWindow": 265449,
+      "key": "XRP-2025-07-28-s",
+      "rows": 2823885,
+      "sha256": "3026d3ff7732eca2a6628f5fe3b06859262d48c0c79d9f4959d57aedeff79f60",
+      "timeBackwards": 0
+    }
+  ],
+  "sources": {
+    "BCH-2023-12-04-p": {
+      "action": "date",
+      "bytes": 13449995,
+      "sha256": "4b67814742713439836a54299b09339117815668cecf516a7a1f08ca636aa4af",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BCHUSDT/BCHUSDT-trades-2023-12-04.zip"
+    },
+    "BCH-2023-12-04-s": {
+      "action": "date",
+      "bytes": 2006879,
+      "sha256": "0254c27d4bfa82e53496995a1464ed7282786f31c36afc5de7a619c5a95e63c5",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BCHUSDT/BCHUSDT-trades-2023-12-04.zip"
+    },
+    "BCH-2023-12-14-p": {
+      "action": "exit",
+      "bytes": 3709532,
+      "sha256": "09d7967f85e121ce1839cd1f83ebbbd4be94c88122067fbfd0f8bb9348e60c1f",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BCHUSDT/BCHUSDT-trades-2023-12-14.zip"
+    },
+    "BCH-2023-12-14-s": {
+      "action": "exit",
+      "bytes": 446651,
+      "sha256": "c489d611b458ee5b33d6beda366676fb82a8d3a2e6978ca44c389ad9e4ff6d90",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BCHUSDT/BCHUSDT-trades-2023-12-14.zip"
+    },
+    "BCH-2023-12-27-p": {
+      "action": "date",
+      "bytes": 12660134,
+      "sha256": "e7ee6254458fea20c168488d405de554b5836c6fe68294b1e19acb91cd378d3e",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BCHUSDT/BCHUSDT-trades-2023-12-27.zip"
+    },
+    "BCH-2023-12-27-s": {
+      "action": "date",
+      "bytes": 2138610,
+      "sha256": "e6ce264eef71d461840ab6459f3079a9f9220179499abad3b06186ba97151818",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BCHUSDT/BCHUSDT-trades-2023-12-27.zip"
+    },
+    "BCH-2024-01-06-p": {
+      "action": "exit",
+      "bytes": 4593119,
+      "sha256": "d2d5222ecd7b3052d50d6a0648fe0afdbd18fc8a3984bee49f86be96aa7fafd6",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BCHUSDT/BCHUSDT-trades-2024-01-06.zip"
+    },
+    "BCH-2024-01-06-s": {
+      "action": "exit",
+      "bytes": 475813,
+      "sha256": "9bb436f325f1c5f6e203284cbdb566a2fb0d6adb7bc6552634a19e4b46820ea4",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BCHUSDT/BCHUSDT-trades-2024-01-06.zip"
+    },
+    "BCH-2024-02-24-p": {
+      "action": "date",
+      "bytes": 2787396,
+      "sha256": "76bf828ca323f50a38164a4f9b25dada61dbb153e92ff7f57bc2ef5c1f767df2",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BCHUSDT/BCHUSDT-trades-2024-02-24.zip"
+    },
+    "BCH-2024-02-24-s": {
+      "action": "date",
+      "bytes": 333537,
+      "sha256": "bec9a9818635fc1ade9335467531b59475306d6c0d6cfa1a91e4702b31ae56fe",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BCHUSDT/BCHUSDT-trades-2024-02-24.zip"
+    },
+    "BCH-2024-03-05-p": {
+      "action": "exit",
+      "bytes": 30675232,
+      "sha256": "3e0d0e9b11f63e9bf4a8074c4e877a218460ef098fad33c854b0dd46350abe49",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BCHUSDT/BCHUSDT-trades-2024-03-05.zip"
+    },
+    "BCH-2024-03-05-s": {
+      "action": "exit",
+      "bytes": 5730870,
+      "sha256": "721c1e1fe03e952016de8edb26b647947756c08fe2b3fb2ed55c2f259a798f96",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BCHUSDT/BCHUSDT-trades-2024-03-05.zip"
+    },
+    "BCH-2024-03-14-p": {
+      "action": "date",
+      "bytes": 17829910,
+      "sha256": "278588bfcae1af6072d090a87d84280f35ef4307c7717c5679e820d6316d1f6b",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BCHUSDT/BCHUSDT-trades-2024-03-14.zip"
+    },
+    "BCH-2024-03-14-s": {
+      "action": "date",
+      "bytes": 4022103,
+      "sha256": "514c9707677a0bfe7e48950e4437e8adea3085ead30ab3fc06b8f8cb63406c79",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BCHUSDT/BCHUSDT-trades-2024-03-14.zip"
+    },
+    "BCH-2024-03-24-p": {
+      "action": "exit",
+      "bytes": 19362500,
+      "sha256": "7125b0a71b0da2f225c32b537329b81a74eb7536a4b308ac27a9cd3540cb1ca4",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BCHUSDT/BCHUSDT-trades-2024-03-24.zip"
+    },
+    "BCH-2024-03-24-s": {
+      "action": "exit",
+      "bytes": 4123065,
+      "sha256": "81becd130681c18a078d7e9fe6c641bde526aa8066c4c3946dc7b64e0bcf8b2a",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BCHUSDT/BCHUSDT-trades-2024-03-24.zip"
+    },
+    "BCH-2024-03-25-p": {
+      "action": "date",
+      "bytes": 19233642,
+      "sha256": "ae96ca08df0d4a2bbf9823b26c50d9a96a4e7c96cf20cb6dad076d1c5ada0e76",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BCHUSDT/BCHUSDT-trades-2024-03-25.zip"
+    },
+    "BCH-2024-03-25-s": {
+      "action": "date",
+      "bytes": 4286118,
+      "sha256": "274462f9f836aaa86b54490752fbf9d77da09ecd1d24b1dd579f79307358b2b0",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BCHUSDT/BCHUSDT-trades-2024-03-25.zip"
+    },
+    "BCH-2024-04-04-p": {
+      "action": "exit",
+      "bytes": 35693675,
+      "sha256": "e154e63ae62e7a01da84e64256c4630da0ee03e19629a9a9eb08fc124bbea901",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BCHUSDT/BCHUSDT-trades-2024-04-04.zip"
+    },
+    "BCH-2024-04-04-s": {
+      "action": "exit",
+      "bytes": 7185180,
+      "sha256": "8c4c25886b89720a513b1378d4226f0f9910c310a016617366939ea52a6f6459",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BCHUSDT/BCHUSDT-trades-2024-04-04.zip"
+    },
+    "BCH-2024-04-05-p": {
+      "action": "date",
+      "bytes": 39339161,
+      "sha256": "84a0a780d47d416149358e9afcc0af2cac7f816de34be20b10c612406f5a6f65",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BCHUSDT/BCHUSDT-trades-2024-04-05.zip"
+    },
+    "BCH-2024-04-05-s": {
+      "action": "date",
+      "bytes": 7306598,
+      "sha256": "832016b6f0ef82f8dc2ee6a52d5ab23c314ac60f4434a701ca07f37fbd606d88",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BCHUSDT/BCHUSDT-trades-2024-04-05.zip"
+    },
+    "BCH-2024-04-15-p": {
+      "action": "exit",
+      "bytes": 22246295,
+      "sha256": "dbff94ea1da2dd9ba24653141d95a47edcf6ec510bd7485dfc3ddae91639b6af",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BCHUSDT/BCHUSDT-trades-2024-04-15.zip"
+    },
+    "BCH-2024-04-15-s": {
+      "action": "exit",
+      "bytes": 3157696,
+      "sha256": "8336c737ee76609570a80b5eb45d5eeaa4106e4857ac465650c284610ad732ff",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BCHUSDT/BCHUSDT-trades-2024-04-15.zip"
+    },
+    "BCH-2024-11-23-p": {
+      "action": "date",
+      "bytes": 20635884,
+      "sha256": "4d90923d4a50cd2492b00a977d51da47a43dd75ec0ee204ccdcd383207b8931c",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BCHUSDT/BCHUSDT-trades-2024-11-23.zip"
+    },
+    "BCH-2024-11-23-s": {
+      "action": "date",
+      "bytes": 5566030,
+      "sha256": "4524c944a293d48c19c32b994fd4ef2990dee5ee7451cc86a649835f976da4e3",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BCHUSDT/BCHUSDT-trades-2024-11-23.zip"
+    },
+    "BCH-2024-12-03-p": {
+      "action": "exit",
+      "bytes": 18922151,
+      "sha256": "8a14262e4630d5347c598448f55ea9a0d1c3c9eb45bd5a98af98c2f47e6a165c",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BCHUSDT/BCHUSDT-trades-2024-12-03.zip"
+    },
+    "BCH-2024-12-03-s": {
+      "action": "exit",
+      "bytes": 5281193,
+      "sha256": "081448537f8b8c8f88dd3a54b5c65d01683008296f17ea46fc843709469bf4bc",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BCHUSDT/BCHUSDT-trades-2024-12-03.zip"
+    },
+    "BCH-2024-12-04-p": {
+      "action": "date",
+      "bytes": 16086041,
+      "sha256": "0018f736d8b540cf912f3b737e067709d7d83db09c8494b3d7dce13ded383640",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BCHUSDT/BCHUSDT-trades-2024-12-04.zip"
+    },
+    "BCH-2024-12-04-s": {
+      "action": "date",
+      "bytes": 4710837,
+      "sha256": "173499dcf271e7c735c25821078fbf2b859a1bf3b1c453c2e4d11c5051df5f79",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BCHUSDT/BCHUSDT-trades-2024-12-04.zip"
+    },
+    "BCH-2024-12-14-p": {
+      "action": "exit",
+      "bytes": 8241499,
+      "sha256": "303c78621fc70505fdf9da803d8f3e55f7ca437a6a864d9c64f571fc3b949857",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BCHUSDT/BCHUSDT-trades-2024-12-14.zip"
+    },
+    "BCH-2024-12-14-s": {
+      "action": "exit",
+      "bytes": 869804,
+      "sha256": "344236d2f529cb3742b2ee551960b1c5d4819b36e245e3682a819c7521ca688b",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BCHUSDT/BCHUSDT-trades-2024-12-14.zip"
+    },
+    "BCH-2025-07-27-p": {
+      "action": "date",
+      "bytes": 11245875,
+      "sha256": "e27a4b2c36dbedb2f2545a7b7be01269cff27dca65ea9a93360a70fe0899b47d",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BCHUSDT/BCHUSDT-trades-2025-07-27.zip"
+    },
+    "BCH-2025-07-27-s": {
+      "action": "date",
+      "bytes": 3767666,
+      "sha256": "46c7a54f91e34564f8f7af30b5b92d7c91d7481ccd732324e657adc1eaf8d682",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BCHUSDT/BCHUSDT-trades-2025-07-27.zip"
+    },
+    "BCH-2025-08-06-p": {
+      "action": "exit",
+      "bytes": 5694588,
+      "sha256": "14a4d51049f4b675a3a9420f26ed45a48d79e15626e20ff277d12e1481b5ade2",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BCHUSDT/BCHUSDT-trades-2025-08-06.zip"
+    },
+    "BCH-2025-08-06-s": {
+      "action": "exit",
+      "bytes": 1353492,
+      "sha256": "bf80abdc7a61eadfde3c0956627286764b45fc1834ea268801c7ff6ca24ef7e1",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BCHUSDT/BCHUSDT-trades-2025-08-06.zip"
+    },
+    "BCH-2026-08-21-p": {
+      "action": "date",
+      "bytes": 27448402,
+      "sha256": "27d169b1257fcef9da91fe3a3ce3b71221a433d0dc42b695b7489b1d5dae6d3e",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BCHUSDT/BCHUSDT-trades-2026-08-21.zip"
+    },
+    "BCH-2026-08-21-s": {
+      "action": "date",
+      "bytes": 4799592,
+      "sha256": "5b6efe50c3068f18f3b57f8643460e0cf2ef596d4eca18e79b9db57fb726a6c8",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BCHUSDT/BCHUSDT-trades-2026-08-21.zip"
+    },
+    "BCH-2026-08-31-p": {
+      "action": "exit",
+      "bytes": 4549515,
+      "sha256": "663dc523480109e125fe1a7b53f06fff325f986940d3a3f61b22dd7f08d9427b",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BCHUSDT/BCHUSDT-trades-2026-08-31.zip"
+    },
+    "BCH-2026-08-31-s": {
+      "action": "exit",
+      "bytes": 490950,
+      "sha256": "b12303709f0cd593c2cbe36ca7570cfe3f909d33f00abd397a52e2a88280a2a8",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BCHUSDT/BCHUSDT-trades-2026-08-31.zip"
+    },
+    "BTC-2023-01-14-p": {
+      "action": "date",
+      "bytes": 47580363,
+      "sha256": "0a59aa99e72c4a310ed8fa957694ff9cbcabe20a8bf1ff4645761857beb07d86",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2023-01-14.zip"
+    },
+    "BTC-2023-01-14-s": {
+      "action": "date",
+      "bytes": 126610805,
+      "sha256": "4001c9c5479f897d364be0f36c56396d19cb88180ef039f6a0f6e6b24920edb4",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2023-01-14.zip"
+    },
+    "BTC-2023-01-24-p": {
+      "action": "exit",
+      "bytes": 25075345,
+      "sha256": "c125b849c08a82060a931088cd50de78f0100b644dc3184889b85911c1930736",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2023-01-24.zip"
+    },
+    "BTC-2023-01-24-s": {
+      "action": "exit",
+      "bytes": 105784736,
+      "sha256": "13829dec9c1196625e7d13f5e6a760644eb2d8f25b6b53f9a1587e9745bf4392",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2023-01-24.zip"
+    },
+    "BTC-2023-02-16-p": {
+      "action": "date",
+      "bytes": 50003515,
+      "sha256": "f85b5ca99c7521fb5476bb5700a96cb0de29bfbadbef6374861a06a14fce86a7",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2023-02-16.zip"
+    },
+    "BTC-2023-02-16-s": {
+      "action": "date",
+      "bytes": 156456337,
+      "sha256": "940aaba2dee055fb5f8f7434aa865a8d401017ff2d6b48a8105fd10c05ca2840",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2023-02-16.zip"
+    },
+    "BTC-2023-02-26-p": {
+      "action": "exit",
+      "bytes": 21450495,
+      "sha256": "258be3f03786984071fefa0b2332f8518d164e620face5d1448ee48f15255cc8",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2023-02-26.zip"
+    },
+    "BTC-2023-02-26-s": {
+      "action": "exit",
+      "bytes": 108194531,
+      "sha256": "cb9e2a90d40a12fd7a71ebf403fac06044c24031dff9f1177f94f1ead1afebb5",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2023-02-26.zip"
+    },
+    "BTC-2023-03-14-p": {
+      "action": "date",
+      "bytes": 91549937,
+      "sha256": "7116554d305afbe23f4959f20836fa4e7c40faa79425cec8b94d59562b871c79",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2023-03-14.zip"
+    },
+    "BTC-2023-03-14-s": {
+      "action": "date",
+      "bytes": 221258736,
+      "sha256": "0607eedf076208e557832a96e8bf17c243f5480e3f36bce93d2072ec146cfc62",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2023-03-14.zip"
+    },
+    "BTC-2023-03-24-p": {
+      "action": "exit",
+      "bytes": 44602259,
+      "sha256": "1edec9c8abb7f029e76e3512fd07d1766f07de5b387ff832521caceb1d7863c1",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2023-03-24.zip"
+    },
+    "BTC-2023-03-24-s": {
+      "action": "exit",
+      "bytes": 22008845,
+      "sha256": "bceaa0b664b055318c22e509d33c04d532da143e7de41ca2fc3457100439c587",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2023-03-24.zip"
+    },
+    "BTC-2023-11-09-p": {
+      "action": "date",
+      "bytes": 62700664,
+      "sha256": "6cee0a4b20ee366f176c1380f042219b61a558c6d56be63412bb3c7630f65dc3",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2023-11-09.zip"
+    },
+    "BTC-2023-11-09-s": {
+      "action": "date",
+      "bytes": 30198636,
+      "sha256": "e1b0c914fd6f1f8d7a402f0f568e6b77d4e24e4ec483ddf4557f70323dd4094f",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2023-11-09.zip"
+    },
+    "BTC-2023-11-19-p": {
+      "action": "exit",
+      "bytes": 14448276,
+      "sha256": "29b2e4f662dc1b3c9726d6ccdb5634233e3ba233c2b8a067820d0371e28fac9c",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2023-11-19.zip"
+    },
+    "BTC-2023-11-19-s": {
+      "action": "exit",
+      "bytes": 11322870,
+      "sha256": "7f8c727139c113943c4e06be5e1964c4c8e56432b1f10ff1f0fa1e643fabad96",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2023-11-19.zip"
+    },
+    "BTC-2023-12-08-p": {
+      "action": "date",
+      "bytes": 23717406,
+      "sha256": "e64a4c7755fb4e48e494d5b81bc69d408f898aab67decdd181c54bf7ebb7e71c",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2023-12-08.zip"
+    },
+    "BTC-2023-12-08-s": {
+      "action": "date",
+      "bytes": 17470790,
+      "sha256": "b509835e5977728984873d5d000a51d4772463a80464ace6835554a7d50f6df9",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2023-12-08.zip"
+    },
+    "BTC-2023-12-18-p": {
+      "action": "exit",
+      "bytes": 33671960,
+      "sha256": "673f44eef411bba938696b348f32c88c6501e79af1fc459aa3df5ff3ec6d852c",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2023-12-18.zip"
+    },
+    "BTC-2023-12-18-s": {
+      "action": "exit",
+      "bytes": 22398541,
+      "sha256": "0b107066cdb9904ee6f37e06b7e7b9b31bc9466ab60255e8210e684a613e7370",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2023-12-18.zip"
+    },
+    "BTC-2023-12-20-p": {
+      "action": "date",
+      "bytes": 33503013,
+      "sha256": "958e1b523c0474194e894a591927c7969efaa935a51f7b610ef58c3fa0dfd968",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2023-12-20.zip"
+    },
+    "BTC-2023-12-20-s": {
+      "action": "date",
+      "bytes": 24377631,
+      "sha256": "70b8db2fc57292614284e36f5f16c9f6c2a637e9e08aeb8dc208ec525c890ba5",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2023-12-20.zip"
+    },
+    "BTC-2023-12-30-p": {
+      "action": "exit",
+      "bytes": 16193428,
+      "sha256": "6469e94be22dc213a420fecabd607320b51fff64f4556411875ed4c300e336a0",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2023-12-30.zip"
+    },
+    "BTC-2023-12-30-s": {
+      "action": "exit",
+      "bytes": 12510354,
+      "sha256": "82b6293ef48179b5c20161afe8614e3e64def74b967da13bd0ebc7e4b39e06b9",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2023-12-30.zip"
+    },
+    "BTC-2023-12-31-p": {
+      "action": "date",
+      "bytes": 15337419,
+      "sha256": "2d8db3e31e4bc42ba721b63c111a9e8b56988c89d9599ea42f09c67259342baa",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2023-12-31.zip"
+    },
+    "BTC-2023-12-31-s": {
+      "action": "date",
+      "bytes": 13435529,
+      "sha256": "e323a63c6d9bec75baf31f97660bf786c0cff6a0db97fdc9c33307f7d6d83050",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2023-12-31.zip"
+    },
+    "BTC-2024-01-10-p": {
+      "action": "exit",
+      "bytes": 66224506,
+      "sha256": "648b9aad9ed55eb0da9d77eae131328731b803c859b8808744c6887f0fb55964",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2024-01-10.zip"
+    },
+    "BTC-2024-01-10-s": {
+      "action": "exit",
+      "bytes": 41158720,
+      "sha256": "ef651185e13ddb2cab12e20420b22bfe778eb8320caf2570ffb4e1d2e434e978",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2024-01-10.zip"
+    },
+    "BTC-2024-02-17-p": {
+      "action": "date",
+      "bytes": 23209607,
+      "sha256": "da4be583db66f16763a99c17797d1020442ab5ff3e9534a4851b193dbe63349e",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2024-02-17.zip"
+    },
+    "BTC-2024-02-17-s": {
+      "action": "date",
+      "bytes": 17329382,
+      "sha256": "b5acf7122d56558e33f265c8c1c4e82dfd616dd4461edc7960d465acb844153e",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2024-02-17.zip"
+    },
+    "BTC-2024-02-27-p": {
+      "action": "exit",
+      "bytes": 50729915,
+      "sha256": "c5cf48718a307c50dd3f69808d3c820c332b64001a30e133780fb3efd78ae3ca",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2024-02-27.zip"
+    },
+    "BTC-2024-02-27-s": {
+      "action": "exit",
+      "bytes": 31623478,
+      "sha256": "b6dda3eebbe7c35d267f5dae261181447449f1e85b9026dc13d20b9cdce1df7e",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2024-02-27.zip"
+    },
+    "BTC-2024-02-28-p": {
+      "action": "date",
+      "bytes": 92358589,
+      "sha256": "6dc4f9259ddfa1940a51f264c64bbac7984dc7f382cf0e879eb7fc4c856adbd1",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2024-02-28.zip"
+    },
+    "BTC-2024-02-28-s": {
+      "action": "date",
+      "bytes": 52267390,
+      "sha256": "6c51f3d3bdaa8b3d04c96a0d173595086a00ce2e9975cccebc90dc7123ef4f5c",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2024-02-28.zip"
+    },
+    "BTC-2024-03-09-p": {
+      "action": "exit",
+      "bytes": 12915960,
+      "sha256": "67182eba52e2da0bf8d2a03089eea5a2fb3025314622c37f8c32c70d353e540f",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2024-03-09.zip"
+    },
+    "BTC-2024-03-09-s": {
+      "action": "exit",
+      "bytes": 17058806,
+      "sha256": "37469df6587df126456d979beb3193f6ecf43ec9fee1a3c1649417898adb4fb3",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2024-03-09.zip"
+    },
+    "BTC-2024-03-10-p": {
+      "action": "date",
+      "bytes": 29333371,
+      "sha256": "900db5faffa3a76325c6f02c5a3577163b743f30045b3105484d3c5aacf48551",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2024-03-10.zip"
+    },
+    "BTC-2024-03-10-s": {
+      "action": "date",
+      "bytes": 26618507,
+      "sha256": "25f3f6d1caf98f70528481253abad61b79d05d36d18b487fc0dba2d12ca4bb6d",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2024-03-10.zip"
+    },
+    "BTC-2024-03-20-p": {
+      "action": "exit",
+      "bytes": 73505869,
+      "sha256": "a9cf29109ccc73db3eca50eb788cc2cb2abcbb99c44609fa98fcb7f63a7351a0",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2024-03-20.zip"
+    },
+    "BTC-2024-03-20-s": {
+      "action": "exit",
+      "bytes": 46436662,
+      "sha256": "3d3eeeed13c17c57fcbaefdfecc7a4232fb8a14ef2220bb6ba3c3bd319df6117",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2024-03-20.zip"
+    },
+    "BTC-2024-03-21-p": {
+      "action": "date",
+      "bytes": 46645674,
+      "sha256": "9b87da15ddadd48e4f548a833f7257685fb9c5d13915d3606b2206b6801b1348",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2024-03-21.zip"
+    },
+    "BTC-2024-03-21-s": {
+      "action": "date",
+      "bytes": 30955308,
+      "sha256": "3a7da2c0367d283229bfb0d916bc718b4cb8a5d53810db6726b040b1e42a0c7f",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2024-03-21.zip"
+    },
+    "BTC-2024-03-31-p": {
+      "action": "exit",
+      "bytes": 16553570,
+      "sha256": "dac2e73062392a5a7cb95ad1509501c3fc05f8eddebc471de9e02077f012c8f1",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2024-03-31.zip"
+    },
+    "BTC-2024-03-31-s": {
+      "action": "exit",
+      "bytes": 14443644,
+      "sha256": "ef78947433134c9ecabbcba57c327e80f06c4532cd027b12cd8df5d808f5c974",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2024-03-31.zip"
+    },
+    "BTC-2024-04-01-p": {
+      "action": "date",
+      "bytes": 33320052,
+      "sha256": "0abf1ce5f1e0ba456148cc0533a219077a2afefcc0c1706ef4a811bac89120f0",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2024-04-01.zip"
+    },
+    "BTC-2024-04-01-s": {
+      "action": "date",
+      "bytes": 23876439,
+      "sha256": "359e4d9437bbbc394627592f2f254a1d18a959961ac70057aeda88c068906919",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2024-04-01.zip"
+    },
+    "BTC-2024-04-11-p": {
+      "action": "exit",
+      "bytes": 34233643,
+      "sha256": "0ad0ec3c8b8328a15e810a3af91a1bc2d77c4bf1948b8e7cae49a6f906805953",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2024-04-11.zip"
+    },
+    "BTC-2024-04-11-s": {
+      "action": "exit",
+      "bytes": 20917528,
+      "sha256": "ae407b83bca56bb45d174f4e66e5412b207d77ce7f5c6220f1ec58428cda9190",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2024-04-11.zip"
+    },
+    "BTC-2024-04-12-p": {
+      "action": "date",
+      "bytes": 47174064,
+      "sha256": "fd6f1eec0b4fcef54c0255dd6f7f5493dd860add7214544c80ae49dabfe2aafa",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2024-04-12.zip"
+    },
+    "BTC-2024-04-12-s": {
+      "action": "date",
+      "bytes": 31884718,
+      "sha256": "72af2285224b5f69f4e574bab887ad3d34613877558d0b569d64e47cff91cccc",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2024-04-12.zip"
+    },
+    "BTC-2024-04-22-p": {
+      "action": "exit",
+      "bytes": 33722257,
+      "sha256": "3749ed5c128cb747ba9335415b9f818d568ba98afc921c9d5acf146e71a56de0",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2024-04-22.zip"
+    },
+    "BTC-2024-04-22-s": {
+      "action": "exit",
+      "bytes": 21031936,
+      "sha256": "57c0326d5d65e4b2e092628d1fbe1efbd3984bb62fa0b2afa04514015445b2b9",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2024-04-22.zip"
+    },
+    "BTC-2024-05-31-p": {
+      "action": "date",
+      "bytes": 22911599,
+      "sha256": "23b98379955249999e3eb252db8ad2e1977f64285fa1fc468929657dc09f3bf7",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2024-05-31.zip"
+    },
+    "BTC-2024-05-31-s": {
+      "action": "date",
+      "bytes": 14636913,
+      "sha256": "7211b4edcb541656422e9d8c83551372175026bcb49bf409692469444f4e47f6",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2024-05-31.zip"
+    },
+    "BTC-2024-06-10-p": {
+      "action": "exit",
+      "bytes": 13779805,
+      "sha256": "0bdd1ff277dfa0fda03e167aa12ff713b7d1def775564b1e4f81007a34d1c6d0",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2024-06-10.zip"
+    },
+    "BTC-2024-06-10-s": {
+      "action": "exit",
+      "bytes": 10789275,
+      "sha256": "c72088fc6b3d6737f681e556eb64d2f6947520e05994df8999a2e48311deafad",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2024-06-10.zip"
+    },
+    "BTC-2024-11-10-p": {
+      "action": "date",
+      "bytes": 49447841,
+      "sha256": "5f9f3d6aa8851b28069684523ce08bb8a7e2788040d15b12498feab603e41364",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2024-11-10.zip"
+    },
+    "BTC-2024-11-10-s": {
+      "action": "date",
+      "bytes": 55513102,
+      "sha256": "53cfca7ab6a648bb0bc70325771ad1ba20c07ab1713664d7daaaa7b86502defc",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2024-11-10.zip"
+    },
+    "BTC-2024-11-20-p": {
+      "action": "exit",
+      "bytes": 42310302,
+      "sha256": "e174e287e007292586b4535097b33d446b23ff1cad27de15d3943a78fef030d0",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2024-11-20.zip"
+    },
+    "BTC-2024-11-20-s": {
+      "action": "exit",
+      "bytes": 51831402,
+      "sha256": "0457fbd0558500f0a32a219bbd0cbb7fbddc168a2a740018921aba199922878c",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2024-11-20.zip"
+    },
+    "BTC-2024-11-24-p": {
+      "action": "date",
+      "bytes": 26970449,
+      "sha256": "2831eacf1bff96ab3f2be5d46ecd1e7d4b0b0151aed1f40706ba521fba3d309d",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2024-11-24.zip"
+    },
+    "BTC-2024-11-24-s": {
+      "action": "date",
+      "bytes": 38311675,
+      "sha256": "a4204a49749682d4167aefd70c9b8aefece116e54a03b6efb9f0b0f6d2d7cf4f",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2024-11-24.zip"
+    },
+    "BTC-2024-12-04-p": {
+      "action": "exit",
+      "bytes": 35737325,
+      "sha256": "1193537bba193f5c77a35f23d75339f0e2e21669683a529f4514f623c92ea15a",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2024-12-04.zip"
+    },
+    "BTC-2024-12-04-s": {
+      "action": "exit",
+      "bytes": 50745562,
+      "sha256": "af865e9f6322d2cd6a9227baf26c8df1751bb4effc8a27c6091aa4f48443c409",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2024-12-04.zip"
+    },
+    "BTC-2024-12-05-p": {
+      "action": "date",
+      "bytes": 83409769,
+      "sha256": "d96dc54d8f2b85a8129fb3f6999deb3ad8407527b07639c538d572905a6a4535",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2024-12-05.zip"
+    },
+    "BTC-2024-12-05-s": {
+      "action": "date",
+      "bytes": 94109518,
+      "sha256": "a2e24bd4a2b532b0ae4681b6fb7c18bd48350be414e9a6314fcb5d9fea866d3c",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2024-12-05.zip"
+    },
+    "BTC-2024-12-15-p": {
+      "action": "exit",
+      "bytes": 25740922,
+      "sha256": "8db5806283456db4398307baad7ca5526a31b1089bcc31b43464062f65b6ec37",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2024-12-15.zip"
+    },
+    "BTC-2024-12-15-s": {
+      "action": "exit",
+      "bytes": 28091339,
+      "sha256": "e54ab914a7c860721c06ae1594fa14a96135f506d19720aa2b3ea38fda29689d",
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2024-12-15.zip"
+    },
+    "ETH-2023-01-14-p": {
+      "action": "date",
+      "bytes": 41106587,
+      "sha256": "00fc54d4b91cd5130214b22b49fd12820ecdbf762fbe41aa779a8dcd6d7fc525",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2023-01-14.zip"
+    },
+    "ETH-2023-01-14-s": {
+      "action": "date",
+      "bytes": 17894805,
+      "sha256": "398f1487da331c4f838005da6a245301dd38bff31603da21e233518e861dd55d",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2023-01-14.zip"
+    },
+    "ETH-2023-01-24-p": {
+      "action": "exit",
+      "bytes": 24008217,
+      "sha256": "e37eb925c77bbd500f2b4ee79fd9abf50cca4d2ba44d6ad6af62c00ef895bb15",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2023-01-24.zip"
+    },
+    "ETH-2023-01-24-s": {
+      "action": "exit",
+      "bytes": 9733667,
+      "sha256": "95f7564a5e43658ae12134945ad483399d1d6cc1304b9dccd66a3bf1c8f98e22",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2023-01-24.zip"
+    },
+    "ETH-2023-03-15-p": {
+      "action": "date",
+      "bytes": 50425758,
+      "sha256": "f2595cdb0f52f9f5802090aaeb15304639aab71e1e7e82f23d2ca87008144db6",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2023-03-15.zip"
+    },
+    "ETH-2023-03-15-s": {
+      "action": "date",
+      "bytes": 20201880,
+      "sha256": "bf243db30b6dc2dd1decd7b82286d8a3d682fc87d03f13bd20f7fdde9a4c6fc2",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2023-03-15.zip"
+    },
+    "ETH-2023-03-25-p": {
+      "action": "exit",
+      "bytes": 19365372,
+      "sha256": "d91c78c1ca53cea2b7f4565e6a538882e6a0e686abe6bc41efb4f7f1c9ef3637",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2023-03-25.zip"
+    },
+    "ETH-2023-03-25-s": {
+      "action": "exit",
+      "bytes": 8897708,
+      "sha256": "c1f4f0a654b532666a6a8f59751a60c5610e294044ebb3a4b991709b640b0a25",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2023-03-25.zip"
+    },
+    "ETH-2023-11-02-p": {
+      "action": "date",
+      "bytes": 28217762,
+      "sha256": "660664e7f3ee813db92b35e4c9d141772dc4d122aa557db555b53f6e4111620a",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2023-11-02.zip"
+    },
+    "ETH-2023-11-02-s": {
+      "action": "date",
+      "bytes": 10476232,
+      "sha256": "a5f0c06252054620aba30a0f68b7777531c0cb51feb6424df82d8b3a9eb4050c",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2023-11-02.zip"
+    },
+    "ETH-2023-11-12-p": {
+      "action": "exit",
+      "bytes": 18915470,
+      "sha256": "da8b716dec70f36822f40b447be3c2ea8532cdbf5f1824187494501e773fe51f",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2023-11-12.zip"
+    },
+    "ETH-2023-11-12-s": {
+      "action": "exit",
+      "bytes": 7964937,
+      "sha256": "b138db956b802523cd2090e6651d3d22e353f61bbee3c4267e7ac1dcf15ad9f1",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2023-11-12.zip"
+    },
+    "ETH-2023-11-13-p": {
+      "action": "date",
+      "bytes": 39060102,
+      "sha256": "18a207d18cecbbbd4bd7adc1cad3cddee6c7a380cac2aec173c177063e5d6998",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2023-11-13.zip"
+    },
+    "ETH-2023-11-13-s": {
+      "action": "date",
+      "bytes": 13973813,
+      "sha256": "edea32de0bd3c7c2a4ee735778b0b8891dc2eb93bb38798dc6db6a7b8e4a9ab8",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2023-11-13.zip"
+    },
+    "ETH-2023-11-23-p": {
+      "action": "exit",
+      "bytes": 20470897,
+      "sha256": "ac8e8df77ccdba0482af0cce8701dc00da4f55735827f4b5b7c858095b0596eb",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2023-11-23.zip"
+    },
+    "ETH-2023-11-23-s": {
+      "action": "exit",
+      "bytes": 7280760,
+      "sha256": "5ffa847c75d9ad9aed6200cb7a532afdc363817d901cf544f971ae207e72affe",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2023-11-23.zip"
+    },
+    "ETH-2023-12-08-p": {
+      "action": "date",
+      "bytes": 24301960,
+      "sha256": "53101b262505989c7aeb31b7acd99c0f5ba4c0b66f9527d04abf246d3af189b5",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2023-12-08.zip"
+    },
+    "ETH-2023-12-08-s": {
+      "action": "date",
+      "bytes": 10000113,
+      "sha256": "da286c1d41e8ab2ea54974bee505705342e1e94d957121b3fecf7329fcceb207",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2023-12-08.zip"
+    },
+    "ETH-2023-12-18-p": {
+      "action": "exit",
+      "bytes": 28571178,
+      "sha256": "3e1ffba126de3eac26df2eca3bd58b8dc2cb9d482c75359c22345acb33f92c19",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2023-12-18.zip"
+    },
+    "ETH-2023-12-18-s": {
+      "action": "exit",
+      "bytes": 10415412,
+      "sha256": "79ed04f24a44d892e92de6e7e9783ba11862bb7f15f2fe6d4547d47a88081636",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2023-12-18.zip"
+    },
+    "ETH-2023-12-20-p": {
+      "action": "date",
+      "bytes": 31511768,
+      "sha256": "993adef74a32af0a91a5b2461c5fcf87013e1b23a0794ee789bea8c51a05b474",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2023-12-20.zip"
+    },
+    "ETH-2023-12-20-s": {
+      "action": "date",
+      "bytes": 11650744,
+      "sha256": "10aeb37212d82351d6e94fe45206282093c2885a1a9cbead1d9512a55cbe35f8",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2023-12-20.zip"
+    },
+    "ETH-2023-12-30-p": {
+      "action": "exit",
+      "bytes": 17236824,
+      "sha256": "cf51119ec3a725ad28d0eb90adcaa0744f8f523ff41af5a8de2012a365a286c1",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2023-12-30.zip"
+    },
+    "ETH-2023-12-30-s": {
+      "action": "exit",
+      "bytes": 7500620,
+      "sha256": "67e62d38f58034542590dc21b37ddc539b4da932233e7f7d130341bf4aab2893",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2023-12-30.zip"
+    },
+    "ETH-2023-12-31-p": {
+      "action": "date",
+      "bytes": 16739379,
+      "sha256": "156f0701c8f3c5f13ff5fad8bd86f0def6fc7e24838b2e19af98988e615789ac",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2023-12-31.zip"
+    },
+    "ETH-2023-12-31-s": {
+      "action": "date",
+      "bytes": 7459354,
+      "sha256": "4a615aa62baff4a4be93b13b824ccae210a02ef63a16abd3a06553bf70bbb3c4",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2023-12-31.zip"
+    },
+    "ETH-2024-01-10-p": {
+      "action": "exit",
+      "bytes": 76520666,
+      "sha256": "bf890bc44c440f243174f1b40f1a0184365eab5e04e11f8642a9652ba35c0611",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2024-01-10.zip"
+    },
+    "ETH-2024-01-10-s": {
+      "action": "exit",
+      "bytes": 27205741,
+      "sha256": "a944d3cb37bd8f121602976b4683bde534cfadb6da33582f75cbf679ea504100",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2024-01-10.zip"
+    },
+    "ETH-2024-02-15-p": {
+      "action": "date",
+      "bytes": 37550276,
+      "sha256": "77f6dfd962ed6e5eeb44c56297b0fa120dbc356ad5a5fdaf6e2f5bf7dc887074",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2024-02-15.zip"
+    },
+    "ETH-2024-02-15-s": {
+      "action": "date",
+      "bytes": 16849770,
+      "sha256": "cc755a34548d054af405508866a173deba748c4b4b8232c8e6497dca22995780",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2024-02-15.zip"
+    },
+    "ETH-2024-02-25-p": {
+      "action": "exit",
+      "bytes": 33681302,
+      "sha256": "78d2998ee6d568ffdac96dece12345d3b4c328c06daac8563bd440749158cb20",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2024-02-25.zip"
+    },
+    "ETH-2024-02-25-s": {
+      "action": "exit",
+      "bytes": 13729718,
+      "sha256": "c27a7f06daebb1bd054df0c63a638b8e61ee62666d57c7cb790552e86f87e363",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2024-02-25.zip"
+    },
+    "ETH-2024-02-26-p": {
+      "action": "date",
+      "bytes": 43431014,
+      "sha256": "a4e97eb2befe838ab681bb0e6724a10ce186581e2311113026e8cb90c47e8e37",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2024-02-26.zip"
+    },
+    "ETH-2024-02-26-s": {
+      "action": "date",
+      "bytes": 17392342,
+      "sha256": "8ae1af821ae17888780ba4e41c68d4fa98f80d1a69cd452be547ba3024539aa6",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2024-02-26.zip"
+    },
+    "ETH-2024-03-07-p": {
+      "action": "exit",
+      "bytes": 43911173,
+      "sha256": "e5c60de3bbe94a1ff1af170228d34c9c0d8f5b0465c81bcf9257b3339f289921",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2024-03-07.zip"
+    },
+    "ETH-2024-03-07-s": {
+      "action": "exit",
+      "bytes": 20829330,
+      "sha256": "0a1cd4bb2166e5dca0ae4a5bb9693fde39d5bf4da1237421f0678fdcf84179d7",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2024-03-07.zip"
+    },
+    "ETH-2024-03-08-p": {
+      "action": "date",
+      "bytes": 50682814,
+      "sha256": "c6e6822f2ec3298575699fe1226c667c81a178e93640012210087a92c25affc4",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2024-03-08.zip"
+    },
+    "ETH-2024-03-08-s": {
+      "action": "date",
+      "bytes": 21747827,
+      "sha256": "2c489a46abb6bee2e2150c6d64a17a72e3b0560304ec228ea0d5a6d914a0aa32",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2024-03-08.zip"
+    },
+    "ETH-2024-03-18-p": {
+      "action": "exit",
+      "bytes": 47419487,
+      "sha256": "8ec452cfd2fa7d4a0cc9bc7b26de78f10da814a5b3227cb12399b8a9b56674ed",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2024-03-18.zip"
+    },
+    "ETH-2024-03-18-s": {
+      "action": "exit",
+      "bytes": 23756899,
+      "sha256": "0852c94998a3b7ed8605911f466daff0a4fc3843651c818991ac2ba61be07e62",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2024-03-18.zip"
+    },
+    "ETH-2024-03-19-p": {
+      "action": "date",
+      "bytes": 81756480,
+      "sha256": "bf2327b6a685a6d665bedc1d7bb37164a1f55057c48443844a5a7e19fad39db4",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2024-03-19.zip"
+    },
+    "ETH-2024-03-19-s": {
+      "action": "date",
+      "bytes": 33974090,
+      "sha256": "0ca1d5031c46b224cfe0cda2c4b7691d28570e1a56a281210eb7a6384cd756a2",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2024-03-19.zip"
+    },
+    "ETH-2024-03-29-p": {
+      "action": "exit",
+      "bytes": 27072966,
+      "sha256": "b17765a7d6358764eecf2960c261edae4510b2848f04e45e313441b62d957dae",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2024-03-29.zip"
+    },
+    "ETH-2024-03-29-s": {
+      "action": "exit",
+      "bytes": 12298124,
+      "sha256": "5bef148738cb39da73c605309f7d50b564e47637501757298aa960ee37338875",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2024-03-29.zip"
+    },
+    "ETH-2024-03-30-p": {
+      "action": "date",
+      "bytes": 20056617,
+      "sha256": "051eb5dddb51d000ba406dc0a4ca3710fd3be1862c8711833038de34cf53aef0",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2024-03-30.zip"
+    },
+    "ETH-2024-03-30-s": {
+      "action": "date",
+      "bytes": 9426615,
+      "sha256": "61afbb1e798fccf0b3e92793ae567baf6ef65adec5d4bc38a806681acbdd4523",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2024-03-30.zip"
+    },
+    "ETH-2024-04-09-p": {
+      "action": "exit",
+      "bytes": 48868715,
+      "sha256": "8e88297a00a7bdf17cd8ca9cf66cdd0558a05faa1b4be14bbfdf612530ca1d51",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2024-04-09.zip"
+    },
+    "ETH-2024-04-09-s": {
+      "action": "exit",
+      "bytes": 14254206,
+      "sha256": "b123a4f88bfe258fe37e10daae9504c90cddbe56b45285ca0054fa3099b41d01",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2024-04-09.zip"
+    },
+    "ETH-2024-04-10-p": {
+      "action": "date",
+      "bytes": 46019808,
+      "sha256": "af6fb2c3bb7cf4266c82a439e5da61861ad6a16f1d103acd5c64e37b6495bd67",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2024-04-10.zip"
+    },
+    "ETH-2024-04-10-s": {
+      "action": "date",
+      "bytes": 12651088,
+      "sha256": "1ac8c47c2d32af0edfe1956a600af0a5ff2c3e5e242682ed87ce1d9334e267a1",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2024-04-10.zip"
+    },
+    "ETH-2024-04-20-p": {
+      "action": "exit",
+      "bytes": 25722357,
+      "sha256": "aafe259c362d62177058c8c7779b21e868b98e79ef3e3fd6c016f9758b80b683",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2024-04-20.zip"
+    },
+    "ETH-2024-04-20-s": {
+      "action": "exit",
+      "bytes": 10003991,
+      "sha256": "bcee9bdc7ecd1e6c190d32fea7b858208a02649eadc5f3966c5af50f63e7d1dd",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2024-04-20.zip"
+    },
+    "ETH-2024-05-21-p": {
+      "action": "date",
+      "bytes": 73230409,
+      "sha256": "1be306746e00f71f1409318e52b698ce17364836af82e7fca4e2edb8ab905b51",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2024-05-21.zip"
+    },
+    "ETH-2024-05-21-s": {
+      "action": "date",
+      "bytes": 27978498,
+      "sha256": "af16f90b0321b624784e578f90cf552e66f656aa4aa0daea2c2f816e28ac1cba",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2024-05-21.zip"
+    },
+    "ETH-2024-05-31-p": {
+      "action": "exit",
+      "bytes": 34138873,
+      "sha256": "c0faae618617937d5c225b72015897c4b586ccc542130698523e8fb0fb48f924",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2024-05-31.zip"
+    },
+    "ETH-2024-05-31-s": {
+      "action": "exit",
+      "bytes": 9229864,
+      "sha256": "c23d4793765db90d91547b53d7f9e508446c15e331ba90c459e9715e50822f3f",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2024-05-31.zip"
+    },
+    "ETH-2024-06-01-p": {
+      "action": "date",
+      "bytes": 16192651,
+      "sha256": "70adb5ce65159f5caf0e9d9cc4eb58fbd613364161882fc77ec7a35b71bdd682",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2024-06-01.zip"
+    },
+    "ETH-2024-06-01-s": {
+      "action": "date",
+      "bytes": 5141756,
+      "sha256": "5a2ed9300ef03957f2be1ee05945e2f76fd9b850f7c91c08a6ab270357432edd",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2024-06-01.zip"
+    },
+    "ETH-2024-06-11-p": {
+      "action": "exit",
+      "bytes": 41684316,
+      "sha256": "c22d2280d3fd66f26fdfb845e2338a5237e3b4405ed8acc16d0cee3e73a4ac54",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2024-06-11.zip"
+    },
+    "ETH-2024-06-11-s": {
+      "action": "exit",
+      "bytes": 13494501,
+      "sha256": "991bac3b765813c33750e2881a9220940fccba41fb0ebf2a67dc370ab6369046",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2024-06-11.zip"
+    },
+    "ETH-2024-11-10-p": {
+      "action": "date",
+      "bytes": 76477892,
+      "sha256": "ffc5ac641d1348763b8faa6cde9843d1a0ad0eed50d8d061f40a6766696b4201",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2024-11-10.zip"
+    },
+    "ETH-2024-11-10-s": {
+      "action": "date",
+      "bytes": 48425398,
+      "sha256": "6abece3f5da570ef4f1deb4bff1475cd25ef9c541c1ff1b03a6a64e2c0c0acea",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2024-11-10.zip"
+    },
+    "ETH-2024-11-20-p": {
+      "action": "exit",
+      "bytes": 49277435,
+      "sha256": "dd50b6731308e51eadd85b013be4f0532f0763e3120d5f289eb5af3f84de5d61",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2024-11-20.zip"
+    },
+    "ETH-2024-11-20-s": {
+      "action": "exit",
+      "bytes": 46274624,
+      "sha256": "514940632ded6f45ad2cda79d3259f9819969c302f24a8a990f48b3722fba0c5",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2024-11-20.zip"
+    },
+    "ETH-2024-11-21-p": {
+      "action": "date",
+      "bytes": 82944621,
+      "sha256": "2fe0fd9c30b5b16ba9e63c1e4a2951816dfa14d79ba7e58657275a02e006d551",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2024-11-21.zip"
+    },
+    "ETH-2024-11-21-s": {
+      "action": "date",
+      "bytes": 62538953,
+      "sha256": "e3ffd3282a96bb0b103c2db78597ccc8d6747210d66e07ba2c19ea688072650f",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2024-11-21.zip"
+    },
+    "ETH-2024-12-01-p": {
+      "action": "exit",
+      "bytes": 36893951,
+      "sha256": "8da787c1890daeb101d596e9c5ecbd9744120bcaff46adf852dbeae1e9239fca",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2024-12-01.zip"
+    },
+    "ETH-2024-12-01-s": {
+      "action": "exit",
+      "bytes": 27793533,
+      "sha256": "0100a0acec1b3d838f9b953c886f9abaa027a28ddbcd33392111039a400c9433",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2024-12-01.zip"
+    },
+    "ETH-2024-12-02-p": {
+      "action": "date",
+      "bytes": 65036815,
+      "sha256": "c49c2ca9a864cf857d9562412940fe01ec6fa7a8c1216ed67e2e5650fb034c4a",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2024-12-02.zip"
+    },
+    "ETH-2024-12-02-s": {
+      "action": "date",
+      "bytes": 50332315,
+      "sha256": "29ceb2632f9fe11e2ca516446bcfc39f9f18a4bb570f717d600b273e2e802a03",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2024-12-02.zip"
+    },
+    "ETH-2024-12-12-p": {
+      "action": "exit",
+      "bytes": 55831662,
+      "sha256": "60221134371c4c6e2d7409169457e3fcdace43e71344ee50d8e1f4f964996f11",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2024-12-12.zip"
+    },
+    "ETH-2024-12-12-s": {
+      "action": "exit",
+      "bytes": 49771907,
+      "sha256": "3e8e42ad0962f1c136510c2e06768367e5c56edeae5963ba9117ee113a06a029",
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2024-12-12.zip"
+    },
+    "XRP-2023-07-14-p": {
+      "action": "date",
+      "bytes": 83737559,
+      "sha256": "daded131fb123c2f0821d91925126c0e4f6eeb0898f210d2badd5c37dc91e9ca",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2023-07-14.zip"
+    },
+    "XRP-2023-07-14-s": {
+      "action": "date",
+      "bytes": 18294599,
+      "sha256": "9e0651fc2ede578a0aaedcdf64d4bc85ecdfda7d260dd2216cb1b3b22a97999c",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2023-07-14.zip"
+    },
+    "XRP-2023-07-24-p": {
+      "action": "exit",
+      "bytes": 18254708,
+      "sha256": "42fb04ecc0343ae7ad45966869c3c92ddcf4da998ef1e45ca329881462f39986",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2023-07-24.zip"
+    },
+    "XRP-2023-07-24-s": {
+      "action": "exit",
+      "bytes": 4733448,
+      "sha256": "0cf58855e95ec71d4a103b27fa33e4deb773209b7b3bc4b8f91beba204e2be1f",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2023-07-24.zip"
+    },
+    "XRP-2023-11-02-p": {
+      "action": "date",
+      "bytes": 12837673,
+      "sha256": "c6bba3643b2358c447604c1f8ac4c5ee7a04cbe141af2e5cf3b26421b12ba9b4",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2023-11-02.zip"
+    },
+    "XRP-2023-11-02-s": {
+      "action": "date",
+      "bytes": 3754461,
+      "sha256": "da06fb6f8bd6c10529ecf9338bcab5987507cf8ee1293f964b53f69ec934cd8e",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2023-11-02.zip"
+    },
+    "XRP-2023-11-12-p": {
+      "action": "exit",
+      "bytes": 8782515,
+      "sha256": "d7ed75e2b9fe809cfa0ffd9f669530da6314295d1f7b2661e7b3c28e110d53ba",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2023-11-12.zip"
+    },
+    "XRP-2023-11-12-s": {
+      "action": "exit",
+      "bytes": 2365421,
+      "sha256": "23b0f3b281b02323fe6aabc566161d72f0af877fe667c4ce27ff2faa8ab232ac",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2023-11-12.zip"
+    },
+    "XRP-2023-11-13-p": {
+      "action": "date",
+      "bytes": 38059506,
+      "sha256": "53d8bdc49c338d32e17fb3832d6adc15b5d448bb835756a089943dafc4bf1256",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2023-11-13.zip"
+    },
+    "XRP-2023-11-13-s": {
+      "action": "date",
+      "bytes": 10114976,
+      "sha256": "f46b3b7fb6433f5ec371de2aceb018bd46585d675c8f637fa9faf4736ed79419",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2023-11-13.zip"
+    },
+    "XRP-2023-11-23-p": {
+      "action": "exit",
+      "bytes": 7948784,
+      "sha256": "78c3029b76b6de208a59b20f0c5c36bb6163e6c05440a122102da85a83267fea",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2023-11-23.zip"
+    },
+    "XRP-2023-11-23-s": {
+      "action": "exit",
+      "bytes": 2584827,
+      "sha256": "85b158eba0150b8a2414a1c8541de6d0236e3580a4f98977d1c9eb06361be936",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2023-11-23.zip"
+    },
+    "XRP-2023-12-01-p": {
+      "action": "date",
+      "bytes": 5206705,
+      "sha256": "422c664284653044917bee15c8f441848d30ace964f1b0244edba4f674339041",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2023-12-01.zip"
+    },
+    "XRP-2023-12-01-s": {
+      "action": "date",
+      "bytes": 1831436,
+      "sha256": "29ebee869c749b2dc0995292f61e877c5644aa6c4d7e125e088ed19a34e27f1d",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2023-12-01.zip"
+    },
+    "XRP-2023-12-11-p": {
+      "action": "exit",
+      "bytes": 15038946,
+      "sha256": "294d815a2d8bb98bb6898675c93ccb449d4b0f570e39496172e4026b0c29f6c9",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2023-12-11.zip"
+    },
+    "XRP-2023-12-11-s": {
+      "action": "exit",
+      "bytes": 5300385,
+      "sha256": "600c8cc327d94ab24d13579503089fb14a140c3da23d231154c11cfbe432593b",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2023-12-11.zip"
+    },
+    "XRP-2023-12-15-p": {
+      "action": "date",
+      "bytes": 7194036,
+      "sha256": "253becfae7f4fbaef2b6eec6ce4bef9a8ffc3fa9f6b839761ab38cc9a3fd4ea7",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2023-12-15.zip"
+    },
+    "XRP-2023-12-15-s": {
+      "action": "date",
+      "bytes": 2660927,
+      "sha256": "f0841aa32fc6f1f52e123e638d2bed8c9a34e0d90df97e7409ee90faaccde9d6",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2023-12-15.zip"
+    },
+    "XRP-2023-12-25-p": {
+      "action": "exit",
+      "bytes": 10552642,
+      "sha256": "64aa42a01b18773b66010e10bb406f605c6cd1656e2874aa0e662e780efebae4",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2023-12-25.zip"
+    },
+    "XRP-2023-12-25-s": {
+      "action": "exit",
+      "bytes": 3935502,
+      "sha256": "9c6d2a71e09d4cc0364c2df6310d3067ed7b463c6443f774bee9bf1f30c38db4",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2023-12-25.zip"
+    },
+    "XRP-2023-12-26-p": {
+      "action": "date",
+      "bytes": 11355153,
+      "sha256": "9c16026e15901fa04cd9f6bf222e7388421330400f14043dc5a97ebe77b8c701",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2023-12-26.zip"
+    },
+    "XRP-2023-12-26-s": {
+      "action": "date",
+      "bytes": 3649279,
+      "sha256": "6357ad97f303c44184f750c1b5b18f82d65fc6e88ad7d1e687aba51b821a95b2",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2023-12-26.zip"
+    },
+    "XRP-2024-01-05-p": {
+      "action": "exit",
+      "bytes": 9042875,
+      "sha256": "5cb039beabf2449a112f5657e5bb72b2bc14129064c0e6481fdbf20f8ce7d378",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2024-01-05.zip"
+    },
+    "XRP-2024-01-05-s": {
+      "action": "exit",
+      "bytes": 3057362,
+      "sha256": "a306a4e8254b4259f2a3ef2de619072a15b58c0325da8ff59a85f901c89b73dc",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2024-01-05.zip"
+    },
+    "XRP-2024-02-15-p": {
+      "action": "date",
+      "bytes": 12511455,
+      "sha256": "4b64d88533e02f8bf17376a5f9405e38b60b1c126e83313f84d9294c8f05b2f6",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2024-02-15.zip"
+    },
+    "XRP-2024-02-15-s": {
+      "action": "date",
+      "bytes": 4189040,
+      "sha256": "d254336c6e58b831289062dcdd99656dfc7e7410af2e62391fd15a0e7f6754b6",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2024-02-15.zip"
+    },
+    "XRP-2024-02-25-p": {
+      "action": "exit",
+      "bytes": 4003113,
+      "sha256": "7074ae6d41fb8131fc7194a1a2f83759235afcca3fbcac20b59f792eb38dc4d6",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2024-02-25.zip"
+    },
+    "XRP-2024-02-25-s": {
+      "action": "exit",
+      "bytes": 1402199,
+      "sha256": "bb1e287119af86f591f5fae6905a9b87722a294da2134740ec29f305caed4f07",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2024-02-25.zip"
+    },
+    "XRP-2024-02-26-p": {
+      "action": "date",
+      "bytes": 7828796,
+      "sha256": "4d0db9a3e237cfb9b85568d020e36a805d1ec32b76bb18670d7f419360cf03d8",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2024-02-26.zip"
+    },
+    "XRP-2024-02-26-s": {
+      "action": "date",
+      "bytes": 2713529,
+      "sha256": "c4d8220d0d80492ede5986544d0150906aeb300700d304328f539e23862b4cde",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2024-02-26.zip"
+    },
+    "XRP-2024-03-07-p": {
+      "action": "exit",
+      "bytes": 17867761,
+      "sha256": "3b514ff2ead5c3657657196bc936a9df987617d200b4e11205e982a40dcec198",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2024-03-07.zip"
+    },
+    "XRP-2024-03-07-s": {
+      "action": "exit",
+      "bytes": 5839917,
+      "sha256": "67965fbf27c34cf97cb2f4de0f47a0fc5b827edfc53faf953d5a06507153b886",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2024-03-07.zip"
+    },
+    "XRP-2024-03-08-p": {
+      "action": "date",
+      "bytes": 14318749,
+      "sha256": "612f9830fee5ab9a3fce421f56128fe6eeb41b994554d16f1b62a285baeb2902",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2024-03-08.zip"
+    },
+    "XRP-2024-03-08-s": {
+      "action": "date",
+      "bytes": 5212021,
+      "sha256": "4973fd9788b9cc250850692212d8b86fd8a960de17d5b001f672f614cc51c83b",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2024-03-08.zip"
+    },
+    "XRP-2024-03-18-p": {
+      "action": "exit",
+      "bytes": 21559482,
+      "sha256": "08abb4caec47ef8681cfdb893c3956a0f722051e6a15905e79994de70031caaf",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2024-03-18.zip"
+    },
+    "XRP-2024-03-18-s": {
+      "action": "exit",
+      "bytes": 6609864,
+      "sha256": "2e62b398ffbc78d9693a9f72fc0713924658c90b50566578d2eecb59c9fa3b9c",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2024-03-18.zip"
+    },
+    "XRP-2024-03-19-p": {
+      "action": "date",
+      "bytes": 31142792,
+      "sha256": "0c05a5b8ab75b70525a6482f5d8c6dd97d6e28efbf4b35e04d4d37a5c7345563",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2024-03-19.zip"
+    },
+    "XRP-2024-03-19-s": {
+      "action": "date",
+      "bytes": 8911670,
+      "sha256": "4b84000712ac2fc8fab92e15adc83e56aae2cc18f2e0dcca06dc7dfce9bf0d5d",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2024-03-19.zip"
+    },
+    "XRP-2024-03-29-p": {
+      "action": "exit",
+      "bytes": 14216234,
+      "sha256": "abec2398e2fe71f1cecee8e17e545077afee5b2c1a871fc26f580f31e3216bb2",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2024-03-29.zip"
+    },
+    "XRP-2024-03-29-s": {
+      "action": "exit",
+      "bytes": 3800512,
+      "sha256": "9c8483147b6d029ad9daa44cb491d9316ba90e8f327d37c55af0b8af67f887fb",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2024-03-29.zip"
+    },
+    "XRP-2024-03-30-p": {
+      "action": "date",
+      "bytes": 7697950,
+      "sha256": "8c88b5c88c315993ad6f96a8dfb71116b50d941a033c3bd09ffa6ab943f5c3d0",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2024-03-30.zip"
+    },
+    "XRP-2024-03-30-s": {
+      "action": "date",
+      "bytes": 2174696,
+      "sha256": "401870e396a4eadd42bbde134ac7f7c65bf886625b4edfa192ccec75ac1a0053",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2024-03-30.zip"
+    },
+    "XRP-2024-04-09-p": {
+      "action": "exit",
+      "bytes": 16165761,
+      "sha256": "5fa9502c677c0502dbbeab7c7698be6f2adc34cd08d5f71dac9ca4b96d804a70",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2024-04-09.zip"
+    },
+    "XRP-2024-04-09-s": {
+      "action": "exit",
+      "bytes": 4692582,
+      "sha256": "3ccb8c0f5b2dfeca767baad7ec5122a59f97e416f68c1be00bcdd6f6c24fefed",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2024-04-09.zip"
+    },
+    "XRP-2024-04-10-p": {
+      "action": "date",
+      "bytes": 12410940,
+      "sha256": "84e06c9018995be377aee69186cb437e8de84ed8fc09a56a9b10f1cbf81a2d47",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2024-04-10.zip"
+    },
+    "XRP-2024-04-10-s": {
+      "action": "date",
+      "bytes": 3455851,
+      "sha256": "f9916c41c04bb95b4de068317da599764dc392ad84f52b630c1478d964e4083b",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2024-04-10.zip"
+    },
+    "XRP-2024-04-20-p": {
+      "action": "exit",
+      "bytes": 8740603,
+      "sha256": "c6246844bc4b6f103de6749ff173ebe7c6d870994c56eb974c4acd988f076ed3",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2024-04-20.zip"
+    },
+    "XRP-2024-04-20-s": {
+      "action": "exit",
+      "bytes": 2395050,
+      "sha256": "988c0717cd5eb15779a021960e87a4d1a8b967727d32dc433217801873004038",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2024-04-20.zip"
+    },
+    "XRP-2024-05-28-p": {
+      "action": "date",
+      "bytes": 6489827,
+      "sha256": "9ba8203f5a9f4bbdd02a29ad216dbbbf76efb32aca312e16147921e6d7899c81",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2024-05-28.zip"
+    },
+    "XRP-2024-05-28-s": {
+      "action": "date",
+      "bytes": 1763208,
+      "sha256": "835382e1020d0dc185fa44dc470a14e5be1c2d21ce5ef66aade9c63de8ab5e96",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2024-05-28.zip"
+    },
+    "XRP-2024-06-07-p": {
+      "action": "exit",
+      "bytes": 11369683,
+      "sha256": "61b1a3fa609caa80d74315e7a62f3a4afdaf9f9871809aec9a2e69c6b56d0d9e",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2024-06-07.zip"
+    },
+    "XRP-2024-06-07-s": {
+      "action": "exit",
+      "bytes": 3585259,
+      "sha256": "96e144d4c75f2626032ee592ca8a934b165cf164f5b00691d608ea93579d21c4",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2024-06-07.zip"
+    },
+    "XRP-2024-11-10-p": {
+      "action": "date",
+      "bytes": 22007397,
+      "sha256": "f92a59fca1bbbedb1fc229539d93a7b9f4883bf8e742e9a77aa516e8214cbd8a",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2024-11-10.zip"
+    },
+    "XRP-2024-11-10-s": {
+      "action": "date",
+      "bytes": 11152434,
+      "sha256": "7c0c7deecce9d52d9c4d9a787612e923d349dafdd2858cfa17e3ad4f417a4f82",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2024-11-10.zip"
+    },
+    "XRP-2024-11-20-p": {
+      "action": "exit",
+      "bytes": 38477102,
+      "sha256": "5a19afda3f99262e362d36dc60b799d3ada71f0d7d80c84033659320aec4d58a",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2024-11-20.zip"
+    },
+    "XRP-2024-11-20-s": {
+      "action": "exit",
+      "bytes": 15034223,
+      "sha256": "5c9fd721e47f074433c2ebdce3d8f058a70cdd6dffdb0b59555376fb75fc97a7",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2024-11-20.zip"
+    },
+    "XRP-2024-11-22-p": {
+      "action": "date",
+      "bytes": 97213654,
+      "sha256": "8227087a5e4dd34ea6fbfceca49cb2d6c3b181a0712612841d84de41055b139f",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2024-11-22.zip"
+    },
+    "XRP-2024-11-22-s": {
+      "action": "date",
+      "bytes": 42069713,
+      "sha256": "e3194b6bb1add3f631f2ee8c3d0772fe47279fde3ffdb6d606d565788075ec38",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2024-11-22.zip"
+    },
+    "XRP-2024-12-02-p": {
+      "action": "exit",
+      "bytes": 208525614,
+      "sha256": "e9c33e775bc2f78735f24e5fc186311a7e35cc71e47ddb164ffe9446a923f125",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2024-12-02.zip"
+    },
+    "XRP-2024-12-02-s": {
+      "action": "exit",
+      "bytes": 82134227,
+      "sha256": "ddf47a0295198749de33d940aa046ddd075083d7fc394914c1c4be7bc32c75f6",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2024-12-02.zip"
+    },
+    "XRP-2024-12-03-p": {
+      "action": "date",
+      "bytes": 183464162,
+      "sha256": "bf13a1866d410bd95d9916ccafeb154b3d8ff095fdf737bc35c7b0922a4e50cc",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2024-12-03.zip"
+    },
+    "XRP-2024-12-03-s": {
+      "action": "date",
+      "bytes": 68152620,
+      "sha256": "41dce9dbdc9328ab27e8cb832b86723ede37c1df41392dff09d524cf9ce38a77",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2024-12-03.zip"
+    },
+    "XRP-2024-12-13-p": {
+      "action": "exit",
+      "bytes": 43332204,
+      "sha256": "34f4fb07253bf01f5a43a94a2e73a09fafc061ea575a4e8e002cae409cc1c6aa",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2024-12-13.zip"
+    },
+    "XRP-2024-12-13-s": {
+      "action": "exit",
+      "bytes": 18177455,
+      "sha256": "2642acc37df77d42164156695fcd65d4dd193d777751ec99d0281333178e744b",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2024-12-13.zip"
+    },
+    "XRP-2025-07-18-p": {
+      "action": "date",
+      "bytes": 73902753,
+      "sha256": "06b13cb86e62f70d88548be4abca4fa3798531adbd6b9165cb1bf8fe27365339",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2025-07-18.zip"
+    },
+    "XRP-2025-07-18-s": {
+      "action": "date",
+      "bytes": 47218458,
+      "sha256": "86ef4f390b5018cf405f730f0a3893c1245d663e46f2ae1f9ab9a0e09fd01432",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2025-07-18.zip"
+    },
+    "XRP-2025-07-28-p": {
+      "action": "exit",
+      "bytes": 34109193,
+      "sha256": "3fbb843972d1dbb2390fc4ddce68ef105acb52df15bd231bf5158db892102216",
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/XRPUSDT/XRPUSDT-trades-2025-07-28.zip"
+    },
+    "XRP-2025-07-28-s": {
+      "action": "exit",
+      "bytes": 21157502,
+      "sha256": "3026d3ff7732eca2a6628f5fe3b06859262d48c0c79d9f4959d57aedeff79f60",
+      "url": "https://data.binance.vision/data/spot/daily/trades/XRPUSDT/XRPUSDT-trades-2025-07-28.zip"
+    }
+  }
+}
