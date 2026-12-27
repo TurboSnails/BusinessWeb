@@ -175,5 +175,6 @@
   "332": {"title": "定增终止、获批与阴缩阳放", "dir": "short-term-seo-stop-2026-12-28", "chart": "viewer.html"},
   "333": {"title": "币本位永续对冲与资金费", "dir": "short-term-inverse-carry-2026-12-28", "chart": "viewer.html"},
   "334": {"title": "不减持承诺、自愿锁定与阴缩阳放", "dir": "short-term-lockup-promise-2026-12-28", "chart": "viewer.html"},
-  "335": {"title": "币本位对冲的分钟净值与回撤", "dir": "short-term-inverse-nav-2026-12-28", "chart": "viewer.html"}
+  "335": {"title": "币本位对冲的分钟净值与回撤", "dir": "short-term-inverse-nav-2026-12-28", "chart": "viewer.html"},
+  "336": {"title": "送转预披露、派现与阴缩阳放", "dir": "short-term-stock-distribution-2026-12-28", "chart": "viewer.html"}
 }

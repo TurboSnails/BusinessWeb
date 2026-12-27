@@ -6,7 +6,8 @@ from pathlib import Path
 import pandas as pd
 
 P = Path(__file__).resolve().parent
-e = pd.read_csv(P / "events.csv.gz").dropna(subset=["style", "tape", "industry"])
+raw = pd.read_csv(P / "events.csv.gz")
+e = raw.dropna(subset=["style", "tape", "industry"])
 r = json.loads((P / "results.json").read_text())["tests"]
 orders = pd.read_csv(P / "orders.csv.gz")
 bridge = json.loads((P / "bridge.json").read_text())
@@ -33,6 +34,16 @@ for k, b in r.items():
             for date, row in zip(d.index, d.values.tolist(), strict=True)
         ],
     }
+    out[k]["matchedMean"] = float(e.loc[e[k], "net"].mean())
+    fills = orders[orders.rule == k].merge(
+        raw[["code", "buy", "day"]], on=["code", "buy"], validate="one_to_one"
+    )
+    out[k]["years"] = [
+        [str(year), len(g), g.net.mean() if len(g) else None, len(z), z.pnl.sum()]
+        for year in sorted(set(raw.loc[raw[k], "day"].str[:4]))
+        for g in [d[d.index.str.startswith(year)]]
+        for z in [fills[fills.day.str.startswith(year)]]
+    ]
     best = orders.loc[orders.rule == k, "pnl"].max()
     if pd.notna(best):
         out[k]["best"] = best
