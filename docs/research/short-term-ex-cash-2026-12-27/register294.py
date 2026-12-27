@@ -2,7 +2,9 @@
 
 import json
 
-from cash294 import H, HERE, RULES, digest
+from cash294 import HERE, RULES, H, digest
+
+# isort: split
 from scan import ROOT, guard
 
 

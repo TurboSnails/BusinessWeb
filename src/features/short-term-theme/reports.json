@@ -133,5 +133,6 @@
   "290": {"title": "春节中盘的前期超跌与市场风险", "dir": "short-term-cny-rebound-2026-12-27", "chart": "viewer.html"},
   "291": {"title": "VIX 与 VVIX 反向变化后的股债 ETF", "dir": "short-term-vvix-2026-12-27", "chart": "viewer.html"},
   "292": {"title": "可转债回售窗口和保护到期后的五日交易", "dir": "short-term-cb-put-2026-12-27", "chart": "viewer.html"},
-  "293": {"title": "转债日成交达到原发行量后，次日暂卖", "dir": "short-term-cb-turnover-2026-12-27", "chart": "viewer.html"}
+  "293": {"title": "转债日成交达到原发行量后，次日暂卖", "dir": "short-term-cb-turnover-2026-12-27", "chart": "viewer.html"},
+  "294": {"title": "现金分红除息后的填息与五日交易", "dir": "short-term-ex-cash-2026-12-27", "chart": "viewer.html"}
 }
