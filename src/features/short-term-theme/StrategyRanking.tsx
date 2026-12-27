@@ -10,6 +10,7 @@ function Entry({ group, rank, scale }: { group: StrategyGroup; rank?: number; sc
   const { title, metric, level, market, finding, sources } = group
   const label = 'days' in metric ? `${metric.days} 日平均净收益` : metric.label
   const value = 'net' in metric ? `${metric.net > 0 ? '+' : '−'}${Math.abs(metric.net)}%` : metric.value
+  const end = scale > 0 && 'net' in metric ? 50 + 50 * metric.net / scale : null
   return (
     <li className="sr-entry">
       <div className="sr-name">
@@ -19,10 +20,12 @@ function Entry({ group, rank, scale }: { group: StrategyGroup; rank?: number; sc
       <div className="sr-number">
         <strong>{value}</strong>
         <span>{label}</span>
-        {scale > 0 && 'net' in metric && (
-          <div className="sr-return" aria-hidden="true">
-            <i className={metric.net < 0 ? 'sr-negative' : 'sr-positive'} style={{ width: `${50 * Math.abs(metric.net) / scale}%` }} />
-          </div>
+        {end !== null && (
+          <svg className="sr-return" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
+            <rect className="sr-track" y="3" width="100" height="6" />
+            <rect className={end < 50 ? 'sr-negative' : 'sr-positive'} x={Math.min(end, 50)} y="3" width={Math.abs(end - 50)} height="6" />
+            <line x1="50" x2="50" y1="0" y2="12" vectorEffect="non-scaling-stroke" />
+          </svg>
         )}
       </div>
       <p>{finding}</p>

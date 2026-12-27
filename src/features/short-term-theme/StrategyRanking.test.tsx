@@ -42,7 +42,7 @@ describe('短线策略回测分类', () => {
     expect(lit()).toBe(3)
     fireEvent.click(screen.getByRole('button', { name: '全部 40' }))
     fireEvent.change(screen.getByLabelText('排序方式'), { target: { value: '10' } })
-    const width = () => screen.getByText('+1.81%').parentElement!.querySelector<HTMLElement>('.sr-positive')!.style.width
+    const width = () => screen.getByText('+1.81%').parentElement!.querySelector('.sr-positive')!.getAttribute('width')!
     const globalWidth = width()
     expect(Number.parseFloat(globalWidth)).toBeCloseTo(50 * 1.81 / 3.03)
     fireEvent.change(screen.getByLabelText('策略分类'), { target: { value: 'A 股选股' } })
