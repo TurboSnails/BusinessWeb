@@ -214,6 +214,12 @@ export const catalog: StrategyGroup[] = [
     sources: [294],
   },
   {
+    title: '一月业绩预增公告后跟买', market: 'A 股选股', level: '亏损或落后',
+    metric: { days: 10, net: -0.102 },
+    finding: '一月有 2,153 笔可比信号。按年等权，下半月比上半月多赚 2.31 个百分点。在有相似股的样本中，减去同日相似股净收益后只差 0.01 个百分点。',
+    sources: [295],
+  },
+  {
     title: '正股封板后追买溢价扩大的转债', market: '可转债', level: '亏损或落后',
     metric: { label: '次日日内净均', value: '−2.798%' },
     finding: '595 对匹配中，正股多高开 1.44 个百分点，转债日内却少赚 1.43 个百分点。六种追买方式都未过线。',
