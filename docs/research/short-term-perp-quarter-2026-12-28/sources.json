@@ -1,0 +1,3566 @@
+[
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_210625/5m/BTCUSDT_210625-5m-2021-04.zip",
+  "sha": "4d8af6a279504436f7af6cbdae284ecc5309e12b48eb7ebc1fc16bcbb774ecca",
+  "coin": "BTC",
+  "expiry": "2021-06-25",
+  "kind": "delivery",
+  "name": "BTCUSDT_210625-5m-2021-04.zip",
+  "month": "2021-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_210625/1h/BTCUSDT_210625-1h-2021-04.zip",
+  "sha": "706e747d70d124d17f6608d8b1a2cd40dcdafdb845b387149ed89b3c1b51abf7",
+  "coin": "BTC",
+  "expiry": "2021-06-25",
+  "kind": "mark",
+  "name": "BTCUSDT_210625-1h-2021-04.zip",
+  "month": "2021-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-04.zip",
+  "sha": "da129801ed2f00ba8221b12671705bef80beba69db396c3151f645a0732c6e5e",
+  "coin": "BTC",
+  "expiry": "2021-06-25",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2021-04.zip",
+  "month": "2021-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_210625/5m/BTCUSDT_210625-5m-2021-05.zip",
+  "sha": "c3932875dfc31ed8835c6e461b8a96e20883bc0d8c7a0f46732a961332d2682b",
+  "coin": "BTC",
+  "expiry": "2021-06-25",
+  "kind": "delivery",
+  "name": "BTCUSDT_210625-5m-2021-05.zip",
+  "month": "2021-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_210625/1h/BTCUSDT_210625-1h-2021-05.zip",
+  "sha": "5b524a5e2ed7da45f9e3a3d2e55b4bcac2377a0d1d85476080082ca44a7f8a11",
+  "coin": "BTC",
+  "expiry": "2021-06-25",
+  "kind": "mark",
+  "name": "BTCUSDT_210625-1h-2021-05.zip",
+  "month": "2021-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-05.zip",
+  "sha": "428263c2f50edb06a169cba58b6d9a39ab739ca23d97bbad00fd1080e04a0a09",
+  "coin": "BTC",
+  "expiry": "2021-06-25",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2021-05.zip",
+  "month": "2021-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_210625/5m/BTCUSDT_210625-5m-2021-06.zip",
+  "sha": "c90f496e155270b70825b63d1bc506d679e459a08732830d076c90fc084e4ced",
+  "coin": "BTC",
+  "expiry": "2021-06-25",
+  "kind": "delivery",
+  "name": "BTCUSDT_210625-5m-2021-06.zip",
+  "month": "2021-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_210625/1h/BTCUSDT_210625-1h-2021-06.zip",
+  "sha": "92de2bcc5290ba00d3ffa187553d0d52ccd94f1c9bd0b1061bd074ed2d0615e5",
+  "coin": "BTC",
+  "expiry": "2021-06-25",
+  "kind": "mark",
+  "name": "BTCUSDT_210625-1h-2021-06.zip",
+  "month": "2021-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-06.zip",
+  "sha": "7efaefaa65732c36e21f346cb7e15a75cea427c99f927fed9556ea637829f231",
+  "coin": "BTC",
+  "expiry": "2021-06-25",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2021-06.zip",
+  "month": "2021-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_210625/5m/ETHUSDT_210625-5m-2021-04.zip",
+  "sha": "5805b91173f66cc73bad68f955ad3d32dc2d6f20eaade01e32896eecfd7b4f64",
+  "coin": "ETH",
+  "expiry": "2021-06-25",
+  "kind": "delivery",
+  "name": "ETHUSDT_210625-5m-2021-04.zip",
+  "month": "2021-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_210625/1h/ETHUSDT_210625-1h-2021-04.zip",
+  "sha": "ff652e958d7c5f16b7fcb32df404c1a53dadf132bf396620e54ca42833788073",
+  "coin": "ETH",
+  "expiry": "2021-06-25",
+  "kind": "mark",
+  "name": "ETHUSDT_210625-1h-2021-04.zip",
+  "month": "2021-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-04.zip",
+  "sha": "312d810fa2e03b6640aeceab01cfc95ad64a3333ccf9c353950c08ae3a125e16",
+  "coin": "ETH",
+  "expiry": "2021-06-25",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2021-04.zip",
+  "month": "2021-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_210625/5m/ETHUSDT_210625-5m-2021-05.zip",
+  "sha": "c341c1f2e3d94ecd762c35dd7890ab97c645fb78de5e087fe977ed9b5463e9f4",
+  "coin": "ETH",
+  "expiry": "2021-06-25",
+  "kind": "delivery",
+  "name": "ETHUSDT_210625-5m-2021-05.zip",
+  "month": "2021-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_210625/1h/ETHUSDT_210625-1h-2021-05.zip",
+  "sha": "b1482c0a5d74656b89a2633480d737fba22e70211f42bebb1d1171438cf23b91",
+  "coin": "ETH",
+  "expiry": "2021-06-25",
+  "kind": "mark",
+  "name": "ETHUSDT_210625-1h-2021-05.zip",
+  "month": "2021-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-05.zip",
+  "sha": "37072bf05f50f78cb73f81918a864718aadae38f74195e0e19348e9eae085cbe",
+  "coin": "ETH",
+  "expiry": "2021-06-25",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2021-05.zip",
+  "month": "2021-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_210625/5m/ETHUSDT_210625-5m-2021-06.zip",
+  "sha": "ff929960189d9d01d49ad91db4ccccb58df9288f28d95ff09b3a754f9a5e61f9",
+  "coin": "ETH",
+  "expiry": "2021-06-25",
+  "kind": "delivery",
+  "name": "ETHUSDT_210625-5m-2021-06.zip",
+  "month": "2021-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_210625/1h/ETHUSDT_210625-1h-2021-06.zip",
+  "sha": "627325b85bd53606a590926c54f4d564abe810985072cb695924446f93353a54",
+  "coin": "ETH",
+  "expiry": "2021-06-25",
+  "kind": "mark",
+  "name": "ETHUSDT_210625-1h-2021-06.zip",
+  "month": "2021-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-06.zip",
+  "sha": "005912a99d12ce0f09310d63b8c98563db2befad017ecf2b2b1776c047cff39f",
+  "coin": "ETH",
+  "expiry": "2021-06-25",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2021-06.zip",
+  "month": "2021-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_210924/5m/BTCUSDT_210924-5m-2021-07.zip",
+  "sha": "f851ab0e506fe47818b043ad008d489f642c1602374ab287414e15ae36d3eda8",
+  "coin": "BTC",
+  "expiry": "2021-09-24",
+  "kind": "delivery",
+  "name": "BTCUSDT_210924-5m-2021-07.zip",
+  "month": "2021-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_210924/1h/BTCUSDT_210924-1h-2021-07.zip",
+  "sha": "d5324d3fb5416a5499c07e5512220410d54f519a2d7f822eeb871fa38d89166f",
+  "coin": "BTC",
+  "expiry": "2021-09-24",
+  "kind": "mark",
+  "name": "BTCUSDT_210924-1h-2021-07.zip",
+  "month": "2021-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-07.zip",
+  "sha": "327d4f4df85f6f04e0ca2b46ccaf1d2481f47a91d34f79e98c978d21abe9c4ac",
+  "coin": "BTC",
+  "expiry": "2021-09-24",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2021-07.zip",
+  "month": "2021-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_210924/5m/BTCUSDT_210924-5m-2021-08.zip",
+  "sha": "fb4180d7d69fbd19cf015f50677e76f1a7273b7c3e3659f6a5a818d5eeca3808",
+  "coin": "BTC",
+  "expiry": "2021-09-24",
+  "kind": "delivery",
+  "name": "BTCUSDT_210924-5m-2021-08.zip",
+  "month": "2021-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_210924/1h/BTCUSDT_210924-1h-2021-08.zip",
+  "sha": "c8793873ede2807e98cd62568be389df464ac18bd1657b428197c039343aed47",
+  "coin": "BTC",
+  "expiry": "2021-09-24",
+  "kind": "mark",
+  "name": "BTCUSDT_210924-1h-2021-08.zip",
+  "month": "2021-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-08.zip",
+  "sha": "fc1a03e5be460ddb7af70cc7dd48a5d5ede5ddbe51ccac5f7959ffd67eb8a68a",
+  "coin": "BTC",
+  "expiry": "2021-09-24",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2021-08.zip",
+  "month": "2021-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_210924/5m/BTCUSDT_210924-5m-2021-09.zip",
+  "sha": "db258100342bd3f394fe7b8f880831e7dcb1cc28ba322f07f641dc3817f26fb7",
+  "coin": "BTC",
+  "expiry": "2021-09-24",
+  "kind": "delivery",
+  "name": "BTCUSDT_210924-5m-2021-09.zip",
+  "month": "2021-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_210924/1h/BTCUSDT_210924-1h-2021-09.zip",
+  "sha": "112941bd591d8101c26f1993840e7b400207533305b7e7dbf90f2bd2a91e3c9b",
+  "coin": "BTC",
+  "expiry": "2021-09-24",
+  "kind": "mark",
+  "name": "BTCUSDT_210924-1h-2021-09.zip",
+  "month": "2021-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-09.zip",
+  "sha": "fa29041cdda0decb7ab16ff3c98709459bbcb999761897ef4417d96dfcd23295",
+  "coin": "BTC",
+  "expiry": "2021-09-24",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2021-09.zip",
+  "month": "2021-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_210924/5m/ETHUSDT_210924-5m-2021-07.zip",
+  "sha": "477ecb79fd38f52e472fc0dcd353912f2b1bffc193fedc4241a3a8c71a405316",
+  "coin": "ETH",
+  "expiry": "2021-09-24",
+  "kind": "delivery",
+  "name": "ETHUSDT_210924-5m-2021-07.zip",
+  "month": "2021-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_210924/1h/ETHUSDT_210924-1h-2021-07.zip",
+  "sha": "44a01067298d13499f6d4ce50fb1b877ba35b664ce24d027bfc966ddfc5b0c91",
+  "coin": "ETH",
+  "expiry": "2021-09-24",
+  "kind": "mark",
+  "name": "ETHUSDT_210924-1h-2021-07.zip",
+  "month": "2021-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-07.zip",
+  "sha": "2d13ae8d38a6c413d4f9d3627eb89e12396087742353ff8fd9190a534f0148d1",
+  "coin": "ETH",
+  "expiry": "2021-09-24",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2021-07.zip",
+  "month": "2021-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_210924/5m/ETHUSDT_210924-5m-2021-08.zip",
+  "sha": "58b1da55b290e9f4c68b03fabf796f197abdd2425c2f4c3e10ffbf5acfb9fe8d",
+  "coin": "ETH",
+  "expiry": "2021-09-24",
+  "kind": "delivery",
+  "name": "ETHUSDT_210924-5m-2021-08.zip",
+  "month": "2021-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_210924/1h/ETHUSDT_210924-1h-2021-08.zip",
+  "sha": "0a08ec3444550c6a73beb6c459c858b9e5c49b516f7f16d856662646879cd8f6",
+  "coin": "ETH",
+  "expiry": "2021-09-24",
+  "kind": "mark",
+  "name": "ETHUSDT_210924-1h-2021-08.zip",
+  "month": "2021-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-08.zip",
+  "sha": "4d5138de39a1c8bc57f99a43f178994de3dbd8446f068d394861d4b2ac356460",
+  "coin": "ETH",
+  "expiry": "2021-09-24",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2021-08.zip",
+  "month": "2021-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_210924/5m/ETHUSDT_210924-5m-2021-09.zip",
+  "sha": "ff347566202197c114d614df64d410fe7a1d9e2ef3b31005830dbdf833fd2f38",
+  "coin": "ETH",
+  "expiry": "2021-09-24",
+  "kind": "delivery",
+  "name": "ETHUSDT_210924-5m-2021-09.zip",
+  "month": "2021-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_210924/1h/ETHUSDT_210924-1h-2021-09.zip",
+  "sha": "012ecb033fbad0093452cba0789f11b10b404b78d5ffd09a506c404c7b8520ee",
+  "coin": "ETH",
+  "expiry": "2021-09-24",
+  "kind": "mark",
+  "name": "ETHUSDT_210924-1h-2021-09.zip",
+  "month": "2021-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-09.zip",
+  "sha": "37b66bd6ea6139333d8beae841b02779bcfa48d04c5c4c960653f7c4616abbeb",
+  "coin": "ETH",
+  "expiry": "2021-09-24",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2021-09.zip",
+  "month": "2021-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_211231/5m/BTCUSDT_211231-5m-2021-10.zip",
+  "sha": "d852f7413ef94268daf6bba575db2e20a1849208f33c6a2d1a3782a8410c62d1",
+  "coin": "BTC",
+  "expiry": "2021-12-31",
+  "kind": "delivery",
+  "name": "BTCUSDT_211231-5m-2021-10.zip",
+  "month": "2021-10"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_211231/1h/BTCUSDT_211231-1h-2021-10.zip",
+  "sha": "7c540375faeecd87217cf280d3310e365e1aaeac860d393d81991241fb7fb1c8",
+  "coin": "BTC",
+  "expiry": "2021-12-31",
+  "kind": "mark",
+  "name": "BTCUSDT_211231-1h-2021-10.zip",
+  "month": "2021-10"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-10.zip",
+  "sha": "f21933019b6d1a328843ec09f6b4f2e646e006965300851d1b94f451e2d3cd18",
+  "coin": "BTC",
+  "expiry": "2021-12-31",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2021-10.zip",
+  "month": "2021-10"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_211231/5m/BTCUSDT_211231-5m-2021-11.zip",
+  "sha": "eb82be6bc9c98dbe314badb6ede06e29c2384a56fdb2379a6314435a6bff8dce",
+  "coin": "BTC",
+  "expiry": "2021-12-31",
+  "kind": "delivery",
+  "name": "BTCUSDT_211231-5m-2021-11.zip",
+  "month": "2021-11"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_211231/1h/BTCUSDT_211231-1h-2021-11.zip",
+  "sha": "e56f0bbeec00e4c210638ed5ed8625f958989f6f45fba0c71a2ec35fac0ae7f4",
+  "coin": "BTC",
+  "expiry": "2021-12-31",
+  "kind": "mark",
+  "name": "BTCUSDT_211231-1h-2021-11.zip",
+  "month": "2021-11"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-11.zip",
+  "sha": "d41d8bafe40585dc42fe0c05232b0cfc32edbc2b670daa8bef6410453991b1dd",
+  "coin": "BTC",
+  "expiry": "2021-12-31",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2021-11.zip",
+  "month": "2021-11"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_211231/5m/BTCUSDT_211231-5m-2021-12.zip",
+  "sha": "3173af95f6fcb8d4bd36eb01205afa0cbe226ec00170e6a6cfd8ff9d1ebb54b3",
+  "coin": "BTC",
+  "expiry": "2021-12-31",
+  "kind": "delivery",
+  "name": "BTCUSDT_211231-5m-2021-12.zip",
+  "month": "2021-12"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_211231/1h/BTCUSDT_211231-1h-2021-12.zip",
+  "sha": "4b6e01f06a58d606572a96580b909be08419dc7578bc351b8cf9b8bedac21811",
+  "coin": "BTC",
+  "expiry": "2021-12-31",
+  "kind": "mark",
+  "name": "BTCUSDT_211231-1h-2021-12.zip",
+  "month": "2021-12"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2021-12.zip",
+  "sha": "fdde03f0cd8b608b82319e08b3e4d1e21810aebbf84a2cc10a913ed811ec105b",
+  "coin": "BTC",
+  "expiry": "2021-12-31",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2021-12.zip",
+  "month": "2021-12"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_211231/5m/ETHUSDT_211231-5m-2021-10.zip",
+  "sha": "a698c40e1f4a1e8d12b85fbbd93949a2ce8ce7de75c1c83d316a90ca2dac273e",
+  "coin": "ETH",
+  "expiry": "2021-12-31",
+  "kind": "delivery",
+  "name": "ETHUSDT_211231-5m-2021-10.zip",
+  "month": "2021-10"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_211231/1h/ETHUSDT_211231-1h-2021-10.zip",
+  "sha": "ed798bb8c8e6acbe3ec195fd110617958cd1eccd7d36b0f7ae1baa4cb161d7b4",
+  "coin": "ETH",
+  "expiry": "2021-12-31",
+  "kind": "mark",
+  "name": "ETHUSDT_211231-1h-2021-10.zip",
+  "month": "2021-10"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-10.zip",
+  "sha": "f49d0dcda7d4569cfcdd9fbec1915d6b57f05249ee2d92f756578a1f68e34d41",
+  "coin": "ETH",
+  "expiry": "2021-12-31",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2021-10.zip",
+  "month": "2021-10"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_211231/5m/ETHUSDT_211231-5m-2021-11.zip",
+  "sha": "ff6b832b25dafb1394fa1f329c704724d0a791840fcd5a851eb5fb9f849fa780",
+  "coin": "ETH",
+  "expiry": "2021-12-31",
+  "kind": "delivery",
+  "name": "ETHUSDT_211231-5m-2021-11.zip",
+  "month": "2021-11"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_211231/1h/ETHUSDT_211231-1h-2021-11.zip",
+  "sha": "b532e4a586732978da9060932da2d674d57c81dc0f9ecd179cabe95b1655fe56",
+  "coin": "ETH",
+  "expiry": "2021-12-31",
+  "kind": "mark",
+  "name": "ETHUSDT_211231-1h-2021-11.zip",
+  "month": "2021-11"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-11.zip",
+  "sha": "92612214268e486f1757bca694955b79702d26391891e43d817ae3e6ad81217a",
+  "coin": "ETH",
+  "expiry": "2021-12-31",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2021-11.zip",
+  "month": "2021-11"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_211231/5m/ETHUSDT_211231-5m-2021-12.zip",
+  "sha": "62fc437470a0572cd5ca95383425e30a2dd8da3f49c41dc0f9bc909bf31a6476",
+  "coin": "ETH",
+  "expiry": "2021-12-31",
+  "kind": "delivery",
+  "name": "ETHUSDT_211231-5m-2021-12.zip",
+  "month": "2021-12"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_211231/1h/ETHUSDT_211231-1h-2021-12.zip",
+  "sha": "435b0c6b022d16a56dea7021668e3c626de4840cb5a792e2becc004b6c9fcc6a",
+  "coin": "ETH",
+  "expiry": "2021-12-31",
+  "kind": "mark",
+  "name": "ETHUSDT_211231-1h-2021-12.zip",
+  "month": "2021-12"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2021-12.zip",
+  "sha": "c3f112a6f469d032544ad70e3dd79134bafa1e575ba93c840307f29bf3781c00",
+  "coin": "ETH",
+  "expiry": "2021-12-31",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2021-12.zip",
+  "month": "2021-12"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_220325/5m/BTCUSDT_220325-5m-2022-01.zip",
+  "sha": "8da6144d43e7475a3c7b1c1d11ae8353e6704df3f3da3909744313032aa98bfe",
+  "coin": "BTC",
+  "expiry": "2022-03-25",
+  "kind": "delivery",
+  "name": "BTCUSDT_220325-5m-2022-01.zip",
+  "month": "2022-01"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_220325/1h/BTCUSDT_220325-1h-2022-01.zip",
+  "sha": "b025af49ef553682817c4cec44772c4348ed11ed5146b36dc2305394d84a522a",
+  "coin": "BTC",
+  "expiry": "2022-03-25",
+  "kind": "mark",
+  "name": "BTCUSDT_220325-1h-2022-01.zip",
+  "month": "2022-01"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-01.zip",
+  "sha": "b2ff8cd047d5ca6177a26cb1c2942e35550f0ebbfcb872921feb49dd570d02ee",
+  "coin": "BTC",
+  "expiry": "2022-03-25",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2022-01.zip",
+  "month": "2022-01"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_220325/5m/BTCUSDT_220325-5m-2022-02.zip",
+  "sha": "b2ddcda192d9e9b68b6d40476e11f5f02216c2484996c7d58618a9c0055ba72f",
+  "coin": "BTC",
+  "expiry": "2022-03-25",
+  "kind": "delivery",
+  "name": "BTCUSDT_220325-5m-2022-02.zip",
+  "month": "2022-02"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_220325/1h/BTCUSDT_220325-1h-2022-02.zip",
+  "sha": "3652731c9f38e47da159077f2aa9eff7d5f4b315db903262e03e29904e979f41",
+  "coin": "BTC",
+  "expiry": "2022-03-25",
+  "kind": "mark",
+  "name": "BTCUSDT_220325-1h-2022-02.zip",
+  "month": "2022-02"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-02.zip",
+  "sha": "ec30e9e7f6591ec291223aaaf3b477f09524ac0bdd6b299da513fb489463bdb7",
+  "coin": "BTC",
+  "expiry": "2022-03-25",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2022-02.zip",
+  "month": "2022-02"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_220325/5m/BTCUSDT_220325-5m-2022-03.zip",
+  "sha": "bef82c07e04a09a0097a068b70fbc8a265388c9c134f74b5e635a7adf4ba78c4",
+  "coin": "BTC",
+  "expiry": "2022-03-25",
+  "kind": "delivery",
+  "name": "BTCUSDT_220325-5m-2022-03.zip",
+  "month": "2022-03"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_220325/1h/BTCUSDT_220325-1h-2022-03.zip",
+  "sha": "f52194d6dd21725732550ff03fdb49147593ccda4ce229896905b2b36e4ad474",
+  "coin": "BTC",
+  "expiry": "2022-03-25",
+  "kind": "mark",
+  "name": "BTCUSDT_220325-1h-2022-03.zip",
+  "month": "2022-03"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-03.zip",
+  "sha": "63a72d0c0fcbeeb4e790cc9ef0e78eecfc44246ceb1f23fd19ed16860e5e6830",
+  "coin": "BTC",
+  "expiry": "2022-03-25",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2022-03.zip",
+  "month": "2022-03"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_220325/5m/ETHUSDT_220325-5m-2022-01.zip",
+  "sha": "de8353d5001d018a5602ec281d97a95d96b0b1efca3d037cafc3af1fc3f712d9",
+  "coin": "ETH",
+  "expiry": "2022-03-25",
+  "kind": "delivery",
+  "name": "ETHUSDT_220325-5m-2022-01.zip",
+  "month": "2022-01"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_220325/1h/ETHUSDT_220325-1h-2022-01.zip",
+  "sha": "d72bc8e81209b3d3bc2c72daf2f71b675db3cd84e7bf79007b26810fc0601a7d",
+  "coin": "ETH",
+  "expiry": "2022-03-25",
+  "kind": "mark",
+  "name": "ETHUSDT_220325-1h-2022-01.zip",
+  "month": "2022-01"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-01.zip",
+  "sha": "52edac4dd740a1473a60784e5386ecc5afe869c32bf3d14241f8592c61f2b87a",
+  "coin": "ETH",
+  "expiry": "2022-03-25",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2022-01.zip",
+  "month": "2022-01"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_220325/5m/ETHUSDT_220325-5m-2022-02.zip",
+  "sha": "c15be69e4f8d39c02a58ba3f867611f3e38e7abac4d3150d39a596f8fcfcda7c",
+  "coin": "ETH",
+  "expiry": "2022-03-25",
+  "kind": "delivery",
+  "name": "ETHUSDT_220325-5m-2022-02.zip",
+  "month": "2022-02"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_220325/1h/ETHUSDT_220325-1h-2022-02.zip",
+  "sha": "717165a33d9e083c24e5582dfb04f9c52f62811700f84a92c28d232d91cada28",
+  "coin": "ETH",
+  "expiry": "2022-03-25",
+  "kind": "mark",
+  "name": "ETHUSDT_220325-1h-2022-02.zip",
+  "month": "2022-02"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-02.zip",
+  "sha": "58ecd62425e420864ae10cdd360235baa62b0d06b27b3b9e3e3812af531c53a2",
+  "coin": "ETH",
+  "expiry": "2022-03-25",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2022-02.zip",
+  "month": "2022-02"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_220325/5m/ETHUSDT_220325-5m-2022-03.zip",
+  "sha": "1b444fd091989d3cf0e9a84314b1647222e558ad61aaf2856fe04d904dc7c28c",
+  "coin": "ETH",
+  "expiry": "2022-03-25",
+  "kind": "delivery",
+  "name": "ETHUSDT_220325-5m-2022-03.zip",
+  "month": "2022-03"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_220325/1h/ETHUSDT_220325-1h-2022-03.zip",
+  "sha": "97d0ca04b079a5313692bf83002538d0c7e8a4822868e60a5725926f3a1970e3",
+  "coin": "ETH",
+  "expiry": "2022-03-25",
+  "kind": "mark",
+  "name": "ETHUSDT_220325-1h-2022-03.zip",
+  "month": "2022-03"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-03.zip",
+  "sha": "dcafa67a48e69dd71503f57bada44466a2c4d189da65f712fd60114cbdb4865d",
+  "coin": "ETH",
+  "expiry": "2022-03-25",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2022-03.zip",
+  "month": "2022-03"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_220624/5m/BTCUSDT_220624-5m-2022-04.zip",
+  "sha": "4cfabba12e0d8e1ac8c94aa5f9d1480d28a791a0566bca69d6b601bced498058",
+  "coin": "BTC",
+  "expiry": "2022-06-24",
+  "kind": "delivery",
+  "name": "BTCUSDT_220624-5m-2022-04.zip",
+  "month": "2022-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_220624/1h/BTCUSDT_220624-1h-2022-04.zip",
+  "sha": "685b852e6b8018c113adad7818685dc91faaccb103a2ca1b1f62bc3fb370aab9",
+  "coin": "BTC",
+  "expiry": "2022-06-24",
+  "kind": "mark",
+  "name": "BTCUSDT_220624-1h-2022-04.zip",
+  "month": "2022-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-04.zip",
+  "sha": "346ca3f3996b08b4e92e206cce36abbcb0b168f9654150664c61a6d957d6c086",
+  "coin": "BTC",
+  "expiry": "2022-06-24",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2022-04.zip",
+  "month": "2022-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_220624/5m/BTCUSDT_220624-5m-2022-05.zip",
+  "sha": "43129e11e5a4ad82254f8f463f0731595f6da8511ccbab0488d7b3dbed8381fe",
+  "coin": "BTC",
+  "expiry": "2022-06-24",
+  "kind": "delivery",
+  "name": "BTCUSDT_220624-5m-2022-05.zip",
+  "month": "2022-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_220624/1h/BTCUSDT_220624-1h-2022-05.zip",
+  "sha": "4f525401a23a0426f5fd150dc3cc0847f4a75694c5ee047a273970c7ce73171c",
+  "coin": "BTC",
+  "expiry": "2022-06-24",
+  "kind": "mark",
+  "name": "BTCUSDT_220624-1h-2022-05.zip",
+  "month": "2022-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-05.zip",
+  "sha": "ec60078c916ea98658765941bd2ab795fd27f594f1dae6e121d5e6ae59b6b1ee",
+  "coin": "BTC",
+  "expiry": "2022-06-24",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2022-05.zip",
+  "month": "2022-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_220624/5m/BTCUSDT_220624-5m-2022-06.zip",
+  "sha": "514b0c333b39f310ad12f5eb5b42652f4980960a06f76f78293d32cef694474d",
+  "coin": "BTC",
+  "expiry": "2022-06-24",
+  "kind": "delivery",
+  "name": "BTCUSDT_220624-5m-2022-06.zip",
+  "month": "2022-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_220624/1h/BTCUSDT_220624-1h-2022-06.zip",
+  "sha": "dd2af91542c9c11f80fc15d453b67ef3b944c225f228485e938a512f833cac3c",
+  "coin": "BTC",
+  "expiry": "2022-06-24",
+  "kind": "mark",
+  "name": "BTCUSDT_220624-1h-2022-06.zip",
+  "month": "2022-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-06.zip",
+  "sha": "9481735add90721ba8ab745ef95807cf16d2a9dad736998a4f5cfc41d82da657",
+  "coin": "BTC",
+  "expiry": "2022-06-24",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2022-06.zip",
+  "month": "2022-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_220624/5m/ETHUSDT_220624-5m-2022-04.zip",
+  "sha": "a089e5cfd2c91e36e8dc537cccfd8ba29ac6b627588a946cc67e60f061e2163c",
+  "coin": "ETH",
+  "expiry": "2022-06-24",
+  "kind": "delivery",
+  "name": "ETHUSDT_220624-5m-2022-04.zip",
+  "month": "2022-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_220624/1h/ETHUSDT_220624-1h-2022-04.zip",
+  "sha": "4709d31b91225f30b4fa083b79a016290ae67286630697355d12e467b3245dea",
+  "coin": "ETH",
+  "expiry": "2022-06-24",
+  "kind": "mark",
+  "name": "ETHUSDT_220624-1h-2022-04.zip",
+  "month": "2022-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-04.zip",
+  "sha": "083b9d65a1037d2070e19ec143d28fc235956d998b317e9e77dd0ff860db97a3",
+  "coin": "ETH",
+  "expiry": "2022-06-24",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2022-04.zip",
+  "month": "2022-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_220624/5m/ETHUSDT_220624-5m-2022-05.zip",
+  "sha": "d3cd57ab8f07d4ce4f5e329720543f4d6901d6335c5dc2c5600915a59ed5256c",
+  "coin": "ETH",
+  "expiry": "2022-06-24",
+  "kind": "delivery",
+  "name": "ETHUSDT_220624-5m-2022-05.zip",
+  "month": "2022-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_220624/1h/ETHUSDT_220624-1h-2022-05.zip",
+  "sha": "076b4ecf3ddb07d50bf50df61b6b921a672b82fc627c0c49c924027c28c1860e",
+  "coin": "ETH",
+  "expiry": "2022-06-24",
+  "kind": "mark",
+  "name": "ETHUSDT_220624-1h-2022-05.zip",
+  "month": "2022-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-05.zip",
+  "sha": "389ba3691e715db0a97a41be127a9a7db1b69cf61107f7f3152105a2bc9e9dd4",
+  "coin": "ETH",
+  "expiry": "2022-06-24",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2022-05.zip",
+  "month": "2022-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_220624/5m/ETHUSDT_220624-5m-2022-06.zip",
+  "sha": "00b5e2069f19b9c58edc6f4e83a9c6ea7272b7fdbd56b045f6d3a324e976e703",
+  "coin": "ETH",
+  "expiry": "2022-06-24",
+  "kind": "delivery",
+  "name": "ETHUSDT_220624-5m-2022-06.zip",
+  "month": "2022-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_220624/1h/ETHUSDT_220624-1h-2022-06.zip",
+  "sha": "fcf733bd0e7670b9d5a96ca329687721046340e4f437aa2ab66a2953a4607b6b",
+  "coin": "ETH",
+  "expiry": "2022-06-24",
+  "kind": "mark",
+  "name": "ETHUSDT_220624-1h-2022-06.zip",
+  "month": "2022-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-06.zip",
+  "sha": "6cc0e7353832b0f010dcad1810004cbf4c1d5e3edf0060d1fb938c01ab1f8042",
+  "coin": "ETH",
+  "expiry": "2022-06-24",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2022-06.zip",
+  "month": "2022-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_220930/5m/BTCUSDT_220930-5m-2022-07.zip",
+  "sha": "4f365a8ad0ebc11b99e5e08411bac6ae83e55220806b781ac4e4b047e9d92afc",
+  "coin": "BTC",
+  "expiry": "2022-09-30",
+  "kind": "delivery",
+  "name": "BTCUSDT_220930-5m-2022-07.zip",
+  "month": "2022-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_220930/1h/BTCUSDT_220930-1h-2022-07.zip",
+  "sha": "de8c87635b64791fcfac9b09550074b33852a224813751cc383c01f0e149d165",
+  "coin": "BTC",
+  "expiry": "2022-09-30",
+  "kind": "mark",
+  "name": "BTCUSDT_220930-1h-2022-07.zip",
+  "month": "2022-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-07.zip",
+  "sha": "8b4ab117b3abb19f9a23decf76fd090c7e25c7875ab3a951b03fa761847fe416",
+  "coin": "BTC",
+  "expiry": "2022-09-30",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2022-07.zip",
+  "month": "2022-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_220930/5m/BTCUSDT_220930-5m-2022-08.zip",
+  "sha": "439ff4c74c650b79860858dd53515dd2aa8e424b3df939a62ae4d6c619e6cf18",
+  "coin": "BTC",
+  "expiry": "2022-09-30",
+  "kind": "delivery",
+  "name": "BTCUSDT_220930-5m-2022-08.zip",
+  "month": "2022-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_220930/1h/BTCUSDT_220930-1h-2022-08.zip",
+  "sha": "8f949795b2987421e6ee5b4d0f6ba5a425b9101a148e911469c7ae4c7ea0d17e",
+  "coin": "BTC",
+  "expiry": "2022-09-30",
+  "kind": "mark",
+  "name": "BTCUSDT_220930-1h-2022-08.zip",
+  "month": "2022-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-08.zip",
+  "sha": "9ef0dc1f953cb61abfd1584245e9a99afa44d1b9fbabba73de647239870e51cb",
+  "coin": "BTC",
+  "expiry": "2022-09-30",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2022-08.zip",
+  "month": "2022-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_220930/5m/BTCUSDT_220930-5m-2022-09.zip",
+  "sha": "37bbe551b42ae7e24c2acaeb63d0c35215274861ca95ec24a83d2f049f38938a",
+  "coin": "BTC",
+  "expiry": "2022-09-30",
+  "kind": "delivery",
+  "name": "BTCUSDT_220930-5m-2022-09.zip",
+  "month": "2022-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_220930/1h/BTCUSDT_220930-1h-2022-09.zip",
+  "sha": "022fe672295220675bf41dbe54930d795c3a434e482d0d60e78a7d303e13a83f",
+  "coin": "BTC",
+  "expiry": "2022-09-30",
+  "kind": "mark",
+  "name": "BTCUSDT_220930-1h-2022-09.zip",
+  "month": "2022-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-09.zip",
+  "sha": "a9c069838ca77434a529dcb4bc6653e92e27b8dc85232a1c89fb647e03a22ec9",
+  "coin": "BTC",
+  "expiry": "2022-09-30",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2022-09.zip",
+  "month": "2022-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_220930/5m/ETHUSDT_220930-5m-2022-07.zip",
+  "sha": "12ff37aa33ef5f71ead57e6a5c09464d65588eb905dc336b17443fc40e30657e",
+  "coin": "ETH",
+  "expiry": "2022-09-30",
+  "kind": "delivery",
+  "name": "ETHUSDT_220930-5m-2022-07.zip",
+  "month": "2022-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_220930/1h/ETHUSDT_220930-1h-2022-07.zip",
+  "sha": "950976d7256024198e67d9b88dc49e537f792dd0f37a9d919a61a2d6f6559ec8",
+  "coin": "ETH",
+  "expiry": "2022-09-30",
+  "kind": "mark",
+  "name": "ETHUSDT_220930-1h-2022-07.zip",
+  "month": "2022-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-07.zip",
+  "sha": "02ec356ca96dafd9fb1d91ce6bd1423e51dd5fb7e9480c7e240fbd980a96b2c6",
+  "coin": "ETH",
+  "expiry": "2022-09-30",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2022-07.zip",
+  "month": "2022-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_220930/5m/ETHUSDT_220930-5m-2022-08.zip",
+  "sha": "dca656f75da663153051204f59248527b93a653b93cf6ff1d6c2546e2a87d3a7",
+  "coin": "ETH",
+  "expiry": "2022-09-30",
+  "kind": "delivery",
+  "name": "ETHUSDT_220930-5m-2022-08.zip",
+  "month": "2022-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_220930/1h/ETHUSDT_220930-1h-2022-08.zip",
+  "sha": "77bcbdec5529371e54eeb0859a10cf62971e859561dda1e604d3a103d638043e",
+  "coin": "ETH",
+  "expiry": "2022-09-30",
+  "kind": "mark",
+  "name": "ETHUSDT_220930-1h-2022-08.zip",
+  "month": "2022-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-08.zip",
+  "sha": "41cc5b96d9b269f13f560360b3fb0266b2f4056ddf93e87012b5aa4b33b75895",
+  "coin": "ETH",
+  "expiry": "2022-09-30",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2022-08.zip",
+  "month": "2022-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_220930/5m/ETHUSDT_220930-5m-2022-09.zip",
+  "sha": "a94f19a0b00e94ecb44e80a6322f3fe022f15c52bfad17aba15f85762442b084",
+  "coin": "ETH",
+  "expiry": "2022-09-30",
+  "kind": "delivery",
+  "name": "ETHUSDT_220930-5m-2022-09.zip",
+  "month": "2022-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_220930/1h/ETHUSDT_220930-1h-2022-09.zip",
+  "sha": "b5e156731e61f5c30543acfa06a1b81895aeaeeb6f81b39c9048b9dbd2cd3279",
+  "coin": "ETH",
+  "expiry": "2022-09-30",
+  "kind": "mark",
+  "name": "ETHUSDT_220930-1h-2022-09.zip",
+  "month": "2022-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-09.zip",
+  "sha": "484e19a5b151e8bb58313db8e2a6b52e5bafcbba2161627557299c09ac185160",
+  "coin": "ETH",
+  "expiry": "2022-09-30",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2022-09.zip",
+  "month": "2022-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_221230/5m/BTCUSDT_221230-5m-2022-10.zip",
+  "sha": "da7bfb578d8e931b5aae8214b63ffce63683148d04131018ac42e196424e7ea3",
+  "coin": "BTC",
+  "expiry": "2022-12-30",
+  "kind": "delivery",
+  "name": "BTCUSDT_221230-5m-2022-10.zip",
+  "month": "2022-10"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_221230/1h/BTCUSDT_221230-1h-2022-10.zip",
+  "sha": "df6ed173090056330ad41785b148172b5356c771baa929897afcb7e57928774c",
+  "coin": "BTC",
+  "expiry": "2022-12-30",
+  "kind": "mark",
+  "name": "BTCUSDT_221230-1h-2022-10.zip",
+  "month": "2022-10"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-10.zip",
+  "sha": "7fa18fa46d73ae9d5ebab357fffe96a507176322166cd2476fd889be495e99bf",
+  "coin": "BTC",
+  "expiry": "2022-12-30",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2022-10.zip",
+  "month": "2022-10"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_221230/5m/BTCUSDT_221230-5m-2022-11.zip",
+  "sha": "ec7868213c339d57d1cfef40dfe1fc147b6b3bc5d6b29cdf1fb49bc10c199aba",
+  "coin": "BTC",
+  "expiry": "2022-12-30",
+  "kind": "delivery",
+  "name": "BTCUSDT_221230-5m-2022-11.zip",
+  "month": "2022-11"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_221230/1h/BTCUSDT_221230-1h-2022-11.zip",
+  "sha": "d59c76ce4f252d9dd4a1f7cf6e40653179c2e89f613ab6ad61afd07dbd932c4a",
+  "coin": "BTC",
+  "expiry": "2022-12-30",
+  "kind": "mark",
+  "name": "BTCUSDT_221230-1h-2022-11.zip",
+  "month": "2022-11"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-11.zip",
+  "sha": "a5c3ad428d15aec6f91580f061c66928a6af5925f7bd0e80d404787da936c43a",
+  "coin": "BTC",
+  "expiry": "2022-12-30",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2022-11.zip",
+  "month": "2022-11"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_221230/5m/BTCUSDT_221230-5m-2022-12.zip",
+  "sha": "c3c312c09f9e5fef83ba377e082dd92d4122ca5a1c90fb99f6044caae8845dcf",
+  "coin": "BTC",
+  "expiry": "2022-12-30",
+  "kind": "delivery",
+  "name": "BTCUSDT_221230-5m-2022-12.zip",
+  "month": "2022-12"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_221230/1h/BTCUSDT_221230-1h-2022-12.zip",
+  "sha": "fd19db1045f4dca143a801afb1f0dfb37fb89dc87fabc96584ca535dc31db1de",
+  "coin": "BTC",
+  "expiry": "2022-12-30",
+  "kind": "mark",
+  "name": "BTCUSDT_221230-1h-2022-12.zip",
+  "month": "2022-12"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2022-12.zip",
+  "sha": "a633f5abbfdeb0ac0a3d183d81c06401d1a6541a3da666a73ca54ecdfcfd7294",
+  "coin": "BTC",
+  "expiry": "2022-12-30",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2022-12.zip",
+  "month": "2022-12"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_221230/5m/ETHUSDT_221230-5m-2022-10.zip",
+  "sha": "15d955035d31e543beec0cae5b17d48ad1e2ae804a173a645091490623abf6f5",
+  "coin": "ETH",
+  "expiry": "2022-12-30",
+  "kind": "delivery",
+  "name": "ETHUSDT_221230-5m-2022-10.zip",
+  "month": "2022-10"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_221230/1h/ETHUSDT_221230-1h-2022-10.zip",
+  "sha": "dea0403d45427c65bce4dd0775741ce6a3a82c85f1f128859646520fb1a1d00f",
+  "coin": "ETH",
+  "expiry": "2022-12-30",
+  "kind": "mark",
+  "name": "ETHUSDT_221230-1h-2022-10.zip",
+  "month": "2022-10"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-10.zip",
+  "sha": "34186a7eeedaab16df560f181e9867dad615f7fc66132452fd0f189f6e0e016d",
+  "coin": "ETH",
+  "expiry": "2022-12-30",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2022-10.zip",
+  "month": "2022-10"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_221230/5m/ETHUSDT_221230-5m-2022-11.zip",
+  "sha": "ac0c340a9344061dce53521012e00311396f4ede7043fc05ebb3a4139be41050",
+  "coin": "ETH",
+  "expiry": "2022-12-30",
+  "kind": "delivery",
+  "name": "ETHUSDT_221230-5m-2022-11.zip",
+  "month": "2022-11"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_221230/1h/ETHUSDT_221230-1h-2022-11.zip",
+  "sha": "feb33419c9a725b36c7809a2da04fab6de481c40648983ba60e73291ae53d877",
+  "coin": "ETH",
+  "expiry": "2022-12-30",
+  "kind": "mark",
+  "name": "ETHUSDT_221230-1h-2022-11.zip",
+  "month": "2022-11"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-11.zip",
+  "sha": "e52ec07a3f67635d8609462e30c61fcafed70283da3ce937a1bf95defcf602a3",
+  "coin": "ETH",
+  "expiry": "2022-12-30",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2022-11.zip",
+  "month": "2022-11"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_221230/5m/ETHUSDT_221230-5m-2022-12.zip",
+  "sha": "8b6854df3318a599f8939c375c83bce5893d8f3b7fe619d0c1b616acdf976ba4",
+  "coin": "ETH",
+  "expiry": "2022-12-30",
+  "kind": "delivery",
+  "name": "ETHUSDT_221230-5m-2022-12.zip",
+  "month": "2022-12"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_221230/1h/ETHUSDT_221230-1h-2022-12.zip",
+  "sha": "934c5528b2adb3f9857bb9f3fa3c20f67342c42807ab4a8f5b01788df4ed7980",
+  "coin": "ETH",
+  "expiry": "2022-12-30",
+  "kind": "mark",
+  "name": "ETHUSDT_221230-1h-2022-12.zip",
+  "month": "2022-12"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2022-12.zip",
+  "sha": "994d8f327addb8e21befb2eb071154a6b7b437929185f31edd8e6b680503fff0",
+  "coin": "ETH",
+  "expiry": "2022-12-30",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2022-12.zip",
+  "month": "2022-12"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_230331/5m/BTCUSDT_230331-5m-2023-01.zip",
+  "sha": "2744de8e7d217eef36fdb93cb3faf343f3ba98dff71ba3236711a219a61c6223",
+  "coin": "BTC",
+  "expiry": "2023-03-31",
+  "kind": "delivery",
+  "name": "BTCUSDT_230331-5m-2023-01.zip",
+  "month": "2023-01"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_230331/1h/BTCUSDT_230331-1h-2023-01.zip",
+  "sha": "46e7b085efd735f2e030fd9d4a67376bb0ceb54786dae153d6695ee379406a26",
+  "coin": "BTC",
+  "expiry": "2023-03-31",
+  "kind": "mark",
+  "name": "BTCUSDT_230331-1h-2023-01.zip",
+  "month": "2023-01"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-01.zip",
+  "sha": "583e2d1f1779434d0876ac5c84a55dd5c9e8700f21420762fe50483fab839dd0",
+  "coin": "BTC",
+  "expiry": "2023-03-31",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2023-01.zip",
+  "month": "2023-01"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_230331/5m/BTCUSDT_230331-5m-2023-02.zip",
+  "sha": "ca62fd9427d2bbe6efb513c0331a3ce9df0865a069079c086bc7a5a046ff8fa0",
+  "coin": "BTC",
+  "expiry": "2023-03-31",
+  "kind": "delivery",
+  "name": "BTCUSDT_230331-5m-2023-02.zip",
+  "month": "2023-02"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_230331/1h/BTCUSDT_230331-1h-2023-02.zip",
+  "sha": "564f4d59ae8391a77a46d4ac3525fe449c9e84e9d7aad1f4540df7aba979c7bb",
+  "coin": "BTC",
+  "expiry": "2023-03-31",
+  "kind": "mark",
+  "name": "BTCUSDT_230331-1h-2023-02.zip",
+  "month": "2023-02"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-02.zip",
+  "sha": "23afe68a8d8fb826b86a174fdefdb42aa750504221092c9456ad770935feeed2",
+  "coin": "BTC",
+  "expiry": "2023-03-31",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2023-02.zip",
+  "month": "2023-02"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_230331/5m/BTCUSDT_230331-5m-2023-03.zip",
+  "sha": "d57a5b380e18e3bbb661593dcb1e3b086ab2f9fab748b1ae2b3c7330d6bb6df9",
+  "coin": "BTC",
+  "expiry": "2023-03-31",
+  "kind": "delivery",
+  "name": "BTCUSDT_230331-5m-2023-03.zip",
+  "month": "2023-03"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_230331/1h/BTCUSDT_230331-1h-2023-03.zip",
+  "sha": "9b371af240aeca50e4356b5941d89812e409e2bd5791b79b8d6b85bff70b86e3",
+  "coin": "BTC",
+  "expiry": "2023-03-31",
+  "kind": "mark",
+  "name": "BTCUSDT_230331-1h-2023-03.zip",
+  "month": "2023-03"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-03.zip",
+  "sha": "2ea92cf315951301af005c4cd14ade06d7bd2dba546eb088f43773c52c85eaee",
+  "coin": "BTC",
+  "expiry": "2023-03-31",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2023-03.zip",
+  "month": "2023-03"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_230331/5m/ETHUSDT_230331-5m-2023-01.zip",
+  "sha": "02b4aecf1ecf01de37c492dd1da47fa7781927502a44f2a2627a1e29af8caa5d",
+  "coin": "ETH",
+  "expiry": "2023-03-31",
+  "kind": "delivery",
+  "name": "ETHUSDT_230331-5m-2023-01.zip",
+  "month": "2023-01"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_230331/1h/ETHUSDT_230331-1h-2023-01.zip",
+  "sha": "66d974a609d31e1fdc57188b643b21e799486f6de0fe360022e5d42d4f6122a5",
+  "coin": "ETH",
+  "expiry": "2023-03-31",
+  "kind": "mark",
+  "name": "ETHUSDT_230331-1h-2023-01.zip",
+  "month": "2023-01"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-01.zip",
+  "sha": "35559dbeb0ada2a911c393195ee093be3b75af182c86db7606fb675b4fc8069b",
+  "coin": "ETH",
+  "expiry": "2023-03-31",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2023-01.zip",
+  "month": "2023-01"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_230331/5m/ETHUSDT_230331-5m-2023-02.zip",
+  "sha": "1ec126cae1d00342d1843a1404ecb4dc11cb81a5cca90625159d0a4a23c4bc36",
+  "coin": "ETH",
+  "expiry": "2023-03-31",
+  "kind": "delivery",
+  "name": "ETHUSDT_230331-5m-2023-02.zip",
+  "month": "2023-02"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_230331/1h/ETHUSDT_230331-1h-2023-02.zip",
+  "sha": "5aaba3ce9cced4632d102f153cd035110fed6ec35a5e006c9c4e1399ee8ab112",
+  "coin": "ETH",
+  "expiry": "2023-03-31",
+  "kind": "mark",
+  "name": "ETHUSDT_230331-1h-2023-02.zip",
+  "month": "2023-02"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-02.zip",
+  "sha": "35450928b97ee857c3141bf12b3ab6e5def5ed5948efd47a2925ab24c378aa3d",
+  "coin": "ETH",
+  "expiry": "2023-03-31",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2023-02.zip",
+  "month": "2023-02"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_230331/5m/ETHUSDT_230331-5m-2023-03.zip",
+  "sha": "17eb9b792e8e0ed7d925deb456f3c7a2777edb35b98c4e534577cf7b27d8a184",
+  "coin": "ETH",
+  "expiry": "2023-03-31",
+  "kind": "delivery",
+  "name": "ETHUSDT_230331-5m-2023-03.zip",
+  "month": "2023-03"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_230331/1h/ETHUSDT_230331-1h-2023-03.zip",
+  "sha": "408494651d16bdacc3ab2e29416fe97ca6bd0f1d2de4c6015bc4996ddf39acd8",
+  "coin": "ETH",
+  "expiry": "2023-03-31",
+  "kind": "mark",
+  "name": "ETHUSDT_230331-1h-2023-03.zip",
+  "month": "2023-03"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-03.zip",
+  "sha": "f89bb4b01e41fe8f4810c0e4b9de57ff7b475899c6a22073d1aaf423e1d22032",
+  "coin": "ETH",
+  "expiry": "2023-03-31",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2023-03.zip",
+  "month": "2023-03"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_230630/5m/BTCUSDT_230630-5m-2023-04.zip",
+  "sha": "5d7d139cdf7deb4aeabc45920659658621a527c2f73ad5692d7db5552530b28e",
+  "coin": "BTC",
+  "expiry": "2023-06-30",
+  "kind": "delivery",
+  "name": "BTCUSDT_230630-5m-2023-04.zip",
+  "month": "2023-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_230630/1h/BTCUSDT_230630-1h-2023-04.zip",
+  "sha": "63ae23a652ab23f57c45b334c7de5ad8c16e021317c216baa0fb085764be9435",
+  "coin": "BTC",
+  "expiry": "2023-06-30",
+  "kind": "mark",
+  "name": "BTCUSDT_230630-1h-2023-04.zip",
+  "month": "2023-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-04.zip",
+  "sha": "9fc287898ccd0c82506dd82e57faf1d0d9ae6102555af21364a36dea1b42d817",
+  "coin": "BTC",
+  "expiry": "2023-06-30",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2023-04.zip",
+  "month": "2023-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_230630/5m/BTCUSDT_230630-5m-2023-05.zip",
+  "sha": "ef3418022a39637ca0ad846dac7acdda8b5bbff8af8a11778fd52365c578d492",
+  "coin": "BTC",
+  "expiry": "2023-06-30",
+  "kind": "delivery",
+  "name": "BTCUSDT_230630-5m-2023-05.zip",
+  "month": "2023-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_230630/1h/BTCUSDT_230630-1h-2023-05.zip",
+  "sha": "1d95fd57f0fb60df47b8a4ba34913280fdc95e9bf57af2bf2c8a3c64feace7e8",
+  "coin": "BTC",
+  "expiry": "2023-06-30",
+  "kind": "mark",
+  "name": "BTCUSDT_230630-1h-2023-05.zip",
+  "month": "2023-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-05.zip",
+  "sha": "def79dfc73dc7031f961a7cdd83eb9f815a0775502829201e793876b61065eeb",
+  "coin": "BTC",
+  "expiry": "2023-06-30",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2023-05.zip",
+  "month": "2023-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_230630/5m/BTCUSDT_230630-5m-2023-06.zip",
+  "sha": "b12333d394960be9695ec90a69bb2c6bd03d342ec10653370d1bf00f8bae9688",
+  "coin": "BTC",
+  "expiry": "2023-06-30",
+  "kind": "delivery",
+  "name": "BTCUSDT_230630-5m-2023-06.zip",
+  "month": "2023-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_230630/1h/BTCUSDT_230630-1h-2023-06.zip",
+  "sha": "2be10970b6664af3c636c0b5183bd577a9d6b9b635cdfbdc617521fbd7e1899c",
+  "coin": "BTC",
+  "expiry": "2023-06-30",
+  "kind": "mark",
+  "name": "BTCUSDT_230630-1h-2023-06.zip",
+  "month": "2023-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-06.zip",
+  "sha": "daa3032bf548140b54baeb8515c1801e46af1cf3d8a9546d66e0e9c4e3adcbe7",
+  "coin": "BTC",
+  "expiry": "2023-06-30",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2023-06.zip",
+  "month": "2023-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_230630/5m/ETHUSDT_230630-5m-2023-04.zip",
+  "sha": "f9d684b60add81b144c0c8162605f5b66b42773eac6f67503b5ffa2be79fffc3",
+  "coin": "ETH",
+  "expiry": "2023-06-30",
+  "kind": "delivery",
+  "name": "ETHUSDT_230630-5m-2023-04.zip",
+  "month": "2023-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_230630/1h/ETHUSDT_230630-1h-2023-04.zip",
+  "sha": "41a0a5c083fe90afe9fb26165c5286b63ca3591642177c5e845f1c9d1d825ef5",
+  "coin": "ETH",
+  "expiry": "2023-06-30",
+  "kind": "mark",
+  "name": "ETHUSDT_230630-1h-2023-04.zip",
+  "month": "2023-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-04.zip",
+  "sha": "4ba229c7197ebe93f03040b2c7a20d87b1d8bffc34e238dbe4c6d4cf59a2bef8",
+  "coin": "ETH",
+  "expiry": "2023-06-30",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2023-04.zip",
+  "month": "2023-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_230630/5m/ETHUSDT_230630-5m-2023-05.zip",
+  "sha": "eca0565b6234868aaee25580feb1db4e2dd4acbe29f5432b22a5afecaf93ddb4",
+  "coin": "ETH",
+  "expiry": "2023-06-30",
+  "kind": "delivery",
+  "name": "ETHUSDT_230630-5m-2023-05.zip",
+  "month": "2023-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_230630/1h/ETHUSDT_230630-1h-2023-05.zip",
+  "sha": "cfdd74f1700aa63e1aee9e6dde823268cfaf1c308ca724642aa7b20e4cd48728",
+  "coin": "ETH",
+  "expiry": "2023-06-30",
+  "kind": "mark",
+  "name": "ETHUSDT_230630-1h-2023-05.zip",
+  "month": "2023-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-05.zip",
+  "sha": "264912ea6a47169a50f3cc32b68f80777a508e6080e7c47d430e25e631f7bbef",
+  "coin": "ETH",
+  "expiry": "2023-06-30",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2023-05.zip",
+  "month": "2023-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_230630/5m/ETHUSDT_230630-5m-2023-06.zip",
+  "sha": "735d91cfc8ae3798ce818a6ceb2e8333824cadf104910a387891d0bf06f8a76f",
+  "coin": "ETH",
+  "expiry": "2023-06-30",
+  "kind": "delivery",
+  "name": "ETHUSDT_230630-5m-2023-06.zip",
+  "month": "2023-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_230630/1h/ETHUSDT_230630-1h-2023-06.zip",
+  "sha": "948e3b1fe45fcd5ee3619f3e2d1affd844a3566a323317b2fdc2037f927bfbc8",
+  "coin": "ETH",
+  "expiry": "2023-06-30",
+  "kind": "mark",
+  "name": "ETHUSDT_230630-1h-2023-06.zip",
+  "month": "2023-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-06.zip",
+  "sha": "602809959313359c392a4e6f4444abb8fa28101b88654aa96db92e80453273be",
+  "coin": "ETH",
+  "expiry": "2023-06-30",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2023-06.zip",
+  "month": "2023-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_230929/5m/BTCUSDT_230929-5m-2023-07.zip",
+  "sha": "cd245e786b1125c37c31a120e57affab8e9d0770572a5a3898d576d1863ee2e7",
+  "coin": "BTC",
+  "expiry": "2023-09-29",
+  "kind": "delivery",
+  "name": "BTCUSDT_230929-5m-2023-07.zip",
+  "month": "2023-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_230929/1h/BTCUSDT_230929-1h-2023-07.zip",
+  "sha": "5d5acc6990747b65b8fe783160c0ec8355399204f1ff409fbf531494e15f369f",
+  "coin": "BTC",
+  "expiry": "2023-09-29",
+  "kind": "mark",
+  "name": "BTCUSDT_230929-1h-2023-07.zip",
+  "month": "2023-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-07.zip",
+  "sha": "0054f032805e0e903cb2c73212a5d271dc2c1cd6fba4a74729587b8ad08c27fb",
+  "coin": "BTC",
+  "expiry": "2023-09-29",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2023-07.zip",
+  "month": "2023-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_230929/5m/BTCUSDT_230929-5m-2023-08.zip",
+  "sha": "fb697eb7ebcd1fcb0c5761c307f6de0d67164b536355058a7f001ef950921ffe",
+  "coin": "BTC",
+  "expiry": "2023-09-29",
+  "kind": "delivery",
+  "name": "BTCUSDT_230929-5m-2023-08.zip",
+  "month": "2023-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_230929/1h/BTCUSDT_230929-1h-2023-08.zip",
+  "sha": "cce510849d0740e120d3a7aedb588e3829ff4849b6f69df58a5f1304001dcd7d",
+  "coin": "BTC",
+  "expiry": "2023-09-29",
+  "kind": "mark",
+  "name": "BTCUSDT_230929-1h-2023-08.zip",
+  "month": "2023-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-08.zip",
+  "sha": "92635591e3c813ff17a3d3c55dbef62e7379f6f17a54b0bcbe64f909f0fc052b",
+  "coin": "BTC",
+  "expiry": "2023-09-29",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2023-08.zip",
+  "month": "2023-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_230929/5m/BTCUSDT_230929-5m-2023-09.zip",
+  "sha": "a4c106446c47e7c79b9b0a9df96284c3ceb438c6f5dc034af9d70aad2f5146b3",
+  "coin": "BTC",
+  "expiry": "2023-09-29",
+  "kind": "delivery",
+  "name": "BTCUSDT_230929-5m-2023-09.zip",
+  "month": "2023-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_230929/1h/BTCUSDT_230929-1h-2023-09.zip",
+  "sha": "5f859edebb04f0c86fbd51c918a64641a4f78287fb6a6bee12ecee88c4eb6b32",
+  "coin": "BTC",
+  "expiry": "2023-09-29",
+  "kind": "mark",
+  "name": "BTCUSDT_230929-1h-2023-09.zip",
+  "month": "2023-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-09.zip",
+  "sha": "7f44a35a1dc7f23c82a35c9afcaa8c64bf533734c913ab7c5f85eb0e5fbc76e1",
+  "coin": "BTC",
+  "expiry": "2023-09-29",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2023-09.zip",
+  "month": "2023-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_230929/5m/ETHUSDT_230929-5m-2023-07.zip",
+  "sha": "244d56107ad3468d2eeab8f11d17b85b3e4f8bc3e2bf5982809aa85695aa8b66",
+  "coin": "ETH",
+  "expiry": "2023-09-29",
+  "kind": "delivery",
+  "name": "ETHUSDT_230929-5m-2023-07.zip",
+  "month": "2023-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_230929/1h/ETHUSDT_230929-1h-2023-07.zip",
+  "sha": "35ae1dfa383a09befbd70112d499f39a805c4b98726f1edc3aa0994515fb725d",
+  "coin": "ETH",
+  "expiry": "2023-09-29",
+  "kind": "mark",
+  "name": "ETHUSDT_230929-1h-2023-07.zip",
+  "month": "2023-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-07.zip",
+  "sha": "ab52d58c4fd0107c1e5cf464cf139e99ea23333867761b4b9660910897749cd6",
+  "coin": "ETH",
+  "expiry": "2023-09-29",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2023-07.zip",
+  "month": "2023-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_230929/5m/ETHUSDT_230929-5m-2023-08.zip",
+  "sha": "305dd41395a80bd15269605b9ac8e1566bb730a59d8130eecf7ed687b2c13d3b",
+  "coin": "ETH",
+  "expiry": "2023-09-29",
+  "kind": "delivery",
+  "name": "ETHUSDT_230929-5m-2023-08.zip",
+  "month": "2023-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_230929/1h/ETHUSDT_230929-1h-2023-08.zip",
+  "sha": "102558e52d4d327b6436460115040a37a39e745740a0a8cab9d25301ccdc07c0",
+  "coin": "ETH",
+  "expiry": "2023-09-29",
+  "kind": "mark",
+  "name": "ETHUSDT_230929-1h-2023-08.zip",
+  "month": "2023-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-08.zip",
+  "sha": "cbf366e29906887a278a2cf43a1592ef3c0c52b01dc5c3bad637d3ab6356d56d",
+  "coin": "ETH",
+  "expiry": "2023-09-29",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2023-08.zip",
+  "month": "2023-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_230929/5m/ETHUSDT_230929-5m-2023-09.zip",
+  "sha": "bcf88c17a8e3a67d03f0cf45e5b3b6dab33202c9d367acf973dbd8baf5a66237",
+  "coin": "ETH",
+  "expiry": "2023-09-29",
+  "kind": "delivery",
+  "name": "ETHUSDT_230929-5m-2023-09.zip",
+  "month": "2023-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_230929/1h/ETHUSDT_230929-1h-2023-09.zip",
+  "sha": "a717c5bc0a78b56ba5994918ebcd55af6d4456e30365f87e7cad6d2a80a192c1",
+  "coin": "ETH",
+  "expiry": "2023-09-29",
+  "kind": "mark",
+  "name": "ETHUSDT_230929-1h-2023-09.zip",
+  "month": "2023-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-09.zip",
+  "sha": "a0c54377ba4b17c4e1016770cee160c71a5fb0b6fd1041cd5f626e7575f89afa",
+  "coin": "ETH",
+  "expiry": "2023-09-29",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2023-09.zip",
+  "month": "2023-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_231229/5m/BTCUSDT_231229-5m-2023-10.zip",
+  "sha": "76f4dfbcf0b2d7920d8efc719fa9a1213b018210a876e18a41ee368d0a9f32dc",
+  "coin": "BTC",
+  "expiry": "2023-12-29",
+  "kind": "delivery",
+  "name": "BTCUSDT_231229-5m-2023-10.zip",
+  "month": "2023-10"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_231229/1h/BTCUSDT_231229-1h-2023-10.zip",
+  "sha": "da7da3ab72e6b88f4a39dfc01e677f29104c0480813199310b78e9419a305d2c",
+  "coin": "BTC",
+  "expiry": "2023-12-29",
+  "kind": "mark",
+  "name": "BTCUSDT_231229-1h-2023-10.zip",
+  "month": "2023-10"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-10.zip",
+  "sha": "41fd943f5349a7417b17684c3d0fd1c13df779fea921a00742f3f4af3986f8ba",
+  "coin": "BTC",
+  "expiry": "2023-12-29",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2023-10.zip",
+  "month": "2023-10"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_231229/5m/BTCUSDT_231229-5m-2023-11.zip",
+  "sha": "b9446606ad6da1a1a492a8b2d49eea1347066a3748de972627c01bd6ef4eba71",
+  "coin": "BTC",
+  "expiry": "2023-12-29",
+  "kind": "delivery",
+  "name": "BTCUSDT_231229-5m-2023-11.zip",
+  "month": "2023-11"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_231229/1h/BTCUSDT_231229-1h-2023-11.zip",
+  "sha": "32da7b465a87fb886a87ab14d0f3b4c3fda532a42f9940a8f00c6f4daa7ccf39",
+  "coin": "BTC",
+  "expiry": "2023-12-29",
+  "kind": "mark",
+  "name": "BTCUSDT_231229-1h-2023-11.zip",
+  "month": "2023-11"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-11.zip",
+  "sha": "c386879e037bdac37634b2cfd43d0e00033bcf9eef5d8a42284927314d727cfb",
+  "coin": "BTC",
+  "expiry": "2023-12-29",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2023-11.zip",
+  "month": "2023-11"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_231229/5m/BTCUSDT_231229-5m-2023-12.zip",
+  "sha": "783e35b6dff516384ac7adb570cd05d5809216077dca4ae6c20ca6cebd21d94d",
+  "coin": "BTC",
+  "expiry": "2023-12-29",
+  "kind": "delivery",
+  "name": "BTCUSDT_231229-5m-2023-12.zip",
+  "month": "2023-12"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_231229/1h/BTCUSDT_231229-1h-2023-12.zip",
+  "sha": "e130125601eff44f0175355e555250a79fb58726792872059b1b50253fbf33ed",
+  "coin": "BTC",
+  "expiry": "2023-12-29",
+  "kind": "mark",
+  "name": "BTCUSDT_231229-1h-2023-12.zip",
+  "month": "2023-12"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-12.zip",
+  "sha": "2c6f4d22a095de8df65e7661231eaeb8344345674e65c478ba1efa2f1e0fb5c5",
+  "coin": "BTC",
+  "expiry": "2023-12-29",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2023-12.zip",
+  "month": "2023-12"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_231229/5m/ETHUSDT_231229-5m-2023-10.zip",
+  "sha": "f2788ff0a4af3a5acda5fe629a116a63ad841b6ecf5b77784fdc77371f12d0b7",
+  "coin": "ETH",
+  "expiry": "2023-12-29",
+  "kind": "delivery",
+  "name": "ETHUSDT_231229-5m-2023-10.zip",
+  "month": "2023-10"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_231229/1h/ETHUSDT_231229-1h-2023-10.zip",
+  "sha": "5f4232e2edeea1fb2c9031205ead7982dc2af1b0fb6467eb13710a984c664e34",
+  "coin": "ETH",
+  "expiry": "2023-12-29",
+  "kind": "mark",
+  "name": "ETHUSDT_231229-1h-2023-10.zip",
+  "month": "2023-10"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-10.zip",
+  "sha": "86f85f8e53cf2ab27f7c06589fede27d4329d78b2c7d23de06caece7664dc995",
+  "coin": "ETH",
+  "expiry": "2023-12-29",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2023-10.zip",
+  "month": "2023-10"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_231229/5m/ETHUSDT_231229-5m-2023-11.zip",
+  "sha": "de490f152b18c270fbe8224f6403d46415e21d540b6485b19fc23404382a5ce0",
+  "coin": "ETH",
+  "expiry": "2023-12-29",
+  "kind": "delivery",
+  "name": "ETHUSDT_231229-5m-2023-11.zip",
+  "month": "2023-11"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_231229/1h/ETHUSDT_231229-1h-2023-11.zip",
+  "sha": "88b39f5dec31a2440a46beb86b992a5df05363e915095a5e581b89c30a1d892c",
+  "coin": "ETH",
+  "expiry": "2023-12-29",
+  "kind": "mark",
+  "name": "ETHUSDT_231229-1h-2023-11.zip",
+  "month": "2023-11"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-11.zip",
+  "sha": "17de88d37e1f3c1c583a2caa2822d9875f6c937470ec05607285854b95a92eb6",
+  "coin": "ETH",
+  "expiry": "2023-12-29",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2023-11.zip",
+  "month": "2023-11"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_231229/5m/ETHUSDT_231229-5m-2023-12.zip",
+  "sha": "c2001effb91a0cdbd9e8171c0fb71f26ae8e4e92d3867db4e019ce38361cea13",
+  "coin": "ETH",
+  "expiry": "2023-12-29",
+  "kind": "delivery",
+  "name": "ETHUSDT_231229-5m-2023-12.zip",
+  "month": "2023-12"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_231229/1h/ETHUSDT_231229-1h-2023-12.zip",
+  "sha": "604b9fa9b4417ba0c244b0d303fb8e6e674779ac8311ee70bbd269c4cd607d98",
+  "coin": "ETH",
+  "expiry": "2023-12-29",
+  "kind": "mark",
+  "name": "ETHUSDT_231229-1h-2023-12.zip",
+  "month": "2023-12"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-12.zip",
+  "sha": "df31bb309cdecc733892da2317a121af11a05fdeaf134f84de2e64acb661a429",
+  "coin": "ETH",
+  "expiry": "2023-12-29",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2023-12.zip",
+  "month": "2023-12"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_240329/5m/BTCUSDT_240329-5m-2024-01.zip",
+  "sha": "df7f5fb655099a3b1e76e029104ac9877fbec2d7c15f0f722335f97220a023d0",
+  "coin": "BTC",
+  "expiry": "2024-03-29",
+  "kind": "delivery",
+  "name": "BTCUSDT_240329-5m-2024-01.zip",
+  "month": "2024-01"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_240329/1h/BTCUSDT_240329-1h-2024-01.zip",
+  "sha": "7bc48329312dc0d1fbb4eda81ba34185afff9e17d09cc2c9b079c819f54461b4",
+  "coin": "BTC",
+  "expiry": "2024-03-29",
+  "kind": "mark",
+  "name": "BTCUSDT_240329-1h-2024-01.zip",
+  "month": "2024-01"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-01.zip",
+  "sha": "b04981f250c65b97b7fc1b4b699401c0f54b46e98c2f2e30bb14a387a45e9a82",
+  "coin": "BTC",
+  "expiry": "2024-03-29",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2024-01.zip",
+  "month": "2024-01"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_240329/5m/BTCUSDT_240329-5m-2024-02.zip",
+  "sha": "b10c7245cf7b3e190c0e572e678e6d8f61c2fa99a140204d6c32addc8394475d",
+  "coin": "BTC",
+  "expiry": "2024-03-29",
+  "kind": "delivery",
+  "name": "BTCUSDT_240329-5m-2024-02.zip",
+  "month": "2024-02"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_240329/1h/BTCUSDT_240329-1h-2024-02.zip",
+  "sha": "28fde9ddf0e3c27317a1c85812ac68ff62a5c55b9e808ed44806db5aebfce761",
+  "coin": "BTC",
+  "expiry": "2024-03-29",
+  "kind": "mark",
+  "name": "BTCUSDT_240329-1h-2024-02.zip",
+  "month": "2024-02"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-02.zip",
+  "sha": "1f55bd1995df1173ca96d430b485b721554aca5eaa4d7c644ab4afd695990c2f",
+  "coin": "BTC",
+  "expiry": "2024-03-29",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2024-02.zip",
+  "month": "2024-02"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_240329/5m/BTCUSDT_240329-5m-2024-03.zip",
+  "sha": "73e4359594f27905721ad6deed58bbc5dbf5d53e1dd24aff2975c5cafae447c6",
+  "coin": "BTC",
+  "expiry": "2024-03-29",
+  "kind": "delivery",
+  "name": "BTCUSDT_240329-5m-2024-03.zip",
+  "month": "2024-03"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_240329/1h/BTCUSDT_240329-1h-2024-03.zip",
+  "sha": "2d319d95781ca5a54e39fe57167732191b0f261307488fba05c59551dabd89f3",
+  "coin": "BTC",
+  "expiry": "2024-03-29",
+  "kind": "mark",
+  "name": "BTCUSDT_240329-1h-2024-03.zip",
+  "month": "2024-03"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-03.zip",
+  "sha": "e58017be4762e3b93511dc5ca255c1ddf7c1c4ccbbbb1c313b174e033e2b891e",
+  "coin": "BTC",
+  "expiry": "2024-03-29",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2024-03.zip",
+  "month": "2024-03"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_240329/5m/ETHUSDT_240329-5m-2024-01.zip",
+  "sha": "2d6c02817e8c46d6b6f88df861e56529d70f50841fcacb9aee12f8e47017fb5e",
+  "coin": "ETH",
+  "expiry": "2024-03-29",
+  "kind": "delivery",
+  "name": "ETHUSDT_240329-5m-2024-01.zip",
+  "month": "2024-01"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_240329/1h/ETHUSDT_240329-1h-2024-01.zip",
+  "sha": "972c34bcc566d4c2afa31d53f837310f289fffb4f48e89ace463c9cfde174f70",
+  "coin": "ETH",
+  "expiry": "2024-03-29",
+  "kind": "mark",
+  "name": "ETHUSDT_240329-1h-2024-01.zip",
+  "month": "2024-01"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-01.zip",
+  "sha": "ee18594550f61949407da03e79ff4107c3eb528316b6bba47a395e727b2382c1",
+  "coin": "ETH",
+  "expiry": "2024-03-29",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2024-01.zip",
+  "month": "2024-01"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_240329/5m/ETHUSDT_240329-5m-2024-02.zip",
+  "sha": "ccb57edf1e91c4f1d97611359f7fa5ca717ea8ae4806b034249dd45ac162c4ee",
+  "coin": "ETH",
+  "expiry": "2024-03-29",
+  "kind": "delivery",
+  "name": "ETHUSDT_240329-5m-2024-02.zip",
+  "month": "2024-02"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_240329/1h/ETHUSDT_240329-1h-2024-02.zip",
+  "sha": "3528957cc449bc4d04c7aea73520e8eb72f7e06802095ead6c02e5d832409a6a",
+  "coin": "ETH",
+  "expiry": "2024-03-29",
+  "kind": "mark",
+  "name": "ETHUSDT_240329-1h-2024-02.zip",
+  "month": "2024-02"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-02.zip",
+  "sha": "a9a23201cd264997e556edce2a043c96935b6a6c36a36ccc20866bb53c7e6bc2",
+  "coin": "ETH",
+  "expiry": "2024-03-29",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2024-02.zip",
+  "month": "2024-02"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_240329/5m/ETHUSDT_240329-5m-2024-03.zip",
+  "sha": "78e55ca36377c9326a33bf7030e67184e404fcbe224bedc39d9c026d48776eff",
+  "coin": "ETH",
+  "expiry": "2024-03-29",
+  "kind": "delivery",
+  "name": "ETHUSDT_240329-5m-2024-03.zip",
+  "month": "2024-03"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_240329/1h/ETHUSDT_240329-1h-2024-03.zip",
+  "sha": "114ff750c808a1b649d883076f868cf75e0334b2bdf27fd8f59a7e0bd42160d9",
+  "coin": "ETH",
+  "expiry": "2024-03-29",
+  "kind": "mark",
+  "name": "ETHUSDT_240329-1h-2024-03.zip",
+  "month": "2024-03"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-03.zip",
+  "sha": "7f76bd08e541a8364672afab2446a563a549be51ae5066b806d01fffed3691a6",
+  "coin": "ETH",
+  "expiry": "2024-03-29",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2024-03.zip",
+  "month": "2024-03"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_240628/5m/BTCUSDT_240628-5m-2024-04.zip",
+  "sha": "63e2694e674339c63581a0196e9e9e690679f5506fa32ec45950c019a031b4c4",
+  "coin": "BTC",
+  "expiry": "2024-06-28",
+  "kind": "delivery",
+  "name": "BTCUSDT_240628-5m-2024-04.zip",
+  "month": "2024-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_240628/1h/BTCUSDT_240628-1h-2024-04.zip",
+  "sha": "1a2888c878d3e46358eccc28f92cbecdedeae197115b952dc49890df27122c7e",
+  "coin": "BTC",
+  "expiry": "2024-06-28",
+  "kind": "mark",
+  "name": "BTCUSDT_240628-1h-2024-04.zip",
+  "month": "2024-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-04.zip",
+  "sha": "ea177b76e07782ae13e2a26f4a262296e89b3ffd549947c3d6d8bd0c07e3fc2b",
+  "coin": "BTC",
+  "expiry": "2024-06-28",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2024-04.zip",
+  "month": "2024-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_240628/5m/BTCUSDT_240628-5m-2024-05.zip",
+  "sha": "155b02d66a14feafa303ebfe5ce138b79f89cd96d7203d9028e1e860b32071fb",
+  "coin": "BTC",
+  "expiry": "2024-06-28",
+  "kind": "delivery",
+  "name": "BTCUSDT_240628-5m-2024-05.zip",
+  "month": "2024-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_240628/1h/BTCUSDT_240628-1h-2024-05.zip",
+  "sha": "9bce13fd6ee2f455819e45e4bf696834baf2cf4842d3a18fd419c77aedcef466",
+  "coin": "BTC",
+  "expiry": "2024-06-28",
+  "kind": "mark",
+  "name": "BTCUSDT_240628-1h-2024-05.zip",
+  "month": "2024-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-05.zip",
+  "sha": "219ce6bc8e85a9fa9088eda56a92f5c56361751dd8301dff5ed9fc1232b5c1a2",
+  "coin": "BTC",
+  "expiry": "2024-06-28",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2024-05.zip",
+  "month": "2024-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_240628/5m/BTCUSDT_240628-5m-2024-06.zip",
+  "sha": "bd13a60ba5f487701090cd813eb9c147b8b0f8aa28ab01b236758e5d5841a4db",
+  "coin": "BTC",
+  "expiry": "2024-06-28",
+  "kind": "delivery",
+  "name": "BTCUSDT_240628-5m-2024-06.zip",
+  "month": "2024-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_240628/1h/BTCUSDT_240628-1h-2024-06.zip",
+  "sha": "dfcfc9bb688c4cf4e18c9366ac35f8fcfd9202388f701901421a54e3f117fa64",
+  "coin": "BTC",
+  "expiry": "2024-06-28",
+  "kind": "mark",
+  "name": "BTCUSDT_240628-1h-2024-06.zip",
+  "month": "2024-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-06.zip",
+  "sha": "f49fdf9f3add26ba70f301cac7d9d3b2e0211eeaaf99f32fa1c92730deae6e8d",
+  "coin": "BTC",
+  "expiry": "2024-06-28",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2024-06.zip",
+  "month": "2024-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_240628/5m/ETHUSDT_240628-5m-2024-04.zip",
+  "sha": "26893691a401528e17a660eef827a14449629943563104956333f0d3302b6ad0",
+  "coin": "ETH",
+  "expiry": "2024-06-28",
+  "kind": "delivery",
+  "name": "ETHUSDT_240628-5m-2024-04.zip",
+  "month": "2024-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_240628/1h/ETHUSDT_240628-1h-2024-04.zip",
+  "sha": "df3464e23efb2ac5b1ccc816a9540036a5ecf4e3a462311265a6ce2aabc802d5",
+  "coin": "ETH",
+  "expiry": "2024-06-28",
+  "kind": "mark",
+  "name": "ETHUSDT_240628-1h-2024-04.zip",
+  "month": "2024-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-04.zip",
+  "sha": "635ec4eca93d49d9352f13e142f73e706b4823411373fd4d10c862d4fa19bba2",
+  "coin": "ETH",
+  "expiry": "2024-06-28",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2024-04.zip",
+  "month": "2024-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_240628/5m/ETHUSDT_240628-5m-2024-05.zip",
+  "sha": "dd996b2873b3f564da4096d0ac1af517fe76f6ac11de0f98669822bc0b34c5f0",
+  "coin": "ETH",
+  "expiry": "2024-06-28",
+  "kind": "delivery",
+  "name": "ETHUSDT_240628-5m-2024-05.zip",
+  "month": "2024-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_240628/1h/ETHUSDT_240628-1h-2024-05.zip",
+  "sha": "371627731401ded9f4bb519dafbf801a74675162d230503464f0d49e25b99cf7",
+  "coin": "ETH",
+  "expiry": "2024-06-28",
+  "kind": "mark",
+  "name": "ETHUSDT_240628-1h-2024-05.zip",
+  "month": "2024-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-05.zip",
+  "sha": "c89304e9ea46bb4c164bd239593587d40b7b4ccc8bcf41159f7c035cd4f7e61a",
+  "coin": "ETH",
+  "expiry": "2024-06-28",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2024-05.zip",
+  "month": "2024-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_240628/5m/ETHUSDT_240628-5m-2024-06.zip",
+  "sha": "41880ec20169c3f5cd6addc9854bd513fb090f3e00503d158f2b9bc49c7cb670",
+  "coin": "ETH",
+  "expiry": "2024-06-28",
+  "kind": "delivery",
+  "name": "ETHUSDT_240628-5m-2024-06.zip",
+  "month": "2024-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_240628/1h/ETHUSDT_240628-1h-2024-06.zip",
+  "sha": "5e7555bc319ed70b567ef4afc27240de893ee8f8ece47acf65a37efe0b404d48",
+  "coin": "ETH",
+  "expiry": "2024-06-28",
+  "kind": "mark",
+  "name": "ETHUSDT_240628-1h-2024-06.zip",
+  "month": "2024-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-06.zip",
+  "sha": "8687fe1dec24ec105776408c1e2009f7bce8f3055067504b7fd8366e8992ed67",
+  "coin": "ETH",
+  "expiry": "2024-06-28",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2024-06.zip",
+  "month": "2024-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_240927/5m/BTCUSDT_240927-5m-2024-07.zip",
+  "sha": "d865ce2fb639785b208e7082288683a9c8db87486f9dbe8871ff2dc0962a8783",
+  "coin": "BTC",
+  "expiry": "2024-09-27",
+  "kind": "delivery",
+  "name": "BTCUSDT_240927-5m-2024-07.zip",
+  "month": "2024-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_240927/1h/BTCUSDT_240927-1h-2024-07.zip",
+  "sha": "464c0492bb9a8ee7e718081cce10ea0f5797f07a348fad0e5049cf08dd62167e",
+  "coin": "BTC",
+  "expiry": "2024-09-27",
+  "kind": "mark",
+  "name": "BTCUSDT_240927-1h-2024-07.zip",
+  "month": "2024-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-07.zip",
+  "sha": "657f79d55b809ca18f242e950c916bbbe93c3d09697f0e330ba26b5a6a75a4e6",
+  "coin": "BTC",
+  "expiry": "2024-09-27",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2024-07.zip",
+  "month": "2024-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_240927/5m/BTCUSDT_240927-5m-2024-08.zip",
+  "sha": "0e7f86ba5f5d245e13ea7fb49b84bd8d6bc162a58faef438ff931d361fd12b57",
+  "coin": "BTC",
+  "expiry": "2024-09-27",
+  "kind": "delivery",
+  "name": "BTCUSDT_240927-5m-2024-08.zip",
+  "month": "2024-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_240927/1h/BTCUSDT_240927-1h-2024-08.zip",
+  "sha": "96a56c57475c7f359e94898dbd893fbe4d9b4f37c9b2b4d525624bb982029c0f",
+  "coin": "BTC",
+  "expiry": "2024-09-27",
+  "kind": "mark",
+  "name": "BTCUSDT_240927-1h-2024-08.zip",
+  "month": "2024-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-08.zip",
+  "sha": "5804758756c980445eb6bbba96f10bd98bb7da471b6041bc31337cb0c7236a16",
+  "coin": "BTC",
+  "expiry": "2024-09-27",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2024-08.zip",
+  "month": "2024-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_240927/5m/BTCUSDT_240927-5m-2024-09.zip",
+  "sha": "dae6526de90da975cbbe8f0f4685c369e505a8597001ccc9f1ca57c51d8562eb",
+  "coin": "BTC",
+  "expiry": "2024-09-27",
+  "kind": "delivery",
+  "name": "BTCUSDT_240927-5m-2024-09.zip",
+  "month": "2024-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_240927/1h/BTCUSDT_240927-1h-2024-09.zip",
+  "sha": "14364201789a2bfde8f85cdb4c546c75a8b8fc3ee42ebd09293a7e0af52de230",
+  "coin": "BTC",
+  "expiry": "2024-09-27",
+  "kind": "mark",
+  "name": "BTCUSDT_240927-1h-2024-09.zip",
+  "month": "2024-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-09.zip",
+  "sha": "15ffdcf3d23f9fb6743c54d9d783cdc20373aaf8f60fd949a85653e7bee29170",
+  "coin": "BTC",
+  "expiry": "2024-09-27",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2024-09.zip",
+  "month": "2024-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_240927/5m/ETHUSDT_240927-5m-2024-07.zip",
+  "sha": "44c94ea2214d9f45220fc26814eae15cf57e8bcbb645a97627f1fd6256c16ad5",
+  "coin": "ETH",
+  "expiry": "2024-09-27",
+  "kind": "delivery",
+  "name": "ETHUSDT_240927-5m-2024-07.zip",
+  "month": "2024-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_240927/1h/ETHUSDT_240927-1h-2024-07.zip",
+  "sha": "5044f6dd144e6aa2a5969ce056c689df51af9fac673f42c4ba5957b12035262b",
+  "coin": "ETH",
+  "expiry": "2024-09-27",
+  "kind": "mark",
+  "name": "ETHUSDT_240927-1h-2024-07.zip",
+  "month": "2024-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-07.zip",
+  "sha": "6232f987221a762ced83e01a342e20efd1c2512006c3179ce720249f4dcae34e",
+  "coin": "ETH",
+  "expiry": "2024-09-27",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2024-07.zip",
+  "month": "2024-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_240927/5m/ETHUSDT_240927-5m-2024-08.zip",
+  "sha": "f94075835b0560251cbe7d373bedf945b2a64640a289b106f667ff814b4298f2",
+  "coin": "ETH",
+  "expiry": "2024-09-27",
+  "kind": "delivery",
+  "name": "ETHUSDT_240927-5m-2024-08.zip",
+  "month": "2024-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_240927/1h/ETHUSDT_240927-1h-2024-08.zip",
+  "sha": "791211f60f429435b4c9590f9e40bfb8c56af07cb476ff52a53f391b22295901",
+  "coin": "ETH",
+  "expiry": "2024-09-27",
+  "kind": "mark",
+  "name": "ETHUSDT_240927-1h-2024-08.zip",
+  "month": "2024-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-08.zip",
+  "sha": "ac7339c51ee1ddfb193a2ed60b94c37f26fd992153697cec5dfd7b3fe8442b7f",
+  "coin": "ETH",
+  "expiry": "2024-09-27",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2024-08.zip",
+  "month": "2024-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_240927/5m/ETHUSDT_240927-5m-2024-09.zip",
+  "sha": "3cc86a3e446d26ef0cbdf6958ece9cad690fde8fb0720f5f92c1f3f52898c3eb",
+  "coin": "ETH",
+  "expiry": "2024-09-27",
+  "kind": "delivery",
+  "name": "ETHUSDT_240927-5m-2024-09.zip",
+  "month": "2024-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_240927/1h/ETHUSDT_240927-1h-2024-09.zip",
+  "sha": "775657e2207a0223114a950b8d3f5a3f933831f614a05d7b2f7779f6cd25c922",
+  "coin": "ETH",
+  "expiry": "2024-09-27",
+  "kind": "mark",
+  "name": "ETHUSDT_240927-1h-2024-09.zip",
+  "month": "2024-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-09.zip",
+  "sha": "eada3d2be75540fcb1b5c460ae54dd8e6d19acf663999d1e74588f540af5c3ac",
+  "coin": "ETH",
+  "expiry": "2024-09-27",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2024-09.zip",
+  "month": "2024-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_241227/5m/BTCUSDT_241227-5m-2024-10.zip",
+  "sha": "5173e597c0e0d7005ed697cbb5a97f99c6b91612312137220149c93eff9684ad",
+  "coin": "BTC",
+  "expiry": "2024-12-27",
+  "kind": "delivery",
+  "name": "BTCUSDT_241227-5m-2024-10.zip",
+  "month": "2024-10"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_241227/1h/BTCUSDT_241227-1h-2024-10.zip",
+  "sha": "1d69e6a34ac0bc986482cfa6f69f288c34fbd0da44d55217e71898dbd07c78e2",
+  "coin": "BTC",
+  "expiry": "2024-12-27",
+  "kind": "mark",
+  "name": "BTCUSDT_241227-1h-2024-10.zip",
+  "month": "2024-10"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-10.zip",
+  "sha": "024d574aec22d830443dfe557c12137d24423c18b228e2c10045851cd056434d",
+  "coin": "BTC",
+  "expiry": "2024-12-27",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2024-10.zip",
+  "month": "2024-10"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_241227/5m/BTCUSDT_241227-5m-2024-11.zip",
+  "sha": "ce37093f013a8f5efb93221bbca3c69951ee56f5285d148ab98b888bf48a5a83",
+  "coin": "BTC",
+  "expiry": "2024-12-27",
+  "kind": "delivery",
+  "name": "BTCUSDT_241227-5m-2024-11.zip",
+  "month": "2024-11"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_241227/1h/BTCUSDT_241227-1h-2024-11.zip",
+  "sha": "5cc8e392f0aed1757ada13b212da1955b1afc756854895dbf533b9e043ab55b9",
+  "coin": "BTC",
+  "expiry": "2024-12-27",
+  "kind": "mark",
+  "name": "BTCUSDT_241227-1h-2024-11.zip",
+  "month": "2024-11"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-11.zip",
+  "sha": "bf2ff598c07f5f78a4265c376b3a8f3277e39b42d66bf79610b8b3199a34fa45",
+  "coin": "BTC",
+  "expiry": "2024-12-27",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2024-11.zip",
+  "month": "2024-11"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_241227/5m/BTCUSDT_241227-5m-2024-12.zip",
+  "sha": "00cdac0caa86f810f8a3092afa1c12ff5c9bb8c6671636af0fe8b882323550aa",
+  "coin": "BTC",
+  "expiry": "2024-12-27",
+  "kind": "delivery",
+  "name": "BTCUSDT_241227-5m-2024-12.zip",
+  "month": "2024-12"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_241227/1h/BTCUSDT_241227-1h-2024-12.zip",
+  "sha": "0d1ae82273b4be47f46e5ee8af645e98dea94945012d6249f9b633314445f0bc",
+  "coin": "BTC",
+  "expiry": "2024-12-27",
+  "kind": "mark",
+  "name": "BTCUSDT_241227-1h-2024-12.zip",
+  "month": "2024-12"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2024-12.zip",
+  "sha": "261ced4d4a389f680ae730c53ba82b42f97f656b630352713e2d7fd738f57b8c",
+  "coin": "BTC",
+  "expiry": "2024-12-27",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2024-12.zip",
+  "month": "2024-12"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_241227/5m/ETHUSDT_241227-5m-2024-10.zip",
+  "sha": "4744d48a463637684642b86927a01ad34343b953470e4c872b32b463882e4d27",
+  "coin": "ETH",
+  "expiry": "2024-12-27",
+  "kind": "delivery",
+  "name": "ETHUSDT_241227-5m-2024-10.zip",
+  "month": "2024-10"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_241227/1h/ETHUSDT_241227-1h-2024-10.zip",
+  "sha": "94483de029abbde1f585ea05a44bb91f8a9f5944779f7356493a1302f7c22214",
+  "coin": "ETH",
+  "expiry": "2024-12-27",
+  "kind": "mark",
+  "name": "ETHUSDT_241227-1h-2024-10.zip",
+  "month": "2024-10"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-10.zip",
+  "sha": "62b30d2d48ce556936a33c7b524dfe2ccf257c514bfd548986da837c4b641e8c",
+  "coin": "ETH",
+  "expiry": "2024-12-27",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2024-10.zip",
+  "month": "2024-10"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_241227/5m/ETHUSDT_241227-5m-2024-11.zip",
+  "sha": "285f6436cd6de2279afb757aec85c4413d2136e6b108dc7205fe7030e7782edb",
+  "coin": "ETH",
+  "expiry": "2024-12-27",
+  "kind": "delivery",
+  "name": "ETHUSDT_241227-5m-2024-11.zip",
+  "month": "2024-11"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_241227/1h/ETHUSDT_241227-1h-2024-11.zip",
+  "sha": "7974962fd4809fb3d92a1b4da8501c8b4ba76a291218ac0fa84c63fb35dffdd6",
+  "coin": "ETH",
+  "expiry": "2024-12-27",
+  "kind": "mark",
+  "name": "ETHUSDT_241227-1h-2024-11.zip",
+  "month": "2024-11"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-11.zip",
+  "sha": "f6d6855da5a73afba5e8e6b349fbeb7dd676ba7799583c1652032843230b9310",
+  "coin": "ETH",
+  "expiry": "2024-12-27",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2024-11.zip",
+  "month": "2024-11"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_241227/5m/ETHUSDT_241227-5m-2024-12.zip",
+  "sha": "259bb923e3b243407e481db320d98c455a66bce397fb612af46845b41f9ddd43",
+  "coin": "ETH",
+  "expiry": "2024-12-27",
+  "kind": "delivery",
+  "name": "ETHUSDT_241227-5m-2024-12.zip",
+  "month": "2024-12"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_241227/1h/ETHUSDT_241227-1h-2024-12.zip",
+  "sha": "ed00db2e12ff3ced5a7ad5305e2594443f4fc27a44fd776445d7359b7423ce3e",
+  "coin": "ETH",
+  "expiry": "2024-12-27",
+  "kind": "mark",
+  "name": "ETHUSDT_241227-1h-2024-12.zip",
+  "month": "2024-12"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2024-12.zip",
+  "sha": "13f2c88d1a8a110262deae477c45b90550f1dbc3d74e3ad93fdc76232562d763",
+  "coin": "ETH",
+  "expiry": "2024-12-27",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2024-12.zip",
+  "month": "2024-12"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_250328/5m/BTCUSDT_250328-5m-2025-01.zip",
+  "sha": "c4e99fa721e2f894045a2d0f4456c7f9d455d2bfb80f341d31bbf89c258e0903",
+  "coin": "BTC",
+  "expiry": "2025-03-28",
+  "kind": "delivery",
+  "name": "BTCUSDT_250328-5m-2025-01.zip",
+  "month": "2025-01"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_250328/1h/BTCUSDT_250328-1h-2025-01.zip",
+  "sha": "34218d38f6ad9e1631ddfd46e01388de5e936553342ed58264bca02dfc57e3bf",
+  "coin": "BTC",
+  "expiry": "2025-03-28",
+  "kind": "mark",
+  "name": "BTCUSDT_250328-1h-2025-01.zip",
+  "month": "2025-01"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-01.zip",
+  "sha": "0c99422d64fa3cc58564cf77969fc5a96d6f44783c79ecfcf94b103753bf7570",
+  "coin": "BTC",
+  "expiry": "2025-03-28",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2025-01.zip",
+  "month": "2025-01"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_250328/5m/BTCUSDT_250328-5m-2025-02.zip",
+  "sha": "d2f133fc9c2655c79fe088eacecaa59f81395309c6da885e71798f84c1bf4b99",
+  "coin": "BTC",
+  "expiry": "2025-03-28",
+  "kind": "delivery",
+  "name": "BTCUSDT_250328-5m-2025-02.zip",
+  "month": "2025-02"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_250328/1h/BTCUSDT_250328-1h-2025-02.zip",
+  "sha": "df90c338c0043567c25e832397c2c6d0c76fe91f4438f3218aab154abad7d72e",
+  "coin": "BTC",
+  "expiry": "2025-03-28",
+  "kind": "mark",
+  "name": "BTCUSDT_250328-1h-2025-02.zip",
+  "month": "2025-02"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-02.zip",
+  "sha": "fdd6fb92b75bae5c02dd583b5be44ca6673d1807ce4b0c08160d3c5cf7677a46",
+  "coin": "BTC",
+  "expiry": "2025-03-28",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2025-02.zip",
+  "month": "2025-02"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_250328/5m/BTCUSDT_250328-5m-2025-03.zip",
+  "sha": "a4ee514c7506fb55579947eb91c4f2420478445ee07a56ad6f481275af3f63f0",
+  "coin": "BTC",
+  "expiry": "2025-03-28",
+  "kind": "delivery",
+  "name": "BTCUSDT_250328-5m-2025-03.zip",
+  "month": "2025-03"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_250328/1h/BTCUSDT_250328-1h-2025-03.zip",
+  "sha": "c629c80c1ec878134dbee954681096ac2c5641a000a18f42e011ec8e9575c18a",
+  "coin": "BTC",
+  "expiry": "2025-03-28",
+  "kind": "mark",
+  "name": "BTCUSDT_250328-1h-2025-03.zip",
+  "month": "2025-03"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-03.zip",
+  "sha": "46f83773b9cec38a09be429727a5a300ccca6d11c8e8ca5fa9545fad6eda131f",
+  "coin": "BTC",
+  "expiry": "2025-03-28",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2025-03.zip",
+  "month": "2025-03"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_250328/5m/ETHUSDT_250328-5m-2025-01.zip",
+  "sha": "49bd224b1270c52f714ce3d6c1c633870d2bcdbcefbb2d2d4fa94ff94587fcaa",
+  "coin": "ETH",
+  "expiry": "2025-03-28",
+  "kind": "delivery",
+  "name": "ETHUSDT_250328-5m-2025-01.zip",
+  "month": "2025-01"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_250328/1h/ETHUSDT_250328-1h-2025-01.zip",
+  "sha": "9e36fa30c554418af93ad178849906719e94194c5b8c55da8b2b5dd50b195ddb",
+  "coin": "ETH",
+  "expiry": "2025-03-28",
+  "kind": "mark",
+  "name": "ETHUSDT_250328-1h-2025-01.zip",
+  "month": "2025-01"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-01.zip",
+  "sha": "eca9862b43bf3acaf341334d1b2297f800e62ba083ebdd063fc3e01d1c3416cf",
+  "coin": "ETH",
+  "expiry": "2025-03-28",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2025-01.zip",
+  "month": "2025-01"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_250328/5m/ETHUSDT_250328-5m-2025-02.zip",
+  "sha": "59c7fe4bf1dc91c15bd7c5c89b4a3fb2e0e62b88f1ace3b123837e64604a778b",
+  "coin": "ETH",
+  "expiry": "2025-03-28",
+  "kind": "delivery",
+  "name": "ETHUSDT_250328-5m-2025-02.zip",
+  "month": "2025-02"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_250328/1h/ETHUSDT_250328-1h-2025-02.zip",
+  "sha": "eea5cef75f5b969b43dea7d63a3e45916d1ab3bfb0a80fd2270846d0c39dd75a",
+  "coin": "ETH",
+  "expiry": "2025-03-28",
+  "kind": "mark",
+  "name": "ETHUSDT_250328-1h-2025-02.zip",
+  "month": "2025-02"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-02.zip",
+  "sha": "fd6d5b1919b937798227d73f96ee87c33f0181dd279df4652f2c626344ced507",
+  "coin": "ETH",
+  "expiry": "2025-03-28",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2025-02.zip",
+  "month": "2025-02"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_250328/5m/ETHUSDT_250328-5m-2025-03.zip",
+  "sha": "0e3a7d77e66a3a9f9ca071ff7b86eb2212d4e54855b8b855f3071eae2a814b88",
+  "coin": "ETH",
+  "expiry": "2025-03-28",
+  "kind": "delivery",
+  "name": "ETHUSDT_250328-5m-2025-03.zip",
+  "month": "2025-03"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_250328/1h/ETHUSDT_250328-1h-2025-03.zip",
+  "sha": "337d2fb382f2d46b893bcdb83d94aa019ca5a9e26a7b6b0c75b4f685bd7066cf",
+  "coin": "ETH",
+  "expiry": "2025-03-28",
+  "kind": "mark",
+  "name": "ETHUSDT_250328-1h-2025-03.zip",
+  "month": "2025-03"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-03.zip",
+  "sha": "9f73747db3c7dd2e48574ddb8696dd2a7b685760ffc62a735d04b758afd09d8b",
+  "coin": "ETH",
+  "expiry": "2025-03-28",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2025-03.zip",
+  "month": "2025-03"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_250627/5m/BTCUSDT_250627-5m-2025-04.zip",
+  "sha": "99684f95e5d0dcd7bb6f1ad8db10d10fbd03244f4729396d5a857a976ee65e96",
+  "coin": "BTC",
+  "expiry": "2025-06-27",
+  "kind": "delivery",
+  "name": "BTCUSDT_250627-5m-2025-04.zip",
+  "month": "2025-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_250627/1h/BTCUSDT_250627-1h-2025-04.zip",
+  "sha": "88dfad86faf3722fe7418b72073c7136274935cbe3691cf2295d62417684b312",
+  "coin": "BTC",
+  "expiry": "2025-06-27",
+  "kind": "mark",
+  "name": "BTCUSDT_250627-1h-2025-04.zip",
+  "month": "2025-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-04.zip",
+  "sha": "9eda69fd858e9ced7e72cfbb75bffe34458763c37c8ee73910e572b4baba21ed",
+  "coin": "BTC",
+  "expiry": "2025-06-27",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2025-04.zip",
+  "month": "2025-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_250627/5m/BTCUSDT_250627-5m-2025-05.zip",
+  "sha": "04a5e0c95ec8c6cc73f4eee08a2f4cfac2f1581b9a911a76f4f8b0d191e36379",
+  "coin": "BTC",
+  "expiry": "2025-06-27",
+  "kind": "delivery",
+  "name": "BTCUSDT_250627-5m-2025-05.zip",
+  "month": "2025-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_250627/1h/BTCUSDT_250627-1h-2025-05.zip",
+  "sha": "961e4653a46bc89f2a1eccac31fc8f0df0f476d74c835bd81905c0dba063ed10",
+  "coin": "BTC",
+  "expiry": "2025-06-27",
+  "kind": "mark",
+  "name": "BTCUSDT_250627-1h-2025-05.zip",
+  "month": "2025-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-05.zip",
+  "sha": "073da284f178e72777abbfbcf79faa99fcf77bd69c4a678938abbf6cd7d14f5b",
+  "coin": "BTC",
+  "expiry": "2025-06-27",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2025-05.zip",
+  "month": "2025-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_250627/5m/BTCUSDT_250627-5m-2025-06.zip",
+  "sha": "cacd274b5c5063729c7056b76f722573edef0b5825591dc608a2b85f034ba3c6",
+  "coin": "BTC",
+  "expiry": "2025-06-27",
+  "kind": "delivery",
+  "name": "BTCUSDT_250627-5m-2025-06.zip",
+  "month": "2025-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_250627/1h/BTCUSDT_250627-1h-2025-06.zip",
+  "sha": "1c36326420b33608260a9f59bac721904b0bdf7c008293498a49c47f187460ec",
+  "coin": "BTC",
+  "expiry": "2025-06-27",
+  "kind": "mark",
+  "name": "BTCUSDT_250627-1h-2025-06.zip",
+  "month": "2025-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-06.zip",
+  "sha": "da39c04e24a90c87406b9030e1aaf376655ad59d4bc0496f38e4162a9babf514",
+  "coin": "BTC",
+  "expiry": "2025-06-27",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2025-06.zip",
+  "month": "2025-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_250627/5m/ETHUSDT_250627-5m-2025-04.zip",
+  "sha": "bf663e553872b2eef5cf60ab3e39cc007affff47b18c858273119d9942ec4e22",
+  "coin": "ETH",
+  "expiry": "2025-06-27",
+  "kind": "delivery",
+  "name": "ETHUSDT_250627-5m-2025-04.zip",
+  "month": "2025-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_250627/1h/ETHUSDT_250627-1h-2025-04.zip",
+  "sha": "4a5ce541268edcb920967fa12ae718eaaadf7ede91f734162032121d33493912",
+  "coin": "ETH",
+  "expiry": "2025-06-27",
+  "kind": "mark",
+  "name": "ETHUSDT_250627-1h-2025-04.zip",
+  "month": "2025-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-04.zip",
+  "sha": "08402491b8db2e1e7dcb20cef48fb670706640f1ba5345b366de3522a57d3782",
+  "coin": "ETH",
+  "expiry": "2025-06-27",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2025-04.zip",
+  "month": "2025-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_250627/5m/ETHUSDT_250627-5m-2025-05.zip",
+  "sha": "dee21fadc3503605e0ac9a2f3c1c76c5d5c482c9a107f014879cfc6515359f2f",
+  "coin": "ETH",
+  "expiry": "2025-06-27",
+  "kind": "delivery",
+  "name": "ETHUSDT_250627-5m-2025-05.zip",
+  "month": "2025-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_250627/1h/ETHUSDT_250627-1h-2025-05.zip",
+  "sha": "2f15ad8ad5963edc2dd34af9d49c8c6b60ad14695d8a68984de07b6b74317659",
+  "coin": "ETH",
+  "expiry": "2025-06-27",
+  "kind": "mark",
+  "name": "ETHUSDT_250627-1h-2025-05.zip",
+  "month": "2025-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-05.zip",
+  "sha": "478f3a5333295e8a28864ed3561f5597acdc9d2017077d2e9850ea30e435d2a6",
+  "coin": "ETH",
+  "expiry": "2025-06-27",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2025-05.zip",
+  "month": "2025-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_250627/5m/ETHUSDT_250627-5m-2025-06.zip",
+  "sha": "2adaeeb48512163c9541359e5978e5d954738fa7f5e44848517d883fcdb5fc8a",
+  "coin": "ETH",
+  "expiry": "2025-06-27",
+  "kind": "delivery",
+  "name": "ETHUSDT_250627-5m-2025-06.zip",
+  "month": "2025-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_250627/1h/ETHUSDT_250627-1h-2025-06.zip",
+  "sha": "a44db1253748a88df4617b88e6e5f38224169c5614a24fea9e4de86b72b3559e",
+  "coin": "ETH",
+  "expiry": "2025-06-27",
+  "kind": "mark",
+  "name": "ETHUSDT_250627-1h-2025-06.zip",
+  "month": "2025-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-06.zip",
+  "sha": "a546295240e8786b3f48670ae5e24f79381b338af97ed904de02adc73c03ce83",
+  "coin": "ETH",
+  "expiry": "2025-06-27",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2025-06.zip",
+  "month": "2025-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_250926/5m/BTCUSDT_250926-5m-2025-07.zip",
+  "sha": "05b3926a4c45724373b8c65a963693940a21ad3efe69096b5742f674fb20cc94",
+  "coin": "BTC",
+  "expiry": "2025-09-26",
+  "kind": "delivery",
+  "name": "BTCUSDT_250926-5m-2025-07.zip",
+  "month": "2025-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_250926/1h/BTCUSDT_250926-1h-2025-07.zip",
+  "sha": "c605a854da901949716af6981a039948b34fde149185937934e2cd3e6ef94e99",
+  "coin": "BTC",
+  "expiry": "2025-09-26",
+  "kind": "mark",
+  "name": "BTCUSDT_250926-1h-2025-07.zip",
+  "month": "2025-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-07.zip",
+  "sha": "2cea4750d51d9c064d674ec8d0d8d1f39448960284272fdc74698562c873bf0f",
+  "coin": "BTC",
+  "expiry": "2025-09-26",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2025-07.zip",
+  "month": "2025-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_250926/5m/BTCUSDT_250926-5m-2025-08.zip",
+  "sha": "31d3ea4d31bd65632a5ec6c7111368d983b8a6a1bc2d0ff6d87d932f796da742",
+  "coin": "BTC",
+  "expiry": "2025-09-26",
+  "kind": "delivery",
+  "name": "BTCUSDT_250926-5m-2025-08.zip",
+  "month": "2025-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_250926/1h/BTCUSDT_250926-1h-2025-08.zip",
+  "sha": "ee8c0b87c04b3095507cfdf5fe76067ceba514044e56da935e6482862952fd98",
+  "coin": "BTC",
+  "expiry": "2025-09-26",
+  "kind": "mark",
+  "name": "BTCUSDT_250926-1h-2025-08.zip",
+  "month": "2025-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-08.zip",
+  "sha": "7f78f6f88ae1946f8bd8312a37d1d74b24e24d6b13bc37d2909ad7c8c0c7e9ae",
+  "coin": "BTC",
+  "expiry": "2025-09-26",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2025-08.zip",
+  "month": "2025-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_250926/5m/BTCUSDT_250926-5m-2025-09.zip",
+  "sha": "cfaaf51b92ec7356bc2c62fabe098da80feb9a8175bb42cc3a9d43a043277423",
+  "coin": "BTC",
+  "expiry": "2025-09-26",
+  "kind": "delivery",
+  "name": "BTCUSDT_250926-5m-2025-09.zip",
+  "month": "2025-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_250926/1h/BTCUSDT_250926-1h-2025-09.zip",
+  "sha": "9adb9c6649c40ce9938b593f1743fdbce3c029a0f5d97283a2baddd9a29e1bfb",
+  "coin": "BTC",
+  "expiry": "2025-09-26",
+  "kind": "mark",
+  "name": "BTCUSDT_250926-1h-2025-09.zip",
+  "month": "2025-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-09.zip",
+  "sha": "dbfb8bc2f9343107c7a702acd6919d77060a8f7ea4b25359c71e5fc018a85209",
+  "coin": "BTC",
+  "expiry": "2025-09-26",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2025-09.zip",
+  "month": "2025-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_250926/5m/ETHUSDT_250926-5m-2025-07.zip",
+  "sha": "a5b73f9a2e22b3edb1bb8f9f10a5265d2147fa08495ecd5745fb1515616e7325",
+  "coin": "ETH",
+  "expiry": "2025-09-26",
+  "kind": "delivery",
+  "name": "ETHUSDT_250926-5m-2025-07.zip",
+  "month": "2025-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_250926/1h/ETHUSDT_250926-1h-2025-07.zip",
+  "sha": "eecf7368ac08c9b7084369fcf578bdb30fd3e079c85f938b71d53ce0f48246d0",
+  "coin": "ETH",
+  "expiry": "2025-09-26",
+  "kind": "mark",
+  "name": "ETHUSDT_250926-1h-2025-07.zip",
+  "month": "2025-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-07.zip",
+  "sha": "fd2af89a8b6dfddd3a2769bb5bd0244454340487a513ba99c86bb7425979c4d6",
+  "coin": "ETH",
+  "expiry": "2025-09-26",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2025-07.zip",
+  "month": "2025-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_250926/5m/ETHUSDT_250926-5m-2025-08.zip",
+  "sha": "6c1984c251602fd5d32ba52a3c3b02493368c3934c6b20a6be50e40e769846ba",
+  "coin": "ETH",
+  "expiry": "2025-09-26",
+  "kind": "delivery",
+  "name": "ETHUSDT_250926-5m-2025-08.zip",
+  "month": "2025-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_250926/1h/ETHUSDT_250926-1h-2025-08.zip",
+  "sha": "673d372748f9d9b3e1cfeb0d1cc11491c5e8b44612b40bafdb22ad14ac17f1cc",
+  "coin": "ETH",
+  "expiry": "2025-09-26",
+  "kind": "mark",
+  "name": "ETHUSDT_250926-1h-2025-08.zip",
+  "month": "2025-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-08.zip",
+  "sha": "f2d7687eecda432ce840b1320f868f56ab9ea0c2304b5fc83cefc5684696b344",
+  "coin": "ETH",
+  "expiry": "2025-09-26",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2025-08.zip",
+  "month": "2025-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_250926/5m/ETHUSDT_250926-5m-2025-09.zip",
+  "sha": "78dedad866876585a76d00eabe04a400036852d9ad484fd03a99de581fc5c5dd",
+  "coin": "ETH",
+  "expiry": "2025-09-26",
+  "kind": "delivery",
+  "name": "ETHUSDT_250926-5m-2025-09.zip",
+  "month": "2025-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_250926/1h/ETHUSDT_250926-1h-2025-09.zip",
+  "sha": "aa4b1ef1e82607f048957963ca4b7b44b2d200bb544450893cb71ac24f1ca51b",
+  "coin": "ETH",
+  "expiry": "2025-09-26",
+  "kind": "mark",
+  "name": "ETHUSDT_250926-1h-2025-09.zip",
+  "month": "2025-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-09.zip",
+  "sha": "71ee9f99652c07dcea827cd8f870cce49e77203d4c938f80b1c15ac9a4cef473",
+  "coin": "ETH",
+  "expiry": "2025-09-26",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2025-09.zip",
+  "month": "2025-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_251226/5m/BTCUSDT_251226-5m-2025-10.zip",
+  "sha": "54442d1280c722853318fdfa129ac2891848b4da7b72018a992224413ef4e152",
+  "coin": "BTC",
+  "expiry": "2025-12-26",
+  "kind": "delivery",
+  "name": "BTCUSDT_251226-5m-2025-10.zip",
+  "month": "2025-10"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_251226/1h/BTCUSDT_251226-1h-2025-10.zip",
+  "sha": "06c8ef711b905ef6e55dd4f5df89778b5432fbc91bb9122349142e1f68f5bdff",
+  "coin": "BTC",
+  "expiry": "2025-12-26",
+  "kind": "mark",
+  "name": "BTCUSDT_251226-1h-2025-10.zip",
+  "month": "2025-10"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-10.zip",
+  "sha": "fab262ca4318f8f65164ae33a020458439adc6f7bc2e59bbfce1886118d05a48",
+  "coin": "BTC",
+  "expiry": "2025-12-26",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2025-10.zip",
+  "month": "2025-10"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_251226/5m/BTCUSDT_251226-5m-2025-11.zip",
+  "sha": "177f40b7a412095a15ff58b86b77aa0babe75e1f4e2158de411bd059b50669b7",
+  "coin": "BTC",
+  "expiry": "2025-12-26",
+  "kind": "delivery",
+  "name": "BTCUSDT_251226-5m-2025-11.zip",
+  "month": "2025-11"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_251226/1h/BTCUSDT_251226-1h-2025-11.zip",
+  "sha": "c400172727d7c9d9f17fb14d6cee27bd4d3349e52890379d9aa7357617ebf7db",
+  "coin": "BTC",
+  "expiry": "2025-12-26",
+  "kind": "mark",
+  "name": "BTCUSDT_251226-1h-2025-11.zip",
+  "month": "2025-11"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-11.zip",
+  "sha": "2759d4be0fe68cc2be3d4d91940fcd95abc69f0c31f25d0b6cb5e0629c625d2d",
+  "coin": "BTC",
+  "expiry": "2025-12-26",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2025-11.zip",
+  "month": "2025-11"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_251226/5m/BTCUSDT_251226-5m-2025-12.zip",
+  "sha": "b27f7477887b7beaccfb488817a36d877520488d44550c190a2f8a84690fd586",
+  "coin": "BTC",
+  "expiry": "2025-12-26",
+  "kind": "delivery",
+  "name": "BTCUSDT_251226-5m-2025-12.zip",
+  "month": "2025-12"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_251226/1h/BTCUSDT_251226-1h-2025-12.zip",
+  "sha": "6fdfa3640e32a533aa67a224080ac80c50689ab6f779bdeba05a2184095c057d",
+  "coin": "BTC",
+  "expiry": "2025-12-26",
+  "kind": "mark",
+  "name": "BTCUSDT_251226-1h-2025-12.zip",
+  "month": "2025-12"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2025-12.zip",
+  "sha": "0e923a3d2ac4f6711d8c841220f4e5d2e479c1bdb40b41515eb250e16808304f",
+  "coin": "BTC",
+  "expiry": "2025-12-26",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2025-12.zip",
+  "month": "2025-12"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_251226/5m/ETHUSDT_251226-5m-2025-10.zip",
+  "sha": "71a99a6023c3cb5251baeda5bb4a92ae977e8ef4537ffc76b4fdfeeca426a465",
+  "coin": "ETH",
+  "expiry": "2025-12-26",
+  "kind": "delivery",
+  "name": "ETHUSDT_251226-5m-2025-10.zip",
+  "month": "2025-10"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_251226/1h/ETHUSDT_251226-1h-2025-10.zip",
+  "sha": "2bd97ffabaf180c3aa914ecd85137f2f2f8dab129767302d5b2f638fd48803a2",
+  "coin": "ETH",
+  "expiry": "2025-12-26",
+  "kind": "mark",
+  "name": "ETHUSDT_251226-1h-2025-10.zip",
+  "month": "2025-10"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-10.zip",
+  "sha": "597747fb89e6a6d2ed8029663a7f6310a5b8044b756cc59f4ce83dd3c34e95b2",
+  "coin": "ETH",
+  "expiry": "2025-12-26",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2025-10.zip",
+  "month": "2025-10"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_251226/5m/ETHUSDT_251226-5m-2025-11.zip",
+  "sha": "19ebaac72c8025bfcc26bea1190de16845a84bb955d0860f13552f1ec1b4040c",
+  "coin": "ETH",
+  "expiry": "2025-12-26",
+  "kind": "delivery",
+  "name": "ETHUSDT_251226-5m-2025-11.zip",
+  "month": "2025-11"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_251226/1h/ETHUSDT_251226-1h-2025-11.zip",
+  "sha": "e513cbeb7abea104daa93de7fd6c07c45b2c01617abdb61bc579e157b4f07b40",
+  "coin": "ETH",
+  "expiry": "2025-12-26",
+  "kind": "mark",
+  "name": "ETHUSDT_251226-1h-2025-11.zip",
+  "month": "2025-11"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-11.zip",
+  "sha": "49d6fe077f2f2da4febe18952866ff1b607d72a390306cd9fc74863dbfde4b89",
+  "coin": "ETH",
+  "expiry": "2025-12-26",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2025-11.zip",
+  "month": "2025-11"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_251226/5m/ETHUSDT_251226-5m-2025-12.zip",
+  "sha": "7f302fec2b5b9c05938bb99d22bacf015008e7dc37e21cd4be8925c36ec7fd5c",
+  "coin": "ETH",
+  "expiry": "2025-12-26",
+  "kind": "delivery",
+  "name": "ETHUSDT_251226-5m-2025-12.zip",
+  "month": "2025-12"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_251226/1h/ETHUSDT_251226-1h-2025-12.zip",
+  "sha": "9ff0dadfcd53b31886e47111090bbfdd998eae22f62ec7916331909c247f449b",
+  "coin": "ETH",
+  "expiry": "2025-12-26",
+  "kind": "mark",
+  "name": "ETHUSDT_251226-1h-2025-12.zip",
+  "month": "2025-12"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2025-12.zip",
+  "sha": "0723e20236ff44ecc65bc98b7e344fe6d1bcefd204e72684054064c295ca5c5e",
+  "coin": "ETH",
+  "expiry": "2025-12-26",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2025-12.zip",
+  "month": "2025-12"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_260327/5m/BTCUSDT_260327-5m-2026-01.zip",
+  "sha": "3ece848fae29b38d362c42a6ef5339df33055016d5aef343951f8a2cb007ae49",
+  "coin": "BTC",
+  "expiry": "2026-03-27",
+  "kind": "delivery",
+  "name": "BTCUSDT_260327-5m-2026-01.zip",
+  "month": "2026-01"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_260327/1h/BTCUSDT_260327-1h-2026-01.zip",
+  "sha": "450e80996122d0cd39c0abad3db8b2d96db140fe36ed5b03aab9f2b51f8f4ce2",
+  "coin": "BTC",
+  "expiry": "2026-03-27",
+  "kind": "mark",
+  "name": "BTCUSDT_260327-1h-2026-01.zip",
+  "month": "2026-01"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2026-01.zip",
+  "sha": "c092f3b26036f203bb5b11c28958574aa8501315ed26dd0f8c017051b9fb3abf",
+  "coin": "BTC",
+  "expiry": "2026-03-27",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2026-01.zip",
+  "month": "2026-01"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_260327/5m/BTCUSDT_260327-5m-2026-02.zip",
+  "sha": "b3c01197ee88753b218162857ac9483db8eaa6100eaff23e63d8c8dbbf10b3ee",
+  "coin": "BTC",
+  "expiry": "2026-03-27",
+  "kind": "delivery",
+  "name": "BTCUSDT_260327-5m-2026-02.zip",
+  "month": "2026-02"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_260327/1h/BTCUSDT_260327-1h-2026-02.zip",
+  "sha": "7aaa038a00f3df5d16d43e3472459fcd07d1f6248a07c0c7357ea8602d304443",
+  "coin": "BTC",
+  "expiry": "2026-03-27",
+  "kind": "mark",
+  "name": "BTCUSDT_260327-1h-2026-02.zip",
+  "month": "2026-02"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2026-02.zip",
+  "sha": "8be83befce2cd9bf0959c872d91108debd03e1b51a451bac3a56b8ddca196bb4",
+  "coin": "BTC",
+  "expiry": "2026-03-27",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2026-02.zip",
+  "month": "2026-02"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_260327/5m/BTCUSDT_260327-5m-2026-03.zip",
+  "sha": "9cc18d41f1b694c2731d77766f36854f2f549ca7f2c7d82fa7cf335181846884",
+  "coin": "BTC",
+  "expiry": "2026-03-27",
+  "kind": "delivery",
+  "name": "BTCUSDT_260327-5m-2026-03.zip",
+  "month": "2026-03"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_260327/1h/BTCUSDT_260327-1h-2026-03.zip",
+  "sha": "197f2d4f54942b5de54e90435ae95bef396a6ae93abd3bfb7880c5cb67290b61",
+  "coin": "BTC",
+  "expiry": "2026-03-27",
+  "kind": "mark",
+  "name": "BTCUSDT_260327-1h-2026-03.zip",
+  "month": "2026-03"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2026-03.zip",
+  "sha": "0302ccef9b3e5e38c35bc8667a1e890138c9136e89145688220eea99b748200e",
+  "coin": "BTC",
+  "expiry": "2026-03-27",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2026-03.zip",
+  "month": "2026-03"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_260327/5m/ETHUSDT_260327-5m-2026-01.zip",
+  "sha": "97400bad9bf3c3d95f2535b7c905896c5517286e0570aa05d49fa10647abbda4",
+  "coin": "ETH",
+  "expiry": "2026-03-27",
+  "kind": "delivery",
+  "name": "ETHUSDT_260327-5m-2026-01.zip",
+  "month": "2026-01"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_260327/1h/ETHUSDT_260327-1h-2026-01.zip",
+  "sha": "7d30bc4612b8335423af81117a27c1dff604e908cd8209862ee92186b418198f",
+  "coin": "ETH",
+  "expiry": "2026-03-27",
+  "kind": "mark",
+  "name": "ETHUSDT_260327-1h-2026-01.zip",
+  "month": "2026-01"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2026-01.zip",
+  "sha": "c0bd8615649919f64250f8a254b4a282933117e203f8cc9a831d3efd5a4e59d0",
+  "coin": "ETH",
+  "expiry": "2026-03-27",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2026-01.zip",
+  "month": "2026-01"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_260327/5m/ETHUSDT_260327-5m-2026-02.zip",
+  "sha": "5caeef30173c9191bdd751e23b1bc9fe6067902a94133401fa1801eaed5856b8",
+  "coin": "ETH",
+  "expiry": "2026-03-27",
+  "kind": "delivery",
+  "name": "ETHUSDT_260327-5m-2026-02.zip",
+  "month": "2026-02"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_260327/1h/ETHUSDT_260327-1h-2026-02.zip",
+  "sha": "4f8edf0d5c6ce1569997b771a064e3527f31c76b48ed2454e67a40b9d7e27607",
+  "coin": "ETH",
+  "expiry": "2026-03-27",
+  "kind": "mark",
+  "name": "ETHUSDT_260327-1h-2026-02.zip",
+  "month": "2026-02"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2026-02.zip",
+  "sha": "606781a505c76025b1be3e7c4a375037f63510293402775efed87a23801398b5",
+  "coin": "ETH",
+  "expiry": "2026-03-27",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2026-02.zip",
+  "month": "2026-02"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_260327/5m/ETHUSDT_260327-5m-2026-03.zip",
+  "sha": "ff55c3060250ca8e265535c6f92c52198795151161c30755d793518c4fd7e729",
+  "coin": "ETH",
+  "expiry": "2026-03-27",
+  "kind": "delivery",
+  "name": "ETHUSDT_260327-5m-2026-03.zip",
+  "month": "2026-03"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_260327/1h/ETHUSDT_260327-1h-2026-03.zip",
+  "sha": "8fe6a851b964fcbcbcc4e993fbecb01023210658a5f97de73b7cdcd6fec8dc0f",
+  "coin": "ETH",
+  "expiry": "2026-03-27",
+  "kind": "mark",
+  "name": "ETHUSDT_260327-1h-2026-03.zip",
+  "month": "2026-03"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2026-03.zip",
+  "sha": "ec2694016c1d41b815e9c403519c8971a454ef2276987f4ec5ad949bd33674eb",
+  "coin": "ETH",
+  "expiry": "2026-03-27",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2026-03.zip",
+  "month": "2026-03"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_260626/5m/BTCUSDT_260626-5m-2026-04.zip",
+  "sha": "35d136c97421eecd3ba8c4618d708211a2ff1a1f76d87f37e4d7d8b2488e9fb0",
+  "coin": "BTC",
+  "expiry": "2026-06-26",
+  "kind": "delivery",
+  "name": "BTCUSDT_260626-5m-2026-04.zip",
+  "month": "2026-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_260626/1h/BTCUSDT_260626-1h-2026-04.zip",
+  "sha": "3b61301cda6e8eab5c050258deae6f37edfbff52356362e19430be6b33332e74",
+  "coin": "BTC",
+  "expiry": "2026-06-26",
+  "kind": "mark",
+  "name": "BTCUSDT_260626-1h-2026-04.zip",
+  "month": "2026-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2026-04.zip",
+  "sha": "e2934467bdb6a000124948f4c8fef176e2066520a6b2e5a0522450fed51396f7",
+  "coin": "BTC",
+  "expiry": "2026-06-26",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2026-04.zip",
+  "month": "2026-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_260626/5m/BTCUSDT_260626-5m-2026-05.zip",
+  "sha": "625f712e5e36abcb9f620aa1c3a970267bb13b8cd4a7dc3e15ebfedecb1a0b48",
+  "coin": "BTC",
+  "expiry": "2026-06-26",
+  "kind": "delivery",
+  "name": "BTCUSDT_260626-5m-2026-05.zip",
+  "month": "2026-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_260626/1h/BTCUSDT_260626-1h-2026-05.zip",
+  "sha": "034c39595d6a7795edcb02c17d6549da44a213420a32342df6d5c7d48054638a",
+  "coin": "BTC",
+  "expiry": "2026-06-26",
+  "kind": "mark",
+  "name": "BTCUSDT_260626-1h-2026-05.zip",
+  "month": "2026-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2026-05.zip",
+  "sha": "b1a73378796bb62084c32ca5865903beeaf87d521d950d5e7776343f682dea93",
+  "coin": "BTC",
+  "expiry": "2026-06-26",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2026-05.zip",
+  "month": "2026-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_260626/5m/BTCUSDT_260626-5m-2026-06.zip",
+  "sha": "0d3e647cf7ba25ba727848991428cc2158d296bcc61d17baacec194998c7f823",
+  "coin": "BTC",
+  "expiry": "2026-06-26",
+  "kind": "delivery",
+  "name": "BTCUSDT_260626-5m-2026-06.zip",
+  "month": "2026-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_260626/1h/BTCUSDT_260626-1h-2026-06.zip",
+  "sha": "47e90498f1478b60ad14b23116b72e95eed9449b3b0422603deee06bbd080208",
+  "coin": "BTC",
+  "expiry": "2026-06-26",
+  "kind": "mark",
+  "name": "BTCUSDT_260626-1h-2026-06.zip",
+  "month": "2026-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2026-06.zip",
+  "sha": "782c555963c852ca768335de21d5743147e5d50bff449600f8fceb9ebe5273de",
+  "coin": "BTC",
+  "expiry": "2026-06-26",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2026-06.zip",
+  "month": "2026-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_260626/5m/ETHUSDT_260626-5m-2026-04.zip",
+  "sha": "c07351271bd21e9f91690276b7675f28c6c51680f7185daaf5da58c9d73d091a",
+  "coin": "ETH",
+  "expiry": "2026-06-26",
+  "kind": "delivery",
+  "name": "ETHUSDT_260626-5m-2026-04.zip",
+  "month": "2026-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_260626/1h/ETHUSDT_260626-1h-2026-04.zip",
+  "sha": "419b00d0a366a41bc700845806101955155801e93bddcc4ecbe0a08f500c17b3",
+  "coin": "ETH",
+  "expiry": "2026-06-26",
+  "kind": "mark",
+  "name": "ETHUSDT_260626-1h-2026-04.zip",
+  "month": "2026-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2026-04.zip",
+  "sha": "94c890bf844ef6c289bcf6d126869a39bbc457aac139a5e0b8cebdf2bef2e078",
+  "coin": "ETH",
+  "expiry": "2026-06-26",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2026-04.zip",
+  "month": "2026-04"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_260626/5m/ETHUSDT_260626-5m-2026-05.zip",
+  "sha": "ad39fa92b2d867de6a2d8cc1e3f2148b429443c4dafbaf3b4c70e11f19ee33cc",
+  "coin": "ETH",
+  "expiry": "2026-06-26",
+  "kind": "delivery",
+  "name": "ETHUSDT_260626-5m-2026-05.zip",
+  "month": "2026-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_260626/1h/ETHUSDT_260626-1h-2026-05.zip",
+  "sha": "bc597ef0239df08fb1b5eeb14d3501739651732b778cf45cfe8e2dacafb4c6f6",
+  "coin": "ETH",
+  "expiry": "2026-06-26",
+  "kind": "mark",
+  "name": "ETHUSDT_260626-1h-2026-05.zip",
+  "month": "2026-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2026-05.zip",
+  "sha": "3a642e9db105c9002210fc4d7f5a99a527d6b52d63823ae17076c1e2d2578eda",
+  "coin": "ETH",
+  "expiry": "2026-06-26",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2026-05.zip",
+  "month": "2026-05"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_260626/5m/ETHUSDT_260626-5m-2026-06.zip",
+  "sha": "c4f271a0a543de7f0c553aaa75e07ccbba64548f4673109ae00847a508bd184e",
+  "coin": "ETH",
+  "expiry": "2026-06-26",
+  "kind": "delivery",
+  "name": "ETHUSDT_260626-5m-2026-06.zip",
+  "month": "2026-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_260626/1h/ETHUSDT_260626-1h-2026-06.zip",
+  "sha": "fb8609dd14b06570b27fac384fda18bf757f41ad6a373b00a7413198bf6f4ae1",
+  "coin": "ETH",
+  "expiry": "2026-06-26",
+  "kind": "mark",
+  "name": "ETHUSDT_260626-1h-2026-06.zip",
+  "month": "2026-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2026-06.zip",
+  "sha": "f26819283e11870b0b206acea9e084bcd7e3c6a5fb2abb8800ac5a424959e49d",
+  "coin": "ETH",
+  "expiry": "2026-06-26",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2026-06.zip",
+  "month": "2026-06"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_260925/5m/BTCUSDT_260925-5m-2026-07.zip",
+  "sha": "92c7d82908bb4cf3ce1cbdec6d95de304aa66a56c9f81b2959717fb404a60a14",
+  "coin": "BTC",
+  "expiry": "2026-09-25",
+  "kind": "delivery",
+  "name": "BTCUSDT_260925-5m-2026-07.zip",
+  "month": "2026-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_260925/1h/BTCUSDT_260925-1h-2026-07.zip",
+  "sha": "3c296daa35cf046e335ebccc3744008719a842692a765968262047e827daa81a",
+  "coin": "BTC",
+  "expiry": "2026-09-25",
+  "kind": "mark",
+  "name": "BTCUSDT_260925-1h-2026-07.zip",
+  "month": "2026-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2026-07.zip",
+  "sha": "ec750f7aa69c8f842fa1464a90ad4aa92452cfa767df9e8d70dc484e466c8fc3",
+  "coin": "BTC",
+  "expiry": "2026-09-25",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2026-07.zip",
+  "month": "2026-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_260925/5m/BTCUSDT_260925-5m-2026-08.zip",
+  "sha": "071b023ac1ca09e4fc2c5fd8a7d8f29696e4e338ba5603632a57d9b653ba411f",
+  "coin": "BTC",
+  "expiry": "2026-09-25",
+  "kind": "delivery",
+  "name": "BTCUSDT_260925-5m-2026-08.zip",
+  "month": "2026-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_260925/1h/BTCUSDT_260925-1h-2026-08.zip",
+  "sha": "3f007a414449a8b87009ead8c59ecefe0bfaa6482f8dcc7a70bdff4d9a7ede3e",
+  "coin": "BTC",
+  "expiry": "2026-09-25",
+  "kind": "mark",
+  "name": "BTCUSDT_260925-1h-2026-08.zip",
+  "month": "2026-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2026-08.zip",
+  "sha": "14fd408e5d2902665c66b701e861b173568b66399e3fa462b94c766d209567d1",
+  "coin": "BTC",
+  "expiry": "2026-09-25",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2026-08.zip",
+  "month": "2026-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT_260925/5m/BTCUSDT_260925-5m-2026-09.zip",
+  "sha": "06a55ce1f20c6beb62476184703b5a155a9abe58076ebb028745ed0b8a66d18b",
+  "coin": "BTC",
+  "expiry": "2026-09-25",
+  "kind": "delivery",
+  "name": "BTCUSDT_260925-5m-2026-09.zip",
+  "month": "2026-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT_260925/1h/BTCUSDT_260925-1h-2026-09.zip",
+  "sha": "e24341b08b3181bcddf4f3d9915f21a4c52d4719f18cb67eaf12f3eb68d2c589",
+  "coin": "BTC",
+  "expiry": "2026-09-25",
+  "kind": "mark",
+  "name": "BTCUSDT_260925-1h-2026-09.zip",
+  "month": "2026-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2026-09.zip",
+  "sha": "3a2d163a2bd28ca614fa0840a92ecbcde0d9c4962b278dd619d5bf81a9918e26",
+  "coin": "BTC",
+  "expiry": "2026-09-25",
+  "kind": "perp",
+  "name": "BTCUSDT-5m-2026-09.zip",
+  "month": "2026-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_260925/5m/ETHUSDT_260925-5m-2026-07.zip",
+  "sha": "7d2006f875a3c1af3b0f42a7e69f20409410f952e8dc6624ab2f040e4af00d7f",
+  "coin": "ETH",
+  "expiry": "2026-09-25",
+  "kind": "delivery",
+  "name": "ETHUSDT_260925-5m-2026-07.zip",
+  "month": "2026-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_260925/1h/ETHUSDT_260925-1h-2026-07.zip",
+  "sha": "0fc6323d122f0e65bf30929072a92f78cdbb55100058125164f54948aeddba4b",
+  "coin": "ETH",
+  "expiry": "2026-09-25",
+  "kind": "mark",
+  "name": "ETHUSDT_260925-1h-2026-07.zip",
+  "month": "2026-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2026-07.zip",
+  "sha": "2e9ba157f21fbcb97f108dd263d572cd0b4d6cc1db7cd54446f762f4ce3e6dda",
+  "coin": "ETH",
+  "expiry": "2026-09-25",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2026-07.zip",
+  "month": "2026-07"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_260925/5m/ETHUSDT_260925-5m-2026-08.zip",
+  "sha": "e9d5625aae81b6c3074573b11349c1a063bd8db44ab93ae56d5f5c346392b027",
+  "coin": "ETH",
+  "expiry": "2026-09-25",
+  "kind": "delivery",
+  "name": "ETHUSDT_260925-5m-2026-08.zip",
+  "month": "2026-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_260925/1h/ETHUSDT_260925-1h-2026-08.zip",
+  "sha": "201719bc1bfedf160733059f56ec88e4d98287889be1304212f060249e29973c",
+  "coin": "ETH",
+  "expiry": "2026-09-25",
+  "kind": "mark",
+  "name": "ETHUSDT_260925-1h-2026-08.zip",
+  "month": "2026-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2026-08.zip",
+  "sha": "c7ac44cb1ac58dd231b1a94c9d68907e2b3a8079dbf2dd8a5e744a6234766d47",
+  "coin": "ETH",
+  "expiry": "2026-09-25",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2026-08.zip",
+  "month": "2026-08"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT_260925/5m/ETHUSDT_260925-5m-2026-09.zip",
+  "sha": "dd834a943c5aa885930135f5622d38e0d9e110b948a54641b6b1cc83d3989446",
+  "coin": "ETH",
+  "expiry": "2026-09-25",
+  "kind": "delivery",
+  "name": "ETHUSDT_260925-5m-2026-09.zip",
+  "month": "2026-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT_260925/1h/ETHUSDT_260925-1h-2026-09.zip",
+  "sha": "f8c82da2852d01ca72c841c8c44d8e8c6aa099e3547463a35e701740e4c55dbb",
+  "coin": "ETH",
+  "expiry": "2026-09-25",
+  "kind": "mark",
+  "name": "ETHUSDT_260925-1h-2026-09.zip",
+  "month": "2026-09"
+ },
+ {
+  "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2026-09.zip",
+  "sha": "143312487ffcc01c174156343fbf05ea48cbfa4e4602937caafb3e0ad3dbca9a",
+  "coin": "ETH",
+  "expiry": "2026-09-25",
+  "kind": "perp",
+  "name": "ETHUSDT-5m-2026-09.zip",
+  "month": "2026-09"
+ }
+]

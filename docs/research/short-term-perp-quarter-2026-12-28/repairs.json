@@ -1,0 +1,42 @@
+[
+ {
+  "sha": "ae45cfdb7685540866582b655cf0ee9dc983d9afda4439c3001e38a9b71de2af",
+  "url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/BTCUSDT_220930/1h/BTCUSDT_220930-1h-2022-07-31.zip"
+ },
+ {
+  "sha": "7f8caa64c3521f1ee8e788373333fdcbf0e410ab57b42386aac6a5b45bbd72d5",
+  "url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/BTCUSDT_221230/1h/BTCUSDT_221230-1h-2022-10-02.zip"
+ },
+ {
+  "sha": "1ac277bf17d7308716159645969b26666357865f155856896f6d85bf34f09b46",
+  "url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/BTCUSDT_230331/1h/BTCUSDT_230331-1h-2023-02-24.zip"
+ },
+ {
+  "sha": "d8a76ad3640712ba2c0562fbbe09d0ce58beb85f186fe539c15cce556e7fdc47",
+  "url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/ETHUSDT_210924/1h/ETHUSDT_210924-1h-2021-07-01.zip"
+ },
+ {
+  "sha": "966499d0a757d7d1267f3221cf3f32fe7212988db613987983a6cd2c69773040",
+  "url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/ETHUSDT_210924/1h/ETHUSDT_210924-1h-2021-07-24.zip"
+ },
+ {
+  "sha": "69e9f1241ea55efd274ea89cdac0b9ab26a68dfa8ada00a4a58997da844d75a3",
+  "url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/ETHUSDT_210924/1h/ETHUSDT_210924-1h-2021-07-25.zip"
+ },
+ {
+  "sha": "f1c3129d6355cdbae342f232bde1a271e7f79cf546f7f96e802ef06217b0a400",
+  "url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/ETHUSDT_210924/1h/ETHUSDT_210924-1h-2021-07-26.zip"
+ },
+ {
+  "sha": "4e7503a067a3b5322652be9db64d460f64e0ddc5bae784170355ff6c4bbe3914",
+  "url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/ETHUSDT_210924/1h/ETHUSDT_210924-1h-2021-07-27.zip"
+ },
+ {
+  "sha": "0db89cc8a3c60e748395c543aee023d66b19923bbc82b6b7c082d07950fb4187",
+  "url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/ETHUSDT_221230/1h/ETHUSDT_221230-1h-2022-10-02.zip"
+ },
+ {
+  "sha": "e8a42fac6aa04776b6c0b798b58d682a72611eabc07dd1af4d61ec77ab7abf9b",
+  "url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/ETHUSDT_230331/1h/ETHUSDT_230331-1h-2023-02-24.zip"
+ }
+]
