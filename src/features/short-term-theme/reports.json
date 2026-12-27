@@ -148,5 +148,6 @@
   "305": {"title": "中标之后还有收益吗？候选公示、通知书和电网订单", "dir": "short-term-award-2026-12-27", "chart": "viewer.html"},
   "306": {"title": "分红期间暂停与恢复转股，买入深市可转债", "dir": "short-term-cb-pause-2026-12-27", "chart": "viewer.html"},
   "307": {"title": "波动率期货升水与倒挂，买入正反向 ETF", "dir": "short-term-vx-curve-2026-12-27", "chart": "viewer.html"},
-  "308": {"title": "股指期货与合成期货的三腿价差", "dir": "short-term-parity-2026-12-27", "chart": "viewer.html"}
+  "308": {"title": "股指期货与合成期货的三腿价差", "dir": "short-term-parity-2026-12-27", "chart": "viewer.html"},
+  "309": {"title": "摘帽复牌后的十日收益", "dir": "short-term-uncap-2026-12-27", "chart": "viewer.html"}
 }
