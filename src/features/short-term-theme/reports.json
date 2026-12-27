@@ -151,5 +151,6 @@
   "308": {"title": "股指期货与合成期货的三腿价差", "dir": "short-term-parity-2026-12-27", "chart": "viewer.html"},
   "309": {"title": "摘帽复牌后的十日收益", "dir": "short-term-uncap-2026-12-27", "chart": "viewer.html"},
   "310": {"title": "补充质押、再质押与阴缩阳放", "dir": "short-term-pledge-2026-12-27", "chart": "viewer.html"},
-  "311": {"title": "越南春节六日中盘换仓与长假对照", "dir": "short-term-tet-2026-12-27", "chart": "viewer.html"}
+  "311": {"title": "越南春节六日中盘换仓与长假对照", "dir": "short-term-tet-2026-12-27", "chart": "viewer.html"},
+  "312": {"title": "内地春节换仓的净值与折溢价归因", "dir": "short-term-cny-nav-2026-12-27", "chart": "viewer.html"}
 }
