@@ -167,5 +167,6 @@
   "324": {"title": "港股盈喜和盈利预警后买入", "dir": "short-term-hk-disclosure-2026-12-27", "chart": "viewer.html"},
   "325": {"title": "控股股东协议转让价高于市价后跟买", "dir": "short-term-transfer-2026-12-27", "chart": "viewer.html"},
   "326": {"title": "春节期指五分钟价量核对", "dir": "short-term-cny-quotes-2026-12-28", "chart": "viewer.html"},
-  "327": {"title": "股指期货开盘半小时与尾盘方向", "dir": "short-term-intraday-2026-12-28", "chart": "viewer.html"}
+  "327": {"title": "股指期货开盘半小时与尾盘方向", "dir": "short-term-intraday-2026-12-28", "chart": "viewer.html"},
+  "328": {"title": "金银夜盘方向与日盘尾段", "dir": "short-term-metals-2026-12-28", "chart": "viewer.html"}
 }

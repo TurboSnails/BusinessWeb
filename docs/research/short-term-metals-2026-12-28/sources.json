@@ -1,0 +1,205 @@
+{
+  "daily": "https://www.shfe.com.cn/data/tradedata/future/dailydata/kx{}.dat",
+  "contracts": {
+    "AG1606": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AG/AG1606.csv",
+      "sha": "1a0451c2ed1bfb5c9cb9f7d8a334e21ddb3ded78",
+      "size": 1926069
+    },
+    "AG1612": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AG/AG1612.csv",
+      "sha": "34353ca77acaa1705230863d654227c396d0f99a",
+      "size": 1946001
+    },
+    "AG1706": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AG/AG1706.csv",
+      "sha": "6d260598544e3dde47d38b05301741c954361e36",
+      "size": 1930902
+    },
+    "AG1712": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AG/AG1712.csv",
+      "sha": "6b25d3b6f996db09ac62c2ad44527cd769a2cddf",
+      "size": 1960018
+    },
+    "AG1806": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AG/AG1806.csv",
+      "sha": "7c595769196d4bfd523047fe5c277b9b7f4263d0",
+      "size": 1952064
+    },
+    "AG1812": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AG/AG1812.csv",
+      "sha": "4610c82f1daca280d0123e87d77159da5e34b194",
+      "size": 1939107
+    },
+    "AG1906": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AG/AG1906.csv",
+      "sha": "f98e8063c629351b1f2338c3826ca0d0d924f94f",
+      "size": 1917908
+    },
+    "AG1912": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AG/AG1912.csv",
+      "sha": "c36d3a2614f81db5ce90bbeba098c67f9f962349",
+      "size": 1965016
+    },
+    "AG2006": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AG/AG2006.csv",
+      "sha": "979cf7a529073c20e4d1ea207deaecaf0cb7ed00",
+      "size": 1645799
+    },
+    "AG2012": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AG/AG2012.csv",
+      "sha": "d81a189ce326b4f3b4809875fa44bdf96e94cb27",
+      "size": 1670357
+    },
+    "AG2106": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AG/AG2106.csv",
+      "sha": "bdcb25e87ec8f4d2809eca4ebf42454a4bd888ca",
+      "size": 1925054
+    },
+    "AG2112": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AG/AG2112.csv",
+      "sha": "709005018b4908a9653720a400c05a990fcd0436",
+      "size": 1936538
+    },
+    "AG2206": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AG/AG2206.csv",
+      "sha": "1ed621550ed8f33fd3f003e155c4ea6a7e7c4639",
+      "size": 1899594
+    },
+    "AG2212": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AG/AG2212.csv",
+      "sha": "d9a53ccb1e07227633489b5e9fe9f37b9df575df",
+      "size": 1927366
+    },
+    "AG2306": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AG/AG2306.csv",
+      "sha": "3993cd0e8234e9f38a9b812b8e532aa57839fe0c",
+      "size": 1938367
+    },
+    "AG2312": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AG/AG2312.csv",
+      "sha": "95b024cbf222f37dae5bd3b6c5d2b542034d93e4",
+      "size": 1926028
+    },
+    "AG2406": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AG/AG2406.csv",
+      "sha": "0851058d0a615e714fd161105cef527b8703f1dd",
+      "size": 1881773
+    },
+    "AG2412": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AG/AG2412.csv",
+      "sha": "c3a52cd935542a786155b4184f15a742a52529fc",
+      "size": 1906124
+    },
+    "AG2506": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AG/AG2506.csv",
+      "sha": "763373751a486e0adf678e2f2f090ddc8226b064",
+      "size": 1794059
+    },
+    "AG2512": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AG/AG2512.csv",
+      "sha": "0673f1cfa551ed2d5ff74ec06bea8f36491311cc",
+      "size": 912581
+    },
+    "AU1606": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AU/AU1606.csv",
+      "sha": "c358f7b8ae789bcb77aa21d046a8a0885d839d97",
+      "size": 1986437
+    },
+    "AU1612": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AU/AU1612.csv",
+      "sha": "aee48b6fc29259e0592e60448b5cf314e625e4cc",
+      "size": 2021055
+    },
+    "AU1706": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AU/AU1706.csv",
+      "sha": "e0d8b5c75429625728224be949b6bb959c837798",
+      "size": 1987782
+    },
+    "AU1712": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AU/AU1712.csv",
+      "sha": "e53f581dce0222f4c5a11f0160359de7ebe43b9e",
+      "size": 2039078
+    },
+    "AU1806": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AU/AU1806.csv",
+      "sha": "c6f51ef2b6fc8929a799226ad08f644fffe26367",
+      "size": 2019266
+    },
+    "AU1812": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AU/AU1812.csv",
+      "sha": "b3917fe059451e3feaea6b3d17ef3ad87e8c1ea9",
+      "size": 2013382
+    },
+    "AU1906": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AU/AU1906.csv",
+      "sha": "c70151525aca3cddb0f0a071bd5e76d597e339a8",
+      "size": 1978647
+    },
+    "AU1912": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AU/AU1912.csv",
+      "sha": "26b80f70de555c47988c31f72a2e8ea208834f5c",
+      "size": 2023449
+    },
+    "AU2006": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AU/AU2006.csv",
+      "sha": "72dcdbefeb69537bed58e82f9024890940c81e3d",
+      "size": 1729274
+    },
+    "AU2012": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AU/AU2012.csv",
+      "sha": "f09a481079bcaad954d346903771c400f5dac1dd",
+      "size": 1768977
+    },
+    "AU2106": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AU/AU2106.csv",
+      "sha": "7565bb5583e351ab70f539cd1ac0526306b618b2",
+      "size": 2010369
+    },
+    "AU2112": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AU/AU2112.csv",
+      "sha": "3815739552e5ecf84524ed92b91bef9f2c230b19",
+      "size": 2002032
+    },
+    "AU2206": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AU/AU2206.csv",
+      "sha": "33999f7c86bdf5ac2525ab8659ffa53903bc93be",
+      "size": 1969607
+    },
+    "AU2212": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AU/AU2212.csv",
+      "sha": "8e6224512e09d8d45c6b9a66a1d95e4e60bb9e44",
+      "size": 2015545
+    },
+    "AU2306": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AU/AU2306.csv",
+      "sha": "c96881fa5771fc9c36fbe5f10879404c0120c48a",
+      "size": 1993920
+    },
+    "AU2312": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AU/AU2312.csv",
+      "sha": "8c066a48335cb70800b8d274885c939b7bac3597",
+      "size": 2026193
+    },
+    "AU2406": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AU/AU2406.csv",
+      "sha": "dd45cbcb9bb9ef2c73b245e7c63d0591f6bbc343",
+      "size": 1970814
+    },
+    "AU2412": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AU/AU2412.csv",
+      "sha": "e1173aa124146bf1391758db52ed17582534dd9f",
+      "size": 1997467
+    },
+    "AU2506": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AU/AU2506.csv",
+      "sha": "85779f00f8b21931da2b53e4c394ea96450567be",
+      "size": 1809125
+    },
+    "AU2512": {
+      "url": "https://raw.githubusercontent.com/Freddy-Hexas/china-futures-5min-2015-2025/1a402721d639432875504a343e2b9ffe9508cd36/5min/SHFE/AU/AU2512.csv",
+      "sha": "71ae38e25be0c188a595ab227db95488c0549bd4",
+      "size": 1038047
+    }
+  }
+}
