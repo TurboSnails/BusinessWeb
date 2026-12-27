@@ -27,7 +27,7 @@ test('两站的短线报告、交互图与仓库附件都有对应目标', () =>
     assert.equal(pages.get('research/short-term/' + file), readFileSync('docs/research/' + file, 'utf8'))
   }
   const ledger = readFileSync('docs/research/LEDGER.md', 'utf8').split('\n')
-  for (let id = 159; id <= 322; id++) {
+  for (let id = 159; id <= 323; id++) {
     const { title, dir, chart } = catalog[id]
     const line = ledger.find(row => row.startsWith(`| L-${id} |`))
     assert.ok(line?.includes(`[${title}](${dir}/`), `L-${id} 登记簿和目录应一致`)
@@ -126,6 +126,10 @@ test('两站的短线报告、交互图与仓库附件都有对应目标', () =>
   const sync = pages.get('research/short-term/short-term-funding-sync-2026-12-27/viewer.html')
   assert.match(sync, /href="RESULTS.html"/)
   assert.doesNotMatch(sync, /__DATA__/)
+  assert.match(review, /href="short-term-subsidy-2026-12-27\/viewer.html"/)
+  const subsidy = pages.get('research/short-term/short-term-subsidy-2026-12-27/viewer.html')
+  assert.match(subsidy, /href="RESULTS.html"/)
+  assert.doesNotMatch(subsidy, /__ROWS__/)
   const tracked = new Set(execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8', maxBuffer: 20_000_000 }).split('\0'))
   const repo = /^\/TurboSnails\/BusinessWeb\/(blob|tree)\/main\/(.+)$/
   for (const [name, html] of pages) {

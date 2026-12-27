@@ -162,5 +162,6 @@
   "319": {"title": "高资金费配对扩展至 BCH 与 XRP", "dir": "short-term-funding-risk-2026-12-27", "chart": "viewer.html"},
   "320": {"title": "股权激励授予公告后买入", "dir": "short-term-grants-2026-12-27", "chart": "viewer.html"},
   "321": {"title": "发布经济预测的议息夜", "dir": "short-term-fed-eve-2026-12-27", "chart": "viewer.html"},
-  "322": {"title": "高资金费配对的逐秒成交审计", "dir": "short-term-funding-sync-2026-12-27", "chart": "viewer.html"}
+  "322": {"title": "高资金费配对的逐秒成交审计", "dir": "short-term-funding-sync-2026-12-27", "chart": "viewer.html"},
+  "323": {"title": "收到政府补助后买入", "dir": "short-term-subsidy-2026-12-27", "chart": "viewer.html"}
 }

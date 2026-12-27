@@ -1,0 +1,542 @@
+[
+  {
+    "id": "1208800064",
+    "code": "603797",
+    "kind": "A",
+    "url": "https://static.cninfo.com.cn/finalpage/2020-11-26/1208800064.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1202431623",
+    "code": "600458",
+    "kind": "A",
+    "url": "https://static.cninfo.com.cn/finalpage/2016-06-29/1202431623.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": false,
+    "note": ""
+  },
+  {
+    "id": "1205243728",
+    "code": "000592",
+    "kind": "A",
+    "url": "https://static.cninfo.com.cn/finalpage/2018-08-01/1205243728.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "59613922",
+    "code": "000520",
+    "kind": "A",
+    "url": "https://static.cninfo.com.cn/finalpage/2011-06-30/59613922.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": false,
+    "note": ""
+  },
+  {
+    "id": "1208464079",
+    "code": "002645",
+    "kind": "A",
+    "url": "https://static.cninfo.com.cn/finalpage/2020-09-22/1208464079.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": false,
+    "note": ""
+  },
+  {
+    "id": "60438887",
+    "code": "000821",
+    "kind": "A",
+    "url": "https://static.cninfo.com.cn/finalpage/2012-01-13/60438887.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": false,
+    "note": ""
+  },
+  {
+    "id": "1209025095",
+    "code": "600623",
+    "kind": "A",
+    "url": "https://static.cninfo.com.cn/finalpage/2020-12-31/1209025095.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1202606693",
+    "code": "000911",
+    "kind": "A",
+    "url": "https://static.cninfo.com.cn/finalpage/2016-08-23/1202606693.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": false,
+    "note": ""
+  },
+  {
+    "id": "62874390",
+    "code": "600686",
+    "kind": "A",
+    "url": "https://static.cninfo.com.cn/finalpage/2013-07-27/62874390.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1206961865",
+    "code": "000952",
+    "kind": "A",
+    "url": "https://static.cninfo.com.cn/finalpage/2019-10-08/1206961865.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": false,
+    "note": ""
+  },
+  {
+    "id": "1203682119",
+    "code": "600640",
+    "kind": "A",
+    "url": "https://static.cninfo.com.cn/finalpage/2017-07-05/1203682119.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1200366914",
+    "code": "600470",
+    "kind": "A",
+    "url": "https://static.cninfo.com.cn/finalpage/2014-11-04/1200366914.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": false,
+    "note": ""
+  },
+  {
+    "id": "1205965514",
+    "code": "002053",
+    "kind": "A",
+    "url": "https://static.cninfo.com.cn/finalpage/2019-03-30/1205965514.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": false,
+    "note": ""
+  },
+  {
+    "id": "60363427",
+    "code": "000050",
+    "kind": "A",
+    "url": "https://static.cninfo.com.cn/finalpage/2011-12-24/60363427.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": false,
+    "note": ""
+  },
+  {
+    "id": "62093049",
+    "code": "600303",
+    "kind": "A",
+    "url": "https://static.cninfo.com.cn/finalpage/2013-02-01/62093049.PDF",
+    "bodyReceipt": "pastOnly",
+    "intervalTotal": false,
+    "note": "会计处理复函，款项是前一年收到"
+  },
+  {
+    "id": "1205529440",
+    "code": "002132",
+    "kind": "B",
+    "url": "https://static.cninfo.com.cn/finalpage/2018-10-24/1205529440.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": false,
+    "note": ""
+  },
+  {
+    "id": "1214999740",
+    "code": "002886",
+    "kind": "B",
+    "url": "https://static.cninfo.com.cn/finalpage/2022-11-02/1214999740.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": false,
+    "note": ""
+  },
+  {
+    "id": "1204589957",
+    "code": "601608",
+    "kind": "B",
+    "url": "https://static.cninfo.com.cn/finalpage/2018-04-05/1204589957.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1207636493",
+    "code": "000850",
+    "kind": "B",
+    "url": "https://static.cninfo.com.cn/finalpage/2020-04-28/1207636493.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": false,
+    "note": ""
+  },
+  {
+    "id": "1207712901",
+    "code": "603566",
+    "kind": "B",
+    "url": "https://static.cninfo.com.cn/finalpage/2020-05-08/1207712901.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1216642247",
+    "code": "300919",
+    "kind": "B",
+    "url": "https://static.cninfo.com.cn/finalpage/2023-04-27/1216642247.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1207376652",
+    "code": "600222",
+    "kind": "B",
+    "url": "https://static.cninfo.com.cn/finalpage/2020-03-17/1207376652.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1209015162",
+    "code": "002428",
+    "kind": "B",
+    "url": "https://static.cninfo.com.cn/finalpage/2020-12-30/1209015162.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1206486361",
+    "code": "600571",
+    "kind": "B",
+    "url": "https://static.cninfo.com.cn/finalpage/2019-08-01/1206486361.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1205493063",
+    "code": "600509",
+    "kind": "B",
+    "url": "https://static.cninfo.com.cn/finalpage/2018-10-12/1205493063.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": false,
+    "note": ""
+  },
+  {
+    "id": "1214080258",
+    "code": "600619",
+    "kind": "B",
+    "url": "https://static.cninfo.com.cn/finalpage/2022-07-20/1214080258.PDF",
+    "bodyReceipt": "unclear",
+    "intervalTotal": true,
+    "note": "标题写收到，正文列累计获得和获得时间"
+  },
+  {
+    "id": "1208419629",
+    "code": "000488",
+    "kind": "B",
+    "url": "https://static.cninfo.com.cn/finalpage/2020-09-10/1208419629.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": false,
+    "note": ""
+  },
+  {
+    "id": "1204486144",
+    "code": "600882",
+    "kind": "B",
+    "url": "https://static.cninfo.com.cn/finalpage/2018-03-17/1204486144.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": false,
+    "note": ""
+  },
+  {
+    "id": "1204944523",
+    "code": "002132",
+    "kind": "B",
+    "url": "https://static.cninfo.com.cn/finalpage/2018-05-16/1204944523.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": false,
+    "note": ""
+  },
+  {
+    "id": "1202799269",
+    "code": "600509",
+    "kind": "B",
+    "url": "https://static.cninfo.com.cn/finalpage/2016-10-28/1202799269.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": false,
+    "note": ""
+  },
+  {
+    "id": "1210842984",
+    "code": "688363",
+    "kind": "C",
+    "url": "https://static.cninfo.com.cn/finalpage/2021-08-25/1210842984.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1201925829",
+    "code": "600361",
+    "kind": "C",
+    "url": "https://static.cninfo.com.cn/finalpage/2016-01-20/1201925829.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1207830177",
+    "code": "300213",
+    "kind": "C",
+    "url": "https://static.cninfo.com.cn/finalpage/2020-05-19/1207830177.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": false,
+    "note": ""
+  },
+  {
+    "id": "1211467883",
+    "code": "603308",
+    "kind": "C",
+    "url": "https://static.cninfo.com.cn/finalpage/2021-11-03/1211467883.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1205714677",
+    "code": "000519",
+    "kind": "C",
+    "url": "https://static.cninfo.com.cn/finalpage/2019-01-08/1205714677.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1204902982",
+    "code": "000546",
+    "kind": "C",
+    "url": "https://static.cninfo.com.cn/finalpage/2018-05-03/1204902982.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1204297568",
+    "code": "601727",
+    "kind": "C",
+    "url": "https://static.cninfo.com.cn/finalpage/2018-01-03/1204297568.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1204290542",
+    "code": "000868",
+    "kind": "C",
+    "url": "https://static.cninfo.com.cn/finalpage/2017-12-30/1204290542.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1205704005",
+    "code": "603308",
+    "kind": "C",
+    "url": "https://static.cninfo.com.cn/finalpage/2019-01-03/1205704005.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "62936237",
+    "code": "600361",
+    "kind": "C",
+    "url": "https://static.cninfo.com.cn/finalpage/2013-08-14/62936237.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1215484799",
+    "code": "688295",
+    "kind": "C",
+    "url": "https://static.cninfo.com.cn/finalpage/2022-12-30/1215484799.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1203769972",
+    "code": "601777",
+    "kind": "C",
+    "url": "https://static.cninfo.com.cn/finalpage/2017-08-08/1203769972.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1209033790",
+    "code": "600116",
+    "kind": "C",
+    "url": "https://static.cninfo.com.cn/finalpage/2021-01-04/1209033790.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1215407268",
+    "code": "603966",
+    "kind": "C",
+    "url": "https://static.cninfo.com.cn/finalpage/2022-12-21/1215407268.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1208454283",
+    "code": "300748",
+    "kind": "C",
+    "url": "https://static.cninfo.com.cn/finalpage/2020-09-17/1208454283.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1214986315",
+    "code": "300298",
+    "kind": "D",
+    "url": "https://static.cninfo.com.cn/finalpage/2022-11-01/1214986315.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": false,
+    "note": ""
+  },
+  {
+    "id": "1212764432",
+    "code": "001696",
+    "kind": "D",
+    "url": "https://static.cninfo.com.cn/finalpage/2022-04-01/1212764432.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1205490845",
+    "code": "002031",
+    "kind": "D",
+    "url": "https://static.cninfo.com.cn/finalpage/2018-10-11/1205490845.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1207028904",
+    "code": "600117",
+    "kind": "D",
+    "url": "https://static.cninfo.com.cn/finalpage/2019-10-29/1207028904.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1207157418",
+    "code": "601808",
+    "kind": "D",
+    "url": "https://static.cninfo.com.cn/finalpage/2019-12-12/1207157418.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1216700856",
+    "code": "000066",
+    "kind": "D",
+    "url": "https://static.cninfo.com.cn/finalpage/2023-04-29/1216700856.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1208624201",
+    "code": "300618",
+    "kind": "D",
+    "url": "https://static.cninfo.com.cn/finalpage/2020-10-27/1208624201.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1209648608",
+    "code": "603180",
+    "kind": "D",
+    "url": "https://static.cninfo.com.cn/finalpage/2021-04-08/1209648608.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1207087348",
+    "code": "000925",
+    "kind": "D",
+    "url": "https://static.cninfo.com.cn/finalpage/2019-11-14/1207087348.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1206300431",
+    "code": "600525",
+    "kind": "D",
+    "url": "https://static.cninfo.com.cn/finalpage/2019-05-24/1206300431.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1211217445",
+    "code": "002536",
+    "kind": "D",
+    "url": "https://static.cninfo.com.cn/finalpage/2021-10-09/1211217445.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": "正文的起止年份倒置，只有累计收到的表述可用"
+  },
+  {
+    "id": "1205427922",
+    "code": "000546",
+    "kind": "D",
+    "url": "https://static.cninfo.com.cn/finalpage/2018-09-11/1205427922.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": false,
+    "note": ""
+  },
+  {
+    "id": "1207253358",
+    "code": "002747",
+    "kind": "D",
+    "url": "https://static.cninfo.com.cn/finalpage/2020-01-16/1207253358.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  },
+  {
+    "id": "1211404523",
+    "code": "688369",
+    "kind": "D",
+    "url": "https://static.cninfo.com.cn/finalpage/2021-10-28/1211404523.PDF",
+    "bodyReceipt": "unclear",
+    "intervalTotal": true,
+    "note": "仅见累计获得，未确认到账"
+  },
+  {
+    "id": "1207106672",
+    "code": "000620",
+    "kind": "D",
+    "url": "https://static.cninfo.com.cn/finalpage/2019-11-22/1207106672.PDF",
+    "bodyReceipt": "yes",
+    "intervalTotal": true,
+    "note": ""
+  }
+]
