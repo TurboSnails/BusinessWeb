@@ -1,0 +1,58 @@
+[
+  {
+    "asof": "2023-01-16",
+    "perShare": 8374.87,
+    "column": "last",
+    "url": "https://cafef1.mediacdn.vn/download/190123/fuedcmid-thong-bao-thay-doi-gia-tri-tai-san-rong-ngay-17-01-2023-0.pdf",
+    "sha256": "69800f50d137b3ff6fababd5ee78784be2488ddc4e4fd34b6d4a0ac221e47226"
+  },
+  {
+    "asof": "2023-01-31",
+    "perShare": 8818.96,
+    "column": "this",
+    "url": "https://cafef1.mediacdn.vn/download/020223/fuedcmid-thong-bao-thay-doi-gia-tri-tai-san-rong-ngay-31-01-2023-0.pdf",
+    "sha256": "74eb7605b2c6798aeb36ad3ad5dfff9566db5f806dc99a453f7d00bec8da06fa"
+  },
+  {
+    "asof": "2024-02-02",
+    "perShare": null,
+    "column": "mismatch:2024-02-04",
+    "url": "https://cafef1.mediacdn.vn/download/070224/fuedcmid-thong-bao-thay-doi-gia-tri-tai-san-rong-ngay-05-02-2024-0.pdf",
+    "sha256": "79c0791751039aa7ac6f8d82c544d62b1719ce23fda5ca11c4698aa4e6d4dc0c"
+  },
+  {
+    "asof": "2024-02-19",
+    "perShare": 11224.65,
+    "column": "this",
+    "url": "https://cafef1.mediacdn.vn/download/220224/fuedcmid-thong-bao-thay-doi-gia-tri-tai-san-rong-ngay-19-02-2024-0.pdf",
+    "sha256": "cac1859a069250168eaa7e266123725d27cfa63c2405b0d7c92a6066aa209b55"
+  },
+  {
+    "asof": "2025-01-21",
+    "perShare": 11531.19,
+    "column": "this",
+    "url": "https://cafef1.mediacdn.vn/download/240125/fuedcmid-thong-bao-thay-doi-gia-tri-tai-san-rong-ngay-21-01-2025-0.pdf",
+    "sha256": "28f7fa1ad1636ccec852aeca97a288a21a2e0c3917b106c6e22d092d6db5e2af"
+  },
+  {
+    "asof": "2025-02-05",
+    "perShare": 11994.24,
+    "column": "this",
+    "url": "https://cafef1.mediacdn.vn/download/070225/fuedcmid-thong-bao-thay-doi-gia-tri-tai-san-rong-ngay-05-02-2025-0.pdf",
+    "sha256": "1e34042636af451c8a0f2d74a4efee154cc95362409b2cf2c40706fcaf400d59"
+  },
+  {
+    "asof": "2026-02-10",
+    "perShare": 13263.18,
+    "column": "this",
+    "url": "https://static2.vietstock.vn/vietstock/2026/2/12/20260212___fuedcmid___nav_ngay_10_02_2026_signed.pdf",
+    "sha256": "7450fcf318137bab66d4587daa4743a2c3c654782965c8b0f94a1c7aae949735"
+  },
+  {
+    "asof": "2026-02-25",
+    "perShare": 14141.38,
+    "column": "this",
+    "url": "https://static2.vietstock.vn/vietstock/2026/2/27/20260227___fuedcmid___nav_ngay_25_02_2026_signed.pdf",
+    "sha256": "d78b69c540a5ba7b73718cd58e85101b53f7d9e519b30b98dd8510aca9fe507f"
+  }
+]
