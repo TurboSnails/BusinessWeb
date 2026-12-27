@@ -153,5 +153,6 @@
   "310": {"title": "补充质押、再质押与阴缩阳放", "dir": "short-term-pledge-2026-12-27", "chart": "viewer.html"},
   "311": {"title": "越南春节六日中盘换仓与长假对照", "dir": "short-term-tet-2026-12-27", "chart": "viewer.html"},
   "312": {"title": "内地春节换仓的净值与折溢价归因", "dir": "short-term-cny-nav-2026-12-27", "chart": "viewer.html"},
-  "313": {"title": "美国石油库存周报后买能源股", "dir": "short-term-oil-2026-12-27", "chart": "viewer.html"}
+  "313": {"title": "美国石油库存周报后买能源股", "dir": "short-term-oil-2026-12-27", "chart": "viewer.html"},
+  "314": {"title": "中签可转债，首日开盘卖还是次日卖？", "dir": "short-term-cb-sale-2026-12-27", "chart": "viewer.html"}
 }
