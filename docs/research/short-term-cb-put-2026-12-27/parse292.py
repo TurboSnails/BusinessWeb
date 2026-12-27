@@ -3,9 +3,10 @@
 import re
 from datetime import date
 
-from events209 import IX, m, read
-
 from fetch292 import CACHE
+
+# isort: split
+from events209 import IX, m, read
 
 
 def get_bonds():
