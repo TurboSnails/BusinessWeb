@@ -12,8 +12,8 @@ FLOW = ["F", "T", "D", "A"]
 RULES = ["P", "B", "PB", "PN"]
 
 
-def load():
-    frame = pd.read_csv(ROOT / "panel.csv.gz")
+def load(root=ROOT):
+    frame = pd.read_csv(root / "panel.csv.gz")
     days = np.sort(frame.date.unique())
     codes = np.sort(frame.code.unique())
     panels = {
@@ -202,7 +202,7 @@ def holm(ps):
     return h
 
 
-def summarize(df, pairs, days, W):
+def summarize(df, pairs, days, W, split=20260401):
     x = df.loc[pairs[:, 0]].reset_index(drop=True)
     y = df.loc[pairs[:, 1]].reset_index(drop=True)
 
@@ -221,8 +221,8 @@ def summarize(df, pairs, days, W):
         n=len(x),
         unique_controls=y[["date", "code"]].drop_duplicates().shape[0],
         days=int(daily.net.count()),
-        early=daily.loc[:20260331, "diff"].mean(),
-        late=daily.loc[20260401:, "diff"].mean(),
+        early=daily.loc[: split - 1, "diff"].mean(),
+        late=daily.loc[split:, "diff"].mean(),
         trimmed=daily["diff"].dropna().sort_values().iloc[:-3].mean(),
         counts={
             k: [int(x[k].sum()), int(y[k].sum())]
@@ -255,8 +255,8 @@ def summarize(df, pairs, days, W):
                 treated=day(left).mean(),
                 control=day(right).mean(),
                 n=int(ok.sum()),
-                early=diff.loc[:20260331].mean(),
-                late=diff.loc[20260401:].mean(),
+                early=diff.loc[: split - 1].mean(),
+                late=diff.loc[split:].mean(),
             )
             if k != "B":
                 st["flat"] = [
@@ -268,14 +268,14 @@ def summarize(df, pairs, days, W):
     return r, daily
 
 
-def save(frame, name):
-    (ROOT / name).write_bytes(
+def save(frame, name, root=ROOT):
+    (root / name).write_bytes(
         gzip.compress(frame.to_csv(index=False, float_format="%.12g").encode(), mtime=0)
     )
 
 
-def main():
-    days, codes, a = load()
+def main(root=ROOT, split=20260401):
+    days, codes, a = load(root)
     df = panel(days, codes, a)
     axis = days[10:-9]
     W = weights(len(axis))
@@ -295,7 +295,7 @@ def main():
     ]:
         tr = df[signal]
         pair = match(tr, df[base])
-        r, table = summarize(df, pair, axis, W)
+        r, table = summarize(df, pair, axis, W, split)
         r.update(
             signals=len(tr),
             rawMeans=tr.groupby("date")[["net", "gross"]].mean().mean().to_dict(),
@@ -330,10 +330,10 @@ def main():
             and not any(r["counts"]["loss"] + r["counts"]["lateloss"])
         )
         print(k, {n: v for n, v in r.items() if n != "flows"})
-    save(df.rename_axis("id").reset_index(), "signals.csv.gz")
-    save(pd.concat(pairs), "pairs.csv.gz")
-    save(pd.concat(daily), "daily.csv.gz")
-    (ROOT / "results.json").write_text(
+    save(df.rename_axis("id").reset_index(), "signals.csv.gz", root)
+    save(pd.concat(pairs), "pairs.csv.gz", root)
+    save(pd.concat(daily), "daily.csv.gz", root)
+    (root / "results.json").write_text(
         json.dumps(res, ensure_ascii=False, allow_nan=False, indent=2) + "\n"
     )
 
