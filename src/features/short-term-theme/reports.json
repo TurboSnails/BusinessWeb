@@ -170,5 +170,6 @@
   "327": {"title": "股指期货开盘半小时与尾盘方向", "dir": "short-term-intraday-2026-12-28", "chart": "viewer.html"},
   "328": {"title": "金银夜盘方向与日盘尾段", "dir": "short-term-metals-2026-12-28", "chart": "viewer.html"},
   "329": {"title": "高管辞职、接任安排与阴缩阳放", "dir": "short-term-executives-2026-12-28", "chart": "viewer.html"},
-  "330": {"title": "短线账户的利息与选股盈亏", "dir": "short-term-repo-balance-2026-12-28", "chart": "viewer.html"}
+  "330": {"title": "短线账户的利息与选股盈亏", "dir": "short-term-repo-balance-2026-12-28", "chart": "viewer.html"},
+  "331": {"title": "同类公告中阴缩阳放的增量", "dir": "short-term-volume-events-2026-12-28", "chart": "viewer.html"}
 }
