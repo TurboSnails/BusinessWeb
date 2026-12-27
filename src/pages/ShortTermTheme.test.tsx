@@ -110,7 +110,9 @@ describe('短线策略页：收起后的结论', () => {
     expect(toggle.getAttribute('aria-expanded')).toBe('false')
     fireEvent.click(toggle)
     expect(toggle.getAttribute('aria-expanded')).toBe('true')
-    expect(document.getElementById(toggle.getAttribute('aria-controls')!)!.querySelectorAll('a')).toHaveLength(5)
+    const links = document.getElementById(toggle.getAttribute('aria-controls')!)!.querySelectorAll('a')
+    expect(links).toHaveLength(6)
+    expect(Array.from(links, link => link.href)).toContainEqual(expect.stringMatching(/short-term-review-2026-12-28\.html$/))
   })
 
   it('读取失败：写还没有数据，重试按钮不藏起来', async () => {

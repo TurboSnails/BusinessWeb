@@ -209,6 +209,7 @@ export default function ShortTermTheme(): JSX.Element {
           研究报告与图表 <ChevronDown size={16} aria-hidden="true" />
         </button>
         <nav className="st-research" id="st-research" aria-label="短线研究报告">
+          <a href={`${import.meta.env.BASE_URL}research/short-term/short-term-review-2026-12-28.html`}>12 月 28 日研究汇总</a>
           <a href={`${import.meta.env.BASE_URL}research/short-term/short-term-review-2026-12-27.html`}>12 月 27 日研究汇总</a>
           <a href={`${import.meta.env.BASE_URL}research/short-term/short-term-review-2026-12-26.html`}>12 月 26 日研究汇总</a>
           <a href={`${import.meta.env.BASE_URL}research/short-term/short-term-review-2026-12-25.html`}>12 月 25 日研究汇总</a>

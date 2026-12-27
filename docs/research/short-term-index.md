@@ -1,6 +1,6 @@
 # 短线策略分类总览
 
-L-159 至 L-325 · 67 组策略 · 167 个研究编号 · 166 份结果文档 · 126 张交互图。L-178 与 L-179 共用一份报告。
+L-159 至 L-327 · 68 组策略 · 169 个研究编号 · 168 份结果文档 · 128 张交互图。L-178 与 L-179 共用一份报告。
 
 [策略组表](short-term-groups.csv) · [逐项研究明细](short-term-studies.csv) · [研究登记簿](LEDGER.md)
 
@@ -11,10 +11,10 @@ L-159 至 L-325 · 67 组策略 · 167 个研究编号 · 166 份结果文档 ·
 |[A 股选股](#market-0)|0|9|15|24|
 |[可转债](#market-1)|1|7|5|13|
 |[基金与指数](#market-2)|0|3|4|7|
-|[期货期权](#market-3)|2|1|4|7|
+|[期货期权](#market-3)|2|1|5|8|
 |[现金管理](#market-4)|1|0|1|2|
 |[海外市场](#market-5)|0|8|6|14|
-|全部|4|28|35|67|
+|全部|4|28|36|68|
 
 ## 观察中的策略
 
@@ -513,19 +513,20 @@ L-159 至 L-325 · 67 组策略 · 167 个研究编号 · 166 份结果文档 ·
 
 <a id="market-3"></a>
 
-## 期货期权（7 组）
+## 期货期权（8 组）
 
 ### 春节六日做多中证 500、做空沪深 300
 
 **观察中** · 每次净均 · 各一手 +28,511 元
 
-2016–2026 年用三月期指合约，11 次中 9 次盈利。IF 涨 1% 时，配对估算变动为 −7,395 至 +8,765 元。两边同步成交未验证，与春节 ETF 承担相近风险。
+2016–2026 年用三月期指合约，11 次中 9 次盈利。IF 涨 1% 时，配对估算变动为 −7,395 至 +8,765 元。有分时的十年晚十五分钟净均 27,731 元，两腿错开并按不利价格模拟降至 10,031 元。同步成交未验证，与春节 ETF 承担相近风险。
 
 - [L-267 春节六日跨品种股指期货](short-term-cny-spread-2026-12-26/RESULTS.md) · [方案](short-term-cny-spread-2026-12-26/PLAN.md) · [交互图](short-term-cny-spread-2026-12-26/viewer.html)
 - [L-271 春节股指期货分时成交核查](short-term-cny-fills-2026-12-26/RESULTS.md) · [方案](short-term-cny-fills-2026-12-26/PLAN.md) · [交互图](short-term-cny-fills-2026-12-26/viewer.html)
 - [L-268 春节六日与公历二月](short-term-cny-calendar-2026-12-26/RESULTS.md) · [方案](short-term-cny-calendar-2026-12-26/PLAN.md) · [交互图](short-term-cny-calendar-2026-12-26/viewer.html)
 - [L-287 春节期指、转债和回购分账](short-term-shared-cash-2026-12-27/RESULTS.md) · [方案](short-term-shared-cash-2026-12-27/PLAN.md) · [交互图](short-term-shared-cash-2026-12-27/viewer.html)
 - [L-290 春节中盘的前期超跌与市场风险](short-term-cny-rebound-2026-12-27/RESULTS.md) · [方案](short-term-cny-rebound-2026-12-27/PLAN.md) · [交互图](short-term-cny-rebound-2026-12-27/viewer.html)
+- [L-326 春节期指五分钟价量核对](short-term-cny-quotes-2026-12-28/RESULTS.md) · [方案](short-term-cny-quotes-2026-12-28/PLAN.md) · [交互图](short-term-cny-quotes-2026-12-28/viewer.html)
 
 ### BTC 高资金费时买现货、卖等量永续合约
 
@@ -553,6 +554,14 @@ Binance 十日净均，ETH +0.331%、BCH +0.345%、XRP +0.441%。Bybit 复核未
 按昨收价差选方向，82 个月含空月。三种指数、两个窗口共 60 次分腿限价模拟，只有 1 次三腿齐全。29 次即使等到收盘，也有合约从未触及限价。
 
 - [L-308 股指期货与合成期货的三腿价差](short-term-parity-2026-12-27/RESULTS.md) · [方案](short-term-parity-2026-12-27/PLAN.md) · [交互图](short-term-parity-2026-12-27/viewer.html)
+
+### 股指期货早盘定方向，尾盘顺势或反转
+
+**亏损或落后** · 尾盘净均 −5.456 基点
+
+沪深 300 顺势持有二十分钟，1,495 个信号日毛均 +1.313 基点。八条规则扣费后全期均亏。早盘绝对变动至少 1% 的顺势组降费后净均 +4.501 基点，去最佳日降至 −0.869 基点。
+
+- [L-327 股指期货开盘半小时与尾盘方向](short-term-intraday-2026-12-28/RESULTS.md) · [方案](short-term-intraday-2026-12-28/PLAN.md) · [交互图](short-term-intraday-2026-12-28/viewer.html)
 
 ### 股指期货贴水、展期与替换 ETF
 

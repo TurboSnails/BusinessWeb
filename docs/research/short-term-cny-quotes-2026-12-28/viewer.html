@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>春节两笔期指的成交价 · L-326</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.6 system-ui,sans-serif;color:#1d353c;font-variant-numeric:tabular-nums;max-width:890px;background:#f5f6f4;margin:auto;padding:24px 4% 52px}
+header,.heading{display:flex;justify-content:space-between;align-items:center}a{color:#146482}h1{font-size:clamp(22px,4vw,33px);line-height:1.35;margin:28px 0 8px}p{margin:8px 0 18px}
+#controls{display:flex;flex-wrap:wrap;gap:14px}label,small,footer,.heading{font-size:14px;color:#47636a}select{display:block;padding:9px 6px;font:inherit;width:100%;border:1px solid #a4bdb8;border-radius:5px;color:#183942;background:white}
+label{flex:1 1 220px}section{background:white;border-top:3px solid #086b60;margin:22px 0;padding:18px}
+#metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:17px}b{display:block;font-size:20px}
+.row{display:grid;align-items:center;width:100%;grid-template-columns:48px 1fr 81px;gap:8px;font:inherit;font-size:15px;color:inherit;border:0;border-bottom:1px solid #e2eae7;background:transparent;text-align:right;cursor:pointer;padding:7px 3px}
+.row span:first-child{text-align:left}.row:hover,.row[aria-pressed=true]{background:#edf6f3}.band{height:16px;position:relative;background:linear-gradient(to right,transparent 34.7%,#b9c9c6 34.7% 35%,transparent 35%)}
+.band i{position:absolute;left:var(--x);width:var(--w);height:11px;top:3px;background:#08766d}.band i.neg{background:#ac4e2c}.band em{position:absolute;height:16px;border-left:2px solid #2c3a55;left:var(--base)}
+#detail{padding:12px 14px;background:#edf6f3;margin:18px 0 0;font-size:15px}button:focus-visible,select:focus-visible{outline:3px solid #a95029}
+@media(max-width:600px){section{padding:12px}#metrics{grid-template-columns:1fr 1fr}body{padding-top:15px}.row{grid-template-columns:39px 1fr 65px;font-size:14px}.heading{font-size:12px}}
+</style>
+<header><a href="RESULTS.md">← 回测报告</a><small>L-326 · 股指期货</small></header>
+<h1>春节期指，晚成交几分钟会怎样？</h1>
+<p>多一手中证 500，空一手沪深 300。节前倒数第三日开仓，复市第四日平仓。金额为每年一次交易的模拟净利。</p>
+<div id="controls">
+<label>成交假设<select id="mode">
+<option value="quarter">两腿晚十五分钟</option><option value="open">交易所开盘价</option><option value="five">两腿晚五分钟</option><option value="ten">两腿晚十分钟</option><option value="avg">首五分钟均价</option><option value="ic15">只延后中证 500 十五分钟</option><option value="if15">只延后沪深 300 十五分钟</option><option value="bad">首五分钟最不利</option><option value="edgefirst">补入漏报极值 · 首段最差</option><option value="edgelag">补入漏报极值 · 两腿错开</option><option value="edgewide">补入漏报极值 · 前二十分钟最差</option>
+</select></label>
+<label>样本范围<select id="quality"><option value="0">全部有分时年份</option><option value="1">日开高低收与总量均吻合</option><option value="2">另核成交额、持仓与均价</option></select></label>
+</div>
+<section>
+<div id="metrics" aria-live="polite"></div>
+<div class="heading"><span>年份</span><span>竖线为交易所开盘模拟</span><span>净利 / 元</span></div>
+<div id="chart"></div>
+<div id="detail" aria-live="polite"></div>
+</section>
+<p id="note"></p>
+<footer>2026 年缺少分时，未计入图中均值。详细报告另列含 2026 年的全天高低价边界。两腿可能无法同时成交，未验证盘口或委托顺序。</footer>
+<script>
+const all=[{"year": 2016, "verified": 1, "p": {"open": 55001.82, "first": 55001.82, "five": 59861.69, "ten": 62442.13, "quarter": 60001.9, "avg": 60143.882997157336, "bad": 50221.51, "good": 70381.2, "ic5": 61361.78, "if5": 53501.73, "ic15": 62161.86, "if15": 52841.86, "validbad": 50221.51, "validgood": 70381.2, "strictbad": 50221.51, "strictgood": 70381.2, "edgefirst": 50221.51, "edgelag": 50221.51, "edgewide": 47761.76}, "days": ["IC1603-20160203", "IF1603-20160203", "IC1603-20160218", "IF1603-20160218"], "min": [233, 113]}, {"year": 2017, "verified": 2, "p": {"open": 15856.27, "first": 15856.27, "five": 15916.65, "ten": 16396.62, "quarter": 14336.56, "avg": 14910.486696605658, "bad": 8296.22, "good": 21856.39, "ic5": 16816.5, "if5": 14956.42, "ic15": 15176.28, "if15": 15016.55, "validbad": 8296.22, "validgood": 21856.39, "strictbad": 8296.22, "strictgood": 21856.39, "edgefirst": 8296.22, "edgelag": 8296.22, "edgewide": 7636.28}, "days": ["IC1703-20170124", "IF1703-20170124", "IC1703-20170208", "IF1703-20170208"], "min": [31, 13]}, {"year": 2018, "verified": 0, "p": {"open": -2088.04, "first": -2088.04, "five": -827.82, "ten": 4210.83, "quarter": 8869.61, "avg": -4226.803227644648, "bad": -17089.02, "good": 11771.9, "ic5": -7488.38, "if5": 4572.52, "ic15": -7569.53, "if15": 14351.1, "validbad": -17089.02, "validgood": 11771.9, "strictbad": -17269.04, "strictgood": 28033.52, "edgefirst": -17269.04, "edgelag": -18408.93, "edgewide": -22409.33}, "days": ["IC1803-20180212", "IF1803-20180212", "IC1803-20180227", "IF1803-20180227"], "min": [324, 174]}, {"year": 2019, "verified": 0, "p": {"open": -6952.42, "first": -6952.42, "five": -4431.68, "ten": -5392.55, "quarter": -5952.26, "avg": -4692.734997450004, "bad": -11232.12, "good": 1288.03, "ic5": -4671.99, "if5": -6712.11, "ic15": -1992.24, "if15": -10912.44, "validbad": -11232.12, "validgood": 1288.03, "strictbad": -25813.38, "strictgood": 11227.87, "edgefirst": -24853.48, "edgelag": -25013.46, "edgewide": -25553.4}, "days": ["IC1903-20190130", "IF1903-20190130", "IC1903-20190214", "IF1903-20190214"], "min": [529, 361]}, {"year": 2020, "verified": 1, "p": {"open": 9247.89, "first": 9247.89, "five": 6789.09, "ten": 9227.95, "quarter": 9928.65, "avg": 7079.496006244181, "bad": -1791.26, "good": 16888.65, "ic5": 3248.35, "if5": 12788.63, "ic15": 16407.93, "if15": 2768.61, "validbad": -1791.26, "validgood": 16888.65, "strictbad": -1791.26, "strictgood": 16888.65, "edgefirst": -1791.26, "edgelag": -6171.17, "edgewide": -10691.02}, "days": ["IC2003-20200121", "IF2003-20200121", "IC2003-20200206", "IF2003-20200206"], "min": [917, 596]}, {"year": 2021, "verified": 0, "p": {"open": 52453.46, "first": 52453.46, "five": 61212.47, "ten": 45111.83, "quarter": 44032.34, "avg": 58655.28225618358, "bad": 39492.72, "good": 72972.13, "ic5": 58453.25, "if5": 55212.68, "ic15": 55493.84, "if15": 40991.96, "validbad": 39492.72, "validgood": 72972.13, "strictbad": 26051.38, "strictgood": 77772.61, "edgefirst": 39492.72, "edgelag": 32512.03, "edgewide": 25551.99}, "days": ["IC2103-20210208", "IF2103-20210208", "IC2103-20210223", "IF2103-20210223"], "min": [2214, 1124]}, {"year": 2022, "verified": 0, "p": {"open": 27046.98, "first": 27046.98, "five": 33146.4, "ten": 34406.68, "quarter": 36366.79, "avg": 30334.178554123093, "bad": 17146.53, "good": 39546.87, "ic5": 22166.37, "if5": 38027.01, "ic15": 30006.48, "if15": 33407.29, "validbad": 17146.53, "validgood": 39546.87, "strictbad": 12267.02, "strictgood": 42546.57, "edgefirst": 12267.02, "edgelag": 12267.02, "edgewide": 12267.02}, "days": ["IC2203-20220126", "IF2203-20220126", "IC2203-20220210", "IF2203-20220210"], "min": [1586, 533]}, {"year": 2023, "verified": 2, "p": {"open": 30457.41, "first": 30457.41, "five": 35457.9, "ten": 31878.7, "quarter": 30619.03, "avg": 33464.02081506699, "bad": 24837.31, "good": 42197.59, "ic5": 28377.25, "if5": 37538.06, "ic15": 24257.75, "if15": 36818.69, "validbad": 24837.31, "validgood": 42197.59, "strictbad": 24837.31, "strictgood": 42197.59, "edgefirst": 24837.31, "edgelag": 20757.72, "edgewide": 17538.04}, "days": ["IC2303-20230118", "IF2303-20230118", "IC2303-20230202", "IF2303-20230202"], "min": [668, 300]}, {"year": 2024, "verified": 2, "p": {"open": 67674.9, "first": 67674.9, "five": 60990.3, "ten": 61590.55, "quarter": 60430.24, "avg": 63502.86468742556, "bad": 32232.0, "good": 90392.93, "ic5": 53552.01, "if5": 75113.19, "ic15": 51672.16, "if15": 76432.98, "validbad": 32232.0, "validgood": 90392.93, "strictbad": 32232.0, "strictgood": 90392.93, "edgefirst": 32232.0, "edgelag": 32232.0, "edgewide": 16650.45}, "days": ["IC2403-20240206", "IF2403-20240206", "IC2403-20240222", "IF2403-20240222"], "min": [3774, 2280]}, {"year": 2025, "verified": 0, "p": {"open": 16738.66, "first": 16738.66, "five": 22239.87, "ten": 21518.01, "quarter": 18677.3, "avg": 19650.705311928676, "bad": 6819.17, "good": 31519.41, "ic5": 22299.3, "if5": 16679.23, "ic15": 2777.83, "if15": 32638.13, "validbad": 6819.17, "validgood": 31519.41, "strictbad": -16621.2, "strictgood": 61699.34, "edgefirst": -6382.15, "edgelag": -6382.15, "edgewide": -7622.02}, "days": ["IC2503-20250123", "IF2503-20250123", "IC2503-20250210", "IF2503-20250210"], "min": [4542, 1735]}, {"year": 2026, "verified": 0, "p": {"open": 48182.04, "validbad": 14719.91, "validgood": 85259.12, "strictbad": 14719.91, "strictgood": 85259.12, "edgefirst": 14719.91, "edgelag": 14719.91, "edgewide": 14719.91}, "days": ["IC2603-20260211", "IF2603-20260211", "IC2603-20260227", "IF2603-20260227"], "min": null}], el=id=>document.getElementById(id),fmt=v=>(v>0?'+':'')+Math.round(v).toLocaleString('zh-CN')
+const data=all.filter(v=>v.min),scale=63/Math.max(...data.flatMap(x=>Object.values(x.p).map(Math.abs)))
+let selected=2018
+function render(){
+ const mode=el('mode').value,rows=data.filter(v=>v.verified>=Number(el('quality').value)),nums=rows.map(v=>v.p[mode])
+ if(!rows.some(x=>x.year===selected))selected=rows[0].year
+ const mean=a=>a.reduce((x,y)=>x+y,0)/a.length
+ el('metrics').innerHTML=[['盈利次数',nums.filter(v=>v>0).length+' / '+nums.length],['平均净利',fmt(mean(nums))],['比同年开盘',fmt(mean(nums)-mean(rows.map(x=>x.p.open)))],['去最佳两年',fmt(mean([...nums].sort((a,b)=>b-a).slice(2)))]].map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')
+ el('chart').replaceChildren()
+ for(const x of rows){
+  const b=document.createElement('button'),v=x.p[mode]
+  b.className='row'
+  b.setAttribute('aria-pressed',String(selected===x.year))
+  b.innerHTML='<span>'+x.year+'</span><span class="band" style="--base:'+(35+x.p.open*scale)+'%;--x:'+(35+Math.min(0,v)*scale)+'%;--w:'+Math.abs(v)*scale+'%"><i class="'+(v<0?'neg':'')+'"></i><em></em></span><span>'+fmt(v)+'</span>'
+  b.onclick=()=>{selected=x.year;render();el('chart').querySelector('[aria-pressed=true]').focus({preventScroll:true})}
+  el('chart').append(b)
+ }
+ const x=rows.find(a=>a.year===selected),day=k=>k.slice(-4,-2)+' 月 '+k.slice(-2)+' 日'
+ el('detail').textContent=x.year+' 年 '+day(x.days[0])+' 至 '+day(x.days[2])+'，比开盘模拟相差 '+fmt(x.p[mode]-x.p.open)+' 元。四次成交对应的首段最少 '+x.min[0]+' 手，09:45 段最少 '+x.min[1]+' 手。'+['部分合约日高低价有差异。','四个合约日通过价量核对，持仓有差异。','四个合约日均通过加强核对。'][x.verified]
+ el('note').textContent=mode.startsWith('edge')?'压力情形把分时遗漏的日内极值放入早盘。错开时先成交一腿，另一腿可在同段或下一段成交。极值未必同时出现。':'点选年份查看成交量和核对情况。每次按名义额万分之一手续费与 0.4 点滑点计费。筛选仅用于核对行情质量。'
+}
+el('mode').onchange=el('quality').onchange=render
+render()
+</script></html>
