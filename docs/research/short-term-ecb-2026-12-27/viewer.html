@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>欧洲央行公告后的 37 笔 SPY 交易 · L-302</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf3f6;color:#142f44;font:16px/1.65 "PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:850px;margin:auto;padding:28px 20px}
+h1{font-size:clamp(22px,4vw,34px);line-height:1.4;margin:0}
+p{margin:9px 0 16px}
+h2{font-size:18px;margin:0}
+header{padding:16px 4%;border-radius:14px 14px 0 0;background:#153a54;color:white}
+section{border-radius:0 0 14px 14px;background:white;overflow:hidden}
+nav,.title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
+nav{margin-bottom:12px}
+select{padding:6px 10px;border-radius:6px;background:white;border:1px solid #9eb5c1;color:inherit;font:inherit;min-height:42px}
+:focus-visible{outline:3px solid #a75112;outline-offset:2px}
+strong{font-size:21px}
+#mean{color:#8bf4d8}
+#mean.loss{color:#ffca9e}
+#caption{margin:6px 0 0;font-size:14px}
+#graph{display:flex;height:230px;gap:3px;flex:1;position:relative}
+#graph:before{content:'';position:absolute;inset:0;background:linear-gradient(transparent calc(50% - .5px),#7996a6 0 calc(50% + .5px),transparent 0)}
+.plot{display:flex;padding:22px 4% 4px;gap:8px}
+.y{font-size:12px;color:#4f6978;display:flex;flex-direction:column;justify-content:space-between;text-align:right;margin:-9px 0}
+.slot{flex:1;position:relative}
+.slot i{position:absolute;left:0;right:0;background:#08756d;min-height:1px;border-radius:2px}
+.slot i.data{background:#a55e23}
+.annotation,.key{display:flex;justify-content:space-between;font-size:14px;color:#486374;margin:8px 4% 8px calc(4% + 42px)}
+.key{justify-content:flex-start;margin:10px 4%;gap:14px;flex-wrap:wrap}
+.key span:before{content:'';display:inline-block;width:12px;height:10px;background:#08756d;margin-right:5px}
+.key span:last-of-type:before{background:#a55e23}
+details{margin:10px 4% 16px;font-size:14px}
+summary{cursor:pointer;padding:7px 0;color:#08645f}
+table{width:100%;border-collapse:collapse;text-align:right}
+tr:nth-child(even){background:#eff6f7}
+th,td{padding:6px 4px}
+th:first-child,td:first-child{text-align:left}
+aside{font-size:15px}
+a{color:#08645f;text-underline-offset:4px}
+@media(max-width:580px){
+main{padding:16px 10px}body,aside{font-size:14px}
+select{padding:3px 5px;max-width:100%}
+#graph{gap:1px;height:210px}#caption{font-size:13px}
+h2{font-size:16px}strong{font-size:18px}
+.key,details{font-size:13px}th,td{padding:4px 1px}
+}
+</style>
+<main>
+<h1>37 笔交易的收益集中在哪几天？</h1>
+<p>欧洲央行公告和记者会期间，欧元一年期利率与欧股同涨。按当天美股收盘买入 SPY、次日收盘卖出回测。</p>
+<nav>
+<select aria-label="筛选交易">
+<option value="all">全部交易</option>
+<option value="drop">去掉收益最高五笔</option>
+<option value="news">退出日有就业或 CPI</option>
+<option value="none">退出日无这两项</option>
+</select>
+<select aria-label="排列方式">
+<option value="time">按日期</option>
+<option value="profit">按收益降序</option>
+</select>
+</nav>
+<header aria-live="polite">
+<div class="title"><h2 id="count"></h2><strong id="mean"></strong></div>
+<p id="caption"></p>
+</header>
+<section>
+<div class="plot"><div class="y"><span>+250</span><span>0</span><span>−250</span></div><div id="graph" aria-hidden="true"></div></div>
+<div class="annotation"><span id="start"></span><span id="end"></span></div>
+<div class="key"><span>普通退出日</span><span>就业或 CPI 发布日</span></div>
+<details><summary>逐笔查看日期和收益</summary>
+<table>
+<thead><tr><th>买入日</th><th>退出日</th><th>公告</th><th>净基点</th></tr></thead>
+<tbody id="log"></tbody></table>
+</details>
+</section>
+<aside>
+<p>每根柱代表一笔，单位为基点。每边计 5 基点成本，含持有期间分红。1 基点等于 0.01%。</p>
+<p>这组在十二项中唯一录得正净均，但只有 37 次，未达到 50 次的样本门槛。按退出日消息分组属于事后核查，无法确定涨跌原因。</p>
+<a href="RESULTS.md">查看 L-302 十二项回测</a>
+</aside>
+</main>
+<script>
+const data=[{"date":"2020-06-04","openState":"-+","net":246.04415919224243,"gap":-34.27533311944231,"intraday":8.035743363155046,"nextGap":188.52858141477748,"nextDay":66.51279130250431,"exit":"2020-06-05","entryNews":[],"exitNews":["jobs"]},{"date":"2016-03-10","openState":"++","net":151.21492718515483,"gap":29.09027068163539,"intraday":-21.004871655930792,"nextGap":86.19832006492523,"nextDay":74.53046014810782,"exit":"2016-03-11","entryNews":[],"exitNews":[]},{"date":"2014-02-06","openState":"++","net":113.8385620521909,"gap":23.406043637332896,"intraday":108.21243175020534,"nextGap":46.7659370653184,"nextDay":76.83220996833384,"exit":"2014-02-07","entryNews":[],"exitNews":["jobs"]},{"date":"2014-08-07","openState":"++","net":105.578353817668,"gap":45.295729890764136,"intraday":-98.99469461701838,"nextGap":22.509968974406824,"nextDay":92.96974390881729,"exit":"2014-08-08","entryNews":[],"exitNews":[]},{"date":"2005-07-07","openState":"-+","net":104.1053279151849,"gap":-99.59846066050493,"intraday":140.33274324685152,"nextGap":1.6677176298363072,"nextDay":112.52800369965455,"exit":"2005-07-08","entryNews":[],"exitNews":["jobs"]},{"date":"2017-10-26","openState":"-+","net":71.68512526557036,"gap":27.420275977940722,"intraday":-14.45409461450442,"nextGap":33.25272356436537,"nextDay":48.34835374402768,"exit":"2017-10-27","entryNews":[],"exitNews":[]},{"date":"2010-07-08","openState":"++","net":64.58467269972346,"gap":83.87516582123223,"intraday":14.95361328125,"nextGap":-2.800150024818704,"nextDay":77.47613668758868,"exit":"2010-07-09","entryNews":[],"exitNews":[]},{"date":"2016-12-08","openState":"++","net":50.34882722510847,"gap":-1.3356535388098223,"intraday":25.8265375317146,"nextGap":11.54829103590993,"nextDay":48.79955755537235,"exit":"2016-12-09","entryNews":[],"exitNews":[]},{"date":"2025-03-06","openState":"++","net":45.99760209537784,"gap":-130.00406684703148,"intraday":-48.1330122698187,"nextGap":-31.604083901995985,"nextDay":87.93060573514478,"exit":"2025-03-07","entryNews":[],"exitNews":["jobs"]},{"date":"2010-06-10","openState":"+-","net":38.5133839403462,"gap":170.67397515400097,"intraday":119.59956501275349,"nextGap":-87.95227403135209,"nextDay":137.72047602794711,"exit":"2010-06-11","entryNews":[],"exitNews":[]},{"date":"2014-06-05","openState":"++","net":37.784807528946644,"gap":11.387816032035758,"intraday":53.77143200667733,"nextGap":21.599289047924408,"nextDay":26.171795474121406,"exit":"2014-06-06","entryNews":[],"exitNews":["jobs"]},{"date":"2016-07-21","openState":"+-","net":34.81156730275936,"gap":-5.987821927138093,"intraday":-31.80320888891974,"nextGap":6.4733613946788005,"nextDay":38.353209972243896,"exit":"2016-07-22","entryNews":[],"exitNews":[]},{"date":"2017-03-09","openState":"--","net":25.01184719645222,"gap":5.918134557545418,"intraday":6.759766124726507,"nextGap":46.86315154484699,"nextDay":-11.766137658553166,"exit":"2017-03-10","entryNews":[],"exitNews":["jobs"]},{"date":"2004-03-04","openState":"++","net":23.594927006951316,"gap":2.59303126145749,"intraday":23.331890789688448,"nextGap":-49.14214202277001,"nextDay":83.17441515355517,"exit":"2004-03-05","entryNews":[],"exitNews":["jobs"]},{"date":"2003-01-09","openState":"++","net":16.91482742338213,"gap":47.05113338959954,"intraday":107.81941483989587,"nextGap":-92.66249681868844,"nextDay":120.71785178811689,"exit":"2003-01-10","entryNews":[],"exitNews":["jobs"]},{"date":"2006-12-07","openState":null,"net":8.405014186083637,"gap":17.632952613377828,"intraday":-61.2543212465555,"nextGap":-2.1251614139006225,"nextDay":20.547954091945098,"exit":"2006-12-08","entryNews":[],"exitNews":["jobs"]},{"date":"2013-08-01","openState":"--","net":6.980471048319004,"gap":75.8697604385583,"intraday":39.41397419227943,"nextGap":-22.266780420612253,"nextDay":39.346850701691416,"exit":"2013-08-02","entryNews":[],"exitNews":["jobs"]},{"date":"2021-03-11","openState":"++","net":3.459347792891254,"gap":68.02260140154726,"intraday":33.14350652821485,"nextGap":-37.09987700065809,"nextDay":50.75599248093976,"exit":"2021-03-12","entryNews":[],"exitNews":[]},{"date":"2015-07-16","openState":"-+","net":-1.525253536334148,"gap":59.825958082924124,"intraday":20.295839169319763,"nextGap":-0.47149154409398264,"nextDay":8.950136483831805,"exit":"2015-07-17","entryNews":[],"exitNews":["cpi"]},{"date":"2019-12-12","openState":"+-","net":-4.009680044358976,"gap":0.31738590486218854,"intraday":85.87005915225544,"nextGap":-8.198838382419416,"nextDay":14.20179297395574,"exit":"2019-12-13","entryNews":[],"exitNews":[]},{"date":"2020-09-10","openState":"++","net":-4.90910580387971,"gap":59.74274487910769,"intraday":-231.99322760120378,"nextGap":57.8032463119138,"nextDay":-52.40931830264084,"exit":"2020-09-11","entryNews":[],"exitNews":["cpi"]},{"date":"2007-03-08","openState":"++","net":-7.156199651378037,"gap":70.22038869896275,"intraday":14.23169322514628,"nextGap":40.499647803222686,"nextDay":-37.506106323235144,"exit":"2007-03-09","entryNews":[],"exitNews":["jobs"]},{"date":"2009-06-04","openState":"+-","net":-7.8809351715858345,"gap":37.37303453480223,"intraday":56.382848861369354,"nextGap":101.55496634608019,"nextDay":-98.43908608656137,"exit":"2009-06-05","entryNews":[],"exitNews":["jobs"]},{"date":"2013-01-10","openState":"++","net":-10.673851914003718,"gap":55.509701806324415,"intraday":23.853752723168586,"nextGap":-2.7201893135564426,"nextDay":2.0412159586769008,"exit":"2013-01-11","entryNews":[],"exitNews":[]},{"date":"2024-12-12","openState":"-+","net":-11.978607129463636,"gap":-14.486630411575385,"intraday":-37.0932100730037,"nextGap":34.25292912284661,"nextDay":-36.114814532244296,"exit":"2024-12-13","entryNews":[],"exitNews":[]},{"date":"2015-04-15","openState":"+-","net":-12.843341286238319,"gap":26.731468991822993,"intraday":18.090436491438044,"nextGap":-19.008407090554957,"nextDay":16.187989328511065,"exit":"2015-04-16","entryNews":[],"exitNews":[]},{"date":"2005-05-04","openState":"++","net":-13.395933103197422,"gap":4.288426450442806,"intraday":72.86742074602782,"nextGap":14.467929271941848,"nextDay":-17.84644240166888,"exit":"2005-05-05","entryNews":[],"exitNews":[]},{"date":"2019-09-12","openState":"++","net":-16.626894998117425,"gap":33.305578684430515,"intraday":1.328084478733338,"nextGap":16.26307612195399,"nextDay":-22.86441925234639,"exit":"2019-09-13","entryNews":["cpi"],"exitNews":[]},{"date":"2023-06-15","openState":"+-","net":-43.897247499401495,"gap":-19.44293237924999,"intraday":143.6990288131734,"nextGap":46.4975797961209,"nextDay":-80.06147750747594,"exit":"2023-06-16","entryNews":[],"exitNews":[]},{"date":"2011-04-07","openState":null,"net":-44.46446782994662,"gap":-17.95641826935701,"intraday":-7.494442070067331,"nextGap":44.254148325677534,"nextDay":-78.41109872621988,"exit":"2011-04-08","entryNews":[],"exitNews":[]},{"date":"2011-07-07","openState":"-+","net":-80.84659695740348,"gap":88.82603796097843,"intraday":14.79705111152363,"nextGap":-113.03182420197678,"nextDay":42.59075376455756,"exit":"2011-07-08","entryNews":[],"exitNews":["jobs"]},{"date":"2012-02-09","openState":"++","net":-83.79823057539926,"gap":16.273483003927947,"intraday":-3.6927147482090916,"nextGap":-88.65225641484065,"nextDay":14.907345168675423,"exit":"2012-02-10","entryNews":[],"exitNews":[]},{"date":"2003-11-06","openState":"++","net":-84.16899668078126,"gap":-22.675535910200438,"intraday":75.75786584446354,"nextGap":22.55618988042496,"nextDay":-96.58653274494111,"exit":"2003-11-07","entryNews":[],"exitNews":["jobs"]},{"date":"2022-07-21","openState":"++","net":-102.68323351518505,"gap":-15.451664729797532,"intraday":117.46511162460615,"nextGap":3.259983450609738,"nextDay":-96.00965007832474,"exit":"2022-07-22","entryNews":[],"exitNews":[]},{"date":"2023-03-16","openState":null,"net":-126.3612542564263,"gap":-63.193368855121165,"intraday":240.16281090541548,"nextGap":-34.9393901199202,"nextDay":-81.82919230907527,"exit":"2023-03-17","entryNews":[],"exitNews":[]},{"date":"2014-04-03","openState":"+-","net":-128.09827515540272,"gap":15.35330784816269,"intraday":-28.545397862220767,"nextGap":54.60418558207447,"nextDay":-171.8870453800525,"exit":"2014-04-04","entryNews":[],"exitNews":["jobs"]},{"date":"2023-09-14","openState":"++","net":-129.93429821721801,"gap":57.33348643040426,"intraday":28.72554404223182,"nextGap":-36.34804947973191,"nextDay":-84.0166295950684,"exit":"2023-09-15","entryNews":[],"exitNews":[]}]
+const el=id=>document.getElementById(id)
+const [filter,order]=document.querySelectorAll('select')
+const fmt=n=>(n<0?'−':'+')+Math.abs(n).toFixed(2)
+function draw(){
+ const rows=data.filter((r,i)=>filter.value==='drop'?i>=5:filter.value==='news'?r.exitNews.length:filter.value==='none'?!r.exitNews.length:true)
+ const time=order.value==='time'
+ if(time)rows.sort((a,b)=>a.date.localeCompare(b.date))
+ const avg=key=>rows.reduce((s,r)=>s+r[key],0)/rows.length
+ el('count').textContent=rows.length+' 笔交易'
+ el('mean').textContent='净均 '+fmt(avg('net'))+' 基点'
+ el('mean').classList.toggle('loss',avg('net')<0)
+ el('caption').textContent='买入后隔夜毛均 '+fmt(avg('nextGap'))+'，次日日内毛均 '+fmt(avg('nextDay'))+'。'
+ el('start').textContent=time?rows[0].date:'最高收益'
+ el('end').textContent=time?rows.at(-1).date:'最低收益'
+ el('graph').replaceChildren()
+ el('log').replaceChildren()
+ for(const r of rows){
+  const box=document.createElement('div')
+  box.className='slot'
+  const bar=document.createElement('i')
+  const label=r.exitNews.length?(r.exitNews[0]==='jobs'?'就业':'CPI'):'—'
+  bar.style.height=Math.abs(r.net)/5+'%'
+  bar.style.top=50-Math.max(0,r.net)/5+'%'
+  if(r.exitNews.length)bar.className='data'
+  box.title=r.date+' 至 '+r.exit+'  '+label+'  '+fmt(r.net)+' 基点'
+  box.append(bar)
+  el('graph').append(box)
+  const tr=document.createElement('tr')
+  for(const item of [r.date,r.exit,label,fmt(r.net)]){
+   const cell=document.createElement('td')
+   cell.textContent=item
+   tr.append(cell)
+  }
+  el('log').append(tr)
+ }
+}
+filter.onchange=order.onchange=draw
+draw()
+</script>
+</html>
