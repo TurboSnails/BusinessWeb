@@ -1,0 +1,110 @@
+{
+  "counts": {
+    "fills": 24330,
+    "days": 16512
+  },
+  "detail": {
+    "scheduled_hold": {
+      "maxDailyShare": 0.10240963855421686
+    },
+    "scheduled_exit": {
+      "maxDailyShare": 0.10240963855421686
+    },
+    "scheduled": {
+      "roundtrip": 105163.44857,
+      "other": 4620.10006,
+      "recentRoundtrip": 3416.53977,
+      "failed": [
+        "127008",
+        "127007",
+        "128040",
+        "128015"
+      ]
+    },
+    "notice_hold": {
+      "maxDailyShare": 0.10240963855421686
+    },
+    "notice_exit": {
+      "maxDailyShare": 0.10240963855421686
+    },
+    "notice": {
+      "roundtrip": 114863.988555,
+      "other": 6002.15501,
+      "recentRoundtrip": 12266.6266,
+      "failed": [
+        "127008",
+        "127007",
+        "128040",
+        "128015"
+      ]
+    },
+    "bridge_hold": {
+      "maxDailyShare": 0.1433994095318431
+    },
+    "bridge_exit": {
+      "maxDailyShare": 0.1433994095318431
+    },
+    "bridge": {
+      "roundtrip": 112546.660605,
+      "other": 5259.47893,
+      "recentRoundtrip": 12266.6266,
+      "failed": [
+        "127008",
+        "127007",
+        "128040",
+        "128015"
+      ]
+    },
+    "stress_hold": {
+      "maxDailyShare": 0.10240963855421686
+    },
+    "stress_exit": {
+      "maxDailyShare": 0.10240963855421686
+    },
+    "stress": {
+      "roundtrip": 9929.52286,
+      "other": 5123.07561,
+      "recentRoundtrip": 4226.61583,
+      "failed": [
+        "127008",
+        "127007",
+        "128040",
+        "128015"
+      ]
+    },
+    "checked_hold": {
+      "maxDailyShare": 0.10240963855421686
+    },
+    "checked_exit": {
+      "maxDailyShare": 0.10240963855421686
+    },
+    "checked": {
+      "roundtrip": 113791.625705,
+      "other": 6002.15501,
+      "recentRoundtrip": 12266.6266,
+      "failed": [
+        "127008",
+        "127007",
+        "128040",
+        "128015"
+      ]
+    },
+    "slip_hold": {
+      "maxDailyShare": 0.10240963855421686
+    },
+    "slip_exit": {
+      "maxDailyShare": 0.10240963855421686
+    },
+    "slip": {
+      "roundtrip": 9199.081175,
+      "other": 5123.07561,
+      "recentRoundtrip": 4226.61583,
+      "failed": [
+        "127008",
+        "127007",
+        "128040",
+        "128015"
+      ]
+    }
+  }
+}
