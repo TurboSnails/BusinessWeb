@@ -20,7 +20,7 @@
   outline: 3px solid var(--accent); outline-offset: 3px;
 }
 
-/* 一格一组，固定 40 格作为筛选前后的参照。 */
+/* 一格一组，保留全部格子作为筛选前后的参照。 */
 .sr-overview {
   border-radius: 16px 16px 0 0;
   padding: 22px var(--sr-pad);

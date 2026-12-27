@@ -250,6 +250,12 @@ export const catalog: StrategyGroup[] = [
     sources: [285, 286, 250],
   },
   {
+    title: 'VIX 上升、VVIX 下降后买标普 500 ETF', market: '海外市场', level: '亏损或落后',
+    metric: { days: 5, net: 0.030 },
+    finding: '336 次信号，次日开盘买 SPY。按相同费用，比两项指标一起上升的相似交易日低 22.03 基点。跳过重叠交易后，账户最大回撤 22.95%。两个方向分别买股票和长债均未过线。',
+    sources: [291],
+  },
+  {
     title: '美国就业、通胀和议息公告后追涨', market: '海外市场', level: '亏损或落后',
     metric: { label: '就业与 CPI 日内净均', value: '6 组均负' },
     finding: '279 个就业报告日，标普 500 ETF 平均高开 6.70 基点，开盘后至收盘毛均 −2.94 基点。隔夜涨幅无法在开盘后补买。',

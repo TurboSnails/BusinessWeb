@@ -1,0 +1,12 @@
+{
+  "VIX": {
+    "sha256": "2613ceff9a2d3158d7a2ef0eb60f8202ae67e410cad627e13de19005b4d42354",
+    "quotes": 3699,
+    "different": []
+  },
+  "VVIX": {
+    "sha256": "d5da5e6a9750b08c0b1fabed5599cd06d2880bc64284205efadece7986682e3b",
+    "quotes": 3698,
+    "different": []
+  }
+}
