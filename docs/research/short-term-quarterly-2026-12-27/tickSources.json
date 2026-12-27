@@ -1,0 +1,172 @@
+[
+  {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT_210326/BTCUSDT_210326-aggTrades-2021-03-26.zip",
+    "sha": "8abaa3a3031457ba06fcb200e0176a2d1be7c4c6752f0f56f6da6476f3663f7d",
+    "groups": 390
+  },
+  {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2021-03-26.zip",
+    "sha": "c8f7cf17c5251a76f65106d8a3ced1b8826619e5a8931f40b4c10377f7089533",
+    "groups": 11659
+  },
+  {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT_210326/BTCUSDT_210326-aggTrades-2021-03-21.zip",
+    "sha": "34288220c3f67139686e02252db163685f44e2d39fca0173e6b28f0a5aefc886",
+    "groups": 271
+  },
+  {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2021-03-21.zip",
+    "sha": "0244c6af8766a7b7ff9fc4db1b383587cfb4b2684323d5bd38caa451fb19918a",
+    "groups": 7003
+  },
+  {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT_210326/BTCUSDT_210326-aggTrades-2021-03-16.zip",
+    "sha": "1ddca0bd2469b8eb01f3320c32723cf6ea9664a3d8960c37ad8bdbc4147806d5",
+    "groups": 291
+  },
+  {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2021-03-16.zip",
+    "sha": "1a5354178b5b8e03c0f5953e907186d7f51d75903c0008a70649bd2ed066242b",
+    "groups": 7168
+  },
+  {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT_240329/BTCUSDT_240329-aggTrades-2024-03-29.zip",
+    "sha": "52d1458ddad720b5c773a7236ff3a8638ffce3b0430dee385d4d5736f0e007c6",
+    "groups": 839
+  },
+  {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-03-29.zip",
+    "sha": "8eb37d190c98f3d2659f164867cbb793397a5be057cc26de81b7f8cc4565cd7e",
+    "groups": 9989
+  },
+  {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT_240329/BTCUSDT_240329-aggTrades-2024-03-19.zip",
+    "sha": "5c83181c392d06af1c72351920a6c1fdc1f6201d679168aac22ce2677979dd43",
+    "groups": 1024
+  },
+  {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-03-19.zip",
+    "sha": "1908baee73a754e99cd8582858372cb24486bac6174357f3e0a852a789ccdb68",
+    "groups": 6995
+  },
+  {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT_241227/BTCUSDT_241227-aggTrades-2024-12-27.zip",
+    "sha": "a122ae87fa1b4688991f4fc61812448fefb61f5d6c192e5aa8e968ab5bbd4395",
+    "groups": 1348
+  },
+  {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-12-27.zip",
+    "sha": "dc76b87b05c0be469dfa31eaca1b7e6add28f1286e8b8916d7c8b3479334d817",
+    "groups": 8860
+  },
+  {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT_241227/BTCUSDT_241227-aggTrades-2024-12-17.zip",
+    "sha": "35aafec272c36fff63fc793e7d04fea9fb3760f4784110711cba641c8f74726e",
+    "groups": 377
+  },
+  {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-12-17.zip",
+    "sha": "bc249d6879a6af02145db8b0f3f63dacc4555dd4d73dd3e5176c40e2efd451c0",
+    "groups": 5917
+  },
+  {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT_210326/ETHUSDT_210326-aggTrades-2021-03-26.zip",
+    "sha": "96c5a09ab3401e1f35064651fab7b333a835b797602f8c81cd88757e2d3ea0f8",
+    "groups": 423
+  },
+  {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2021-03-26.zip",
+    "sha": "c7dc5cf01d6554c51bdd08a8eb15bbcfce24e002890645d8cc950bdeb4358605",
+    "groups": 8937
+  },
+  {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT_210326/ETHUSDT_210326-aggTrades-2021-03-21.zip",
+    "sha": "3477ebb9004b306243c2c63044a7cd3e0a1856ddd5aeafc071a027ce64f2a47b",
+    "groups": 213
+  },
+  {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2021-03-21.zip",
+    "sha": "5e4a320fcb80c1158c6cd548854db710896e8532a6d33d1c307a0cfb71f18c67",
+    "groups": 5605
+  },
+  {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT_210326/ETHUSDT_210326-aggTrades-2021-03-16.zip",
+    "sha": "85f26ff677a6d74bdfe59135dadb4bdc1fb10b7d556cde919e13df24fb77266c",
+    "groups": 236
+  },
+  {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2021-03-16.zip",
+    "sha": "2170865fdf6e3b19383e70f120dfbe94481b73e84f3158ab7c11952ed18c8426",
+    "groups": 6588
+  },
+  {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT_210625/ETHUSDT_210625-aggTrades-2021-06-25.zip",
+    "sha": "36fe53424476a908586d5a6a8e2f0fc1687bba89a5c0c7058d1da292d04e51ad",
+    "groups": 894
+  },
+  {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2021-06-25.zip",
+    "sha": "19908f957bbca6dffbb056e5a71872a0aec15aae2aa2e410346ff716361aea95",
+    "groups": 9383
+  },
+  {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT_210625/ETHUSDT_210625-aggTrades-2021-06-15.zip",
+    "sha": "05878e5d6a47c3f83d6be58ff02ae402b8cd9043f32985819a2180ca693ea015",
+    "groups": 450
+  },
+  {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2021-06-15.zip",
+    "sha": "b615bfda75549162d0d1111561819d5badc0a598b320bf78daa2d33d87fe255c",
+    "groups": 6190
+  },
+  {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT_240329/ETHUSDT_240329-aggTrades-2024-03-29.zip",
+    "sha": "992b362482c1b00bdc61096c27e7816120b7841e07adc90fa8cca3deb2d06364",
+    "groups": 724
+  },
+  {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-03-29.zip",
+    "sha": "56630e06f4c5b7cef9455bd328db434b57782a68b095db287f9efa66b88ea741",
+    "groups": 8250
+  },
+  {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT_240329/ETHUSDT_240329-aggTrades-2024-03-24.zip",
+    "sha": "35f7edf5384a015e5cdf4c2c7920d18b9f5a772a8f6470f68b538cb73b15fdec",
+    "groups": 396
+  },
+  {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-03-24.zip",
+    "sha": "73aa427c3d9f5b5f2c1b8132459d3d6cf6384126a774609c225351cce3175e1f",
+    "groups": 3751
+  },
+  {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT_240329/ETHUSDT_240329-aggTrades-2024-03-19.zip",
+    "sha": "a9f0416dba4f974f107f3dbb524e385297d067fc9fb42f1483b677df09d3bc7f",
+    "groups": 1383
+  },
+  {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-03-19.zip",
+    "sha": "2ee148629e73ae287d27f74f17ee2b8f6f63b7f3e9308a0f3046fa77c3fa769b",
+    "groups": 6303
+  },
+  {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT_241227/ETHUSDT_241227-aggTrades-2024-12-27.zip",
+    "sha": "3c8010d6a54d699791e19ed352a94e861aef6381d994d7cffad949a8abf7c634",
+    "groups": 1166
+  },
+  {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-12-27.zip",
+    "sha": "badc830301ef673040c1dc4d387b272d2fa9eba95dff3253c7a7601873e3f5e2",
+    "groups": 7485
+  },
+  {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT_241227/ETHUSDT_241227-aggTrades-2024-12-17.zip",
+    "sha": "27fa42753488b3b9ddc2013e1d5db29505d209e522a44ad27ae284f33efa677c",
+    "groups": 427
+  },
+  {
+    "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-12-17.zip",
+    "sha": "13d9b7f1cb158d72f78004235dbae6916160086a94730a1d61af939ffe0c0c75",
+    "groups": 5345
+  }
+]
