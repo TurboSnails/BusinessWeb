@@ -26,8 +26,9 @@
   cursor: pointer;
 }
 .gtabs__group-btn[aria-pressed="true"] { color: var(--text-primary); border-bottom-color: var(--accent); }
-/* 当前页所在分组：黄线 + 右上角小圆点（绝对定位，不占文字宽度），翻看别的分组时也能看出当前在哪 */
+/* 当前页所在分组：右上角小黄点（绝对定位，不占文字宽度），翻看别的分组时也能看出当前在哪。黄线留给下面那一行的页签，两行不重复画 */
 .gtabs__group-btn[data-current] { color: var(--text-primary); border-bottom-color: var(--sun); }
+.gtabs:has(.gtabs__set[data-open]:not([data-solo])) .gtabs__group-btn[data-current] { border-bottom-color: transparent; }
 .gtabs__group-btn[data-current]::after {
   content: '';
   position: absolute;

@@ -6,12 +6,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 2px 12px 2px 14px;
-  border: 1px solid var(--border-subtle);
-  border-left: 2px solid var(--accent-ink);
-  border-radius: 8px;
-  background: var(--bg-card);
-  font-size: .86rem;
+  font-size: 13px;
   color: var(--text-secondary);
 }
 
@@ -96,8 +91,12 @@
 
 /* 手机：只突出直接上级和当前项，前面的层级收起，点「完整路径」展开 */
 @media (max-width: 639px) {
-  .itrail { padding-left: 10px; }
   .itrail__more { display: inline-flex; align-items: center; }
   .itrail:not([data-expanded]) .itrail__item:not([data-near]) { display: none; }
   .itrail:not([data-expanded]) .itrail__item[data-near]:nth-last-child(2)::before { content: none; }
+  /* 收起时只占一行，名字太长就省略，不把「完整路径」挤歪 */
+  .itrail:not([data-expanded]) .itrail__list { flex-wrap: nowrap; }
+  .itrail:not([data-expanded]) .itrail__item[data-near]:last-child { flex: 1; }
+  .itrail:not([data-expanded]) .itrail__item[data-near]:nth-last-child(2) { flex: none; }
+  .itrail:not([data-expanded]) .itrail__current { display: block; line-height: 44px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }

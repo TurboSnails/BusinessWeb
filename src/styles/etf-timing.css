@@ -95,8 +95,8 @@
 /* 样本外 */
 .et-verdicts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
 .et-verdict p { margin: 0; font-size: 0.9375rem; line-height: 1.75; color: var(--text-secondary); }
-.et-verdict--danger { border-left: 4px solid var(--accent-warm); }
-.et-verdict--warn { border-left: 4px solid var(--accent); }
+.et-verdict--danger { background: var(--tone-warn-soft); }
+.et-verdict--warn { background: var(--accent-soft); }
 
 .et-links { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; font-size: 0.9375rem; line-height: 1.75; }
 

@@ -155,8 +155,6 @@
 .section-archived {
   margin: 0 0 12px;
   padding: 10px 14px;
-  border: 1px solid var(--border-subtle);
-  border-left: 3px solid var(--text-secondary);
   border-radius: var(--radius-md);
   background: var(--bg-secondary);
   color: var(--text-secondary);

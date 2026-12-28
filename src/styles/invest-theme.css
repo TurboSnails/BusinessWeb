@@ -4,7 +4,6 @@
 :root { --ivs-rail: 228px; --ivs-max: calc(var(--page-max) + 228px + 32px); }
 
 /* 面包屑收成一行小字，不再套框 */
-.ivs .itrail { padding: 0; border: 0; background: none; font-size: 13px; }
 .ivs .section-chrome { padding-top: 14px; }
 .ivs .itrail-host .section-tabs { margin-top: 2px; }
 

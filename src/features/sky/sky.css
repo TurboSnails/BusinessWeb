@@ -40,6 +40,8 @@
   --tone-warn: var(--sky-now); --tone-warn-ink: var(--sky-now); --tone-warn-mark: var(--sun); --tone-warn-soft: rgb(255 216 143 / 18%);
   --tone-bad: #FFCFC0; --tone-bad-ink: #FFCFC0; --tone-bad-mark: #FF9F85; --tone-bad-soft: rgb(255 159 133 / 20%);
   --tone-info: #E3EDFF; --tone-info-soft: rgb(255 255 255 / 14%);
+  /* 各页自己起的别名在页面最外层就算好了，到天色里要重新指一次 */
+  --hub-link: var(--accent-ink); --rf-text: var(--text-primary); --rf-muted: var(--text-secondary); --rf-pine: var(--accent-ink); --rf-bar: var(--accent); --rf-gold: var(--accent); --rf-line: var(--border-subtle);
   background:
     radial-gradient(46% 90% at 100% 0, var(--sky-glow), transparent 66%),
     linear-gradient(118deg, var(--sky-1), var(--sky-2) 78%, color-mix(in srgb, var(--sky-2) 84%, var(--sky-3)));

@@ -193,8 +193,6 @@
   display: flex;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--border-subtle);
-  border-left-width: 3px;
   border-radius: var(--radius-md);
   color: var(--text-primary);
   font-size: 0.9rem;
@@ -225,8 +223,6 @@
 }
 
 .ui-callout--info {
-  border-color: color-mix(in srgb, var(--accent) 22%, transparent);
-  border-left-color: var(--accent);
   background: var(--accent-soft);
 }
 
@@ -236,8 +232,6 @@
 }
 
 .ui-callout--warn {
-  border-color: color-mix(in srgb, var(--accent-warm) 28%, transparent);
-  border-left-color: var(--accent-warm);
   background: var(--accent-warm-soft);
 }
 
@@ -247,8 +241,6 @@
 }
 
 .ui-callout--danger {
-  border-color: color-mix(in srgb, var(--up) 24%, transparent);
-  border-left-color: var(--up);
   background: color-mix(in srgb, var(--up) 7%, transparent);
 }
 
@@ -258,7 +250,6 @@
 }
 
 .ui-callout--muted {
-  border-left-color: var(--text-tertiary);
   background: var(--bg-secondary);
   color: var(--text-secondary);
 }

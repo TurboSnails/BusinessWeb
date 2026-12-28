@@ -10,7 +10,7 @@
 .invest-start .is-head h1 { font-family: var(--font-sans); }
 .invest-start .is-head p { line-height: 1.75; }
 
-.invest-start .is-disclaimer { margin: 0 0 16px; border-width: 2px; }
+.invest-start .is-disclaimer { margin: 0 0 16px; }
 .invest-start .is-disclaimer .ui-callout__title { font-size: 1rem; font-weight: 700; }
 .invest-start .is-disclaimer p { margin: 0; line-height: 1.7; }
 .invest-start .is-disclaimer p + p { margin-top: 4px; }
