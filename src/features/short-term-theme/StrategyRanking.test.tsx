@@ -6,12 +6,12 @@ import { catalog, levels, markets, selectStrategies } from './strategyCatalog'
 describe('短线策略回测分类', () => {
   it('每份报告只归入一组，复核不额外占用名额，分组分级完整', () => {
     const sources = catalog.flatMap(group => group.sources).sort((a, b) => a - b)
-    expect(sources).toEqual(Array.from({ length: 219 }, (_, i) => 159 + i))
+    expect(sources).toEqual(Array.from({ length: 220 }, (_, i) => 159 + i))
     expect(new Set(catalog.map(row => row.market))).toEqual(new Set(markets))
     expect(new Set(catalog.map(row => row.level))).toEqual(new Set(levels))
     const sorted = selectStrategies('', '', 'evidence')
-    expect(sorted.slice(0, 9).map(group => group.sources[0])).toEqual([267, 265, 283, 300, 333, 354, 362, 364, 374])
-    expect(sorted.filter(row => row.level === '观察中')).toHaveLength(9)
+    expect(sorted.slice(0, 10).map(group => group.sources[0])).toEqual([267, 265, 283, 300, 333, 354, 362, 364, 374, 378])
+    expect(sorted.filter(row => row.level === '观察中')).toHaveLength(10)
     expect(sorted.map(row => levels.indexOf(row.level))).toEqual(sorted.map(row => levels.indexOf(row.level)).sort())
   })
 
@@ -31,8 +31,13 @@ describe('短线策略回测分类', () => {
     expect(selectStrategies('', '做 T', 'evidence').some(item => item.sources.includes(159))).toBe(true)
     expect(selectStrategies('A 股选股', '阴缩阳放', 'evidence').some(item => item.sources.includes(173))).toBe(true)
     expect(selectStrategies('', '', 'recent').slice(0, 10).map(row => row.sources)).toEqual([
-      [377], [376], [375], [374], [373], [369, 370, 371, 372], [368], [367], [366], [364, 365],
+      [378], [377], [376], [375], [374], [373], [369, 370, 371, 372], [368], [367], [366],
     ])
+    expect(selectStrategies('基金与指数', 'L-378', 'recent')[0]).toMatchObject({
+      level: '观察中', sources: [378], metric: { label: '513520 每次平均避损', value: '+0.626 个百分点' },
+    })
+    expect(selectStrategies('', 'L-378', '5')).toHaveLength(0)
+    expect(selectStrategies('', 'L-378', '10')).toHaveLength(0)
     expect(selectStrategies('A 股选股', 'L-377', 'recent')[0]).toMatchObject({
       level: '亏损或落后', sources: [377], metric: { label: '持 1 晚全期户均相对现金', value: '−22,286 元' },
     })
@@ -371,9 +376,9 @@ describe('短线策略回测分类', () => {
     const lit = () => container.querySelectorAll('.sr-ticks [data-lit=true]').length
     expect(lit()).toBe(catalog.length)
     expect(container.querySelector('.sr-return')).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: '观察中 9' }))
-    expect(lit()).toBe(9)
-    fireEvent.click(screen.getByRole('button', { name: '全部 105' }))
+    fireEvent.click(screen.getByRole('button', { name: '观察中 10' }))
+    expect(lit()).toBe(10)
+    fireEvent.click(screen.getByRole('button', { name: '全部 106' }))
     fireEvent.change(screen.getByLabelText('排序方式'), { target: { value: '10' } })
     const width = () => screen.getByText('+1.81%').parentElement!.querySelector('.sr-positive')!.getAttribute('width')!
     const globalWidth = width()
@@ -394,7 +399,7 @@ describe('短线策略回测分类', () => {
   it('展开后按市场、期限和结论交叉筛选，空结果可一键恢复', () => {
     render(<StrategyRanking />)
     const count = () => document.querySelectorAll('.sr-entry').length
-    expect(count()).toBe(9)
+    expect(count()).toBe(10)
     fireEvent.click(screen.getByRole('button', { name: /展开其余/ }))
     expect(count()).toBe(catalog.length)
     fireEvent.change(screen.getByLabelText('策略分类'), { target: { value: 'A 股选股' } })
@@ -409,7 +414,7 @@ describe('短线策略回测分类', () => {
       .toBe(import.meta.env.BASE_URL + 'research/short-term/short-term-seats-2026-12-27/RESULTS.html')
     fireEvent.click(screen.getByRole('button', { name: /观察中/ }))
     fireEvent.click(screen.getByRole('button', { name: /清除筛选/ }))
-    expect(count()).toBe(9)
+    expect(count()).toBe(10)
     expect(screen.getByText('春节六日做多中证 500、做空沪深 300')).toBeTruthy()
   })
 })
