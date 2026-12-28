@@ -31,7 +31,7 @@ def download(row):
         time.sleep(delay)
         try:
             r = local.session.get(
-                "https://static.cninfo.com.cn/" + row["path"], timeout=18
+                "https://static.cninfo.com.cn/" + row["path"].strip(), timeout=18
             )
             if r.content.startswith(b"%PDF"):
                 dest.write_bytes(r.content)

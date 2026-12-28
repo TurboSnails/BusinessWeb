@@ -1,6 +1,6 @@
 # 短线策略分类总览
 
-L-159 至 L-347 · 84 组策略 · 189 个研究编号 · 188 份结果文档 · 148 张交互图。L-178 与 L-179 共用一份报告。
+L-159 至 L-348 · 85 组策略 · 190 个研究编号 · 189 份结果文档 · 149 张交互图。L-178 与 L-179 共用一份报告。
 
 [策略组表](short-term-groups.csv) · [逐项研究明细](short-term-studies.csv) · [研究登记簿](LEDGER.md)
 
@@ -8,13 +8,13 @@ L-159 至 L-347 · 84 组策略 · 189 个研究编号 · 188 份结果文档 ·
 
 |市场|观察中|有收益但未过线|亏损或落后|合计|
 |---|---:|---:|---:|---:|
-|[A 股选股](#market-0)|0|15|19|34|
+|[A 股选股](#market-0)|0|16|19|35|
 |[可转债](#market-1)|1|7|5|13|
 |[基金与指数](#market-2)|0|3|4|7|
 |[期货期权](#market-3)|3|2|7|12|
 |[现金管理](#market-4)|1|0|2|3|
 |[海外市场](#market-5)|0|8|7|15|
-|全部|5|35|44|84|
+|全部|5|36|44|85|
 
 ## 观察中的策略
 
@@ -56,39 +56,48 @@ L-159 至 L-347 · 84 组策略 · 189 个研究编号 · 188 份结果文档 ·
 |1|+3.03%|[港股利润改善且公告后高开](short-term-gap-hk-2026-12-25/RESULTS.md)|有收益但未过线|
 |2|+2.39%|[第二次延期回复年报问询函后买入](short-term-annual-letter-2026-12-27/RESULTS.md)|有收益但未过线|
 |3|+1.81%|[A 股净利改善、财报公布后高开走强](short-term-events-2026-12-25/RESULTS.md)|有收益但未过线|
-|4|+1.147%|[调查公告后买相对抗跌股](short-term-inquiry-2026-12-25/RESULTS.md)|有收益但未过线|
-|5|+0.97%|[新转债上市第二天收盘买入](short-term-newcb-2026-12-25/RESULTS.md)|有收益但未过线|
-|6|+0.9%|[首发原股东解禁后买入](short-term-unlock-2026-12-25/RESULTS.md)|有收益但未过线|
-|7|+0.647%|[送转预披露、现金分红与阴缩阳放](short-term-stock-distribution-2026-12-28/RESULTS.md)|有收益但未过线|
-|8|+0.265%|[BTC 高资金费时买现货、卖等量永续合约](short-term-funding-2026-12-27/RESULTS.md)|观察中|
-|9|+0.252%|[药品通过一致性评价后次日买入](short-term-drug-2026-12-27/RESULTS.md)|有收益但未过线|
-|10|+0.216%|[BTC 高资金费时用现货抵押、卖出币本位永续](short-term-inverse-carry-2026-12-28/RESULTS.md)|观察中|
-|11|+0.202%|[股东承诺不减持、自愿锁定与阴缩阳放](short-term-lockup-promise-2026-12-28/RESULTS.md)|有收益但未过线|
-|12|+0.084%|[股权激励授予公告后买入](short-term-grants-2026-12-27/RESULTS.md)|有收益但未过线|
-|13|+0.076%|[H 股领涨、A 股补涨与阴缩阳放](short-term-ah-lead-2026-12-28/RESULTS.md)|有收益但未过线|
-|14|+0.072%|[BTC 季度合约溢价超 36 基点时买现货、卖期货](short-term-quarterly-2026-12-27/RESULTS.md)|有收益但未过线|
-|15|+0.057%|[高管辞职、接任安排与阴缩阳放](short-term-executives-2026-12-28/RESULTS.md)|有收益但未过线|
-|16|+0.031%|[股东补充质押公告后买入](short-term-pledge-2026-12-27/RESULTS.md)|有收益但未过线|
-|17|-0.006%|[收到政府补助后买入](short-term-subsidy-2026-12-27/RESULTS.md)|亏损或落后|
-|18|-0.051%|[BTC 跨平台做空高费率永续、做多低费率永续](short-term-perp-gap-2026-12-27/RESULTS.md)|亏损或落后|
-|19|-0.058%|[BTC、ETH 季度与永续合约的十日价差](short-term-perp-quarter-2026-12-28/RESULTS.md)|亏损或落后|
-|20|-0.102%|[一月业绩预增公告后跟买](short-term-preview-2026-12-27/RESULTS.md)|亏损或落后|
-|21|-0.214%|[投产、试生产、复产与阴缩阳放](short-term-production-2026-12-28/RESULTS.md)|亏损或落后|
-|22|-0.254%|[中标候选公示后次日开盘买入](short-term-award-2026-12-27/RESULTS.md)|亏损或落后|
-|23|-0.414%|[减持结束或卖压缓解后买入](short-term-sale-stop-2026-12-26/RESULTS.md)|亏损或落后|
-|24|-0.419%|[跟随公司回购和股东增持](short-term-first-buy-2026-12-25/RESULTS.md)|亏损或落后|
-|25|-0.715%|[龙虎榜总榜与机构同时净买后跟单](short-term-seats-2026-12-27/RESULTS.md)|亏损或落后|
-|26|-0.75%|[停牌期间同行上涨，买入复牌两日仍落后的股票](short-term-resume-2026-12-27/RESULTS.md)|亏损或落后|
-|27|-1.254%|[定增终止、获批与阴缩阳放](short-term-seo-stop-2026-12-28/RESULTS.md)|亏损或落后|
-|28|-2.097%|[ST 摘帽后次日买入](short-term-uncap-2026-12-27/RESULTS.md)|亏损或落后|
-|29|-2.274%|[股票异动公告、急跌反弹与急涨延续](short-term-abnormal-2026-12-28/RESULTS.md)|亏损或落后|
-|30|-2.351%|[港股盈喜和盈利预警后买入](short-term-hk-disclosure-2026-12-27/RESULTS.md)|亏损或落后|
-|31|-2.569%|[并购重组过会与未获通过后的复牌交易](short-term-merger-vote-2026-12-28/RESULTS.md)|亏损或落后|
-|32|-3.746%|[控股股东协议转让价高于市价后跟买](short-term-transfer-2026-12-27/RESULTS.md)|亏损或落后|
+|4|+1.69%|[业绩预告上调、下调与阴缩阳放](short-term-revision-2026-12-28/RESULTS.md)|有收益但未过线|
+|5|+1.147%|[调查公告后买相对抗跌股](short-term-inquiry-2026-12-25/RESULTS.md)|有收益但未过线|
+|6|+0.97%|[新转债上市第二天收盘买入](short-term-newcb-2026-12-25/RESULTS.md)|有收益但未过线|
+|7|+0.9%|[首发原股东解禁后买入](short-term-unlock-2026-12-25/RESULTS.md)|有收益但未过线|
+|8|+0.647%|[送转预披露、现金分红与阴缩阳放](short-term-stock-distribution-2026-12-28/RESULTS.md)|有收益但未过线|
+|9|+0.265%|[BTC 高资金费时买现货、卖等量永续合约](short-term-funding-2026-12-27/RESULTS.md)|观察中|
+|10|+0.252%|[药品通过一致性评价后次日买入](short-term-drug-2026-12-27/RESULTS.md)|有收益但未过线|
+|11|+0.216%|[BTC 高资金费时用现货抵押、卖出币本位永续](short-term-inverse-carry-2026-12-28/RESULTS.md)|观察中|
+|12|+0.202%|[股东承诺不减持、自愿锁定与阴缩阳放](short-term-lockup-promise-2026-12-28/RESULTS.md)|有收益但未过线|
+|13|+0.084%|[股权激励授予公告后买入](short-term-grants-2026-12-27/RESULTS.md)|有收益但未过线|
+|14|+0.076%|[H 股领涨、A 股补涨与阴缩阳放](short-term-ah-lead-2026-12-28/RESULTS.md)|有收益但未过线|
+|15|+0.072%|[BTC 季度合约溢价超 36 基点时买现货、卖期货](short-term-quarterly-2026-12-27/RESULTS.md)|有收益但未过线|
+|16|+0.057%|[高管辞职、接任安排与阴缩阳放](short-term-executives-2026-12-28/RESULTS.md)|有收益但未过线|
+|17|+0.031%|[股东补充质押公告后买入](short-term-pledge-2026-12-27/RESULTS.md)|有收益但未过线|
+|18|-0.006%|[收到政府补助后买入](short-term-subsidy-2026-12-27/RESULTS.md)|亏损或落后|
+|19|-0.051%|[BTC 跨平台做空高费率永续、做多低费率永续](short-term-perp-gap-2026-12-27/RESULTS.md)|亏损或落后|
+|20|-0.058%|[BTC、ETH 季度与永续合约的十日价差](short-term-perp-quarter-2026-12-28/RESULTS.md)|亏损或落后|
+|21|-0.102%|[一月业绩预增公告后跟买](short-term-preview-2026-12-27/RESULTS.md)|亏损或落后|
+|22|-0.214%|[投产、试生产、复产与阴缩阳放](short-term-production-2026-12-28/RESULTS.md)|亏损或落后|
+|23|-0.254%|[中标候选公示后次日开盘买入](short-term-award-2026-12-27/RESULTS.md)|亏损或落后|
+|24|-0.414%|[减持结束或卖压缓解后买入](short-term-sale-stop-2026-12-26/RESULTS.md)|亏损或落后|
+|25|-0.419%|[跟随公司回购和股东增持](short-term-first-buy-2026-12-25/RESULTS.md)|亏损或落后|
+|26|-0.715%|[龙虎榜总榜与机构同时净买后跟单](short-term-seats-2026-12-27/RESULTS.md)|亏损或落后|
+|27|-0.75%|[停牌期间同行上涨，买入复牌两日仍落后的股票](short-term-resume-2026-12-27/RESULTS.md)|亏损或落后|
+|28|-1.254%|[定增终止、获批与阴缩阳放](short-term-seo-stop-2026-12-28/RESULTS.md)|亏损或落后|
+|29|-2.097%|[ST 摘帽后次日买入](short-term-uncap-2026-12-27/RESULTS.md)|亏损或落后|
+|30|-2.274%|[股票异动公告、急跌反弹与急涨延续](short-term-abnormal-2026-12-28/RESULTS.md)|亏损或落后|
+|31|-2.351%|[港股盈喜和盈利预警后买入](short-term-hk-disclosure-2026-12-27/RESULTS.md)|亏损或落后|
+|32|-2.569%|[并购重组过会与未获通过后的复牌交易](short-term-merger-vote-2026-12-28/RESULTS.md)|亏损或落后|
+|33|-3.746%|[控股股东协议转让价高于市价后跟买](short-term-transfer-2026-12-27/RESULTS.md)|亏损或落后|
 
 <a id="market-0"></a>
 
-## A 股选股（34 组）
+## A 股选股（35 组）
+
+### 业绩预告上调、下调与阴缩阳放
+
+**有收益但未过线** · 10 日净均 +1.69%
+
+上调组 212 个信号日，十日净均 +1.690%。百万元模拟账户赚 93,107 元，扣除贡献最大的五个信号日后剩 9,865 元。下调叠加事前阴缩阳放净均 +3.612%，仅 27 天，落后同行 0.728 个百分点。入池均为深市。
+
+- [L-348 业绩预告上调、下调与阴缩阳放](short-term-revision-2026-12-28/RESULTS.md) · [方案](short-term-revision-2026-12-28/PLAN.md) · [交互图](short-term-revision-2026-12-28/viewer.html)
 
 ### 年初持仓遇重组过会暂卖十天
 

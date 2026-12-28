@@ -1,0 +1,46 @@
+{
+  "down": {
+    "n": 521,
+    "used": 454,
+    "uniqueCompanies": 351,
+    "oldInside": 0,
+    "newInside": 322,
+    "closer": 452,
+    "further": 2,
+    "beyond": 453,
+    "oldMedian": 6832.237366999998,
+    "newMedian": 0.0,
+    "releasedWithinTen": 85,
+    "inPool": 250
+  },
+  "up": {
+    "n": 235,
+    "used": 214,
+    "uniqueCompanies": 164,
+    "oldInside": 4,
+    "newInside": 177,
+    "closer": 204,
+    "further": 10,
+    "beyond": 206,
+    "oldMedian": 2925.2715735,
+    "newMedian": 0.0,
+    "releasedWithinTen": 14,
+    "inPool": 122
+  },
+  "combined": {
+    "n": 756,
+    "used": 668,
+    "uniqueCompanies": 449,
+    "oldInside": 4,
+    "newInside": 499,
+    "closer": 656,
+    "further": 12,
+    "beyond": 659,
+    "oldMedian": 4963.553212000001,
+    "newMedian": 0.0,
+    "releasedWithinTen": 99,
+    "inPool": 372
+  },
+  "notLater": 4,
+  "unknown": 84
+}
