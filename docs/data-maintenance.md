@@ -25,6 +25,16 @@
 
 现有量化规则：公司价格超过 **7 个自然日**才触发提示，见 [priceAnchor.ts](../src/features/dcf/priceAnchor.ts)；宏观使用 [quality.ts](../src/features/macro/quality.ts) 的逐指标阈值。提示未超期也不等于价格实时可用。月度指标日期通常代表统计月份，季度指标代表报告期间；阈值越界只表示需要查新，不证明源已经发布下一期。交易日判断以市场日历和接口实际行情日期为准，不按自然日机械补档。
 
+## 2026-12-28 盘点：两处采集缺陷与一处来源拒绝
+
+- **巡检**：告警 3 项，修复后本地复跑（`--no-gh`）为 0 项过期。叙事引擎仍未恢复，见下。
+- **国家队 ETF 现价日缺失**：每周一的 `national-team-etf-snapshot.mjs` 重写 `etf.json`，丢掉行情刷新写入的 `priceAsOf`、逐只 `priceDate` 和口径说明。脚本改用新浪日 K 同时取收盘价与日期，并沿用口径说明。只补报价用 `node scripts/national-team-etf-snapshot.mjs --prices`，约半分钟，不扫描持有人。
+- **恒指换手率 52 周比停发**：成分日线缓存只比对末根日期，盘中抓到的半截成交额会被当成收盘值复用。12-24 北京时间 10:17 的运行存下过缓存，12-26 起该日核对偏差 -8.73%。重抓后与官方日报逐日吻合，名单没有变。缓存现在带抓取时间，早于最近交易日 16:30（香港）的重抓。以后再报「成分池与官方不符」，先重抓再怀疑名单。
+- **ETF 报价**：56 只都带 2026-12-28 报价日。
+- **叙事引擎停在 12-23**：同花顺周线接口对运行器和本机都回 HTTP 403。这是来源拒绝访问，不换身份绕过，等排程重试；长期不恢复需另选来源。
+- **指数名单**：标普、纳指、恒指、恒科、沪深 300、中证 500 与官方文件一致（中证文件日期 12-28）。本机跑 `check-index-members.mjs` 需要 `xlrd`，缺了会报 `write EPIPE`。
+- **仍未处理**：白银上海溢价停在 12-23（东财接口本机也连不上）；人工复核项 COMPANY-05、PRODUCT-01、RULE-01 等见台账。
+
 ## 2026-12-26 指数成分与宏观公布日
 
 收盘任务运行 `node scripts/check-index-members.mjs`。它逐只核对纳指、中证和恒生的官方名单，也检查研究页、筛选器、宽度和热力图的副本。标普整表用公开 CSV 交叉核对，每季另查标普公告，在 `scripts/refresh-sp500-membership.mjs` 更新人工核对日。官方文件暂时取不到，而且名单已过本季调整日时，任务报错。[纳指名单](https://indexes.nasdaqomx.com/index/weighting/ndx) · [标普调整公告](https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20261204-1485929/1485929_shuffle546-december2026.pdf) · [沪深 300](https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000300cons.xls) · [中证 500](https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000905cons.xls) · [恒生季度检讨](https://www.hsi.com.hk/content/dam/wpb/hsil/en_hk/press_releases/content/20261120T174500.pdf)

@@ -179,14 +179,15 @@ export async function fetchEtfUniverse(opts = {}) {
   }
 }
 
-// 新浪日 K：只取最近收盘价
-export function parseKlineClose(text) {
+// 新浪日 K：最近一根的收盘价与日期
+export function parseKlineLast(text) {
   const m = /var\s+_data\s*=\s*\((\[[\s\S]*?\])\)/.exec(String(text))
   if (!m) return null
   try {
     const rows = JSON.parse(m[1])
-    const close = Number(rows[rows.length - 1]?.close)
-    return Number.isFinite(close) && close > 0 ? close : null
+    const last = rows[rows.length - 1]
+    const close = Number(last?.close), date = String(last?.day ?? '').slice(0, 10)
+    return Number.isFinite(close) && close > 0 && /^\d{4}-\d{2}-\d{2}$/.test(date) ? { close, date } : null
   } catch {
     return null
   }
@@ -197,8 +198,8 @@ export async function fetchLastClose(code, market, { fetchImpl = fetch } = {}) {
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {
       const res = await fetchImpl(url, { headers: { 'User-Agent': UA, Referer: 'https://finance.sina.com.cn/' }, signal: AbortSignal.timeout(20000) })
-      const close = parseKlineClose(await res.text())
-      if (close) return close
+      const last = parseKlineLast(await res.text())
+      if (last) return last
     } catch { /* 重试 */ }
     await sleep(500 * attempt)
   }
@@ -290,7 +291,7 @@ export function buildEtfDataset(universe, cache, { generatedAt } = {}) {
     const prev = hist.length > 1 ? hist[hist.length - 2] : null
     const holding = latest.nt.length > 0
     etfs.push({
-      c: code, n: u?.name ?? code, theme: classifyTheme(u?.name), price: u?.price ?? null, scale: u?.scale ?? null,
+      c: code, n: u?.name ?? code, theme: classifyTheme(u?.name), price: u?.price ?? null, ...(u?.priceDate ? { priceDate: u.priceDate } : {}), scale: u?.scale ?? null,
       status: holding ? 'hold' : 'exited',
       latest: { d: latest.d, shares: latest.shares, ratio: latest.ratio },
       prev: prev ? { d: prev.d, shares: prev.shares, ratio: prev.ratio } : null,
@@ -309,6 +310,7 @@ export function buildEtfDataset(universe, cache, { generatedAt } = {}) {
     themes.set(e.theme, t)
   }
   const dates = [...new Set(etfs.flatMap(e => e.hist.map(h => h.d)))].sort()
+  const priceAsOf = etfs.map(e => e.priceDate ?? '').sort().pop()
   const latestDate = holding.map(e => e.latest.d).sort().pop() ?? null
   return {
     meta: {
@@ -316,6 +318,7 @@ export function buildEtfDataset(universe, cache, { generatedAt } = {}) {
       numHolding: holding.length, numExited: etfs.length - holding.length,
       totalMv: holding.reduce((a, e) => a + (e.mv ?? 0), 0), latestDate, dates,
       themes: [...themes.values()].sort((a, b) => b.mv - a.mv),
+      ...(priceAsOf ? { priceAsOf } : {}),
     },
     etfs,
   }

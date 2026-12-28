@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
-  buildEtfDataset, classifyTheme, fetchEtfUniverse, fetchNationalTeamHolders, parseKlineClose, parseReportDates, parseSinaUniverseRow, parseSzseRow, parseUniverseRow, pickNationalTeam,
+  buildEtfDataset, classifyTheme, fetchEtfUniverse, fetchNationalTeamHolders, parseKlineLast, parseReportDates, parseSinaUniverseRow, parseSzseRow, parseUniverseRow, pickNationalTeam,
 } from './lib/national-team-etf.mjs'
 
 test('parseUniverseRow 还原价格小数位', () => {
@@ -80,10 +80,10 @@ test('parseSzseRow 从深交所返回的 HTML 片段取代码与简称', () => {
   assert.equal(parseSzseRow({}), null)
 })
 
-test('parseKlineClose 取最后一根 K 线收盘价', () => {
+test('parseKlineLast 取最后一根 K 线收盘价与日期', () => {
   const text = "/*<script>location.href='//sina.com';</script>*/\nvar _data=([{\"day\":\"2026-10-08\",\"close\":\"4.389\"},{\"day\":\"2026-10-09\",\"close\":\"4.385\"}]);"
-  assert.equal(parseKlineClose(text), 4.385)
-  assert.equal(parseKlineClose('garbage'), null)
+  assert.deepEqual(parseKlineLast(text), { close: 4.385, date: '2026-10-09' })
+  assert.equal(parseKlineLast('garbage'), null)
 })
 
 // 2026-10 ~ 11 月国家队工作流 5 次失败 4 次：GitHub 运行器上 push2.eastmoney.com 清单接口 HTTP 502，
@@ -150,4 +150,14 @@ test('fetchEtfUniverse：新浪 ETF + LOF 列表可用时不碰东方财富与�
   assert.equal(list.length, 580)
   assert.deepEqual(list.at(-1), { code: '160060', name: 'LOF59', market: 'sz', price: 2, scale: null })
   assert.ok(hosts.every(h => h === 'vip.stock.finance.sina.com.cn'))
+})
+
+test('buildEtfDataset 写出逐只报价日与 meta.priceAsOf，没有日期时不写', () => {
+  const nt = [{ n: '中央汇金', g: '汇金', shares: 100, ratio: 10 }]
+  const cache = { 510300: { '2025-12-31': nt }, 510050: { '2025-12-31': nt } }
+  const u = (code, extra) => ({ code, name: 'ETF', market: 'sh', price: 2, scale: null, ...extra })
+  const dated = buildEtfDataset([u('510300', { priceDate: '2026-12-28' }), u('510050')], cache)
+  assert.equal(dated.meta.priceAsOf, '2026-12-28')
+  assert.equal(dated.etfs.find(e => e.c === '510050').priceDate, undefined)
+  assert.equal('priceAsOf' in buildEtfDataset([u('510300'), u('510050')], cache).meta, false)
 })

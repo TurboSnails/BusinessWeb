@@ -48,6 +48,14 @@ export function loadHsiUniverse(body, today) {
   return { date: u.date, source: u.source, codes: u.codes.map(String) }
 }
 
+/** 缓存可用：末根 K 线是最近交易日，且是在该日收盘后（港股 16:00 收盘，按 16:30 即 08:30 UTC）抓的。
+ * 盘中抓到的末根只有半截成交额，日期却已是当天；只比日期会把它一直当成收盘值
+ * （2026-12-24 盘中缓存使完整周核对偏差 -8.73%，12-26 起停发）。旧格式（纯数组）没有抓取时间，一律重抓。 */
+export function usablePoolCache(cached, lastSession) {
+  return Array.isArray(cached?.bars) && cached.bars.at(-1)?.[0] === lastSession
+    && Date.parse(cached.fetchedAt) >= Date.parse(`${lastSession}T08:30:00Z`)
+}
+
 /**
  * officialByDate: Map(date -> HKD) from the official reports; calendar: HSI trading days.
  * Returns the ratio built from constituents listed for the whole baseline window, after the
@@ -93,11 +101,11 @@ export async function collectHsiPoolRatio(ctx, { calendar, official, cacheDir, u
       const code = universe.codes[next++], path = join(dir, `${code}.json`)
       try {
         const cached = JSON.parse(await readFile(path, 'utf8'))
-        if (Array.isArray(cached) && cached.at(-1)?.[0] === lastSession) { bars.set(code, cached); continue }
+        if (usablePoolCache(cached, lastSession)) { bars.set(code, cached.bars); continue }
       } catch { /* not cached yet */ }
       try {
         const parsed = parsePoolBars(await ctx.get(poolBarsUrl(code, today)), code, today)
-        await writeFile(`${path}.tmp`, JSON.stringify(parsed)); await rename(`${path}.tmp`, path)
+        await writeFile(`${path}.tmp`, JSON.stringify({ fetchedAt: ctx.now, bars: parsed })); await rename(`${path}.tmp`, path)
         bars.set(code, parsed)
       } catch (error) { failed.push(`${code}: ${error.message}`) }
     }
