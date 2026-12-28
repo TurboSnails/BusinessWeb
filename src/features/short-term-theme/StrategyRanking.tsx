@@ -38,6 +38,9 @@ function Entry({ group, rank, scale }: { group: StrategyGroup; rank?: number; sc
             return <li key={id}>
               <a href={path + 'RESULTS.html'}>L-{id}　{source.title}</a>
               {source.chart && <a href={path + source.chart} aria-label={`L-${id} 交互图`}>交互图</a>}
+              {source.supplements?.map(item =>
+                <a key={item.path} href={path + item.path.replace(/\.md$/, '.html')}>{item.title}</a>
+              )}
             </li>
           })}
         </ul>

@@ -27,19 +27,32 @@ test('两站的短线报告、交互图与仓库附件都有对应目标', () =>
     assert.equal(pages.get('research/short-term/' + file), readFileSync('docs/research/' + file, 'utf8'))
   }
   const ledger = readFileSync('docs/research/LEDGER.md', 'utf8').split('\n')
-  for (let id = 159; id <= 354; id++) {
-    const { title, dir, chart } = catalog[id]
+  const expected = new Set()
+  for (const [id, { title, dir, chart, supplements = [] }] of Object.entries(catalog)) {
     const line = ledger.find(row => row.startsWith(`| L-${id} |`))
     assert.ok(line?.includes(`[${title}](${dir}/`), `L-${id} 登记簿和目录应一致`)
     const folder = 'research/short-term/' + dir + '/'
+    expected.add(folder + 'RESULTS.html')
     assert.ok(pages.has(folder + 'RESULTS.html'), dir)
     assert.ok(index.includes('href="' + dir + '/RESULTS.html">L-' + id + ' ' + title + '</a>'), dir)
     assert.ok(readFileSync('docs/research/' + dir + '/PLAN.md', 'utf8').length > 0)
     if (chart) {
+      expected.add(folder + chart)
       assert.ok(pages.has(folder + chart), dir)
       assert.ok(index.includes('href="' + dir + '/' + chart + '"'), dir)
     }
+    for (const item of supplements) {
+      const path = item.path.replace(/\.md$/, '.html')
+      expected.add(folder + path)
+      assert.ok(index.includes(`href="${dir}/${path}">${item.title}</a>`))
+      assert.ok(pages.get(folder + 'RESULTS.html').includes(`href="${path}"`))
+      const page = pages.get(folder + path)
+      assert.ok(page.includes('<h1>L-' + id) && page.includes('<table>'))
+      const back = page.match(/href="([^"]+)">返回本项回测报告/)[1]
+      assert.equal(new URL(back, 'https://site.test/' + folder + path).pathname, '/' + folder + 'RESULTS.html')
+    }
   }
+  assert.deepEqual(new Set([...pages.keys()].filter(name => name.split('/').length > 3)), expected)
   const latest = pages.get('research/short-term/short-term-review-2026-12-26.html')
   assert.match(latest, /L-263/)
   assert.match(latest, /href="short-term-north-holdings-2026-12-26\/viewer.html"/)

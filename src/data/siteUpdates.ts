@@ -10,10 +10,10 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
-    id: 'short-term-ranking-2026-12-27',
-    date: '2026-12-27',
-    title: '短线策略按回测结果分成 40 组',
-    description: '可以按市场筛选，也能按五日或十日平均净收益排序。每组都能查看原始报告和复核结果。春节期指、逆回购时点和已有转债暂卖三组达到观察线，仍需验证。',
+    id: 'short-term-ranking-2026-12-28',
+    date: '2026-12-28',
+    title: '短线策略已归档 90 组，6 组列入模拟观察',
+    description: '按市场和回测结论筛选，也能比较五日或十日平均净收益。展开回测依据可查原始报告、交互图和复核明细。6 组观察策略仍待独立验证。',
     href: '/invest/short-term-theme#st-ranking',
   },
   {

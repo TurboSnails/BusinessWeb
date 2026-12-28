@@ -268,6 +268,20 @@ describe('短线策略回测分类', () => {
     expect(selectStrategies('', 'L-290', 'evidence')[0].sources[0]).toBe(267)
   })
 
+  it('按复核明细名称找到原策略，展开后可直接查看多份复核', () => {
+    render(<StrategyRanking />)
+    const search = screen.getByRole('searchbox')
+    fireEvent.change(search, { target: { value: '董监高实际买卖核查' } })
+    fireEvent.click(screen.getByText(/查看回测依据/))
+    expect(screen.getByRole('link', { name: '董监高实际买卖核查' }).getAttribute('href'))
+      .toBe(import.meta.env.BASE_URL + 'research/short-term/short-term-volume-2026-12-25/holders/RESULTS.html')
+    fireEvent.change(search, { target: { value: 'L-233' } })
+    fireEvent.click(screen.getByText(/查看回测依据/))
+    for (const name of ['L-233 交互图', '公告独立复核', '三组对照复算']) {
+      expect(screen.getByRole('link', { name })).toBeTruthy()
+    }
+  })
+
   it('概览按组计数，筛选后只点亮匹配的组，同期限净收益条的零轴和刻度不变', () => {
     const { container } = render(<StrategyRanking />)
     expect(screen.getByRole('link', { name: '分类总览与下载' }).getAttribute('href'))

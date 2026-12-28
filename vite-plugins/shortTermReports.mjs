@@ -1,6 +1,6 @@
 // Only the listed reviews, their reports and finished interactive figures.
 // Data, scripts and plans stay in the repository. Relative links work under either site base.
-import { globSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { join, posix, resolve } from 'node:path'
 import { marked } from 'marked'
 
@@ -12,11 +12,11 @@ const archive = ['short-term-index.md', 'short-term-groups.csv', 'short-term-stu
 const reviews = days.map(day => `short-term-review-2026-12-${day}.md`)
 
 function files() {
-  const sources = days.flatMap(day =>
-    globSync(`short-term-*-2026-12-${day}/{RESULTS.md,viewer.html,inspect.html,chart.html,matrix.html}`, { cwd: root })
-  )
-  const early = ['short-term-theme', 'mood-composite', 'short-term-scan'].map(dir => dir + '-2026-12-23/RESULTS.md')
-  return new Map([...archive, ...reviews, ...early, ...sources].map(file => [file.replace(/\.md$/, '.html'), file]))
+  // Only publish finished work explicitly linked in the strategy catalog.
+  const reports = JSON.parse(readFileSync(resolve(import.meta.dirname, '../src/features/short-term-theme/reports.json'), 'utf8'))
+  const sources = Object.values(reports).flatMap(({ dir, chart, supplements = [] }) =>
+    ['RESULTS.md', ...(chart ? [chart] : []), ...supplements.map(item => item.path)].map(file => dir + '/' + file))
+  return new Map([...archive, ...reviews, ...sources].map(file => [file.replace(/\.md$/, '.html'), file]))
 }
 
 function render(name, pages) {
@@ -36,6 +36,8 @@ function render(name, pages) {
   const rewrite = html => html.replace(/(<a\b[^>]*?\shref=)(["'])([^"']*)\2/gi, (_, start, quote, href) => start + quote + link(href) + quote)
   if (file.endsWith('.html')) return rewrite(source)
   const body = rewrite(marked.parse(source))
+  const main = dir.split('/')[0] + '/RESULTS.html'
+  const back = pages.has(main) && main !== name ? `<a href="${posix.relative(dir, main)}">返回本项回测报告</a>` : ''
   const title = source.split('\n')[0].replace(/^#\s*/, '').replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   return `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
@@ -55,6 +57,7 @@ function render(name, pages) {
 }
 </style>
 <nav><a href="${posix.relative(dir,'../../invest/short-term-theme')}/">短线策略回测与情绪分</a>
+${back}
 ${file === archive[0] ? '' : `<a href="${link(posix.relative(dir, archive[0]))}">分类总览与下载</a>`}
 ${reviews.map((review, i) => `<a href="${link(posix.relative(dir, review))}">12 月 ${days[i]} 日汇总</a>`).join('\n')}</nav>
 <main${file === archive[0] ? ' class="archive"' : ''}>${body}</main></html>`

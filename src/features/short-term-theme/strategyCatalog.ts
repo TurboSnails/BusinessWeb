@@ -16,7 +16,7 @@ export type StrategyGroup = {
   sources: [ReportId, ...ReportId[]]
 }
 
-export function report(id: ReportId): { title: string; dir: string; chart?: string } {
+export function report(id: ReportId): { title: string; dir: string; chart?: string; supplements?: { title: string; path: string }[] } {
   return reports[`${id}` as const]
 }
 
@@ -570,7 +570,10 @@ export function selectStrategies(market: string, query: string, order: string): 
     if (order === '5' || order === '10') {
       if (!('days' in row.metric) || row.metric.days !== Number(order)) return false
     }
-    const terms = [row.title, row.market, row.finding, ...row.sources.map(id => `L-${id} L${id} ${report(id).title}`)]
+    const terms = [row.title, row.market, row.finding, ...row.sources.flatMap(id => {
+      const { title, supplements } = report(id)
+      return [`L-${id} L${id} ${title}`, ...(supplements ?? []).map(item => item.title)]
+    })]
     return !keyword || terms.some(s => s.toLowerCase().replace(/\s+/g, '').includes(keyword))
   })
   return rows.sort((a, b) => {
