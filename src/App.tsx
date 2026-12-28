@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from 'react'
+import React, { Suspense } from 'react'
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import ErrorBoundary from './components/ErrorBoundary'
 import Header from './components/Header'
@@ -8,6 +8,7 @@ import RouteSeo from './components/RouteSeo'
 import ScrollToHash from './components/ScrollToHash'
 import ScrollManager from './components/ScrollManager'
 import BackToTop from './components/BackToTop'
+import PreloadOnIntent from './components/PreloadOnIntent'
 import SongPlayerLauncher from './features/song-player/SongPlayerLauncher'
 import { CommandPaletteProvider } from './components/CommandPalette'
 import { useTrackRecent } from './features/recent-pages/useTrackRecent'
@@ -17,6 +18,7 @@ import LegacyRedirect from './components/LegacyRedirect'
 import { TRAIN_REVIEW_PATH } from './data/notesLinks'
 import { preloadHomeArtwork } from './utils/homeArtwork'
 import { loadDataJson } from './utils/dataJson'
+import { lazy } from './utils/lazyPage'
 import { resolveInvestTarget } from './data/siteMap'
 
 const Home = lazy(() => {
@@ -221,6 +223,156 @@ function SkipLink(): JSX.Element {
   )
 }
 
+/** 全站的地址表；提前取页面（PreloadOnIntent）也查这一份 */
+const PAGES = (
+  <>
+    <Route path="/valuation" element={<Valuation />} />
+    <Route path="/invest/comprehensive-valuation" element={<ComprehensiveValuation />} />
+    <Route path="/invest/macro-masters" element={<MacroMasters />} />
+    <Route path="/invest/top-masters" element={<LegacyRedirect to="/invest/macro-masters?view=top" />} />
+    <Route path="/invest/macro-posture" element={<MacroPosture />} />
+    <Route path="/invest/market-radar" element={<MarketRadar />} />
+    <Route path="/invest/polymarket" element={<PolymarketSentiment />} />
+    <Route path="/invest/narrative" element={<NarrativeEngine />} />
+    <Route path="/invest/strategy" element={<CombinedStrategy />} />
+    <Route path="/invest/strategy/spec" element={<StrategySpec />} />
+    <Route path="/invest/strategy-lab" element={<StrategyLab />} />
+    <Route path="/invest/train-backtests" element={<TrainLongBacktests />} />
+    <Route path="/invest/verified" element={<VerifiedStrategies />} />
+    <Route path="/invest/factor-lab" element={<FactorLab />} />
+    <Route path="/invest/index-valuation" element={<IndexValuation />} />
+    <Route path="/invest/macro-masters/:slug" element={<MacroMasterDetail />} />
+    <Route path="/invest/ai-token-economics" element={<AiTokenEconomics />} />
+    <Route path="/invest/fundamental-quant" element={<FundamentalQuant />} />
+    <Route path="/invest/short-term-theme" element={<ShortTermTheme />} />
+    <Route path="/invest/mid-term/ai" element={<MidTermTheme id="ai" />} />
+    <Route path="/invest/mid-term/oncology" element={<MidTermTheme id="oncology" />} />
+    <Route path="/invest/mid-term/adas" element={<MidTermTheme id="adas" />} />
+    <Route path="/invest/mid-term/robotics" element={<MidTermTheme id="robotics" />} />
+    <Route path="/invest/mid-term/cn-semis" element={<MidTermTheme id="cn-semis" />} />
+    <Route path="/invest/mid-term/biotech-global" element={<MidTermTheme id="biotech-global" />} />
+    <Route path="/dcf" element={<Dcf />} />
+    <Route path="/" element={<Home />} />
+    <Route path="/invest" element={<InvestHub />} />
+    <Route path="/invest/us-data" element={<UsDataCenter />} />
+    <Route path="/invest/start" element={<StartHere />} />
+    <Route path="/invest/my-plan" element={<MyPlan />} />
+    <Route path="/invest/returns" element={<InvestmentReturns />} />
+    <Route path="/invest/strategy-health" element={<StrategyHealth />} />
+    <Route path="/invest/daily" element={<DailyDecision />} />
+    <Route path="/invest/portfolio-risk" element={<PortfolioRisk />} />
+    <Route path="/invest/decision-quality" element={<DecisionQuality />} />
+    <Route path="/invest/dashboard" element={<InvestmentDashboard />} />
+    <Route path="/invest/ai-tools" element={<LegacyAiToolsRedirect />} />
+    <Route path="/invest/etf" element={<EtfGuide />} />
+    <Route path="/invest/tech-etf-compare" element={<TechEtfCompare />} />
+    <Route path="/invest/bear-market-options" element={<BearMarketOptions />} />
+    <Route path="/invest/cbond-double-low-guide" element={<CbondGuide />} />
+    <Route path="/invest/my-rules" element={<MyRules />} />
+    <Route path="/invest/playbook" element={<Playbook />} />
+    <Route path="/invest/review" element={<ResearchReview />} />
+    <Route path="/invest/bond-fund-report" element={<BondFundReport />} />
+    <Route path="/industry-etf" element={<IndustryEtf />} />
+    <Route path="/notes" element={<Notes />} />
+    <Route path="/notes/:slug" element={<NoteDetail />} />
+    <Route path="/invest/national-team" element={<NationalTeam />} />
+    <Route path="/invest/blogger-views" element={<BloggerViews />} />
+    <Route path="/invest/blogger-views/:slug" element={<BloggerViewDetail />} />
+    <Route path="/ai" element={<AiStudio />} />
+    <Route path="/ai/fullstack-roadmap" element={<AiLearningPlan />} />
+    <Route path="/ai/dev-team" element={<DevTeamGuide />} />
+    <Route path="/ai/:slug" element={<AiLabDirection />} />
+    <Route path="/knowledge" element={<KnowledgeCenter />} />
+    <Route path="/directory" element={<Directory />} />
+    <Route path="/explore" element={<SiteExplore />} />
+    <Route path="/life" element={<LifeLab />} />
+    <Route path="/life/human-3" element={<HumanLifePlan />} />
+    <Route path="/life/one-person-company" element={<OnePersonCompany />} />
+    <Route path="/life/ai-video-studio" element={<AiVideoStudio />} />
+    <Route path="/life/ai-short-drama" element={<AiShortDrama />} />
+    <Route path="/life/dual-track" element={<DualTrackCareer />} />
+    <Route path="/life/my-analysis" element={<PersonalLifeAnalysis />} />
+    <Route path="/about" element={<About />} />
+    <Route path="/blog" element={<BlogIndex />} />
+    <Route path="/blog/write" element={<BlogEditor />} />
+    <Route path="/blog/:slug" element={<BlogArticle />} />
+    <Route path="/blog/:slug/edit" element={<BlogEditor />} />
+    <Route path="/pulse" element={<Pulse />} />
+    <Route path="/watch" element={<WatchBoard />} />
+    <Route path="/invest/news" element={<FinanceNews />} />
+    <Route path="/invest/macro-calendar" element={<MacroCalendar />} />
+    <Route path="/monitor" element={<Monitor />} />
+    <Route path="/investment-plan-2026" element={<InvestmentPlan2026 />} />
+    <Route path="/investment-targets" element={<Navigate to="/candidates" replace />} />
+    <Route path="/limit-up-analysis" element={<LimitUpAnalysis />} />
+    <Route path="/market-mood" element={<MarketMood />} />
+    <Route path="/market-mood/daban" element={<KplDaban />} />
+    <Route path="/market-mood/lhb" element={<KplLhb />} />
+    <Route path="/market-mood/plates" element={<KplPlates />} />
+    <Route path="/market-mood/funds" element={<KplFunds />} />
+    <Route path="/market-mood/abnormal" element={<KplAbnormal />} />
+    <Route path="/market-mood/review" element={<KplReview />} />
+    <Route path="/market-mood/rank" element={<KplRank />} />
+    <Route path="/market-mood/auction" element={<KplAuction />} />
+    <Route path="/market-mood/disclosure" element={<KplDisclosure />} />
+    <Route path="/market-mood/timeline" element={<KplTimeline />} />
+    <Route path="/market-mood/holders" element={<KplHolders />} />
+    <Route path="/market-mood/irm" element={<KplIrm />} />
+    <Route path="/market-mood/stock" element={<KplStock />} />
+    <Route path="/ths-mood" element={<ThsMood />} />
+    <Route path="/ths-mood/market" element={<ThsMarket />} />
+    <Route path="/ths-mood/cbond" element={<ThsCbond />} />
+    <Route path="/ths-mood/datacenter" element={<ThsDatacenter />} />
+    <Route path="/ths-mood/hk" element={<ThsHk />} />
+    <Route path="/ths-mood/etf" element={<ThsEtf />} />
+    <Route path="/ths-mood/screener" element={<ThsScreener />} />
+    <Route path="/ths-mood/industry" element={<ThsIndustry />} />
+    <Route path="/jixing" element={<JixingStar />} />
+    <Route path="/jixing/table" element={<JixingTable />} />
+    <Route path="/jixing/threshold" element={<JixingThreshold />} />
+    <Route path="/jixing/map" element={<JixingMap />} />
+    <Route path="/jixing/daily" element={<JixingDaily />} />
+    <Route path="/jixing/global" element={<JixingGlobal />} />
+    <Route path="/jixing/signals" element={<JixingSignals />} />
+    <Route path="/daily-analysis" element={<DailyAnalysis />} />
+    <Route path="/daily-analysis/legacy" element={<DailyAnalysisLegacy />} />
+    <Route path="/trading-philosophy" element={<TradingPhilosophy />} />
+    <Route path="/sector-rotation" element={<SectorRotation />} />
+    <Route path="/mainland-investment-targets" element={<MainlandInvestmentTargets />} />
+    <Route path="/investment-strategy" element={<InvestmentStrategy />} />
+    <Route path="/first-book" element={<MyBooks />} />
+    <Route path="/first-book/slow-is-fast" element={<FirstBook />} />
+    <Route path="/first-book/read/:file" element={<FirstBook />} />
+    <Route path="/first-book/:file" element={<FirstBook />} />
+    <Route path="/future-trends" element={<FutureTrends />} />
+    <Route path="/future-trends/solid-state/:id" element={<SolidStateCompany />} />
+    <Route path="/future-trends/company/:id" element={<FutureTrendCompany />} />
+    <Route path="/industry-landscape" element={<IndustryLandscape />} />
+    <Route path="/candidates" element={<Candidates />} />
+    <Route path="/radar" element={<Radar />} />
+    <Route path="/earnings" element={<Earnings />} />
+    <Route path="/lab/etf-timing" element={<EtfTimingLab />} />
+    <Route path="/lab/portfolio-rebalance" element={<PortfolioRebalanceLab />} />
+    <Route path="/lab/etf-flow" element={<EtfFlowLab />} />
+    <Route path="/lab/etf-uptrend" element={<EtfUptrendLab />} />
+    <Route path="/lab/etf-watch-pool" element={<EtfWatchPoolLab />} />
+    <Route path="/lab/etf-macd-good" element={<EtfResearchListLab kind="macd-good" />} />
+    <Route path="/lab/etf-hs300-timing" element={<EtfResearchListLab kind="hs300-timing" />} />
+    <Route path="/lab/etf-timing-portfolio" element={<Navigate to="/lab/etf-watch-pool" replace />} />
+    <Route path="/lab/etf-signal-plans" element={<EtfSignalPlansLab />} />
+    <Route path="/research-notes" element={<ResearchNotes />} />
+    <Route path="/research-notes/company/:market/:code/notes" element={<CompanyNotes />} />
+    <Route path="/research-notes/:market/:code" element={<CompanyDetail />} />
+    <Route path="/grid-trading" element={<GridCalculator />} />
+    <Route path="/money-freedom" element={<MoneyFreedom />} />
+    <Route path="/etf-review" element={<StaticPageRedirect to={TRAIN_REVIEW_PATH} />} />
+    <Route path="/etf-review/legacy" element={<EtfReview />} />
+    <Route path="/grid-trading/records" element={<GridRecords />} />
+    <Route path="/grid-trading/records/:recordId" element={<GridRecordDetail />} />
+    <Route path="*" element={<NotFound />} />
+  </>
+)
+
 export default function App(): JSX.Element {
   return (
     <div className="app">
@@ -231,156 +383,12 @@ export default function App(): JSX.Element {
         <ScrollManager />
         <ScrollToHash />
         <RouteSeo />
+        <PreloadOnIntent routes={PAGES} />
         <Header />
         <InvestShell>
         <RoutedBoundary>
         <Suspense fallback={<PageLoading />}>
-        <Routes>
-          <Route path="/valuation" element={<Valuation />} />
-          <Route path="/invest/comprehensive-valuation" element={<ComprehensiveValuation />} />
-          <Route path="/invest/macro-masters" element={<MacroMasters />} />
-          <Route path="/invest/top-masters" element={<LegacyRedirect to="/invest/macro-masters?view=top" />} />
-          <Route path="/invest/macro-posture" element={<MacroPosture />} />
-          <Route path="/invest/market-radar" element={<MarketRadar />} />
-          <Route path="/invest/polymarket" element={<PolymarketSentiment />} />
-          <Route path="/invest/narrative" element={<NarrativeEngine />} />
-          <Route path="/invest/strategy" element={<CombinedStrategy />} />
-          <Route path="/invest/strategy/spec" element={<StrategySpec />} />
-          <Route path="/invest/strategy-lab" element={<StrategyLab />} />
-          <Route path="/invest/train-backtests" element={<TrainLongBacktests />} />
-          <Route path="/invest/verified" element={<VerifiedStrategies />} />
-          <Route path="/invest/factor-lab" element={<FactorLab />} />
-          <Route path="/invest/index-valuation" element={<IndexValuation />} />
-          <Route path="/invest/macro-masters/:slug" element={<MacroMasterDetail />} />
-          <Route path="/invest/ai-token-economics" element={<AiTokenEconomics />} />
-          <Route path="/invest/fundamental-quant" element={<FundamentalQuant />} />
-          <Route path="/invest/short-term-theme" element={<ShortTermTheme />} />
-          <Route path="/invest/mid-term/ai" element={<MidTermTheme id="ai" />} />
-          <Route path="/invest/mid-term/oncology" element={<MidTermTheme id="oncology" />} />
-          <Route path="/invest/mid-term/adas" element={<MidTermTheme id="adas" />} />
-          <Route path="/invest/mid-term/robotics" element={<MidTermTheme id="robotics" />} />
-          <Route path="/invest/mid-term/cn-semis" element={<MidTermTheme id="cn-semis" />} />
-          <Route path="/invest/mid-term/biotech-global" element={<MidTermTheme id="biotech-global" />} />
-          <Route path="/dcf" element={<Dcf />} />
-          <Route path="/" element={<Home />} />
-          <Route path="/invest" element={<InvestHub />} />
-          <Route path="/invest/us-data" element={<UsDataCenter />} />
-          <Route path="/invest/start" element={<StartHere />} />
-          <Route path="/invest/my-plan" element={<MyPlan />} />
-          <Route path="/invest/returns" element={<InvestmentReturns />} />
-          <Route path="/invest/strategy-health" element={<StrategyHealth />} />
-          <Route path="/invest/daily" element={<DailyDecision />} />
-          <Route path="/invest/portfolio-risk" element={<PortfolioRisk />} />
-          <Route path="/invest/decision-quality" element={<DecisionQuality />} />
-          <Route path="/invest/dashboard" element={<InvestmentDashboard />} />
-          <Route path="/invest/ai-tools" element={<LegacyAiToolsRedirect />} />
-          <Route path="/invest/etf" element={<EtfGuide />} />
-          <Route path="/invest/tech-etf-compare" element={<TechEtfCompare />} />
-          <Route path="/invest/bear-market-options" element={<BearMarketOptions />} />
-          <Route path="/invest/cbond-double-low-guide" element={<CbondGuide />} />
-          <Route path="/invest/my-rules" element={<MyRules />} />
-          <Route path="/invest/playbook" element={<Playbook />} />
-          <Route path="/invest/review" element={<ResearchReview />} />
-          <Route path="/invest/bond-fund-report" element={<BondFundReport />} />
-          <Route path="/industry-etf" element={<IndustryEtf />} />
-          <Route path="/notes" element={<Notes />} />
-          <Route path="/notes/:slug" element={<NoteDetail />} />
-          <Route path="/invest/national-team" element={<NationalTeam />} />
-          <Route path="/invest/blogger-views" element={<BloggerViews />} />
-          <Route path="/invest/blogger-views/:slug" element={<BloggerViewDetail />} />
-          <Route path="/ai" element={<AiStudio />} />
-          <Route path="/ai/fullstack-roadmap" element={<AiLearningPlan />} />
-          <Route path="/ai/dev-team" element={<DevTeamGuide />} />
-          <Route path="/ai/:slug" element={<AiLabDirection />} />
-          <Route path="/knowledge" element={<KnowledgeCenter />} />
-          <Route path="/directory" element={<Directory />} />
-          <Route path="/explore" element={<SiteExplore />} />
-          <Route path="/life" element={<LifeLab />} />
-          <Route path="/life/human-3" element={<HumanLifePlan />} />
-          <Route path="/life/one-person-company" element={<OnePersonCompany />} />
-          <Route path="/life/ai-video-studio" element={<AiVideoStudio />} />
-          <Route path="/life/ai-short-drama" element={<AiShortDrama />} />
-          <Route path="/life/dual-track" element={<DualTrackCareer />} />
-          <Route path="/life/my-analysis" element={<PersonalLifeAnalysis />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/blog" element={<BlogIndex />} />
-          <Route path="/blog/write" element={<BlogEditor />} />
-          <Route path="/blog/:slug" element={<BlogArticle />} />
-          <Route path="/blog/:slug/edit" element={<BlogEditor />} />
-          <Route path="/pulse" element={<Pulse />} />
-          <Route path="/watch" element={<WatchBoard />} />
-          <Route path="/invest/news" element={<FinanceNews />} />
-          <Route path="/invest/macro-calendar" element={<MacroCalendar />} />
-          <Route path="/monitor" element={<Monitor />} />
-          <Route path="/investment-plan-2026" element={<InvestmentPlan2026 />} />
-          <Route path="/investment-targets" element={<Navigate to="/candidates" replace />} />
-          <Route path="/limit-up-analysis" element={<LimitUpAnalysis />} />
-          <Route path="/market-mood" element={<MarketMood />} />
-          <Route path="/market-mood/daban" element={<KplDaban />} />
-          <Route path="/market-mood/lhb" element={<KplLhb />} />
-          <Route path="/market-mood/plates" element={<KplPlates />} />
-          <Route path="/market-mood/funds" element={<KplFunds />} />
-          <Route path="/market-mood/abnormal" element={<KplAbnormal />} />
-          <Route path="/market-mood/review" element={<KplReview />} />
-          <Route path="/market-mood/rank" element={<KplRank />} />
-          <Route path="/market-mood/auction" element={<KplAuction />} />
-          <Route path="/market-mood/disclosure" element={<KplDisclosure />} />
-          <Route path="/market-mood/timeline" element={<KplTimeline />} />
-          <Route path="/market-mood/holders" element={<KplHolders />} />
-          <Route path="/market-mood/irm" element={<KplIrm />} />
-          <Route path="/market-mood/stock" element={<KplStock />} />
-          <Route path="/ths-mood" element={<ThsMood />} />
-          <Route path="/ths-mood/market" element={<ThsMarket />} />
-          <Route path="/ths-mood/cbond" element={<ThsCbond />} />
-          <Route path="/ths-mood/datacenter" element={<ThsDatacenter />} />
-          <Route path="/ths-mood/hk" element={<ThsHk />} />
-          <Route path="/ths-mood/etf" element={<ThsEtf />} />
-          <Route path="/ths-mood/screener" element={<ThsScreener />} />
-          <Route path="/ths-mood/industry" element={<ThsIndustry />} />
-          <Route path="/jixing" element={<JixingStar />} />
-          <Route path="/jixing/table" element={<JixingTable />} />
-          <Route path="/jixing/threshold" element={<JixingThreshold />} />
-          <Route path="/jixing/map" element={<JixingMap />} />
-          <Route path="/jixing/daily" element={<JixingDaily />} />
-          <Route path="/jixing/global" element={<JixingGlobal />} />
-          <Route path="/jixing/signals" element={<JixingSignals />} />
-          <Route path="/daily-analysis" element={<DailyAnalysis />} />
-          <Route path="/daily-analysis/legacy" element={<DailyAnalysisLegacy />} />
-          <Route path="/trading-philosophy" element={<TradingPhilosophy />} />
-          <Route path="/sector-rotation" element={<SectorRotation />} />
-          <Route path="/mainland-investment-targets" element={<MainlandInvestmentTargets />} />
-          <Route path="/investment-strategy" element={<InvestmentStrategy />} />
-          <Route path="/first-book" element={<MyBooks />} />
-          <Route path="/first-book/slow-is-fast" element={<FirstBook />} />
-          <Route path="/first-book/read/:file" element={<FirstBook />} />
-          <Route path="/first-book/:file" element={<FirstBook />} />
-          <Route path="/future-trends" element={<FutureTrends />} />
-          <Route path="/future-trends/solid-state/:id" element={<SolidStateCompany />} />
-          <Route path="/future-trends/company/:id" element={<FutureTrendCompany />} />
-          <Route path="/industry-landscape" element={<IndustryLandscape />} />
-          <Route path="/candidates" element={<Candidates />} />
-          <Route path="/radar" element={<Radar />} />
-          <Route path="/earnings" element={<Earnings />} />
-          <Route path="/lab/etf-timing" element={<EtfTimingLab />} />
-          <Route path="/lab/portfolio-rebalance" element={<PortfolioRebalanceLab />} />
-          <Route path="/lab/etf-flow" element={<EtfFlowLab />} />
-          <Route path="/lab/etf-uptrend" element={<EtfUptrendLab />} />
-          <Route path="/lab/etf-watch-pool" element={<EtfWatchPoolLab />} />
-          <Route path="/lab/etf-macd-good" element={<EtfResearchListLab kind="macd-good" />} />
-          <Route path="/lab/etf-hs300-timing" element={<EtfResearchListLab kind="hs300-timing" />} />
-          <Route path="/lab/etf-timing-portfolio" element={<Navigate to="/lab/etf-watch-pool" replace />} />
-          <Route path="/lab/etf-signal-plans" element={<EtfSignalPlansLab />} />
-          <Route path="/research-notes" element={<ResearchNotes />} />
-          <Route path="/research-notes/company/:market/:code/notes" element={<CompanyNotes />} />
-          <Route path="/research-notes/:market/:code" element={<CompanyDetail />} />
-          <Route path="/grid-trading" element={<GridCalculator />} />
-          <Route path="/money-freedom" element={<MoneyFreedom />} />
-          <Route path="/etf-review" element={<StaticPageRedirect to={TRAIN_REVIEW_PATH} />} />
-          <Route path="/etf-review/legacy" element={<EtfReview />} />
-          <Route path="/grid-trading/records" element={<GridRecords />} />
-          <Route path="/grid-trading/records/:recordId" element={<GridRecordDetail />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <Routes>{PAGES}</Routes>
         </Suspense>
         </RoutedBoundary>
         </InvestShell>

@@ -26,7 +26,7 @@ export default function PinButton(): JSX.Element | null {
         }}>
         <Star size={20} aria-hidden="true" />
       </button>
-      <span className="pin-btn__say" role="status">{say}</span>
+      <span className="pin-btn__say" aria-live="polite">{say}</span>
     </span>
   )
 }
