@@ -177,3 +177,49 @@ def test_book():
         assert (
             len(b) == a[k]["trades"] == (fills[fills.rule == k].reason == "buys").sum()
         )
+
+
+def test_post_checks():
+    post = json.loads((HERE / "check.json").read_text())
+    e = read("events").dropna(subset=base.REFS)
+    for k in ("D", "U"):
+        y = e[e[k]]
+        both = post[k]["both"]
+        d = y[y.V].groupby("day").net.mean() - y[~y.V].groupby("day").net.mean()
+        assert d.count() == both["days"] and abs(d.mean() - both["diff"]) < 1e-12
+    dv = e[e.DV].groupby("day").net.mean()
+    best = pd.read_csv(HERE / "best.csv")
+    assert set(best.day) == set(dv.nlargest(2).index)
+    assert abs(best.pnl.sum() - post["DV"]["profit"]) < 1e-7
+
+
+def test_report():
+    r = json.loads((HERE / "results.json").read_text())["tests"]
+    meta = json.loads((HERE / "explain.json").read_text())
+    rows = (
+        (HERE / "RESULTS.md")
+        .read_text()
+        .replace("−", "-")
+        .replace(",", "")
+        .splitlines()
+    )
+    for k, v in r.items():
+        stats = meta[k]["scenarios"]
+        row = next(line for line in rows if line.startswith("|" + k + " ")).split("|")[
+            3:-1
+        ]
+        expected = [
+            stats["all"][col] for col in ["before", "ret", "overnight", "gross", "net"]
+        ] + [stats["non15"]["net"]]
+        assert row == [f"{val * 100:+.3f}%" for val in expected]
+        ref, book = [
+            line.split("|")[2:-1] for line in rows if line.startswith("|" + k + "|")
+        ]
+        for cell, col in zip(ref[:3], ["industry", "style", "tape"], strict=True):
+            assert cell == f"{100 * v[col]['mean']:.3f} ({v[col]['t_hac']:.2f})"
+        assert ref[-1] == f"{stats['paired']['both'] * 100:+.3f}"
+        assert book[0] == str(v["account"]["counts"]["buys"])
+        assert book[1:4] == [
+            f"{v[case]['nav'] - 1e6:+.0f}" for case in ["account", "delay", "double"]
+        ]
+        assert book[-1] == f"{v['account']['maxdd'] * 100:.2f}%"

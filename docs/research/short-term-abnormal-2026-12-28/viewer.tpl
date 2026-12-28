@@ -39,6 +39,9 @@ td .track i{height:7px}
 svg{cursor:crosshair}
 #guide{pointer-events:none;stroke:#213334;stroke-width:1.5}
 #stats small{font-size:13px}
+#volume{background:#f1f5f2;border-left:3px solid #317765;padding:14px;margin-top:22px}
+#volume h2{font-size:17px}
+#volume p{margin-bottom:6px}
 </style>
 <header><a href="RESULTS.md">← 回测报告</a><small>L-342 · A 股</small></header>
 <h1>异动公告后，急跌股能反弹吗？</h1>
@@ -56,6 +59,8 @@ svg{cursor:crosshair}
 <small id="caption"></small>
 <div id="picker"><input type="range" id="day" min="0" step="1" aria-label="查看单个信号日"><output id="readout" for="day"></output></div>
 <p id="range"></p><p id="evidence"></p><p id="cash"></p>
+<div id="volume"><h2>同日有无阴缩阳放，差多少？</h2><p id="shape"></p>
+<small>事后比较采用全期同方向的股票，要求当天两组都出现，不区分公告日涨跌。</small></div>
 <div id="compare"><h2>与走势相近的股票相比</h2>
 <small>全期同日同板块配对，选未命中公告标题的股票。前三日涨跌相差最多 3 个百分点，公告日相差最多 2 个百分点。下列为目标减对照，单位是百分点，向右为领先。</small>
 <p id="contrast"></p><div id="pairs"></div></div>
@@ -95,6 +100,8 @@ function draw(){
   return '<tr><td>'+year+'</td><td>'+days+'</td><td>'+(net===null?'—':pct(net))+'</td><td>'+count+'</td><td>'+Math.round(pnl).toLocaleString('zh-CN')+'<div class="track"><i style="width:'+w+'%;margin-left:'+(pnl<0?50-w:50)+'%;background:'+(pnl<0?'#b45832':'#146759')+'"></i></div></td></tr>'
  }).join('')
  const sorted=[...r.daily].sort((a,b)=>b[1]-a[1])
+ const comp=r.comparison
+ $('shape').textContent=(chosen[0]==='D'?'急跌':'急涨')+'组共 '+comp.days+' 天可比。有形态的十日净均 '+pct(comp.withV)+'，无形态的 '+pct(comp.withoutV)+'，相差 '+(comp.diff*100).toFixed(3)+' 个百分点。'
  const p=a.scenarios.paired
  $('contrast').textContent=p.n+' 对，分布在 '+p.days+' 天，覆盖 '+(100*p.n/r.n).toFixed(1)+'% 的可比信号。未匹配的信号不进入以下比较。'
  const pairs=p.n?[['前三日涨跌',p.before-p.peer_before],['公告日涨跌',p.ret-p.peer_ret],['十日净减毛',p.edge],['十日双方扣费',p.both]]:[]
@@ -105,7 +112,8 @@ function draw(){
  }).join('')
  $('cash').textContent='全期百万元账户成交 '+r.buys+' 笔，累计盈亏 '+yuan(r.profit)+'，晚一天交易盈亏 '+yuan(r.lateProfit)+'，滑点翻倍盈亏 '+yuan(r.stress)+'。'+(r.best?'最好一单盈亏 '+yuan(r.best)+'，扣去该笔剩 '+yuan(r.exBest)+'。':'')
  const skip=sorted.slice(0,m==='one'?1:m==='two'?2:m==='five'?10:0)
- const d=(r.slices[m]||r.daily).filter(x=>!skip.includes(x)&&(m!=='early'||x[0]<'2020')&&(m!=='recent'||x[0]>='2020')&&(m!=='pre'||x[0]<'2021')&&(m!=='post'||x[0]>='2021'))
+ const subset=r.slices[m]?.map(row=>Number.isInteger(row)?r.daily[row]:row)
+ const d=(subset||r.daily).filter(x=>!skip.includes(x)&&(m!=='early'||x[0]<'2020')&&(m!=='recent'||x[0]>='2020')&&(m!=='pre'||x[0]<'2021')&&(m!=='post'||x[0]>='2021'))
  $('picker').hidden=!d.length
  if(!d.length){
   document.querySelector('svg').onclick=null

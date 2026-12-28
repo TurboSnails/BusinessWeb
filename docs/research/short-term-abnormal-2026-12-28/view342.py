@@ -14,6 +14,7 @@ limits = json.loads((P / "audit.json").read_text())["accounts"]
 e = raw.dropna(subset=["style", "tape", "industry"])
 r = json.loads((P / "results.json").read_text())["tests"]
 orders = pd.read_csv(P / "orders.csv.gz", dtype={"code": str})
+post = json.loads((P / "check.json").read_text())
 audit = json.loads((P / "explain.json").read_text())
 
 
@@ -37,6 +38,13 @@ for k, b in r.items():
     c = audit[k]
 
     a = b["account"]
+    # A slice often contains an unchanged full-day row. Refer to its index.
+    original = rows(d)
+    keys = {tuple(row): i for i, row in enumerate(original)}
+
+    def compact(subset, lookup=keys):
+        return [lookup.get(tuple(row), row) for row in rows(daily(subset))]
+
     out[k] = {
         "n": b["matched"],
         "audit": c,
@@ -48,8 +56,9 @@ for k, b in r.items():
         "lateProfit": b["delay"]["nav"] - 1e6,
         "buys": a["counts"]["buys"],
         "holm": b["holm"],
-        "daily": rows(d),
-        "slices": {mode: rows(daily(subset)) for mode, subset in slices(x).items()},
+        "daily": original,
+        "comparison": post[k[0]]["both"],
+        "slices": {mode: compact(subset) for mode, subset in slices(x).items()},
     }
     out[k]["matchedMean"] = float(e.loc[e[k], "net"].mean())
     fills = orders[orders.rule == k].merge(
