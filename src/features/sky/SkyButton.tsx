@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { useIdleAfter } from '../../hooks/useIdleAfter'
 import { useMinuteClock } from '../../utils/useMinuteClock'
@@ -45,6 +46,7 @@ export default function SkyButton(): JSX.Element {
       <MiniArc />
       {line && <span className="sky-btn__text">{line.text}</span>}
     </button>
-    {open && <Suspense fallback={null}><DayPanel onClose={() => setOpen(false)} /></Suspense>}
+    {/* 顶栏自成一层，面板放到页面最外面，手机上才盖得住底部导航 */}
+    {open && createPortal(<Suspense fallback={null}><DayPanel onClose={() => setOpen(false)} /></Suspense>, document.body)}
   </>
 }

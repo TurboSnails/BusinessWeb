@@ -3,49 +3,37 @@
   top: var(--header-offset);
   z-index: 5;
   margin: 12px 0 20px;
-  padding: 4px 0;
-  background: var(--bg-card);
-  border-block: 1px solid var(--border-subtle);
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-subtle);
   min-width: 0;
 }
-.invest-outline__scroll { display: flex; overflow-x: auto; gap: 4px; scrollbar-width: thin; }
+/* 和全站页签一个样：文字贴着底线，黄线 = 正看到这一节 */
+.invest-outline__scroll { display: flex; overflow-x: auto; gap: 24px; scrollbar-width: none; }
 .invest-outline__link {
   display: flex;
   flex: none;
   align-items: center;
-  min-height: 40px;
-  padding: 0 13px;
+  position: relative;
+  min-height: 44px;
+  padding: 0;
   color: var(--text-secondary);
   font-weight: 550;
   font-size: .9rem;
   text-decoration: none;
-  border-radius: var(--radius-md);
 }
-.invest-outline__link:hover, .invest-outline__link.is-active {
-  background: color-mix(in srgb, var(--accent) 10%, transparent);
-  color: var(--accent-ink);
-}
+.invest-outline__link:hover { color: var(--accent-ink); }
+.invest-outline__link.is-active { color: var(--text-primary); font-weight: 700; }
+.invest-outline__link.is-active::after { content: ''; position: absolute; inset: auto 0 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--sun); }
 .invest-outline ~ :is(section, div, details)[id],
 .invest-outline ~ * :is(h2, section)[id] { scroll-margin-top: calc(var(--header-offset) + 68px); }
 
 /* 分组目录：第一行分组，第二行当前分组的小节；窄屏两行都横向滚动，当前项自动滚入可视 */
-.invest-outline--grouped { padding: 2px 0; }
-.invest-outline__group { font-weight: 650; min-height: 38px; position: relative; }
-.invest-outline__group.is-active::after {
-  content: ''; position: absolute; left: 13px; right: 13px; bottom: 3px; height: 2px;
-  background: var(--accent); border-radius: 1px;
-}
-.invest-outline__children {
-  border-top: 1px solid var(--border-subtle);
-  margin-top: 2px; padding-top: 2px;
-}
-.invest-outline__children .invest-outline__link { min-height: 34px; font-size: .84rem; font-weight: 500; padding: 0 11px; }
+.invest-outline__group { font-weight: 650; }
+/* 下面还有一行小节时，这一行只点一个小黄点，黄线留给小节 */
+.invest-outline--grouped:has(.invest-outline__children) .invest-outline__group.is-active::after { inset: 10px -8px auto auto; width: 6px; height: 6px; border-radius: 50%; }
+.invest-outline__children .invest-outline__link { min-height: 36px; font-size: .84rem; }
 .invest-outline__link:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.invest-outline__link.is-active:not(.invest-outline__group) { font-weight: 650; }
-@media (max-width: 480px) {
-  .invest-outline__link { padding: 0 11px; }
-  .invest-outline__group.is-active::after { left: 11px; right: 11px; }
-}
+@media (max-width: 480px) { .invest-outline__scroll { gap: 20px; } }
 
 /* 正文分组标签：给一组相邻章节一个轻量的起点，不是卡片 */
 .invest-group { margin-top: 28px; scroll-margin-top: calc(var(--header-offset) + 84px); }

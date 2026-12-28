@@ -50,6 +50,9 @@
 .ivs-sheet .ivm__link { min-height: 44px; }
 .ivs-sheet :is(.ivm__home, .ivm__title) { min-height: 46px; }
 .ivs-sheet .ivm__toggle { width: 46px; height: 46px; }
+.ivs-sheet .ui-dialog__title { padding: 6px 10px 10px; }
+.ivs-sheet .ui-dialog__body { padding: 0; }
+.ivs-sheet .ivm__find { position: sticky; top: 0; z-index: 1; margin: 0; padding-bottom: 8px; background: var(--bg-primary); }
 .ivs-sheet .ivm__find input { height: 46px; font-size: 16px; }
 .ivs-sheet .ivm__find svg { top: 15px; }
 

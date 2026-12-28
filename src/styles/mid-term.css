@@ -20,7 +20,6 @@
 .mt-two h3 { color: var(--accent-ink); }
 .mt-two section:last-child h3, .mt-two section:last-child li::marker { color: var(--mt-risk); }
 .mt-page summary:not(.pf-summary) { cursor: pointer; color: var(--accent-ink); font-size: .88rem; font-weight: 600; padding: 10px 0; }
-.mt-page .invest-outline__scroll { justify-content: space-between; }
 .mt-table { margin-top: 12px; max-width: 100%; }
 .mt-meta span { display: inline-block; }
 .mt-past { display: block; color: var(--mt-risk); font-size: .75rem; }
@@ -280,7 +279,6 @@
   .mt-table:has(.mt-outcome) th:nth-child(2) { width: 27%; }
 }
 @media (max-width: 767px) {
-  .mt-page .invest-outline__link { padding-inline: 8px; font-size: .84rem; }
   .mt-two .mt-section { margin-top: 14px; }
   .mt-page .mt-table table, .mt-table tbody, .mt-table tr, .mt-table td {
     display: block;

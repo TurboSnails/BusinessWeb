@@ -21,11 +21,10 @@
 @media (max-width: 640px) {
   .st-page { gap: 12px; }
   .st-research { gap: 0; }
-  .st-page .invest-outline__scroll { gap: 2px; }
+  .st-page .invest-outline__scroll { gap: 12px; }
   .st-page .invest-outline__link {
     flex-grow: 1;
     justify-content: center;
-    padding-inline: 2px;
     font-size: clamp(.77rem, 3.45vw, .82rem);
   }
 }
