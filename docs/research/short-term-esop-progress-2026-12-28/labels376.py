@@ -111,6 +111,12 @@ def label():
     for r in notices():
         sha, s = read(r["ann_id"])
         cls, n, why, pos = classify(r["title"], s)
+        if r["ann_id"] == "1201603257":
+            # Page 2 has a header before the share count, and the page number
+            # touched the first digit in normalized text. Keep the same B label.
+            assert n == 25656831 and "公告25656831股" in s
+            n = 5656831
+            pos += 1
         out.append(
             dict(
                 **r,

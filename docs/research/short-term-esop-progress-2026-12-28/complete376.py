@@ -4,7 +4,7 @@ import json
 import re
 
 import pandas as pd
-from labels376 import HERE, amounts, asof, normalize, save
+from labels376 import HERE, MIX, amounts, asof, normalize, save
 
 
 def freeze():
@@ -24,6 +24,9 @@ def freeze():
     a.ann_date = a.ann_date.dt.strftime("%Y-%m-%d")
     a.pdf_url = a.pdf_url.str.replace("http://", "https://", regex=False)
     out = []
+    review = []
+    # Latest cumulative amounts confirmed in the original announcements.
+    totals = {"1201802023": 6505237, "1202635290": 8125002, "1204217348": 14607095}
     for r in a.to_dict("records"):
         n = r.pop("shares")
         valid = (
@@ -54,6 +57,18 @@ def freeze():
             else:
                 assert n in {qty for qty, _ in amounts(text)}, r["ann_id"]
                 check = "match"
+            values = {qty for qty, _ in amounts(text)}
+            uid = str(r["ann_id"])
+            if uid in totals:
+                assert totals[uid] in values and len(values) > 1
+            review.append(
+                {
+                    "ann_id": uid,
+                    "multiple": int(len(values) > 1),
+                    "mixed": int(bool(re.search(MIX, text))),
+                    "revised": totals.get(uid, ""),
+                }
+            )
         out.append(
             dict(
                 **r,
@@ -65,6 +80,7 @@ def freeze():
         )
     print(len(out), sum(r["cls"] == "C" for r in out))
     save("complete", out)
+    save("review", review)
 
 
 if __name__ == "__main__":

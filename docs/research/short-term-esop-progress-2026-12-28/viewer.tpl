@@ -43,7 +43,7 @@ small{display:block}
 </style>
 <main>
 <nav><a href="RESULTS.md">← 查看报告</a><span>L-376 · 沪深 A 股</span></nav>
-<h1>员工持股计划<span>下一次公告有增购吗？</span></h1>
+<h1><span>员工持股计划</span><span>下次公告有增购吗？</span></h1>
 <p>对照公告前十个交易日的量价形态。P2 表示阴线多缩量、阳线多放量，且阳线平均成交量至少是阴线的 1.3 倍。</p>
 <label>本期披露<select id="state"><option value="Z">尚未买入 · 看是否开始买</option><option value="B">已经买入 · 看是否继续买</option></select></label>
 <section aria-live="polite"><h2>45 天内下一份公告</h2>
@@ -60,7 +60,7 @@ small{display:block}
 <label>后续股数<select id="result"><option value="">全部结果</option><option value="up">增加</option><option value="flat">持平</option><option value="down">减少</option><option value="unknown">无法判断</option></select></label></div>
 <label id="matches" for="row"></label><select id="row" aria-labelledby="matches"></select>
 <div id="notices" aria-live="polite"></div>
-<small>同股相邻披露可能涉及不同计划，数量变化无法识别实际交易日或其他买方身份。原始 PDF 来自巨潮资讯。</small>
+<small>同股相邻披露可能涉及不同计划，数量变化无法识别实际交易日或其他买方身份。完成公告沿用旧库分类，可能包含大宗交易或仅列分账户股数。更严格的复核见报告。原始 PDF 来自巨潮资讯。</small>
 </section>
 </main>
 <script>

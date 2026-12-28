@@ -57,13 +57,19 @@ def compare(r, g):
     return "down", nxt
 
 
-def pairs(e):
+def pairs(e, strict=False):
     def load(f):
         return pd.read_csv(
             HERE / f, dtype={"ann_id": str, "code": str}, parse_dates=["date"]
         )
 
     h = load("complete.csv.gz")
+    review = pd.read_csv(HERE / "review.csv.gz", dtype={"ann_id": str})
+    h = h.merge(review, on="ann_id", how="left", validate="1:1")
+    assert h.multiple.notna().equals(h.cls.eq("C"))
+    h["qty"] = h.revised.fillna(h.qty)
+    if strict:
+        h.loc[h.multiple.eq(1) | h.mixed.eq(1), "cls"] = "U"
     h["comparable"] = h.cls.eq("C")
     history = pd.concat([load("labels.csv.gz"), h]).sort_values(["date", "ann_id"])
     assert history.ann_id.is_unique
@@ -149,5 +155,8 @@ if __name__ == "__main__":
     p = pairs(e)
     csv(p, "pairs")
     out = {k: summary(p[p.cls == k]) for k in ("Z", "B")}
+    strict = pairs(e, strict=True)
+    alt = {k: summary(strict[strict.cls == k]) for k in ("Z", "B")}
+    (HERE / "strict.json").write_text(json.dumps(alt, indent=2, allow_nan=False) + "\n")
     print(out)
     (HERE / "follow.json").write_text(json.dumps(out, indent=2, allow_nan=False) + "\n")
