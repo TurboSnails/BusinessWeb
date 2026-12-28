@@ -1,0 +1,50 @@
+{
+  "A买": {
+    "verified": 25860,
+    "days": 862,
+    "open": 1173,
+    "intraday": 7598,
+    "idle": 17089,
+    "proRata": null,
+    "worstCount": 0,
+    "tenPct": -2.1469369754912746,
+    "openRate": 4.535962877030163,
+    "intraRate": 29.381283836040218
+  },
+  "A卖": {
+    "verified": 25860,
+    "days": 862,
+    "open": 1328,
+    "intraday": 8813,
+    "idle": 15719,
+    "proRata": 0.15257324717090326,
+    "worstCount": 36,
+    "tenPct": 0.5492396828035897,
+    "openRate": 5.135344160866203,
+    "intraRate": 34.07965970610982
+  },
+  "B买": {
+    "verified": 60340,
+    "days": 862,
+    "open": 2416,
+    "intraday": 19858,
+    "idle": 38066,
+    "proRata": 0.01746413342190252,
+    "worstCount": 7,
+    "tenPct": -0.9142456074084366,
+    "openRate": 4.003977461054027,
+    "intraRate": 32.910175671196555
+  },
+  "B卖": {
+    "verified": 60340,
+    "days": 862,
+    "open": 2589,
+    "intraday": 23964,
+    "idle": 33787,
+    "proRata": 0.09103465043847585,
+    "worstCount": 35,
+    "tenPct": -0.09062741165203904,
+    "openRate": 4.290686112031819,
+    "intraRate": 39.714948624461385
+  }
+}
