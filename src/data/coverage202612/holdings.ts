@@ -84,10 +84,11 @@ const rows: Row[] = [
     calendar: ['2026Q4 及年报：日期待公告。', '2027 年初夏：CS-5 推出时间。'],
     change: '首次建档，没有旧情景可比。',
     check: { question: '长期合同能不能在现金烧完前变成利润？', finding: '三季度收入 2.108 亿美元，GAAP 毛利率 20.0%，营业亏损 2.241 亿美元。', reconciliation: '剩余履约义务 261 亿美元，约三分之一在 24 个月内确认。', stress: '三季度经营加资本开支流出约 8.39 亿美元，9 月末流动资金 78.05 亿美元。', up: '四季度核心收入到 3.10–3.30 亿美元，毛利率回升，第三家大客户出现。', down: '最大客户占比从二季度 34% 升到三季度 38%（季报摘读），机房交付延误会同时打击收入和现金。' },
-    discipline: { add: '四季报收入和毛利率都达到指引，且最大客户占比下降，再重算情景。', trim: '价格接近乐观情景而收入没有跟上。', invalid: '营收连续两个季度环比下滑，或最大客户的收入占比连续两个季度高于去年同期，或手里的钱照当季速度花撑不过四个季度。', position: '证据不足，不给仓位建议。' },
+    discipline: { add: '四季报收入和毛利率都达到指引，且最大客户占比下降，再重算情景。', trim: '价格接近乐观情景而收入没有跟上。', invalid: '营收连续两个季度环比下滑，或前两大客户以外的收入连续两个季度低于去年同期，或公司把 OpenAI 机房赶上进度的时间推迟到 2027 年下半年以后，或被取消的 OpenAI 容量累计超过合同的 5%，或手里的钱照当季速度花撑不过四个季度。', position: '证据不足，不给仓位建议。' },
     sources: [
       { title: 'Cerebras 2026Q3 业绩公告（8-K 附件）', url: sec('0002021728/000162828026073366/cbrsannouncesfinancialresu.htm'), asOf: '2026-11-12', locator: '收入、毛利、净亏损、核心口径、指引' },
       { title: 'Cerebras 2026Q3 季报（10-Q）', url: sec('0002021728/000162828026073494/cbrs-20260930.htm'), asOf: '2026-11-12', locator: '现金流、股本、客户集中度、剩余履约义务' },
+      { title: 'Cerebras 2026Q3 电话会记录（Investing.com 转载）', url: 'https://ca.investing.com/news/stock-market-news/earnings-call-transcript-cerebras-tops-guidance-in-q3-2026-shares-jump-after-hours-93CH-4954668', asOf: '2026-11-12', locator: 'OpenAI 机房延误、赶上进度的时间、90 天取消权' },
       { title: 'Cerebras 与英伟达合作公告', url: 'https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference', asOf: '2026-12-01', locator: '合作内容与分工；未公布金额' },
       { title: 'Cerebras 2026Q2 季报（10-Q）', url: sec('0002021728/000162828026056357/cbrs-20260630.htm'), asOf: '2026-06-30', locator: '二季度收入与客户占比；日期为期末' },
       { title: 'Cerebras 招股书（424B4）', url: sec('2021728/000162828026035214/cerebras-424b4.htm'), asOf: '2026-05-13', locator: '发行价、年度客户、内控缺陷' },

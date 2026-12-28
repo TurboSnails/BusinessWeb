@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'cbrs-exit-rules-2026-12-28',
+    date: '2026-12-28',
+    title: 'Cerebras 什么时候减半：改了两处',
+    description: '以前盯最大客户的占比，接下来两季几乎碰不到，明年下半年又容易误报，换成看前两大客户以外的收入有没有变少。另外补上 OpenAI 的机房：再推迟，或取消的容量超过合同的 5%，就先减一半。现在五条都没碰到，下次财报对过之前不加仓。',
+    href: '/invest/my-rules',
+  },
+  {
     id: 'short-term-ranking-2026-12-28',
     date: '2026-12-28',
     title: '短线策略已归档 91 组，6 组列入模拟观察',

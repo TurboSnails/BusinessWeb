@@ -3,7 +3,7 @@
 // 波段：允许设买卖价，写退出规则（目标价或时间止损）。
 // 数字门槛是草拟的检查点，不是研究结论；财报后对照一次。
 // 2026-12-24 把说不清的条件补成数字，从各家下次财报起用；原来的写法、取数理由和两份独立方案的分歧见
-// docs/research/holdings-exit-rules-2026-12-24/README.md。研究页的「证伪条件」与这里同一句（测试核对）。
+// docs/research/holdings-exit-rules-2026-12-24/README.md（12-28 又改了 Cerebras 两处，也记在那里）。研究页的「证伪条件」与这里同一句（测试核对）。
 
 export type OwnerBook = 'long' | 'swing'
 export const OWNER_BOOK_LABEL: Record<OwnerBook, string> = { long: '长线', swing: '波段' }
@@ -52,7 +52,7 @@ export const OWNER_THESES: Readonly<Record<string, OwnerThesis>> = {
   CBRS: {
     book: 'long',
     thesis: '晶圆级芯片做大模型推理，速度领先；押的是推理需求放量和客户变分散。站内三方研究都认为它证据最弱。',
-    check: '营收连续两个季度环比下滑，或最大客户的收入占比连续两个季度高于去年同期，或手里的钱照当季速度花撑不过四个季度。',
+    check: '营收连续两个季度环比下滑，或前两大客户以外的收入连续两个季度低于去年同期，或公司把 OpenAI 机房赶上进度的时间推迟到 2027 年下半年以后，或被取消的 OpenAI 容量累计超过合同的 5%，或手里的钱照当季速度花撑不过四个季度。',
   },
   NTRA: {
     book: 'long',

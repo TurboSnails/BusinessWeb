@@ -16,7 +16,7 @@ export type ThesisCheck = {
   reported: string
   source: string
   verdict: 'clear' | 'hit' | 'unclear' | 'no-data'
-  /** 2026-12-24 才写成数字，从下次财报起正式算；第一次对过以后去掉 */
+  /** 2026-12-24（Cerebras 有三条是 12-28）才写成数字，从下次财报起正式算；第一次对过以后去掉 */
   isNew?: true
 }
 
@@ -25,12 +25,17 @@ export const VERDICT_LABEL: Record<ThesisCheck['verdict'], string> = {
 }
 
 const SEC = 'https://www.sec.gov/Archives/edgar/data/'
+const CBRS_CALL = 'https://ca.investing.com/news/stock-market-news/earnings-call-transcript-cerebras-tops-guidance-in-q3-2026-shares-jump-after-hours-93CH-4954668'
 
 export const THESIS_CHECKS: readonly ThesisCheck[] = [
   { code: 'CBRS', item: '营收连续两个季度环比下滑', verdict: 'clear', reported: '2026-11-12', source: SEC + '0002021728/000162828026073366/cbrsannouncesfinancialresu.htm',
     latest: '二季度比上季少 6.9%，三季度比上季多 17.0%，没有连降两季。' },
-  { code: 'CBRS', item: '最大客户的收入占比连续两个季度高于去年同期', verdict: 'clear', isNew: true, reported: '2026-11-12', source: SEC + '0002021728/000162828026073494/cbrs-20260930.htm',
-    latest: '二季度 34%，三季度 38%，去年同期都是 70%。但三季度比二季度又高了一点。' },
+  { code: 'CBRS', item: '前两大客户以外的收入连续两个季度低于去年同期', verdict: 'clear', isNew: true, reported: '2026-11-12', source: SEC + '0002021728/000162828026073494/cbrs-20260930.htm',
+    latest: '按占比推算，二季度约 0.61 亿美元，三季度约 0.59 亿；去年同期约 0.12 亿和 0.22 亿。' },
+  { code: 'CBRS', item: '公司把 OpenAI 机房赶上进度的时间推迟到 2027 年下半年以后', verdict: 'clear', isNew: true, reported: '2026-11-12', source: CBRS_CALL,
+    latest: '现在就晚了。公司 11 月说缺的是土地、电力和厂房，预计 2027 年下半年赶上。' },
+  { code: 'CBRS', item: '被取消的 OpenAI 容量累计超过合同的 5%', verdict: 'clear', isNew: true, reported: '2026-11-12', source: CBRS_CALL,
+    latest: '合同共 750 兆瓦，5% 是 37.5 兆瓦。公司预计今年取消的不到 5%，没公布实际取消了多少。晚交 90 天以上，双方都能取消那一部分。' },
   { code: 'CBRS', item: '手里的钱照当季速度花撑不过四个季度', verdict: 'clear', isNew: true, reported: '2026-11-12', source: SEC + '0002021728/000162828026073494/cbrs-20260930.htm',
     latest: '能动用约 73.61 亿美元，三季度花掉约 8.39 亿，约够 8.8 个季度。花钱越来越快：一季度只花 1.20 亿，按那个速度够 18 个季度以上。' },
   { code: 'NTRA', item: '临床残留病检测量（Signatera 加 Latitude）增速连续两个季度低于 20%', verdict: 'clear', reported: '2026-11-05', source: SEC + '0001604821/000160482126000032/ntra-20260930xex992.htm',
