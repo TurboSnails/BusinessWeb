@@ -1,0 +1,786 @@
+{
+  "513520": {
+    "name": "华夏野村日经 225",
+    "matrix": {
+      "A": {
+        "one": -5.949846317532336,
+        "two": 1349.686680338852,
+        "residue": 0.36836633651543504
+      },
+      "B": {
+        "one": -3087.8560070348653,
+        "two": 3251.6008146001805,
+        "residue": -1.733773406232558
+      }
+    },
+    "paired": {
+      "A": {
+        "n": 61,
+        "mean": 22.223549617317772,
+        "median": 32.663894792007426,
+        "positive": 33,
+        "trim": -13.791840292602014,
+        "clean": 61,
+        "onTime": 22.223549617317772,
+        "one": {
+          "on": 61,
+          "short": 0,
+          "blocked": 0,
+          "late": 0,
+          "marked": 0,
+          "conflicts": 0
+        },
+        "two": {
+          "on": 61,
+          "short": 0,
+          "blocked": 0,
+          "late": 0,
+          "marked": 0,
+          "conflicts": 0
+        }
+      },
+      "B": {
+        "n": 57,
+        "mean": 111.2185407304394,
+        "median": 114.51387819974398,
+        "positive": 35,
+        "trim": 80.27166074115078,
+        "clean": 56,
+        "onTime": 103.35486946253987,
+        "one": {
+          "on": 56,
+          "short": 0,
+          "blocked": 1,
+          "late": 0,
+          "marked": 0,
+          "conflicts": 0
+        },
+        "two": {
+          "on": 57,
+          "short": 0,
+          "blocked": 0,
+          "late": 0,
+          "marked": 0,
+          "conflicts": 0
+        }
+      },
+      "all": {
+        "n": 312,
+        "mean": -5.893564525915594,
+        "median": -8.499804416026464,
+        "positive": 153,
+        "trim": -15.741933064680353,
+        "clean": 308,
+        "onTime": -6.656971452352509,
+        "one": {
+          "on": 310,
+          "short": 0,
+          "blocked": 1,
+          "late": 1,
+          "marked": 0,
+          "conflicts": 297
+        },
+        "two": {
+          "on": 310,
+          "short": 0,
+          "blocked": 1,
+          "late": 1,
+          "marked": 0,
+          "conflicts": 297
+        }
+      }
+    },
+    "parts": {
+      "timing": 3847.546674145715,
+      "selection": -589.9960132280023,
+      "lots": -2.102139742748932,
+      "actual": 3255.448521174964
+    }
+  },
+  "513000": {
+    "name": "易方达日经 225",
+    "matrix": {
+      "A": {
+        "one": 3904.270138971275,
+        "two": 3285.55376550082,
+        "residue": -2.3223181590951754
+      },
+      "B": {
+        "one": 2181.724229037593,
+        "two": 3688.743378533641,
+        "residue": -2.6904001914640503
+      }
+    },
+    "paired": {
+      "A": {
+        "n": 38,
+        "mean": -16.282009828169862,
+        "median": -44.33310963027964,
+        "positive": 17,
+        "trim": -70.51742722106592,
+        "clean": 38,
+        "onTime": -16.282009828169862,
+        "one": {
+          "on": 38,
+          "short": 0,
+          "blocked": 0,
+          "late": 0,
+          "marked": 0,
+          "conflicts": 0
+        },
+        "two": {
+          "on": 38,
+          "short": 0,
+          "blocked": 0,
+          "late": 0,
+          "marked": 0,
+          "conflicts": 0
+        }
+      },
+      "B": {
+        "n": 34,
+        "mean": 44.32409263223672,
+        "median": 57.78716497196416,
+        "positive": 20,
+        "trim": -9.76982402725956,
+        "clean": 34,
+        "onTime": 44.32409263223672,
+        "one": {
+          "on": 34,
+          "short": 0,
+          "blocked": 0,
+          "late": 0,
+          "marked": 0,
+          "conflicts": 0
+        },
+        "two": {
+          "on": 34,
+          "short": 0,
+          "blocked": 0,
+          "late": 0,
+          "marked": 0,
+          "conflicts": 0
+        }
+      },
+      "all": {
+        "n": 179,
+        "mean": -12.677411810766834,
+        "median": -29.705008576045543,
+        "positive": 80,
+        "trim": -28.871001764125126,
+        "clean": 179,
+        "onTime": -12.677411810766834,
+        "one": {
+          "on": 179,
+          "short": 0,
+          "blocked": 0,
+          "late": 0,
+          "marked": 0,
+          "conflicts": 168
+        },
+        "two": {
+          "on": 179,
+          "short": 0,
+          "blocked": 0,
+          "late": 0,
+          "marked": 0,
+          "conflicts": 168
+        }
+      }
+    },
+    "parts": {
+      "timing": 444.1513880127966,
+      "selection": -659.6781484504306,
+      "lots": -0.3680820323676812,
+      "actual": -215.89484247000172
+    }
+  },
+  "513500": {
+    "name": "博时标普 500",
+    "matrix": {
+      "A": {
+        "one": -928.9662569403587,
+        "two": -1123.166009896458,
+        "residue": -0.012472040860529887
+      },
+      "B": {
+        "one": -1440.7461125704217,
+        "two": -2679.9258053824465,
+        "residue": 0.013312825647972204
+      }
+    },
+    "paired": {
+      "A": {
+        "n": 67,
+        "mean": -2.8985037754641687,
+        "median": -3.4558562171812355,
+        "positive": 30,
+        "trim": -31.528447107862732,
+        "clean": 67,
+        "onTime": -2.8985037754641687,
+        "one": {
+          "on": 67,
+          "short": 0,
+          "blocked": 0,
+          "late": 0,
+          "marked": 0,
+          "conflicts": 0
+        },
+        "two": {
+          "on": 67,
+          "short": 0,
+          "blocked": 0,
+          "late": 0,
+          "marked": 0,
+          "conflicts": 0
+        }
+      },
+      "B": {
+        "n": 58,
+        "mean": -21.365167117448706,
+        "median": -24.624863145413627,
+        "positive": 20,
+        "trim": -50.99592160099347,
+        "clean": 58,
+        "onTime": -21.365167117448706,
+        "one": {
+          "on": 58,
+          "short": 0,
+          "blocked": 0,
+          "late": 0,
+          "marked": 0,
+          "conflicts": 0
+        },
+        "two": {
+          "on": 58,
+          "short": 0,
+          "blocked": 0,
+          "late": 0,
+          "marked": 0,
+          "conflicts": 0
+        }
+      },
+      "all": {
+        "n": 355,
+        "mean": 2.993774914764587,
+        "median": -2.7460150973909663,
+        "positive": 174,
+        "trim": -3.655175486962015,
+        "clean": 355,
+        "onTime": 2.993774914764587,
+        "one": {
+          "on": 355,
+          "short": 0,
+          "blocked": 0,
+          "late": 0,
+          "marked": 0,
+          "conflicts": 348
+        },
+        "two": {
+          "on": 355,
+          "short": 0,
+          "blocked": 0,
+          "late": 0,
+          "marked": 0,
+          "conflicts": 348
+        }
+      }
+    },
+    "parts": {
+      "timing": -716.6897228840621,
+      "selection": -1034.2698255580258,
+      "lots": 0.02578486650895684,
+      "actual": -1750.933763575579
+    }
+  },
+  "159612": {
+    "name": "国泰标普 500",
+    "matrix": {
+      "A": {
+        "one": 1666.4258703727235,
+        "two": -312.57184588017344,
+        "residue": -0.9196468792465566
+      },
+      "B": {
+        "one": -1930.776180090888,
+        "two": -1105.0188857908074,
+        "residue": 0.37146662319628376
+      }
+    },
+    "paired": {
+      "A": {
+        "n": 70,
+        "mean": -28.271395946469955,
+        "median": -24.651392393667436,
+        "positive": 31,
+        "trim": -50.44057467592452,
+        "clean": 65,
+        "onTime": 6.100127078704306,
+        "one": {
+          "on": 69,
+          "short": 0,
+          "blocked": 0,
+          "late": 1,
+          "marked": 0,
+          "conflicts": 0
+        },
+        "two": {
+          "on": 66,
+          "short": 0,
+          "blocked": 2,
+          "late": 2,
+          "marked": 0,
+          "conflicts": 1
+        }
+      },
+      "B": {
+        "n": 61,
+        "mean": 13.537004824591483,
+        "median": 39.49253698609297,
+        "positive": 35,
+        "trim": -14.381085365965232,
+        "clean": 57,
+        "onTime": 23.743791000722265,
+        "one": {
+          "on": 59,
+          "short": 0,
+          "blocked": 0,
+          "late": 2,
+          "marked": 0,
+          "conflicts": 0
+        },
+        "two": {
+          "on": 58,
+          "short": 0,
+          "blocked": 0,
+          "late": 3,
+          "marked": 0,
+          "conflicts": 0
+        }
+      },
+      "all": {
+        "n": 348,
+        "mean": -4.817062854660318,
+        "median": 5.208291039405065,
+        "positive": 177,
+        "trim": -15.530752946933191,
+        "clean": 324,
+        "onTime": 2.8914595968494035,
+        "one": {
+          "on": 335,
+          "short": 0,
+          "blocked": 7,
+          "late": 6,
+          "marked": 0,
+          "conflicts": 330
+        },
+        "two": {
+          "on": 336,
+          "short": 0,
+          "blocked": 6,
+          "late": 6,
+          "marked": 0,
+          "conflicts": 331
+        }
+      }
+    },
+    "parts": {
+      "timing": -576.6202109764082,
+      "selection": -2194.8245451871226,
+      "lots": 1.2911135024432951,
+      "actual": -2770.1536426610874
+    }
+  },
+  "513100": {
+    "name": "国泰纳指 100",
+    "matrix": {
+      "A": {
+        "one": -639.3520573216963,
+        "two": -92.69065534419177,
+        "residue": -0.4644145523576526
+      },
+      "B": {
+        "one": -2585.3125367356997,
+        "two": 860.896548617653,
+        "residue": -1.2945624407490186
+      }
+    },
+    "paired": {
+      "A": {
+        "n": 64,
+        "mean": 8.54158440589851,
+        "median": 32.352278789989725,
+        "positive": 35,
+        "trim": -11.595044094009799,
+        "clean": 61,
+        "onTime": 17.95432793657534,
+        "one": {
+          "on": 63,
+          "short": 0,
+          "blocked": 0,
+          "late": 1,
+          "marked": 0,
+          "conflicts": 0
+        },
+        "two": {
+          "on": 62,
+          "short": 0,
+          "blocked": 0,
+          "late": 1,
+          "marked": 1,
+          "conflicts": 0
+        }
+      },
+      "B": {
+        "n": 54,
+        "mean": 63.81868676580283,
+        "median": 24.999793161711985,
+        "positive": 29,
+        "trim": 22.737570122367064,
+        "clean": 54,
+        "onTime": 63.81868676580283,
+        "one": {
+          "on": 54,
+          "short": 0,
+          "blocked": 0,
+          "late": 0,
+          "marked": 0,
+          "conflicts": 0
+        },
+        "two": {
+          "on": 54,
+          "short": 0,
+          "blocked": 0,
+          "late": 0,
+          "marked": 0,
+          "conflicts": 0
+        }
+      },
+      "all": {
+        "n": 340,
+        "mean": 6.292572481244886,
+        "median": 2.0152758362201233,
+        "positive": 172,
+        "trim": -1.8444120763834198,
+        "clean": 330,
+        "onTime": 7.611005508432066,
+        "one": {
+          "on": 336,
+          "short": 0,
+          "blocked": 2,
+          "late": 2,
+          "marked": 0,
+          "conflicts": 332
+        },
+        "two": {
+          "on": 334,
+          "short": 0,
+          "blocked": 3,
+          "late": 2,
+          "marked": 1,
+          "conflicts": 331
+        }
+      }
+    },
+    "parts": {
+      "timing": 1996.4352436654285,
+      "selection": -496.1866377260793,
+      "lots": -0.830147888393185,
+      "actual": 1499.4184580509561
+    }
+  },
+  "159941": {
+    "name": "广发纳指 100",
+    "matrix": {
+      "A": {
+        "one": 486.3489094232649,
+        "two": 1183.7582895857713,
+        "residue": 2.7130044664228308
+      },
+      "B": {
+        "one": 1159.2284320480126,
+        "two": 1787.1404840608839,
+        "residue": 2.121052895524599
+      }
+    },
+    "paired": {
+      "A": {
+        "n": 46,
+        "mean": 15.161073481793618,
+        "median": -1.2764288728491806,
+        "positive": 22,
+        "trim": -15.197771759600007,
+        "clean": 46,
+        "onTime": 15.161073481793618,
+        "one": {
+          "on": 46,
+          "short": 0,
+          "blocked": 0,
+          "late": 0,
+          "marked": 0,
+          "conflicts": 0
+        },
+        "two": {
+          "on": 46,
+          "short": 0,
+          "blocked": 0,
+          "late": 0,
+          "marked": 0,
+          "conflicts": 0
+        }
+      },
+      "B": {
+        "n": 40,
+        "mean": 15.697801300321784,
+        "median": -1.2764288728491806,
+        "positive": 19,
+        "trim": -20.760775688239985,
+        "clean": 40,
+        "onTime": 15.697801300321784,
+        "one": {
+          "on": 40,
+          "short": 0,
+          "blocked": 0,
+          "late": 0,
+          "marked": 0,
+          "conflicts": 0
+        },
+        "two": {
+          "on": 40,
+          "short": 0,
+          "blocked": 0,
+          "late": 0,
+          "marked": 0,
+          "conflicts": 0
+        }
+      },
+      "all": {
+        "n": 222,
+        "mean": 0.20140967907113658,
+        "median": -3.5190375673671355,
+        "positive": 107,
+        "trim": -10.220014818412265,
+        "clean": 222,
+        "onTime": 0.20140967907113658,
+        "one": {
+          "on": 222,
+          "short": 0,
+          "blocked": 0,
+          "late": 0,
+          "marked": 0,
+          "conflicts": 212
+        },
+        "two": {
+          "on": 222,
+          "short": 0,
+          "blocked": 0,
+          "late": 0,
+          "marked": 0,
+          "conflicts": 212
+        }
+      }
+    },
+    "parts": {
+      "timing": 662.6607160876888,
+      "selection": 638.13085854993,
+      "lots": -0.5919515708985728,
+      "actual": 1300.1996230667203
+    }
+  },
+  "513030": {
+    "name": "华安德国 DAX",
+    "matrix": {
+      "A": {
+        "one": -1869.9208024221118,
+        "two": 1665.5461475037137,
+        "residue": 1.19373752026263
+      },
+      "B": {
+        "one": 484.8392330706103,
+        "two": 1504.0445278358675,
+        "residue": -1.1006937155473224
+      }
+    },
+    "paired": {
+      "A": {
+        "n": 30,
+        "mean": 117.84889833086085,
+        "median": 115.46021454839592,
+        "positive": 20,
+        "trim": 58.255105541649186,
+        "clean": 29,
+        "onTime": 122.55499002302511,
+        "one": {
+          "on": 29,
+          "short": 0,
+          "blocked": 0,
+          "late": 1,
+          "marked": 0,
+          "conflicts": 0
+        },
+        "two": {
+          "on": 29,
+          "short": 0,
+          "blocked": 0,
+          "late": 1,
+          "marked": 0,
+          "conflicts": 0
+        }
+      },
+      "B": {
+        "n": 27,
+        "mean": 37.74834425056508,
+        "median": 113.14983644629561,
+        "positive": 17,
+        "trim": -10.60096539574368,
+        "clean": 25,
+        "onTime": 47.89532817940311,
+        "one": {
+          "on": 25,
+          "short": 0,
+          "blocked": 1,
+          "late": 1,
+          "marked": 0,
+          "conflicts": 0
+        },
+        "two": {
+          "on": 27,
+          "short": 0,
+          "blocked": 0,
+          "late": 0,
+          "marked": 0,
+          "conflicts": 0
+        }
+      },
+      "all": {
+        "n": 124,
+        "mean": 7.142136349125631,
+        "median": 0.0,
+        "positive": 61,
+        "trim": -15.848853429013,
+        "clean": 115,
+        "onTime": 11.189828275974543,
+        "one": {
+          "on": 118,
+          "short": 0,
+          "blocked": 4,
+          "late": 2,
+          "marked": 0,
+          "conflicts": 108
+        },
+        "two": {
+          "on": 118,
+          "short": 0,
+          "blocked": 4,
+          "late": 2,
+          "marked": 0,
+          "conflicts": 108
+        }
+      }
+    },
+    "parts": {
+      "timing": 2277.3361223455413,
+      "selection": 1096.629207912438,
+      "lots": -2.294431235810407,
+      "actual": 3371.6708990221687
+    }
+  },
+  "513080": {
+    "name": "华安法国 CAC40",
+    "matrix": {
+      "A": {
+        "one": -2432.921007907393,
+        "two": 2252.645614445279,
+        "residue": 1.49532808171125
+      },
+      "B": {
+        "one": 354.5510942494946,
+        "two": 2722.433050595492,
+        "residue": -0.8631613152797399
+      }
+    },
+    "paired": {
+      "A": {
+        "n": 24,
+        "mean": 195.23194259802798,
+        "median": 94.15552858205999,
+        "positive": 18,
+        "trim": 69.95194227849498,
+        "clean": 23,
+        "onTime": 125.62346562387904,
+        "one": {
+          "on": 24,
+          "short": 0,
+          "blocked": 0,
+          "late": 0,
+          "marked": 0,
+          "conflicts": 0
+        },
+        "two": {
+          "on": 23,
+          "short": 0,
+          "blocked": 0,
+          "late": 1,
+          "marked": 0,
+          "conflicts": 0
+        }
+      },
+      "B": {
+        "n": 22,
+        "mean": 107.63099801572716,
+        "median": 40.322963011252796,
+        "positive": 14,
+        "trim": 27.470849454952905,
+        "clean": 21,
+        "onTime": 108.67629131597458,
+        "one": {
+          "on": 21,
+          "short": 0,
+          "blocked": 0,
+          "late": 1,
+          "marked": 0,
+          "conflicts": 0
+        },
+        "two": {
+          "on": 21,
+          "short": 0,
+          "blocked": 0,
+          "late": 1,
+          "marked": 0,
+          "conflicts": 0
+        }
+      },
+      "all": {
+        "n": 89,
+        "mean": 20.562102411048716,
+        "median": 0.0,
+        "positive": 44,
+        "trim": -16.122659533964438,
+        "clean": 83,
+        "onTime": 9.714687898591253,
+        "one": {
+          "on": 85,
+          "short": 0,
+          "blocked": 2,
+          "late": 2,
+          "marked": 0,
+          "conflicts": 76
+        },
+        "two": {
+          "on": 85,
+          "short": 0,
+          "blocked": 2,
+          "late": 2,
+          "marked": 0,
+          "conflicts": 76
+        }
+      }
+    },
+    "parts": {
+      "timing": 3526.7242893493344,
+      "selection": 1628.6297691535503,
+      "lots": -2.35848939699099,
+      "actual": 5152.995569105894
+    }
+  }
+}

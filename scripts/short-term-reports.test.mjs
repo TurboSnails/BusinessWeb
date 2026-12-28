@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
@@ -27,6 +27,10 @@ test('两站的短线报告、交互图与仓库附件都有对应目标', () =>
     assert.equal(pages.get('research/short-term/' + file), readFileSync('docs/research/' + file, 'utf8'))
   }
   const ledger = readFileSync('docs/research/LEDGER.md', 'utf8').split('\n')
+  const finished = readdirSync('docs/research').filter(dir =>
+    dir.startsWith('short-term-') && existsSync('docs/research/' + dir + '/RESULTS.md'))
+  const listed = new Set(Object.values(catalog).map(report => report.dir))
+  assert.deepEqual(finished.filter(dir => !listed.has(dir)), [], '已完成的短线报告需要归入策略分类')
   const expected = new Set()
   for (const [id, { title, dir, chart, supplements = [] }] of Object.entries(catalog)) {
     const line = ledger.find(row => row.startsWith(`| L-${id} |`))
@@ -152,7 +156,7 @@ test('两站的短线报告、交互图与仓库附件都有对应目标', () =>
   assert.match(transfer, /href="RESULTS.html"/)
   assert.doesNotMatch(transfer, /__ROWS__/)
   const today = pages.get('research/short-term/short-term-review-2026-12-28.html')
-  for (const id of [326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367]) {
+  for (const id of [326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374]) {
     const path = catalog[id].dir + '/viewer.html'
     assert.ok(today.includes('href="' + path + '"'))
     const chart = pages.get('research/short-term/' + path)

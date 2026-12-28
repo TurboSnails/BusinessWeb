@@ -1,6 +1,6 @@
 # 短线策略分类总览
 
-L-159 至 L-367 · 98 组策略 · 209 个研究编号 · 208 份主文档 · 10 份复核明细 · 168 张交互图。L-178 与 L-179 共用一份报告。
+L-159 至 L-374 · 102 组策略 · 216 个研究编号 · 215 份主文档 · 10 份复核明细 · 175 张交互图。L-178 与 L-179 共用一份报告。
 
 [策略组表](short-term-groups.csv) · [逐项研究明细](short-term-studies.csv) · [研究登记簿](LEDGER.md)
 
@@ -9,12 +9,12 @@ L-159 至 L-367 · 98 组策略 · 209 个研究编号 · 208 份主文档 · 10
 |市场|观察中|有收益但未过线|亏损或落后|合计|
 |---|---:|---:|---:|---:|
 |[A 股选股](#market-0)|1|17|22|40|
-|[可转债](#market-1)|2|8|6|16|
-|[基金与指数](#market-2)|1|3|5|9|
+|[可转债](#market-1)|3|8|6|17|
+|[基金与指数](#market-2)|1|4|5|10|
 |[期货期权](#market-3)|3|2|7|12|
 |[现金管理](#market-4)|1|0|2|3|
-|[海外市场](#market-5)|0|9|9|18|
-|全部|8|39|51|98|
+|[海外市场](#market-5)|0|9|11|20|
+|全部|9|40|53|102|
 
 ## 观察中的策略
 
@@ -26,6 +26,7 @@ L-159 至 L-367 · 98 组策略 · 209 个研究编号 · 208 份主文档 · 10
 - [信用申购可转债，中签后首日开盘卖](short-term-cb-lottery-2026-12-28/RESULTS.md) · 可转债 · 每次申购期望净额 +6.69 元
 - [已有持仓申购科创板新股，上市首日开盘卖](short-term-ipo-2026-12-28/RESULTS.md) · A 股选股 · 每次申购期望净额 +78.49 元
 - [跨境 ETF 提示溢价后，跳过五日交易](short-term-qdii-gap-2026-12-28/RESULTS.md) · 基金与指数 · 513520 每次平均避损 +0.903 个百分点
+- [已有正股时优先配债，上市首日开盘卖](short-term-cb-entitlement-2026-12-28/RESULTS.md) · 可转债 · 每次遇到发行的净增量 +172.24 元
 
 ## 同期限收益排名
 
@@ -448,7 +449,7 @@ L-159 至 L-367 · 98 组策略 · 209 个研究编号 · 208 份主文档 · 10
 
 <a id="market-1"></a>
 
-## 可转债（16 组）
+## 可转债（17 组）
 
 ### 正股封板后暂卖低溢价转债
 
@@ -470,6 +471,14 @@ L-159 至 L-367 · 98 组策略 · 209 个研究编号 · 208 份主文档 · 10
 - [L-356 信用申购转债，早期单账户样本复核](short-term-cb-history-2026-12-28/RESULTS.md) · [方案](short-term-cb-history-2026-12-28/PLAN.md) · [交互图](short-term-cb-history-2026-12-28/viewer.html)
 - [L-357 转债信用申购的缴款峰值与补款风险](short-term-cb-reserve-2026-12-28/RESULTS.md) · [方案](short-term-cb-reserve-2026-12-28/PLAN.md) · [交互图](short-term-cb-reserve-2026-12-28/viewer.html)
 - [L-361 中签转债卖出受阻与个人亏损概率](short-term-cb-open-2026-12-28/RESULTS.md) · [方案](short-term-cb-open-2026-12-28/PLAN.md) · [交互图](short-term-cb-open-2026-12-28/viewer.html)
+
+### 已有正股时优先配债，上市首日开盘卖
+
+**观察中** · 每次遇到发行的净增量 +172.24 元
+
+假设原本持有发行人 1,000 股，股票不动。841 次发行中 693 次额度足够，按面值认购 1,000 元，行权平均多得 209.02 元，23 次亏损。含跳过的 148 次，开盘价九折卖出仍平均多得 72.08 元。未验证实际配售与成交，不能据此买股抢权。
+
+- [L-374 已有正股时优先认购一千元转债](short-term-cb-entitlement-2026-12-28/RESULTS.md) · [方案](short-term-cb-entitlement-2026-12-28/PLAN.md) · [交互图](short-term-cb-entitlement-2026-12-28/viewer.html)
 
 ### 每只申购 10 万元，只选大额转债
 
@@ -608,7 +617,7 @@ L-159 至 L-367 · 98 组策略 · 209 个研究编号 · 208 份主文档 · 10
 
 <a id="market-2"></a>
 
-## 基金与指数（9 组）
+## 基金与指数（10 组）
 
 ### 跨境 ETF 提示溢价后，跳过五日交易
 
@@ -618,6 +627,17 @@ L-159 至 L-367 · 98 组策略 · 209 个研究编号 · 208 份主文档 · 10
 
 - [L-364 跨境 ETF 溢价风险提示后跳过五日交易](short-term-qdii-gap-2026-12-28/RESULTS.md) · [方案](short-term-qdii-gap-2026-12-28/PLAN.md) · [交互图](short-term-qdii-gap-2026-12-28/viewer.html)
 - [L-365 纳指、德国和法国 ETF 溢价公告避损复核](short-term-qdii-transfer-2026-12-28/RESULTS.md) · [方案](short-term-qdii-transfer-2026-12-28/PLAN.md) · [交互图](short-term-qdii-transfer-2026-12-28/viewer.html)
+
+### 跨境 ETF 溢价提示后暂卖原持仓
+
+**有收益但未过线** · 首批四只中跑赢持有 2 只
+
+每只十万元，溢价提示后暂卖五个交易日。首批日经与标普合计比持有多 106,559 元，其中易方达日经多 88,961 元。纳指与欧洲四只合计少 59,618 元，仅广发纳指跑赢，双倍费用后也落后。八只共三只跑赢，均未过线。对齐 568 个提示日，迟一天平均落后 1.73 个对数基点，区间跨零。
+
+- [L-369 跨境 ETF 溢价提示后暂卖原持仓](short-term-qdii-inventory-2026-12-28/RESULTS.md) · [方案](short-term-qdii-inventory-2026-12-28/PLAN.md) · [交互图](short-term-qdii-inventory-2026-12-28/viewer.html)
+- [L-370 跨境 ETF 暂卖的仓位与择时归因](short-term-qdii-timing-2026-12-28/RESULTS.md) · [方案](short-term-qdii-timing-2026-12-28/PLAN.md) · [交互图](short-term-qdii-timing-2026-12-28/viewer.html)
+- [L-371 纳指与欧洲 ETF 暂卖及八只基金净值归因](short-term-qdii-resale-2026-12-28/RESULTS.md) · [方案](short-term-qdii-resale-2026-12-28/PLAN.md) · [交互图](short-term-qdii-resale-2026-12-28/viewer.html)
+- [L-372 跨境 ETF 暂卖迟一天的同提示日复核](short-term-qdii-lag-2026-12-28/RESULTS.md) · [方案](short-term-qdii-lag-2026-12-28/PLAN.md) · [交互图](short-term-qdii-lag-2026-12-28/viewer.html)
 
 ### 春节前后从大盘 ETF 换到中盘
 
@@ -855,7 +875,7 @@ Binance 与 Bybit 日费差超过 2.7 基点后配对，BTC 192 个起点，ETH 
 
 <a id="market-5"></a>
 
-## 海外市场（18 组）
+## 海外市场（20 组）
 
 ### 美股节前最后一天买宽基 ETF
 
@@ -936,6 +956,22 @@ TLT 共 291 个月。2019 年起优势减弱，沪市两只国债 ETF 净均均�
 美国 EIA 周报后次日买 XLE，174 笔中 101 笔盈利。去掉最佳五笔只剩 5.64 基点，2012–2018 年跑输标普 500。四种库存组合均未过线。
 
 - [L-313 美国石油库存周报后买能源股](short-term-oil-2026-12-27/RESULTS.md) · [方案](short-term-oil-2026-12-27/PLAN.md) · [交互图](short-term-oil-2026-12-27/viewer.html)
+
+### 美股宽基盘中下跌后收盘限价买入
+
+**亏损或落后** · SPY 触发夜净均 −7.33 基点
+
+按开盘价的 99% 挂收盘限价单，次日开盘卖出。SPY、QQQ、IWM、OEF 触发后隔夜毛均为 +2.66 至 +5.83 基点，单边扣 5 基点后净均为 −7.33 至 −4.17 基点。四个现金账户均亏损，日线无法验证竞价成交。
+
+- [L-373 美股宽基盘中下跌后收盘限价买入](short-term-overnight-loc-2026-12-28/RESULTS.md) · [方案](short-term-overnight-loc-2026-12-28/PLAN.md) · [交互图](short-term-overnight-loc-2026-12-28/viewer.html)
+
+### 印度开盘限价与盘中续单
+
+**亏损或落后** · 前 30 名卖单日均增益 −8.85 基点
+
+印度 NSE 共 862 个计划日。成交额前 30 名挂高于昨收 1.5% 的卖单，收盘补回。开盘成交笔均 +31.04 基点，盘中成交笔均 −30.66 基点。两层买卖四项均亏，固定名单卖出也落后于持股不动。未验证撤单和实际成交。
+
+- [L-368 印度开盘限价与盘中续单](short-term-open-pressure-2026-12-28/RESULTS.md) · [方案](short-term-open-pressure-2026-12-28/PLAN.md) · [交互图](short-term-open-pressure-2026-12-28/viewer.html)
 
 ### 印度阴缩阳放与高交割占比
 

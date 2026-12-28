@@ -207,5 +207,12 @@
   "364": {"title": "跨境 ETF 溢价风险提示后跳过五日交易", "dir": "short-term-qdii-gap-2026-12-28", "chart": "viewer.html"},
   "365": {"title": "纳指、德国和法国 ETF 溢价公告避损复核", "dir": "short-term-qdii-transfer-2026-12-28", "chart": "viewer.html"},
   "366": {"title": "同指数 ETF 溢价公告分歧选基", "dir": "short-term-qdii-pairs-2026-12-28", "chart": "viewer.html"},
-  "367": {"title": "印度阴缩阳放与交割占比", "dir": "short-term-volume-delivery-2026-12-28", "chart": "viewer.html"}
+  "367": {"title": "印度阴缩阳放与交割占比", "dir": "short-term-volume-delivery-2026-12-28", "chart": "viewer.html"},
+  "368": {"title": "印度开盘限价与盘中续单", "dir": "short-term-open-pressure-2026-12-28", "chart": "viewer.html"},
+  "369": {"title": "跨境 ETF 溢价提示后暂卖原持仓", "dir": "short-term-qdii-inventory-2026-12-28", "chart": "viewer.html"},
+  "370": {"title": "跨境 ETF 暂卖的仓位与择时归因", "dir": "short-term-qdii-timing-2026-12-28", "chart": "viewer.html"},
+  "371": {"title": "纳指与欧洲 ETF 暂卖及八只基金净值归因", "dir": "short-term-qdii-resale-2026-12-28", "chart": "viewer.html"},
+  "372": {"title": "跨境 ETF 暂卖迟一天的同提示日复核", "dir": "short-term-qdii-lag-2026-12-28", "chart": "viewer.html"},
+  "373": {"title": "美股宽基盘中下跌后收盘限价买入", "dir": "short-term-overnight-loc-2026-12-28", "chart": "viewer.html"},
+  "374": {"title": "已有正股时优先认购一千元转债", "dir": "short-term-cb-entitlement-2026-12-28", "chart": "viewer.html"}
 }
