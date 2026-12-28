@@ -6,7 +6,7 @@ import { catalog, levels, markets, selectStrategies } from './strategyCatalog'
 describe('短线策略回测分类', () => {
   it('每份报告只归入一组，复核不额外占用名额，分组分级完整', () => {
     const sources = catalog.flatMap(group => group.sources).sort((a, b) => a - b)
-    expect(sources).toEqual(Array.from({ length: 200 }, (_, i) => 159 + i))
+    expect(sources).toEqual(Array.from({ length: 201 }, (_, i) => 159 + i))
     expect(new Set(catalog.map(row => row.market))).toEqual(new Set(markets))
     expect(new Set(catalog.map(row => row.level))).toEqual(new Set(levels))
     const sorted = selectStrategies('', '', 'evidence')
@@ -31,7 +31,7 @@ describe('短线策略回测分类', () => {
     expect(selectStrategies('', '做 T', 'evidence').some(item => item.sources.includes(159))).toBe(true)
     expect(selectStrategies('A 股选股', '阴缩阳放', 'evidence').some(item => item.sources.includes(173))).toBe(true)
     expect(selectStrategies('', '', 'recent').slice(0, 10).map(row => row.sources)).toEqual([
-      [358], [354, 356, 357], [355], [353], [352], [267, 271, 268, 287, 290, 326, 351], [350], [349], [348], [347],
+      [173, 239, 241, 232, 238, 263, 331, 359], [358], [354, 356, 357], [355], [353], [352], [267, 271, 268, 287, 290, 326, 351], [350], [349], [348],
     ])
     expect(selectStrategies('A 股选股', '政府补助', '10')[0]).toMatchObject({
       level: '亏损或落后', sources: [323], metric: { days: 10, net: -0.006 },
@@ -83,6 +83,8 @@ describe('短线策略回测分类', () => {
     expect(selectStrategies('A 股选股', 'L-331', '5')[0]).toMatchObject({
       level: '亏损或落后', metric: { days: 5, net: -0.604 },
     })
+    expect(selectStrategies('A 股选股', 'L-359', '5')).toEqual(selectStrategies('A 股选股', 'L-173', '5'))
+    expect(selectStrategies('A 股选股', 'L-359', 'recent')[0].finding).toContain('低 2.44 个百分点')
     expect(selectStrategies('A 股选股', '定增终止', '10')[0]).toMatchObject({
       level: '亏损或落后', sources: [332], metric: { days: 10, net: -1.254 },
     })

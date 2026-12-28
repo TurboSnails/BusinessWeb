@@ -1,6 +1,6 @@
 # 短线策略分类总览
 
-L-159 至 L-358 · 92 组策略 · 200 个研究编号 · 199 份主文档 · 10 份复核明细 · 159 张交互图。L-178 与 L-179 共用一份报告。
+L-159 至 L-359 · 92 组策略 · 201 个研究编号 · 200 份主文档 · 10 份复核明细 · 160 张交互图。L-178 与 L-179 共用一份报告。
 
 [策略组表](short-term-groups.csv) · [逐项研究明细](short-term-studies.csv) · [研究登记簿](LEDGER.md)
 
@@ -340,7 +340,7 @@ L-159 至 L-358 · 92 组策略 · 200 个研究编号 · 199 份主文档 · 10
 
 **亏损或落后** · 5 日净均 -0.604%
 
-十日形态共 557,087 次信号。两日形态净均 −0.692%。北向持股抽样中，十日增持率为 50.05%，对照为 50.95%。另查 13 份公告研究，阴缩阳放匹配到 2,352 笔，按笔加权的十日行业调整后差额仅 +0.069 个百分点。不能据此认定建仓。
+十日形态共 557,087 次信号。两日形态净均 −0.692%。北向持股抽样中，十日增持率为 50.05%，对照为 50.95%。另查 13 份公告研究，阴缩阳放匹配到 2,352 笔，按笔加权的十日行业调整后差额仅 +0.069 个百分点。25 个半年末，基金持股占比上升的频率比对照高 0.83 个百分点，控制行业、涨幅等后低 2.44 个百分点。不能据此认定建仓。
 
 - [L-173 阴线缩量阳线放量与实际增减持](short-term-volume-2026-12-25/RESULTS.md) · [方案](short-term-volume-2026-12-25/PLAN.md) · [董监高实际买卖核查](short-term-volume-2026-12-25/holders/RESULTS.md)
 - [L-239 阴缩阳放的四种先后顺序](short-term-price-absorption-2026-12-26/RESULTS.md) · [方案](short-term-price-absorption-2026-12-26/PLAN.md) · [交互图](short-term-price-absorption-2026-12-26/viewer.html)
@@ -349,6 +349,7 @@ L-159 至 L-358 · 92 组策略 · 200 个研究编号 · 199 份主文档 · 10
 - [L-238 北向成交前十与阴缩阳放](short-term-north-stock-2026-12-26/RESULTS.md) · [方案](short-term-north-stock-2026-12-26/PLAN.md) · [交互图](short-term-north-stock-2026-12-26/viewer.html)
 - [L-263 阴缩阳放与北向十日持股](short-term-north-holdings-2026-12-26/RESULTS.md) · [方案](short-term-north-holdings-2026-12-26/PLAN.md) · [交互图](short-term-north-holdings-2026-12-26/viewer.html)
 - [L-331 同类公告中阴缩阳放的增量](short-term-volume-events-2026-12-28/RESULTS.md) · [方案](short-term-volume-events-2026-12-28/PLAN.md) · [交互图](short-term-volume-events-2026-12-28/viewer.html)
+- [L-359 阴缩阳放与基金持仓变化](short-term-fund-footprint-2026-12-28/RESULTS.md) · [方案](short-term-fund-footprint-2026-12-28/PLAN.md) · [交互图](short-term-fund-footprint-2026-12-28/viewer.html)
 
 ### 缩量二次探底与放量后回踩
 

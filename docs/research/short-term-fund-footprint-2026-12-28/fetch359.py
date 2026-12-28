@@ -22,17 +22,17 @@ KEYS = "SECURITY_CODE,REPORT_DATE,SECUCODE,ORG_TYPE,HOULD_NUM,TOTAL_SHARES,HOLD_
 
 
 def get(period, page, cache):
-    q = dict(
-        reportName="RPT_MAIN_ORGHOLD",
-        columns=KEYS,
-        pageSize=500,
-        pageNumber=page,
-        filter=f"""(REPORT_DATE='{period}')(ORG_TYPE="01")""",
-        source="WEB",
-        client="WEB",
-        sortColumns="SECURITY_CODE",
-        sortTypes="1",
-    )
+    q = {
+        "reportName": "RPT_MAIN_ORGHOLD",
+        "columns": KEYS,
+        "pageSize": 500,
+        "pageNumber": page,
+        "filter": f"""(REPORT_DATE='{period}')(ORG_TYPE="01")""",
+        "source": "WEB",
+        "client": "WEB",
+        "sortColumns": "SECURITY_CODE",
+        "sortTypes": "1",
+    }
     path = cache / f"{period}-{page}.json"
     if not path.exists():
         for i in range(5):
@@ -66,11 +66,14 @@ def fetch(period, cache):
     rows = [r for v in pages for r in v["data"]]
     assert len(rows) > 0 and all(p["count"] == len(rows) for p in pages)
     assert all(r["REPORT_DATE"][:10] == period and r["ORG_TYPE"] == "01" for r in rows)
-    assert len(set(r["SECUCODE"] for r in rows)) == len(rows)
+    assert len({r["SECUCODE"] for r in rows}) == len(rows)
     print(period, len(rows), flush=True)
-    return dict(
-        period=period, n=len(rows), hashes=[v["hash"] for v in pages], rows=rows
-    )
+    return {
+        "period": period,
+        "n": len(rows),
+        "hashes": [v["hash"] for v in pages],
+        "rows": rows,
+    }
 
 
 if __name__ == "__main__":
