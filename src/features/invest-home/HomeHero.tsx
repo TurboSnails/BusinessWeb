@@ -30,7 +30,7 @@ function Change({ label, profit }: { label: string; profit: Profit | null }) {
 export function HoldingsSummary({ book, value }: { book: OwnerBook; value: number | null }) {
   const ready = book.status === 'ready'
   const [whole, cents] = value === null ? [] : usd(value, 2).split('.')
-  return <section className="hh-book hold-height" style={hold(179, 206)} aria-label="作者模拟持仓概况">
+  return <section className="hh-book hold-height" style={hold(192, 247)} aria-label="作者模拟持仓概况">
     <p className="rf-sub">{`作者模拟持仓，非实盘${ready ? ' · ' + book.label : ''}`}</p>
     {!ready || value === null
       ? <p role="status" className="hh-gap">{book.status === 'loading' ? '正在读取行情…'
@@ -46,7 +46,8 @@ export function HoldingsSummary({ book, value }: { book: OwnerBook; value: numbe
   </section>
 }
 
-export function TodayFocus({ hero }: { hero: DailyHero }) {
+/** settled：规则和各市场都核对完，字数不再变；在那之前先占住高度，下面的不会被顶走 */
+export function TodayFocus({ hero, settled = true }: { hero: DailyHero; settled?: boolean }) {
   // 核对期间只显示进度。今天不用动时收起依据，有事或资料不全时摊开。
   const quiet = hero.state === 'wait' || hero.state === 'clear'
   const basis = hero.state !== 'checking' && <>
@@ -54,7 +55,7 @@ export function TodayFocus({ hero }: { hero: DailyHero }) {
     {hero.official && <p className="rf-sub hh-official">{hero.official}</p>}
     {hero.notes.length > 0 && <p className="rf-sub">{hero.notes.join('')}</p>}
   </>
-  return <section className="hh-today" data-state={hero.state} aria-label="今天最重要的事">
+  return <section className={settled ? 'hh-today' : 'hh-today hold-height'} style={hold(308, 247)} data-state={hero.state} aria-label="今天最重要的事">
     <div role="status">
       {hero.lead && <p className="rf-tag">{hero.lead}</p>}
       <h2 className="rf-hero__title">{glueNumbers(hero.title)}</h2>
@@ -78,7 +79,7 @@ function Today({ day, onDecisionReady }: { day: string; onDecisionReady?: () => 
   const { rest } = hero
   return <>
     <div className="rf-hero"><div className="rf-hero__body hh-body">
-      <TodayFocus hero={hero}/>
+      <TodayFocus hero={hero} settled={rulesReady && !checking}/>
       <HoldingsSummary book={book} value={value}/>
     </div></div>
     <NextDates dates={dates} starting={hero.starting}/>

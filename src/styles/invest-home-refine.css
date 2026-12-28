@@ -34,7 +34,9 @@
 .hh-links { display: flex; flex-wrap: wrap; gap: 0 20px; }
 .hh-links button { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; cursor: pointer; }
 /* 链接上方预留一行标题、正文和折叠的依据。 */
-.hh-today { display: flex; flex-direction: column; align-self: start; min-block-size: 192px; }
+.hh-today { display: flex; flex-direction: column; align-self: start; }
+/* 核对期间的高度由 HomeHero.tsx 的 hold() 给 */
+.hh-today:not(.hold-height) { min-block-size: 192px; }
 .hh-today .hh-links { margin-top: auto; }
 .hh-metrics { display: flex; flex-wrap: wrap; gap: 6px 32px; margin: 12px 0 8px; }
 .hh-metrics b { white-space: nowrap; }
@@ -113,7 +115,7 @@
   .inv-rail { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .inv-rail a { padding-inline: 0; font-size: .75rem; }
 }
-@media (max-width: 480px) { .hh-today { min-block-size: 235px; } }
+@media (max-width: 480px) { .hh-today:not(.hold-height) { min-block-size: 235px; } }
 @media (max-width: 640px) {
   .hh-today .rf-hero__title { font-size: 26px; line-height: 1.4; }
   .hh-rest > summary { padding-inline: 16px; }

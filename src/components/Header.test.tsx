@@ -51,6 +51,30 @@ describe('Header', () => {
     expect(active).toHaveLength(0)
   })
 
+  it('底部导航：投资区里中间那格打开投资菜单，别处直接去投资首页', () => {
+    const opened = vi.fn()
+    window.addEventListener('live:invest-menu', opened)
+    renderAt('/candidates')
+    const bar = () => screen.getByRole('navigation', { name: '底部导航' })
+    fireEvent.click(within(bar()).getByRole('button', { name: '投资菜单' }))
+    expect(opened).toHaveBeenCalledTimes(1)
+    cleanup()
+    renderAt('/blog')
+    expect(within(bar()).getByRole('link', { name: '投资' }).getAttribute('href')).toBe('/invest')
+    window.removeEventListener('live:invest-menu', opened)
+  })
+
+  it('常用：把这一页放进来，再拿出去', async () => {
+    renderAt('/candidates')
+    fireEvent.click(within(screen.getByRole('navigation', { name: '底部导航' })).getByRole('button', { name: '常用' }))
+    const sheet = await screen.findByRole('dialog', { name: '常用' })
+    fireEvent.click(within(sheet).getByRole('button', { name: '把这一页放进来' }))
+    expect(within(sheet).getByRole('link').getAttribute('href')).toBe('/candidates')
+    fireEvent.click(within(sheet).getByRole('button', { name: /^拿掉/ }))
+    expect(within(sheet).queryByRole('link')).toBeNull()
+    localStorage.clear()
+  })
+
   it('抽屉：默认不渲染，点按钮打开并锁定滚动，再点关闭并恢复', () => {
     renderAt('/')
     expect(screen.queryByRole('navigation', { name: '移动导航' })).toBeNull()

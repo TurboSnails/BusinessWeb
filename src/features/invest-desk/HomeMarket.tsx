@@ -113,7 +113,7 @@ export function HomeMarket({ children, enabled = true }: { children?: ReactNode;
             </div>
           </div>
         </header>
-        <div className="hm-dims hold-height" style={hold(300, 230)} id="hm-readings" role="tabpanel" aria-labelledby={'hm-tab-' + market} aria-busy={!slot}>
+        <div className="hm-dims hold-height" style={hold(540, 388)} id="hm-readings" role="tabpanel" aria-labelledby={'hm-tab-' + market} aria-busy={!slot}>
           {!slot && <p role="status" className="hm-note">正在读取{tabName[market]}六维读数…</p>}
           {(slot?.failed || empty) && <p role="alert" className="hm-note">暂时无法读取{tabName[market]}市场数据。
             <button type="button" aria-label="重试六维读数" onClick={() => setAttempt(n => n + 1)}>重试</button></p>}
