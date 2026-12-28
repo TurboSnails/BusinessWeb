@@ -212,5 +212,6 @@
   "369": {"title": "跨境 ETF 溢价提示后暂卖原持仓", "dir": "short-term-qdii-inventory-2026-12-28", "chart": "viewer.html"},
   "370": {"title": "跨境 ETF 暂卖的仓位与择时归因", "dir": "short-term-qdii-timing-2026-12-28", "chart": "viewer.html"},
   "371": {"title": "纳指与欧洲 ETF 暂卖及八只基金净值归因", "dir": "short-term-qdii-resale-2026-12-28", "chart": "viewer.html"},
-  "372": {"title": "跨境 ETF 暂卖迟一天的同提示日复核", "dir": "short-term-qdii-lag-2026-12-28", "chart": "viewer.html"}
+  "372": {"title": "跨境 ETF 暂卖迟一天的同提示日复核", "dir": "short-term-qdii-lag-2026-12-28", "chart": "viewer.html"},
+  "373": {"title": "美股宽基盘中下跌后收盘限价买入", "dir": "short-term-overnight-loc-2026-12-28", "chart": "viewer.html"}
 }

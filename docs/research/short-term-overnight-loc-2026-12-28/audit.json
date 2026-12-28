@@ -1,0 +1,30 @@
+{
+  "OEF": {
+    "days": 6248,
+    "triggers": 639,
+    "ordersFilled": 596,
+    "final": 84400.905248,
+    "t": -1.7623781936481406
+  },
+  "SPY": {
+    "days": 6248,
+    "triggers": 634,
+    "ordersFilled": 577,
+    "final": 70983.578285,
+    "t": -2.726730976543712
+  },
+  "QQQ": {
+    "days": 6248,
+    "triggers": 933,
+    "ordersFilled": 858,
+    "final": 77339.555065,
+    "t": -2.476949389992082
+  },
+  "IWM": {
+    "days": 6248,
+    "triggers": 1053,
+    "ordersFilled": 978,
+    "final": 87932.919168,
+    "t": -2.701191864165758
+  }
+}
