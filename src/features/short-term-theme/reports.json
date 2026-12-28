@@ -218,5 +218,6 @@
   "375": {"title": "十个年初仓位常备一千元配债", "dir": "short-term-cb-incidence-2026-12-28", "chart": "viewer.html"},
   "376": {"title": "员工持股计划进展与阴缩阳放", "dir": "short-term-esop-progress-2026-12-28", "chart": "viewer.html"},
   "377": {"title": "短持沪股换科创板申购额度", "dir": "short-term-ipo-position-2026-12-29", "chart": "viewer.html"},
-  "378": {"title": "跨境 ETF 旧溢价与风险公告", "dir": "short-term-qdii-stale-2026-12-29", "chart": "viewer.html"}
+  "378": {"title": "跨境 ETF 旧溢价与风险公告", "dir": "short-term-qdii-stale-2026-12-29", "chart": "viewer.html"},
+  "379": {"title": "日经 ETF 避损的行情集中度与同指数复测", "dir": "short-term-qdii-concentration-2026-12-29", "chart": "viewer.html"}
 }
