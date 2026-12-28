@@ -1,0 +1,104 @@
+{
+  "501018": {
+    "plans": 2151,
+    "daily": 2160,
+    "n": 146,
+    "max": {
+      "day": "2022-12-06",
+      "side": "buy",
+      "amount": 191300,
+      "volume": 856500,
+      "ratio": 0.22335084646818448
+    },
+    "overTotal": 0,
+    "over1": 84,
+    "caps": {
+      "100": {
+        "ending": 349336.807,
+        "partial": 0,
+        "blocks": 5,
+        "pending": false
+      },
+      "10": {
+        "ending": 356114.3571,
+        "partial": 11,
+        "blocks": 5,
+        "pending": false
+      },
+      "1": {
+        "ending": 353876.7459,
+        "partial": 116,
+        "blocks": 5,
+        "pending": false
+      }
+    }
+  },
+  "160723": {
+    "plans": 2151,
+    "daily": 2160,
+    "n": 170,
+    "max": {
+      "day": "2018-03-08",
+      "side": "buy",
+      "amount": 98000,
+      "volume": 400,
+      "ratio": 245.0
+    },
+    "overTotal": 16,
+    "over1": 129,
+    "caps": {
+      "100": {
+        "ending": 974246.3708,
+        "partial": 23,
+        "blocks": 5,
+        "pending": false
+      },
+      "10": {
+        "ending": 995872.8662,
+        "partial": 142,
+        "blocks": 5,
+        "pending": false
+      },
+      "1": {
+        "ending": 747352.0538,
+        "partial": 261,
+        "blocks": 10,
+        "pending": false
+      }
+    }
+  },
+  "161129": {
+    "plans": 2151,
+    "daily": 2160,
+    "n": 146,
+    "max": {
+      "day": "2018-03-07",
+      "side": "sell",
+      "amount": 94600,
+      "volume": 17600,
+      "ratio": 5.375
+    },
+    "overTotal": 3,
+    "over1": 101,
+    "caps": {
+      "100": {
+        "ending": 521322.2734,
+        "partial": 7,
+        "blocks": 6,
+        "pending": false
+      },
+      "10": {
+        "ending": 512677.7437,
+        "partial": 91,
+        "blocks": 7,
+        "pending": false
+      },
+      "1": {
+        "ending": 576179.0389,
+        "partial": 311,
+        "blocks": 10,
+        "pending": false
+      }
+    }
+  }
+}
