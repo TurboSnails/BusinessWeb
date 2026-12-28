@@ -115,12 +115,12 @@
 .ra-start button + button, .ra-scope, .ra-cash-preview { color: var(--tone-info); background: var(--tone-info-soft); }
 .ra-start button:hover { border-color: currentColor; }
 .ra-start small { display: block; }
-.ra-sample { background: #faf8fc; border: 1px solid #e9e2f2; border-radius: 14px; padding: clamp(14px, 2vw, 24px); }
+.ra-sample { background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: 14px; padding: clamp(14px, 2vw, 24px); }
 .ra-preview-profit { margin-top: 14px; font-size: 14px; }
 .ra-preview-profit strong { display: block; font-size: 28px; line-height: 1.4; }
 .ra-sample .ra-text { margin-top: 8px; color: var(--tone-plum); padding-inline: 0; }
 .ra-sample .ra-text:hover { background: transparent; text-decoration: underline; }
-.ra-sample .ra-bar svg { background: #f0edf4; }
+.ra-sample .ra-bar svg { background: var(--bg-secondary); }
 
 .ra-jumps {
   position: sticky;
@@ -130,7 +130,7 @@
   grid-template-columns: 1fr 1fr 1.35fr 1fr;
   gap: 3px;
   padding: 4px;
-  background: #efeee9;
+  background: var(--bg-secondary);
   border-radius: 12px;
 }
 .ra-jumps a, .ra-choices button {
@@ -142,7 +142,7 @@
   border-radius: 9px;
 }
 .ra-jumps a:hover, .ra-choices button:hover { background: var(--bg-card); color: var(--accent-ink); }
-.ra-jumps a[aria-current], .ra-choices button[aria-pressed=true] { background: var(--accent-ink); color: #fff; }
+.ra-jumps a[aria-current], .ra-choices button[aria-pressed=true] { background: var(--accent-ink); color: var(--on-accent); }
 .ra-page section[id] { scroll-margin-top: calc(var(--header-offset) + 62px); }
 .ra-kpis small { display: block; }
 .ra-choices, .ra-comparison { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
@@ -179,7 +179,7 @@
 .ra-related { margin-top: 12px; }
 .ra-comparison:empty { display: none; }
 .ra-comparison { justify-content: space-between; font-weight: 600; }
-.ra-page .ra-score td:nth-child(2) { background: #f5f6f8; }
+.ra-page .ra-score td:nth-child(2) { background: var(--bg-secondary); }
 .ra-score td:last-child { font-weight: 650; }
 .ra-score .ra-unavailable { color: var(--text-secondary); }
 .ra-rate-guide { background: var(--bg-primary); border-radius: 10px; padding: 12px; }
@@ -193,7 +193,7 @@
 .ra-page :is([data-kind=opening], [data-kind=exchange]) { color: var(--tone-plum); background: var(--tone-plum-soft); }
 .ra-page :is([data-kind=dividend], [data-kind=deposit]) { color: var(--accent-ink); background: var(--accent-soft); }
 .ra-page :is([data-kind=withdraw], [data-kind=sell]) { color: var(--tone-warn); background: var(--tone-warn-soft); }
-.ra-page :is([data-kind=fee], [data-kind=tax]) { color: #874063; background: #faedf5; }
+.ra-page :is([data-kind=fee], [data-kind=tax]) { color: var(--tone-plum); background: var(--bg-secondary); }
 .ra-item > div:nth-child(2):last-child { grid-column: 2 / -1; }
 @media (max-width: 900px) {
   .ra-welcome { gap: 18px; }

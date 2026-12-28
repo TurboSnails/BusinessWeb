@@ -114,7 +114,7 @@
 .cg-page {
   /* 两条序列色：深绿 / 琥珀，经 dataviz 校验（色弱分辨 ΔE 18.9）；琥珀对比不足 3:1，所以每年数值另有文字 */
   --cg-strategy: #2F7A4D;
-  --cg-index: #D9A441;
+  --cg-index: var(--system-yellow);
 }
 .cg-eyebrow {
   color: var(--warm-ink);
@@ -278,11 +278,11 @@
 
 
 .cg-market {
-  --cg-market-low: #387251;
+  --cg-market-low: var(--accent-ink);
   --cg-market-typical: var(--text-secondary);
   --cg-market-high: var(--warm-ink);
   --cg-market-very-high: var(--up-ink);
-  --cg-market-chart: #216a72;
+  --cg-market-chart: var(--tone-cyan);
 }
 .cg-market-conclusion { line-height: 1.7; }
 .cg-market-conclusion strong { color: var(--text-primary); }

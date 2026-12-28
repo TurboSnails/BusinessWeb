@@ -6,4 +6,4 @@
 .cap-compare thead th { color: var(--text-secondary); font-weight: 600; }
 .cap-compare .num { text-align: right; font-variant-numeric: tabular-nums; }
 .cap-compare tr.is-highlight th,
-.cap-compare tr.is-highlight td { background: color-mix(in srgb, var(--accent, #0a84ff) 10%, transparent); font-weight: 600; }
+.cap-compare tr.is-highlight td { background: color-mix(in srgb, var(--accent) 10%, transparent); font-weight: 600; }

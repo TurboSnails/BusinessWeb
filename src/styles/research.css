@@ -391,7 +391,7 @@
   z-index: 2000;
   padding: var(--space-4);
   overflow: auto;
-  background: rgb(20 20 18 / 0.88);
+  background: rgb(var(--shade) / 88%);
   cursor: zoom-out;
 }
 
@@ -406,7 +406,7 @@
 
 .rn-zoom__hint {
   margin: var(--space-3) 0 0;
-  color: rgb(255 255 255 / 0.8);
+  color: color-mix(in srgb, var(--bg-card) 80%, transparent);
   font-size: 0.75rem;
   text-align: center;
 }

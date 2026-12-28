@@ -1,10 +1,10 @@
 .grid-page {
-  color: var(--text-primary, var(--text-primary));
+  color: var(--text-primary);
 }
 
 .grid-hero { padding: 30px 4px 28px; }
 .grid-hero h1 { margin: 10px 0 8px; font-size: clamp(2rem, 4vw, 3rem); }
-.grid-hero p { margin: 0; color: var(--text-secondary, var(--text-secondary)); max-width: 760px; }
+.grid-hero p { margin: 0; color: var(--text-secondary); max-width: 760px; }
 .grid-hero-compact { padding-bottom: 20px; }
 .grid-eyebrow, .grid-hero-links, .grid-section-heading, .grid-button-row, .grid-list-actions, .grid-sort-label {
   display: flex; align-items: center; gap: 9px;
@@ -23,7 +23,7 @@
 .grid-section-heading { margin-bottom: 22px; }
 .grid-section-heading > div:nth-child(2) { flex: 1; }
 .grid-section-heading h2, .grid-list-toolbar h2, .grid-refresh-card h2 { margin: 0 0 4px; font-size: 1.15rem; }
-.grid-section-heading p, .grid-list-toolbar p, .grid-refresh-card p { margin: 0; color: var(--text-secondary, var(--text-secondary)); font-size: .88rem; }
+.grid-section-heading p, .grid-list-toolbar p, .grid-refresh-card p { margin: 0; color: var(--text-secondary); font-size: .88rem; }
 .grid-icon-badge { width: 38px; height: 38px; border-radius: 12px; color: var(--accent); background: color-mix(in srgb, var(--system-blue) 11%, transparent); display: grid; place-items: center; }
 .grid-form { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
 .grid-form label, .grid-cloud-config label { display: flex; flex-direction: column; gap: 7px; font-size: .85rem; font-weight: 600; }
@@ -121,7 +121,7 @@
 .grid-chart-legend { display:flex; flex-wrap:wrap; gap:12px; }
 .grid-chart-legend button { border:0; background:transparent; font:inherit; cursor:pointer; padding:8px 0; }
 .grid-chart-tooltip { min-height:2.5em; font-size:.8rem; }
-.grid-form select, .grid-list-actions select { padding:10px; border:1px solid var(--border-subtle); border-radius:10px; background:white; color:inherit; font:inherit; min-width:0; }
+.grid-form select, .grid-list-actions select { padding:10px; border:1px solid var(--border-subtle); border-radius:10px; background:var(--bg-card); color:inherit; font:inherit; min-width:0; }
 .grid-metrics > div { display:flex; flex-direction:column; gap:8px; padding:14px; border-radius:12px; background:var(--accent-soft); }
 .grid-record-table td small { display:block; color:var(--text-tertiary); margin-top:4px; }
 .grid-edit-form { padding:16px 0; border-block:1px solid var(--border-subtle); margin:16px 0; }

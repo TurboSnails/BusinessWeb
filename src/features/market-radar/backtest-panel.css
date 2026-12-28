@@ -158,15 +158,15 @@
 .mr-eq__key--radar { color: var(--accent-ink, var(--accent)); }
 .mr-eq__key--trend { color: var(--tone-info); }
 /* 图例文字加深到 #876300（对比度 5.4，原 #b08900 只有 3.2）；色块仍与曲线同色 */
-.mr-eq__key--buyhold { color: #876300; }
-.mr-eq__key--static70 { color: #6b5b95; }
+.mr-eq__key--buyhold { color: var(--warm-ink); }
+.mr-eq__key--static70 { color: var(--tone-plum); }
 
 .mr-eq__key--radar i { background: currentColor; }
 .mr-eq__key--trend i {
   background: repeating-linear-gradient(90deg, currentColor 0 7px, transparent 7px 11px);
 }
 .mr-eq__key--buyhold i {
-  background: repeating-linear-gradient(90deg, #b08900 0 2px, transparent 2px 5px);
+  background: repeating-linear-gradient(90deg, var(--tone-warn-mark) 0 2px, transparent 2px 5px);
 }
 .mr-eq__key--static70 i {
   background: repeating-linear-gradient(90deg, currentColor 0 9px, transparent 9px 12px, currentColor 12px 14px, transparent 14px 17px);
@@ -213,8 +213,8 @@
 
 .mr-eq__line--radar { stroke: var(--accent-ink, var(--accent)); }
 .mr-eq__line--trend { stroke: var(--tone-info); }
-.mr-eq__line--buyhold { stroke: #b08900; }
-.mr-eq__line--static70 { stroke: #6b5b95; }
+.mr-eq__line--buyhold { stroke: var(--warm-ink); }
+.mr-eq__line--static70 { stroke: var(--tone-plum); }
 
 .mr-eq__end-label {
   font-size: 11px;
@@ -223,8 +223,8 @@
 
 .mr-eq__end-label--radar { fill: var(--accent-ink, var(--accent)); }
 .mr-eq__end-label--trend { fill: var(--tone-info); }
-.mr-eq__end-label--buyhold { fill: #b08900; }
-.mr-eq__end-label--static70 { fill: #6b5b95; }
+.mr-eq__end-label--buyhold { fill: var(--warm-ink); }
+.mr-eq__end-label--static70 { fill: var(--tone-plum); }
 
 .mr-eq__cursor {
   stroke: var(--text-tertiary, var(--text-secondary));
@@ -242,8 +242,8 @@
 
 .mr-eq__tip-row--radar { fill: var(--accent-ink, var(--accent)); }
 .mr-eq__tip-row--trend { fill: var(--tone-info); }
-.mr-eq__tip-row--buyhold { fill: #b08900; }
-.mr-eq__tip-row--static70 { fill: #6b5b95; }
+.mr-eq__tip-row--buyhold { fill: var(--warm-ink); }
+.mr-eq__tip-row--static70 { fill: var(--tone-plum); }
 
 .mr-eq__text {
   margin: 8px 0 0;

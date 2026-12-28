@@ -9,9 +9,9 @@
   .up-banners { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
   .up-banners:empty { display: none; }
   .up-banner { border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--bg-card)); background: var(--accent-soft); color: var(--accent-ink); border-radius: 10px; padding: 10px 14px; font-size: 13px; line-height: 1.6; }
-  .up-banner.warn { border-color: #fecaca; background: #fef2f2; color: #7f1d1d; }
-  .up-banner.warn b { color: #dc2626; }
-  .up-banner.live { border-color: #fde68a; background: #fffbeb; color: #78350f; }
+  .up-banner.warn { border-color: color-mix(in srgb, var(--up) 30%, var(--border-subtle)); background: var(--tone-bad-soft); color: var(--tone-bad); }
+  .up-banner.warn b { color: var(--tone-bad); }
+  .up-banner.live { border-color: var(--system-gray3); background: var(--tone-warn-soft); color: var(--warm-ink); }
 
   .up-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
   .up-tabs::-webkit-scrollbar { display: none; }
@@ -49,8 +49,8 @@
   .up-name b { width: 100%; font-size: 14px; font-weight: 600; color: var(--text-primary); }
   .up-name .num { font-size: 12px; color: var(--text-secondary); }
   .up-star { border: 0; background: none; padding: 2px 6px 2px 0; font-size: 16px; line-height: 1; color: var(--text-tertiary); cursor: pointer; }
-  .up-star:hover { color: #f59e0b; }
-  .up-star[aria-pressed='true'] { color: #f59e0b; }
+  .up-star:hover { color: var(--warm-ink); }
+  .up-star[aria-pressed='true'] { color: var(--warm-ink); }
   .up-grid { font-size: 12px; font-weight: 500; color: var(--accent-ink); text-decoration: none; }
   .up-grid:hover { text-decoration: underline; }
   .up-review { border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--bg-card)); border-radius: 999px; padding: 0 8px; background: var(--accent-soft); color: var(--accent-ink); font-family: var(--font-sans); font-size: .75rem; font-weight: 500; line-height: 18px; cursor: pointer; text-decoration: none; }
@@ -58,8 +58,8 @@
   .up-review.in { border-color: var(--border-subtle); background: var(--bg-secondary); color: var(--text-secondary); }
   .up-review-note { margin: 8px 0 0; border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--bg-card)); border-radius: 8px; padding: 8px 12px; background: var(--accent-soft); color: var(--accent-ink); font-size: 13px; line-height: 1.6; }
   .up-review-note a { color: var(--accent-ink); font-weight: 600; }
-  .up-dialog { position: fixed; inset: 0; margin: auto; height: fit-content; max-height: calc(100vh - 32px); overflow-y: auto; background: var(--bg-card); width: min(420px, calc(100vw - 32px)); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 18px 20px; box-shadow: 0 20px 50px rgb(15 23 42 / .2); color: var(--text-primary); }
-  .up-dialog::backdrop { background: rgb(15 23 42 / .35); }
+  .up-dialog { position: fixed; inset: 0; margin: auto; height: fit-content; max-height: calc(100vh - 32px); overflow-y: auto; background: var(--bg-card); width: min(420px, calc(100vw - 32px)); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 18px 20px; box-shadow: 0 20px 50px rgb(var(--shade) / 20%); color: var(--text-primary); }
+  .up-dialog::backdrop { background: rgb(var(--wash) / 35%); }
   .up-dialog h3 { margin: 0; font-size: 16px; font-weight: 600; }
   .up-dialog-sub { margin: 4px 0 12px; font-size: 13px; color: var(--text-secondary); }
   .up-group-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; max-height: 50vh; overflow-y: auto; }
@@ -70,12 +70,12 @@
   .up-dialog-hint a { color: var(--accent-ink); }
   .up-dialog footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
   .up-btn { border: 1px solid var(--system-gray3); border-radius: 8px; padding: 7px 16px; background: var(--bg-card); color: var(--text-primary); font-size: 13px; cursor: pointer; }
-  .up-btn.primary { border-color: var(--accent); background: var(--accent); color: #fff; }
+  .up-btn.primary { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
   .up-btn.primary:hover { background: var(--accent-ink); }
   .up-tag { display: inline-block; margin-right: 4px; border: 1px solid var(--border-subtle); border-radius: 999px; padding: 1px 8px; font-family: var(--font-sans); font-size: .75rem; font-weight: 500; color: var(--text-secondary); background: var(--bg-card); }
-  .up-tag.retr { border-color: #fecaca; background: #fef2f2; color: #b91c1c; }
-  .up-tag.new { border-color: #bbf7d0; background: #f0fdf4; color: #15803d; }
-  .up-tag.entered { border-color: #bae6fd; background: #f0f9ff; color: #0369a1; }
+  .up-tag.retr { border-color: color-mix(in srgb, var(--up) 30%, var(--border-subtle)); background: var(--tone-bad-soft); color: var(--tone-bad); }
+  .up-tag.new { border-color: color-mix(in srgb, var(--down) 30%, var(--border-subtle)); background: var(--tone-good-soft); color: var(--down-ink); }
+  .up-tag.entered { border-color: color-mix(in srgb, var(--accent) 30%, var(--border-subtle)); background: var(--tone-info-soft); color: var(--accent-text); }
   .up-table td.pending { text-align: right; font-family: var(--font-sans); }
   .up-empty { padding: 40px 16px !important; text-align: center !important; color: var(--text-secondary); white-space: normal !important; font-family: var(--font-sans); }
 
@@ -85,7 +85,7 @@
   .up-detail h4 small { margin-left: 6px; font-size: 12px; font-weight: 400; color: var(--text-secondary); }
   .up-detail-head h4 { margin-top: 0; }
   .up-src { margin: 0 0 8px; font-size: 12px; color: var(--text-secondary); }
-  .up-grid-btn { display: inline-block; border: 1px solid var(--accent-ink); border-radius: 7px; padding: 5px 12px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 500; text-decoration: none; }
+  .up-grid-btn { display: inline-block; border: 1px solid var(--accent-ink); border-radius: 7px; padding: 5px 12px; background: var(--accent); color: var(--on-accent); font-size: 12px; font-weight: 500; text-decoration: none; }
   .up-grid-btn:hover { background: var(--accent-ink); }
   .up-recon #recon-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .up-subtable { overflow-x: auto; border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--bg-card); }

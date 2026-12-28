@@ -16,7 +16,7 @@
 
 .bv-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; }
 .bv-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-card); color: var(--accent-ink); font-size: .9rem; text-decoration: none; }
-.bv-btn--primary { border-color: var(--accent); background: var(--accent); color: var(--text-on-accent, #fff); }
+.bv-btn--primary { border-color: var(--accent); background: var(--accent); color: var(--text-on-accent, var(--on-accent)); }
 .bv-btn:focus-visible, .bv-bar a:focus-visible, .bv-pager a:focus-visible, .bv-catalog a:focus-visible, .blogger-view-jump summary:focus-visible, .bv-items summary:focus-visible, .bv-preamble summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* 章节阅读：顶部一行位置，下面翻页 */

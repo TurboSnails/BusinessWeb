@@ -50,7 +50,7 @@
 .et-list__name code { color: var(--text-secondary); font-size: 0.8125rem; font-family: inherit; font-variant-numeric: tabular-nums; }
 .et-list__state { display: flex; align-items: center; gap: 10px; }
 .et-chip { padding: 2px 10px; border-radius: 999px; font-size: 0.8125rem; font-weight: 600; }
-.et-chip.is-hold { background: var(--et-pass); color: #fff; }
+.et-chip.is-hold { background: var(--et-pass); color: var(--on-accent); }
 .et-chip.is-flat { background: var(--bg-secondary); color: var(--text-secondary); }
 .et-list__sig { font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
 .et-list__sig.is-recent { color: var(--accent-ink); font-weight: 600; }
@@ -89,7 +89,7 @@
 .et-other { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .et-other small { display: block; color: var(--text-secondary); font-size: 0.8125rem; }
 .et-verdict-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.8125rem; font-weight: 700; white-space: nowrap; }
-.et-verdict-badge.is-pass { background: var(--et-pass); color: #fff; }
+.et-verdict-badge.is-pass { background: var(--et-pass); color: var(--on-accent); }
 .et-verdict-badge.is-fail { background: var(--et-fail-bg); color: var(--et-fail); border: 1px solid var(--accent-warm); }
 
 /* 样本外 */
@@ -125,7 +125,7 @@
 .et-grid__legend .et-tile { display: inline-block; width: 12px; height: 12px; margin-right: 5px; vertical-align: -1px; }
 .et-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5em, 1fr)); gap: 6px; }
 .et-tile { padding: 6px 8px; border-radius: 6px; font-size: 0.8125rem; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 1px solid var(--border-subtle); }
-.et-tile--buy { background: var(--et-pass); color: #fff; border-color: var(--et-pass); font-weight: 600; }
+.et-tile--buy { background: var(--et-pass); color: var(--on-accent); border-color: var(--et-pass); font-weight: 600; }
 .et-tile--sell { background: var(--et-fail-bg); color: var(--et-fail); border-color: var(--et-fail); font-weight: 600; }
 .et-tile--hold { background: var(--et-pass-bg); color: var(--et-pass); border-color: var(--et-pass); }
 .et-tile--flat { background: var(--bg-secondary); color: var(--text-secondary); }

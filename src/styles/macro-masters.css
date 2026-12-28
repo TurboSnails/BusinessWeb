@@ -593,7 +593,7 @@
   z-index: 1;
   min-width: 8.5rem;
   max-width: 12rem;
-  background: var(--bg-card, #fff);
+  background: var(--bg-card);
   font-weight: 500;
   vertical-align: top;
 }
@@ -615,7 +615,7 @@
 }
 
 .mm-overview__theme th {
-  background: var(--bg-secondary, #f4f2ec);
+  background: var(--bg-secondary);
   font-weight: 600;
   font-size: 0.8rem;
   letter-spacing: 0.02em;

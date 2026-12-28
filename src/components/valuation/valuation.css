@@ -27,7 +27,7 @@
   font-weight: 650;
 }
 .valuation-card {
-  background: var(--bg-card, #fff);
+  background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 26px;
@@ -81,7 +81,7 @@
 }
 .valuation-page button {
   border: 1px solid var(--accent);
-  background: var(--bg-card, #fff);
+  background: var(--bg-card);
   color: var(--text-primary, var(--accent-ink));
   border-radius: 10px;
   padding: 11px 15px;
@@ -103,7 +103,7 @@
 }
 .valuation-page .valuation-primary {
   background: var(--accent-ink);
-  color: white;
+  color: var(--on-accent);
   border-color: var(--accent-ink);
 }
 .valuation-actions {
@@ -408,5 +408,5 @@
   margin-top: 8px;
 }
 /* 没装服务的人先看这条：直接去能用的一键估算 */
-.valuation-page a.valuation-quick__go { margin-top: 10px; display: flex; width: fit-content; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: var(--accent-ink); color: #fff; font-weight: 600; text-decoration: none; }
+.valuation-page a.valuation-quick__go { margin-top: 10px; display: flex; width: fit-content; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: var(--accent-ink); color: var(--on-accent); font-weight: 600; text-decoration: none; }
 details.valuation-warning > summary { min-height: 32px; font-weight: 600; }

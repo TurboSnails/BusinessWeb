@@ -1,0 +1,28 @@
+/* 天色：站点的脸、换天色的动画、天色重点块 */
+.sky-face { flex: none; overflow: visible; }
+.sky-face__rays { fill: none; stroke: #F59B45; stroke-width: 2.6; stroke-linecap: round; transform-origin: 20px 20px; transition: transform .7s var(--ease-out); }
+.sky-face__disc { fill: #FFAE4F; }
+.sky-face__line { fill: none; stroke: #643B23; stroke-width: 1.9; stroke-linecap: round; }
+.sky-face__eyes { transform-box: fill-box; transform-origin: center; }
+.sky-face__moon { fill: #FFD98A; }
+.sky-face__star { fill: #FFF1CB; transform-box: fill-box; transform-origin: center; }
+/* 指针移上去：太阳转一下、眨眨眼；月亮边上的星星闪一下 */
+:is(a, button):hover > .sky-face .sky-face__rays { transform: rotate(45deg); }
+:is(a, button):hover > .sky-face .sky-face__eyes { animation: sky-blink .5s .1s; }
+:is(a, button):hover > .sky-face .sky-face__star { animation: sky-twinkle .9s; }
+@keyframes sky-blink { 40%, 60% { transform: scaleY(.1); } }
+@keyframes sky-twinkle { 50% { transform: scale(1.5) rotate(40deg); } }
+
+/* 一块天：标题、日轨放在上面 */
+.sky-block { background: radial-gradient(120% 90% at 82% 0, var(--sky-glow), transparent 45%), linear-gradient(160deg, var(--sky-1), var(--sky-2) 62%, var(--sky-3) 118%); color: var(--sky-ink); }
+
+/* 换天色：新的一套从点击处铺开，不要浏览器默认的淡入淡出 */
+.sky-turning::view-transition-old(root), .sky-turning::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.sky-turning::view-transition-new(root) { z-index: 1; }
+
+@keyframes sheet-up { from { transform: translateY(24px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .sky-face__rays { transition: none; }
+  .sky-face * { animation: none !important; }
+  .ui-dialog { animation: none !important; }
+}

@@ -34,7 +34,7 @@
   padding: 10px 12px;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md, 8px);
-  background: var(--accent-warm-soft, rgba(219, 113, 63, 0.11));
+  background: var(--accent-warm-soft, color-mix(in srgb, var(--accent-warm) 11%, transparent));
   color: var(--text-primary);
   font-size: 0.88rem;
   line-height: 1.5;

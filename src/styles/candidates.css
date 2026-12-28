@@ -683,7 +683,7 @@
 
 .alert-note--warn {
   color: var(--text-primary);
-  border-left: 3px solid var(--warm, #c47b2d);
+  border-left: 3px solid var(--warm, var(--accent-warm));
   padding-left: var(--space-2);
 }
 

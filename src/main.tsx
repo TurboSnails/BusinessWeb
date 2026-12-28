@@ -2,11 +2,13 @@ import React from 'react'
 import { createRoot } from 'react-dom/client'
 import { inject } from '@vercel/analytics'
 import App from './App'
+import { startSky } from './features/sky/useSky'
 import { reopen } from './utils/reopen'
 import './index.css'
 import './styles/shell.css'
 import './styles/ui.css'
 import './styles/shanshui.css'
+import './features/sky/sky.css'
 
 // Vite 预加载 chunk 失败（通常是部署后旧文件被删）：换掉坏缓存，重新打开拿新版本
 window.__started = true
@@ -15,6 +17,8 @@ window.addEventListener('vite:preloadError', (e) => { reopen(e.payload) })
 // 访问统计（Vercel Web Analytics，不用 cookie，后台可按国家看人数）：只在线上的 Vercel 主站开；
 // GitHub Pages 镜像没有 /_vercel/insights 脚本，本地开发也不发
 if (import.meta.env.PROD && !location.hostname.endsWith('github.io')) inject({ mode: 'production' })
+
+startSky()
 
 const root = createRoot(document.getElementById('root') as HTMLElement)
 root.render(

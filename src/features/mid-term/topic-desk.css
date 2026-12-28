@@ -35,11 +35,11 @@
 .topic-result--company { grid-template-columns: 42px 24% minmax(0, 1fr) 16px; gap: 14px; }
 .topic-period h3 { margin: 22px 0 10px; font-size: 15px; font-weight: 600; }
 .topic-empty { padding: 24px 0; }
-.queue-flag::before, .topic-result [data-rating]::before, .queue-row > div > b::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: #8C9691; }
+.queue-flag::before, .topic-result [data-rating]::before, .queue-row > div > b::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--system-gray2); }
 .topic-desk .queue-flag { color: var(--rf-text); font-weight: 600; }
-.queue-flag::before { background: #B07A1E; }
+.queue-flag::before { background: var(--tone-warn-mark); }
 .topic-result [data-rating='hold']::before { background: var(--rf-down); }
-.topic-result :is([data-rating='risky'], [data-rating='avoid'])::before { background: #A8382A; }
+.topic-result :is([data-rating='risky'], [data-rating='avoid'])::before { background: var(--tone-bad); }
 
 /* 自动复核 */
 .queue-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; }
@@ -48,13 +48,13 @@
 .queue-row { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 18px; align-items: start; padding: 16px 22px; }
 .queue-row + .queue-row { border-top: 1px solid var(--rf-line); }
 .queue-row b { font-weight: 600; }
-.queue-row[data-kind='risk'] > div > b::before { background: #A8382A; }
-.queue-row[data-kind='event'] > div > b::before { background: #B07A1E; }
+.queue-row[data-kind='risk'] > div > b::before { background: var(--tone-bad); }
+.queue-row[data-kind='event'] > div > b::before { background: var(--tone-warn-mark); }
 .queue-row strong { font-size: 15px; font-weight: 600; }
 .queue-row p { margin: 4px 0; color: var(--rf-text-small); }
 .queue-row a { display: inline-flex; align-items: center; min-height: 36px; margin-right: 16px; color: var(--rf-pine); font-size: 13px; font-weight: 600; text-decoration: none; }
 .queue-row a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.review-queue [role='alert'] { padding: 8px 0; color: #A8382A; font-weight: 600; }
+.review-queue [role='alert'] { padding: 8px 0; color: var(--tone-bad); font-weight: 600; }
 .review-queue summary { display: list-item; min-height: 36px; color: var(--rf-pine); font-weight: 600; cursor: pointer; }
 .review-queue details p + p { margin-top: 6px; }
 

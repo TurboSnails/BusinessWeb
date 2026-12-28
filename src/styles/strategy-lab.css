@@ -23,7 +23,7 @@
 .lab-index ol { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
 .lab-index a { color: var(--text-primary); }
 .lab-index span { display: block; font-size: 0.82rem; color: var(--text-secondary); }
-.lab-study + .lab-study { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border-subtle, #e5e5e0); }
+.lab-study + .lab-study { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border-subtle); }
 
 .lab-v01-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 16px; margin: 12px 0; }
 .lab-v01-card { margin: 0; }
@@ -32,7 +32,7 @@
 .lab-v01-card__links { margin: 0; font-size: 0.88rem; }
 
 /* ── 研究表格（LabTable）────────────────────────────── */
-.lab-study { --lab-main: var(--tone-info-mark); --lab-main-soft: rgb(91 132 181 / 38%); --lab-alt: #C9794F; --lab-ref: #B5B0A3; }
+.lab-study { --lab-main: var(--tone-info-mark); --lab-main-soft: rgb(var(--wash) / 38%); --lab-alt: #C9794F; --lab-ref: #B5B0A3; }
 
 .lab-wrap { margin: 8px 0 18px; background: var(--bg-card); }
 .lab-table { font-size: 0.86rem; }
@@ -78,7 +78,7 @@
 
 /* 与基线的差 */
 .lab-delta { display: block; margin-top: 1px; font-size: .75rem; font-weight: 500; color: var(--text-tertiary); white-space: nowrap; }
-.lab-delta.is-better { color: #2A7350; }
+.lab-delta.is-better { color: var(--down-ink); }
 .lab-delta.is-worse { color: var(--warm-ink); }
 .lab-delta__note { font-weight: 400; }
 .lab-legend .lab-delta { display: inline; margin: 0 0 0 8px; }
@@ -116,7 +116,7 @@
   padding: 0 6px;
   border-radius: 4px;
   font-weight: 600;
-  color: #fff;
+  color: var(--on-accent);
   background: var(--accent);
   margin-right: -8px;
 }
@@ -172,7 +172,7 @@
 }
 .lab-chip:hover { border-color: var(--accent); }
 .lab-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.lab-chip[aria-pressed='true'] { border-color: var(--accent); background: var(--accent); color: #fff; }
+.lab-chip[aria-pressed='true'] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
 .lab-chip__count { font-size: .75rem; opacity: 0.75; font-variant-numeric: tabular-nums; }
 
 @media (forced-colors: active) {

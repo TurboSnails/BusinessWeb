@@ -118,7 +118,7 @@
 .usdc-heat--down-4 { background: color-mix(in srgb, var(--usdc-down) 24%, var(--bg-card)); }
 .usdc-benchmark > *, .usdc-dt__table tbody .usdc-benchmark > th[scope="row"] { border-bottom-width: 2px; background-color: var(--bg-primary); }
 /* 看跌看涨比：三条比值线、10 日均线、SPY 对照。线色集中在这里定义 */
-.usdc-pc { --pc-total: #386c56; --pc-equity: #b06a37; --pc-index: #596a9b; --pc-spy: #888276; }
+.usdc-pc { --pc-total: var(--accent-ink); --pc-equity: #b06a37; --pc-index: #596a9b; --pc-spy: var(--text-secondary); }
 .usdc-pc-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 18px 0; }
 .usdc-pc-stats .ui-stat__value { font-variant-numeric: tabular-nums; }
 .usdc-pc-stats .ui-stat__sub { display: grid; gap: 2px; font-size: .75rem; }

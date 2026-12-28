@@ -167,14 +167,14 @@
    色板经 dataviz 校验（正常视力两两 ΔE ≥ 15）；蓝紫两色对红色弱接近，所以每组另有记号和文字，颜色只作辅助。
    琥珀对底色对比只有 3:1：颜色只用在边框、圆点和浅底，文字一律用正文色。 */
 .mt-page {
-  --mt-g-priority: #1E6B3E;
+  --mt-g-priority: var(--down-ink);
   --mt-g-hold: #2F7A4D;
   --mt-g-conditional: #2563B0;
   --mt-g-pricey: #C9952A;
-  --mt-g-watch: #8A857A;
+  --mt-g-watch: var(--text-secondary);
   --mt-g-risky: #A04BC0;
   --mt-g-avoid: #B5352B;
-  --mt-g-unrated: #8A857A;
+  --mt-g-unrated: var(--text-secondary);
 }
 .mt-board [data-group='priority'] { --mt-g: var(--mt-g-priority); }
 .mt-board [data-group='hold'] { --mt-g: var(--mt-g-hold); }
@@ -299,7 +299,7 @@
 .mt-co .mt-co__link { margin-top:0; }
 .mt-co .mt-co__rating { flex-wrap:wrap; }
 .mt-page .mt-cos { grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
-.mt-co .mt-reminder { color: color-mix(in srgb, #c25527 68%, var(--text-primary)); font-weight: 650; line-height: 1.6; font-size: .86rem; }
+.mt-co .mt-reminder { color: color-mix(in srgb, var(--warm-ink) 68%, var(--text-primary)); font-weight: 650; line-height: 1.6; font-size: .86rem; }
 
 @media (max-width: 640px) {
   .mt-brief .plain-card dl > [data-row="next"] { display: block; }

@@ -19,7 +19,7 @@
   border-color: color-mix(in srgb, var(--signal) 26%, var(--bg-card));
 }
 .risk-summary[data-level="0"] { --signal: var(--tone-good); }
-.risk-summary[data-level="1"] { --signal: var(--tone-warn); --signal-wash: #FAF4F0; }
+.risk-summary[data-level="1"] { --signal: var(--tone-warn); --signal-wash: var(--bg-secondary); }
 .risk-summary[data-level="2"] { --signal: var(--tone-bad); }
 .risk-summary[data-level="3"] { --signal: var(--tone-plum); }
 .risk-line { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; }
@@ -65,7 +65,7 @@
 .risk-tag--green { background: var(--tone-good-soft); color: var(--tone-good); }
 .risk-tag--yellow { background: var(--tone-warn-soft); color: var(--tone-warn); }
 .risk-tag--red { background: var(--tone-bad-soft); color: var(--tone-bad); }
-.risk-tag--gray { background: #e9eef2; color: #495663; }
+.risk-tag--gray { background: var(--bg-secondary); color: var(--text-secondary); }
 @media (max-width: 900px) {
   .risk-overview { grid-template-columns: 1fr; gap: 12px; }
   .risk-summary, .risk-evidence { padding: 14px; }

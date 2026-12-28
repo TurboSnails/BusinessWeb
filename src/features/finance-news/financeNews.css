@@ -77,7 +77,7 @@
 /* ---------- 按天回看：时间线 ---------- */
 .fn-filters { position: relative; z-index: 2; margin-bottom: var(--space-3); padding: var(--space-2); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-card); }
 @media (min-width: 1024px) {
-  .fn-filters { position: sticky; top: calc(var(--header-offset) + var(--space-2)); box-shadow: 0 6px 16px -12px rgba(53, 47, 43, .25); }
+  .fn-filters { position: sticky; top: calc(var(--header-offset) + var(--space-2)); box-shadow: 0 6px 16px -12px rgb(var(--shade) / 25%); }
   /* 吸顶后盖住与顶栏之间的缝，免得下面的列表从缝里露出来 */
   .fn-filters::before { content: ""; position: absolute; right: -1px; bottom: 100%; left: -1px; height: calc(var(--space-2) + 2px); background: var(--bg-primary); }
 }

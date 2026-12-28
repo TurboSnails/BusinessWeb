@@ -20,7 +20,7 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
   gap: 10px;
 }
-.fl-stat { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; background: var(--system-gray6, #f2f2f0); }
+.fl-stat { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; background: var(--system-gray6, var(--bg-secondary)); }
 .fl-stat__value { font-size: 1.5rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .fl-stat__label { font-size: 0.8rem; line-height: 1.45; color: var(--text-secondary); }
 
@@ -61,7 +61,7 @@
   width: 1.75rem;
   height: 1.75rem;
   border-radius: 50%;
-  background: var(--accent-soft, var(--system-gray6, #f2f2f0));
+  background: var(--accent-soft, var(--system-gray6, var(--bg-secondary)));
   color: var(--accent-ink, var(--text-primary));
   font-size: 0.85rem;
   font-weight: 700;

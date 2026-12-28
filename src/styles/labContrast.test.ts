@@ -22,14 +22,16 @@ describe('AI 实验室徽章对比度', () => {
   })
 })
 
-describe('导航三层选中态', () => {
-  it('页面级导航仍是唯一实心绿选中态', () => {
-    const r = rule('.section-tabs__link.is-active')
-    expect(r).toContain('background: var(--accent)')
-    expect(r).toContain('color: #fff')
+describe('选中态', () => {
+  it('页签只有一种「你在这里」：黄线加深色字，不用实心色块', () => {
+    for (const r of [rule('.section-tabs__link.is-active'), rule('.page-tab.is-active')]) {
+      expect(r).toContain('border-bottom-color: var(--sun)')
+      expect(r).toContain('color: var(--text-primary)')
+      expect(r).not.toContain('background')
+    }
   })
 
-  it('seg 选中态为浅底深字，不是实心绿', () => {
+  it('seg 选中态为浅底深字，不是实心色块', () => {
     const r = rule('.seg__btn.is-active')
     expect(r).toContain('background: var(--accent-soft)')
     expect(r).toContain('color: var(--accent-ink)')

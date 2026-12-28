@@ -3,7 +3,7 @@
 .mp-timeline {
   --mp-tier-defense: var(--tone-bad);
   --mp-tier-lean-defense: var(--tone-warn-mark);
-  --mp-tier-neutral: #7c7f68;
+  --mp-tier-neutral: var(--text-secondary);
   --mp-tier-lean-offense: var(--tone-good-mark);
   --mp-tier-offense: var(--tone-cyan);
   margin: 0 0 18px;
@@ -249,7 +249,7 @@
 }
 
 .mp-timeline__latest text {
-  fill: var(--accent-contrast, #fff);
+  fill: var(--accent-contrast, var(--on-accent));
   font-size: 12px;
   font-weight: 650;
 }

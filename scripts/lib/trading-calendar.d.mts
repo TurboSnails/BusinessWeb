@@ -12,3 +12,7 @@ export function latestReadySession(market: Market, now?: Date, readyAfter?: stri
 export function tradingDaysBetween(market: Market, from: string, to: string): number
 export function previousTradingDay(market: Market, date: string): string
 export function marketDate(market: Market, now?: Date): string
+export const MARKETS: Record<Market, { tz: string; readyAfter: string; closed: Array<[string, string]> }>
+export function localParts(now: Date, tz: string): { date: string; time: string }
+export function usCloseTime(day: string): string
+export function isHkHalfDay(day: string): boolean

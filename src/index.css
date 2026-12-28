@@ -1,42 +1,84 @@
+/* 「看天色」色板（2026-12-29 起）。颜色取自首页窗景插画：群青的天、灯光黄的太阳、夜空靛的底。
+   全站只有三种颜色说话：蓝 = 可以点；黄 = 你在这里、现在；红和绿 = 涨跌。别的地方不要借用红绿。
+   白天一套，夜里一套（data-theme），一天四段天色（data-sky）由 features/sky 按本机时间写到 <html>。 */
+@font-face {
+  /* 数字和英文字母用的圆头字体（Nunito 单字重子集，7.7 KB，OFL 许可见 assets/fonts/）；中文仍用系统字体 */
+  font-family: "Live Num";
+  src: url('./assets/fonts/live-num.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A5, U+00B7, U+00D7, U+2013, U+2212;
+}
+
 :root {
-  /* 暖白底、深棕文字、松绿控件和暖橙强调色 */
-  --paper-cream: #FFF2DE;
-  --bg-primary: #FCFAF7;
+  color-scheme: light;
+  --bg-primary: #F1F5FA;
   --bg-card: #FFFFFF;
-  --text-primary: #352F2B;
-  --text-secondary: #706861;
+  /* 旧名：插画横幅的底 */
+  --paper-cream: #FFF3DC;
+  --text-primary: #18223C;
+  --text-secondary: #55607A;
   /* 说明文字、分组名：比 --text-secondary 深一档 */
-  --text-note: #5F5750;
-  --accent: #457462;
-  --accent-soft: rgba(69, 116, 98, 0.10);
-  --accent-warm: #DB713F;
-  --accent-warm-soft: rgba(219, 113, 63, 0.11);
-  --border-subtle: #EDE7E0;
+  --text-note: #465069;
+  --text-tertiary: #5F6A84;
+
+  /* 蓝：链接、按钮、选中的控件 */
+  --accent: #2E59A7;
+  --accent-soft: rgba(46, 89, 167, 0.09);
+  --accent-ink: #21437F;
+  --accent-text: #2A5198;
+  /* 蓝底上的字 */
+  --on-accent: #FFFFFF;
+  --accent-hover: #21437F;
+  /* 黄：太阳，只表示「你在这里 / 现在」和图标，不写字 */
+  --sun: #FFB938;
+  --here-soft: rgba(255, 185, 56, 0.24);
+  --accent-warm: #C76F00;
+  --accent-warm-soft: rgba(255, 185, 56, 0.2);
+  --warm-ink: #854800;
+
+  --border-subtle: #DBE3EE;
   /* 列表行间的细线，比边框更浅 */
-  --border-soft: #F3EEE8;
-  --up: #C4503F;
-  --down: #3F9A62;
-  /* 浅色底上的深色文字 */
-  --accent-ink: #315F4F;
-  --accent-text: #3D6D5A;
-  --up-ink: #8E3426;
-  --down-ink: #2A6B45;
-  --warm-ink: #9C4D25;
+  --border-soft: #E8EEF6;
+
+  /* 涨跌（A 股、港股红涨绿跌） */
+  --up: #CC2F36;
+  --down: #14794F;
+  --up-ink: #A3242B;
+  --down-ink: #0E6243;
 
   /* 先用系统自带的宋体（苹果「宋体-简」、安卓 / Linux 的 Noto Serif CJK、装了思源宋体的电脑），
      都没有时才下载网页字体 Noto Serif SC（主要是 Windows）；SimSun 放在网页字体之后，避免 Windows 用点阵宋体 */
   --font-serif: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "Noto Serif SC", "STSong", "SimSun", serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  /* 标题、大数字：数字和字母走圆头字体，汉字落到系统黑体 */
+  --font-num: "Live Num", var(--font-sans);
   /* 手记：批注、问候、落款用楷体（系统自带，不下载网页字体），没有楷体时退回宋体 */
   --font-hand: "Kaiti SC", "STKaiti", "KaiTi", "BiauKai", "Kaiti TC", var(--font-serif);
-  /* 印章朱砂红、赭石、墨灰；朱砂与 A 股「涨」的红分开，避免读成行情 */
-  --seal: #B23A2B;
-  --seal-ochre: #A86A2C;
-  --seal-ink: #706861;
-  /* 山水册页：松墨色块、泥金序号 */
-  --pine: #355D50;
+  /* 印章：朱砂只给落款和印，不表示行情 */
+  --seal: #B4472E;
+  --seal-ochre: #A8690F;
+  --seal-ink: #55607A;
+  /* 实色块（主按钮、重点块）与上面的字 */
+  --pine: #2E59A7;
   --pine-ink: #FFFFFF;
-  --gold: #E0B56A;
+  --gold: #FFC24D;
+
+  /* 一段天色：左上到右下三个颜色，白字压在前两个上都看得清；默认白天 */
+  --sky-1: #1B4B96;
+  --sky-2: #2A66B4;
+  --sky-3: #63A0DB;
+  --sky-glow: rgba(150, 204, 248, 0.5);
+  --sky-ink: #FFFFFF;
+  --sky-sub: #DCE8F8;
+  --sky-line: rgba(255, 255, 255, 0.2);
+  /* 天色上的「现在」 */
+  --sky-now: #FFD88F;
+
+  /* 浅底和阴影的基色：写成 rgb(var(--wash) / 6%)，夜里自动反过来 */
+  --wash: 33 67 127;
+  --shade: 24 34 60;
+
   /* 动效：短、往外收，尊重「减少动态效果」 */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --dur-1: 160ms;
@@ -46,31 +88,30 @@
   --system-blue: var(--accent);
   --system-blue-light: var(--accent-soft);
   --system-indigo: var(--accent);
-  --system-purple: #8C7B6B;
+  --system-purple: #7A5FA8;
   --system-pink: var(--accent-warm);
   --system-red: var(--up);
   --system-red-ink: var(--up-ink);
-  --system-red-light: rgba(196, 80, 63, 0.1);
+  --system-red-light: rgba(204, 47, 54, 0.09);
   --system-orange: var(--accent-warm);
-  --system-yellow: #D9A441;
+  --system-yellow: #E0A100;
   --system-green: var(--down);
   --system-green-ink: var(--down-ink);
-  --system-green-light: rgba(63, 154, 98, 0.1);
-  --system-teal: #6E9C94;
-  --system-cyan: #7BA3A8;
-  --system-gray: #968E86;
-  --system-gray2: #B5AEA6;
-  --system-gray3: #D7D1C9;
-  --system-gray4: #E3DED7;
-  --system-gray5: #EDE7E0;
-  --system-gray6: #F6F3EE;
+  --system-green-light: rgba(20, 121, 79, 0.1);
+  --system-teal: #2B8791;
+  --system-cyan: #4796B4;
+  --system-gray: #7F8AA3;
+  --system-gray2: #A3ADC1;
+  --system-gray3: #C6CFDE;
+  --system-gray4: #D4DCE8;
+  --system-gray5: #DBE3EE;
+  --system-gray6: #E8EEF6;
 
   /* 老页面引用但此前从未定义的变量，统一指向新色板 */
   --border-primary: var(--border-subtle);
   --border-light: var(--border-subtle);
   --bg-secondary: var(--system-gray6);
-  --text-tertiary: #756D65;
-  --shadow-subtle: 0 2px 5px rgb(91 64 37 / 4%);
+  --shadow-subtle: none;
   --font-family: var(--font-sans);
 
   --accent-color: var(--accent);
@@ -78,20 +119,108 @@
   --glass-border: var(--border-subtle);
   --glass-blur: none;
 
-  --shadow-sm: 0 3px 14px rgb(91 64 37 / 5%);
-  --shadow-md: 0 8px 26px rgb(91 64 37 / 8%);
-  --shadow-lg: 0 6px 18px rgba(58, 58, 52, 0.06);
+  /* 卡片靠底色分层，不投影；只有浮在页面上的东西（弹层、菜单、浮动按钮）才有影子 */
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: 0 12px 32px rgb(var(--shade) / 14%);
   --shadow-glass: none;
 
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 18px;
-  --header-height: 64px;
+  --header-height: 60px;
   --header-offset: calc(var(--header-height) + var(--safe-top) + 1px);
   --radius-full: 9999px;
+  /* 手机底部导航的高度；桌面为 0 */
+  --tabbar: 0px;
 
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* 四段天色。写在 <html> 上管全站，写在首页日轨的外框上只管那一块（拖太阳时预览别的时刻） */
+[data-sky='dawn'] {
+  --sky-1: #3E3F85;
+  --sky-2: #7E4C80;
+  --sky-3: #EE9A6B;
+  --sky-glow: rgba(255, 178, 140, 0.55);
+}
+[data-sky='day'] {
+  --sky-1: #1B4B96;
+  --sky-2: #2A66B4;
+  --sky-3: #63A0DB;
+  --sky-glow: rgba(150, 204, 248, 0.5);
+}
+[data-sky='dusk'] {
+  --sky-1: #2C2B69;
+  --sky-2: #6A3B78;
+  --sky-3: #E8895A;
+  --sky-glow: rgba(255, 160, 116, 0.5);
+}
+[data-sky='night'] {
+  --sky-1: #111842;
+  --sky-2: #212C70;
+  --sky-3: #4C57AE;
+  --sky-glow: rgba(124, 136, 226, 0.4);
+}
+/* 清晨和傍晚，页面底色也各偏一点点 */
+:root[data-sky='dawn'] { --bg-primary: #F5F4FA; }
+:root[data-sky='dusk'] { --bg-primary: #F7F4F3; }
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-primary: #0F1531;
+  --bg-card: #182043;
+  --paper-cream: #212B54;
+  --text-primary: #E9EDFB;
+  --text-secondary: #AEB8DA;
+  --text-note: #C0C9E6;
+  --text-tertiary: #98A4CC;
+
+  --accent: #8FB0FF;
+  --accent-soft: rgba(143, 176, 255, 0.14);
+  --accent-ink: #B4CAFF;
+  --accent-text: #A3BFFF;
+  --on-accent: #0F1531;
+  --accent-hover: #B4CAFF;
+  --sun: #FFC24D;
+  --here-soft: rgba(255, 194, 77, 0.2);
+  --accent-warm: #FFC24D;
+  --accent-warm-soft: rgba(255, 194, 77, 0.16);
+  --warm-ink: #FFD27D;
+
+  --border-subtle: #2C3765;
+  --border-soft: #242E59;
+
+  --up: #FF7F78;
+  --down: #4FCB93;
+  --up-ink: #FFA29C;
+  --down-ink: #84E0B4;
+
+  --seal: #F09A7E;
+  --seal-ochre: #E9B765;
+  --seal-ink: #AEB8DA;
+  --pine: #8FB0FF;
+  --pine-ink: #0F1531;
+  --gold: #FFC24D;
+
+  --wash: 170 192 255;
+  --shade: 3 6 20;
+
+  --system-purple: #BBA3E8;
+  --system-red-light: rgba(255, 127, 120, 0.16);
+  --system-yellow: #F2C14E;
+  --system-green-light: rgba(79, 203, 147, 0.16);
+  --system-teal: #6CC4CD;
+  --system-cyan: #7CC4E2;
+  --system-gray: #8D99C2;
+  --system-gray2: #6F7BA6;
+  --system-gray3: #47538A;
+  --system-gray4: #37427A;
+  --system-gray5: #2C3765;
+  --system-gray6: #212B54;
+
+  --shadow-lg: 0 12px 32px rgb(var(--shade) / 60%);
 }
 
 * {
@@ -138,10 +267,10 @@ h4,
 h5,
 h6 {
   margin: 0 0 0.5em 0;
-  font-family: var(--font-sans);
-  font-weight: 650;
+  font-family: var(--font-num);
+  font-weight: 700;
   color: var(--text-primary);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
   line-height: 1.4;
 }
 
@@ -164,7 +293,6 @@ a {
 .card {
   background: var(--bg-card);
   padding: 24px;
-  box-shadow: var(--shadow-sm);
   border-radius: var(--radius-lg);
   margin-bottom: 16px;
   border: 1px solid var(--border-subtle);
@@ -191,7 +319,7 @@ button {
   justify-content: center;
   min-height: 44px;
   background-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   border: none;
   padding: 10px 22px;
   border-radius: var(--radius-md);
@@ -202,7 +330,7 @@ button {
 }
 
 .btn-primary:hover {
-  background-color: #4B6A55;
+  background-color: var(--accent-hover);
 }
 
 .btn-ghost {
@@ -225,7 +353,7 @@ button {
 }
 
 @media (max-width: 767px) {
-  :root { --header-height: 56px; }
+  :root { --header-height: 54px; --tabbar: 58px; }
 }
 
 @media (min-width: 768px) {

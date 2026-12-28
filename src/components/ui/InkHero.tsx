@@ -1,5 +1,6 @@
 import React from 'react'
 import { homeArtwork } from '../../utils/homeArtwork'
+import type { SkyPhase } from '../../features/sky/sky'
 import { InkScene } from './InkScene'
 
 const cx = (...names: Array<string | false | undefined>): string => names.filter(Boolean).join(' ')
@@ -27,6 +28,7 @@ const cx = (...names: Array<string | false | undefined>): string => names.filter
  * @param artwork 首页与各栏目的装饰插画，省略时使用山水背景
  * @param sun        显示朱日
  * @param birds      显示飞鸟
+ * @param sky        整块换成天色底；给出时段就按那个时段上色（首页拖太阳时用）
  * @param children   额外子节点
  */
 export function InkHero({
@@ -44,6 +46,7 @@ export function InkHero({
   hand,
   sun = true,
   birds,
+  sky,
   children,
 }: {
   variant?: 'full' | 'sub'
@@ -60,13 +63,14 @@ export function InkHero({
   hand?: React.ReactNode
   sun?: boolean
   birds?: boolean
+  sky?: SkyPhase | true
   children?: React.ReactNode
 }): JSX.Element {
   const isSub = variant === 'sub'
   const panorama = artwork === 'invest' || artwork === 'ai' || artwork === 'life' || artwork === 'blog' || artwork === 'about'
   const defaultBirds = birds ?? !isSub
   return (
-    <header className={cx('ss-hero', isSub && 'ss-hero--sub', panorama && 'ss-hero--panorama', className)}>
+    <header className={cx('ss-hero', isSub && 'ss-hero--sub', panorama && 'ss-hero--panorama', sky && 'ss-hero--sky sky-block', className)} data-sky={sky === true ? undefined : sky}>
       {artwork === 'night' || artwork === 'desk' ? (
         <picture className={`ss-hero__art ss-hero__art--${artwork}`} aria-hidden="true">
           <source media="(max-width: 767px)" srcSet={homeArtwork[artwork].mobile} />

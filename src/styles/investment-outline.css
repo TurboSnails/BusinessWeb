@@ -78,7 +78,7 @@
 .invest-toc[open] nav {
   position: absolute; inset: 100% 0 auto; background: var(--bg-card);
   border: 1px solid var(--border-subtle); border-radius: 0 0 var(--radius-md) var(--radius-md);
-  box-shadow: 0 14px 25px rgb(60 48 32 / .09);
+  box-shadow: 0 14px 25px rgb(var(--shade) / 9%);
 }
 .invest-toc__list { list-style: none; margin: 0; padding: 6px; max-height: 50dvh; overflow-y: auto; overscroll-behavior: contain; }
 .invest-toc__item a { display: flex; align-items: center; min-height: 44px; padding: 6px 10px; border-radius: var(--radius-md); color: var(--text-secondary); text-decoration: none; font-size: .9rem; line-height: 1.5; }

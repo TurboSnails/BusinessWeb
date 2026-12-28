@@ -4,7 +4,7 @@
 .mr-page {
   --mr-tier-defense: var(--tone-bad);
   --mr-tier-lean-defense: var(--tone-warn-mark);
-  --mr-tier-neutral: #7c7f68;
+  --mr-tier-neutral: var(--text-secondary);
   --mr-tier-lean-offense: var(--tone-good-mark);
   --mr-tier-offense: var(--tone-cyan);
   --mp-tier-defense: var(--mr-tier-defense);
@@ -891,7 +891,7 @@
 .mr-spark__zoom {
   margin-left: 8px;
   padding: 0 6px;
-  border: 1px solid var(--border-color, rgba(0, 0, 0, 0.15));
+  border: 1px solid var(--border-color, rgb(var(--wash) / 15%));
   border-radius: 4px;
   background: transparent;
   color: var(--text-secondary);
@@ -913,7 +913,7 @@
   min-width: 32px;
   height: 30px;
   padding: 0 8px;
-  border: 1px solid var(--border-color, rgba(0, 0, 0, 0.15));
+  border: 1px solid var(--border-color, rgb(var(--wash) / 15%));
   border-radius: 6px;
   background: var(--bg-card, var(--bg-primary));
   color: var(--text-primary);
@@ -941,7 +941,7 @@
 }
 .mr-zoom__svg:active { cursor: grabbing; }
 .mr-zoom__svg:focus-visible { outline: 2px solid var(--accent, var(--text-primary)); outline-offset: 3px; }
-.mr-zoom__grid line { stroke: var(--border-color, rgba(0, 0, 0, 0.08)); stroke-width: 1; }
+.mr-zoom__grid line { stroke: var(--border-color, rgb(var(--wash) / 8%)); stroke-width: 1; }
 .mr-zoom__grid text, .mr-zoom__xtick text {
   fill: var(--text-tertiary, var(--text-secondary));
   font-size: 11px;
@@ -952,13 +952,13 @@
 .mr-zoom__line { fill: none; stroke: var(--accent, var(--text-primary)); stroke-width: 1.6; stroke-linejoin: round; }
 .mr-zoom__pointer line { stroke: var(--text-secondary); stroke-width: 1; stroke-dasharray: 3 3; }
 .mr-zoom__pointer circle { fill: var(--bg-card, var(--bg-primary)); stroke: var(--accent, var(--text-primary)); stroke-width: 2; }
-.mr-zoom__tip { fill: var(--bg-card, var(--bg-primary)); stroke: var(--border-color, rgba(0, 0, 0, 0.15)); }
+.mr-zoom__tip { fill: var(--bg-card, var(--bg-primary)); stroke: var(--border-color, rgb(var(--wash) / 15%)); }
 .mr-zoom__tip-date { fill: var(--text-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
 .mr-zoom__tip-value { fill: var(--text-primary); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .mr-zoom__hint { margin: 8px 0 0; font-size: 0.75rem; color: var(--text-tertiary, var(--text-secondary)); }
 
 /* 放大图叠加序列（金银比上的金、银价格）：主线加粗用主题色，叠加线细一些 */
-.mr-zoom { --mr-gold: var(--tone-warn-mark); --mr-silver: #7f8c99; --mr-spx: #2563eb; --mr-nasdaq: #c2410c; --mr-ov-a: #8b5cf6; --mr-ov-b: #0ea5e9; }
+.mr-zoom { --mr-gold: var(--tone-warn-mark); --mr-silver: var(--text-secondary); --mr-spx: #2563eb; --mr-nasdaq: #c2410c; --mr-ov-a: #8b5cf6; --mr-ov-b: #0ea5e9; }
 .mr-zoom__ov--gold { --ov: var(--mr-gold); }
 .mr-zoom__ov--silver { --ov: var(--mr-silver); }
 .mr-zoom__ov--spx { --ov: var(--mr-spx); }
@@ -983,7 +983,7 @@
   color: var(--text-primary);
   font: inherit;
 }
-button.mr-zoom__key { cursor: pointer; border-color: var(--border-color, rgba(0, 0, 0, 0.12)); }
+button.mr-zoom__key { cursor: pointer; border-color: var(--border-color, rgb(var(--wash) / 12%)); }
 button.mr-zoom__key[aria-pressed="false"] { color: var(--text-tertiary, var(--text-secondary)); text-decoration: line-through; }
 .mr-zoom__key i { display: inline-block; width: 14px; height: 0; border-top: 2px solid var(--ov, var(--accent, var(--text-primary))); }
 .mr-zoom__key--main i { border-top-width: 3px; }
@@ -1119,15 +1119,15 @@ button.mr-zoom__key[aria-pressed="false"] i { opacity: 0.35; }
 
 /* 冷热、维度得分和六维信号都保留文字，颜色只作辅助。 */
 .mr-page {
-  --mr-ink: #555e6b;
-  --mr-wash: #eef0f3;
+  --mr-ink: var(--text-secondary);
+  --mr-wash: var(--bg-secondary);
 }
 .mr-page :is([data-tone="risk"], [data-tone="hot"]) { --mr-ink: var(--tone-bad); --mr-wash: var(--tone-bad-soft); }
 .mr-page [data-tone="warm"] { --mr-ink: var(--tone-warn); --mr-wash: var(--tone-warn-soft); }
 .mr-page :is([data-tone="neutral"], [data-tone="mid"]) { --mr-ink: var(--tone-info); --mr-wash: var(--tone-info-soft); }
 .mr-page :is([data-tone="positive"], [data-tone="cold"]) { --mr-ink: var(--tone-good); --mr-wash: var(--tone-good-soft); }
 .mr-page :is([data-tone="bottom"], [data-tone="cool"]) { --mr-ink: var(--tone-cyan); --mr-wash: var(--tone-cyan-soft); }
-.mr-page :is([data-tone="missing"], [data-tone="na"]) { --mr-ink: #555e6b; --mr-wash: #eef0f3; }
+.mr-page :is([data-tone="missing"], [data-tone="na"]) { --mr-ink: var(--text-secondary); --mr-wash: var(--bg-secondary); }
 .mr-page :is(button, a, summary, select, input):focus-visible { outline: 2px solid var(--tone-info); outline-offset: 2px; }
 .mr-overview__head, .mr-find { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .mr-overview__head { justify-content: space-between; }
@@ -1155,7 +1155,7 @@ button.mr-zoom__key[aria-pressed="false"] i { opacity: 0.35; }
 }
 .mr-overview__bar-num, .mr-ah__counts b { font-size: 1.2rem; font-weight: 700; }
 .mr-page :is(.mr-overview__bar-seg, .mr-ah__counts button):disabled { opacity: .62; cursor: default; }
-.mr-page :is(.mr-overview__bar-seg, .mr-ah__counts button)[aria-pressed="true"] { background: var(--mr-ink); color: white; }
+.mr-page :is(.mr-overview__bar-seg, .mr-ah__counts button)[aria-pressed="true"] { background: var(--mr-ink); color: var(--on-accent); }
 .mr-page :is(.mr-overview__bar-seg, .mr-ah__counts button, .mr-overview__cell):enabled:hover {
   box-shadow: inset 0 0 0 2px var(--mr-ink);
 }

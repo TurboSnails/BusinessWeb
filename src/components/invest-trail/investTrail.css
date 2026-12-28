@@ -1,4 +1,4 @@
-/* 投资全层级外框：紧凑暖白底，墨绿细线只强调当前位置；不使用插画横幅和色块。 */
+/* 投资区面包屑：一行小字，不用插画横幅和色块。 */
 .itrail-host { padding-bottom: 2px; }
 
 .itrail {
@@ -10,7 +10,7 @@
   border: 1px solid var(--border-subtle);
   border-left: 2px solid var(--accent-ink);
   border-radius: 8px;
-  background: #fffdf8;
+  background: var(--bg-card);
   font-size: .86rem;
   color: var(--text-secondary);
 }
@@ -36,7 +36,7 @@
 .itrail__item + .itrail__item::before {
   content: '/';
   margin: 0 7px;
-  color: var(--system-gray3, #d7d1c9);
+  color: var(--system-gray3, var(--text-tertiary));
 }
 
 .itrail__link {
@@ -88,40 +88,10 @@
   border-radius: 4px;
 }
 
-/* 同组切换条：贴着底线的文字页签，当前项用墨绿下划线，不再是带阴影的白色圆角卡 */
-.itrail-host .section-tabs {
-  margin-top: 6px;
-  gap: 24px;
-  padding: 0;
-  border: 0;
-  border-bottom: 1px solid var(--border-subtle);
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-.itrail-host .section-tabs__link {
-  min-height: 40px;
-  padding: 0;
-  border-radius: 0;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
-  color: var(--text-note);
-  font-size: .875rem;
-  font-weight: 500;
-  line-height: 22px;
-}
-.itrail-host .section-tabs__link:hover { background: transparent; color: var(--accent-ink); border-bottom-color: var(--border-subtle); }
-.itrail-host .section-tabs__link.is-active {
-  background: transparent;
-  color: var(--accent-ink);
-  border-bottom-color: var(--accent-ink);
-  font-weight: 600;
-}
 .itrail-host .section-archived { margin: 8px 0 0; }
 
 @media (pointer: coarse) {
   .itrail__link, .itrail__current, .itrail__more { min-height: 44px; }
-  .itrail-host .section-tabs__link { min-height: 44px; }
 }
 
 /* 手机：只突出直接上级和当前项，前面的层级收起，点「完整路径」展开 */
@@ -130,6 +100,4 @@
   .itrail__more { display: inline-flex; align-items: center; }
   .itrail:not([data-expanded]) .itrail__item:not([data-near]) { display: none; }
   .itrail:not([data-expanded]) .itrail__item[data-near]:nth-last-child(2)::before { content: none; }
-  .itrail-host .section-tabs { gap: 2px; }
-  .itrail-host .section-tabs__link { padding: 0 10px; font-size: .86rem; }
 }

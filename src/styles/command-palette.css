@@ -3,7 +3,7 @@
   position: fixed;
   inset: 0;
   z-index: 2000;
-  background: rgba(54, 42, 31, 0.36);
+  background: rgb(var(--shade) / 36%);
   padding: 12vh 16px 16px;
   animation: fadeIn 0.15s ease-out;
 }
@@ -17,7 +17,7 @@
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  box-shadow: 0 22px 75px rgba(64, 42, 25, 0.22);
+  box-shadow: 0 22px 75px rgb(var(--shade) / 22%);
   overflow: hidden;
 }
 

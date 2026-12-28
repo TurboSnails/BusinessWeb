@@ -222,7 +222,7 @@
 .sector-rank.is-top {
   border-radius: var(--radius-sm);
   background: var(--up);
-  color: #fff;
+  color: var(--on-accent);
   font-weight: 700;
 }
 

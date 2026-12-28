@@ -144,7 +144,7 @@
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: 16px;
-  box-shadow: 0 1px 0 rgba(58, 58, 52, 0.03), 0 12px 28px -20px rgba(58, 58, 52, 0.28);
+  box-shadow: 0 1px 0 rgb(var(--shade) / 3%), 0 12px 28px -20px rgb(var(--shade) / 28%);
   max-width: none;
 }
 
@@ -183,7 +183,7 @@
 .ai-ask .tool-btn:not(.tool-btn--primary) {
   border: 1px solid var(--border-subtle);
   color: var(--text-primary);
-  background: rgba(255, 253, 248, 0.88);
+  background: color-mix(in srgb, var(--bg-card) 88%, transparent);
 }
 
 .ai-ask .ask-lab__form textarea {

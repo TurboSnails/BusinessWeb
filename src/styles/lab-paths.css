@@ -51,7 +51,7 @@
   scroll-margin-top: calc(var(--header-offset) + 18px);
 }
 .lab-path h2 svg,
-.lab-block h2 svg { flex: none; width: 20px; height: 20px; color: var(--accent-warm); }
+.lab-block h2 svg { flex: none; width: 20px; height: 20px; color: var(--accent); }
 .lab-path p { margin: 0 0 14px; font-size: 0.95rem; line-height: 1.75; color: var(--text-secondary); overflow-wrap: anywhere; }
 .lab-path .life-actions { gap: 8px; margin-bottom: 0; }
 
