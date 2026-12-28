@@ -1,0 +1,945 @@
+[
+  {
+    "id": "1207538186",
+    "kind": "A",
+    "code": "002617",
+    "path": "finalpage/2020-04-21/1207538186.PDF",
+    "title": "关于与王吉辰签署个人连带责任和解协议的公告",
+    "date": "2020-04-21",
+    "sha256": "01a20a587fc43126e6758e4ec7d65ae1ff24fa3a2e33d3c60115c4056378ac47",
+    "codeFound": true,
+    "length": 2284,
+    "mentions": [
+      "被告",
+      "和解",
+      "诉讼",
+      "仲裁",
+      "补偿",
+      "执行"
+    ],
+    "term": true
+  },
+  {
+    "id": "1213118926",
+    "kind": "A",
+    "code": "000056",
+    "path": "finalpage/2022-04-26/1213118926.PDF",
+    "title": "关于签署《和解协议》及《抵债框架协议》的公告",
+    "date": "2022-04-26",
+    "sha256": "d33773ee9d50731ff2f9b96039e430405cbd46c21cd1bf022c91f02b903c1156",
+    "codeFound": true,
+    "length": 4250,
+    "mentions": [
+      "和解",
+      "调解",
+      "诉讼",
+      "债务",
+      "执行"
+    ],
+    "term": true
+  },
+  {
+    "id": "1215343638",
+    "kind": "A",
+    "code": "600751",
+    "path": "finalpage/2022-12-14/1215343638.PDF",
+    "title": "海航科技股份有限公司关于为关联方提供担保的诉讼进展暨签署《和解协议》（和2022-002）的公告",
+    "date": "2022-12-14",
+    "sha256": "146d4f6a6f8b16ef6983554e84e58e52939f1277569d9b7ba4024612ac5276e9",
+    "codeFound": true,
+    "length": 8078,
+    "mentions": [
+      "和解",
+      "调解",
+      "诉讼",
+      "仲裁",
+      "债务",
+      "补偿",
+      "赔偿",
+      "执行"
+    ],
+    "term": true
+  },
+  {
+    "id": "1203847124",
+    "kind": "A",
+    "code": "600310",
+    "path": "finalpage/2017-08-23/1203847124.PDF",
+    "title": "关于全资子公司永盛公司收到民事调解书的公告",
+    "date": "2017-08-23",
+    "sha256": "70f561b1d9eb3758904936c061330d7b153f66888fa7f506acfba84c55fda2ea",
+    "codeFound": true,
+    "length": 1758,
+    "mentions": [
+      "原告",
+      "被告",
+      "调解",
+      "诉讼",
+      "债务",
+      "执行"
+    ],
+    "term": true
+  },
+  {
+    "id": "1211336671",
+    "kind": "A",
+    "code": "688029",
+    "path": "finalpage/2021-10-21/1211336671.PDF",
+    "title": "南微医学科技股份有限公司关于达成诉讼和解及专利许可的公告",
+    "date": "2021-10-21",
+    "sha256": "5d28b25bc36084f30b602b7875648df2820ef67f0da6fa9d1b9f13511efc38d0",
+    "codeFound": true,
+    "length": 3726,
+    "mentions": [
+      "原告",
+      "被告",
+      "和解",
+      "判决",
+      "诉讼",
+      "赔偿",
+      "执行"
+    ],
+    "term": true
+  },
+  {
+    "id": "1209033740",
+    "kind": "A",
+    "code": "002543",
+    "path": "finalpage/2021-01-04/1209033740.PDF",
+    "title": "关于收到《民事调解书》暨诉讼进展的公告",
+    "date": "2021-01-04",
+    "sha256": "9a13bf24bf19520937da269b5c8f28ce2c247037bf89200fa74fbb702bd66f3e",
+    "codeFound": true,
+    "length": 2156,
+    "mentions": [
+      "原告",
+      "被告",
+      "和解",
+      "调解",
+      "诉讼",
+      "仲裁"
+    ],
+    "term": true
+  },
+  {
+    "id": "1214703088",
+    "kind": "A",
+    "code": "002668",
+    "path": "finalpage/2022-09-29/1214703088.PDF",
+    "title": "关于公司与山西银行长治分行合同纠纷暨签署和解协议书的公告",
+    "date": "2022-09-29",
+    "sha256": "f067f6e264d7bbccbdbae043c8351427c20e8ce5cbcffaeb377009a4ce158551",
+    "codeFound": true,
+    "length": 1697,
+    "mentions": [
+      "被告",
+      "和解",
+      "调解",
+      "诉讼",
+      "仲裁",
+      "补偿"
+    ],
+    "term": true
+  },
+  {
+    "id": "1205635435",
+    "kind": "A",
+    "code": "000099",
+    "path": "finalpage/2018-11-29/1205635435.PDF",
+    "title": "关于与空中客车直升机公司签署《和解协议》的公告",
+    "date": "2018-11-29",
+    "sha256": "7bb0f527724dde843086999dd36b922ea1059bfa0c0cf711ed9a3c48e22be8e6",
+    "codeFound": true,
+    "length": 1405,
+    "mentions": [
+      "和解",
+      "仲裁",
+      "执行"
+    ],
+    "term": true
+  },
+  {
+    "id": "1209258273",
+    "kind": "A",
+    "code": "600343",
+    "path": "finalpage/2021-02-09/1209258273.PDF",
+    "title": "航天动力关于签署《和解协议书》的进展公告",
+    "date": "2021-02-09",
+    "sha256": "492a404531f8214a7b535d8bbd94619174dcbecd7eb32112440157af0633e45a",
+    "codeFound": true,
+    "length": 872,
+    "mentions": [
+      "和解",
+      "调解"
+    ],
+    "term": true
+  },
+  {
+    "id": "1206727297",
+    "kind": "A",
+    "code": "600268",
+    "path": "finalpage/2019-08-30/1206727297.PDF",
+    "title": "关于全资子公司应收账款达成债务和解暨计提减值准备的公告",
+    "date": "2019-08-30",
+    "sha256": "0f464ba78356e9c1e14bb7edc191e195fa3c7e290c32907478f48c657c641209",
+    "codeFound": true,
+    "length": 4204,
+    "mentions": [
+      "和解",
+      "调解",
+      "诉讼",
+      "债务",
+      "执行"
+    ],
+    "term": true
+  },
+  {
+    "id": "1205363740",
+    "kind": "A",
+    "code": "601177",
+    "path": "finalpage/2018-08-31/1205363740.PDF",
+    "title": "关于诉讼进展暨收到《民事调解书》的公告",
+    "date": "2018-08-31",
+    "sha256": "77067ef883c27cffa173f96383c661040dcd3fdda70f6f923bab63f080e8e26a",
+    "codeFound": true,
+    "length": 1328,
+    "mentions": [
+      "原告",
+      "被告",
+      "调解",
+      "诉讼",
+      "执行"
+    ],
+    "term": true
+  },
+  {
+    "id": "1207098650",
+    "kind": "A",
+    "code": "300439",
+    "path": "finalpage/2019-11-19/1207098650.PDF",
+    "title": "关于公司诉讼进展暨达成和解的公告",
+    "date": "2019-11-19",
+    "sha256": "cfd82fecfc6db13d4807a6c93edff0a3a89e801795ee361a5e9892193f08549a",
+    "codeFound": true,
+    "length": 3549,
+    "mentions": [
+      "原告",
+      "被告",
+      "和解",
+      "调解",
+      "诉讼",
+      "仲裁",
+      "债务",
+      "赔偿",
+      "执行"
+    ],
+    "term": true
+  },
+  {
+    "id": "1206443496",
+    "kind": "B",
+    "code": "603160",
+    "path": "finalpage/2019-07-13/1206443496.PDF",
+    "title": "关于诉讼进展暨收到撤诉裁定的公告",
+    "date": "2019-07-13",
+    "sha256": "d52a53beede7cf5f11e51500462d54a4d0d3f2c1783856d000125ab37c3a97bd",
+    "codeFound": true,
+    "length": 1583,
+    "mentions": [
+      "原告",
+      "被告",
+      "判决",
+      "撤诉",
+      "诉讼"
+    ],
+    "term": true
+  },
+  {
+    "id": "1207200341",
+    "kind": "B",
+    "code": "600609",
+    "path": "finalpage/2019-12-28/1207200341.PDF",
+    "title": "关于诉讼进展暨收到撤诉裁定的公告",
+    "date": "2019-12-28",
+    "sha256": "3336d697d25e19ea9a73d1897914d53ec41cc9615e88fb3808db9310df59c140",
+    "codeFound": true,
+    "length": 1729,
+    "mentions": [
+      "原告",
+      "被告",
+      "判决",
+      "撤诉",
+      "诉讼",
+      "债务",
+      "赔偿"
+    ],
+    "term": true
+  },
+  {
+    "id": "1209300187",
+    "kind": "B",
+    "code": "603160",
+    "path": "finalpage/2021-02-25/1209300187.PDF",
+    "title": "关于诉讼进展暨收到撤诉裁定的公告",
+    "date": "2021-02-25",
+    "sha256": "5d828c71ee1c19df37200b2e30df6f0bfcd0df13fa443da15c9f34d1a1aa7f09",
+    "codeFound": true,
+    "length": 1088,
+    "mentions": [
+      "原告",
+      "被告",
+      "判决",
+      "撤诉",
+      "撤回起诉",
+      "诉讼",
+      "赔偿"
+    ],
+    "term": true
+  },
+  {
+    "id": "1215099634",
+    "kind": "B",
+    "code": "688772",
+    "path": "finalpage/2022-11-14/1215099634.PDF",
+    "title": "关于诉讼进展暨收到撤诉裁定的公告",
+    "date": "2022-11-14",
+    "sha256": "b2c3491f24163032cea3a31e4513ddb45ee1e13b0b1550de6db4b5d59137de1a",
+    "codeFound": true,
+    "length": 955,
+    "mentions": [
+      "原告",
+      "被告",
+      "撤诉",
+      "诉讼"
+    ],
+    "term": true
+  },
+  {
+    "id": "1205987361",
+    "kind": "B",
+    "code": "600425",
+    "path": "finalpage/2019-04-03/1205987361.PDF",
+    "title": "关于涉及诉讼撤诉的公告",
+    "date": "2019-04-03",
+    "sha256": "e3f8c0a884bc6a001ab60fa06fa9d69180b5690d8d3d73ddb14f78d88d5b2a4b",
+    "codeFound": true,
+    "length": 1107,
+    "mentions": [
+      "原告",
+      "撤诉",
+      "诉讼"
+    ],
+    "term": true
+  },
+  {
+    "id": "1213689011",
+    "kind": "B",
+    "code": "600132",
+    "path": "finalpage/2022-06-14/1213689011.PDF",
+    "title": "重庆啤酒股份有限公司关于诉讼进展暨收到撤诉裁定的公告",
+    "date": "2022-06-14",
+    "sha256": "cb9d67d9882c360280317de28fc5329c0dad22ca288a9aac98e556e6b804e2af",
+    "codeFound": true,
+    "length": 1148,
+    "mentions": [
+      "原告",
+      "被告",
+      "撤诉",
+      "撤回起诉",
+      "诉讼"
+    ],
+    "term": true
+  },
+  {
+    "id": "1200549417",
+    "kind": "B",
+    "code": "601901",
+    "path": "finalpage/2015-01-16/1200549417.PDF",
+    "title": "关于诉讼撤诉的公告",
+    "date": "2015-01-16",
+    "sha256": "f0e824ce84af71ed386849dd26f069d973795edffbc1b8602dc11ff026fc6a4f",
+    "codeFound": true,
+    "length": 752,
+    "mentions": [
+      "撤诉",
+      "撤回起诉",
+      "诉讼"
+    ],
+    "term": true
+  },
+  {
+    "id": "1203215298",
+    "kind": "B",
+    "code": "000967",
+    "path": "finalpage/2017-03-29/1203215298.PDF",
+    "title": "关于子公司应诉案件被撤诉的公告",
+    "date": "2017-03-29",
+    "sha256": "90fec6156ccef48c25def8f77ec3245aa38e4a76465e369060d6500d8b538c39",
+    "codeFound": true,
+    "length": 620,
+    "mentions": [
+      "原告",
+      "被告",
+      "撤诉",
+      "诉讼"
+    ],
+    "term": true
+  },
+  {
+    "id": "1215871447",
+    "kind": "B",
+    "code": "688220",
+    "path": "finalpage/2023-02-16/1215871447.PDF",
+    "title": "翱捷科技关于诉讼事项进展暨收到撤诉裁定的公告",
+    "date": "2023-02-16",
+    "sha256": "ec2b652b11b72c52f848a7963fad14c2b28e28e644fd390cc019556ff52cd1b2",
+    "codeFound": true,
+    "length": 1469,
+    "mentions": [
+      "原告",
+      "被告",
+      "撤诉",
+      "撤回起诉",
+      "诉讼",
+      "仲裁",
+      "赔偿"
+    ],
+    "term": true
+  },
+  {
+    "id": "1203058448",
+    "kind": "B",
+    "code": "300078",
+    "path": "finalpage/2017-01-26/1203058448.PDF",
+    "title": "关于子公司涉诉案件撤诉的公告",
+    "date": "2017-01-26",
+    "sha256": "618e25a4563796fbee556c1969c86231b322fc442b41a31e1e9ccc491e0c041e",
+    "codeFound": true,
+    "length": 661,
+    "mentions": [
+      "原告",
+      "被告",
+      "撤诉",
+      "诉讼",
+      "仲裁"
+    ],
+    "term": true
+  },
+  {
+    "id": "1205615849",
+    "kind": "B",
+    "code": "300558",
+    "path": "finalpage/2018-11-19/1205615849.PDF",
+    "title": "关于公司涉诉案件原告撤诉的公告",
+    "date": "2018-11-19",
+    "sha256": "2a151d540e1d33670e25130116c4241b3b63b7da84857772e8df45aa3dc0059d",
+    "codeFound": true,
+    "length": 758,
+    "mentions": [
+      "原告",
+      "撤诉",
+      "撤回起诉",
+      "诉讼",
+      "仲裁"
+    ],
+    "term": true
+  },
+  {
+    "id": "1201020198",
+    "kind": "B",
+    "code": "600895",
+    "path": "finalpage/2015-05-16/1201020198.PDF",
+    "title": "关于公司全资子公司-上海张江集成电路产业区开发有限公司涉及诉讼撤诉的公告",
+    "date": "2015-05-16",
+    "sha256": "49611c43f2b9084e85cde81c812b52bf67fd6c6e40546020f847753490b3b910",
+    "codeFound": true,
+    "length": 1075,
+    "mentions": [
+      "原告",
+      "被告",
+      "撤诉",
+      "诉讼",
+      "仲裁"
+    ],
+    "term": true
+  },
+  {
+    "id": "1205615836",
+    "kind": "C",
+    "code": "002683",
+    "path": "finalpage/2018-11-20/1205615836.PDF",
+    "title": "关于起诉伊犁庆华公司案收到法院判决书的公告",
+    "date": "2018-11-20",
+    "sha256": "54b5729f2e96768517a64ab8a254e785d7a794468011185bb3d9c3ec1fb58aba",
+    "codeFound": true,
+    "length": 1506,
+    "mentions": [
+      "原告",
+      "被告",
+      "判决",
+      "诉讼",
+      "仲裁",
+      "债务",
+      "执行"
+    ],
+    "term": true
+  },
+  {
+    "id": "1216165494",
+    "kind": "C",
+    "code": "002552",
+    "path": "finalpage/2023-03-21/1216165494.PDF",
+    "title": "关于收到《民事判决书》的公告",
+    "date": "2023-03-21",
+    "sha256": "b7dff2281f2d849ac92f281c84fdca29859aa98be820dd7f40444079ebe80b99",
+    "codeFound": true,
+    "length": 1874,
+    "mentions": [
+      "原告",
+      "被告",
+      "判决",
+      "诉讼",
+      "仲裁",
+      "债务",
+      "赔偿",
+      "执行"
+    ],
+    "term": true
+  },
+  {
+    "id": "1201890943",
+    "kind": "C",
+    "code": "600491",
+    "path": "finalpage/2016-01-06/1201890943.PDF",
+    "title": "关于全资子公司重大诉讼事项一审判决结果的公告",
+    "date": "2016-01-06",
+    "sha256": "a80094d189a73d1b0a082843872ba7dfe3a657ad80b8a2e17a327077a45f28c8",
+    "codeFound": true,
+    "length": 1120,
+    "mentions": [
+      "原告",
+      "被告",
+      "判决",
+      "诉讼",
+      "执行"
+    ],
+    "term": true
+  },
+  {
+    "id": "1203677782",
+    "kind": "C",
+    "code": "600521",
+    "path": "finalpage/2017-07-04/1203677782.PDF",
+    "title": "关于制剂产品甲磺酸帕罗西汀胶囊获得美国新泽西州联邦地方法院判决的公告",
+    "date": "2017-07-04",
+    "sha256": "1d2c22b9a6a1c06fcdf7a177f997dcbd015178e006438bab2bf979bb42e00ca3",
+    "codeFound": true,
+    "length": 716,
+    "mentions": [
+      "原告",
+      "判决",
+      "诉讼"
+    ],
+    "term": true
+  },
+  {
+    "id": "1206411396",
+    "kind": "C",
+    "code": "600310",
+    "path": "finalpage/2019-07-02/1206411396.PDF",
+    "title": "关于全资子公司广西永盛重大诉讼一审判决结果的公告",
+    "date": "2019-07-02",
+    "sha256": "acedfcc56fc6a94381fef1edd12bb25544251d1baf6ba8da6236f72a4c916bcc",
+    "codeFound": true,
+    "length": 2116,
+    "mentions": [
+      "原告",
+      "被告",
+      "判决",
+      "诉讼",
+      "仲裁",
+      "债务"
+    ],
+    "term": true
+  },
+  {
+    "id": "1212325181",
+    "kind": "C",
+    "code": "002635",
+    "path": "finalpage/2022-02-09/1212325181.PDF",
+    "title": "关于诉讼事项的进展暨收到民事判决书的公告",
+    "date": "2022-02-09",
+    "sha256": "69f985587184a379498e1153caf2b6177723c689c13fa97eaaeea875eb3e0381",
+    "codeFound": true,
+    "length": 1122,
+    "mentions": [
+      "原告",
+      "被告",
+      "调解",
+      "判决",
+      "诉讼",
+      "仲裁",
+      "债务",
+      "补偿"
+    ],
+    "term": true
+  },
+  {
+    "id": "1211989920",
+    "kind": "C",
+    "code": "002369",
+    "path": "finalpage/2021-12-23/1211989920.PDF",
+    "title": "关于公司涉及诉讼事项收到民事判决书的公告",
+    "date": "2021-12-23",
+    "sha256": "38a30db030307c7542e04e75d0a218a9a747a207c6848980899a68e645407529",
+    "codeFound": true,
+    "length": 1599,
+    "mentions": [
+      "原告",
+      "被告",
+      "申请人",
+      "被申请人",
+      "判决",
+      "诉讼",
+      "仲裁"
+    ],
+    "term": true
+  },
+  {
+    "id": "1201931860",
+    "kind": "C",
+    "code": "600678",
+    "path": "finalpage/2016-01-22/1201931860.PDF",
+    "title": "收到《民事判决书》的公告",
+    "date": "2016-01-22",
+    "sha256": "69cffb7237c42cccb1d4ef786aae016507d2f4bf07198a627c7a4d43f657caa3",
+    "codeFound": true,
+    "length": 1115,
+    "mentions": [
+      "原告",
+      "被告",
+      "判决",
+      "诉讼",
+      "仲裁",
+      "债务"
+    ],
+    "term": true
+  },
+  {
+    "id": "1206384036",
+    "kind": "C",
+    "code": "600251",
+    "path": "finalpage/2019-06-25/1206384036.PDF",
+    "title": "关于收到参股公司解散民事判决书的公告",
+    "date": "2019-06-25",
+    "sha256": "a9faba78f7be215ad7f957229ff5d1e3cd2722921b0e7670c0725fbc13d83490",
+    "codeFound": true,
+    "length": 1877,
+    "mentions": [
+      "原告",
+      "被告",
+      "判决",
+      "诉讼",
+      "债务"
+    ],
+    "term": true
+  },
+  {
+    "id": "1204518085",
+    "kind": "C",
+    "code": "002565",
+    "path": "finalpage/2018-03-27/1204518085.PDF",
+    "title": "关于收到《民事判决书》的公告",
+    "date": "2018-03-27",
+    "sha256": "e5c5fd26c4ebf92865153d9496feaa542eb9f9b5b5fbf737fb7528ccb87cbf92",
+    "codeFound": true,
+    "length": 3646,
+    "mentions": [
+      "上诉人",
+      "判决",
+      "诉讼",
+      "仲裁",
+      "补偿",
+      "赔偿",
+      "执行"
+    ],
+    "term": true
+  },
+  {
+    "id": "1205695229",
+    "kind": "C",
+    "code": "600186",
+    "path": "finalpage/2018-12-28/1205695229.PDF",
+    "title": "关于民事诉讼重审判决结果的公告",
+    "date": "2018-12-28",
+    "sha256": "3a2b9711f61cf970758cda7ca4d93fffb40a6d5de5d7ce42f55e5a585ba413b7",
+    "codeFound": true,
+    "length": 2460,
+    "mentions": [
+      "原告",
+      "被告",
+      "判决",
+      "诉讼",
+      "债务",
+      "赔偿",
+      "执行"
+    ],
+    "term": true
+  },
+  {
+    "id": "1213477574",
+    "kind": "C",
+    "code": "600004",
+    "path": "finalpage/2022-05-25/1213477574.PDF",
+    "title": "广州白云国际机场股份有限公司关于子公司收到民事判决书的公告",
+    "date": "2022-05-25",
+    "sha256": "d424ee492d332fb8b32ea986f8b892390af99961c0b236c0b8abddac090ac089",
+    "codeFound": true,
+    "length": 1292,
+    "mentions": [
+      "原告",
+      "上诉人",
+      "判决",
+      "诉讼",
+      "仲裁"
+    ],
+    "term": true
+  },
+  {
+    "id": "1201950135",
+    "kind": "D",
+    "code": "300124",
+    "path": "finalpage/2016-01-27/1201950135.PDF",
+    "title": "关于重大诉讼二审暨终审判决的公告",
+    "date": "2016-01-27",
+    "sha256": "b8c2de4b6887af508cf3c318bc3780fb124c02e001706a84117d0edfdbcef9fb",
+    "codeFound": true,
+    "length": 1747,
+    "mentions": [
+      "原告",
+      "被告",
+      "上诉人",
+      "判决",
+      "诉讼",
+      "仲裁"
+    ],
+    "term": true
+  },
+  {
+    "id": "1205141758",
+    "kind": "D",
+    "code": "000504",
+    "path": "finalpage/2018-07-12/1205141758.PDF",
+    "title": "关于诉讼进展暨二审终审判决的公告",
+    "date": "2018-07-12",
+    "sha256": "eaf818eb9c91ef841fef28fc92422366c351b35d302a9474a22465154ff26700",
+    "codeFound": true,
+    "length": 1038,
+    "mentions": [
+      "原告",
+      "被告",
+      "上诉人",
+      "判决",
+      "诉讼",
+      "仲裁"
+    ],
+    "term": true
+  },
+  {
+    "id": "1205694598",
+    "kind": "D",
+    "code": "600617",
+    "path": "finalpage/2018-12-28/1205694598.PDF",
+    "title": "关于太原大华荣金属材料有限公司诉讼案件终审判决的公告",
+    "date": "2018-12-28",
+    "sha256": "81e6aba0b980e2042d15b39ad409324ad450b0d7f5755c3758cf2055e2d82f62",
+    "codeFound": true,
+    "length": 1712,
+    "mentions": [
+      "被告",
+      "上诉人",
+      "判决",
+      "诉讼",
+      "仲裁",
+      "赔偿",
+      "执行"
+    ],
+    "term": true
+  },
+  {
+    "id": "1207183197",
+    "kind": "D",
+    "code": "600310",
+    "path": "finalpage/2019-12-21/1207183197.PDF",
+    "title": "关于全资子公司广西永盛公司重大诉讼二审判决结果的公告",
+    "date": "2019-12-21",
+    "sha256": "b325d828b9bb3a71f80130211750de87fa7d6640d5d3bb462be796a0a198f9b7",
+    "codeFound": true,
+    "length": 1479,
+    "mentions": [
+      "原告",
+      "被告",
+      "上诉人",
+      "判决",
+      "诉讼",
+      "仲裁",
+      "债务"
+    ],
+    "term": true
+  },
+  {
+    "id": "1204428369",
+    "kind": "D",
+    "code": "300013",
+    "path": "finalpage/2018-02-23/1204428369.PDF",
+    "title": "关于全资子公司收到二审民事判决书的公告",
+    "date": "2018-02-23",
+    "sha256": "eb95e877e33dde1683893adcbe80d6efa34e8f266dad5ecebfbfe8cf280d0389",
+    "codeFound": true,
+    "length": 1053,
+    "mentions": [
+      "判决",
+      "诉讼",
+      "仲裁"
+    ],
+    "term": true
+  },
+  {
+    "id": "1204356926",
+    "kind": "D",
+    "code": "600526",
+    "path": "finalpage/2018-01-24/1204356926.PDF",
+    "title": "关于诉讼二审判决结果的公告",
+    "date": "2018-01-24",
+    "sha256": "e1a7673a3dfd49e3c751dab200500606b934ce7eed1a076f7e7e64db24e9a6f9",
+    "codeFound": true,
+    "length": 1035,
+    "mentions": [
+      "上诉人",
+      "判决",
+      "诉讼"
+    ],
+    "term": true
+  },
+  {
+    "id": "1206281813",
+    "kind": "D",
+    "code": "600141",
+    "path": "finalpage/2019-05-18/1206281813.PDF",
+    "title": "关于全资子公司龙马磷业二审判决结果的公告",
+    "date": "2019-05-18",
+    "sha256": "ef20ba3c8fc34eb3ab7f59c9129a53f3b462bddc4a533825886d7b02ce7c12c0",
+    "codeFound": true,
+    "length": 1778,
+    "mentions": [
+      "原告",
+      "上诉人",
+      "判决",
+      "诉讼",
+      "债务",
+      "执行"
+    ],
+    "term": true
+  },
+  {
+    "id": "1204944973",
+    "kind": "D",
+    "code": "002807",
+    "path": "finalpage/2018-05-16/1204944973.PDF",
+    "title": "关于控股子公司诉讼案件二审判决的公告",
+    "date": "2018-05-16",
+    "sha256": "54ceff2fbf0b0d574b27fa028e9ce8e15fc2f56c5f7facf77d7af166071c9abe",
+    "codeFound": true,
+    "length": 864,
+    "mentions": [
+      "判决",
+      "诉讼",
+      "仲裁"
+    ],
+    "term": true
+  },
+  {
+    "id": "1202808557",
+    "kind": "D",
+    "code": "000735",
+    "path": "finalpage/2016-11-01/1202808557.PDF",
+    "title": "关于重大诉讼事项终审判决结果的公告",
+    "date": "2016-11-01",
+    "sha256": "46fce8c63c087885d6fe30ace9a355425b48b8dd51434c375d1da8c116d7fb3b",
+    "codeFound": true,
+    "length": 954,
+    "mentions": [
+      "原告",
+      "被告",
+      "判决",
+      "诉讼",
+      "仲裁"
+    ],
+    "term": true
+  },
+  {
+    "id": "1215494737",
+    "kind": "D",
+    "code": "002552",
+    "path": "finalpage/2022-12-31/1215494737.PDF",
+    "title": "关于收到二审民事判决书的公告",
+    "date": "2022-12-31",
+    "sha256": "e034983b1c7bd553b17a491332bd5de766aa6c99d6d21826cd29bda0ee599681",
+    "codeFound": true,
+    "length": 1033,
+    "mentions": [
+      "原告",
+      "上诉人",
+      "判决",
+      "诉讼",
+      "仲裁",
+      "赔偿"
+    ],
+    "term": true
+  },
+  {
+    "id": "1214701774",
+    "kind": "D",
+    "code": "300006",
+    "path": "finalpage/2022-09-29/1214701774.PDF",
+    "title": "关于全资子公司诉讼事项二审终审判决结果的公告",
+    "date": "2022-09-29",
+    "sha256": "af608ad5e652010652912d32fee88f50e302dffdd2fe0d90971e157b16c8749e",
+    "codeFound": true,
+    "length": 1480,
+    "mentions": [
+      "原告",
+      "被告",
+      "上诉人",
+      "判决",
+      "诉讼",
+      "仲裁",
+      "赔偿"
+    ],
+    "term": true
+  },
+  {
+    "id": "1205661042",
+    "kind": "D",
+    "code": "002140",
+    "path": "finalpage/2018-12-11/1205661042.PDF",
+    "title": "关于与内蒙古康乃尔化学工业有限公司诉讼终审判决结果的公告",
+    "date": "2018-12-11",
+    "sha256": "dae7227c6470be89dfbdb5038b0578cf86e8745a5eaaf72f2341acc2a1d2112c",
+    "codeFound": true,
+    "length": 2567,
+    "mentions": [
+      "原告",
+      "被告",
+      "申请人",
+      "被申请人",
+      "上诉人",
+      "判决",
+      "撤诉",
+      "诉讼",
+      "仲裁",
+      "执行"
+    ],
+    "term": true
+  }
+]

@@ -26,7 +26,7 @@ export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
     id: 'short-term-ranking-2026-12-28',
     date: '2026-12-28',
-    title: '短线策略已归档 91 组，6 组列入模拟观察',
+    title: '短线策略已归档 92 组，6 组列入模拟观察',
     description: '按市场和回测结论筛选，也能比较五日或十日平均净收益。展开回测依据可查原始报告、交互图和复核明细。6 组观察策略仍待独立验证。',
     href: '/invest/short-term-theme#st-ranking',
   },
