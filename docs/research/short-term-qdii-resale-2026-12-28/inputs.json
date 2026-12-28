@@ -1,0 +1,11 @@
+{
+  "short-term-twins-2026-12-25/prices.json.gz": "bdadf70a6354d06d4fd0f43333228be894879c610a63847934863b41001a8531",
+  "short-term-twins-2026-12-25/mirror.json.gz": "ddd027a6fbe173fbdac9ba396eb90aa9c9ca7afc8022ba466410500274040555",
+  "short-term-twins-2026-12-25/evidence.json.gz": "1db751c073ebdb60d70ab5e3a972d2371cf355615cff6e8edabb1ed83be667b5",
+  "short-term-qdii-transfer-2026-12-28/prices.json.gz": "63d979bbe7b347cbe51bcae7cb400269014d33a5e609f621495552676f951b25",
+  "short-term-qdii-transfer-2026-12-28/mirror.json.gz": "c36db384fed440c61f0ae99460da73ff3f77cfb1a290469e9fefaa16997b7ee2",
+  "short-term-qdii-transfer-2026-12-28/evidence.json.gz": "407d3b3f5384e86eddaa1a468d6954be8b973513f5406ca2111a18dc4ba861f1",
+  "short-term-qdii-transfer-2026-12-28/halts.json": "11434ace16bd1e98910270e306dfcaab8c5d01cd841573babaffeae6129d3f49",
+  "short-term-qdii-inventory-2026-12-28/trades.json": "fcf70fd93abeabfd7914665ce77353b1ae3299f67a7b10b88ffb40873e8320be",
+  "short-term-qdii-inventory-2026-12-28/results.json": "415a3b803c99ded3f4d68402e31bee33b8d8543df833bc18878a4e343069088c"
+}

@@ -68,6 +68,7 @@ def relative(logs):
 def simulate(rows, fee=10, lag=1, strict=False, slip=0):
     price = rows[0]["close"]
     units = initial = 100000 * UNIT // (price * 10000 * 100) * 100
+    benchmark_units = initial
     cash = tail = 100000 * UNIT - initial * price * 10000
     pending = due = None
     n = len(rows)
@@ -75,6 +76,11 @@ def simulate(rows, fee=10, lag=1, strict=False, slip=0):
     history = []
     ignored = failed = 0
     for i, r in enumerate(rows):
+        # L-371 includes one forward split before the first disclosure.
+        if r.get("split", 1) != 1:
+            assert i > 0 and r["close"] and not journal and pending is None
+            units *= r["split"]
+            benchmark_units *= r["split"]
         price = r["close"] or price
         day = r["day"]
         ok = not strict or not r["blocked"]
@@ -121,7 +127,7 @@ def simulate(rows, fee=10, lag=1, strict=False, slip=0):
                 "units": units,
                 "cash": cash / UNIT,
                 "wealth": (cash + price * 10000 * units) / UNIT,
-                "hold": (tail + price * 10000 * initial) / UNIT,
+                "hold": (tail + price * 10000 * benchmark_units) / UNIT,
             }
         )
     active = np.array([v["wealth"] for v in history])

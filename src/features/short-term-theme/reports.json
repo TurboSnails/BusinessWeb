@@ -210,5 +210,6 @@
   "367": {"title": "印度阴缩阳放与交割占比", "dir": "short-term-volume-delivery-2026-12-28", "chart": "viewer.html"},
   "368": {"title": "印度开盘限价与盘中续单", "dir": "short-term-open-pressure-2026-12-28", "chart": "viewer.html"},
   "369": {"title": "跨境 ETF 溢价提示后暂卖原持仓", "dir": "short-term-qdii-inventory-2026-12-28", "chart": "viewer.html"},
-  "370": {"title": "跨境 ETF 暂卖的仓位与择时归因", "dir": "short-term-qdii-timing-2026-12-28", "chart": "viewer.html"}
+  "370": {"title": "跨境 ETF 暂卖的仓位与择时归因", "dir": "short-term-qdii-timing-2026-12-28", "chart": "viewer.html"},
+  "371": {"title": "纳指与欧洲 ETF 暂卖及八只基金净值归因", "dir": "short-term-qdii-resale-2026-12-28", "chart": "viewer.html"}
 }
