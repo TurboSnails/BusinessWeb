@@ -1,0 +1,86 @@
+{
+  "AN202606281826516761": {
+    "day": "2026-06-29",
+    "code": "513880",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202606281826516761_1.pdf",
+    "sha256": "ed8e0f0bca3f8fe7e2f1c7a4629f9c63d98d00708c5f9c647c3c55a517b02e8f"
+  },
+  "AN202511111779406060": {
+    "day": "2025-11-12",
+    "code": "513880",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202511111779406060_1.pdf",
+    "sha256": "bf0dbb9440d41414435cef2b189a321ae2316c8434ed85138f570da61911bb77"
+  },
+  "AN202511031774471585": {
+    "day": "2025-11-04",
+    "code": "513880",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202511031774471585_1.pdf",
+    "sha256": "56082bf927fc2f3da5e1ebfb607243e3eebdbfaae94816ef84f46e7fc2302759"
+  },
+  "AN202501231642488173": {
+    "day": "2025-01-24",
+    "code": "159866",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202501231642488173_1.pdf",
+    "sha256": "e70500f0c339b4dc1b8ae725baeab98d0d4c57e62ecc78bd4501ce82ca9559aa"
+  },
+  "AN202501221642452086": {
+    "day": "2025-01-23",
+    "code": "159866",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202501221642452086_1.pdf",
+    "sha256": "faf2f5248d93b4fd8fbd5e53fbb435bca5f8e8b2ae142977f5370246f27ef52b"
+  },
+  "AN202501211642406978": {
+    "day": "2025-01-22",
+    "code": "159866",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202501211642406978_1.pdf",
+    "sha256": "adb85ab1939d589c6ff8c67849675c1043c3f16c36b3a0345c4da48cb921db10"
+  },
+  "AN202501191642339319": {
+    "day": "2025-01-20",
+    "code": "159866",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202501191642339319_1.pdf",
+    "sha256": "e785b7bb09a3aa386fb02363a84ef619ef305aee3f39d807b6f2f3e192ed0708"
+  },
+  "AN202402051620571380": {
+    "day": "2024-02-06",
+    "code": "159866",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202402051620571380_1.pdf",
+    "sha256": "0a4dbfc275ea9f4badb900129d179711f51a8b0bbee11139f69b5c8b86354873"
+  },
+  "AN202401301619519550": {
+    "day": "2024-01-31",
+    "code": "159866",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202401301619519550_1.pdf",
+    "sha256": "5769c3cc487f90e5d6e9a47abfbf9dca1181fef2b83e9612a0c32fd15d724be7"
+  },
+  "AN202401241617997732": {
+    "day": "2024-01-25",
+    "code": "159866",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202401241617997732_1.pdf",
+    "sha256": "f22b764023ce0798af7aa58cd0b9ae947db35670f93f97b0329956829688bf0b"
+  },
+  "AN202401231617954946": {
+    "day": "2024-01-24",
+    "code": "159866",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202401231617954946_1.pdf",
+    "sha256": "b41497dff2cca79dae855820d1c8d33890f8a125d0314128fc206a2c53a96b04"
+  },
+  "AN202401221617928164": {
+    "day": "2024-01-23",
+    "code": "159866",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202401221617928164_1.pdf",
+    "sha256": "32b9a32f8c25de3c106a3db1381033634622fe08ca80ec46e70a240de4022df3"
+  }
+}

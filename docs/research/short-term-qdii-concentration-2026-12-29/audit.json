@@ -1,0 +1,34 @@
+{
+  "513520": {
+    "closes": 1092,
+    "signals": 368,
+    "trades": 1082,
+    "windows": 2153,
+    "accountPairs": 12,
+    "matched": 365
+  },
+  "513000": {
+    "closes": 1092,
+    "signals": 216,
+    "trades": 1082,
+    "windows": 2153,
+    "accountPairs": 12,
+    "matched": 215
+  },
+  "513880": {
+    "closes": 1092,
+    "signals": 226,
+    "trades": 1082,
+    "windows": 2153,
+    "accountPairs": 12,
+    "matched": 224
+  },
+  "159866": {
+    "closes": 1092,
+    "signals": 253,
+    "trades": 1082,
+    "windows": 2153,
+    "accountPairs": 12,
+    "matched": 251
+  }
+}
