@@ -182,5 +182,6 @@
   "339": {"title": "投产、试生产、复产与阴缩阳放", "dir": "short-term-production-2026-12-28", "chart": "viewer.html"},
   "340": {"title": "OKX 高资金费十日配对与三所重叠", "dir": "short-term-okx-2026-12-28", "chart": "viewer.html"},
   "341": {"title": "H 股领涨、A 股补涨与阴缩阳放", "dir": "short-term-ah-lead-2026-12-28", "chart": "viewer.html"},
-  "342": {"title": "股票异动公告、急跌反弹与急涨延续", "dir": "short-term-abnormal-2026-12-28", "chart": "viewer.html"}
+  "342": {"title": "股票异动公告、急跌反弹与急涨延续", "dir": "short-term-abnormal-2026-12-28", "chart": "viewer.html"},
+  "343": {"title": "持仓遇异动公告提前卖出", "dir": "short-term-notice-exit-2026-12-28", "chart": "viewer.html"}
 }
