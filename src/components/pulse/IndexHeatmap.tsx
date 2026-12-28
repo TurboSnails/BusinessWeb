@@ -348,7 +348,7 @@ export default function IndexHeatmap({ market, tick, active, onStocks }: Props):
         {blocks.map(block => (
           <React.Fragment key={block.name}>
             {/* 行业外框 + 标题 */}
-            <div style={{ position: 'absolute', left: block.rect.x, top: block.rect.y, width: Math.max(0, block.rect.w), height: Math.max(0, block.rect.h), background: '#334155', boxSizing: 'border-box', border: '1px solid var(--bg-card)' }} />
+            <div style={{ position: 'absolute', left: block.rect.x, top: block.rect.y, width: Math.max(0, block.rect.w), height: Math.max(0, block.rect.h), background: '#24335C', boxSizing: 'border-box', border: '1px solid var(--bg-card)' }} />
             {block.header > 0 && (
               <div style={{
                 position: 'absolute', left: block.rect.x + 2, top: block.rect.y + 2, width: Math.max(0, block.rect.w - 4), height: block.header,

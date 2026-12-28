@@ -142,4 +142,4 @@
 }
 
 /* 夜里底色深，原来的系列色看不清，换亮一档 */
-:root[data-theme='dark'] .tec-page { --tec-s6: #9a8cf0; }
+:root[data-theme='dark'] .tec-page { --tec-heat-4: color-mix(in srgb, var(--accent) 38%, var(--bg-card)); --tec-heat-5: color-mix(in srgb, var(--accent) 47%, var(--bg-card)); --tec-s6: #9a8cf0; }
