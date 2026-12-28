@@ -1,6 +1,5 @@
 import { isValidElement, useEffect, type ReactElement, type ReactNode } from 'react'
 import { createRoutesFromElements, matchRoutes } from 'react-router-dom'
-import type { LazyPage } from '../utils/lazyPage'
 
 /** 停留这么久才算想点，扫过一排链接不会每个都取 */
 const DWELL = 70
@@ -23,7 +22,7 @@ export default function PreloadOnIntent({ routes }: { routes: ReactNode }): null
     const warm = (a: HTMLAnchorElement): void => {
       const path = pagePath(a)
       const element = path && matchRoutes(table, path)?.at(-1)?.route.element
-      if (isValidElement(element)) void ((element as ReactElement).type as Partial<LazyPage<any>>).preload?.()
+      if (isValidElement(element)) void ((element as ReactElement).type as { preload?: () => unknown }).preload?.()
     }
     const link = (e: Event): HTMLAnchorElement | null => (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href]') ?? null
     const over = (e: PointerEvent): void => {
