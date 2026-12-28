@@ -185,5 +185,6 @@
   "342": {"title": "股票异动公告、急跌反弹与急涨延续", "dir": "short-term-abnormal-2026-12-28", "chart": "viewer.html"},
   "343": {"title": "持仓遇异动公告提前卖出", "dir": "short-term-notice-exit-2026-12-28", "chart": "viewer.html"},
   "344": {"title": "宽基买单先用股指期货过夜", "dir": "short-term-index-night-2026-12-28", "chart": "viewer.html"},
-  "345": {"title": "并购重组过会与未获通过后的复牌交易", "dir": "short-term-merger-vote-2026-12-28", "chart": "viewer.html"}
+  "345": {"title": "并购重组过会与未获通过后的复牌交易", "dir": "short-term-merger-vote-2026-12-28", "chart": "viewer.html"},
+  "346": {"title": "年初持仓遇重组过会暂卖十天", "dir": "short-term-merger-exit-2026-12-28", "chart": "viewer.html"}
 }
