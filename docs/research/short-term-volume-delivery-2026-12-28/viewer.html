@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阴缩阳放 · 印度市场交割与盘中表现</title>
+<style>
+:root{--ink:#153446;--muted:#466175;--rule:#becdc9;--pine:#075c50;--rust:#963620;--soft:#e4eee8}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.58 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#f6f7f3}
+main{max-width:930px;margin:auto;padding:26px 28px 52px}
+a{color:var(--pine);text-underline-offset:4px}
+nav,.between{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav,label,p,small{color:var(--muted);font-size:14px}
+h1{font:700 clamp(24px,4vw,36px)/1.4 "Songti SC","Noto Serif CJK SC",serif;margin:23px 0 5px}
+h1 span{display:inline-block}
+h2{font-size:19px;margin:0}
+p{margin:7px 0 14px}
+select,label{display:block}
+select{width:100%;font:inherit;font-size:15px;color:var(--ink);background:white;min-height:44px;border:1px solid #647e83;border-radius:4px;padding:7px;margin-top:5px}
+:focus-visible{outline:3px solid #8c410c;outline-offset:3px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label,.grid div{min-width:0}
+article{background:white;margin-top:16px;padding:20px;border-top:3px solid var(--ink)}
+b,strong,output{font-variant-numeric:tabular-nums}
+strong{display:block;font-size:clamp(19px,4vw,34px)}
+.up{color:var(--pine)}.down{color:var(--rust)}
+h2{margin-top:17px}
+section{padding:14px;margin-top:16px;background:var(--soft)}
+section p{margin:4px 0;color:var(--ink)}
+#bars{margin-top:10px}
+.year{padding:10px 0;border-top:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:75px 1fr 95px;align-items:center;font-size:14px;gap:6px;margin:6px 0}
+.row b{text-align:right}
+.track{position:relative;height:16px;background:#f3f4f0}
+.track:after{position:absolute;left:50%;content:"";height:100%;border-left:1px solid var(--ink)}
+i{position:absolute;height:12px;top:2px;background:currentColor}
+.peer{color:#4d6378}
+.year .between{font-size:14px}
+@media(max-width:610px){
+main{padding:14px 12px 32px}article,section{padding:14px}
+.grid{gap:8px}.fields{grid-template-columns:1fr}
+.row{grid-template-columns:39px 1fr 73px;font-size:13px}
+}
+</style>
+<main>
+<nav><a href="RESULTS.md">← 查看报告</a><span>L-367　/　印度 NSE</span></nav>
+<h1>阴缩阳放后，<span>次日还能涨吗？</span></h1>
+<p>2020 年 1 月至 2023 年 10 月。看到形态后，下个交易日开盘买、当天收盘卖。选择不同形态，查看和同日对照的差别。</p>
+<div class="grid fields">
+<label>量价形态<select id="pattern">
+<option value="P0">P0 · 昨阴缩量，今阳放量</option>
+<option value="P0+">P0+ · 两日形态且交割占比较高</option>
+<option value="P2">P2 · 十日反复阴缩阳放</option>
+<option value="P2+">P2+ · 十日形态且交割占比较高</option>
+</select></label>
+<label>双方单边成本<select id="cost"><option value="net">15 基点 · 基准</option><option value="gross">0 基点 · 毛收益</option><option value="double">30 基点 · 双倍成本</option></select></label>
+</div>
+<article>
+<div class="grid" aria-live="polite">
+<div><small>形态组 · 日均</small><strong id="result"></strong></div>
+<div><small>对照组 · 日均</small><strong id="peer"></strong></div>
+</div>
+<p id="counts"></p>
+<p id="definition"></p>
+<section><b>成交有多少涉及交割？</b><p id="share"></p><p id="note"></p></section>
+<h2>逐年看，结论还成立吗？</h2>
+<p>同一天的证券先等权，再按日平均。中线为零，向左亏损，向右盈利，左右各 1%。</p>
+<div id="bars"></div>
+</article>
+<p>两组使用相同费用。报告的主检验另要求信号净收益超过对照毛收益。四条规则均未过线。日线无法保证成交，交割股数无法识别买卖双方。</p>
+</main>
+<script>
+const data={"P0":{"n":23589,"days":852,"share":38.232966034934044,"b_share":39.2602528610336,"net":{"a":-0.4252487204027554,"b":-0.4249644560179684,"years":[{"year":"2020","n":180,"a":-0.2505772957972499,"b":-0.3935428987414713},{"year":"2021","n":247,"a":-0.48718910455439113,"b":-0.48260156699980183},{"year":"2022","n":223,"a":-0.4799258486059944,"b":-0.3935486327441617},{"year":"2023","n":202,"a":-0.44479615581965976,"b":-0.4171686267472531}]},"gross":{"a":-0.12638602909780525,"b":-0.12612585879770946,"years":[{"year":"2020","n":180,"a":0.04827942593312252,"b":-0.09471730768861954},{"year":"2021","n":247,"a":-0.1883151825264053,"b":-0.18412136516113636},{"year":"2022","n":223,"a":-0.18122090569150476,"b":-0.09443765291196994},{"year":"2023","n":202,"a":-0.14576772973299237,"b":-0.11818090355211362}]},"double":{"a":-0.7232175053528552,"b":-0.722909218949433,"years":[{"year":"2020","n":180,"a":-0.54854012902793,"b":-0.6914746944073255},{"year":"2021","n":247,"a":-0.7851690866361318,"b":-0.7801890065199072},{"year":"2022","n":223,"a":-0.7777373569953164,"b":-0.6917649635838348},{"year":"2023","n":202,"a":-0.7429301798342832,"b":-0.7152620696137931}]}},"P0+":{"n":9905,"days":815,"share":46.659592549572196,"b_share":31.59588782189987,"net":{"a":-0.40373127598934744,"b":-0.4669868828704613,"years":[{"year":"2020","n":172,"a":-0.3297071455234283,"b":-0.36002483508876176},{"year":"2021","n":241,"a":-0.4619710569378837,"b":-0.46075046289908694},{"year":"2022","n":205,"a":-0.41946031556784147,"b":-0.5390253770581576},{"year":"2023","n":197,"a":-0.3807460481616804,"b":-0.493040477403841}]},"gross":{"a":-0.10467539690372865,"b":-0.16813832290729183,"years":[{"year":"2020","n":172,"a":-0.03045130322417589,"b":-0.06093233925861847},{"year":"2021","n":241,"a":-0.16313000867461533,"b":-0.1617308653894449},{"year":"2022","n":205,"a":-0.12056070714837329,"b":-0.24055014103215727},{"year":"2023","n":197,"a":-0.0814393262232578,"b":-0.1942256515051372}]},"double":{"a":-0.7018926708902635,"b":-0.764941578746004,"years":[{"year":"2020","n":172,"a":-0.6280679055426234,"b":-0.6582227372125333},{"year":"2021","n":241,"a":-0.7599182635812228,"b":-0.7588756847431964},{"year":"2022","n":205,"a":-0.7174659072123758,"b":-0.8366078656184773},{"year":"2023","n":197,"a":-0.6791575356376746,"b":-0.790961540114413}]}},"P2":{"n":41639,"days":862,"share":37.0837381396932,"b_share":40.24891943883621,"net":{"a":-0.46687563009177885,"b":-0.4414211375966217,"years":[{"year":"2020","n":186,"a":-0.4140427305836291,"b":-0.43768182173437725},{"year":"2021","n":248,"a":-0.4782332327933791,"b":-0.4549245707265838},{"year":"2022","n":225,"a":-0.5151142225252067,"b":-0.4583931061999246},{"year":"2023","n":203,"a":-0.4479423815252653,"b":-0.40953920852471865}]},"gross":{"a":-0.16805342778263624,"b":-0.14255919812553963,"years":[{"year":"2020","n":186,"a":-0.11519592669220084,"b":-0.13899035818804184},{"year":"2021","n":248,"a":-0.17941036318972428,"b":-0.15606495988440958},{"year":"2022","n":225,"a":-0.21636420868000672,"b":-0.1595091233045672},{"year":"2023","n":203,"a":-0.1490635239400489,"b":-0.11054265697723249}]},"double":{"a":-0.7648040471497476,"b":-0.7393891729616088,"years":[{"year":"2020","n":186,"a":-0.7119956756398884,"b":-0.7354798910726977},{"year":"2021","n":248,"a":-0.7761623151499643,"b":-0.7528902844276548},{"year":"2022","n":225,"a":-0.8129706670368713,"b":-0.7563831190567116},{"year":"2023","n":203,"a":-0.745927284401852,"b":-0.7076414533377656}]}},"P2+":{"n":18799,"days":853,"share":44.06249035451249,"b_share":31.466805918067177,"net":{"a":-0.4492519796517031,"b":-0.48916637204721186,"years":[{"year":"2020","n":181,"a":-0.34852838030491895,"b":-0.4650722486191876},{"year":"2021","n":248,"a":-0.48417279819077674,"b":-0.4884237783428691},{"year":"2022","n":221,"a":-0.511625865807454,"b":-0.553249835066261},{"year":"2023","n":203,"a":-0.42849325868449467,"b":-0.4417907772291795}]},"gross":{"a":-0.15043997967444156,"b":-0.19031950469241282,"years":[{"year":"2020","n":181,"a":-0.04961626682706002,"b":-0.1660188853200965},{"year":"2021","n":248,"a":-0.18538379127718027,"b":-0.18962264006384344},{"year":"2022","n":221,"a":-0.21296723042694943,"b":-0.2545069069000646},{"year":"2023","n":203,"a":-0.1295754689926318,"b":-0.14295900541351328}]},"double":{"a":-0.74717022489324,"b":-0.7871193803770213,"years":[{"year":"2020","n":181,"a":-0.6465464396048779,"b":-0.7632311352583611},{"year":"2021","n":248,"a":-0.7820681191415213,"b":-0.7863311943738021},{"year":"2022","n":221,"a":-0.8093912051698711,"b":-0.851099215092379},{"year":"2023","n":203,"a":-0.7265169772207487,"b":-0.7397287351710203}]}}}
+const el=id=>document.getElementById(id)
+const set=(k,s)=>el(k).textContent=s
+const sign=(n,k=3)=>(n<0?'−':n>0?'+':'')+Math.abs(n).toFixed(k)
+const tone=n=>n<0?'down':'up'
+const pct=n=>sign(n)+'%'
+function bar(label,value,color){
+ return '<div class="row"><span>'+label+'</span><div class="track"><i class="'+color+'" style="width:'+Math.abs(value)*50+'%;left:'+(50+Math.min(0,value)*50)+'%"></i></div><b class="'+color+'">'+pct(value)+'</b></div>'
+}
+function draw(){
+ const key=el('pattern').value,rule=data[key],k=el('cost').value,r=rule[k],added=key.endsWith('+')
+ set('result',sign(r.a,4)+'%');set('peer',sign(r.b,4)+'%')
+ el('result').className=tone(r.a);el('peer').className='peer'
+ set('counts',rule.n.toLocaleString('zh-CN')+' 条配对信号，覆盖 '+rule.days+' 天。形态组比对照组平均'+(r.a>=r.b?'多':'少')+Math.abs(100*(r.a-r.b)).toFixed(2)+' 基点。')
+ set('definition',added?'只比较同样符合形态的证券。交割占比高于自身此前 20 日中位数的进形态组，其余进对照组。':(key==='P0'?'都满足昨阴今阳，只比较是否昨缩量、今放量。':'都满足十根内至少三阴三阳，形态组还要求至少三分之二阴线缩量、三分之二阳线放量，阳线均量至少是阴线的 1.3 倍。'))
+ set('share','信号日交割占比均值，形态组 '+rule.share.toFixed(2)+'%，对照组 '+rule.b_share.toFixed(2)+'%。')
+ set('note',added?'两组按交割占比筛选，本来就会有差距。看上方同费收益，才能比较哪组表现更好。':'交割占比相差 '+sign(rule.share-rule.b_share)+' 个百分点。看不到资金身份，不能凭此推断建仓。')
+ el('bars').innerHTML=r.years.map(v=>'<div class="year"><div class="between"><b>'+v.year+' 年'+(v.year==='2023'?'至 10 月':'')+'</b><small>'+v.n+' 个信号日</small></div>'+bar('形态',v.a,tone(v.a))+bar('对照',v.b,'peer')+'</div>').join('')
+}
+el('pattern').onchange=el('cost').onchange=draw
+draw()
+</script>
+</html>

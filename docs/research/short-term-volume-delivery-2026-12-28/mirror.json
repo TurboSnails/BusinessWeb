@@ -1,0 +1,18 @@
+{
+  "days": 949,
+  "openMismatch": 0,
+  "closeMismatch": 0,
+  "volumeMismatch": 87,
+  "maxPercent": 0.557169917759115,
+  "maxDate": "2020-09-17",
+  "P0": {
+    "compared": 939,
+    "count": 44,
+    "disagree": 0
+  },
+  "P2": {
+    "compared": 899,
+    "count": 8,
+    "disagree": 0
+  }
+}

@@ -206,5 +206,6 @@
   "363": {"title": "科创板打新全额预留与现金收益", "dir": "short-term-ipo-cash-2026-12-28", "chart": "viewer.html"},
   "364": {"title": "跨境 ETF 溢价风险提示后跳过五日交易", "dir": "short-term-qdii-gap-2026-12-28", "chart": "viewer.html"},
   "365": {"title": "纳指、德国和法国 ETF 溢价公告避损复核", "dir": "short-term-qdii-transfer-2026-12-28", "chart": "viewer.html"},
-  "366": {"title": "同指数 ETF 溢价公告分歧选基", "dir": "short-term-qdii-pairs-2026-12-28", "chart": "viewer.html"}
+  "366": {"title": "同指数 ETF 溢价公告分歧选基", "dir": "short-term-qdii-pairs-2026-12-28", "chart": "viewer.html"},
+  "367": {"title": "印度阴缩阳放与交割占比", "dir": "short-term-volume-delivery-2026-12-28", "chart": "viewer.html"}
 }
