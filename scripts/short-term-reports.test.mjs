@@ -163,6 +163,11 @@ test('两站的短线报告、交互图与仓库附件都有对应目标', () =>
     assert.match(chart, /href="RESULTS.html"/)
     assert.doesNotMatch(chart, /__(?:DATA|ROWS)__/)
   }
+  const position = catalog[377].dir + '/viewer.html'
+  assert.ok(pages.get('research/short-term/short-term-review-2026-12-29.html').includes('href="' + position + '"'))
+  const viewer = pages.get('research/short-term/' + position)
+  assert.match(viewer, /href="RESULTS.html"/)
+  assert.doesNotMatch(viewer, /__DATA__/)
   const tracked = new Set(execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8', maxBuffer: 20_000_000 }).split('\0'))
   const repo = /^\/TurboSnails\/BusinessWeb\/(blob|tree)\/main\/(.+)$/
   for (const [name, html] of pages) {

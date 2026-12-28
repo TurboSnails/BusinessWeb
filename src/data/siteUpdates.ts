@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'short-term-ranking-2026-12-29',
+    date: '2026-12-29',
+    title: '短线策略已归档 105 组，9 组列入模拟观察',
+    description: '按市场和回测结论筛选，也能比较五日或十日平均净收益。展开回测依据可查原始报告、交互图和复核明细。新增科创板申购底仓回测，可对比持股 1 晚和 5 晚的成本及 20 个建仓起点。9 组观察策略仍待独立验证。',
+    href: '/invest/short-term-theme#st-ranking',
+  },
+  {
     id: 'gpu-rent-memory-2026-12-28',
     date: '2026-12-28',
     title: '芯片租金开始分头走，内存零买价跌得更深',
@@ -22,13 +29,6 @@ export const SITE_UPDATES: readonly SiteUpdate[] = [
     title: 'Cerebras 什么时候减半：改了两处',
     description: '以前盯最大客户的占比，接下来两季几乎碰不到，明年下半年又容易误报，换成看前两大客户以外的收入有没有变少。另外补上 OpenAI 的机房：再推迟，或取消的容量超过合同的 5%，就先减一半。现在五条都没碰到，下次财报对过之前不加仓。',
     href: '/invest/my-plan#ip-owner-books-title',
-  },
-  {
-    id: 'short-term-ranking-2026-12-28',
-    date: '2026-12-28',
-    title: '短线策略已归档 104 组，9 组列入模拟观察',
-    description: '按市场和回测结论筛选，也能比较五日或十日平均净收益。展开回测依据可查原始报告、交互图和复核明细。新增员工持股计划研究，可查阴缩阳放后的收益、后续增购比例和逐笔公告。9 组观察策略仍待独立验证。',
-    href: '/invest/short-term-theme#st-ranking',
   },
   {
     id: 'sp500-fallback-2026-12-26',
