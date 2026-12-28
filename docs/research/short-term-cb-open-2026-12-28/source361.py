@@ -3,10 +3,10 @@
 import csv
 import hashlib
 import json
-import time
-from pathlib import Path
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 import requests
 
