@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'gpu-rent-memory-2026-12-28',
+    date: '2026-12-28',
+    title: '芯片租金开始分头走，内存零买价跌得更深',
+    description: '租一块 H100 芯片，把长期合同也算进去的价格一个月涨了约 6%，只看现货的跌了约 15%，都还在每小时 2 美元以上。服务器用的 32GB 内存条约 1,235 美元，比 10 月最高价便宜四成多；大客户的合同价还没跟着跌。AI Token 页的价格、总览、内存和投资建议都换成了新数，看法没有变。',
+    href: '/invest/ai-token-economics?tab=price#ate-compute',
+  },
+  {
     id: 'cbrs-exit-rules-2026-12-28',
     date: '2026-12-28',
     title: 'Cerebras 什么时候减半：改了两处',

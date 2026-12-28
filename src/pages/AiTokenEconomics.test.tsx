@@ -252,7 +252,7 @@ describe('AI 降价与利润页', () => {
     ['middle&seg=data', '数据平台：AI 工作负载开始拉动企业数据消费'],
     ['cloud', 'AI 云：增速不但还在，而且在加速'],
     ['labs', '前沿实验室：增速在分化，最先放慢的是 OpenAI'],
-    ['price', '另一头的价格：Token 在降价，GPU 在涨价'],
+    ['price', '另一头的价格：Token 在降价，GPU 比一年前贵'],
     ['openrouter', 'OpenRouter：开发者渠道里，中国开发商拿走了大部分用量'],
     ['rivals', 'Claude 与 OpenAI：企业样本偏向 Claude，消费端是 ChatGPT'],
   ])('%s 页签有标题、图表和出处，没有未定义的数字', (tab, heading) => {

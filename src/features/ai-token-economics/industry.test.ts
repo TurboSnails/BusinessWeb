@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  INDUSTRY_POINTS, annualizedGrowth, capexSum, industrySeries, latestOf, pointsOf, revenuePerMillionTokens, toTrillionPerMonth,
+  INDUSTRY_POINTS, annualizedGrowth, capexSum, industrySeries, latestOf, monthMove, pointsOf, revenuePerMillionTokens, toTrillionPerMonth,
   tokenVolumeSeries, trendOf, yearMultiple, yoyOf, type IndustryPoint,
 } from './industry'
 
@@ -23,6 +23,13 @@ describe('industry 查询与换算', () => {
     expect(yoyOf(sample[3], sample)).toBe(0.4)
     expect(yoyOf(sample[2], sample)).toBeCloseTo(0.3)
     expect(yoyOf(sample[0], sample)).toBeUndefined()
+  })
+
+  it('monthMove 只和约 30 天前的点比，没有就不算', () => {
+    const rent = [pt('G', '租价', '2026-10-24', 9), pt('G', '租价', '2026-11-28', 3), pt('G', '租价', '2026-12-27', 3.3)]
+    expect(monthMove('G', '租价', rent)?.from.date).toBe('2026-11-28')
+    expect(monthMove('G', '租价', rent)?.change).toBeCloseTo(0.1)
+    expect(monthMove('G', '租价', [rent[0], rent[2]])).toBeUndefined()
   })
 
   it('trendOf 比较最近两期同比', () => {

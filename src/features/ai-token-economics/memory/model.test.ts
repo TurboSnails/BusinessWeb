@@ -58,6 +58,18 @@ describe('内存价格：首屏句与解读', () => {
     expect(text).toMatch(/更抢手/)
   })
 
+  it('DDR4 已经跌回年初以下时说跌了，不说「只涨了」', () => {
+    const fell: typeof memoryFixture = {
+      ...memoryFixture,
+      items: memoryFixture.items.map(item => item.id === 'dram:ddr4-16gb-2gx8-3200'
+        ? { ...item, history: [['2026-01-02', 65.561], ['2026-09-04', 93.5], ['2026-12-28', 64.5]] as [string, number][] } : item),
+    }
+    const text = insightSentence(pickFeatured(fell))
+    expect(text).toMatch(/DDR5 颗粒今年涨了 94\.1%/)
+    expect(text).toMatch(/DDR4 反而跌了 1\.6%/)
+    expect(text).not.toMatch(/只涨了/)
+  })
+
   it('对照不足或历史太短时不胡说', () => {
     const only = insightSentence(pickFeatured(heroOnlyFixture))
     expect(only).toMatch(/对照品类样本还不够/)
@@ -90,6 +102,13 @@ describe('peakSentence', () => {
     expect(text).toMatch(/高点在 10 月 12 日（\$2,185）/)
     expect(text).toMatch(/4 次报价里有 4 次在跌/)
     expect(text).toMatch(/便宜了 24\.7%/)
+    expect(text).toMatch(/涨势至少暂时停了/)
+  })
+  it('从高点跌掉三成以上时直说在跌', () => {
+    const text = peakSentence(card([['2026-10-12', 2185], ['2026-11-30', 1565], ['2026-12-14', 1320], ['2026-12-21', 1235]]))
+    expect(text).toMatch(/便宜了 43\.5%/)
+    expect(text).toMatch(/已经是在跌价/)
+    expect(text).not.toMatch(/暂时停了/)
   })
   it('还在高点或回落不到 10% 时不说', () => {
     expect(peakSentence(card([['2026-10-01', 100], ['2026-10-08', 110], ['2026-10-15', 120], ['2026-10-22', 130]]))).toBeNull()

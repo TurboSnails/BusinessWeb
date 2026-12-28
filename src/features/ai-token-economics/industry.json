@@ -4926,6 +4926,171 @@
    "outlet": "Motley Fool 转录",
    "url": "https://www.fool.com/earnings/call-transcripts/2026/11/19/alibaba-baba-q2-2027-earnings-call-transcript/",
    "note": "上季(FY26Q4)为 8.971 十亿元。AI 云与算力总收入 60.97 十亿元(+53%),外部客户 +64%;资本开支 50.5 十亿元。电话会未披露 token 量。"
+  },
+  {
+   "entity": "GPU 租价",
+   "metric": "SemiAnalysis H100 现货合约综合指数",
+   "date": "2026-11-28",
+   "value": 3.46,
+   "unit": "美元 / GPU 小时",
+   "sourceType": "第三方估算",
+   "outlet": "SemiAnalysis GPU index",
+   "url": "https://gpu-index.semianalysis.com/",
+   "note": "每日指数读数"
+  },
+  {
+   "entity": "GPU 租价",
+   "metric": "SemiAnalysis H100 现货合约综合指数",
+   "date": "2026-12-26",
+   "value": 3.67,
+   "unit": "美元 / GPU 小时",
+   "sourceType": "第三方估算",
+   "outlet": "SemiAnalysis GPU index",
+   "url": "https://gpu-index.semianalysis.com/",
+   "note": "每日指数读数；12-26 之后对方接口报错，暂无新数"
+  },
+  {
+   "entity": "GPU 租价",
+   "metric": "Silicon Data H100 neocloud SDH100RT",
+   "date": "2026-11-28",
+   "value": 3.07,
+   "unit": "美元 / GPU 小时",
+   "sourceType": "第三方估算",
+   "outlet": "Silicon Data 指数页",
+   "url": "https://www.silicondata.com/products/silicon-index/h100",
+   "note": "指数页逐日表，2026-12-28 读取"
+  },
+  {
+   "entity": "GPU 租价",
+   "metric": "Silicon Data H100 neocloud SDH100RT",
+   "date": "2026-12-06",
+   "value": 3.19,
+   "unit": "美元 / GPU 小时",
+   "sourceType": "第三方估算",
+   "outlet": "Silicon Data 指数页",
+   "url": "https://www.silicondata.com/products/silicon-index/h100",
+   "note": "指数页逐日表，2026-12-28 读取"
+  },
+  {
+   "entity": "GPU 租价",
+   "metric": "Silicon Data H100 neocloud SDH100RT",
+   "date": "2026-12-27",
+   "value": 3.14,
+   "unit": "美元 / GPU 小时",
+   "sourceType": "第三方估算",
+   "outlet": "Silicon Data 指数页",
+   "url": "https://www.silicondata.com/products/silicon-index/h100",
+   "note": "指数页逐日表，2026-12-28 读取；页面标「7 天涨 2.3%」，但逐日表是 3.19 → 3.14，按逐日表记"
+  },
+  {
+   "entity": "GPU 租价",
+   "metric": "Silicon Data B200 SDB200RT",
+   "date": "2026-11-28",
+   "value": 7.21,
+   "unit": "美元 / GPU 小时",
+   "sourceType": "第三方估算",
+   "outlet": "Silicon Data 指数页",
+   "url": "https://www.silicondata.com/products/silicon-index/b200",
+   "note": "指数页逐日表，2026-12-28 读取"
+  },
+  {
+   "entity": "GPU 租价",
+   "metric": "Silicon Data B200 SDB200RT",
+   "date": "2026-12-06",
+   "value": 7.65,
+   "unit": "美元 / GPU 小时",
+   "sourceType": "第三方估算",
+   "outlet": "Silicon Data 指数页",
+   "url": "https://www.silicondata.com/products/silicon-index/b200",
+   "note": "指数页逐日表，2026-12-28 读取"
+  },
+  {
+   "entity": "GPU 租价",
+   "metric": "Silicon Data B200 SDB200RT",
+   "date": "2026-12-27",
+   "value": 7.35,
+   "unit": "美元 / GPU 小时",
+   "sourceType": "第三方估算",
+   "outlet": "Silicon Data 指数页",
+   "url": "https://www.silicondata.com/products/silicon-index/b200",
+   "note": "指数页逐日表，2026-12-28 读取；页面标「7 天涨 1.9%」，但逐日表是 7.57 → 7.35，按逐日表记"
+  },
+  {
+   "entity": "GPU 租价",
+   "metric": "Ornn H100 SXM 现货",
+   "date": "2026-10-31",
+   "value": 3.0,
+   "unit": "美元 / GPU 小时",
+   "sourceType": "第三方估算",
+   "outlet": "Ornn 指数页",
+   "url": "https://data.ornn.com/markets/h100-sxm",
+   "note": "OCPI 现货指数逐日读数，2026-12-28 读取"
+  },
+  {
+   "entity": "GPU 租价",
+   "metric": "Ornn H100 SXM 现货",
+   "date": "2026-11-28",
+   "value": 3.13,
+   "unit": "美元 / GPU 小时",
+   "sourceType": "第三方估算",
+   "outlet": "Ornn 指数页",
+   "url": "https://data.ornn.com/markets/h100-sxm",
+   "note": "OCPI 现货指数逐日读数，2026-12-28 读取"
+  },
+  {
+   "entity": "GPU 租价",
+   "metric": "Ornn H100 SXM 现货",
+   "date": "2026-12-06",
+   "value": 2.85,
+   "unit": "美元 / GPU 小时",
+   "sourceType": "第三方估算",
+   "outlet": "Ornn 指数页",
+   "url": "https://data.ornn.com/markets/h100-sxm",
+   "note": "OCPI 现货指数逐日读数，2026-12-28 读取"
+  },
+  {
+   "entity": "GPU 租价",
+   "metric": "Ornn H100 SXM 现货",
+   "date": "2026-12-27",
+   "value": 2.66,
+   "unit": "美元 / GPU 小时",
+   "sourceType": "第三方估算",
+   "outlet": "Ornn 指数页",
+   "url": "https://data.ornn.com/markets/h100-sxm",
+   "note": "OCPI 现货指数逐日读数，2026-12-28 读取"
+  },
+  {
+   "entity": "GPU 租价",
+   "metric": "Ornn B200 / 第三方",
+   "date": "2026-11-28",
+   "value": 9.53,
+   "unit": "美元 / GPU 小时",
+   "sourceType": "第三方估算",
+   "outlet": "Ornn 指数页",
+   "url": "https://data.ornn.com/markets/b200",
+   "note": "OCPI 现货指数逐日读数，2026-12-28 读取"
+  },
+  {
+   "entity": "GPU 租价",
+   "metric": "Ornn B200 / 第三方",
+   "date": "2026-12-06",
+   "value": 8.6,
+   "unit": "美元 / GPU 小时",
+   "sourceType": "第三方估算",
+   "outlet": "Ornn 指数页",
+   "url": "https://data.ornn.com/markets/b200",
+   "note": "OCPI 现货指数逐日读数，2026-12-28 读取"
+  },
+  {
+   "entity": "GPU 租价",
+   "metric": "Ornn B200 / 第三方",
+   "date": "2026-12-27",
+   "value": 7.74,
+   "unit": "美元 / GPU 小时",
+   "sourceType": "第三方估算",
+   "outlet": "Ornn 指数页",
+   "url": "https://data.ornn.com/markets/b200",
+   "note": "OCPI 现货指数逐日读数，2026-12-28 读取"
   }
  ],
  "funding": [

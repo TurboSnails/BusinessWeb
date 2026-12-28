@@ -98,6 +98,14 @@ export function yearMultiple(entity: string, metric: string, tolDays = 75, point
   return from && from.value > 0 ? { from, to, multiple: to.value / from.value } : undefined
 }
 
+/** 最近一个月的变化：最新值对比约 30 天前（±5 天）那一点；没有合适的点返回 undefined */
+export function monthMove(entity: string, metric: string, points = INDUSTRY_POINTS): { from: IndustryPoint; to: IndustryPoint; change: number } | undefined {
+  const to = latestOf(entity, metric, points)
+  if (!to) return undefined
+  const from = pointNear(entity, metric, new Date(ms(to.date) - 30 * DAY).toISOString().slice(0, 10), 5, points)
+  return from && from.value > 0 ? { from, to, change: to.value / from.value - 1 } : undefined
+}
+
 export interface SeriesDef { entity: string; metric: string; label?: string; tone: number; dashed?: boolean; hidden?: boolean }
 
 /** 一组「实体 × 指标」画成折线；value 换成 as 指定的量（原值 / 同比百分数） */

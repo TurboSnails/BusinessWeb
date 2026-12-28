@@ -111,7 +111,7 @@ export function peakSentence(card: FeaturedCard | undefined): string | null {
   if (drawdown > -10) return null
   const after = history.filter(point => point[0] > peak[0])
   const falls = after.reduce((n, point, i) => (point[1] < (i === 0 ? peak[1] : after[i - 1][1]) ? n + 1 : n), 0)
-  return `32GB 服务器内存条的高点在 ${Number(peak[0].slice(5, 7))} 月 ${Number(peak[0].slice(8, 10))} 日（$${moneyPlain(peak[1])}），之后 ${after.length} 次报价里有 ${falls} 次在跌，已经比高点便宜了 ${formatPctAbs(drawdown)}：涨势至少暂时停了。`
+  return `32GB 服务器内存条的高点在 ${Number(peak[0].slice(5, 7))} 月 ${Number(peak[0].slice(8, 10))} 日（$${moneyPlain(peak[1])}），之后 ${after.length} 次报价里有 ${falls} 次在跌，已经比高点便宜了 ${formatPctAbs(drawdown)}：${drawdown <= -30 ? '不只是涨不动，已经是在跌价' : '涨势至少暂时停了'}。`
 }
 
 /** 走势序列；默认只亮英雄品，其余 hidden，方便对照 */
@@ -151,6 +151,9 @@ export function insightSentence(cards: FeaturedCard[]): string | null {
   }
   const a = ddr5.since.pct
   const b = ddr4.since.pct
+  if (a >= 50 && b < 0) {
+    return `DDR5 颗粒今年涨了 ${formatChangeHuman(a)}，DDR4 反而跌了 ${formatPctAbs(b)}：老一代已经把今年的涨幅全吐回去了。`
+  }
   if (a >= 50 && a > b * 1.5) {
     return `DDR5 颗粒今年涨了 ${formatChangeHuman(a)}，DDR4 只涨了 ${formatChangeHuman(b)}：AI 服务器用的新品更抢手。`
   }

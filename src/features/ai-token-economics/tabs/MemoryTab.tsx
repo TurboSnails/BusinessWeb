@@ -135,6 +135,7 @@ export default function MemoryTab(): JSX.Element {
             {insight ?? '对照品类的历史还不够，先看上面的现价和涨跌，不做额外推断。'}
             {peakSentence(findFeatured(cards, HERO_ID)) && <><br />{peakSentence(findFeatured(cards, HERO_ID))}</>}
           </p>
+          <p className="ate-mem-insight">零买价跌了，大客户的合同价还没跟着跌（12 月 28 日核对）。研究公司 TrendForce 11 月底预计，普通内存的合同价<a href="https://www.seungjun.co.kr/en/insights/market/2026-12/" target="_blank" rel="noopener noreferrer">明年一季度还涨 3% 到 8%</a>，之后越涨越少。闪存先转弯：11 月有一款常用闪存的合同价<a href="https://shattered.io/nand-contract-price-falls-8-percent-first-drop-23-months-pc-dram-record-dec-3/" target="_blank" rel="noopener noreferrer">跌了 8%，是 23 个月来第一次</a>；TrendForce 预计明年一季度再跌 0 到 5%。美光这类公司多半按合同卖货，所以零买价跌了，不等于它们的收入已经在降，要接着看合同价跟不跟。</p>
         </section>
 
         <section className="ate-mem-section" aria-labelledby="ate-mem-more">

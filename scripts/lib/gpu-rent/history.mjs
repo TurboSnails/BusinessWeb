@@ -20,6 +20,10 @@ export const INDEX_METRICS = {
     model: 'B200', variant: null, pricingModel: 'silicon',
     label: 'Silicon Data B200 指数',
   },
+  'Ornn H100 SXM 现货': {
+    model: 'H100', variant: null, pricingModel: 'ornn',
+    label: 'Ornn H100',
+  },
   'Ornn B200 / 第三方': {
     model: 'B200', variant: null, pricingModel: 'ornn',
     label: 'Ornn B200',
