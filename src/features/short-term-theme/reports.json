@@ -184,5 +184,6 @@
   "341": {"title": "H 股领涨、A 股补涨与阴缩阳放", "dir": "short-term-ah-lead-2026-12-28", "chart": "viewer.html"},
   "342": {"title": "股票异动公告、急跌反弹与急涨延续", "dir": "short-term-abnormal-2026-12-28", "chart": "viewer.html"},
   "343": {"title": "持仓遇异动公告提前卖出", "dir": "short-term-notice-exit-2026-12-28", "chart": "viewer.html"},
-  "344": {"title": "宽基买单先用股指期货过夜", "dir": "short-term-index-night-2026-12-28", "chart": "viewer.html"}
+  "344": {"title": "宽基买单先用股指期货过夜", "dir": "short-term-index-night-2026-12-28", "chart": "viewer.html"},
+  "345": {"title": "并购重组过会与未获通过后的复牌交易", "dir": "short-term-merger-vote-2026-12-28", "chart": "viewer.html"}
 }
