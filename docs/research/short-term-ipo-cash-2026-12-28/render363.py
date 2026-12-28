@@ -1,6 +1,8 @@
 """Render the frozen portfolio experiment."""
 
-from cash363 import HERE, read
+import json
+
+from cash363 import HERE, read, universe
 
 
 def table(header, rows):
@@ -104,5 +106,28 @@ def render():
     return md
 
 
+def chart():
+    groups = {
+        period: {fund: row["open"] for fund, row in amounts.items()}
+        for period, amounts in read("results", HERE).items()
+    }
+    stocks = {
+        r["code"]: {k: r[k] for k in ("name", "sub", "pay", "listed", "face", "width")}
+        for r in universe()
+    }
+    data = json.dumps(
+        {"groups": groups, "stocks": stocks},
+        separators=(",", ":"),
+        ensure_ascii=False,
+        allow_nan=False,
+    )
+    return (
+        (HERE / "viewer.tpl")
+        .read_text()
+        .replace("__DATA__", data.replace("</", "<\\/"))
+    )
+
+
 if __name__ == "__main__":
     (HERE / "RESULTS.md").write_text(render())
+    (HERE / "viewer.html").write_text(chart())
