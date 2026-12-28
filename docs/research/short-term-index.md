@@ -1,6 +1,6 @@
 # 短线策略分类总览
 
-L-159 至 L-350 · 87 组策略 · 192 个研究编号 · 191 份结果文档 · 151 张交互图。L-178 与 L-179 共用一份报告。
+L-159 至 L-351 · 87 组策略 · 193 个研究编号 · 192 份结果文档 · 152 张交互图。L-178 与 L-179 共用一份报告。
 
 [策略组表](short-term-groups.csv) · [逐项研究明细](short-term-studies.csv) · [研究登记簿](LEDGER.md)
 
@@ -628,7 +628,7 @@ L-159 至 L-350 · 87 组策略 · 192 个研究编号 · 191 份结果文档 ·
 
 **观察中** · 每次净均 · 各一手 +28,511 元
 
-2016–2026 年用三月期指合约，11 次中 9 次盈利。IF 涨 1% 时，配对估算变动为 −7,395 至 +8,765 元。有分时的十年晚十五分钟净均 27,731 元，两腿错开并按不利价格模拟降至 10,031 元。同步成交未验证，与春节 ETF 承担相近风险。
+2016–2026 年用三月期指合约，11 次中 9 次盈利。IF 涨 1% 时，配对估算变动为 −7,395 至 +8,765 元。有分时的十年晚十五分钟净均 27,731 元，两腿错开并按不利价格模拟降至 10,031 元。同步成交未验证，与春节 ETF 风险重合。2016–2023 年同行配对后中盘股春节领先 0.098 个百分点，低于国庆的 0.171。
 
 - [L-267 春节六日跨品种股指期货](short-term-cny-spread-2026-12-26/RESULTS.md) · [方案](short-term-cny-spread-2026-12-26/PLAN.md) · [交互图](short-term-cny-spread-2026-12-26/viewer.html)
 - [L-271 春节股指期货分时成交核查](short-term-cny-fills-2026-12-26/RESULTS.md) · [方案](short-term-cny-fills-2026-12-26/PLAN.md) · [交互图](short-term-cny-fills-2026-12-26/viewer.html)
@@ -636,6 +636,7 @@ L-159 至 L-350 · 87 组策略 · 192 个研究编号 · 191 份结果文档 ·
 - [L-287 春节期指、转债和回购分账](short-term-shared-cash-2026-12-27/RESULTS.md) · [方案](short-term-shared-cash-2026-12-27/PLAN.md) · [交互图](short-term-shared-cash-2026-12-27/viewer.html)
 - [L-290 春节中盘的前期超跌与市场风险](short-term-cny-rebound-2026-12-27/RESULTS.md) · [方案](short-term-cny-rebound-2026-12-27/PLAN.md) · [交互图](short-term-cny-rebound-2026-12-27/viewer.html)
 - [L-326 春节期指五分钟价量核对](short-term-cny-quotes-2026-12-28/RESULTS.md) · [方案](short-term-cny-quotes-2026-12-28/PLAN.md) · [交互图](short-term-cny-quotes-2026-12-28/viewer.html)
+- [L-351 春节中盘的同行配对和复市量价](short-term-cny-pairs-2026-12-28/RESULTS.md) · [方案](short-term-cny-pairs-2026-12-28/PLAN.md) · [交互图](short-term-cny-pairs-2026-12-28/viewer.html)
 
 ### BTC 高资金费时买现货、卖等量永续合约
 

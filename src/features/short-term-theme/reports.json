@@ -190,5 +190,6 @@
   "347": {"title": "美股月度期权到期周买宽基 ETF", "dir": "short-term-option-week-2026-12-28", "chart": "viewer.html"},
   "348": {"title": "业绩预告上调、下调与阴缩阳放", "dir": "short-term-revision-2026-12-28", "chart": "viewer.html"},
   "349": {"title": "美股节前最后一天买宽基 ETF", "dir": "short-term-preholiday-2026-12-28", "chart": "viewer.html"},
-  "350": {"title": "年初持仓遇业绩预告下调暂卖十天", "dir": "short-term-revision-exit-2026-12-28", "chart": "viewer.html"}
+  "350": {"title": "年初持仓遇业绩预告下调暂卖十天", "dir": "short-term-revision-exit-2026-12-28", "chart": "viewer.html"},
+  "351": {"title": "春节中盘的同行配对和复市量价", "dir": "short-term-cny-pairs-2026-12-28", "chart": "viewer.html"}
 }
