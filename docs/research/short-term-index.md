@@ -1,6 +1,6 @@
 # 短线策略分类总览
 
-L-159 至 L-371 · 100 组策略 · 213 个研究编号 · 212 份主文档 · 10 份复核明细 · 172 张交互图。L-178 与 L-179 共用一份报告。
+L-159 至 L-372 · 100 组策略 · 214 个研究编号 · 213 份主文档 · 10 份复核明细 · 173 张交互图。L-178 与 L-179 共用一份报告。
 
 [策略组表](short-term-groups.csv) · [逐项研究明细](short-term-studies.csv) · [研究登记簿](LEDGER.md)
 
@@ -623,11 +623,12 @@ L-159 至 L-371 · 100 组策略 · 213 个研究编号 · 212 份主文档 · 1
 
 **有收益但未过线** · 首批四只中跑赢持有 2 只
 
-每只十万元，溢价提示后暂卖五个交易日。首批日经与标普合计比持有多 106,559 元，其中易方达日经多 88,961 元。纳指与欧洲四只合计少 59,618 元，仅广发纳指跑赢，双倍费用后也落后。八只共三只跑赢，均未过线。
+每只十万元，溢价提示后暂卖五个交易日。首批日经与标普合计比持有多 106,559 元，其中易方达日经多 88,961 元。纳指与欧洲四只合计少 59,618 元，仅广发纳指跑赢，双倍费用后也落后。八只共三只跑赢，均未过线。对齐 568 个提示日，迟一天平均落后 1.73 个对数基点，区间跨零。
 
 - [L-369 跨境 ETF 溢价提示后暂卖原持仓](short-term-qdii-inventory-2026-12-28/RESULTS.md) · [方案](short-term-qdii-inventory-2026-12-28/PLAN.md) · [交互图](short-term-qdii-inventory-2026-12-28/viewer.html)
 - [L-370 跨境 ETF 暂卖的仓位与择时归因](short-term-qdii-timing-2026-12-28/RESULTS.md) · [方案](short-term-qdii-timing-2026-12-28/PLAN.md) · [交互图](short-term-qdii-timing-2026-12-28/viewer.html)
 - [L-371 纳指与欧洲 ETF 暂卖及八只基金净值归因](short-term-qdii-resale-2026-12-28/RESULTS.md) · [方案](short-term-qdii-resale-2026-12-28/PLAN.md) · [交互图](short-term-qdii-resale-2026-12-28/viewer.html)
+- [L-372 跨境 ETF 暂卖迟一天的同提示日复核](short-term-qdii-lag-2026-12-28/RESULTS.md) · [方案](short-term-qdii-lag-2026-12-28/PLAN.md) · [交互图](short-term-qdii-lag-2026-12-28/viewer.html)
 
 ### 春节前后从大盘 ETF 换到中盘
 

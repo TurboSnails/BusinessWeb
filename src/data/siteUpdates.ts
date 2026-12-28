@@ -27,7 +27,7 @@ export const SITE_UPDATES: readonly SiteUpdate[] = [
     id: 'short-term-ranking-2026-12-28',
     date: '2026-12-28',
     title: '短线策略已归档 100 组，8 组列入模拟观察',
-    description: '按市场和回测结论筛选，也能比较五日或十日平均净收益。展开回测依据可查原始报告、交互图和复核明细。新增纳指与欧洲 ETF 暂卖复核，可切换八只基金，比较费用、交易日期和净值变化的影响。8 组观察策略仍待独立验证。',
+    description: '按市场和回测结论筛选，也能比较五日或十日平均净收益。展开回测依据可查原始报告、交互图和复核明细。新增跨境 ETF 同提示日复核，可逐笔对比次日卖与迟一天卖的成交价、买回日期和结果。8 组观察策略仍待独立验证。',
     href: '/invest/short-term-theme#st-ranking',
   },
   {
