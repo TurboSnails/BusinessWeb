@@ -51,10 +51,10 @@
 .ivm__toggle[aria-expanded='true'] svg { transform: rotate(90deg); }
 .ivm__desk[data-current] > .ivm__row { background: var(--accent-soft); color: var(--accent-ink); }
 .ivm__body { margin: 2px 0 10px 21px; padding-left: 14px; border-left: 1px solid var(--border-subtle); }
-.ivm__group { margin: 8px 0 2px 8px; color: var(--text-secondary); font-size: 12px; }
+.ivm__group { margin: 12px 0 4px 8px; color: var(--text-note, #5F5750); font-size: 13px; line-height: 20px; }
 /* 只有一个入口的组不写组名，用细线隔开 */
 .ivm__body ul + ul { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border-subtle); }
-.ivm__link { position: relative; display: flex; align-items: center; min-height: 34px; padding: 3px 8px; border-radius: 8px; font-size: 13.5px; }
+.ivm__link { position: relative; display: flex; align-items: center; min-height: 34px; padding: 3px 8px; border-radius: 10px; font-size: 14px; }
 .ivm__link[aria-current] { background: var(--accent-warm-soft); color: var(--warm-ink); font-weight: 650; }
 .ivm__link[aria-current]::before { content: ''; position: absolute; left: -15px; top: 8px; bottom: 8px; width: 2px; border-radius: 2px; background: var(--accent-warm); }
 .ivm :is(a, button):focus-visible, .ivs__open:focus-visible { outline: 2px solid var(--accent-warm); outline-offset: 1px; }

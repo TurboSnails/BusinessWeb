@@ -5,7 +5,7 @@
 .dr-page small { display: block; }
 .dr-page :is(.rf-panel__bar, .rf-panel__head) h2 { margin: 0; color: inherit; font: inherit; }
 .dr-page h3 { margin: 0; color: inherit; font: inherit; font-weight: 600; }
-.dr-page h3.rf-sub { color: var(--rf-text-small); font-size: 12.5px; font-weight: 400; }
+.dr-page h3.rf-sub { color: var(--rf-text-small); font-size: 13px; font-weight: 400; }
 .dr-end { margin-left: auto; }
 .dr-state { font-size: 13px; font-weight: 600; white-space: nowrap; }
 .dr-dot--ring { background: none; border: 2px solid var(--rf-gold); }
@@ -23,7 +23,7 @@
 .dr-page .dr-basis { margin-top: 6px; }
 .dr-basis .rf-link { font-size: inherit; }
 .dr-trigger svg { display: block; }
-.dr-trigger text { font-size: 12.5px; font-weight: 600; }
+.dr-trigger text { font-size: 13px; font-weight: 600; }
 .dr-trigger__track { fill: var(--rf-hero-track); }
 .dr-trigger__zone { fill: var(--rf-hero-accent); opacity: .35; }
 .dr-trigger__close { fill: var(--rf-text); stroke: var(--rf-hero-text); }
@@ -46,8 +46,8 @@
 .dr-holding__main { flex: 1; min-width: 0; }
 .dr-holding__line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
 .dr-holding b { color: var(--rf-text); font-weight: 600; }
-.dr-holding small { font-size: 12.5px; }
-.dr-holding b small { display: inline; margin-left: 4px; color: var(--rf-text-small); font-size: 12.5px; font-weight: 400; }
+.dr-holding small { font-size: 13px; }
+.dr-holding b small { display: inline; margin-left: 4px; color: var(--rf-text-small); font-size: 13px; font-weight: 400; }
 .dr-bar { display: block; }
 .dr-bar__track { fill: var(--rf-track); }
 .dr-bar__fill { fill: var(--rf-bar); }

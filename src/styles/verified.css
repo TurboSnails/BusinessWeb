@@ -8,8 +8,8 @@
 }
 .vf-reading-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 10px; }
 .vf-reading-head h2 { margin: 0; font-size: 1.2rem; color: var(--text-primary); }
-.vf-plain { margin: 0 0 20px; padding: 16px 18px; border-radius: 12px; background: var(--accent-soft); border-left: 4px solid var(--text-tertiary); }
-.vf-plain[data-used] { border-left-color: var(--accent); }
+.vf-plain { margin: 0 0 20px; padding: 20px 24px; border: 1px solid var(--border-subtle); border-radius: 16px; background: var(--bg-secondary); }
+.vf-plain[data-used] { border-color: transparent; background: var(--accent-soft); }
 .vf-plain__verdict { margin: 0 0 12px; font-size: 1.12rem; font-weight: 650; line-height: 1.6; color: var(--text-primary); }
 .vf-plain dl { display: grid; gap: 8px; margin: 0; }
 .vf-plain dl div { display: grid; grid-template-columns: 4em minmax(0, 1fr); gap: 8px; line-height: 1.7; }

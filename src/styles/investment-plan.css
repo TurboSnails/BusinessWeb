@@ -407,6 +407,8 @@
 .investment-plan [data-series='portfolio'] { --ip-line: var(--ip-line-portfolio); }
 .investment-plan [data-series='QQQ'] { --ip-line: var(--ip-line-qqq); }
 .investment-plan [data-series='SPY'] { --ip-line: var(--ip-line-spy); }
+/* 图里是虚线，图例跟着画虚线 */
+.investment-plan .ip-track-read[data-series='SPY']::before { background: repeating-linear-gradient(90deg, var(--ip-line) 0 4px, transparent 4px 6px); }
 .investment-plan .ip-track-readout { margin: 4px 0; font-size: 0.84rem; display: flex; flex-wrap: wrap; gap: 4px 12px; font-variant-numeric: tabular-nums; }
 .investment-plan .ip-track-readout .ip-track-read { display: inline; }
 .investment-plan .ip-track-table td.is-up { color: var(--up-ink); }

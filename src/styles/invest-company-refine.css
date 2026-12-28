@@ -53,8 +53,8 @@
 .cd-page .cd-scenarios__seg { background: var(--rf-hero-text); opacity: .5; }
 .cd-page .cd-scenarios__price { left: var(--price-in, 50%); height: 44px; }
 .cd-page .cd-scenarios__price-dot { top: 18px; width: 2px; height: 26px; margin-left: -1px; border: 0; border-radius: 0; background: var(--rf-hero-text); }
-.cd-page .cd-scenarios__price-lab { top: 1px; color: var(--rf-hero-text); font-size: 12.5px; }
-.cd-page .cd-scenarios__outside { margin: 0 0 4px; color: var(--rf-hero-accent); font-size: 12.5px; text-align: center; }
+.cd-page .cd-scenarios__price-lab { top: 1px; color: var(--rf-hero-text); font-size: 13px; }
+.cd-page .cd-scenarios__outside { margin: 0 0 4px; color: var(--rf-hero-accent); font-size: 13px; text-align: center; }
 .cd-page .cd-scenarios__grid { position: relative; display: flex; justify-content: space-between; min-height: 40px; }
 .cd-page .cd-scenarios__cell--base { position: absolute; left: var(--base-label, 50%); transform: translateX(-50%); }
 .cd-page .cd-scenarios__name { color: var(--rf-hero-sub); }
@@ -141,7 +141,7 @@
 .cd-page .cd-note .ui-card__head { margin-bottom: 6px; }
 .cd-page .cd-note .ui-card__title { font-size: 15px; }
 .cd-page .cd-note .ui-card__title::before { content: ''; display: inline-block; width: 7px; height: 7px; margin: 0 8px 2px 0; border-radius: 50%; background: #B07A1E; }
-.cd-page .section-archived { margin: 16px 0; border: 0; background: none; padding: 0 4px; color: var(--rf-text-small); font-size: 12.5px; }
+.cd-page .section-archived { margin: 16px 0; border: 0; background: none; padding: 0 4px; color: var(--rf-text-small); font-size: 13px; }
 
 .cd-page h3.rf-panel__head { margin-top: 0; }
 .cd-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px 14px; margin: 0 0 4px; }
@@ -178,7 +178,7 @@
   .cd-headline .rf-panel__head > h2 { white-space: nowrap; }
   .cd-headline .rf-panel__head > .rf-sub { flex-basis: 100%; margin-left: 0; text-align: left; }
   .cd-page .cd-actions { gap: 6px; }
-  .cd-page .cd-actions :is(.rf-btn, .rn-cand) { padding: 0 11px; font-size: 12.5px; }
+  .cd-page .cd-actions :is(.rf-btn, .rn-cand) { padding: 0 11px; font-size: 13px; }
   .cd-strip__grid { grid-template-columns: 1fr 1fr; }
   .cd-strip__grid > div { padding: 14px 16px; }
   .cd-figures { grid-template-columns: 1fr 1fr; }
@@ -230,6 +230,6 @@
 
   /* 名目在上，内容在下 */
   .cd-page .cd-stack--pair tbody tr { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-  .cd-page .cd-stack--pair .ui-table.rn-table td:first-child { color: var(--rf-text-small); font-size: 12.5px; font-weight: 400; }
+  .cd-page .cd-stack--pair .ui-table.rn-table td:first-child { color: var(--rf-text-small); font-size: 13px; font-weight: 400; }
   .cd-page .cd-stack--pair .ui-table.rn-table td + td { color: var(--rf-text); }
 }

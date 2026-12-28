@@ -80,7 +80,7 @@
 .idk-target { display: flex; align-items: center; gap: 5px 18px; flex-wrap: wrap; }
 .idk-target strong { font-weight:700; color: var(--accent-ink); font-size: clamp(40px, 4vw, 54px); line-height: 1.1; letter-spacing: -.035em; }
 .idk .idk-decision h2 { font-size: 1.3rem; line-height: 1.4; font-family: inherit; }
-.idk-focus { display: grid; gap: 6px; padding: 12px 14px; border-radius: 9px; border-left: 4px solid var(--signal); background: var(--wash); }
+.idk-focus { display: grid; gap: 6px; padding: 14px 18px; border-radius: 12px; background: var(--wash); }
 .idk-focus .idk-group { flex-wrap:wrap; color:var(--signal); font-size:16px; }
 .idk .idk-focus button { margin-left:auto; min-height:30px; color:var(--signal); font-size:14px; font-weight:600; }
 .idk .idk-focus button:hover { text-decoration:underline; }

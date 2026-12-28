@@ -1,23 +1,26 @@
 /* 页面最上面的大白话卡片：一句结论、要不要动、几行现状（市场雷达、宏观攻守共用） */
-.plain-card { margin-bottom: 14px; padding: 18px 20px; border: 1px solid var(--border-subtle); border-left: 4px solid var(--text-tertiary); border-radius: 14px; background: var(--bg-card); line-height: 1.7; }
-.plain-card[data-tone='bad'] { border-left-color: var(--tone-bad); }
-.plain-card[data-tone='good'] { border-left-color: var(--tone-good); }
-.plain-card[data-tone] > h3 { margin: 0; font-size: 1.4rem; line-height: 1.35; }
+.plain-card { margin-bottom: 16px; padding: 24px; border: 1px solid var(--border-subtle); border-radius: 16px; background: var(--bg-secondary); box-shadow: var(--shadow-sm); line-height: 1.7; }
+/* 四边同样的细边；好、坏两种状态只把细边染上浅浅的状态色 */
+.plain-card[data-tone='bad'] { border-color: color-mix(in srgb, var(--tone-bad) 26%, var(--bg-card)); }
+.plain-card[data-tone='good'] { border-color: color-mix(in srgb, var(--tone-good) 26%, var(--bg-card)); }
+.plain-card[data-tone] > h3 { margin: 0; font-size: 1.375rem; font-weight: 700; line-height: 30px; }
 /* 换行只在标点和空格处，不把一个词拆到两行；一段太长放不下时改回普通换行（data-long） */
 .plain-card > h3, .plain-card dd { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
 .plain-card > h3[data-long], .plain-card dd[data-long] { word-break: normal; overflow-wrap: break-word; }
 .nowrap-unit { white-space: nowrap; }
-.plain-card__do { margin: 6px 0 12px; }
-.plain-card dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 0; }
+.plain-card__do { margin: 8px 0 16px; line-height: 26px; }
+/* 没有现状几行时，卡片底部不多留空 */
+.plain-card__do:is(:last-child, :has(+ dl:empty:last-child)) { margin-bottom: 0; }
+.plain-card dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
 /* 六行时排成三列两行，免得最后一个单独掉下来 */
 .plain-card dl:has(> :nth-child(6)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.plain-card dl > div { padding: 8px 12px; border-radius: 10px; background: var(--bg-secondary); }
-.plain-card dt { color: var(--text-secondary); font-size: .85rem; }
+.plain-card dl > div { padding: 12px 16px; border-radius: 10px; background: var(--bg-card); }
+.plain-card dt { color: var(--text-note); font-size: .875rem; line-height: 22px; }
 .iv-plain dd { white-space: pre-line; }
-.plain-card dd { margin: 0; color: var(--text-primary); font-weight: 600; }
+.plain-card dd { margin: 0; color: var(--text-primary); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 26px; }
 .plain-card [data-tone='bad'] dd { color: var(--tone-bad); }
 .plain-card [data-tone='good'] dd { color: var(--tone-good); }
-.plain-card__history { margin: 12px 0 0; color: var(--text-secondary); font-size: .92rem; }
+.plain-card__history { margin: 16px 0 0; color: var(--text-note); font-size: .875rem; line-height: 24px; }
 @media (max-width: 640px) {
   .plain-card { padding: 16px; }
   .plain-card dl, .plain-card dl:has(> :nth-child(6)) { grid-template-columns: 1fr; gap: 0; }

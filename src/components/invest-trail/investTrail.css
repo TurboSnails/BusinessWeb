@@ -43,7 +43,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 32px;
-  color: inherit;
+  color: var(--text-note);
   text-decoration: none;
   border-bottom: 1px solid transparent;
 }
@@ -53,6 +53,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 32px;
+  padding-bottom: 1px;
   color: var(--text-primary);
   font-weight: 650;
   overflow-wrap: anywhere;
@@ -90,7 +91,7 @@
 /* 同组切换条：贴着底线的文字页签，当前项用墨绿下划线，不再是带阴影的白色圆角卡 */
 .itrail-host .section-tabs {
   margin-top: 6px;
-  gap: 2px;
+  gap: 24px;
   padding: 0;
   border: 0;
   border-bottom: 1px solid var(--border-subtle);
@@ -100,17 +101,21 @@
 }
 .itrail-host .section-tabs__link {
   min-height: 40px;
-  padding: 0 12px;
+  padding: 0;
   border-radius: 0;
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;
-  font-size: .9rem;
+  color: var(--text-note);
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 22px;
 }
 .itrail-host .section-tabs__link:hover { background: transparent; color: var(--accent-ink); border-bottom-color: var(--border-subtle); }
 .itrail-host .section-tabs__link.is-active {
   background: transparent;
   color: var(--accent-ink);
   border-bottom-color: var(--accent-ink);
+  font-weight: 600;
 }
 .itrail-host .section-archived { margin: 8px 0 0; }
 
@@ -125,5 +130,6 @@
   .itrail__more { display: inline-flex; align-items: center; }
   .itrail:not([data-expanded]) .itrail__item:not([data-near]) { display: none; }
   .itrail:not([data-expanded]) .itrail__item[data-near]:nth-last-child(2)::before { content: none; }
+  .itrail-host .section-tabs { gap: 2px; }
   .itrail-host .section-tabs__link { padding: 0 10px; font-size: .86rem; }
 }

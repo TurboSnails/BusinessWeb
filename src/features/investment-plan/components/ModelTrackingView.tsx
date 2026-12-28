@@ -14,6 +14,8 @@ import { usePriceData } from './usePriceData'
 import { TableWrap } from '../../../components/ui'
 
 const share = (v: number | null | undefined, digits = 1): string => (v === null || v === undefined || !Number.isFinite(v) ? '—' : `${(v * 100).toFixed(digits)}%`)
+/** 刻度落在 102.5 这类位置时保留小数，不四舍五入成 103 */
+const trimTick = (v: number): string => String(Number(v.toFixed(2)))
 const pts = (v: number): string => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v * 100).toFixed(2)}`
 
 type SortKey = 'label' | 'tier' | 'theme' | 'shares' | 'costPrice' | 'price' | 'value' | 'weight' | 'daily' | 'cumulative' | 'ret' | 'contrib'
@@ -248,7 +250,7 @@ export function ModelTrackingView({
         dateLabel={marks ? i => i === 0 && ok.start === ok.defaultStart ? ok.start + ' 建仓'
           : i === ok.dates.length - 1 ? marks.asOf : ok.dates[i] + ' 收盘' : undefined}
         lines={lines}
-        tickFormat={v => (mode === 'index' ? v.toFixed(marks && ok.start === ok.end ? 2 : 0) : v >= 1000 ? `$${(v / 1000).toFixed(0)}k` : `$${v.toFixed(0)}`)}
+        tickFormat={v => (mode === 'index' ? (marks && ok.start === ok.end ? v.toFixed(2) : trimTick(v)) : v >= 1000 ? `$${trimTick(v / 1000)}k` : `$${trimTick(v)}`)}
         format={(v, l) => {
           const base = l.values[0]
           return `${mode === 'index' ? v.toFixed(1) : usd(v)}（${pct(base > 0 ? v / base - 1 : 0)}）`
