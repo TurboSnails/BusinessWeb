@@ -5768,9 +5768,9 @@ date,close,volume,amt,turn,src
 2026-11-19,7175.83,,,,tencent
 2026-11-20,6910.39,,,,tencent
 2026-11-23,7237.17,,,,tencent
-2026-11-24,7201.09,,,,confirmed-us-close
-2026-11-25,7182.78,,,,confirmed-us-close
-2026-11-27,7297.49,,,,confirmed-us-close
+2026-11-24,7201.09,,,,tencent
+2026-11-25,7182.78,,,,tencent
+2026-11-27,7297.49,,,,tencent
 2026-11-30,7344.73,,,,confirmed-us-close
 2026-12-01,7404.2,,,,confirmed-us-close
 2026-12-02,7401.26,,,,confirmed-us-close
