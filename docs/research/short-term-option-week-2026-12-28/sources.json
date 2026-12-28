@@ -1,0 +1,26 @@
+{
+  "OEF.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/OEF?period1=946684800&period2=1796083200&interval=1d&events=div%2Csplits",
+    "sha256": "52ccc0f1a6437b332e39cd636c3441ddbb2d0d2a6af6adf45403b6c478f1d724"
+  },
+  "oef.html": {
+    "url": "https://www.ishares.com/us/products/239723/OEF",
+    "sha256": "7704ef93947989e9c8cafe65a7f49a8465c5090e710d05a42c89d9e2aca879f4"
+  },
+  "SPY.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=725846400&period2=1796083200&interval=1d&events=div%2Csplits",
+    "sha256": "c1700c67c60ecd4adaacb5173a4a4f8ddfd7f11f0c645e82bf82eea5dfd3fca6"
+  },
+  "QQQ.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/QQQ?period1=725846400&period2=1796083200&interval=1d&events=div%2Csplits",
+    "sha256": "429fe442e8dbfa17cd0c7fb9dd02e56b714316658d2d33913437bd9a3f33f633"
+  },
+  "IWM.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/IWM?period1=725846400&period2=1796083200&interval=1d&events=div%2Csplits",
+    "sha256": "7dd838d1e8b81138ceb5b71356c6e0f80412669fb3e4cd9ad59e5e831b53384e"
+  },
+  "iwm.html": {
+    "url": "https://www.ishares.com/us/products/239710/IWM",
+    "sha256": "e3293aaaeef5ea1d18385610053e832c3cc9242af41a434944db9fd3fe1364ce"
+  }
+}
