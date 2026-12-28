@@ -1,0 +1,43 @@
+{
+  "P": {
+    "production": 10
+  },
+  "S": {
+    "commercial": 33,
+    "trial": 127,
+    "prep": 26,
+    "unclear": 3
+  },
+  "R": {
+    "restart": 9,
+    "scheduled": 1
+  },
+  "run": {
+    "commercial": 32,
+    "trial": 30,
+    "unclear": 2,
+    "prep": 1
+  },
+  "other": {
+    "trial": 97,
+    "prep": 25,
+    "unclear": 1,
+    "commercial": 1
+  },
+  "SV": {
+    "trial": 19,
+    "prep": 3
+  },
+  "sampleP": {
+    "production": 10
+  },
+  "sampleS": {
+    "commercial": 2,
+    "trial": 5,
+    "prep": 3
+  },
+  "sampleR": {
+    "restart": 9,
+    "scheduled": 1
+  }
+}
