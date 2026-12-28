@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>十仓账户 · 值得为配债留钱吗？</title>
+<style>
+:root{--ink:#153446;--muted:#466175;--rule:#becdc9;--pine:#075c50;--rust:#963620;--soft:#e4eee8}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.58 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#f6f7f3}
+main{max-width:930px;margin:auto;padding:26px 28px 52px}
+a{color:var(--pine);text-underline-offset:4px}
+nav,.between{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav,label,p,small{color:var(--muted);font-size:14px}
+h1{text-wrap:balance;font:700 clamp(24px,4vw,36px)/1.4 "Songti SC","Noto Serif CJK SC",serif;margin:23px 0 5px}
+h1 span{display:inline-block}
+h2{font-size:19px;margin:0}
+p{margin:7px 0 14px}
+select,label{display:block}
+select{width:100%;font:inherit;font-size:15px;color:var(--ink);background:white;min-height:44px;border:1px solid #647e83;border-radius:4px;padding:7px;margin-top:5px}
+:focus-visible{outline:3px solid #8c410c;outline-offset:3px}
+section{border-top:1px solid var(--rule);padding-top:18px;margin-top:22px}
+output,b,strong{font-variant-numeric:tabular-nums}
+.controls{display:grid;grid-template-columns:1fr 1.5fr;gap:12px}
+.comparison{padding:14px;margin:16px 0;background:var(--soft)}
+.comparison p{margin:3px 0}
+#net{font-size:25px;font-weight:700}
+.negative{color:var(--rust)}
+.positive{color:var(--pine)}
+#grid{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin:16px 0 14px}
+#grid i{background:#c5d1d1;height:17px}
+#grid i.hit,.swatch.hit{background:#a66819}
+#grid i.paid,.swatch.paid{background:var(--pine)}
+.swatch{display:inline-block;width:11px;height:11px;margin-right:8px;background:#c5d1d1}
+.line{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:15px;align-items:center}
+.line b{white-space:nowrap}
+#years{margin-top:12px}
+.row{display:grid;grid-template-columns:46px 1fr 6em 5em;gap:10px;align-items:center;text-align:right;font-size:15px;font-variant-numeric:tabular-nums;min-height:40px}
+.row.active{background:var(--soft)}
+.row>:first-child{text-align:left}
+.track{height:24px;position:relative}
+.track:before{content:'';position:absolute;inset:0 50% 0 auto;border-right:1px solid var(--ink)}
+.track i{position:absolute;height:10px;top:7px;background:currentColor}
+@media(max-width:540px){
+main{padding:18px 14px 32px}
+.controls{grid-template-columns:1fr;gap:6px}
+.line,.row{font-size:14px}
+.row{grid-template-columns:35px 1fr 4.6em 4.3em;gap:6px}
+#grid{gap:3px}
+}
+</style>
+<main>
+<nav><a href="RESULTS.md">← 查看报告</a><span>L-375 · 可转债</span></nav>
+<h1>持有十个仓位，值得给配债留 1,000 元吗？</h1>
+<p>每年从年初股票池抽 10 个仓位，每仓预算 2 万元。股票持仓相同，比较专门留钱配债和让这笔钱计息的差别。</p>
+<div class="controls">
+<label>申购年份<select id="year"><option value="overall">四年等权</option><option>2019</option><option>2020</option><option>2021</option><option>2022</option></select></label>
+<label>卖出及备用金假设<select id="mode"><option value="reserve">开盘卖出 · 15 基点 · 年息 2%</option><option value="cost">费用 65 基点 · 年息 4%</option><option value="discount">开盘价九折 · 15 基点 · 年息 2%</option></select></label>
+</div>
+<div class="comparison" aria-live="polite"><div class="between"><span>每户年均净差额</span><output id="net"></output></div>
+<p id="gap"></p></div>
+<section>
+<h2>一年里有几户能配上？</h2>
+<p>每格约代表 1% 的十仓组合。先看有无持仓遇到发行，再看是否持有至少 1,000 股且这千股能配足 1,000 元。</p>
+<div id="grid" aria-hidden="true"></div>
+<div class="line"><span><i class="swatch paid"></i>至少行权一次</span><b id="paid"></b></div>
+<div class="line"><span><i class="swatch hit"></i>碰上发行，未达到门槛</span><b id="missed"></b></div>
+<div class="line"><span><i class="swatch"></i>没有遇到发行</span><b id="none"></b></div>
+<p id="note"></p>
+</section>
+<section>
+<h2>每年能否跑赢计息？</h2>
+<div class="row"><span>年份</span><span style="text-align:center">零线</span><span>差额（元）</span><span>落后占比</span></div>
+<div id="years"></div>
+<p>差额和落后占比按组合数加权。错过利息也会落后。每年超过半数的账户没有行权。</p>
+</section>
+<section>
+<h2>如果缴款时恰好有钱</h2>
+<p id="flex"></p>
+<small>这是历史模拟。未计股票自身涨跌，未验证个人额度、实际成交或临时筹款能力。<a href="../short-term-cb-entitlement-2026-12-28/RESULTS.md">查看已持千股的单次配债研究</a></small>
+</section>
+</main>
+<script>
+const {series,bounds}={"series":{"2019":{"issues":126,"filled":1494,"stockBudget":183191.94257566668,"reached":57,"eligible":26,"stocks":26,"encounter":0.3219935253202041,"qualify":0.16086575599875275,"actual":0.2683261952740863,"flexExact":16.914690787671223,"simulatedHit":0.32394,"flex":{"mean":17.30951499329999,"loss":0.0181,"median":0.0,"p05":0.0,"p95":142.12431506849302,"min":-66.29304315068507,"orders":0.17648,"blocked":0.0,"taken":0.16409},"reserve":{"mean":-2.8758162923075243,"loss":0.86096,"median":-20.0,"p05":-20.0,"p95":123.27500000000009,"min":-51.76204999999993,"orders":0.17275,"blocked":0.00366,"taken":0.16409},"cost":{"mean":-23.84516294246506,"loss":0.87913,"median":-40.0,"p05":-40.0,"p95":97.52500000000009,"min":-76.63554999999985,"orders":0.17275,"blocked":0.00366,"taken":0.16409},"discount":{"mean":-21.96472720802944,"loss":0.95054,"median":-20.0,"p05":-72.43099999999993,"p95":-0.5389999999999873,"min":-149.08584499999995,"orders":0.16752,"blocked":0.00869,"taken":0.16409}},"2020":{"issues":195,"filled":1485,"stockBudget":180352.87927473334,"reached":80,"eligible":34,"stocks":34,"encounter":0.4188333339809386,"qualify":0.20544558308209815,"actual":0.3219935253202041,"flexExact":28.524512059360713,"simulatedHit":0.42015,"flex":{"mean":28.629636868630122,"loss":0.01598,"median":0.0,"p05":0.0,"p95":204.82855999999757,"min":-42.34606164383571,"orders":0.22699,"blocked":0.0,"taken":0.20599},"reserve":{"mean":8.630042576301381,"loss":0.81601,"median":-20.0,"p05":-20.0,"p95":173.20000000000005,"min":-47.1823287671232,"orders":0.22405,"blocked":0.00293,"taken":0.20599},"cost":{"mean":-12.662315137397247,"loss":0.81617,"median":-40.0,"p05":-40.0,"p95":147.20000000000005,"min":-72.79465753424658,"orders":0.22405,"blocked":0.00293,"taken":0.20599},"discount":{"mean":-16.748001973908202,"loss":0.92066,"median":-20.0,"p05":-53.559349999999995,"p95":35.40700000000015,"min":-145.03532876712327,"orders":0.21579,"blocked":0.01068,"taken":0.20599}},"2021":{"issues":113,"filled":1432,"stockBudget":170180.370897,"reached":51,"eligible":13,"stocks":13,"encounter":0.2931769356572451,"qualify":0.08360501128821651,"actual":0.17221678310093702,"flexExact":10.94835974885844,"simulatedHit":0.29326,"flex":{"mean":10.83869036552739,"loss":0.0,"median":0.0,"p05":0.0,"p95":114.9456369863013,"min":0.0,"orders":0.08589,"blocked":0.0,"taken":0.08287},"reserve":{"mean":-9.142785846452044,"loss":0.92939,"median":-20.0,"p05":-20.0,"p95":96.31550000000016,"min":-20.0,"orders":0.08501,"blocked":0.00086,"taken":0.08287},"cost":{"mean":-29.633659215904107,"loss":0.94232,"median":-40.0,"p05":-40.0,"p95":70.70050000000015,"min":-40.0,"orders":0.08501,"blocked":0.00086,"taken":0.08287},"discount":{"mean":-18.843444629476704,"loss":0.95598,"median":-20.0,"p05":-20.0,"p95":-15.816049999999905,"min":-115.56619999999987,"orders":0.08374,"blocked":0.00211,"taken":0.08287}},"2022":{"issues":147,"filled":1404,"stockBudget":165072.50749146665,"reached":51,"eligible":11,"stocks":11,"encounter":0.2931769356572451,"qualify":0.07116680819270127,"actual":0.1377424868565844,"flexExact":14.039722122831044,"simulatedHit":0.29214,"flex":{"mean":14.166491216054105,"loss":0.0,"median":0.0,"p05":0.0,"p95":171.47657534246576,"min":0.0,"orders":0.07404,"blocked":0.0,"taken":0.07168},"reserve":{"mean":-5.74535484772671,"loss":0.92832,"median":-20.0,"p05":-20.0,"p95":153.23000000000002,"min":-20.0,"orders":0.07387,"blocked":0.00017,"taken":0.07168},"cost":{"mean":-26.190571130103418,"loss":0.92832,"median":-40.0,"p05":-40.0,"p95":127.33000000000015,"min":-40.0,"orders":0.07387,"blocked":0.00017,"taken":0.07168},"discount":{"mean":-14.635927785607597,"loss":0.94097,"median":-20.0,"p05":-20.0,"p95":35.40700000000015,"min":-61.647199999999884,"orders":0.07346,"blocked":0.00057,"taken":0.07168}},"overall":{"flex":{"mean":17.736083360877902,"loss":0.00852,"median":0.0,"p05":0.0,"p95":161.60116438356152,"min":-66.29304315068507,"orders":0.14085,"blocked":0.0,"taken":0.1311575},"reserve":{"mean":-2.283478602546224,"loss":0.88367,"median":-20.0,"p05":-20.0,"p95":143.24500000000012,"min":-51.76204999999993,"orders":0.13892,"blocked":0.001905,"taken":0.1311575},"cost":{"mean":-23.08292710646746,"loss":0.891485,"median":-40.0,"p05":-40.0,"p95":117.39499999999998,"min":-76.63554999999985,"orders":0.13892,"blocked":0.001905,"taken":0.1311575},"discount":{"mean":-18.048025399255486,"loss":0.9420375,"median":-20.0,"p05":-40.079599999999914,"p95":18.332650000000058,"min":-149.08584499999995,"orders":0.1351275,"blocked":0.0055125,"taken":0.1311575},"encounter":0.3317951826539082,"qualify":0.13027078964044217,"actual":0.22506974763795295,"stockBudget":174699.42505971665,"flexExact":17.606821179680356}},"bounds":{"2019":{"combinations":313912,"tail":2.283285840287009e-11,"reserve":{"net":[-3.2636960850445553,-3.2636955827216707],"loss":[0.8634950488082267,0.8634950488310595]},"cost":{"net":[-24.2150061286343,-24.215005626311413],"loss":[0.8813254585748079,0.8813254585976408]},"discount":{"net":[-21.96551707380428,-21.965516571481395],"loss":[0.9516675167399298,0.9516675167627626]}},"2020":{"combinations":331212,"tail":1.6900532117881552e-08,"reserve":{"net":[8.540808164264007,8.5411799759706],"loss":[0.8168103048645629,0.8168103217650949]},"cost":{"net":[-12.749285281605873,-12.748913469899279],"loss":[0.817052485183287,0.8170525020838191]},"discount":{"net":[-16.80273661888619,-16.802364807179597],"loss":[0.9213159346661138,0.9213159515666459]}},"2021":{"combinations":2380,"tail":2.263986558566284e-11,"reserve":{"net":[-9.01465286374332,-9.014652365666278],"loss":[0.9288711253865477,0.9288711254091876]},"cost":{"net":[-29.51006755859886,-29.510067060521816],"loss":[0.9415769232780099,0.9415769233006497]},"discount":{"net":[-18.824192058134294,-18.82419156005725],"loss":[0.9554487557115566,0.9554487557341965]}},"2022":{"combinations":1024,"tail":6.123504911418096e-12,"reserve":{"net":[-5.8850549815390885,-5.885054846821981],"loss":[0.9288331918072987,0.9288331918134222]},"cost":{"net":[-26.32541846738069,-26.32541833266358],"loss":[0.9288331918072987,0.9288331918134222]},"discount":{"net":[-14.670298160136175,-14.670298025419067],"loss":[0.9417740839795765,0.9417740839857001]}},"overall":{"reserve":{"net":[-2.4056489415157394,-2.4055557048098324],"loss":[0.8845024177166589,0.8845024219546911]},"cost":{"net":[-23.199944359054932,-23.199851122349024],"loss":[0.8921970147108509,0.8921970189488829]},"discount":{"net":[-18.065685977740234,-18.065592741034326],"loss":[0.9425515727742941,0.9425515770123263]}}}}
+const el=id=>document.getElementById(id)
+const money=v=>(v<0?'−':'+')+Math.abs(v).toFixed(2)
+const pct=v=>(v*100).toFixed(2)+'%'
+const tone=v=>v<0?'negative':'positive'
+const avg=a=>(a[0]+a[1])/2
+function update(){
+ const y=el('year').value,m=el('mode').value
+ const s=series[y],v=bounds[y][m],net=avg(v.net)
+ el('net').textContent=money(net)+' 元'
+ el('net').className=tone(net)
+ el('gap').textContent=pct(avg(v.loss))+' 的组合落后于计息。每户差额中位数为 '+money(s[m].median)+' 元。'
+ el('grid').innerHTML=Array.from({length:100},(_,i)=>'<i class="'+(i<Math.round(100*s.qualify)?'paid':i<Math.round(100*s.encounter)?'hit':'')+'"></i>').join('')
+ el('paid').textContent=pct(s.qualify)
+ el('missed').textContent=pct(s.encounter-s.qualify)
+ el('none').textContent=pct(1-s.encounter)
+ el('note').textContent='按年初全部股数计算，够配千元的组合占 '+pct(s.actual)+'。此处只核对资格，不计入策略收益。'
+ el('years').innerHTML=['2019','2020','2021','2022'].map(k=>{
+  const r=bounds[k][m],a=avg(r.net),width=Math.abs(a)*50/30
+  return '<div class="row '+(k===y?'active':'')+'"><span>'+k+'</span><div class="track"><i class="'+tone(a)+'" style="left:'+(a<0?50-width:50)+'%;width:'+width+'%"></i></div><b class="'+tone(a)+'">'+money(a)+'</b><span>'+pct(avg(r.loss))+'</span></div>'
+ }).join('')
+ el('flex').textContent='无须常备现金，每次都能足额缴款，仅按实际占款天数扣息，平均每户每年 '+money(s.flexExact)+' 元。此参照固定按开盘卖出、15 基点费用和 2% 年息计算。'
+}
+el('year').onchange=el('mode').onchange=update
+update()
+</script>
+</html>

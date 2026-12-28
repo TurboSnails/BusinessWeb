@@ -1,0 +1,34 @@
+{
+  "2019": {
+    "draws": 100000,
+    "uniqueEventSets": 388,
+    "qualifyingStocks": 26,
+    "encounterStocks": 57,
+    "fullSharesStocks": 46,
+    "noExercise": 83591
+  },
+  "2020": {
+    "draws": 100000,
+    "uniqueEventSets": 688,
+    "qualifyingStocks": 34,
+    "encounterStocks": 79,
+    "fullSharesStocks": 57,
+    "noExercise": 79401
+  },
+  "2021": {
+    "draws": 100000,
+    "uniqueEventSets": 95,
+    "qualifyingStocks": 13,
+    "encounterStocks": 51,
+    "fullSharesStocks": 28,
+    "noExercise": 91713
+  },
+  "2022": {
+    "draws": 100000,
+    "uniqueEventSets": 70,
+    "qualifyingStocks": 11,
+    "encounterStocks": 51,
+    "fullSharesStocks": 22,
+    "noExercise": 92832
+  }
+}
