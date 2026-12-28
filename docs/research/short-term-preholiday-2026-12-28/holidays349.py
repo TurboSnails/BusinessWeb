@@ -44,16 +44,16 @@ def main():
         a = max(j for j in peers if j < i)
         b = min(j for j in peers if j > i)
         rows.append(
-            dict(
-                holiday=h.date(),
-                name=regular[h],
-                entry=dates[i - 1].date(),
-                exit=t.date(),
-                reopen=dates[i + 1].date(),
-                early=t in c.early_closes,
-                prior=dates[a].date(),
-                later=dates[b].date(),
-            )
+            {
+                "holiday": h.date(),
+                "name": regular[h],
+                "entry": dates[i - 1].date(),
+                "exit": t.date(),
+                "reopen": dates[i + 1].date(),
+                "early": t in c.early_closes,
+                "prior": dates[a].date(),
+                "later": dates[b].date(),
+            }
         )
     z = pd.DataFrame(rows)
     assert (
