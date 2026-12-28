@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { parsePoolBars, computePoolTurnoverRatio, loadHsiUniverse } from './market-cycle-hsi-pool.mjs'
+import { parsePoolBars, computePoolTurnoverRatio, loadHsiUniverse, usablePoolCache } from './market-cycle-hsi-pool.mjs'
 
 const TODAY = '2026-10-19'
 const calendar = []
@@ -55,4 +55,12 @@ test('universe must be the confirmed, fresh HSI list', () => {
   assert.equal(loadHsiUniverse(ok, TODAY).codes.length, 80)
   assert.throws(() => loadHsiUniverse({ ...ok, universes: { hsi: { ...ok.universes.hsi, date: '2026-09-01' } } }, TODAY), /超过14天/)
   assert.throws(() => loadHsiUniverse({ ...ok, universes: { hsi: { ...ok.universes.hsi, status: 'missing' } } }, TODAY), /无效/)
+})
+
+test('pool cache fetched before the close of its last session is refetched', () => {
+  const bars = [['2026-12-23', 100], ['2026-12-24', 40]]
+  assert.equal(usablePoolCache({ fetchedAt: '2026-12-24T02:17:39.000Z', bars }, '2026-12-24'), false)
+  assert.equal(usablePoolCache({ fetchedAt: '2026-12-24T14:51:28.000Z', bars }, '2026-12-24'), true)
+  assert.equal(usablePoolCache({ fetchedAt: '2026-12-24T14:51:28.000Z', bars }, '2026-12-28'), false)
+  assert.equal(usablePoolCache(bars, '2026-12-24'), false)
 })

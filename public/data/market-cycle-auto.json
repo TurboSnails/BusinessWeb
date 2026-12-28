@@ -44,7 +44,7 @@
   {
    "id": "www.hsi.com.hk",
    "url": "https://www.hsi.com.hk",
-   "fetchedAt": "2026-12-27T22:53:25.176Z"
+   "fetchedAt": "2026-12-28T11:24:45.397Z"
   },
   {
    "id": "www.szse.cn",
@@ -53,7 +53,7 @@
   }
  ],
  "asOf": "2026-12-27",
- "generatedAt": "2026-12-28T10:35:01.012Z",
+ "generatedAt": "2026-12-28T11:24:45.397Z",
  "frequency": "daily",
  "expectedLagDays": 7,
  "calendar": "days",
@@ -61,7 +61,7 @@
   "facts[].value": "见 facts[].unit"
  },
  "currency": null,
- "status": "partial",
+ "status": "complete",
  "facts": [
   {
    "market": "csi300",
@@ -11300,10 +11300,10 @@
    "unit": "港元",
    "kind": "observed",
    "frequency": "weekly",
-   "description": "恒生官方Index Performance Summary中Hang Seng Index恒指自身Index Turnover(Mn)×100万=港元，非Market Turnover全港金额；完整周2026-12-21~2026-12-27共4个真实交易日，日均593.57亿港元；原始日报档案覆盖2026-09-01~2026-12-24共81日。尚缺此前完整52周同口径档案，当前金额仅展示，不计资金票。逐日官方来源：2026-12-21 https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Fcontents%2Fen%2Findexes%2Freport%2Fhsi%2Fidx_21Dec26.csv；2026-12-22 https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Fcontents%2Fen%2Findexes%2Freport%2Fhsi%2Fidx_22Dec26.csv；2026-12-23 https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Fcontents%2Fen%2Findexes%2Freport%2Fhsi%2Fidx_23Dec26.csv；2026-12-24 https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Fcontents%2Fen%2Findexes%2Freport%2Fhsi%2Fidx_24Dec26.csv",
+   "description": "恒生官方Index Performance Summary中Hang Seng Index恒指自身Index Turnover(Mn)×100万=港元，非Market Turnover全港金额；完整周2026-12-21~2026-12-27共4个真实交易日，日均593.57亿港元；原始日报档案覆盖2026-11-02~2026-12-28共40日。尚缺此前完整52周同口径档案，当前金额仅展示，不计资金票。逐日官方来源：2026-12-21 https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Fcontents%2Fen%2Findexes%2Freport%2Fhsi%2Fidx_21Dec26.csv；2026-12-22 https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Fcontents%2Fen%2Findexes%2Freport%2Fhsi%2Fidx_22Dec26.csv；2026-12-23 https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Fcontents%2Fen%2Findexes%2Freport%2Fhsi%2Fidx_23Dec26.csv；2026-12-24 https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Fcontents%2Fen%2Findexes%2Freport%2Fhsi%2Fidx_24Dec26.csv",
    "availableAt": null,
    "firstSeenAt": "2026-12-26T22:48:47.496Z",
-   "fetchedAt": "2026-12-27T22:53:25.176Z"
+   "fetchedAt": "2026-12-28T11:24:45.397Z"
   },
   {
    "metricId": "pe_history_5y_percentile",
@@ -13057,6 +13057,20 @@
   },
   {
    "metricId": "turnover_ratio_52w",
+   "market": "hsi",
+   "value": 0.549175,
+   "observationDate": "2026-12-24",
+   "source": "https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/content/gcs/download?resource=%2Fpublic-website%2Fwebapp%2Fcontents%2Fen%2Findexes%2Freport%2Fhsi%2Fidx_24Dec26.csv",
+   "unit": "倍",
+   "kind": "observed",
+   "frequency": "weekly",
+   "description": "恒指当前成分池口径：官方日报只开放约40个交易日，无法直接取得恒指自身52周成交额，改用名单2026-12-22的95只成分逐股成交额（腾讯日线，港元）加总。恒指Index Turnover即成分股成交额之和；本完整周4个交易日与官方日报逐日核对，最大偏差0.00%（门槛0.5%），官方档案40日中40日吻合（不吻合日期为旧名单期间）。基准仅用上市满一年的95只（占本周成交额100.0%），完整周日均593.57亿港元，此前52周2025-12-22~2026-12-20共245个交易日日均1080.84亿港元；比值0.5492。历史期按当前成分回看，与当时官方指数成交额存在成分变更差异（实测约3%~7%），属同池比较口径。",
+   "availableAt": null,
+   "firstSeenAt": "2026-12-28T11:24:45.397Z",
+   "fetchedAt": "2026-12-28T11:24:45.397Z"
+  },
+  {
+   "metricId": "turnover_ratio_52w",
    "market": "hstech",
    "value": 0.652322,
    "observationDate": "2026-10-16",
@@ -13210,10 +13224,7 @@
    "fetchedAt": "2026-12-27T22:53:25.176Z"
   }
  ],
- "issues": [
-  "hsi-turnover: 成分池52周基准未发布：成分池成交额与官方Index Turnover不符：2026-12-24 偏差-8.73%，可能名单已变更，不发布",
-  "hsi-turnover: 档案81日(2026-09-01~2026-12-24)；暂不能用官方档案计算52周比：历史不足前52周"
- ],
+ "issues": [],
  "erpWindow": {
   "windowStart": "2021-12-27",
   "end": "2026-12-25",
