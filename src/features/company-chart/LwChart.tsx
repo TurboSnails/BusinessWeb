@@ -16,6 +16,7 @@ import {
   MA_PERIODS, chartLevels, chartSummary, currencyUnit, fmtPrice, isRedUp, movingAverage, toCandleData, toVolumeData, withAlpha,
   type ChartLevel,
 } from './lwModel'
+import { useRepaintOnTheme } from '../sky/chartTheme'
 import { LEVEL_STYLE, MA_COLOR, token } from './lwTheme'
 import './company-chart.css'
 
@@ -62,21 +63,26 @@ function ChartCanvas({ lib, rows, period, levels, market, label, describedBy, on
   const host = useRef<HTMLDivElement>(null)
   const hoverRef = useRef(onHover)
   hoverRef.current = onHover
+  const repaint = useRef<(() => void) | null>(null)
 
   useEffect(() => {
     const el = host.current
     if (!el || !rows.length) return
     const redUp = isRedUp(market)
-    const rise = token(redUp ? '--up' : '--down'), fall = token(redUp ? '--down' : '--up')
+    // 颜色都写成函数：换昼夜时重新读一次
+    const rise = (): string => token(redUp ? '--up' : '--down'), fall = (): string => token(redUp ? '--down' : '--up')
+    const background = () => ({ type: lib.ColorType.Solid, color: token('--bg-card') })
+    const grid = () => ({ vertLines: { color: withAlpha(token('--border-subtle'), 0.6) }, horzLines: { color: withAlpha(token('--border-subtle'), 0.9) } })
+    const candleColors = () => ({ upColor: rise(), downColor: fall(), wickUpColor: rise(), wickDownColor: fall() })
     const chart: IChartApi = lib.createChart(el, {
       autoSize: true,
       layout: {
-        background: { type: lib.ColorType.Solid, color: token('--bg-card') },
+        background: background(),
         textColor: token('--text-secondary'),
         fontSize: 11,
         attributionLogo: true,
       },
-      grid: { vertLines: { color: withAlpha(token('--border-subtle'), 0.6) }, horzLines: { color: withAlpha(token('--border-subtle'), 0.9) } },
+      grid: grid(),
       rightPriceScale: { borderColor: token('--border-subtle') },
       timeScale: { borderColor: token('--border-subtle'), rightOffset: 4 },
       crosshair: { mode: lib.CrosshairMode.Normal },
@@ -87,7 +93,7 @@ function ChartCanvas({ lib, rows, period, levels, market, label, describedBy, on
     })
     const inScale = levels.filter(l => l.inAutoscale).map(l => l.value)
     const candles = chart.addSeries(lib.CandlestickSeries, {
-      upColor: rise, downColor: fall, wickUpColor: rise, wickDownColor: fall, borderVisible: false,
+      ...candleColors(), borderVisible: false,
       priceLineVisible: false,
       // 让纵轴自动范围包含研究价位线（仅最新收盘 1/3–3 倍以内的线）
       autoscaleInfoProvider: (base: () => { priceRange: { minValue: number; maxValue: number } | null } | null) => {
@@ -101,20 +107,36 @@ function ChartCanvas({ lib, rows, period, levels, market, label, describedBy, on
 
     const volume = chart.addSeries(lib.HistogramSeries, { priceScaleId: '', priceFormat: { type: 'volume' }, priceLineVisible: false, lastValueVisible: false })
     volume.priceScale().applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } })
-    volume.setData(toVolumeData(rows, withAlpha(rise, 0.45), withAlpha(fall, 0.45)))
+    const paintVolume = (): void => volume.setData(toVolumeData(rows, withAlpha(rise(), 0.45), withAlpha(fall(), 0.45)))
+    paintVolume()
 
-    for (const n of MA_PERIODS) {
+    const averages = MA_PERIODS.map(n => {
       const ma = chart.addSeries(lib.LineSeries, { color: token(MA_COLOR[n]), lineWidth: 2, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false })
       ma.setData(movingAverage(rows, n))
-    }
+      return { n, ma }
+    })
 
-    for (const l of levels) {
+    const priceLines = levels.map(l => {
       const style = LEVEL_STYLE[l.key]
-      candles.createPriceLine({
+      const line = candles.createPriceLine({
         price: l.value, color: token(style.color), lineWidth: 1,
         lineStyle: style.dash === 'dashed' ? lib.LineStyle.Dashed : lib.LineStyle.Dotted,
         axisLabelVisible: true, title: l.short,
       })
+      return { color: style.color, line }
+    })
+
+    repaint.current = () => {
+      chart.applyOptions({
+        layout: { background: background(), textColor: token('--text-secondary') },
+        grid: grid(),
+        rightPriceScale: { borderColor: token('--border-subtle') },
+        timeScale: { borderColor: token('--border-subtle') },
+      })
+      candles.applyOptions(candleColors())
+      paintVolume()
+      for (const { n, ma } of averages) ma.applyOptions({ color: token(MA_COLOR[n]) })
+      for (const { color, line } of priceLines) line.applyOptions({ color: token(color) })
     }
 
     const n = rows.length
@@ -128,10 +150,12 @@ function ChartCanvas({ lib, rows, period, levels, market, label, describedBy, on
     }
     chart.subscribeCrosshairMove(move)
     return () => {
+      repaint.current = null
       chart.unsubscribeCrosshairMove(move)
       chart.remove()
     }
   }, [lib, rows, levels, market, period])
+  useRepaintOnTheme(repaint)
 
   return <div ref={host} className="cc-lw__canvas" role="img" aria-label={label} aria-describedby={describedBy} />
 }

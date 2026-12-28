@@ -1,14 +1,8 @@
 // LwChart 配色：canvas 不认 CSS 变量，绘制前从 :root 读出 src/index.css 里 token 的实际值（不在代码里重复写色值）。
-// 读不到（SSR / 未加载样式表）时退回中性灰，保证图仍能画出来。
+// 读取函数与换昼夜重新上色见 features/sky/chartTheme.ts。
 import type { LevelKey } from './levelsModel'
 
-export function token(name: string): string {
-  try {
-    const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim()
-    if (v) return v
-  } catch { /* SSR */ }
-  return 'gray'
-}
+export { token } from '../sky/chartTheme'
 
 /** 价位线配色：避开涨跌色；情景用虚线，DCF 用点线 */
 export const LEVEL_STYLE: Record<LevelKey, { color: string; dash: 'dashed' | 'dotted' }> = {

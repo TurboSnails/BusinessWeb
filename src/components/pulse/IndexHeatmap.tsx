@@ -1,4 +1,5 @@
 import { monthDay } from '../../utils/monthDay'
+import { useThemeName } from '../../features/sky/useSky'
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { CSI500_ASOF, CSI500_CONSTITUENTS } from '../../data/csi500'
 import { HK_INDEX_NAMES } from '../../data/hsi'
@@ -138,12 +139,16 @@ const COLOR_CAP = 5
 function mix(a: [number, number, number], b: [number, number, number], t: number): string {
   return `rgb(${Math.round(a[0] + (b[0] - a[0]) * t)},${Math.round(a[1] + (b[1] - a[1]) * t)},${Math.round(a[2] + (b[2] - a[2]) * t)})`
 }
-const RED: [number, number, number] = [220, 38, 38]
-const GREEN: [number, number, number] = [22, 163, 74]
-function blockColor(change: number | null, greenUp = false): string {
-  if (change === null || !isFinite(change)) return '#d1d5db'
+type Rgb = [number, number, number]
+// 色块是按涨跌幅现算的，写不进 CSS 变量：白天、夜里各一套端点（夜里中性色压暗，不刺眼）
+const TILE: Record<'light' | 'dark', { red: Rgb; green: Rgb; neutral: Rgb; missing: Rgb }> = {
+  light: { red: [220, 38, 38], green: [22, 163, 74], neutral: [226, 232, 240], missing: [209, 213, 219] },
+  dark: { red: [196, 52, 58], green: [18, 122, 70], neutral: [52, 63, 108], missing: [75, 82, 120] },
+}
+function blockColor(change: number | null, greenUp: boolean, theme: 'light' | 'dark'): string {
+  const { red: RED, green: GREEN, neutral, missing } = TILE[theme]
+  if (change === null || !isFinite(change)) return mix(missing, missing, 0)
   const t = Math.min(1, Math.abs(change) / COLOR_CAP)
-  const neutral: [number, number, number] = [226, 232, 240]
   return change >= 0 ? mix(neutral, greenUp ? GREEN : RED, t) : mix(neutral, greenUp ? RED : GREEN, t)
 }
 // 白字、深色字哪个和底色反差大就用哪个：绿底一直用深色字，红底够深才换白字
@@ -293,6 +298,7 @@ export default function IndexHeatmap({ market, tick, active, onStocks }: Props):
   const flat = valid.filter(s => s.change === 0).length
   const times = valid.flatMap(s => s.quoteTime ? [s.quoteTime] : []).sort()
   const greenUp = !!cfg.greenUp
+  const theme = useThemeName()
   const upText = greenUp ? 'var(--down-ink)' : 'var(--up-ink)'
   const downText = greenUp ? 'var(--up-ink)' : 'var(--down-ink)'
   const upLight = greenUp ? '#86efac' : '#fca5a5'
@@ -315,7 +321,7 @@ export default function IndexHeatmap({ market, tick, active, onStocks }: Props):
         <span className="ihm__legend">
           {LEGEND.map(v => (
             <span key={v} className="ihm__legend-item">
-              <span className="ihm__swatch" style={{ background: blockColor(v, greenUp) }} />
+              <span className="ihm__swatch" style={{ background: blockColor(v, greenUp, theme) }} />
               <span className="ihm__legend-label">{v > 0 ? `+${v}` : v}%</span>
             </span>
           ))}
@@ -342,7 +348,7 @@ export default function IndexHeatmap({ market, tick, active, onStocks }: Props):
         {blocks.map(block => (
           <React.Fragment key={block.name}>
             {/* 行业外框 + 标题 */}
-            <div style={{ position: 'absolute', left: block.rect.x, top: block.rect.y, width: Math.max(0, block.rect.w), height: Math.max(0, block.rect.h), background: '#334155', boxSizing: 'border-box', border: '1px solid #ffffff' }} />
+            <div style={{ position: 'absolute', left: block.rect.x, top: block.rect.y, width: Math.max(0, block.rect.w), height: Math.max(0, block.rect.h), background: '#334155', boxSizing: 'border-box', border: '1px solid var(--bg-card)' }} />
             {block.header > 0 && (
               <div style={{
                 position: 'absolute', left: block.rect.x + 2, top: block.rect.y + 2, width: Math.max(0, block.rect.w - 4), height: block.header,
@@ -357,7 +363,7 @@ export default function IndexHeatmap({ market, tick, active, onStocks }: Props):
             )}
             {block.stocks.map(({ stock, rect }) => {
               const pct = stock.change
-              const background = blockColor(pct, greenUp)
+              const background = blockColor(pct, greenUp, theme)
               const textColor = labelColor(background)
               const pctText = pct !== null ? `${pct > 0 ? '+' : ''}${pct.toFixed(2)}%` : '--'
               const { fontSize, showLabel, showPct } = heatmapTextLayout(stock.name, pctText, rect)

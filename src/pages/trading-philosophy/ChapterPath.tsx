@@ -6,11 +6,11 @@ import { TableWrap } from '../../components/ui'
 export function ChapterPath(): JSX.Element {
   return (
   <section id="path" style={{
-    background: 'white',
+    background: 'var(--bg-card)',
     borderRadius: '12px',
     padding: '24px',
     marginBottom: '24px',
-    boxShadow: '0 2px 8px rgba(0,0,0,0.08)'
+    boxShadow: '0 2px 8px rgb(var(--shade) / 8%)'
   }}>
     <h2 style={{
       fontSize: '1.5rem',
@@ -42,7 +42,7 @@ export function ChapterPath(): JSX.Element {
             width: '100%',
             borderCollapse: 'collapse',
             fontSize: '0.9rem',
-            background: 'white',
+            background: 'var(--bg-card)',
             borderRadius: '8px',
             overflow: 'hidden'
           }}>
@@ -83,7 +83,7 @@ export function ChapterPath(): JSX.Element {
         <div style={{
           marginTop: '16px',
           padding: '12px',
-          background: 'rgba(255,255,255,0.6)',
+          background: 'color-mix(in srgb, var(--bg-card) 60%, transparent)',
           borderRadius: '8px',
           fontSize: '0.85rem',
           color: 'var(--accent-ink)'

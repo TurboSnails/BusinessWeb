@@ -9,11 +9,11 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
 }): JSX.Element {
   return (
   <section id="shu" style={{
-    background: 'white',
+    background: 'var(--bg-card)',
     borderRadius: '12px',
     padding: '24px',
     marginBottom: '24px',
-    boxShadow: '0 2px 8px rgba(0,0,0,0.08)'
+    boxShadow: '0 2px 8px rgb(var(--shade) / 8%)'
   }}>
     <h2 style={{
       fontSize: '1.5rem',
@@ -94,7 +94,7 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
                   key={index}
                   style={{
                     borderBottom: '1px solid var(--border-subtle)',
-                    background: index % 2 === 0 ? 'white' : 'var(--bg-secondary)'
+                    background: index % 2 === 0 ? 'var(--bg-card)' : 'var(--bg-secondary)'
                   }}
                 >
                   <td style={{ padding: '12px', fontWeight: '600', color: 'var(--text-primary)' }}>{row.stage}</td>
@@ -164,7 +164,7 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
             width: '100%',
             borderCollapse: 'collapse',
             fontSize: '0.85rem',
-            background: 'white',
+            background: 'var(--bg-card)',
             borderRadius: '8px',
             overflow: 'hidden'
           }}>
@@ -194,7 +194,7 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
         <div style={{
           marginTop: '12px',
           padding: '10px',
-          background: 'rgba(255,255,255,0.6)',
+          background: 'color-mix(in srgb, var(--bg-card) 60%, transparent)',
           borderRadius: '6px',
           fontSize: '0.85rem',
           color: 'var(--accent-ink)'
@@ -262,23 +262,23 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
             borderCollapse: 'separate',
             borderSpacing: 0,
             fontSize: '0.95rem',
-            background: 'white',
+            background: 'var(--bg-card)',
             borderRadius: '12px',
             overflow: 'hidden'
           }}>
             <thead>
               <tr style={{
                 background: 'var(--accent)',
-                color: '#ffffff'
+                color: 'var(--on-accent)'
               }}>
                 <th style={{
                   padding: '18px 16px',
                   textAlign: 'left',
                   fontWeight: '700',
-                  color: '#ffffff',
+                  color: 'var(--on-accent)',
                   fontSize: '1rem',
                   letterSpacing: '0.3px',
-                  textShadow: '0 1px 2px rgba(0, 0, 0, 0.1)'
+                  textShadow: '0 1px 2px rgb(var(--shade) / 10%)'
                 }}>
                   策略类型
                 </th>
@@ -286,10 +286,10 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
                   padding: '18px 16px',
                   textAlign: 'left',
                   fontWeight: '700',
-                  color: '#ffffff',
+                  color: 'var(--on-accent)',
                   fontSize: '1rem',
                   letterSpacing: '0.3px',
-                  textShadow: '0 1px 2px rgba(0, 0, 0, 0.1)'
+                  textShadow: '0 1px 2px rgb(var(--shade) / 10%)'
                 }}>
                   适用周期
                 </th>
@@ -297,10 +297,10 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
                   padding: '18px 16px',
                   textAlign: 'left',
                   fontWeight: '700',
-                  color: '#ffffff',
+                  color: 'var(--on-accent)',
                   fontSize: '1rem',
                   letterSpacing: '0.3px',
-                  textShadow: '0 1px 2px rgba(0, 0, 0, 0.1)'
+                  textShadow: '0 1px 2px rgb(var(--shade) / 10%)'
                 }}>
                   核心信号
                 </th>
@@ -308,10 +308,10 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
                   padding: '18px 16px',
                   textAlign: 'center',
                   fontWeight: '700',
-                  color: '#ffffff',
+                  color: 'var(--on-accent)',
                   fontSize: '1rem',
                   letterSpacing: '0.3px',
-                  textShadow: '0 1px 2px rgba(0, 0, 0, 0.1)'
+                  textShadow: '0 1px 2px rgb(var(--shade) / 10%)'
                 }}>
                   仓位
                 </th>
@@ -361,7 +361,7 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
                     transition: 'all 0.2s ease'
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.background = 'white'
+                    e.currentTarget.style.background = 'var(--bg-card)'
                     e.currentTarget.style.boxShadow = `0 4px 12px color-mix(in srgb, ${row.borderColor} 25%, transparent)`
                     e.currentTarget.style.transform = 'scale(1.01)'
                   }}
@@ -407,11 +407,11 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
                     fontSize: '1.1rem'
                   }}>
                     <span style={{
-                      background: 'white',
+                      background: 'var(--bg-card)',
                       padding: '6px 14px',
                       borderRadius: '8px',
                       display: 'inline-block',
-                      boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
+                      boxShadow: '0 2px 4px rgb(var(--shade) / 10%)',
                       border: `2px solid ${row.borderColor}`
                     }}>
                       {row.position}
@@ -443,7 +443,7 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
 
       <div style={{ marginBottom: '24px' }}>
         <div style={{
-          background: 'white',
+          background: 'var(--bg-card)',
           border: '2px solid var(--border-subtle)',
           borderRadius: '12px',
           padding: '20px',
@@ -464,7 +464,7 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
               width: '32px',
               height: '32px',
               background: 'var(--up)',
-              color: 'white',
+              color: 'var(--on-accent)',
               borderRadius: '8px',
               fontWeight: '700',
               fontSize: '1rem'
@@ -497,7 +497,7 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
         </div>
 
         <div style={{
-          background: 'white',
+          background: 'var(--bg-card)',
           border: '2px solid var(--border-subtle)',
           borderRadius: '12px',
           padding: '20px',
@@ -518,7 +518,7 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
               width: '32px',
               height: '32px',
               background: 'var(--up)',
-              color: 'white',
+              color: 'var(--on-accent)',
               borderRadius: '8px',
               fontWeight: '700',
               fontSize: '1rem'
@@ -549,7 +549,7 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
         </div>
 
         <div style={{
-          background: 'white',
+          background: 'var(--bg-card)',
           border: '2px solid var(--border-subtle)',
           borderRadius: '12px',
           padding: '20px',
@@ -570,7 +570,7 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
               width: '32px',
               height: '32px',
               background: 'var(--up)',
-              color: 'white',
+              color: 'var(--on-accent)',
               borderRadius: '8px',
               fontWeight: '700',
               fontSize: '1rem'
@@ -602,7 +602,7 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
         </div>
 
         <div style={{
-          background: 'white',
+          background: 'var(--bg-card)',
           border: '2px solid var(--border-subtle)',
           borderRadius: '12px',
           padding: '20px'
@@ -622,7 +622,7 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
               width: '32px',
               height: '32px',
               background: 'var(--up)',
-              color: 'white',
+              color: 'var(--on-accent)',
               borderRadius: '8px',
               fontWeight: '700',
               fontSize: '1rem'
@@ -701,7 +701,7 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
                         key={index}
                         style={{
                           borderBottom: '1px solid var(--border-subtle)',
-                          background: index % 2 === 0 ? 'white' : 'var(--bg-secondary)'
+                          background: index % 2 === 0 ? 'var(--bg-card)' : 'var(--bg-secondary)'
                         }}
                       >
                         <td style={{ padding: '12px', color: 'var(--text-secondary)' }}>{row.phenomenon}</td>
@@ -743,7 +743,7 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
                   如果炸板当天放出了近期"天量"，OBV 瞬间跳升一个大台阶。接下来的 2-3 天，股价虽然在回调，但 OBV 指标仅仅是小幅回落，依然停留在那个高台阶上。
                 </div>
                 <div style={{
-                  background: 'white',
+                  background: 'var(--bg-card)',
                   padding: '12px',
                   borderRadius: '6px',
                   color: 'var(--down-ink)',
@@ -766,7 +766,7 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
                   如果炸板后，接下来的几天 OBV 迅速跌回到了起涨点。
                 </div>
                 <div style={{
-                  background: 'white',
+                  background: 'var(--bg-card)',
                   padding: '12px',
                   borderRadius: '6px',
                   color: 'var(--up-ink)',

@@ -64,3 +64,6 @@
 .pw-track select { flex: 1; min-width: 0; width: 0; }
 .pw-grid > div { min-width: 0; }
 .pw-grid > div:last-child { grid-template-columns: minmax(0,1fr); }
+
+/* 夜里底色深，原来的系列色看不清，换亮一档 */
+:root[data-theme='dark'] .pr-nav button[data-view=simulate] { --ink: #b3a5ec; }

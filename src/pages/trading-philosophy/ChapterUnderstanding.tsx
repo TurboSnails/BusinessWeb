@@ -5,11 +5,11 @@ import { Brain, Target, Lightbulb } from 'lucide-react'
 export function ChapterUnderstanding(): JSX.Element {
   return (
   <section id="understanding" style={{
-    background: 'white',
+    background: 'var(--bg-card)',
     borderRadius: '12px',
     padding: '24px',
     marginBottom: '24px',
-    boxShadow: '0 2px 8px rgba(0,0,0,0.08)'
+    boxShadow: '0 2px 8px rgb(var(--shade) / 8%)'
   }}>
     <h2 style={{
       fontSize: '1.5rem',
@@ -115,7 +115,7 @@ export function ChapterUnderstanding(): JSX.Element {
           这套体系最反直觉的地方是:<strong>它教你大部分时间什么都不做</strong>。
         </p>
         <div style={{
-          background: 'white',
+          background: 'var(--bg-card)',
           padding: '16px',
           borderRadius: '8px',
           fontFamily: 'monospace',

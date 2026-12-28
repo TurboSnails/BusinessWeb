@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import type { Time } from 'lightweight-charts'
+import { token, useRepaintOnTheme } from '../sky/chartTheme'
 import { CHART_RANGES, holdLine, holdSegments, rangeStart, type ChartRange } from './plan-chart'
 import type { PlanBar, PlanResult } from './plan-trades'
 import './plan-chart.css'
@@ -12,6 +13,7 @@ export function PlanPriceChart({ bars, plans, name }: { bars: PlanBar[]; plans: 
   const [range, setRange] = useState<ChartRange>('3y')
   const [failed, setFailed] = useState('')
   const host = useRef<HTMLDivElement>(null)
+  const repaint = useRef<(() => void) | null>(null)
   const plan = plans.find(p => p.key === planKey) ?? plans[0]
   const start = useMemo(() => rangeStart(bars, range), [bars, range])
   const rows = useMemo(() => bars.filter(b => b.date >= start), [bars, start])
@@ -24,15 +26,22 @@ export function PlanPriceChart({ bars, plans, name }: { bars: PlanBar[]; plans: 
     let live = true
     import('lightweight-charts').then(lib => {
       if (!live || !host.current) return
-      const theme = getComputedStyle(host.current)
+      const el = host.current
       // Tokens live on :root in index.css; the canvas library needs resolved values.
-      const color = (token: string): string => theme.getPropertyValue(token).trim()
-      const rise = color('--up'), fall = color('--down')
-      chart = lib.createChart(host.current, {
+      const color = (name: string): string => token(name, el)
+      const look = () => ({
+        layout: { background: { type: lib.ColorType.Solid, color: color('--bg-card') }, textColor: color('--text-secondary'), panes: { separatorColor: color('--border-subtle') } },
+        rightPriceScale: { borderColor: color('--border-subtle') },
+        timeScale: { borderColor: color('--border-subtle') },
+        grid: { vertLines: { color: color('--border-subtle') }, horzLines: { color: color('--border-subtle') } },
+      })
+      chart = lib.createChart(el, {
         autoSize: true,
-        layout: { background: { type: lib.ColorType.Solid, color: color('--bg-card') }, textColor: color('--text-secondary'), attributionLogo: true },
+        layout: { ...look().layout, attributionLogo: true },
+        grid: look().grid,
         localization: { locale: 'zh-CN', dateFormat: 'yyyy-MM-dd' },
-        rightPriceScale: { scaleMargins: { top: 0.06, bottom: 0.14 } },
+        rightPriceScale: { ...look().rightPriceScale, scaleMargins: { top: 0.06, bottom: 0.14 } },
+        timeScale: look().timeScale,
         handleScroll: { mouseWheel: false, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
         handleScale: { mouseWheel: false, pinch: true, axisPressedMouseMove: true, axisDoubleClickReset: true },
       })
@@ -45,14 +54,23 @@ export function PlanPriceChart({ bars, plans, name }: { bars: PlanBar[]; plans: 
       price.setData(rows.map(r => ({ time: r.date as Time, value: r.close })))
       const hold = chart.addSeries(lib.LineSeries, { color: color('--accent'), lineWidth: 3, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false, autoscaleInfoProvider: () => null })
       hold.setData(holdLine(rows, segments).map(p => ({ ...p, time: p.time as Time })))
-      lib.createSeriesMarkers(price, trades.map(s => ({
+      const marks = () => trades.map(s => ({
         time: s.date as Time, position: s.side === 'buy' ? 'belowBar' as const : 'aboveBar' as const,
-        shape: s.side === 'buy' ? 'arrowUp' as const : 'arrowDown' as const, color: s.side === 'buy' ? rise : fall,
-      })))
+        shape: s.side === 'buy' ? 'arrowUp' as const : 'arrowDown' as const, color: s.side === 'buy' ? color('--up') : color('--down'),
+      }))
+      const markers = lib.createSeriesMarkers(price, marks())
       chart.timeScale().fitContent()
+      const created = chart
+      repaint.current = () => {
+        created.applyOptions(look())
+        price.applyOptions({ color: color('--text-secondary') })
+        hold.applyOptions({ color: color('--accent') })
+        markers.setMarkers(marks())
+      }
     }).catch(() => { if (live) setFailed('图表暂时无法绘制，可刷新重试；下方表格数据不受影响。') })
-    return () => { live = false; chart?.remove() }
+    return () => { live = false; repaint.current = null; chart?.remove() }
   }, [rows, segments, trades, plan])
+  useRepaintOnTheme(repaint)
 
   const holding = segments.at(-1)?.to === null
   return (

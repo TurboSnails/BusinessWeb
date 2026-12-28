@@ -5,11 +5,11 @@ import { Sparkles, Target, Clock, Shield, BarChart2, Star } from 'lucide-react'
 export function ChapterOptimization(): JSX.Element {
   return (
   <section id="optimization" style={{
-    background: 'white',
+    background: 'var(--bg-card)',
     borderRadius: '12px',
     padding: '24px',
     marginBottom: '24px',
-    boxShadow: '0 2px 8px rgba(0,0,0,0.08)'
+    boxShadow: '0 2px 8px rgb(var(--shade) / 8%)'
   }}>
     <h2 style={{
       fontSize: '1.5rem',
@@ -54,7 +54,7 @@ export function ChapterOptimization(): JSX.Element {
             <div
               key={index}
               style={{
-                background: 'white',
+                background: 'var(--bg-card)',
                 padding: '12px',
                 borderRadius: '8px',
                 border: '1px solid var(--system-green-light)'

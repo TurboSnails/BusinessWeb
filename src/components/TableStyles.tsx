@@ -6,9 +6,9 @@ export const tableWrapperStyle: React.CSSProperties = {
   marginTop: '24px',
   WebkitOverflowScrolling: 'touch',
   borderRadius: '16px',
-  boxShadow: '0 4px 12px rgba(0,0,0,0.04)',
-  border: '1px solid rgba(0,0,0,0.05)',
-  background: 'white'
+  boxShadow: '0 4px 12px rgb(var(--shade) / 4%)',
+  border: '1px solid var(--border-subtle)',
+  background: 'var(--bg-card)'
 }
 
 export const tableStyle: React.CSSProperties = {
@@ -30,7 +30,7 @@ export const thStyle: React.CSSProperties = {
   fontSize: '0.8rem',
   textTransform: 'uppercase',
   letterSpacing: '0.05em',
-  borderBottom: '1px solid rgba(0,0,0,0.05)',
+  borderBottom: '1px solid var(--border-subtle)',
   position: 'sticky',
   top: 0,
   zIndex: 10,
@@ -39,7 +39,7 @@ export const thStyle: React.CSSProperties = {
 
 export const tdStyle: React.CSSProperties = {
   padding: '16px 20px',
-  borderBottom: '1px solid rgba(0,0,0,0.05)',
+  borderBottom: '1px solid var(--border-subtle)',
   textAlign: 'left',
   color: 'var(--text-primary)',
   background: 'transparent',
@@ -64,14 +64,14 @@ export const contentStyle: React.CSSProperties = {
   background: 'var(--bg-card)',
   padding: '32px',
   borderRadius: '24px',
-  boxShadow: '0 2px 20px rgba(0,0,0,0.02)',
+  boxShadow: '0 2px 20px rgb(var(--shade) / 2%)',
   lineHeight: '1.6',
-  border: '1px solid rgba(0,0,0,0.04)'
+  border: '1px solid var(--border-subtle)'
 }
 
 // Helper to get row style
 export const getTrStyle = (isEven: boolean): React.CSSProperties => ({
-  background: isEven ? 'rgba(0,0,0,0.01)' : 'transparent',
+  background: isEven ? 'rgb(var(--wash) / 2%)' : 'transparent',
   transition: 'all 0.2s ease'
 })
 

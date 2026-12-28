@@ -326,3 +326,6 @@
   .cg-market-scales { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .cg-market-scale { padding-block: 7px; }
 }
+
+/* 夜里底色深，原来的系列色看不清，换亮一档 */
+:root[data-theme='dark'] .cg-page { --cg-strategy: #5fc489; }

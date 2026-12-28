@@ -140,3 +140,6 @@
 @media (pointer: coarse) {
   .tec-chip { min-height: 40px; }
 }
+
+/* 夜里底色深，原来的系列色看不清，换亮一档 */
+:root[data-theme='dark'] .tec-page { --tec-s6: #9a8cf0; }

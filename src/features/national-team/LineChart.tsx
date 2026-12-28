@@ -121,4 +121,5 @@ export function MiniSpark({ values, label }: { values: number[]; label: string }
   )
 }
 
-export const PALETTE = ['#5B7B65', '#C9794F', '#4A6FA5', '#B0555B', '#7A5C99', '#B8922E', '#3E8E8E', '#8C7B6B', '#6C8E3E', '#A0527C']
+// 系列色取有夜间值的变量；红绿只给涨跌，这里不用
+export const PALETTE = ['var(--accent)', 'var(--accent-warm)', 'var(--system-teal)', 'var(--system-purple)', 'var(--system-cyan)', 'var(--system-gray)', 'var(--seal)', 'var(--system-yellow)', 'var(--text-primary)', 'var(--warm-ink)']

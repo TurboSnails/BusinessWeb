@@ -41,7 +41,7 @@ export default function AIDiffusion(): JSX.Element {
         .mainland-content table tbody tr:hover {
           background: var(--accent-soft) !important;
           transform: scale(1.002);
-          box-shadow: 0 2px 8px rgba(102, 126, 234, 0.1);
+          box-shadow: 0 2px 8px rgb(var(--shade) / 10%);
         }
       `}</style>
       
