@@ -1,6 +1,6 @@
 # 短线策略分类总览
 
-L-159 至 L-380 · 107 组策略 · 222 个研究编号 · 221 份主文档 · 10 份复核明细 · 181 张交互图。L-178 与 L-179 共用一份报告。
+L-159 至 L-381 · 107 组策略 · 223 个研究编号 · 222 份主文档 · 10 份复核明细 · 182 张交互图。L-178 与 L-179 共用一份报告。
 
 [策略组表](short-term-groups.csv) · [逐项研究明细](short-term-studies.csv) · [研究登记簿](LEDGER.md)
 
@@ -658,10 +658,11 @@ L-159 至 L-380 · 107 组策略 · 222 个研究编号 · 221 份主文档 · 1
 
 **观察中** · 513520 每次平均避损 +0.626 个百分点
 
-十只中日经 225 的 513520、513000、513880、159866 过线。各自去掉最有利的连续 20 日后，仍平均少亏 0.429 至 0.656 个百分点。四只同日触发 121 次，六个起点各仅一至两次超过一直持有。净值首发时间未逐日验证。
+仅跳过买单进入观察。四只日经 ETF 同日触发 121 次，六个起点各仅一至两次胜持有。10 万元订单在近期 226 笔中均超过尾盘五分钟成交量的 1%，实际成交和净值首发时间未核实。高溢价时暂卖底仓四项均未过线。
 
 - [L-378 跨境 ETF 旧溢价与风险公告](short-term-qdii-stale-2026-12-29/RESULTS.md) · [方案](short-term-qdii-stale-2026-12-29/PLAN.md) · [交互图](short-term-qdii-stale-2026-12-29/viewer.html)
 - [L-379 日经 ETF 避损的行情集中度与同指数复测](short-term-qdii-concentration-2026-12-29/RESULTS.md) · [方案](short-term-qdii-concentration-2026-12-29/PLAN.md) · [交互图](short-term-qdii-concentration-2026-12-29/viewer.html)
+- [L-381 日经 ETF 的尾盘成交量与高溢价底仓择时](short-term-nikkei-execution-2026-12-29/RESULTS.md) · [方案](short-term-nikkei-execution-2026-12-29/PLAN.md) · [交互图](short-term-nikkei-execution-2026-12-29/viewer.html)
 
 ### 原油 LOF 高溢价时跳过买单或暂卖底仓
 

@@ -185,6 +185,12 @@ test('两站的短线报告、交互图与仓库附件都有对应目标', () =>
   assert.match(capacity380, /href="RESULTS.html"/)
   assert.match(capacity380, /单日最多占全天成交量/)
   assert.doesNotMatch(capacity380, /__DATA__/)
+  const nikkei381 = catalog[381].dir + '/viewer.html'
+  assert.ok(pages.get('research/short-term/short-term-review-2026-12-29.html').includes('href="' + nikkei381 + '"'))
+  const execution381 = pages.get('research/short-term/' + nikkei381)
+  assert.match(execution381, /href="RESULTS.html"/)
+  assert.match(execution381, /收盘前可成交时段/)
+  assert.doesNotMatch(execution381, /__DATA__/)
   const tracked = new Set(execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8', maxBuffer: 20_000_000 }).split('\0'))
   const repo = /^\/TurboSnails\/BusinessWeb\/(blob|tree)\/main\/(.+)$/
   for (const [name, html] of pages) {

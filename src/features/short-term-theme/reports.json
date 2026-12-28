@@ -220,5 +220,6 @@
   "377": {"title": "短持沪股换科创板申购额度", "dir": "short-term-ipo-position-2026-12-29", "chart": "viewer.html"},
   "378": {"title": "跨境 ETF 旧溢价与风险公告", "dir": "short-term-qdii-stale-2026-12-29", "chart": "viewer.html"},
   "379": {"title": "日经 ETF 避损的行情集中度与同指数复测", "dir": "short-term-qdii-concentration-2026-12-29", "chart": "viewer.html"},
-  "380": {"title": "高溢价时跳过原油 LOF 买单，或暂卖到信号消失", "dir": "short-term-oil-premium-2026-12-29", "chart": "viewer.html"}
+  "380": {"title": "高溢价时跳过原油 LOF 买单，或暂卖到信号消失", "dir": "short-term-oil-premium-2026-12-29", "chart": "viewer.html"},
+  "381": {"title": "日经 ETF 的尾盘成交量与高溢价底仓择时", "dir": "short-term-nikkei-execution-2026-12-29", "chart": "viewer.html"}
 }

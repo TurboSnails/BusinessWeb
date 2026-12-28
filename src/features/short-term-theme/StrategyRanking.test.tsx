@@ -6,7 +6,7 @@ import { catalog, levels, markets, selectStrategies } from './strategyCatalog'
 describe('短线策略回测分类', () => {
   it('每份报告只归入一组，复核不额外占用名额，分组分级完整', () => {
     const sources = catalog.flatMap(group => group.sources).sort((a, b) => a - b)
-    expect(sources).toEqual(Array.from({ length: 222 }, (_, i) => 159 + i))
+    expect(sources).toEqual(Array.from({ length: 223 }, (_, i) => 159 + i))
     expect(new Set(catalog.map(row => row.market))).toEqual(new Set(markets))
     expect(new Set(catalog.map(row => row.level))).toEqual(new Set(levels))
     const sorted = selectStrategies('', '', 'evidence')
@@ -31,16 +31,18 @@ describe('短线策略回测分类', () => {
     expect(selectStrategies('', '做 T', 'evidence').some(item => item.sources.includes(159))).toBe(true)
     expect(selectStrategies('A 股选股', '阴缩阳放', 'evidence').some(item => item.sources.includes(173))).toBe(true)
     expect(selectStrategies('', '', 'recent').slice(0, 10).map(row => row.sources)).toEqual([
-      [380], [378, 379], [377], [376], [375], [374], [373], [369, 370, 371, 372], [368], [367],
+      [378, 379, 381], [380], [377], [376], [375], [374], [373], [369, 370, 371, 372], [368], [367],
     ])
+    expect(selectStrategies('基金与指数', 'L-381', 'recent')[0].finding).toContain('暂卖底仓四项均未过线')
+    for (const days of ['5', '10']) expect(selectStrategies('', 'L-381', days)).toHaveLength(0)
     expect(selectStrategies('基金与指数', 'L-380', 'recent')[0]).toMatchObject({
       level: '有收益但未过线', sources: [380], metric: { label: '南方每次平均避损', value: '+0.693 个百分点' },
     })
     for (const days of ['5', '10']) expect(selectStrategies('', 'L-380', days)).toHaveLength(0)
     expect(selectStrategies('基金与指数', 'L-378', 'recent')[0]).toMatchObject({
-      level: '观察中', sources: [378, 379], metric: { label: '513520 每次平均避损', value: '+0.626 个百分点' },
+      level: '观察中', sources: [378, 379, 381], metric: { label: '513520 每次平均避损', value: '+0.626 个百分点' },
     })
-    expect(selectStrategies('基金与指数', 'L-379', 'recent').map(item => item.sources)).toEqual([[378, 379]])
+    expect(selectStrategies('基金与指数', 'L-379', 'recent').map(item => item.sources)).toEqual([[378, 379, 381]])
     expect(selectStrategies('', 'L-379', '5')).toHaveLength(0)
     expect(selectStrategies('', 'L-378', '5')).toHaveLength(0)
     expect(selectStrategies('', 'L-378', '10')).toHaveLength(0)

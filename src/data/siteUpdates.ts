@@ -20,7 +20,7 @@ export const SITE_UPDATES: readonly SiteUpdate[] = [
     id: 'short-term-ranking-2026-12-29',
     date: '2026-12-29',
     title: '短线策略已归档 107 组，10 组列入模拟观察',
-    description: '按市场和回测结论筛选，也能比较五日或十日平均净收益。展开回测依据可查原始报告、交互图和复核明细。新增原油 LOF 高溢价回测，可切换成交量上限，核对暂卖底仓的模拟结果。10 组观察策略仍待独立验证。',
+    description: '按市场和回测结论筛选，也能比较五日或十日平均净收益。展开回测依据可查原始报告、交互图和复核明细。新增日经 ETF 尾盘容量复核，可切换本金和成交时段。跳过买单列入观察，暂卖底仓未过线。10 组观察策略仍待独立验证。',
     href: '/invest/short-term-theme#st-ranking',
   },
   {
