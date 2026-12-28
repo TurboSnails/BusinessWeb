@@ -196,5 +196,6 @@
   "353": {"title": "强赎预警后暂卖可转债五天", "dir": "short-term-cb-warning-2026-12-28", "chart": "viewer.html"},
   "354": {"title": "信用申购可转债，中签后首日开盘卖", "dir": "short-term-cb-lottery-2026-12-28", "chart": "viewer.html"},
   "355": {"title": "每只申购 10 万元，只选大额转债", "dir": "short-term-cb-budget-2026-12-28", "chart": "viewer.html"},
-  "356": {"title": "信用申购转债，早期单账户样本复核", "dir": "short-term-cb-history-2026-12-28", "chart": "viewer.html"}
+  "356": {"title": "信用申购转债，早期单账户样本复核", "dir": "short-term-cb-history-2026-12-28", "chart": "viewer.html"},
+  "357": {"title": "转债信用申购的缴款峰值与补款风险", "dir": "short-term-cb-reserve-2026-12-28", "chart": "viewer.html"}
 }
