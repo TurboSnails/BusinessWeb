@@ -1,5 +1,6 @@
 /* /invest/my-plan「我的持仓」专用，只管布局；颜色、圆角、阴影走 refine.css 的变量和 rf-* 类。 */
-.investment-plan.ip-public > :is(.hf, .hf-top, .ip-local) { width: 100%; max-width: none; }
+/* .rf 不能省：investment-plan.css 的 46em 限宽优先级相同时，谁后加载谁生效，本机预览会只剩半页宽。 */
+.investment-plan.ip-public.rf > :is(.hf, .hf-top, .ip-local) { width: 100%; max-width: none; }
 .hf-top > div { flex: 1 1 20em; min-width: 0; }
 .hf :is(p, dl, dd, ol, ul) { margin: 0; }
 .hf :is(ol, ul) { padding: 0; list-style: none; }
