@@ -36,9 +36,9 @@ import { nextDates } from './dateList'
 
 const SHORT = { us: 'SPY ', qqq: 'QQQ ', cn: 'A 股', hk: '港股' }
 
-function useRules(day: string, attempt: number, recentPosture: boolean) {
+function useRules(day: string, attempt: number) {
   const [strategy, setStrategy] = useState<LoadedStrategy | null>()
-  const { data } = useDeskPosture(true, day, attempt, recentPosture)
+  const { data } = useDeskPosture(true, day, attempt)
   const composite = useCompositePosture(undefined, attempt)
   useEffect(() => {
     let alive = true
@@ -189,8 +189,8 @@ function useLatestMacro(enabled: boolean, attempt: number) {
  * attempt 大于 0 表示用户点了刷新，绕过缓存重读。
  * lazyMarkets：首页只在没有要处理的事时才需要市场提醒，到那时再读四个市场的数据；个股预警也只在每日决策页读。
  */
-export function useDailyOwner(day: string, { attempt = 0, lazyMarkets = false, nearMarkets = true, recentPosture = false }: { attempt?: number; lazyMarkets?: boolean; nearMarkets?: boolean; recentPosture?: boolean } = {}) {
-  const { loading, cap, plan, monthEnd, awaiting, spDrop } = useRules(day, attempt, recentPosture)
+export function useDailyOwner(day: string, { attempt = 0, lazyMarkets = false, nearMarkets = true }: { attempt?: number; lazyMarkets?: boolean; nearMarkets?: boolean } = {}) {
+  const { loading, cap, plan, monthEnd, awaiting, spDrop } = useRules(day, attempt)
   const rulesReady = useIdleAfter(!loading && monthEnd !== null)
   const marks = useOwnerMarks(rulesReady)
   const valuation = useOwnerValuation(rulesReady)

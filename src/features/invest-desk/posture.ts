@@ -41,8 +41,8 @@ export function parsePosture(raw: unknown, day: string, now = new Date()): Postu
 }
 
 // 与六维数据独立加载。刷新和切换市场时不让旧请求覆盖新读数。
-// recent：只要最新档位和近几个月的行（首页）。投资页和每日决策由 App.tsx 提前读完整文件，用不上切片。
-export function useDeskPosture(enabled: boolean, day: string, refresh: number, recent = false) {
+// 平时只要最新档位和近几个月的行；只有画时间线的投资决策仪表盘要整段历史（full）。
+export function useDeskPosture(enabled: boolean, day: string, refresh: number, full = false) {
   const [data,setData] = useState<PostureData | null>()
   const [attempt,retry] = useState(0)
   useEffect(()=>{
@@ -50,10 +50,10 @@ export function useDeskPosture(enabled: boolean, day: string, refresh: number, r
     const request = new AbortController()
     setData(undefined)
     const options = {signal:request.signal, fresh:refresh>0 || attempt>0, timeoutMs:20_000}
-    ;(recent ? loadDataSlice('macro-posture-recent.json', 'macro-posture-daily.json', body => Array.isArray(body.rows), options) : loadDataJson('macro-posture-daily.json', options))
+    ;(full ? loadDataJson('macro-posture-daily.json', options) : loadDataSlice('macro-posture-recent.json', 'macro-posture-daily.json', body => Array.isArray(body.rows), options))
       .then(raw=>{ if (!request.signal.aborted) setData(parsePosture(raw,day)) })
       .catch(()=>{ if (!request.signal.aborted) setData(null) })
     return ()=>request.abort()
-  },[enabled,day,refresh,attempt,recent])
+  },[enabled,day,refresh,attempt,full])
   return {data,retry:()=>retry(n=>n+1)}
 }

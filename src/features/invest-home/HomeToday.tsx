@@ -13,7 +13,7 @@ import { useLocalDay } from './useLocalDay'
 const TONE: Record<DailyHero['state'], string> = { task: 'watch', checking: 'unknown', gap: 'unknown', clear: 'ok', wait: 'ok' }
 
 function Card({ day }: { day: string }) {
-  const { owner, dates } = useDailyOwner(day, { lazyMarkets: true, recentPosture: true })
+  const { owner, dates } = useDailyOwner(day, { lazyMarkets: true })
   const { tasks, checking, nextReview, primary, result, retry } = useDailyTasks(true, owner)
   const hero = dailyHero({ tasks, checking, nextReview, rules: owner.rules })
   return <section className={hero.state === 'checking' ? 'dc-local hold-height' : 'dc-local'} style={hold(830, 605)} aria-label="今日投资事项">
