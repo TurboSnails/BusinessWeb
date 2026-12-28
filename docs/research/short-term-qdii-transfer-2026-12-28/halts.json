@@ -1,0 +1,1367 @@
+{
+  "AN202611271832100856": {
+    "day": "2026-11-27",
+    "code": "513100",
+    "tag": "to_close",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202611271832100856",
+    "sha256": "911a3bf6f121959fa5522d8915a0dfc12172d4863b403586fa1d45af823f491d"
+  },
+  "AN202611271832099216": {
+    "day": "2026-11-27",
+    "code": "513100",
+    "tag": "to_close",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202611271832099216",
+    "sha256": "ac18a38aa4271eb7d9a2664a4e222894fd791da4510aca7fc2df9d82f77f27cd"
+  },
+  "AN202611261832075282": {
+    "day": "2026-11-27",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202611261832075282",
+    "sha256": "890d96562f5d325ca2fb735d91c25b3a15111ee69af320cfdc4a4626c4ecff63"
+  },
+  "AN202611251832038105": {
+    "day": "2026-11-26",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202611251832038105",
+    "sha256": "07a04f04a04732996f0f44bc104e985b93b1c77210fffdcc88b0eb3b6385be59"
+  },
+  "AN202611241831998545": {
+    "day": "2026-11-25",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202611241831998545",
+    "sha256": "11acc3ea2a30c9045dd549f2e422c6f0817376794c7e01f9001b7423e27054e9"
+  },
+  "AN202611231831962826": {
+    "day": "2026-11-24",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202611231831962826",
+    "sha256": "713e7ddc3d2ce69472753664fe29b63773375352b144df9e7223f158403e303b"
+  },
+  "AN202611221831935286": {
+    "day": "2026-11-23",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202611221831935286",
+    "sha256": "bc70d62834bd1d9fee29eeac36935da88c3eed975bebf2c949c4362ca01263a8"
+  },
+  "AN202611191831866695": {
+    "day": "2026-11-20",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202611191831866695",
+    "sha256": "e2580a07e7a8418acd68336b097a475fcfe9099b6f3f0d08b2db9d3d78723aa0"
+  },
+  "AN202611181831833711": {
+    "day": "2026-11-19",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202611181831833711",
+    "sha256": "bb06fbdd23cef68857f0f6b33219c80a342e1dab7716d06b735ae1c895c72cc3"
+  },
+  "AN202611181831816829": {
+    "day": "2026-11-18",
+    "code": "513100",
+    "tag": "to_close",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202611181831816829",
+    "sha256": "93f3bcb051d4d5f1c35488e88113a011df42f3ec9676a1a5ea4044a71fcf40e7"
+  },
+  "AN202611181831815415": {
+    "day": "2026-11-18",
+    "code": "513100",
+    "tag": "to_close",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202611181831815415",
+    "sha256": "a1259e41993a6cc676df9bab87fc410bf8d153e6d37c5c2392f1b98924623f2f"
+  },
+  "AN202611171831792676": {
+    "day": "2026-11-18",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202611171831792676",
+    "sha256": "7c56c958e6ec28375e102cd5b661419b88eb4b95970d89d02f107e3de6d36286"
+  },
+  "AN202611161831758535": {
+    "day": "2026-11-17",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202611161831758535",
+    "sha256": "9a48d8c34b1721cc112156298caef327ace4bbd146c36c711c6fab93c02578e2"
+  },
+  "AN202611151831732174": {
+    "day": "2026-11-16",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202611151831732174",
+    "sha256": "bac0099f3f49ecae51d86c519262e0e484818a049511a692d7939d875f7a20f5"
+  },
+  "AN202611121831663385": {
+    "day": "2026-11-13",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202611121831663385",
+    "sha256": "d4330d07428c6f3f64cb6f8363547283e63076f69c77f4395258479d51df6c22"
+  },
+  "AN202611111831633003": {
+    "day": "2026-11-12",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202611111831633003",
+    "sha256": "6286bfe1d5e9c9aeb9f34591ad49f68356da699f84237b80fd4259a241ba775c"
+  },
+  "AN202611101831594648": {
+    "day": "2026-11-11",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202611101831594648",
+    "sha256": "64e2f58ab1dc15db994feb4e567269baa1ca795a8557c16f5304cb92f6a59e65"
+  },
+  "AN202611091831558252": {
+    "day": "2026-11-10",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202611091831558252",
+    "sha256": "0cb7c987f74c0f58c2a1b7bd9c00359d40fa6fbee60cf6f60816fedb95f1ff37"
+  },
+  "AN202611081831534207": {
+    "day": "2026-11-09",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202611081831534207",
+    "sha256": "e09c29e989f48ac670a7343cd24076363c62a0f43ab023aebf9457de754d501b"
+  },
+  "AN202611061831486640": {
+    "day": "2026-11-06",
+    "code": "513100",
+    "tag": "to_close",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202611061831486640",
+    "sha256": "d71d99ee8ad680f87e2babeab2093ca845dea8fe0834eb9d476995bd78211ec2"
+  },
+  "AN202611061831485742": {
+    "day": "2026-11-06",
+    "code": "513100",
+    "tag": "to_close",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202611061831485742",
+    "sha256": "48f9511fa0621d45930abb0e144f3228db053556cd45b155ac2e3da19e29409d"
+  },
+  "AN202611051831460421": {
+    "day": "2026-11-06",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202611051831460421",
+    "sha256": "3852d3d15c88424be41b14db3e8b42ff5da4ae2395e596dfb265e387bf07a5a7"
+  },
+  "AN202611041831416585": {
+    "day": "2026-11-05",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202611041831416585",
+    "sha256": "4ad3207f9fe2b752172c645b80cc253f58f879bfc97ca36d16fa2d201c0eb921"
+  },
+  "AN202611031831377317": {
+    "day": "2026-11-04",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202611031831377317",
+    "sha256": "a6b0703753421e3934644e2999ca6abedaf5490b9974affa302d0a941f4064b7"
+  },
+  "AN202611021831332439": {
+    "day": "2026-11-03",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202611021831332439",
+    "sha256": "ba1b78f2073f87ca15db699a2e93debe0cfeda4dad138173609303b37fcdc5f5"
+  },
+  "AN202611011831296639": {
+    "day": "2026-11-02",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202611011831296639",
+    "sha256": "ad2a39b34ebef17b340569cf2a9ba410cb7323b4b55073e0993e3c4f335b3227"
+  },
+  "AN202610291831182875": {
+    "day": "2026-10-30",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202610291831182875",
+    "sha256": "9145da2581a707fc0c66d59da9cd9fb561af8768b3156305c1dd7a8988b72b95"
+  },
+  "AN202610281831127027": {
+    "day": "2026-10-29",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202610281831127027",
+    "sha256": "d865a8ff0056a49a114b734876ed26b2059342e09d9fb34534b7dedb80ddedb0"
+  },
+  "AN202610271831040018": {
+    "day": "2026-10-28",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202610271831040018",
+    "sha256": "30c7a5ff9c7f6da9368ff10f38c51f2a71820177f26e0cac4c4c41cebde89347"
+  },
+  "AN202610261830937523": {
+    "day": "2026-10-27",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202610261830937523",
+    "sha256": "d0e719ba65cdab15b2dcd452f8b09aee1fdad4e174f568dd474f956495bba3cc"
+  },
+  "AN202610251830894936": {
+    "day": "2026-10-26",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202610251830894936",
+    "sha256": "f8e31cbf06cd823792277fda2abf209e60b4d2cc86366ecf5c34a287a280d88d"
+  },
+  "AN202610221830808058": {
+    "day": "2026-10-23",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202610221830808058",
+    "sha256": "a1372e9752389d1abd2ce5b804ab3c21edd6bf6e8b93ee9cc4ee62487931371a"
+  },
+  "AN202610221830778524": {
+    "day": "2026-10-22",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202610221830778524",
+    "sha256": "6723b4988ae69d77c22ee7391096fc3dc925b25e6b14fc9ef9e6f4e1e439dd55"
+  },
+  "AN202610201830723825": {
+    "day": "2026-10-21",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202610201830723825",
+    "sha256": "c0801f0480247c6e5357c53629c658317aec8b4110fd8d327d8ad2bf0a9810b7"
+  },
+  "AN202610191830689495": {
+    "day": "2026-10-20",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202610191830689495",
+    "sha256": "1aeca508b41dd90de8a83c1cbf25d65289465d953f3f3d69701a168ed5822292"
+  },
+  "AN202610181830661708": {
+    "day": "2026-10-19",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202610181830661708",
+    "sha256": "367d45b043c1dabd05c14b9f6e4dcc56e24ff1bbb031c3d17dab66f15319c169"
+  },
+  "AN202610151830524515": {
+    "day": "2026-10-16",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202610151830524515",
+    "sha256": "8f9f244fc21b70ba7d58c6f8c299777f8f4e7fd4e3e7d4e5fbad8eef759b8a8d"
+  },
+  "AN202610141830467997": {
+    "day": "2026-10-15",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202610141830467997",
+    "sha256": "e7dc38d71133e5a7bba148356489723cb703bcd15a08e122e3f31901bf1f43cf"
+  },
+  "AN202610131830414650": {
+    "day": "2026-10-14",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202610131830414650",
+    "sha256": "a20c3de4ddbc1d05ed03d6ac87225320f45bd10b67a0aebf113f7f0e62b1030c"
+  },
+  "AN202610121830370500": {
+    "day": "2026-10-13",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202610121830370500",
+    "sha256": "64b6a77da66d99daf45f69b83676ef20c6d6296c3f7d24e4e2e918168c143248"
+  },
+  "AN202610111830335115": {
+    "day": "2026-10-12",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202610111830335115",
+    "sha256": "8f9954c867e1b21e8c2023334fed4ac91519d987cb08b7e4d98f5ad2b3c342de"
+  },
+  "AN202610081830216484": {
+    "day": "2026-10-09",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202610081830216484",
+    "sha256": "9460135500c9b0873360df024459b6f1ddacb95568f1c02c40a1b486fb89c054"
+  },
+  "AN202610071830189561": {
+    "day": "2026-10-08",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202610071830189561",
+    "sha256": "7b0a3d473ced732e27fe200941e9847f0800f341ab9356bfaf96ca83a6d2d712"
+  },
+  "AN202609291830002815": {
+    "day": "2026-09-30",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202609291830002815",
+    "sha256": "a158d2eceff679d7dbf515b178fc16f74720561de839122d47e3780f529b8d15"
+  },
+  "AN202609281829964057": {
+    "day": "2026-09-29",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202609281829964057",
+    "sha256": "fb19e3f2739c91b08a96f6cb68c4cec9b11fd1064b65ea4ada5407f4c298246f"
+  },
+  "AN202609271829938983": {
+    "day": "2026-09-28",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202609271829938983",
+    "sha256": "7928104fdee0d66f8bb333f4d6007ab8bee1df9a5bf1c354b6ad10b2e637a1f5"
+  },
+  "AN202609231829809043": {
+    "day": "2026-09-24",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202609231829809043",
+    "sha256": "fc1f108acd6676f4e5944744c544f8df98d0970d66d5934dbc96efcad1c6072a"
+  },
+  "AN202609221829764210": {
+    "day": "2026-09-23",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609221829764210_1.pdf",
+    "sha256": "a08f4457f316a25c3c78646a81fffe5a25db97aa62a728d6d975586ed3d761bc"
+  },
+  "AN202609211829727758": {
+    "day": "2026-09-22",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202609211829727758",
+    "sha256": "89d41efbc79eddd8eaf6128b0e076c875322c3be09bf6745751564ccd284efe3"
+  },
+  "AN202609201829671844": {
+    "day": "2026-09-21",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609201829671844_1.pdf",
+    "sha256": "bee0819c327468289d5c977071694a29910d86d253de1e5a030c4f48a5228330"
+  },
+  "AN202609171829527773": {
+    "day": "2026-09-18",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609171829527773_1.pdf",
+    "sha256": "46fb4e272c4da739d146f5d36e67c973283517ec562de90727b53cc43666bdcb"
+  },
+  "AN202609161829469021": {
+    "day": "2026-09-17",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code=AN202609161829469021",
+    "sha256": "dfd4dfa8039d001430baac0a20aa545ee993427de6e5958319aa6d7c74df9b17"
+  },
+  "AN202609151829422815": {
+    "day": "2026-09-16",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609151829422815_1.pdf",
+    "sha256": "af025c2434837563331db8826894c65ef42777fda2125a00f619e84c6e23c768"
+  },
+  "AN202609141829377968": {
+    "day": "2026-09-15",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609141829377968_1.pdf",
+    "sha256": "d686225989ba3663e2609936a8ac4d7300694e9358e04ad26a08e29acbecd9ae"
+  },
+  "AN202609131829338384": {
+    "day": "2026-09-14",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609131829338384_1.pdf",
+    "sha256": "0b2045817b3717a2e024bc0aa011cfcde33421c1936ff9f365f1e4cc3188c081"
+  },
+  "AN202609101829233771": {
+    "day": "2026-09-11",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609101829233771_1.pdf",
+    "sha256": "d4ab5fa0fa3bc0c022cb35a0dc88f6474afb5766cba4cfc7399ca7d145f696c0"
+  },
+  "AN202609091829181288": {
+    "day": "2026-09-10",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609091829181288_1.pdf",
+    "sha256": "a3494d697ff8d0ebf0324e0379b94033c3b67c0bd416410a7cf714927102bcfd"
+  },
+  "AN202609081829137288": {
+    "day": "2026-09-09",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609081829137288_1.pdf",
+    "sha256": "6a26f500314759c77a449160771395aef6ec2dcd0aae55699b3c12da06da4cb4"
+  },
+  "AN202609071829104336": {
+    "day": "2026-09-08",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609071829104336_1.pdf",
+    "sha256": "46dd9aeee119f0882a8a3b04c593be5ff8203a60f3441e22de199d4c78e80b4e"
+  },
+  "AN202609071829086142": {
+    "day": "2026-09-07",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609071829086142_1.pdf",
+    "sha256": "aa7b82a49727da792f5eff72977f3f5f564f1addd3988d9268e1a905a268a953"
+  },
+  "AN202609031828967495": {
+    "day": "2026-09-04",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609031828967495_1.pdf",
+    "sha256": "3ee8e66b4555b688083f121a25520622217cac64ccb53cbebad92f2e2333097f"
+  },
+  "AN202609021828932448": {
+    "day": "2026-09-03",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609021828932448_1.pdf",
+    "sha256": "cc868d4c0e8a8d939bc99dc80d38650f79466f368861ab636e6c05f1dd3fe090"
+  },
+  "AN202609011828888252": {
+    "day": "2026-09-02",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609011828888252_1.pdf",
+    "sha256": "0e1c596e4ae8fe5e63464ac07251210c8e848e976a111044a154024a0495c38f"
+  },
+  "AN202608311828825063": {
+    "day": "2026-09-01",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608311828825063_1.pdf",
+    "sha256": "a73af65e91827fdfcf12f3e47555029a4bb30abf5f2280e87bd3176a504308af"
+  },
+  "AN202608301828741772": {
+    "day": "2026-08-31",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608301828741772_1.pdf",
+    "sha256": "2d1a9f5749352ba0fdd0dd0a1e9d28655e32807d5cc5aaec499d94b971370c69"
+  },
+  "AN202608271828553065": {
+    "day": "2026-08-28",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608271828553065_1.pdf",
+    "sha256": "7015a7f1bd90d3400620b2c46b8a6c3a5b8dda3fbe35dce382fb5f338de09563"
+  },
+  "AN202608261828493004": {
+    "day": "2026-08-27",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608261828493004_1.pdf",
+    "sha256": "b88b465f57f0c1d002feaaef720158216cdfdc35094cc33216fbdf4a869c816c"
+  },
+  "AN202608251828424922": {
+    "day": "2026-08-26",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608251828424922_1.pdf",
+    "sha256": "9bcabd0f63e09c0da51cf0721f4e00e323b343d54573a373b7174124bed10cf5"
+  },
+  "AN202608231828343571": {
+    "day": "2026-08-24",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608231828343571_1.pdf",
+    "sha256": "d374ebc5603f998d68b805c2ffd4f8cb6ab3dd13cd93f8b110ebff3febfbb150"
+  },
+  "AN202608201828213692": {
+    "day": "2026-08-21",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608201828213692_1.pdf",
+    "sha256": "02af88cda33d44383204c2ed7558c5babc11e9d7c30eb1be63069c0e27d5487c"
+  },
+  "AN202608191828161473": {
+    "day": "2026-08-20",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608191828161473_1.pdf",
+    "sha256": "3e4c1544449e3f18fbdb5b60b856fded718c3fdc560c7923bbd21414fb13a0e7"
+  },
+  "AN202608181828115713": {
+    "day": "2026-08-19",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608181828115713_1.pdf",
+    "sha256": "efd6e9ef88ad367bfd9c840ee7858d53de6cbc61f18f3aee2d411adc6c500795"
+  },
+  "AN202608171828058745": {
+    "day": "2026-08-18",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608171828058745_1.pdf",
+    "sha256": "e16552964d4808ccec54c1195ea39d8fb857cfb4fb254624ba4651284a37b150"
+  },
+  "AN202608161828030819": {
+    "day": "2026-08-17",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608161828030819_1.pdf",
+    "sha256": "d616d1dbc680b9b6a757caab85b8b2a77c206ab8405c7f0449109418a17b85cb"
+  },
+  "AN202608131827948100": {
+    "day": "2026-08-14",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608131827948100_1.pdf",
+    "sha256": "869105e4984132c831c19d3836845418859347b9d4dc5e4244f95a179be5efa0"
+  },
+  "AN202608121827910053": {
+    "day": "2026-08-13",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608121827910053_1.pdf",
+    "sha256": "feba069815db1506bc6b19e230c3bfa7798215cbd1fb98c7c68ef4433e987ed8"
+  },
+  "AN202608111827864181": {
+    "day": "2026-08-12",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608111827864181_1.pdf",
+    "sha256": "ab928517f576eb41475852abcc615cdcd60097036700ece8843195d64024188b"
+  },
+  "AN202608101827815109": {
+    "day": "2026-08-11",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608101827815109_1.pdf",
+    "sha256": "5c544b6efa318b4c911809840d44d32d98c8b36303c05b16fa516238581a08cc"
+  },
+  "AN202608091827792988": {
+    "day": "2026-08-10",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608091827792988_1.pdf",
+    "sha256": "872aef499bbd8d28488fa702c3a5d3d776d1dd4259b0ecbfe8759105c497bb0a"
+  },
+  "AN202608061827719038": {
+    "day": "2026-08-07",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608061827719038_1.pdf",
+    "sha256": "47c1aca7be725ed1b35a3a305e623be33fae0692de60185bd50a8774eecdec29"
+  },
+  "AN202608051827677076": {
+    "day": "2026-08-06",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608051827677076_1.pdf",
+    "sha256": "1b606211dea04c3f7f45465de4a7dd5a25d89feb90ff1eb58d1f97430123cbb6"
+  },
+  "AN202608041827628047": {
+    "day": "2026-08-05",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608041827628047_1.pdf",
+    "sha256": "3ce6a422b7aa1bb7d68b5505a27d9a6db5087020998d86b402283fe1187b07d7"
+  },
+  "AN202608031827593102": {
+    "day": "2026-08-04",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608031827593102_1.pdf",
+    "sha256": "5faec1ce89796b010f3b23f0c35c75ac17eed6fc46d70872792e37e6a3cc0a4c"
+  },
+  "AN202608021827569665": {
+    "day": "2026-08-03",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608021827569665_1.pdf",
+    "sha256": "7d776fb121fda09c5295a6b3d22d750cffcae32e6ba733bc3349fddf89fec47e"
+  },
+  "AN202607301827496379": {
+    "day": "2026-07-31",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202607301827496379_1.pdf",
+    "sha256": "5948771132b6c826893f73f4fe9fbba3ee14c5451e59fcbfd28d0ac94c7c6857"
+  },
+  "AN202607291827460133": {
+    "day": "2026-07-30",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202607291827460133_1.pdf",
+    "sha256": "385a6d92984f615941677b1a0e2b545007145871df0d218946e1620eea60d120"
+  },
+  "AN202607271827389988": {
+    "day": "2026-07-28",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202607271827389988_1.pdf",
+    "sha256": "082e6efc32058636598dcac56bc3882d53e0aba45e2f1b2134895760f1ada76e"
+  },
+  "AN202606261823872633": {
+    "day": "2026-06-26",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202606261823872633_1.pdf",
+    "sha256": "87c9d15a1e4ef6f0197378f5efbfdc303983277fd1f45fa486660ee6cce41e6e"
+  },
+  "AN202606211823710703": {
+    "day": "2026-06-22",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202606211823710703_1.pdf",
+    "sha256": "d3262abcf3c50da89c1946864f31dbeb3b926845d30f937c5dcccb677d9e2ad4"
+  },
+  "AN202606171823639341": {
+    "day": "2026-06-18",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202606171823639341_1.pdf",
+    "sha256": "8f5a5a0a10781b8d16101e78e3b05c2c313fa7a7870c35b797510ad9507a0733"
+  },
+  "AN202606151823576457": {
+    "day": "2026-06-16",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202606151823576457_1.pdf",
+    "sha256": "cf7d4d9272e632bdffaca81ad006d656a1bdec8e6c50518dd8a57e563ecb2b24"
+  },
+  "AN202606031823212676": {
+    "day": "2026-06-04",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202606031823212676_1.pdf",
+    "sha256": "66f1a842fe21d2b72897322e8dc1e7adb3883abe6c6ad83b0382ac9a94548a3d"
+  },
+  "AN202606021823166492": {
+    "day": "2026-06-03",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202606021823166492_1.pdf",
+    "sha256": "366de11884117a2610e1a0abd4a66acd83d616d692488f8cb7766cda813c8fcf"
+  },
+  "AN202606011823133074": {
+    "day": "2026-06-02",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202606011823133074_1.pdf",
+    "sha256": "516b42357bdda9be9a13d1e0bd67a99c880604ac19bef418a1f882ff64d4ecac"
+  },
+  "AN202605311823107566": {
+    "day": "2026-06-01",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202605311823107566_1.pdf",
+    "sha256": "663e1c58db8efd5b3b78f5aef2d331ef6b121c0f8fe5af231386aeb1c270d8cb"
+  },
+  "AN202605251822860662": {
+    "day": "2026-05-26",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202605251822860662_1.pdf",
+    "sha256": "a735de35cbe630563e6bff96abdfbbe78f211a5da81428f1ec79d152e1e031e2"
+  },
+  "AN202604081821069477": {
+    "day": "2026-04-09",
+    "code": "513100",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202604081821069477_1.pdf",
+    "sha256": "6d75210f49f8f28589bf31a032b91a08dcb18e35f39393c99266aa59f289dfb5"
+  },
+  "AN202611261832071230": {
+    "day": "2026-11-27",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202611261832071230_1.pdf",
+    "sha256": "651f372893255efa970e3b3f99daa1a67b1589e60fd09fff13d587999474d4a9"
+  },
+  "AN202611251832034726": {
+    "day": "2026-11-26",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202611251832034726_1.pdf",
+    "sha256": "a625420ecb856f81973391679be213cc05f0b21d45a1360ef79cc333f75015bb"
+  },
+  "AN202611241831994462": {
+    "day": "2026-11-25",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202611241831994462_1.pdf",
+    "sha256": "f703d18d9d15a969b96058eff0b67f82b7a7a9d04f32468e4d6b2d80c6e5a8fe"
+  },
+  "AN202611231831960545": {
+    "day": "2026-11-24",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202611231831960545_1.pdf",
+    "sha256": "fa7ac72e6c1c9a2c3b0b07de99976bb953ce6c57df637abd349ec267da0850f0"
+  },
+  "AN202611221831934224": {
+    "day": "2026-11-23",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202611221831934224_1.pdf",
+    "sha256": "a5ea6ea72aa4177eea14d2a6e18445f5a90efd1c96a3ecee6e1903d97f04a4cf"
+  },
+  "AN202611191831863912": {
+    "day": "2026-11-20",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202611191831863912_1.pdf",
+    "sha256": "247911f7d79267dc53dec1812094461f9ffdd4634a424afddd97ad41a26c7902"
+  },
+  "AN202611181831830894": {
+    "day": "2026-11-19",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202611181831830894_1.pdf",
+    "sha256": "b94c39259e35b92a54d6665b26670e8945c5b3c461daab8a9f3f7dd5faff1613"
+  },
+  "AN202611171831790268": {
+    "day": "2026-11-18",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202611171831790268_1.pdf",
+    "sha256": "db14599edd90e36a5fee194b7033fa3d1f3ec678182e24a1a209677c7f232958"
+  },
+  "AN202611161831754901": {
+    "day": "2026-11-17",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202611161831754901_1.pdf",
+    "sha256": "f90ab8c470b83a939acf6bde95f4e5b34df46485b739cee37a0a593cf3e43025"
+  },
+  "AN202611151831731145": {
+    "day": "2026-11-16",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202611151831731145_1.pdf",
+    "sha256": "fc53e7651104571bb043e13be359a16df1c4dd4a5a3fd91ecc089a836ff376be"
+  },
+  "AN202611121831661500": {
+    "day": "2026-11-13",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202611121831661500_1.pdf",
+    "sha256": "ad64978cc4db6a8f4d7d8a73593e150bd2802951f3378c5936de669391a43671"
+  },
+  "AN202611111831633237": {
+    "day": "2026-11-12",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202611111831633237_1.pdf",
+    "sha256": "0026394f0d99a330a672f9fd19dc94de82cfdf61409a904055437e54f52bce80"
+  },
+  "AN202611101831595189": {
+    "day": "2026-11-11",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202611101831595189_1.pdf",
+    "sha256": "dd20863fe3db9dc6e2d6f99a4f14c1d8706db9a786091e778c851bcebc73a806"
+  },
+  "AN202611091831555664": {
+    "day": "2026-11-10",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202611091831555664_1.pdf",
+    "sha256": "b111ea29af6fe561b6aceff18cf82faf2575a859fc080f0f5ca439f87e54a6b8"
+  },
+  "AN202611081831533275": {
+    "day": "2026-11-09",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202611081831533275_1.pdf",
+    "sha256": "622ad12b52167f735da071a8de4e32a6ab6ff007f989dc5eeb4a8a75a4c5eea5"
+  },
+  "AN202611051831457092": {
+    "day": "2026-11-06",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202611051831457092_1.pdf",
+    "sha256": "a3b88382e61750bc1933600f31225d378d77df5214c173325227c460e5968fda"
+  },
+  "AN202611041831412750": {
+    "day": "2026-11-05",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202611041831412750_1.pdf",
+    "sha256": "292161b957afa53554abcfbc7048515e4105b0290fb1a5c24811ca3be1bbd4b3"
+  },
+  "AN202611031831374171": {
+    "day": "2026-11-04",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202611031831374171_1.pdf",
+    "sha256": "41ba39830b847dd7a49802c09c60714201acfcc3165009b85b5e4667622993b3"
+  },
+  "AN202611021831321867": {
+    "day": "2026-11-03",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202611021831321867_1.pdf",
+    "sha256": "648c56017f56d90544a00b1645efc7966df954d9bef719af0cd736f1d58d5f5c"
+  },
+  "AN202611011831295516": {
+    "day": "2026-11-02",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202611011831295516_1.pdf",
+    "sha256": "10be746a49f3ccd75cf9a8686f85d652e2027f4ac21585abbfd96495af0d1c00"
+  },
+  "AN202610291831180565": {
+    "day": "2026-10-30",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202610291831180565_1.pdf",
+    "sha256": "fe746df8fb2b576c0b16800f6b10bec52ae465222d8cb550551b51fbcd8a24d4"
+  },
+  "AN202610281831125772": {
+    "day": "2026-10-29",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202610281831125772_1.pdf",
+    "sha256": "afd55fd71843bd6563b9c293f4e02abbfa81f2b7f2f7ba99bf18bf5d11071022"
+  },
+  "AN202610271831034936": {
+    "day": "2026-10-28",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202610271831034936_1.pdf",
+    "sha256": "3a156bd40c43f55d508eadc8fed9d32717b1477e23a3556655c7a0fc5c6758a8"
+  },
+  "AN202610261830928987": {
+    "day": "2026-10-27",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202610261830928987_1.pdf",
+    "sha256": "49f5f7a3ffacc05788d689521504c9ea2c508b9f4865774adaa22e7f979e85ca"
+  },
+  "AN202610251830893237": {
+    "day": "2026-10-26",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202610251830893237_1.pdf",
+    "sha256": "0eee51d507c4cf6fc2a1660ccf1f687e7b0525ae5b9798f0d886e6c094ac80d1"
+  },
+  "AN202610221830807100": {
+    "day": "2026-10-23",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202610221830807100_1.pdf",
+    "sha256": "c07d3ef02732baf1b8e5799d3ea876030bc7ffdca7504536e73b5b6bedc93b06"
+  },
+  "AN202610211830764774": {
+    "day": "2026-10-22",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202610211830764774_1.pdf",
+    "sha256": "e42b7d6173531dac18fe5cc336e7a380f4b4f12ca787d4b680aa9fa99bc2baca"
+  },
+  "AN202610201830720200": {
+    "day": "2026-10-21",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202610201830720200_1.pdf",
+    "sha256": "91bd1c163816d53eb3827c480379cb2437c3f331cfd6971b50432ec1b4a07344"
+  },
+  "AN202610191830685716": {
+    "day": "2026-10-20",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202610191830685716_1.pdf",
+    "sha256": "c3d8b384fa8d4d51c92525c4fe9aa21db9f183ca58524f657736901ac52c7dbd"
+  },
+  "AN202610181830660823": {
+    "day": "2026-10-19",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202610181830660823_1.pdf",
+    "sha256": "c3e1b523cb4d43a6823934e7e13d8f15fe142ebb3a658b69680a548cb8ab2dc6"
+  },
+  "AN202610151830516629": {
+    "day": "2026-10-16",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202610151830516629_1.pdf",
+    "sha256": "776e1cfeac287a93d1c113772ef5b770f8eb78b59bc3b8076663de954107a47e"
+  },
+  "AN202610141830469513": {
+    "day": "2026-10-15",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202610141830469513_1.pdf",
+    "sha256": "6b152c73ccf997d531b91054ac2dbd63a59d51f1a0186a519349b2c0747e1d43"
+  },
+  "AN202610131830410669": {
+    "day": "2026-10-14",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202610131830410669_1.pdf",
+    "sha256": "30713725762dfa6aa4618991ca524f4ea61954fb7c2b4b79a793888b7fab5dbe"
+  },
+  "AN202610121830367297": {
+    "day": "2026-10-13",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202610121830367297_1.pdf",
+    "sha256": "a157cd97289d47072cb81ff977bd7e623848e12f2170b601d9bb2446f0719e84"
+  },
+  "AN202610111830334366": {
+    "day": "2026-10-12",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202610111830334366_1.pdf",
+    "sha256": "ab68e3476528a1305811b2b2551b37c8e2dd53a98d371ad731232a0737b6a571"
+  },
+  "AN202610081830215642": {
+    "day": "2026-10-09",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202610081830215642_1.pdf",
+    "sha256": "0a44b1147bd002dee292b7ba2cca17f716cd22bd253977ec3367d8de84fa17bc"
+  },
+  "AN202610071830187302": {
+    "day": "2026-10-08",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202610071830187302_1.pdf",
+    "sha256": "0f02af201d28b1e606e106c7391f170490e47fb85579c3100cbe846ad29f2d12"
+  },
+  "AN202609291829998440": {
+    "day": "2026-09-30",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609291829998440_1.pdf",
+    "sha256": "a837c37aaf19d802205d313d4e5a325552948e3b0b6755a0e03dd6c9d342dffb"
+  },
+  "AN202609281829960781": {
+    "day": "2026-09-29",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609281829960781_1.pdf",
+    "sha256": "1dac6ca5e1c1d638807980465bb01d0fbb103b7ceea9f1fc39666b2814a00a8e"
+  },
+  "AN202609271829938083": {
+    "day": "2026-09-28",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609271829938083_1.pdf",
+    "sha256": "b01e9e067ac319b24c354f24088926b2503ff18bb3e500be2b8273c6a609538b"
+  },
+  "AN202609231829804418": {
+    "day": "2026-09-24",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609231829804418_1.pdf",
+    "sha256": "e2e30aa7b4542bb701a0d24320b8bde8e1e68d9df2a3ff3d6e47068b1a1dbb01"
+  },
+  "AN202609221829760409": {
+    "day": "2026-09-23",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609221829760409_1.pdf",
+    "sha256": "75bbe0406a390a91f56491db93282ea7d41b485a95ced72c63bdf63e38997405"
+  },
+  "AN202609211829723868": {
+    "day": "2026-09-22",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609211829723868_1.pdf",
+    "sha256": "7f0042cb709e958fab507bec681c47317ffe3176b1dcdd25df26c537a67a7315"
+  },
+  "AN202609201829669186": {
+    "day": "2026-09-21",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609201829669186_1.pdf",
+    "sha256": "c66d5cd860fa8fa0f872836dda2842f15a7849b910df6fe40834bfb8697d2a11"
+  },
+  "AN202609171829518485": {
+    "day": "2026-09-18",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609171829518485_1.pdf",
+    "sha256": "a7da3ccc5b913a8269aa1881ad18cdfa6cf4af9baec82a45a5dcd5403f7d7a7b"
+  },
+  "AN202609161829469724": {
+    "day": "2026-09-17",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609161829469724_1.pdf",
+    "sha256": "3bcd6be9670fe43147839c26d07800984412d9df3c6f796aab98573e01025485"
+  },
+  "AN202609151829417148": {
+    "day": "2026-09-16",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609151829417148_1.pdf",
+    "sha256": "2469b087265f614baf943a95daf7f51ecb5f381022cdcbc17c4fcef5ba8071b2"
+  },
+  "AN202609131829337460": {
+    "day": "2026-09-14",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609131829337460_1.pdf",
+    "sha256": "d305092f2c7db8a5cb8255f053b4b7c7cb8ab658f8277e7d86cd5418b316b83b"
+  },
+  "AN202609101829233682": {
+    "day": "2026-09-11",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609101829233682_1.pdf",
+    "sha256": "42ba1d2396df5f0b5cd19848eb01b61dde841be4c30733aa7cb3003b1608b8b0"
+  },
+  "AN202609091829175185": {
+    "day": "2026-09-10",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609091829175185_1.pdf",
+    "sha256": "4277417918721c45e73cb1cfca9f8871804f292c848af9543b625798138838a0"
+  },
+  "AN202609081829134028": {
+    "day": "2026-09-09",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609081829134028_1.pdf",
+    "sha256": "5777c746ec0c2958e22a4b9dca7587cdd080a2e7c3e8de8e6777c622ecd2c27b"
+  },
+  "AN202609071829100271": {
+    "day": "2026-09-08",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609071829100271_1.pdf",
+    "sha256": "cd857bdd426d46663b2373144d74f443b63d9e5a95a8caafb775acf8c0bba6ce"
+  },
+  "AN202609061829080177": {
+    "day": "2026-09-07",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609061829080177_1.pdf",
+    "sha256": "e6e1138732cda3737a7ca2cefe3139e462d580998efe412dce0baa30dd66a790"
+  },
+  "AN202609031828963860": {
+    "day": "2026-09-04",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609031828963860_1.pdf",
+    "sha256": "ba7c3437f04f7ea2079de9785cda21d5171e0c6275173a3cf5d6a68b62bd14c7"
+  },
+  "AN202609021828933932": {
+    "day": "2026-09-03",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609021828933932_1.pdf",
+    "sha256": "6f8dc521090945d3876beee15eaa9687c9dec6baec68fca7b02c23c83e3b0155"
+  },
+  "AN202609011828884695": {
+    "day": "2026-09-02",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202609011828884695_1.pdf",
+    "sha256": "c65296a4ae12f9111c9a067cdb2b00968dfb90a3b6113aa2c810b78f5b3c85e4"
+  },
+  "AN202608311828817136": {
+    "day": "2026-09-01",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608311828817136_1.pdf",
+    "sha256": "2289a5e192c65a267f360d8cae7c780ddd688a9100dbbb6736064037c7e82856"
+  },
+  "AN202608301828738435": {
+    "day": "2026-08-31",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608301828738435_1.pdf",
+    "sha256": "2ba16fbf53994225b2a6210579aab039c08c8c4ea41dfc8c04ff1a5f14aa2a8b"
+  },
+  "AN202608271828545989": {
+    "day": "2026-08-28",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608271828545989_1.pdf",
+    "sha256": "c74981dbdcc0ce9216fc575697a71be4fe26b9cd926daa8881af852d27e430b1"
+  },
+  "AN202608261828486661": {
+    "day": "2026-08-27",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608261828486661_1.pdf",
+    "sha256": "4cf5022f80cef61d270a8033181d0b776936f0b9a07ddb316b038b085e3833d9"
+  },
+  "AN202608251828421608": {
+    "day": "2026-08-26",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608251828421608_1.pdf",
+    "sha256": "96af2775cd74cb52e37ae2653cf97b0396cbdff68963dd60b2b46c1055cb2ffa"
+  },
+  "AN202608231828342680": {
+    "day": "2026-08-24",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608231828342680_1.pdf",
+    "sha256": "35ad034be850c4f40da2297a2078f7f9c06344f97b8ae1d5b1d95dcf2f0607f0"
+  },
+  "AN202608201828208405": {
+    "day": "2026-08-21",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608201828208405_1.pdf",
+    "sha256": "41082e57662112f728a9220c49716efcbe14fb6773ba7c734847f208ff8f532c"
+  },
+  "AN202608171828053885": {
+    "day": "2026-08-18",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608171828053885_1.pdf",
+    "sha256": "b8f4cf8c8bbd021fe99f8d8fe0cf96536c85a9a6af927790a1d31a93788e1fff"
+  },
+  "AN202608161828029915": {
+    "day": "2026-08-17",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608161828029915_1.pdf",
+    "sha256": "fc8f75c9c6c4e5edd2c7f65648f19f424448072df4952310b237c230406b3513"
+  },
+  "AN202608131827942189": {
+    "day": "2026-08-14",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608131827942189_1.pdf",
+    "sha256": "e72038e5bc6a2b0776354d0b903a01201795da697245b35cee3761f75cdb64f9"
+  },
+  "AN202608121827906201": {
+    "day": "2026-08-13",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608121827906201_1.pdf",
+    "sha256": "aa4c61c377b20d0f653bdc0ddec8525bb50eae43a62263d71b4be85903cd2ac4"
+  },
+  "AN202608111827860551": {
+    "day": "2026-08-12",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608111827860551_1.pdf",
+    "sha256": "de19e61d513e2aa8fcc459f8c58156308bcb7dd8a282f4fb0d5b56cb15a3be78"
+  },
+  "AN202608101827809840": {
+    "day": "2026-08-11",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608101827809840_1.pdf",
+    "sha256": "2bd9d1680220d0654b689a1f939ac258d3902ebadc6afbbbdaf7048034be878c"
+  },
+  "AN202608091827792164": {
+    "day": "2026-08-10",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608091827792164_1.pdf",
+    "sha256": "f2bd6fd63db743e80ee36966609b0dd5bbfa0841b82bcd72356b7e8b06a78d88"
+  },
+  "AN202608061827715369": {
+    "day": "2026-08-07",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608061827715369_1.pdf",
+    "sha256": "26cda2bd1078b7477210e76f84162109a8a6eef8aba52f192a7380a55084a70e"
+  },
+  "AN202608051827672945": {
+    "day": "2026-08-06",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608051827672945_1.pdf",
+    "sha256": "56da0c7530154c07a33877b53d82ffa98e83e45bdb1c3be66f3bf4ee2347dcd5"
+  },
+  "AN202608041827630378": {
+    "day": "2026-08-05",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608041827630378_1.pdf",
+    "sha256": "93b6c99e8e9fa7fc2f71e9f4b2efc7f048cfa4c959cfb4a2e03047467632ee91"
+  },
+  "AN202608031827589390": {
+    "day": "2026-08-04",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608031827589390_1.pdf",
+    "sha256": "90a487b67a13f8d310609dd8a54fce67310735f603ecb6f282c818e758528271"
+  },
+  "AN202608021827568755": {
+    "day": "2026-08-03",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608021827568755_1.pdf",
+    "sha256": "e2d64028a0bdd637a88eb5a19302057fa02d0af3e2c75763d3232f2a8904e0c2"
+  },
+  "AN202607271827388597": {
+    "day": "2026-07-28",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202607271827388597_1.pdf",
+    "sha256": "e8ec6754d9b4ada618768552fd8fa29502b86f622f80906e5243dc79fe2c3c08"
+  },
+  "AN202606251823851594": {
+    "day": "2026-06-26",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202606251823851594_1.pdf",
+    "sha256": "5b9338ac93ad52747f51d4a36d95ac8706334ddec27500e51ec5866e5a6689c7"
+  },
+  "AN202606211823709728": {
+    "day": "2026-06-22",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202606211823709728_1.pdf",
+    "sha256": "5b078d5f28c33bcf402a6a02dcf001db05e110913d2dc941d570d027ab199fd7"
+  },
+  "AN202606171823634815": {
+    "day": "2026-06-18",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202606171823634815_1.pdf",
+    "sha256": "ab43d8d68c309b94a3d1b57f8d054c14f691282b42144d4ee5677efbf6f60a2f"
+  },
+  "AN202606151823571924": {
+    "day": "2026-06-16",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202606151823571924_1.pdf",
+    "sha256": "145e41214a0556fe4809c5a2091c5df445300ef1277124aa2e553f4dbd201b2e"
+  },
+  "AN202606021823162679": {
+    "day": "2026-06-03",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202606021823162679_1.pdf",
+    "sha256": "460f1e9a1622d46a6dfda1eb816cab023b236b3bc2dc778eeed0114186aa5647"
+  },
+  "AN202606011823128486": {
+    "day": "2026-06-02",
+    "code": "159941",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202606011823128486_1.pdf",
+    "sha256": "983b7853e3aeb17849f8cda286190f81e838a7a4824b4ac613e294b6c6ca604b"
+  },
+  "AN202504101654212034": {
+    "day": "2025-04-11",
+    "code": "513030",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202504101654212034_1.pdf",
+    "sha256": "0322f50c72df1c02a9692e8e05c32915565fafd6947fd6de97e607aa287eb80d"
+  },
+  "AN202501261642573274": {
+    "day": "2025-01-27",
+    "code": "513030",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202501261642573274_1.pdf",
+    "sha256": "43d828cfbaa7cc2dccc3d1691c05e778df8c4aa4cfba7df7679d4793090be8c0"
+  },
+  "AN202501271642588905": {
+    "day": "2025-01-24",
+    "code": "513030",
+    "tag": "to_close",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202501271642588905_1.pdf",
+    "sha256": "1952ac5a851b31292b2b4b67ec6979982096963b623861c17779f761b642a581"
+  },
+  "AN202501241642513254": {
+    "day": "2025-01-24",
+    "code": "513030",
+    "tag": "to_close",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202501241642513254_1.pdf",
+    "sha256": "5121e64d7cf694fa429a5d643a429bb1f21f48fd51c367f1701fbb9870f1fe6f"
+  },
+  "AN202501231642470311": {
+    "day": "2025-01-23",
+    "code": "513030",
+    "tag": "to_close",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202501231642470311_1.pdf",
+    "sha256": "fe716f99b247d7d85ffb326c26ee3a8ceaf8415e31d74592f709541d0dadc65c"
+  },
+  "AN202501211642412310": {
+    "day": "2025-01-22",
+    "code": "513030",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202501211642412310_1.pdf",
+    "sha256": "5cfeaeee94cfebcc6ed78e810279531eb94f86c299edf4a22a14ad6a0a32c402"
+  },
+  "AN202501201642372029": {
+    "day": "2025-01-21",
+    "code": "513030",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202501201642372029_1.pdf",
+    "sha256": "4ae8678ed8b45d793ba09bdca2b6ea3d289b38b014cb49fd90743b7b89e4835a"
+  },
+  "AN202501191642341051": {
+    "day": "2025-01-20",
+    "code": "513030",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202501191642341051_1.pdf",
+    "sha256": "72b5a2484993d85356af66e19bc118037dd55505f9972620733ad86b1b2a7832"
+  },
+  "AN202501161641954635": {
+    "day": "2025-01-17",
+    "code": "513030",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202501161641954635_1.pdf",
+    "sha256": "d3bba74c39aa838ef8c1468e878131317008e272bad3adbf24d973660b24edf0"
+  },
+  "AN202501151641938236": {
+    "day": "2025-01-16",
+    "code": "513030",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202501151641938236_1.pdf",
+    "sha256": "8e62614b1743340ce8fd90966b545ba09745299ac1ac1ad5e10b6dd17e71399b"
+  },
+  "AN202501261642573283": {
+    "day": "2025-01-27",
+    "code": "513080",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202501261642573283_1.pdf",
+    "sha256": "9c40f2fc46ec586b8fba357a3a1fe63c5370b4d8a537dca3f26ad7469c2958ff"
+  },
+  "AN202501271642588894": {
+    "day": "2025-01-24",
+    "code": "513080",
+    "tag": "to_close",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202501271642588894_1.pdf",
+    "sha256": "9226d93c1559d8be3fbbb5c26bf87a3c2fa8ab2a81292775cf29bceddb4cb9f8"
+  },
+  "AN202501241642513255": {
+    "day": "2025-01-24",
+    "code": "513080",
+    "tag": "to_close",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202501241642513255_1.pdf",
+    "sha256": "e5999e9f9ce7919155305ad8e0bcd71770bdfb67023b7e7502e02893d373b9f2"
+  },
+  "AN202501231642473294": {
+    "day": "2025-01-23",
+    "code": "513080",
+    "tag": "to_close",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202501231642473294_1.pdf",
+    "sha256": "5a8d5d89e14f27bfc63abfb89d993d38f2e234fe2a12ac44aa30f0707627fc62"
+  },
+  "AN202501211642412070": {
+    "day": "2025-01-22",
+    "code": "513080",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202501211642412070_1.pdf",
+    "sha256": "fe1782bcfac5bdbfde1be1ad550ee5d73dc2279c3fab27eef520d3c1aaa247a0"
+  },
+  "AN202501161641954641": {
+    "day": "2025-01-17",
+    "code": "513080",
+    "tag": "morning",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202501161641954641_1.pdf",
+    "sha256": "5a965d35f10a96f74278cdd9c88ef5690d3a2e1cefd65212be35f8ac80c599bc"
+  }
+}

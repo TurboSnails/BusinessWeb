@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>跨境 ETF · 六个起点的交易账户</title>
+<style>
+:root{--ink:#153446;--muted:#466175;--rule:#becdc9;--pine:#075c50;--rust:#963620;--soft:#e4eee8}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.58 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#f6f7f3}
+main{max-width:930px;margin:auto;padding:26px 28px 52px}
+a{color:var(--pine);text-underline-offset:4px}
+nav,.between{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav,label,p,small{color:var(--muted);font-size:14px}
+h1{font:700 clamp(24px,4vw,36px)/1.4 "Songti SC","Noto Serif CJK SC",serif;margin:23px 0 5px}
+h1 span{display:inline-block}
+h2{font-size:19px;margin:0}
+p{margin:7px 0 14px}
+select,label{display:block}
+select{width:100%;font:inherit;font-size:15px;color:var(--ink);background:white;min-height:44px;border:1px solid #647e83;border-radius:4px;padding:7px;margin-top:5px}
+:focus-visible{outline:3px solid #8c410c;outline-offset:3px}
+article{background:white;margin-top:18px;border-top:3px solid var(--ink);padding:20px}
+.controls,.stats{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+label,.stats div{min-width:0}
+.stats{grid-template-columns:1fr 1fr;margin-bottom:12px}
+strong,b,output{font-variant-numeric:tabular-nums}
+strong{font-size:clamp(23px,4vw,34px);display:block}
+.up{color:var(--pine)}.down{color:var(--rust)}
+.line{display:grid;grid-template-columns:103px 1fr 100px;gap:10px;padding:9px 0;align-items:center;border-top:1px solid var(--rule);font-size:14px}
+.line b{text-align:right}
+.bar{height:16px;background:#eff1ed;position:relative}
+.bar:after{position:absolute;content:"";left:50%;height:100%;border-left:1px solid var(--ink)}
+i{position:absolute;top:2px;height:12px;background:currentColor}
+.line.active{background:#e4eee8}
+section{padding:16px;margin-top:18px;background:var(--soft)}
+section p{margin:6px 0;color:var(--ink)}
+#ticket{margin-top:18px;border-top:2px solid var(--ink);padding-top:14px}
+#ticket div{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:9px}
+@media(max-width:600px){
+main{padding:14px 12px 32px}article,section{padding:14px}
+.controls{grid-template-columns:1fr;gap:8px}
+.line{grid-template-columns:1fr auto;gap:5px}
+.bar{grid-area:2/1/3/3}
+}
+</style>
+<main>
+<nav><a href="RESULTS.md">← 查看报告</a><span>L-365　/　跨基金复核</span></nav>
+<h1>溢价提示后不买，<span>账户能多赚多少？</span></h1>
+<p>2022 年 6 月至 2026 年 11 月。每六个交易日安排一笔交易，次日收盘买入，持有五日。过滤账户遇提示就留现金。</p>
+<div class="controls">
+<label>跨境 ETF<select id="fund"></select></label>
+<label>首个信号日<select id="start"></select></label>
+</div>
+<article>
+<div class="stats" aria-live="polite">
+<div><small>照买 · 累计净收益</small><strong id="base"></strong></div>
+<div><small>过滤 · 累计净收益</small><strong id="filtered"></strong></div>
+</div>
+<p id="counts"></p>
+<h2>换个起点，结果会变吗？</h2>
+<p>过滤减照买，单位为百分点。左侧落后，右侧领先，两侧各 60 个百分点。浅色底纹标出所选起点。</p>
+<div id="bars"></div>
+<p id="wins"></p>
+<div id="ticket"><h2>只看提示后的那笔交易</h2>
+<div><span>逐提示日 · 照买净均</span><b id="net"></b></div>
+<div><span>不重叠 · 照买累计</span><b id="account"></b></div>
+<p id="note"></p>
+</div>
+<section><h2>未过观察线</h2><p id="reason"></p></section>
+</article>
+<p>双边各 10 基点，空仓零息。六种起点使用同一段历史，不能当成六次独立验证。带星号的账户含未结估值。日线不能保证成交。</p>
+</main>
+<script>
+const data={"513100":{"name":"国泰纳指 100","order":0,"reason":"不计费用时，跳过平均少赚 0.128%。主检验 t 值 1.21，样本末还有一笔未能卖出。","mean":0.07063439288374418,"n":341,"marked":1,"phases":[{"start":"2022-06-01","n":179,"removed":56,"marked":false,"base":69.0160438975699,"filtered":105.8739024605146,"delta":36.8578585629447},{"start":"2022-06-02","n":180,"removed":55,"marked":false,"base":58.4474705465508,"filtered":53.82023961290627,"delta":-4.627230933644522},{"start":"2022-06-06","n":180,"removed":56,"marked":false,"base":48.95465184938139,"filtered":81.47921312914536,"delta":32.52456127976397},{"start":"2022-06-07","n":180,"removed":59,"marked":false,"base":50.237369728448655,"filtered":34.48446555710789,"delta":-15.752904171340765},{"start":"2022-06-08","n":181,"removed":58,"marked":true,"base":27.470069918649777,"filtered":39.7767774820317,"delta":12.306707563381924},{"start":"2022-06-09","n":180,"removed":53,"marked":false,"base":26.63202599142145,"filtered":33.34632708206606,"delta":6.714301090644614}],"account":-17.474667535185773,"trades":64},"159941":{"name":"广发纳指 100","order":1,"reason":"主检验过线。但把所有停复牌标题日都排除后，一笔交易超过二十日仍未退出。该压力假设也排除了仅早间停牌的日期，主口径能够退出。","mean":0.5085248598973617,"n":223,"marked":0,"phases":[{"start":"2022-06-01","n":180,"removed":38,"marked":false,"base":72.09330798069135,"filtered":94.33353530010771,"delta":22.24022731941635},{"start":"2022-06-02","n":181,"removed":34,"marked":false,"base":55.26855824672951,"filtered":96.84055890022252,"delta":41.572000653493},{"start":"2022-06-06","n":181,"removed":36,"marked":false,"base":48.48638883091034,"filtered":106.81372843329041,"delta":58.32733960238006},{"start":"2022-06-07","n":181,"removed":39,"marked":false,"base":33.17661560033758,"filtered":43.18205842330735,"delta":10.00544282296978},{"start":"2022-06-08","n":181,"removed":40,"marked":false,"base":27.75784182256915,"filtered":51.56814089937909,"delta":23.810299076809937},{"start":"2022-06-09","n":180,"removed":36,"marked":false,"base":20.006070114491692,"filtered":64.85074118056416,"delta":44.844671066072465}],"account":-20.75571998288209,"trades":46},"513030":{"name":"华安德国 DAX","order":2,"reason":"2025 年前没有提示日。去掉避损最多的十天，跳过平均少赚 0.677%。","mean":0.07908348817923999,"n":124,"marked":0,"phases":[{"start":"2022-06-01","n":180,"removed":17,"marked":false,"base":10.301616743934815,"filtered":30.409683548339196,"delta":20.10806680440438},{"start":"2022-06-02","n":181,"removed":21,"marked":false,"base":13.422699794244686,"filtered":21.9610365027846,"delta":8.538336708539918},{"start":"2022-06-06","n":180,"removed":20,"marked":false,"base":2.8538516712867557,"filtered":3.0506013497666906,"delta":0.19674967847993496},{"start":"2022-06-07","n":180,"removed":22,"marked":false,"base":5.858866941476637,"filtered":4.86555008813816,"delta":-0.9933168533384773},{"start":"2022-06-08","n":180,"removed":20,"marked":false,"base":-0.4043817604302058,"filtered":3.3877921143328438,"delta":3.7921738747630496},{"start":"2022-06-09","n":179,"removed":20,"marked":false,"base":-15.058032056133207,"filtered":-19.19079481007646,"delta":-4.132762753943253}],"account":-4.684792881795596,"trades":30},"513080":{"name":"华安法国 CAC40","order":3,"reason":"只有 89 个提示日和 24 笔不重叠交易。去掉避损最多的十天，跳过平均少赚 0.127%。","mean":0.6640417655506625,"n":89,"marked":0,"phases":[{"start":"2022-06-01","n":180,"removed":13,"marked":false,"base":-9.996068544363968,"filtered":4.188315969147571,"delta":14.184384513511539},{"start":"2022-06-02","n":181,"removed":16,"marked":false,"base":2.312081733729321,"filtered":-1.943059592223817,"delta":-4.255141325953138},{"start":"2022-06-06","n":180,"removed":15,"marked":false,"base":-14.657524386686172,"filtered":-6.977433413401146,"delta":7.680090973285026},{"start":"2022-06-07","n":180,"removed":15,"marked":false,"base":-20.598806100641674,"filtered":-10.910863671063742,"delta":9.687942429577934},{"start":"2022-06-08","n":180,"removed":12,"marked":false,"base":-19.92085970866001,"filtered":7.5785139940215185,"delta":27.499373702681527},{"start":"2022-06-09","n":180,"removed":15,"marked":false,"base":-12.35030131930751,"filtered":-4.611804620178416,"delta":7.738496699129094}],"account":15.869233148208917,"trades":24}}
+const el=id=>document.getElementById(id)
+const set=(k,s)=>el(k).textContent=s
+const fmt=(n,k=2)=>(n>0?'+':n<0?'−':'')+Math.abs(n).toFixed(k)
+const color=n=>n<0?'down':'up'
+function show(){
+ const code=el('fund').value,d=data[code],idx=Number(el('start').value),a=d.phases[idx]
+ for(const k of ['base','filtered']){
+   set(k,fmt(a[k])+'%'+(a.marked&&k==='base'?'*':''))
+   el(k).className=color(a[k])
+ }
+ set('counts','原计划成交 '+a.n+' 笔，过滤后少做 '+a.removed+' 笔。累计收益相差 '+fmt(a.delta)+' 个百分点。'+(a.marked?'最后一笔未能按期卖出，照买账户按可见价格估值。':''))
+ el('bars').innerHTML=d.phases.map(({start,delta,marked},i)=>
+ '<div class="line '+(i===idx?'active':'')+'"><span>'+start+'</span><div class="bar"><i class="'+color(delta)+'" style="width:'+Math.abs(delta)*50/60+'%;left:'+(50+Math.min(0,delta)*50/60)+'%"></i></div><b class="'+color(delta)+'">'+fmt(delta)+(marked?'*':'')+'</b></div>').join('')
+ set('wins','6 个起点中，有 '+d.phases.filter(x=>x.delta>0).length+' 个过滤后改善，'+d.phases.filter(x=>x.filtered<0).length+' 个过滤后仍亏损。')
+ set('net',fmt(-d.mean,3)+'%'+(d.marked?'*':''))
+ set('account',fmt(d.account)+'%')
+ set('note',d.n+' 个提示日的持仓可能重叠。上笔卖完才接下一次提示，只剩 '+d.trades+' 笔。两种统计都不含普通日交易。')
+ set('reason',d.reason)
+}
+for(const [k,d] of Object.entries(data).sort((a,b)=>a[1].order-b[1].order))el('fund').add(new Option(k+' · '+d.name,k))
+data[el('fund').value].phases.forEach((x,i)=>el('start').add(new Option(x.start,i)))
+el('start').onchange=el('fund').onchange=show
+show()
+</script>
+</html>

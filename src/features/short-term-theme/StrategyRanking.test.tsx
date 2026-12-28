@@ -6,7 +6,7 @@ import { catalog, levels, markets, selectStrategies } from './strategyCatalog'
 describe('短线策略回测分类', () => {
   it('每份报告只归入一组，复核不额外占用名额，分组分级完整', () => {
     const sources = catalog.flatMap(group => group.sources).sort((a, b) => a - b)
-    expect(sources).toEqual(Array.from({ length: 206 }, (_, i) => 159 + i))
+    expect(sources).toEqual(Array.from({ length: 207 }, (_, i) => 159 + i))
     expect(new Set(catalog.map(row => row.market))).toEqual(new Set(markets))
     expect(new Set(catalog.map(row => row.level))).toEqual(new Set(levels))
     const sorted = selectStrategies('', '', 'evidence')
@@ -31,12 +31,14 @@ describe('短线策略回测分类', () => {
     expect(selectStrategies('', '做 T', 'evidence').some(item => item.sources.includes(159))).toBe(true)
     expect(selectStrategies('A 股选股', '阴缩阳放', 'evidence').some(item => item.sources.includes(173))).toBe(true)
     expect(selectStrategies('', '', 'recent').slice(0, 10).map(row => row.sources)).toEqual([
-      [364], [363], [362], [354, 356, 357, 361], [360], [173, 239, 241, 232, 238, 263, 331, 359], [358], [355], [353], [352],
+      [364, 365], [363], [362], [354, 356, 357, 361], [360], [173, 239, 241, 232, 238, 263, 331, 359], [358], [355], [353], [352],
     ])
     expect(selectStrategies('基金与指数', 'L-364', 'evidence')[0]).toMatchObject({
-      level: '观察中', sources: [364], metric: { label: '513520 每次平均避损', value: '+0.903 个百分点' },
+      level: '观察中', sources: [364, 365], metric: { label: '513520 每次平均避损', value: '+0.903 个百分点' },
     })
     expect(selectStrategies('', 'L-364', '5')).toHaveLength(0)
+    expect(selectStrategies('基金与指数', 'L-365', 'recent')[0].sources).toEqual([364, 365])
+    expect(selectStrategies('', 'L-365', '5')).toHaveLength(0)
     expect(selectStrategies('A 股选股', '打新', 'recent')[0]).toMatchObject({
       level: '亏损或落后', sources: [363], metric: { label: '全期相对现金均值', value: '−332.39 元' },
     })
