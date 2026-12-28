@@ -144,3 +144,6 @@
 .bo-details .bo-phases, .bo-details .bo-sizes { margin-top: 10px; }
 .bo-checked { margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; background: var(--accent-soft); color: var(--text-primary); }
 .bo-opt[aria-pressed='true'] .bo-opt__label::before { content: '✓ '; color: var(--accent-ink); }
+
+/* 夜里底色深，原来的系列色看不清，换亮一档 */
+:root[data-theme='dark'] .bo-page { --bo-dca: #6fb0f5; --bo-leaps: #e88ab0; }

@@ -88,3 +88,6 @@
 }
 .risk-evidence details > summary::before { content: none; display: none; }
 .risk-evidence .risk-tag { white-space: nowrap; }
+
+/* 夜里底色深，原来的系列色看不清，换亮一档 */
+:root[data-theme='dark'] .risk-summary:not([data-level="0"], [data-level="1"], [data-level="2"], [data-level="3"]) { --signal: var(--text-secondary); }

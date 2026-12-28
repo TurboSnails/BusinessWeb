@@ -35,6 +35,16 @@ a.ss-btn--primary{color:var(--pine-ink)}
 .ss-hero__scene { position: absolute; left: 0; bottom: 0; width: 100%; height: 40%; z-index: -1; }
 .ss-hero__sun { position: absolute; right: 15%; top: 25%; width: 68px; height: 68px; border-radius: 50%; background: var(--sun); z-index: -2; }
 .ss-hero__birds { position: absolute; right: 24%; top: 10%; width: 80px; opacity: .5; z-index: -1; }
+/* InkScene 的山色：夜里整体压暗成靛蓝，远淡近深 */
+.ss-hero__ink-birds { stroke: var(--text-secondary); }
+.ss-hero__mist { stop-color: var(--bg-primary); }
+.ss-hero__ink-sun { fill: var(--seal); }
+.ss-hero__ridge1 { fill: var(--system-gray4); }
+.ss-hero__ridge2 { fill: color-mix(in srgb, var(--system-teal) 45%, var(--bg-primary)); }
+.ss-hero__ridge3 { fill: color-mix(in srgb, var(--system-teal) 65%, var(--text-primary)); }
+.ss-hero__ridge4 { fill: color-mix(in srgb, var(--system-teal) 35%, var(--text-primary)); }
+:root[data-theme='dark'] .ss-hero__ridge3 { fill: color-mix(in srgb, var(--system-teal) 30%, var(--bg-card)); }
+:root[data-theme='dark'] .ss-hero__ridge4 { fill: color-mix(in srgb, var(--system-teal) 14%, var(--bg-card)); }
 
 /* 操作 */
 .ss-btn, .ss-search {

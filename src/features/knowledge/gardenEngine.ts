@@ -1,6 +1,28 @@
 import ForceGraph3D from '3d-force-graph'
 import * as THREE from 'three'
+import { token } from '../sky/chartTheme'
 import type { SceneData, SceneNode } from './GardenScene'
+
+/** 花园配色：three.js 不认 CSS 变量，建场景和换昼夜时读一次 */
+function readPalette() {
+  const dark = document.documentElement.dataset.theme === 'dark'
+  return {
+    dark,
+    label: token('--text-primary'),
+    halo: token('--bg-card'),
+    heart: token('--sun'),
+    fluff: token(dark ? '--accent-ink' : '--system-gray'),
+    link: token(dark ? '--system-gray' : '--system-gray2'),
+    linkDim: token(dark ? '--system-gray4' : '--system-gray5'),
+    active: token('--accent-warm'),
+    particle: token('--accent'),
+    // 分类名比种子本身略深（白天）或略亮（夜里），在底色上看得清
+    tone: (name: string): string => {
+      const c = new THREE.Color(token(name))
+      return '#' + (dark ? c.lerp(new THREE.Color(1, 1, 1), .25) : c.multiplyScalar(.5)).getHexString()
+    },
+  }
+}
 
 const REST_DISTANCE = 430
 const FOCUS_DISTANCE = 300
@@ -17,14 +39,14 @@ const glowTexture = (() => {
   }
 })()
 
-function labelSprite(text: string, color = '#3A3A34', size = 34, weight = 600): THREE.Sprite {
+function labelSprite(text: string, color: string, halo: string, size = 34, weight = 600): THREE.Sprite {
   const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d')!
   const font = `${weight} ${size}px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif`
   ctx.font = font
   const label = text.length > 18 ? text.slice(0, 18) + '…' : text
   canvas.width = Math.ceil(ctx.measureText(label).width) + 24; canvas.height = Math.round(size * 1.65)
   ctx.font = font; ctx.textBaseline = 'middle'
-  ctx.shadowColor = 'rgba(250,246,238,1)'; ctx.shadowBlur = 7
+  ctx.shadowColor = halo; ctx.shadowBlur = 7
   ctx.fillStyle = color; ctx.fillText(label, 12, canvas.height / 2 + 2)
   const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(canvas), transparent: true, depthWrite: false, depthTest: false }))
   sprite.scale.set(canvas.width / 9, canvas.height / 9, 1)
@@ -33,7 +55,7 @@ function labelSprite(text: string, color = '#3A3A34', size = 34, weight = 600): 
 }
 
 type LabelSprite = THREE.Sprite & { userData: { w: number; h: number } }
-type Seed = SceneNode & { __group?: THREE.Group; __glow?: THREE.Sprite; __core?: THREE.Mesh; __label?: LabelSprite | null }
+type Seed = SceneNode & { __group?: THREE.Group; __glow?: THREE.Sprite; __core?: THREE.Mesh; __hair?: THREE.LineSegments; __label?: LabelSprite | null }
 type LinkEnds = { source?: unknown; target?: unknown }
 const endId = (end: unknown) => typeof end === 'object' && end ? (end as SceneNode).id : String(end)
 
@@ -44,6 +66,7 @@ export function createGardenEngine(host: HTMLElement, onFocus: (path: string) =>
   let pressed: { x: number; y: number; id: string } | null = null
   let hovered = '', paused = false, lastFocus = '\u0000', disposed = false, raf = 0
   let neighbors = new Map<string, Set<string>>()
+  let palette = readPalette()
   const bright = () => data.focus || hovered
   const isRelated = (id: string) => { const b = bright(); return !b || id === b || !!neighbors.get(b)?.has(id) }
   const isActiveLink = (l: LinkEnds) => { const b = bright(); return !!b && (endId(l.source) === b || endId(l.target) === b) }
@@ -59,7 +82,7 @@ export function createGardenEngine(host: HTMLElement, onFocus: (path: string) =>
   graph.nodeThreeObject(raw => {
     const n = raw as Seed
     const group = new THREE.Group()
-    const color = new THREE.Color(n.color)
+    const color = new THREE.Color(token(n.color))
     const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(), color, transparent: true, depthWrite: false, opacity: .4 }))
     glow.scale.set(22, 22, 1)
     const core = new THREE.Mesh(new THREE.SphereGeometry(2, 14, 14), new THREE.MeshBasicMaterial({ color: color.clone().multiplyScalar(.82) }))
@@ -67,8 +90,9 @@ export function createGardenEngine(host: HTMLElement, onFocus: (path: string) =>
     // Pappus: fine filaments radiating from the seed, like a tiny dandelion head.
     const pts: number[] = []
     for (let i = 0; i < 12; i++) { const v = new THREE.Vector3().randomDirection().multiplyScalar(5.5); pts.push(0, 0, 0, v.x, v.y, v.z) }
-    group.add(new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(pts, 3)), new THREE.LineBasicMaterial({ color, transparent: true, opacity: .7, depthWrite: false })))
-    n.__group = group; n.__glow = glow; n.__core = core; n.__label = null
+    const hair = new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(pts, 3)), new THREE.LineBasicMaterial({ color, transparent: true, opacity: .7, depthWrite: false }))
+    group.add(hair)
+    n.__group = group; n.__glow = glow; n.__core = core; n.__hair = hair; n.__label = null
     return group
   })
 
@@ -94,14 +118,14 @@ export function createGardenEngine(host: HTMLElement, onFocus: (path: string) =>
 
   
   // Heart of the dandelion and the spokes that join every seed to it.
-  const heart = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(), color: '#E3B66B', transparent: true, depthWrite: false, opacity: .6 }))
+  const heart = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(), color: palette.heart, transparent: true, depthWrite: false, opacity: .6 }))
   heart.scale.set(80, 80, 1)
   const spokes = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: .32, depthWrite: false }))
   spokes.frustumCulled = false
   // Drifting dandelion fluff in the background.
   const FLUFF = 160, fluffPos = new Float32Array(FLUFF * 3), fluffSeed = Array.from({ length: FLUFF }, () => Math.random() * Math.PI * 2)
   for (let i = 0; i < FLUFF; i++) { const v = new THREE.Vector3().randomDirection().multiplyScalar(260 + Math.random() * 520); fluffPos.set([v.x, v.y, v.z], i * 3) }
-  const fluff = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(fluffPos, 3)), new THREE.PointsMaterial({ map: glowTexture(), size: 7, color: '#B7AE92', transparent: true, opacity: .65, depthWrite: false, sizeAttenuation: true }))
+  const fluff = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(fluffPos, 3)), new THREE.PointsMaterial({ map: glowTexture(), size: 7, color: palette.fluff, transparent: true, opacity: .65, depthWrite: false, sizeAttenuation: true }))
   fluff.frustumCulled = false
   const categoryLabels = new THREE.Group()
   scene.add(heart, spokes, fluff, categoryLabels)
@@ -109,9 +133,10 @@ export function createGardenEngine(host: HTMLElement, onFocus: (path: string) =>
   const updateSpokes = () => {
     const list = graph.graphData().nodes as Seed[]
     const pos = new Float32Array(list.length * 6), col = new Float32Array(list.length * 6)
+    const hub = new THREE.Color(palette.heart)
     list.forEach((n, i) => {
-      const c = new THREE.Color(n.color)
-      pos.set([0, 0, 0, n.x ?? 0, n.y ?? 0, n.z ?? 0], i * 6); col.set([.89, .71, .42, c.r, c.g, c.b], i * 6)
+      const c = new THREE.Color(token(n.color))
+      pos.set([0, 0, 0, n.x ?? 0, n.y ?? 0, n.z ?? 0], i * 6); col.set([hub.r, hub.g, hub.b, c.r, c.g, c.b], i * 6)
     })
     spokes.geometry.setAttribute('position', new THREE.BufferAttribute(pos, 3)); spokes.geometry.setAttribute('color', new THREE.BufferAttribute(col, 3))
     spokes.visible = !data.focus
@@ -120,7 +145,7 @@ export function createGardenEngine(host: HTMLElement, onFocus: (path: string) =>
 
   function ensureLabel(n: Seed) {
     if (n.__label || !n.__group) return
-    const sprite = labelSprite(n.title) as LabelSprite
+    const sprite = labelSprite(n.title, palette.label, palette.halo) as LabelSprite
     sprite.userData = { w: sprite.scale.x, h: sprite.scale.y }
     n.__label = sprite; n.__group!.add(sprite)
   }
@@ -178,11 +203,42 @@ export function createGardenEngine(host: HTMLElement, onFocus: (path: string) =>
       else if (b && n.__label) n.__label.visible = false
     }
     // Re-assigning an accessor makes 3d-force-graph re-evaluate it for every link.
-    graph.linkColor(l => isActiveLink(l) ? '#C9794F' : b ? '#E6DFD0' : '#9DB5A2')
+    graph.linkColor(l => isActiveLink(l) ? palette.active : b ? palette.linkDim : palette.link)
       .linkWidth(l => isActiveLink(l) ? 1.4 : .35)
       .linkDirectionalParticles(l => isActiveLink(l) ? 5 : b || paused ? 0 : 2)
       .linkDirectionalParticleWidth(l => isActiveLink(l) ? 2.4 : 1.2)
-      .linkDirectionalParticleColor(l => isActiveLink(l) ? '#C9794F' : '#5B7B65')
+      .linkDirectionalParticleColor(l => isActiveLink(l) ? palette.active : palette.particle)
+  }
+
+  function buildCategoryLabels() {
+    categoryLabels.clear()
+    if (data.decorative || data.focus) return
+    const radius = 70 + Math.sqrt(data.nodes.length) * 16, seen = new Set<string>()
+    for (const n of data.nodes) {
+      if (seen.has(n.cat)) continue
+      seen.add(n.cat)
+      const sprite = labelSprite(n.cat, palette.tone(n.color), palette.halo, 44, 700)
+      sprite.scale.multiplyScalar(1.15); sprite.userData = { w: sprite.scale.x, h: sprite.scale.y }
+      sprite.position.set(n.anchor[0] * (radius + 46), n.anchor[1] * (radius + 46), n.anchor[2] * (radius + 46))
+      categoryLabels.add(sprite)
+    }
+  }
+
+  // 换昼夜：只换材质颜色和重画文字，节点位置与镜头都不动
+  function repaint() {
+    palette = readPalette()
+    ;(heart.material as THREE.SpriteMaterial).color.set(palette.heart)
+    ;(fluff.material as THREE.PointsMaterial).color.set(palette.fluff)
+    for (const n of graph.graphData().nodes as Seed[]) {
+      if (!n.__group) continue
+      const color = new THREE.Color(token(n.color))
+      ;(n.__glow!.material as THREE.SpriteMaterial).color.copy(color)
+      ;(n.__core!.material as THREE.MeshBasicMaterial).color.copy(color).multiplyScalar(.82)
+      ;(n.__hair!.material as THREE.LineBasicMaterial).color.copy(color)
+      if (n.__label) { n.__group.remove(n.__label); n.__label = null }
+    }
+    buildCategoryLabels()
+    restyle(); updateSpokes()
   }
 
   const resize = () => { const w = host.clientWidth, h = host.clientHeight; if (w && h) { graph.width(w).height(h) } }
@@ -242,18 +298,7 @@ export function createGardenEngine(host: HTMLElement, onFocus: (path: string) =>
       const perCategory = new Map<string, string>()
       for (const n of ranked) if (!perCategory.has(n.cat)) perCategory.set(n.cat, n.id)
       keyNodes = next.decorative ? new Set() : new Set([...ranked.slice(0, 8).map(n => n.id), ...perCategory.values()])
-      categoryLabels.clear()
-      if (!next.decorative && !next.focus) {
-        const radius = 70 + Math.sqrt(next.nodes.length) * 16, seen = new Set<string>()
-        for (const n of next.nodes) {
-          if (seen.has(n.cat)) continue
-          seen.add(n.cat)
-          const sprite = labelSprite(n.cat, '#' + new THREE.Color(n.color).multiplyScalar(.72).getHexString(), 44, 700)
-          sprite.scale.multiplyScalar(1.15); sprite.userData = { w: sprite.scale.x, h: sprite.scale.y }
-          sprite.position.set(n.anchor[0] * (radius + 46), n.anchor[1] * (radius + 46), n.anchor[2] * (radius + 46))
-          categoryLabels.add(sprite)
-        }
-      }
+      buildCategoryLabels()
       hovered = ''
       graph.graphData({ nodes, links: next.links.map(l => ({ ...l })) })
       restyle(); updateSpokes()
@@ -269,6 +314,7 @@ export function createGardenEngine(host: HTMLElement, onFocus: (path: string) =>
       graph.cameraPosition({ x: cam.x / len * dist, y: cam.y / len * dist, z: cam.z / len * dist }, undefined, 600)
     },
     setPaused,
+    repaint,
     dispose() {
       disposed = true; cancelAnimationFrame(raf); ro.disconnect(); host.removeEventListener('pointerdown', onDown); host.removeEventListener('pointerup', onUp)
       graph.pauseAnimation(); graph._destructor()

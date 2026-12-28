@@ -678,3 +678,7 @@
   color: var(--text);
   font-size: 0.9rem;
 }
+
+/* 夜里底色深，原来的系列色看不清，换亮一档 */
+:root[data-theme='dark'] .sl-page { --sl-rating-hold: #c9b766; }
+:root[data-theme='dark'] .sl-page[data-market="us"] { --sl-rating-strongSell: #e57f6e; }

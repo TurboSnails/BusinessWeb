@@ -6,11 +6,11 @@ import { TableWrap } from '../../components/ui'
 export function ChapterRisk(): JSX.Element {
   return (
   <section id="risk" style={{
-    background: 'white',
+    background: 'var(--bg-card)',
     borderRadius: '12px',
     padding: '24px',
     marginBottom: '24px',
-    boxShadow: '0 2px 8px rgba(0,0,0,0.08)'
+    boxShadow: '0 2px 8px rgb(var(--shade) / 8%)'
   }}>
     <h2 style={{
       fontSize: '1.5rem',
@@ -107,10 +107,10 @@ export function ChapterRisk(): JSX.Element {
           width: '100%',
           borderCollapse: 'collapse',
           fontSize: '0.9rem',
-          background: 'white',
+          background: 'var(--bg-card)',
           borderRadius: '8px',
           overflow: 'hidden',
-          boxShadow: '0 1px 3px rgba(0,0,0,0.1)'
+          boxShadow: '0 1px 3px rgb(var(--shade) / 10%)'
         }}>
           <thead>
             <tr style={{ background: 'var(--system-red-light)', borderBottom: '2px solid var(--system-red-light)' }}>
@@ -125,7 +125,7 @@ export function ChapterRisk(): JSX.Element {
               { type: '个股止损', trigger: '单笔亏损 ≥5% 或 破20日线且3日不收回', action: <><XCircle size={14} style={{ verticalAlign: 'middle', marginRight: '4px' }} /> 无条件止损</> },
               { type: '情绪过热', trigger: '龙头股换手率 >35%', action: <><ArrowDown size={14} style={{ verticalAlign: 'middle', marginRight: '4px' }} /> 强制减仓50%</> }
             ].map((row, index) => (
-              <tr key={index} style={{ borderBottom: '1px solid var(--system-red-light)', background: index % 2 === 0 ? 'white' : 'var(--system-red-light)' }}>
+              <tr key={index} style={{ borderBottom: '1px solid var(--system-red-light)', background: index % 2 === 0 ? 'var(--bg-card)' : 'var(--system-red-light)' }}>
                 <td style={{ padding: '12px', fontWeight: '600', color: 'var(--up-ink)' }}>{row.type}</td>
                 <td style={{ padding: '12px', color: 'var(--up-ink)' }}>{row.trigger}</td>
                 <td style={{ padding: '12px', fontWeight: '600', color: 'var(--up-ink)' }}>{row.action}</td>

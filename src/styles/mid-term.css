@@ -309,3 +309,6 @@
   .mt-brief .plain-card dl > [data-row="next"] { display: block; }
   .mt-brief .plain-card [data-row="next"] dd { text-align: left; }
 }
+
+/* 夜里底色深，原来的系列色看不清，换亮一档 */
+:root[data-theme='dark'] .mt-page { --mt-g-hold: #5fc489; --mt-g-conditional: #74aaf0; --mt-g-risky: #cf85e8; --mt-g-avoid: #ff8a80; }

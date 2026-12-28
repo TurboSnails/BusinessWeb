@@ -242,3 +242,10 @@
 @media(max-width:800px) { .kb-garden-layout { grid-template-columns:1fr; } .kb-garden-list { border-left:0; border-top:1px solid rgb(var(--wash) / 20%); max-height:350px; } .kb-garden-head { align-items:flex-start; } .kb-garden h2 { font-size:23px; } .kb-garden-canvas { min-height:350px; } }
 
 .kb-cloud-login{display:flex;flex-direction:column;gap:12px;max-width:420px;margin:28px auto;text-align:left}.kb-cloud-login input{padding:14px;border:1px solid var(--border-color,var(--border-subtle));border-radius:7px;background:var(--bg-card);color:inherit}.kb-cloud-session{display:flex;justify-content:flex-end;gap:18px;padding:12px 32px;color:var(--text-secondary);font-size:13px}.kb-cloud-session button{color:inherit;text-decoration:underline;background:none;border:0;cursor:pointer}
+
+/* 夜里底色深，原来的系列色看不清，换亮一档 */
+:root[data-theme='dark'] .kb-callout { --c: #8fc0ee; }
+:root[data-theme='dark'] :is(.kb-callout-tip, .kb-callout-hint, .kb-callout-success, .kb-callout-check, .kb-callout-done) { --c: #78cc98; }
+:root[data-theme='dark'] :is(.kb-callout-warning, .kb-callout-caution, .kb-callout-attention, .kb-callout-question, .kb-callout-help, .kb-callout-faq, .kb-callout-todo) { --c: #e3ad55; }
+:root[data-theme='dark'] :is(.kb-callout-danger, .kb-callout-error, .kb-callout-bug, .kb-callout-failure, .kb-callout-fail, .kb-callout-missing, .kb-callout-important) { --c: #ff928a; }
+:root[data-theme='dark'] :is(.kb-callout-example, .kb-callout-abstract, .kb-callout-summary, .kb-callout-tldr) { --c: #bba3e8; }

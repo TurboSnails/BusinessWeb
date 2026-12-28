@@ -2,6 +2,7 @@ import React, { useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { IChartApi, Time } from 'lightweight-charts'
 import { getObservationCandles, type CandleResult } from './marketData'
 import type { Candle } from './types'
+import { token, useRepaintOnTheme } from '../sky/chartTheme'
 import { candleIndicators, chartRows, CHART_RANGES, hasOpen, hasVolume } from './candleModel'
 import './candleChart.css'
 
@@ -17,48 +18,78 @@ function Canvas({ rows, allRows, lib, macd, onHover, onFailure, chartRef, label,
   const host = useRef<HTMLDivElement>(null)
   const hover = useRef(onHover), failure = useRef(onFailure)
   hover.current = onHover; failure.current = onFailure
+  const repaint = useRef<(() => void) | null>(null)
   useEffect(() => {
     if (!host.current || !rows.length) return
     let chart: IChartApi | null = null
     try {
-      const theme = getComputedStyle(host.current)
-      const color = (name: string, fallbackName = name): string => theme.getPropertyValue(name).trim() || theme.getPropertyValue(fallbackName).trim()
-      const rise = color('--up', '--grid-candle-up'), fall = color('--down', '--grid-candle-down')
-      chart = lib.createChart(host.current, {
+      const el = host.current
+      // 颜色都写成函数：从画布容器读（含本组件的 --grid-candle-*），换昼夜时重新读一次
+      const color = (name: string): string => token(name, el)
+      const rise = (): string => color('--up'), fall = (): string => color('--down')
+      const look = () => ({
+        layout: { background: { type: lib.ColorType.Solid, color: color('--bg-card') }, textColor: color('--text-secondary'), panes: { separatorColor: color('--border-subtle') } },
+        rightPriceScale: { borderColor: color('--border-subtle') },
+        timeScale: { borderColor: color('--border-subtle') },
+        grid: { vertLines: { color: color('--border-subtle') }, horzLines: { color: color('--border-subtle') } },
+      })
+      const repaints: Array<() => void> = []
+      chart = lib.createChart(el, {
         autoSize: true,
-        layout: { background: { type: lib.ColorType.Solid, color: color('--bg-card', '--grid-candle-surface') }, textColor: color('--text-secondary', '--grid-candle-text'), attributionLogo: true },
+        layout: { ...look().layout, attributionLogo: true },
+        grid: look().grid,
+        rightPriceScale: look().rightPriceScale,
+        timeScale: look().timeScale,
         localization: { locale: 'zh-CN', dateFormat: 'yyyy-MM-dd' },
         handleScroll: { mouseWheel: false, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
         handleScale: { mouseWheel: false, pinch: true, axisPressedMouseMove: true, axisDoubleClickReset: true },
       })
       chartRef.current = chart
+      const created = chart
+      repaints.push(() => created.applyOptions(look()))
       const complete = rows.every(hasOpen)
       if (complete) {
-        const candles = chart.addSeries(lib.CandlestickSeries, { upColor: rise, downColor: fall, wickUpColor: rise, wickDownColor: fall, borderVisible: false, priceLineVisible: false })
+        const colors = () => ({ upColor: rise(), downColor: fall(), wickUpColor: rise(), wickDownColor: fall() })
+        const candles = chart.addSeries(lib.CandlestickSeries, { ...colors(), borderVisible: false, priceLineVisible: false })
         candles.setData(rows.filter(hasOpen).map(r => ({ time: r.date as Time, open: r.open, close: r.close, high: r.high, low: r.low })))
+        repaints.push(() => candles.applyOptions(colors()))
       } else {
-        chart.addSeries(lib.LineSeries, { color: color('--accent', '--grid-candle-accent'), priceLineVisible: false }).setData(rows.map(r => ({ time: r.date as Time, value: r.close })))
+        const line = chart.addSeries(lib.LineSeries, { color: color('--accent'), priceLineVisible: false })
+        line.setData(rows.map(r => ({ time: r.date as Time, value: r.close })))
+        repaints.push(() => line.applyOptions({ color: color('--accent') }))
       }
       const start = rows[0].date, indicators = candleIndicators(allRows)
-      for (const [key, lineColor] of [['ma10', color('--grid-candle-ma10')], ['ma20', color('--grid-candle-ma20')]] as const) {
-        chart.addSeries(lib.LineSeries, { color: lineColor, lineWidth: 2, priceLineVisible: false, lastValueVisible: false }).setData(indicators[key].filter(p => p.time >= start).map(p => ({ ...p, time: p.time as Time })))
+      for (const [key, name] of [['ma10', '--grid-candle-ma10'], ['ma20', '--grid-candle-ma20']] as const) {
+        const ma = chart.addSeries(lib.LineSeries, { color: color(name), lineWidth: 2, priceLineVisible: false, lastValueVisible: false })
+        ma.setData(indicators[key].filter(p => p.time >= start).map(p => ({ ...p, time: p.time as Time })))
+        repaints.push(() => ma.applyOptions({ color: color(name) }))
       }
       const volumeAvailable = rows.some(hasVolume)
       if (volumeAvailable) {
-        chart.addSeries(lib.HistogramSeries, { priceFormat: { type: 'volume' }, priceLineVisible: false }, 1).setData(rows.filter(hasVolume).map(r => ({ time: r.date as Time, value: r.volume, color: hasOpen(r) && r.close < r.open ? fall : rise })))
+        const volume = chart.addSeries(lib.HistogramSeries, { priceFormat: { type: 'volume' }, priceLineVisible: false }, 1)
+        const paint = (): void => volume.setData(rows.filter(hasVolume).map(r => ({ time: r.date as Time, value: r.volume, color: hasOpen(r) && r.close < r.open ? fall() : rise() })))
+        paint()
+        repaints.push(paint)
       }
       if (macd) {
         const pane = volumeAvailable ? 2 : 1
-        chart.addSeries(lib.HistogramSeries, { priceLineVisible: false }, pane).setData(indicators.histogram.filter(p => p.time >= start).map(p => ({ ...p, time: p.time as Time, color: p.value >= 0 ? rise : fall })))
-        for (const [key, lineColor] of [['dif', color('--grid-candle-ma10')], ['dea', color('--grid-candle-ma20')]] as const) {
-          chart.addSeries(lib.LineSeries, { color: lineColor, lineWidth: 1, priceLineVisible: false }, pane).setData(indicators[key].filter(p => p.time >= start).map(p => ({ ...p, time: p.time as Time })))
+        const histogram = chart.addSeries(lib.HistogramSeries, { priceLineVisible: false }, pane)
+        const paint = (): void => histogram.setData(indicators.histogram.filter(p => p.time >= start).map(p => ({ ...p, time: p.time as Time, color: p.value >= 0 ? rise() : fall() })))
+        paint()
+        repaints.push(paint)
+        for (const [key, name] of [['dif', '--grid-candle-ma10'], ['dea', '--grid-candle-ma20']] as const) {
+          const line = chart.addSeries(lib.LineSeries, { color: color(name), lineWidth: 1, priceLineVisible: false }, pane)
+          line.setData(indicators[key].filter(p => p.time >= start).map(p => ({ ...p, time: p.time as Time })))
+          repaints.push(() => line.applyOptions({ color: color(name) }))
         }
       }
+      repaint.current = () => repaints.forEach(fn => fn())
       chart.timeScale().fitContent()
       chart.subscribeCrosshairMove(p => { if (typeof p.time === 'string') { const n = rows.findIndex(r => r.date === p.time); if (n >= 0) hover.current(n) } })
     } catch { failure.current('图表暂时无法绘制，可重试；逐日数据仍可查看。') }
-    return () => { if (chartRef.current === chart) chartRef.current = null; chart?.remove() }
+    return () => { repaint.current = null; if (chartRef.current === chart) chartRef.current = null; chart?.remove() }
   }, [rows, allRows, lib, macd, chartRef])
+  useRepaintOnTheme(repaint)
   return <div ref={host} className={`grid-candle__canvas${macd ? ' grid-candle__canvas--macd' : ''}`} role="img" aria-label={label} aria-describedby={summaryId} />
 }
 

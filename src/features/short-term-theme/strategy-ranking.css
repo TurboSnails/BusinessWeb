@@ -152,3 +152,7 @@
   .sr-levels button { font-size: .74rem; padding-inline: 1px; }
   .sr-levels button:first-child { min-width: 38px; }
 }
+
+/* 夜里底色深，原来的系列色看不清，换亮一档 */
+:root[data-theme='dark'] .sr-board [data-level="亏损或落后"] { --ink: #a9c0d8; }
+:root[data-theme='dark'] .sr-board { --sr-rule: var(--border-subtle); }

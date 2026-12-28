@@ -1,4 +1,4 @@
-.plan-chart { --up: var(--up); --down: var(--down); display: grid; gap: .6rem; min-width: 0; }
+.plan-chart { display: grid; gap: .6rem; min-width: 0; }
 .plan-chart__toolbar { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
 .plan-chart__toolbar [role="group"] { display: flex; flex-wrap: wrap; gap: .4rem; }
 .plan-chart button { min-height: 44px; border: 1px solid var(--border-subtle); border-radius: 8px; padding: .4rem .75rem; color: var(--text-primary); background: var(--bg-card); cursor: pointer; }

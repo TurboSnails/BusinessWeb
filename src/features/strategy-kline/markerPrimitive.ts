@@ -21,6 +21,8 @@ export class MarkerPrimitive implements ISeriesPrimitive<Time> {
   }
   detached(): void { this.chart = null; this.series = null; this.requestUpdate = null }
   setSelected(tradeIndexes: number[]): void { this.selected = new Set(tradeIndexes); this.requestUpdate?.() }
+  /** 换昼夜时换色，不重新挂载 */
+  setColors(colors: MarkerColors): void { this.colors = colors; this.requestUpdate?.() }
   updateAllViews(): void { /* 绘制时现取坐标 */ }
 
   paneViews(): readonly IPrimitivePaneView[] {

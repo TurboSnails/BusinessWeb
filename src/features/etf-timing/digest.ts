@@ -117,6 +117,7 @@ export function composeTimingEmail(d: TimingDigest, site: string): { subject: st
   const html = [
     `<p>${esc(head)}</p>`,
     ...sections.map(s => `<h3 style="margin:16px 0 6px;font-size:15px">${esc(s.title)}</h3><ul style="margin:0;padding-left:20px">${s.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul>`),
+    // 邮件正文固定浅色：收件端读不到站点变量
     `<p style="margin-top:16px;color:#666;font-size:13px">${notes.map(esc).join('<br>')}</p>`,
     `<p><a href="${esc(url)}">打开实验页</a></p>`,
   ].join('\n')

@@ -1211,3 +1211,6 @@ button.mr-zoom__key[aria-pressed="false"] i { opacity: 0.35; }
   .mr-ah__counts, .mr-overview__bar { gap: 6px; }
   .mr-ah__counts button, .mr-overview__bar-seg { flex-direction: column; font-size: .8rem; padding: 5px 0; }
 }
+
+/* 夜里底色深，原来的系列色看不清，换亮一档 */
+:root[data-theme='dark'] .mr-zoom { --mr-spx: #6ea0ff; --mr-nasdaq: #fb8a4c; --mr-ov-a: #b39dfa; }

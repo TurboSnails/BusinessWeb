@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { token } from '../company-chart/lwTheme'
+import { token, useRepaintOnTheme } from '../sky/chartTheme'
 import type { IChartApi, ISeriesApi, SeriesType, Time } from 'lightweight-charts'
 import { MarkerPrimitive } from './markerPrimitive'
 import { MIN_BAR_SPACING, applyRange as applyDays, refitOnResize } from './chartRange'
@@ -36,6 +36,7 @@ export default function TiersChart({ tiers, bars, selected, onSelect, loadLib = 
   const host = useRef<HTMLDivElement>(null)
   const chartRef = useRef<IChartApi | null>(null)
   const primRef = useRef<MarkerPrimitive | null>(null)
+  const repaint = useRef<(() => void) | null>(null)
   const rangeRef = useRef(range), logRef = useRef(log), onSelectRef = useRef(onSelect)
   rangeRef.current = range; logRef.current = log; onSelectRef.current = onSelect
   const names = useMemo(() => {
@@ -51,25 +52,40 @@ export default function TiersChart({ tiers, bars, selected, onSelect, loadLib = 
     let stopResize = (): void => undefined
     loadLib().then(lib => {
       if (!live || !host.current) return
-      const accent = token('--accent'), warm = token('--accent-warm'), neutral = token('--text-tertiary'), ink = token('--text-primary'), grid = token('--border-subtle')
-      const rise = redUp ? token('--up') : token('--down'), fall = redUp ? token('--down') : token('--up')
+      // 颜色都写成函数：换昼夜时按登记顺序重新读一次
+      const accent = (): string => token('--accent'), warm = (): string => token('--accent-warm'), neutral = (): string => token('--text-tertiary'), ink = (): string => token('--text-primary')
+      const rise = (): string => token(redUp ? '--up' : '--down'), fall = (): string => token(redUp ? '--down' : '--up')
+      const look = () => ({
+        layout: { background: { type: lib.ColorType.Solid, color: token('--bg-card') }, textColor: token('--text-secondary'), panes: { separatorColor: token('--border-subtle') } },
+        rightPriceScale: { borderColor: token('--border-subtle') },
+        timeScale: { borderColor: token('--border-subtle') },
+        grid: { vertLines: { color: token('--border-subtle') }, horzLines: { color: token('--border-subtle') } },
+      })
+      const repaints: Array<() => void> = []
       chart = lib.createChart(host.current, {
         autoSize: true,
-        layout: { background: { type: lib.ColorType.Solid, color: token('--bg-card') }, textColor: token('--text-secondary'), attributionLogo: true, fontSize: 11 },
-        grid: { vertLines: { color: grid }, horzLines: { color: grid } },
+        layout: { ...look().layout, attributionLogo: true, fontSize: 11 },
+        grid: look().grid,
         localization: { locale: 'zh-CN', dateFormat: 'yyyy-MM-dd' },
-        rightPriceScale: { scaleMargins: { top: 0.08, bottom: 0.12 }, mode: logRef.current ? 1 : 0 },
-        timeScale: { rightOffset: 4, minBarSpacing: MIN_BAR_SPACING },
+        rightPriceScale: { ...look().rightPriceScale, scaleMargins: { top: 0.08, bottom: 0.12 }, mode: logRef.current ? 1 : 0 },
+        timeScale: { ...look().timeScale, rightOffset: 4, minBarSpacing: MIN_BAR_SPACING },
         handleScroll: { mouseWheel: false, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
         handleScale: { mouseWheel: false, pinch: true, axisPressedMouseMove: true, axisDoubleClickReset: true },
       })
+      const created = chart
+      repaints.push(() => created.applyOptions(look()))
       chartRef.current = chart
       let price: ISeriesApi<SeriesType, Time>
       if (closeOnly) {
-        price = chart.addSeries(lib.LineSeries, { color: ink, lineWidth: 1, priceLineVisible: false, priceFormat: PRICE_FORMAT }) as ISeriesApi<SeriesType, Time>
+        const line = chart.addSeries(lib.LineSeries, { color: ink(), lineWidth: 1, priceLineVisible: false, priceFormat: PRICE_FORMAT })
+        repaints.push(() => line.applyOptions({ color: ink() }))
+        price = line as ISeriesApi<SeriesType, Time>
         price.setData(rows.map(r => ({ time: r.day as Time, value: r.close })))
       } else {
-        price = chart.addSeries(lib.CandlestickSeries, { upColor: rise, downColor: fall, wickUpColor: rise, wickDownColor: fall, borderVisible: false, priceLineVisible: false, priceFormat: PRICE_FORMAT }) as ISeriesApi<SeriesType, Time>
+        const colors = () => ({ upColor: rise(), downColor: fall(), wickUpColor: rise(), wickDownColor: fall() })
+        const candles = chart.addSeries(lib.CandlestickSeries, { ...colors(), borderVisible: false, priceLineVisible: false, priceFormat: PRICE_FORMAT })
+        repaints.push(() => candles.applyOptions(colors()))
+        price = candles as ISeriesApi<SeriesType, Time>
         price.setData(rows.map(r => ({ time: r.day as Time, open: r.open, high: r.high, low: r.low, close: r.close })))
       }
       // 背景：按当日生效的档位着色（独立价格轴、满高）
@@ -79,18 +95,21 @@ export default function TiersChart({ tiers, bars, selected, onSelect, loadLib = 
       // 每像素超过一根柱时半透明会层层叠深（窄屏「全部」尤甚）：按密度降低透明度，让桌面和手机看起来一样淡
       const density = Math.max(1, rows.length / Math.max(1, host.current.clientWidth))
       const alphaFor = (k: number): string => Math.max(4, Math.round(parseInt(TIER_ALPHA[k], 16) / density)).toString(16).padStart(2, '0')
-      band.setData(rows.map(r => {
+      const paintBand = (): void => band.setData(rows.map(r => {
         const i = tierIndexAt(tiers, r.day)
         if (i < 0) return { time: r.day as Time }
         const b = tierBucket(tiers[i].equityShare)
-        return { time: r.day as Time, value: 1, color: `${bucketColor[b]}${alphaFor(b)}` }
+        return { time: r.day as Time, value: 1, color: `${bucketColor[b]()}${alphaFor(b)}` }
       }))
+      paintBand()
+      repaints.push(paintBand)
       // 副图：本地满配比例阶梯（0–100%）
       const step = chart.addSeries(lib.LineSeries, {
-        color: accent, lineWidth: 2, lineType: lib.LineType.WithSteps, priceLineVisible: false, lastValueVisible: true,
+        color: accent(), lineWidth: 2, lineType: lib.LineType.WithSteps, priceLineVisible: false, lastValueVisible: true,
         priceFormat: { type: 'custom', formatter: (v: number) => `${Math.round(v * 100)}%`, minMove: 0.01 },
         autoscaleInfoProvider: () => ({ priceRange: { minValue: 0, maxValue: 1 } }),
       }, 1)
+      repaints.push(() => step.applyOptions({ color: accent() }))
       step.setData(rows.flatMap(r => { const i = tierIndexAt(tiers, r.day); return i < 0 ? [] : [{ time: r.day as Time, value: tiers[i].equityShare }] }))
       try { chart.panes().forEach((p, i) => p.setStretchFactor(i === 0 ? 3 : 1)) } catch { /* 默认高度 */ }
       // 升档（本地满配比例变高）= 尖朝上、画在下方；降档 = 尖朝下、画在上方
@@ -103,7 +122,10 @@ export default function TiersChart({ tiers, bars, selected, onSelect, loadLib = 
         const up = prev == null ? t.equityShare > 0.5 : t.equityShare >= prev
         return { tradeIndex: i, kind: 'exec' as const, hollow: false, side: up ? 'buy' as const : 'sell' as const, below: up, day: row?.day ?? day, anchor: row ? (up ? row.low : row.high) : null }
       })
-      const prim = new MarkerPrimitive(specs, [], { buy: accent, sell: warm, neutral: accent, ink, line: neutral })
+      const markerColors = () => ({ buy: accent(), sell: warm(), neutral: accent(), ink: ink(), line: neutral() })
+      const prim = new MarkerPrimitive(specs, [], markerColors())
+      repaints.push(() => prim.setColors(markerColors()))
+      repaint.current = () => repaints.forEach(fn => fn())
       price.attachPrimitive(prim)
       primRef.current = prim
       // 只认点在标记附近（水平 ±10px）的点击，点图看价格不会被突然拉近
@@ -123,11 +145,12 @@ export default function TiersChart({ tiers, bars, selected, onSelect, loadLib = 
       applyRange(chart, rows, rangeRef.current)
       stopResize = refitOnResize(host.current, () => { if (chart) applyRange(chart, rows, rangeRef.current) })
     }).catch(() => { if (live) setFailed('图表暂时无法绘制，可刷新重试；下方表格数据不受影响。') })
-    return () => { live = false; stopResize(); primRef.current = null; if (chartRef.current === chart) chartRef.current = null; chart?.remove() }
+    return () => { live = false; stopResize(); repaint.current = null; primRef.current = null; if (chartRef.current === chart) chartRef.current = null; chart?.remove() }
   // 只在数据变时重建
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rows, tiers, bars, redUp, closeOnly, loadLib])
 
+  useRepaintOnTheme(repaint)
   useEffect(() => { if (chartRef.current) applyRange(chartRef.current, rows, range) }, [range, rows])
   useEffect(() => { chartRef.current?.priceScale('right').applyOptions({ mode: log ? 1 : 0 }) }, [log])
   useEffect(() => {

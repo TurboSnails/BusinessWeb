@@ -541,3 +541,6 @@
   margin-left: 4px;
   padding-left: 10px;
 }
+
+/* 夜里底色深，原来的系列色看不清，换亮一档 */
+:root[data-theme='dark'] .industry-workspace--semi { --industry-accent: #8fb8e4; }

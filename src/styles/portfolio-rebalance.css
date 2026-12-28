@@ -1440,3 +1440,6 @@
     min-height: 44px;
   }
 }
+
+/* 夜里底色深，原来的系列色看不清，换亮一档 */
+:root[data-theme='dark'] .portfolio-rebalance-page { --pr-line-hold: #8fb0e0; }
