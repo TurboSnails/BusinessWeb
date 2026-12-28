@@ -7,7 +7,7 @@ import { marked } from 'marked'
 const root = resolve(import.meta.dirname, '../docs/research')
 const prefix = 'research/short-term/'
 const repo = 'https://github.com/TurboSnails/BusinessWeb/blob/main/docs/research/'
-const days = [28, 27, 26, 25]
+const days = [29, 28, 27, 26, 25]
 const archive = ['short-term-index.md', 'short-term-groups.csv', 'short-term-studies.csv']
 const reviews = days.map(day => `short-term-review-2026-12-${day}.md`)
 

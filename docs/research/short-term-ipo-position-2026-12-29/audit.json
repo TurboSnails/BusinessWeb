@@ -1,0 +1,15 @@
+{
+  "1": {
+    "delayed": 4,
+    "adjusted": 21
+  },
+  "5": {
+    "delayed": 4,
+    "adjusted": 105
+  },
+  "maxError": 2.9831426218152046e-10,
+  "phasePeriods": 80,
+  "blocks": 583,
+  "orders": 22480,
+  "positions": 10520
+}

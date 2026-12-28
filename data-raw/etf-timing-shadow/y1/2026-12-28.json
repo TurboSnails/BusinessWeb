@@ -1,0 +1,642 @@
+{
+ "version": 1,
+ "rule": "Y1",
+ "asOf": "2026-12-28",
+ "prevDate": "2026-12-25",
+ "baseline": false,
+ "start": "2026-11-30",
+ "forwardFrom": "2026-12-01",
+ "cost": 0.001,
+ "timing": {
+  "cybBull": false,
+  "cybRatioBull": false,
+  "hsBull": false
+ },
+ "generatedAt": "2026-12-28T19:53:10.152Z",
+ "runs": [
+  {
+   "at": "2026-12-28T19:53:10.152Z",
+   "runAsOf": "2026-12-28",
+   "added": 23
+  }
+ ],
+ "items": [
+  {
+   "code": "159206",
+   "prevDate": "2026-12-25",
+   "prevClose": 1.036,
+   "open": 1.026,
+   "close": 1.017,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 0.9816602317,
+   "name": "卫星ETF永赢",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159326",
+   "prevDate": "2026-12-25",
+   "prevClose": 1.282,
+   "open": 1.283,
+   "close": 1.295,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 1.0101404056,
+   "name": "电网设备ETF华夏",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159509",
+   "prevDate": "2026-12-25",
+   "prevClose": 2.873,
+   "open": 2.85,
+   "close": 2.832,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 0.9857292029,
+   "name": "纳指科技ETF景顺",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159518",
+   "prevDate": "2026-12-25",
+   "prevClose": 1.109,
+   "open": 1.109,
+   "close": 1.109,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 1,
+   "name": "标普油气ETF嘉实",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159529",
+   "prevDate": "2026-12-25",
+   "prevClose": 1.351,
+   "open": 1.346,
+   "close": 1.343,
+   "y1": {
+    "heldPrev": true,
+    "held": true,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 0.9940784604
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 0.9940784604,
+   "name": "标普消费ETF景顺",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159566",
+   "prevDate": "2026-12-25",
+   "prevClose": 1.255,
+   "open": 1.255,
+   "close": 1.257,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1.0015936255
+   },
+   "hold": 1.0015936255,
+   "name": "储能电池ETF易方达",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159611",
+   "prevDate": "2026-12-25",
+   "prevClose": 0.999,
+   "open": 0.998,
+   "close": 1.006,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 1.007007007,
+   "name": "电力ETF广发",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159636",
+   "prevDate": "2026-12-25",
+   "prevClose": 0.422,
+   "open": 0.422,
+   "close": 0.411,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9739336493
+   },
+   "hold": 0.9739336493,
+   "name": "港股通科技30ETF工银",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159667",
+   "prevDate": "2026-12-25",
+   "prevClose": 0.484,
+   "open": 0.481,
+   "close": 0.49,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1.0123966942
+   },
+   "hold": 1.0123966942,
+   "name": "工业母机ETF国泰",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159687",
+   "prevDate": "2026-12-25",
+   "prevClose": 1.56,
+   "open": 1.556,
+   "close": 1.548,
+   "y1": {
+    "heldPrev": true,
+    "held": false,
+    "fill": "sell-close",
+    "fillReason": "熊市破10日线",
+    "signal": {
+     "side": "sell",
+     "reason": "熊市破10日线",
+     "at": "close"
+    },
+    "r": 0.9913153846
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 0.9923076923,
+   "name": "亚太精选ETF南方",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159698",
+   "prevDate": "2026-12-25",
+   "prevClose": 0.785,
+   "open": 0.783,
+   "close": 0.795,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 1.0127388535,
+   "name": "粮食ETF鹏华",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159732",
+   "prevDate": "2026-12-25",
+   "prevClose": 0.906,
+   "open": 0.903,
+   "close": 0.893,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 0.9856512141,
+   "name": "消费电子ETF华夏",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159755",
+   "prevDate": "2026-12-25",
+   "prevClose": 0.684,
+   "open": 0.681,
+   "close": 0.682,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9970760234
+   },
+   "hold": 0.9970760234,
+   "name": "电池ETF广发",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159766",
+   "prevDate": "2026-12-25",
+   "prevClose": 0.531,
+   "open": 0.529,
+   "close": 0.527,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 0.9924670433,
+   "name": "旅游ETF富国",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159792",
+   "prevDate": "2026-12-25",
+   "prevClose": 0.471,
+   "open": 0.469,
+   "close": 0.456,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 0.9681528662,
+   "name": "港股通互联网ETF富国",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159819",
+   "prevDate": "2026-12-25",
+   "prevClose": 1.273,
+   "open": 1.266,
+   "close": 1.263,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 0.9921445405,
+   "name": "人工智能ETF易方达",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159851",
+   "prevDate": "2026-12-25",
+   "prevClose": 0.585,
+   "open": 0.585,
+   "close": 0.575,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9829059829
+   },
+   "hold": 0.9829059829,
+   "name": "金融科技ETF华宝",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159852",
+   "prevDate": "2026-12-25",
+   "prevClose": 0.623,
+   "open": 0.622,
+   "close": 0.612,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 0.9823434992,
+   "name": "软件ETF嘉实",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159865",
+   "prevDate": "2026-12-25",
+   "prevClose": 0.524,
+   "open": 0.522,
+   "close": 0.518,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 0.9885496183,
+   "name": "养殖ETF国泰",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159869",
+   "prevDate": "2026-12-25",
+   "prevClose": 0.901,
+   "open": 0.896,
+   "close": 0.889,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 0.986681465,
+   "name": "游戏ETF华夏",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159870",
+   "prevDate": "2026-12-25",
+   "prevClose": 0.646,
+   "open": 0.645,
+   "close": 0.646,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 1,
+   "name": "化工ETF鹏华",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159883",
+   "prevDate": "2026-12-25",
+   "prevClose": 0.426,
+   "open": 0.424,
+   "close": 0.424,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": false,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 0.9953051643,
+   "name": "医疗器械ETF永赢",
+   "src": "tencent",
+   "run": 0
+  },
+  {
+   "code": "159892",
+   "prevDate": "2026-12-25",
+   "prevClose": 0.765,
+   "open": 0.761,
+   "close": 0.74,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 0.9673202614
+   },
+   "hold": 0.9673202614,
+   "name": "恒生医药ETF华夏",
+   "src": "tencent",
+   "run": 0
+  }
+ ],
+ "missing": [
+  "159901",
+  "159928",
+  "159939",
+  "159967",
+  "159992",
+  "161716",
+  "512010",
+  "512070",
+  "512170",
+  "512200",
+  "512400",
+  "512480",
+  "512660",
+  "512670",
+  "512690",
+  "512720",
+  "512760",
+  "512800",
+  "512880",
+  "512890",
+  "512950",
+  "512980",
+  "513050",
+  "513090",
+  "513120",
+  "513130",
+  "513180",
+  "513190",
+  "513290",
+  "513310",
+  "513630",
+  "513750",
+  "515000",
+  "515030",
+  "515170",
+  "515210",
+  "515220",
+  "515790",
+  "515880",
+  "516150",
+  "516160",
+  "516510",
+  "516650",
+  "516750",
+  "517520",
+  "518880",
+  "560080",
+  "560860",
+  "562500",
+  "588000",
+  "588170",
+  "588200",
+  "588800"
+ ],
+ "lCheck": {
+  "compared": 23,
+  "mismatched": [],
+  "snapshot": true
+ },
+ "note": "L-123 并行记录：朋友规则 Y1（创业板÷红利择时 + KD10）在影子运行同一名单、同一份日线上的逐日状态与净值倍数；只记录、不判定，不作买卖依据。"
+}
