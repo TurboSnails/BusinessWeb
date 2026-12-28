@@ -32,7 +32,7 @@ export function shortTermArchive() {
   }
   const owners = new Map()
   const groups = [['主报告', '市场', '策略组', '回测结论', '代表指标', '可比持有天数', '平均净收益（%）', '同期限排名', '回测发现与局限', '全部研究编号', '主报告路径']]
-  const studies = [['研究编号', '登记日', '市场', '策略组', '组别结论', '归档位置', '研究题目', '研究对象', '登记口径', '该项研究结论', '方案路径', '报告路径', '交互图路径']]
+  const studies = [['研究编号', '登记日', '市场', '策略组', '组别结论', '归档位置', '研究题目', '研究对象', '登记口径', '该项研究结论', '方案路径', '报告路径', '交互图路径', '复核明细路径']]
   const ranked = ['5', '10'].map(days => selectStrategies('', '', days))
   const sections = []
   const counts = []
@@ -50,10 +50,11 @@ export function shortTermArchive() {
       for (const id of g.sources) {
         if (owners.has(id) || !ledger.has(id)) throw Error('重复或缺少登记 L-' + id)
         owners.set(id, g)
-        const { title, chart } = report(id)
+        const { title, chart, supplements = [] } = report(id)
         const result = link(id, 'RESULTS.md')
         const fig = chart ? ' · [交互图](' + link(id, chart) + ')' : ''
-        sections.push('- [L-' + id + ' ' + title + '](' + result + ') · [方案](' + link(id, 'PLAN.md') + ')' + fig)
+        const details = supplements.map(item => ' · [' + item.title + '](' + link(id, item.path) + ')').join('')
+        sections.push('- [L-' + id + ' ' + title + '](' + result + ') · [方案](' + link(id, 'PLAN.md') + ')' + fig + details)
       }
       sections.push('')
     }
@@ -61,18 +62,20 @@ export function shortTermArchive() {
   const ids = [...owners.keys()].sort((a, b) => a - b)
   for (const id of ids) {
     const g = owners.get(id)
-    const { title, chart } = report(id)
+    const { title, chart, supplements = [] } = report(id)
     const record = ledger.get(id)
     if (record.length !== 7 || !record[6] || record[6] === '待算') throw Error('登记未完成 L-' + id)
     studies.push([record[0], record[1], g.market, g.title, g.level, id === g.sources[0] ? '主报告' : '相关研究',
-      title, ...record.slice(4).map(plain), link(id, 'PLAN.md'), link(id, 'RESULTS.md'), chart ? link(id, chart) : ''])
+      title, ...record.slice(4).map(plain), link(id, 'PLAN.md'), link(id, 'RESULTS.md'), chart ? link(id, chart) : '',
+      supplements.map(item => link(id, item.path)).join(' | ')])
   }
   const docs = new Set(ids.map(id => report(id).dir))
   const n = ids.filter(id => report(id).chart).length
+  const details = ids.reduce((sum, id) => sum + (report(id).supplements?.length ?? 0), 0)
   const overview = [
     '# 短线策略分类总览', '',
     'L-' + ids[0] + ' 至 L-' + ids.at(-1) + ' · ' + catalog.length + ' 组策略 · ' + ids.length +
-    ' 个研究编号 · ' + docs.size + ' 份结果文档 · ' + n + ' 张交互图。L-178 与 L-179 共用一份报告。', '',
+    ' 个研究编号 · ' + docs.size + ' 份主文档 · ' + details + ' 份复核明细 · ' + n + ' 张交互图。L-178 与 L-179 共用一份报告。', '',
     '[策略组表](short-term-groups.csv) · [逐项研究明细](short-term-studies.csv) · [研究登记簿](LEDGER.md)', '',
     '先看回测结论，再查相同持有期的收益。每组首篇报告提供展示指标，随后列出变体和复核。观察中仅供跟踪，仍需验证。组别结论不能代替每条规则的检验结果。', '',
     '|' + ['市场', ...levels, '合计'].join('|') + '|', '|---|---:|---:|---:|---:|', ...counts,

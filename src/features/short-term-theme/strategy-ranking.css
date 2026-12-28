@@ -102,9 +102,9 @@
 .sr-entry summary::-webkit-details-marker { display: none; }
 .sr-entry details[open] summary svg { transform: rotate(180deg); }
 .sr-entry details ul { padding: 4px 14px; border-radius: 8px; margin-top: 4px; background: #f4f8f6; }
-.sr-entry details li { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 9px 0; }
+.sr-entry details li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding: 9px 0; }
 .sr-entry details li + li { border-top: 1px solid var(--sr-rule); }
-.sr-entry details a + a { flex: none; }
+.sr-entry details a:first-child { margin-right: auto; }
 .sr-entry a, .sr-entry summary:hover { text-decoration: underline; text-underline-offset: 3px; }
 .sr-more {
   display: block; cursor: pointer; padding: 8px 18px; min-height: 42px;

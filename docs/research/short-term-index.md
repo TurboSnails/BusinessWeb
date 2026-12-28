@@ -1,6 +1,6 @@
 # 短线策略分类总览
 
-L-159 至 L-354 · 90 组策略 · 196 个研究编号 · 195 份结果文档 · 155 张交互图。L-178 与 L-179 共用一份报告。
+L-159 至 L-354 · 90 组策略 · 196 个研究编号 · 195 份主文档 · 10 份复核明细 · 155 张交互图。L-178 与 L-179 共用一份报告。
 
 [策略组表](short-term-groups.csv) · [逐项研究明细](short-term-studies.csv) · [研究登记簿](LEDGER.md)
 
@@ -99,7 +99,7 @@ L-159 至 L-354 · 90 组策略 · 196 个研究编号 · 195 份结果文档 ·
 
 上调组 212 个信号日，十日净均 +1.690%。百万元模拟账户赚 93,107 元，扣除贡献最大的五个信号日后剩 9,865 元。下调叠加事前阴缩阳放净均 +3.612%，仅 27 天，落后同行 0.728 个百分点。入池均为深市。
 
-- [L-348 业绩预告上调、下调与阴缩阳放](short-term-revision-2026-12-28/RESULTS.md) · [方案](short-term-revision-2026-12-28/PLAN.md) · [交互图](short-term-revision-2026-12-28/viewer.html)
+- [L-348 业绩预告上调、下调与阴缩阳放](short-term-revision-2026-12-28/RESULTS.md) · [方案](short-term-revision-2026-12-28/PLAN.md) · [交互图](short-term-revision-2026-12-28/viewer.html) · [利润区间取证清单](short-term-revision-2026-12-28/CHECK.md)
 
 ### 年初持仓遇重组过会暂卖十天
 
@@ -309,7 +309,7 @@ L-159 至 L-354 · 90 组策略 · 196 个研究编号 · 195 份结果文档 ·
 
 8,153 次信号，按信号日等权，四组跟买都亏损。另看十日阴缩阳放，匹配相近走势后机构净买率低 0.06 个百分点。跟单回测没有用形态筛选。
 
-- [L-289 阴缩阳放和龙虎榜机构分歧](short-term-seats-2026-12-27/RESULTS.md) · [方案](short-term-seats-2026-12-27/PLAN.md) · [交互图](short-term-seats-2026-12-27/viewer.html)
+- [L-289 阴缩阳放和龙虎榜机构分歧](short-term-seats-2026-12-27/RESULTS.md) · [方案](short-term-seats-2026-12-27/PLAN.md) · [交互图](short-term-seats-2026-12-27/viewer.html) · [龙虎榜匹配与对账](short-term-seats-2026-12-27/TABLES.md)
 
 ### 控股股东协议转让价高于市价后跟买
 
@@ -333,7 +333,7 @@ L-159 至 L-354 · 90 组策略 · 196 个研究编号 · 195 份结果文档 ·
 
 十日形态共 557,087 次信号。两日形态净均 −0.692%。北向持股抽样中，十日增持率为 50.05%，对照为 50.95%。另查 13 份公告研究，阴缩阳放匹配到 2,352 笔，按笔加权的十日行业调整后差额仅 +0.069 个百分点。不能据此认定建仓。
 
-- [L-173 阴线缩量阳线放量与实际增减持](short-term-volume-2026-12-25/RESULTS.md) · [方案](short-term-volume-2026-12-25/PLAN.md)
+- [L-173 阴线缩量阳线放量与实际增减持](short-term-volume-2026-12-25/RESULTS.md) · [方案](short-term-volume-2026-12-25/PLAN.md) · [董监高实际买卖核查](short-term-volume-2026-12-25/holders/RESULTS.md)
 - [L-239 阴缩阳放的四种先后顺序](short-term-price-absorption-2026-12-26/RESULTS.md) · [方案](short-term-price-absorption-2026-12-26/PLAN.md) · [交互图](short-term-price-absorption-2026-12-26/viewer.html)
 - [L-241 阴缩阳放与相近走势下的股东户数意外](short-term-shareholders-2026-12-26/RESULTS.md) · [方案](short-term-shareholders-2026-12-26/PLAN.md) · [交互图](short-term-shareholders-2026-12-26/viewer.html)
 - [L-232 月末融资、融券与阴缩阳放](short-term-margin-2026-12-26/RESULTS.md) · [方案](short-term-margin-2026-12-26/PLAN.md) · [交互图](short-term-margin-2026-12-26/viewer.html)
@@ -368,7 +368,7 @@ L-159 至 L-354 · 90 组策略 · 196 个研究编号 · 195 份结果文档 ·
 北向大幅减持但强于同行的股票，扣费后仍亏。跟随大宗机构净买十日净均仅 +0.018%，十个账户均亏。
 
 - [L-264 北向大幅持股变动与同行强弱](short-term-absorption-2026-12-26/RESULTS.md) · [方案](short-term-absorption-2026-12-26/PLAN.md) · [交互图](short-term-absorption-2026-12-26/viewer.html)
-- [L-182 大宗交易与机构席位方向](short-term-block-2026-12-25/RESULTS.md) · [方案](short-term-block-2026-12-25/PLAN.md)
+- [L-182 大宗交易与机构席位方向](short-term-block-2026-12-25/RESULTS.md) · [方案](short-term-block-2026-12-25/PLAN.md) · [大宗交易与席位明细](short-term-block-2026-12-25/TABLES.md)
 - [L-216 深市大宗交易买方和同日卖方](short-term-stake-block-2026-12-25/RESULTS.md) · [方案](short-term-stake-block-2026-12-25/PLAN.md) · [交互图](short-term-stake-block-2026-12-25/viewer.html)
 
 ### 跟随公司回购和股东增持
@@ -389,7 +389,7 @@ L-159 至 L-354 · 90 组策略 · 196 个研究编号 · 195 份结果文档 ·
 提前终止减持共 763 次。员工持股计划卖完后净均 −0.058%，被动减持的三个阶段也都亏损。
 
 - [L-228 股东提前终止减持与卖压](short-term-sale-stop-2026-12-26/RESULTS.md) · [方案](short-term-sale-stop-2026-12-26/PLAN.md) · [交互图](short-term-sale-stop-2026-12-26/viewer.html)
-- [L-233 股东被动减持预告、进展与结束](short-term-forced-2026-12-26/RESULTS.md) · [方案](short-term-forced-2026-12-26/PLAN.md) · [交互图](short-term-forced-2026-12-26/viewer.html)
+- [L-233 股东被动减持预告、进展与结束](short-term-forced-2026-12-26/RESULTS.md) · [方案](short-term-forced-2026-12-26/PLAN.md) · [交互图](short-term-forced-2026-12-26/viewer.html) · [公告独立复核](short-term-forced-2026-12-26/NEWS.md) · [三组对照复算](short-term-forced-2026-12-26/REPLAY.md)
 - [L-235 员工持股计划解锁、展期与退出](short-term-esop-exit-2026-12-26/RESULTS.md) · [方案](short-term-esop-exit-2026-12-26/PLAN.md) · [交互图](short-term-esop-exit-2026-12-26/viewer.html)
 
 ### 龙头放量后买落后的同行
@@ -490,7 +490,7 @@ L-159 至 L-354 · 90 组策略 · 196 个研究编号 · 195 份结果文档 ·
 
 全期最大收盘回撤 7.26%。分批成交复核中，把参与率从 1% 降到 0.1%，年化从 10.49% 降至 7.11%。这是已有规则的组合模拟。
 
-- [L-251 新券十日、月末五日与不赎回共用现金](short-term-cb-combined-2026-12-26/RESULTS.md) · [方案](short-term-cb-combined-2026-12-26/PLAN.md) · [交互图](short-term-cb-combined-2026-12-26/viewer.html)
+- [L-251 新券十日、月末五日与不赎回共用现金](short-term-cb-combined-2026-12-26/RESULTS.md) · [方案](short-term-cb-combined-2026-12-26/PLAN.md) · [交互图](short-term-cb-combined-2026-12-26/viewer.html) · [资金与成交情景](short-term-cb-combined-2026-12-26/TABLES.md)
 - [L-210 月末新券与不赎回共用资金](short-term-cb-book-2026-12-25/RESULTS.md) · [方案](short-term-cb-book-2026-12-25/PLAN.md) · [交互图](short-term-cb-book-2026-12-25/viewer.html)
 - [L-211 两组转债分时成交与相似券](short-term-cb-auction-2026-12-25/RESULTS.md) · [方案](short-term-cb-auction-2026-12-25/PLAN.md) · [交互图](short-term-cb-auction-2026-12-25/viewer.html)
 - [L-223 新券十日与月末五日重叠](short-term-newcb-timing-2026-12-26/RESULTS.md) · [方案](short-term-newcb-timing-2026-12-26/PLAN.md) · [交互图](short-term-newcb-timing-2026-12-26/viewer.html)
@@ -562,7 +562,7 @@ L-159 至 L-354 · 90 组策略 · 196 个研究编号 · 195 份结果文档 ·
 股东减持转债公告后共 631 次机会。付息登记日和除息后两组也都亏损。
 
 - [L-231 股东减持转债公告后反弹](short-term-cb-holder-2026-12-26/RESULTS.md) · [方案](short-term-cb-holder-2026-12-26/PLAN.md) · [交互图](short-term-cb-holder-2026-12-26/viewer.html)
-- [L-248 转债跟踪评级与卖压](short-term-cb-rating-2026-12-26/RESULTS.md) · [方案](short-term-cb-rating-2026-12-26/PLAN.md) · [交互图](short-term-cb-rating-2026-12-26/viewer.html)
+- [L-248 转债跟踪评级与卖压](short-term-cb-rating-2026-12-26/RESULTS.md) · [方案](short-term-cb-rating-2026-12-26/PLAN.md) · [交互图](short-term-cb-rating-2026-12-26/viewer.html) · [转债评级与卖压明细](short-term-cb-rating-2026-12-26/TABLES.md)
 - [L-254 转债年度付息的登记日与除息后](short-term-cb-coupon-2026-12-26/RESULTS.md) · [方案](short-term-cb-coupon-2026-12-26/PLAN.md) · [交互图](short-term-cb-coupon-2026-12-26/viewer.html)
 - [L-246 强赎转股结束后的正股卖压](short-term-cb-redemption-2026-12-26/RESULTS.md) · [方案](short-term-cb-redemption-2026-12-26/PLAN.md) · [交互图](short-term-cb-redemption-2026-12-26/viewer.html)
 
@@ -745,7 +745,7 @@ ETH 十日净均 +0.217%。两币与线性合约持仓日高度重合。BTC、ET
 
 - [L-285 股指期权到期周与到期日卖看跌](short-term-putwrite-2026-12-27/RESULTS.md) · [方案](short-term-putwrite-2026-12-27/PLAN.md) · [交互图](short-term-putwrite-2026-12-27/viewer.html)
 - [L-286 统计局公布 CPI 与 PMI 前买跨式](short-term-option-event-2026-12-27/RESULTS.md) · [方案](short-term-option-event-2026-12-27/PLAN.md) · [交互图](short-term-option-event-2026-12-27/viewer.html)
-- [L-250 股指期权看跌看涨成交与持仓比](short-term-pcr-2026-12-26/RESULTS.md) · [方案](short-term-pcr-2026-12-26/PLAN.md) · [交互图](short-term-pcr-2026-12-26/viewer.html)
+- [L-250 股指期权看跌看涨成交与持仓比](short-term-pcr-2026-12-26/RESULTS.md) · [方案](short-term-pcr-2026-12-26/PLAN.md) · [交互图](short-term-pcr-2026-12-26/viewer.html) · [期权分组与压力测试](short-term-pcr-2026-12-26/TABLES.md)
 
 ### BTC、ETH 季度与永续合约的十日价差
 
@@ -852,7 +852,7 @@ TLT 共 291 个月。2019 年起优势减弱，沪市两只国债 ETF 净均均�
 
 - [L-180 月末国债 ETF 最后三日](short-term-bond-end-2026-12-25/RESULTS.md) · [方案](short-term-bond-end-2026-12-25/PLAN.md)
 - [L-181 美债拍卖后三日](short-term-auction-2026-12-25/RESULTS.md) · [方案](short-term-auction-2026-12-25/PLAN.md)
-- [L-249 股债权重偏离与月季末再平衡](short-term-mix-rebalance-2026-12-26/RESULTS.md) · [方案](short-term-mix-rebalance-2026-12-26/PLAN.md) · [交互图](short-term-mix-rebalance-2026-12-26/viewer.html)
+- [L-249 股债权重偏离与月季末再平衡](short-term-mix-rebalance-2026-12-26/RESULTS.md) · [方案](short-term-mix-rebalance-2026-12-26/PLAN.md) · [交互图](short-term-mix-rebalance-2026-12-26/viewer.html) · [股债再平衡逐项核查](short-term-mix-rebalance-2026-12-26/TABLES.md)
 - [L-260 公司债 ETF 折价、份额收缩及价格发现](short-term-credit-discount-2026-12-26/RESULTS.md) · [方案](short-term-credit-discount-2026-12-26/PLAN.md) · [交互图](short-term-credit-discount-2026-12-26/viewer.html)
 
 ### 台股阴缩阳放后买入
