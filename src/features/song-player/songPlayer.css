@@ -4,12 +4,12 @@
 .song-mini {
   position: fixed;
   left: max(12px, env(safe-area-inset-left, 0px));
-  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(24px + var(--tabbar) + var(--safe-bottom));
   z-index: 95;
   color: var(--text-primary);
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  box-shadow: 0 10px 30px rgb(58 58 52 / 0.14);
+  box-shadow: 0 10px 30px rgb(var(--shade) / 14%);
   animation: song-pop 0.18s ease-out;
 }
 
@@ -160,7 +160,7 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: var(--system-gray5, #E6DFD0);
+  background: var(--system-gray5, var(--system-gray4));
   font-size: .75rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -169,7 +169,7 @@
 
 .song-player__track.is-on .song-player__track-no {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .song-player__track-time {
@@ -218,7 +218,7 @@
   font-family: var(--font-serif);
   font-size: 0.95rem;
   line-height: 1.5;
-  color: var(--text-tertiary, #6E6A5F);
+  color: var(--text-tertiary, var(--text-secondary));
   opacity: 0.7;
   transition: color 0.25s, opacity 0.25s, transform 0.25s;
 }
@@ -269,7 +269,7 @@
   height: 40px;
   border-radius: 50%;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .song-player__progress {
@@ -299,16 +299,16 @@
   height: 4px;
   border-radius: 2px;
   background: linear-gradient(to right,
-    var(--accent) var(--played), var(--system-gray3, #CFC9BB) var(--played),
-    var(--system-gray3, #CFC9BB) var(--buffered), var(--system-gray5, #E6DFD0) var(--buffered));
+    var(--accent) var(--played), var(--system-gray3, var(--system-gray4)) var(--played),
+    var(--system-gray3, var(--system-gray4)) var(--buffered), var(--system-gray5, var(--system-gray4)) var(--buffered));
 }
 
 .song-player__range::-moz-range-track {
   height: 4px;
   border-radius: 2px;
   background: linear-gradient(to right,
-    var(--accent) var(--played), var(--system-gray3, #CFC9BB) var(--played),
-    var(--system-gray3, #CFC9BB) var(--buffered), var(--system-gray5, #E6DFD0) var(--buffered));
+    var(--accent) var(--played), var(--system-gray3, var(--system-gray4)) var(--played),
+    var(--system-gray3, var(--system-gray4)) var(--buffered), var(--system-gray5, var(--system-gray4)) var(--buffered));
 }
 
 .song-player__range::-webkit-slider-thumb {

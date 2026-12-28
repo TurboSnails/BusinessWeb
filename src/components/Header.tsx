@@ -1,9 +1,16 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { BookOpen, Bot, ChartLine, ChevronRight, Compass, House, Info, Menu, LayoutGrid, Search, X, type LucideIcon } from 'lucide-react'
+import { BookOpen, Bot, ChartLine, Compass, House, Info, Menu, LayoutGrid, Search, Star, X, type LucideIcon } from 'lucide-react'
 import { NAV_ITEMS, isNavActive } from '../data/siteMap'
 import { useCommandPalette } from './CommandPalette'
+import { OPEN_INVEST_MENU, resolveInvestPlace } from './invest-menu/InvestShell'
+import PinButton from '../features/pins/PinButton'
+import SkyButton from '../features/sky/SkyButton'
+import { SkyFace } from '../features/sky/SkyFace'
+import { useThemeName } from '../features/sky/useSky'
 import { paletteShortcut } from '../utils/shortcut'
+
+const PinsSheet = lazy(() => import('../features/pins/PinsSheet'))
 
 const NAV_ICONS: Record<string, LucideIcon> = {
   '/': House,
@@ -25,8 +32,10 @@ function setInert(el: Element | null, on: boolean): void {
 }
 
 export default function Header(): JSX.Element {
-  const { pathname } = useLocation()
+  const { pathname, search, hash } = useLocation()
+  const theme = useThemeName()
   const [open, setOpen] = useState(false)
+  const [pinsOpen, setPinsOpen] = useState(false)
   const [narrow, setNarrow] = useState(() =>
     typeof window !== 'undefined' && typeof window.matchMedia === 'function'
       ? window.matchMedia(NARROW_MQ).matches
@@ -40,7 +49,8 @@ export default function Header(): JSX.Element {
   // 路由变化时关闭抽屉
   useEffect(() => {
     setOpen(false)
-  }, [pathname])
+    setPinsOpen(false)
+  }, [pathname, search])
 
   // 窄屏：搜索按钮 aria-label 不带快捷键
   useEffect(() => {
@@ -128,12 +138,15 @@ export default function Header(): JSX.Element {
   }, [open])
 
   const searchLabel = narrow ? '搜索全站' : `搜索全站（${SHORTCUT.spoken}）`
+  const openSearch = () => { setOpen(false); palette.open() }
+  // 已经在投资区时，底部的「投资」直接打开投资菜单，不用先回投资首页
+  const inInvest = resolveInvestPlace(pathname, search, hash) !== null
 
-  return (
+  return <>
     <header className="site-header">
       <div className="site-header__bar">
         <Link to="/" className="site-brand" onClick={() => setOpen(false)}>
-          <img src={`${import.meta.env.BASE_URL}favicon.svg`} width="34" height="34" alt="" />
+          <SkyFace night={theme === 'dark'} size={36} />
           <span className="site-brand__name">Live</span>
         </Link>
 
@@ -153,31 +166,21 @@ export default function Header(): JSX.Element {
           })}
         </nav>
 
-        <button
-          type="button"
-          className="site-search-btn"
-          aria-label={searchLabel}
-          title={`搜索全站：页面、页签、正文和公司；没输入时可打开全站蒲公英（${SHORTCUT.spoken}）`}
-          onClick={() => {
-            setOpen(false)
-            palette.open()
-          }}
-        >
-          <Search size={18} aria-hidden="true" />
-          <span className="site-search-btn__text">搜索全站</span>
-          <kbd className="site-search-btn__kbd">{SHORTCUT.keys}</kbd>
-        </button>
-
-        <button
-          ref={toggleRef}
-          type="button"
-          className="site-menu-btn"
-          aria-label={open ? '关闭菜单' : '打开菜单'}
-          aria-expanded={open}
-          onClick={() => setOpen(v => !v)}
-        >
-          {open ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        <div className="site-header__tools">
+          {!narrow && <button
+            type="button"
+            className="site-search-btn"
+            aria-label={searchLabel}
+            title={`搜索全站：页面、页签、正文和公司；没输入时可打开全站蒲公英（${SHORTCUT.spoken}）`}
+            onClick={openSearch}
+          >
+            <Search size={18} aria-hidden="true" />
+            <span className="site-search-btn__text">搜索</span>
+            <kbd className="site-search-btn__kbd">{SHORTCUT.keys}</kbd>
+          </button>}
+          <PinButton />
+          <SkyButton />
+        </div>
       </div>
 
       {open && (
@@ -193,14 +196,33 @@ export default function Header(): JSX.Element {
                 aria-current={active ? 'page' : undefined}
                 onClick={() => setOpen(false)}
               >
-                <Icon size={20} aria-hidden="true" />
+                <Icon size={22} aria-hidden="true" />
                 {item.label}
-                <ChevronRight size={17} aria-hidden="true" />
               </Link>
             )
           })}
         </nav>
       )}
     </header>
-  )
+
+    <nav className="tabbar" aria-label="底部导航">
+      <Link to="/" className="tabbar__item" aria-current={pathname === '/' ? 'page' : undefined}><House size={22} aria-hidden="true" />首页</Link>
+      {inInvest
+        ? <button type="button" className="tabbar__item" data-here aria-haspopup="dialog" onClick={() => { setOpen(false); window.dispatchEvent(new Event(OPEN_INVEST_MENU)) }}><ChartLine size={22} aria-hidden="true" />投资菜单</button>
+        : <Link to="/invest" className="tabbar__item"><ChartLine size={22} aria-hidden="true" />投资</Link>}
+      <button type="button" className="tabbar__item" aria-label={narrow ? searchLabel : '搜索'} onClick={openSearch}><Search size={22} aria-hidden="true" />搜索</button>
+      <button type="button" className="tabbar__item" aria-haspopup="dialog" aria-expanded={pinsOpen} onClick={() => { setOpen(false); setPinsOpen(true) }}><Star size={22} aria-hidden="true" />常用</button>
+      <button
+        ref={toggleRef}
+        type="button"
+        className="tabbar__item"
+        aria-label={open ? '关闭菜单' : '打开菜单'}
+        aria-expanded={open}
+        onClick={() => setOpen(v => !v)}
+      >
+        {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}菜单
+      </button>
+    </nav>
+    {pinsOpen && <Suspense fallback={null}><PinsSheet onClose={() => setPinsOpen(false)} /></Suspense>}
+  </>
 }

@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight, ChevronRight, MoonStar, BookMarked, CalendarDays, NotebookPen, BookOpen, LayoutGrid,
-  Building2, Calculator, ChartLine, ChartColumnDecreasing, Flower2, Grid3x3, ListChecks, Network, Search, Thermometer,
+  Building2, Calculator, ChartLine, ChartColumnDecreasing, Flower2, Grid3x3, ListChecks, Network, Search, Star, Thermometer,
   type LucideIcon,
 } from 'lucide-react'
 import { SECTIONS, WORKBENCH_TOOLS, findSearchablePage, type SearchablePage } from '../data/siteMap'
@@ -28,7 +28,11 @@ import { useNearViewport } from '../hooks/useNearViewport'
 import { RECENT_STUDIES, type RecentStudy } from '../data/recentStudies'
 import { publishedPosts } from '../features/blog/catalog'
 import { cnDate, greeting, solarTerm, termLabel } from '../utils/almanac'
-import { homeScene } from '../utils/homeArtwork'
+import { homeScene, loadScene, type HomeScene } from '../utils/homeArtwork'
+import { DayTrack } from '../features/sky/DayTrack'
+import { phaseAt } from '../features/sky/sky'
+import { useSky } from '../features/sky/useSky'
+import { usePins } from '../features/pins/store'
 import { hold } from '../utils/hold'
 
 const sectionArt = { invest: investArt, ai: aiArt, life: lifeArt, blog: blogArt }
@@ -105,6 +109,7 @@ function HomeTools(): JSX.Element {
       <SectionHead
         title={<><LayoutGrid aria-hidden="true" />常用工具</>}
         titleId="home-tools-title"
+        aside="点页面右上角的星标，也能放到首页"
         more={<Link to="/directory">全站目录 <ArrowRight size={16} aria-hidden="true" /></Link>}
       />
       <ul className="home-tools__list ui-tones">
@@ -188,19 +193,34 @@ export default function Home(): JSX.Element {
       document.removeEventListener('visibilitychange', refresh)
     }
   }, [now])
-  const scene = homeScene(now.getHours())
+  const sky = useSky()
+  const pins = usePins()
+  // 拖着太阳看别的时刻：天色、窗景和问候跟着走，松手回到现在
+  const [held, setHeld] = useState<number | null>(null)
+  const [ready, setReady] = useState<HomeScene | null>(null)
+  const scene = sky.theme === 'dark' ? 'night' : sky.mode === 'day' ? 'desk' : homeScene(now.getHours())
+  const wanted = held === null ? scene : homeScene(Math.floor(held / 60))
+  useEffect(() => {
+    if (wanted === scene) return
+    let alive = true
+    void loadScene(wanted).then(() => { if (alive) setReady(wanted) })
+    return () => { alive = false }
+  }, [wanted, scene])
   const DateIcon = scene === 'night' ? MoonStar : CalendarDays
   const { snapshot: planSnap } = usePlan()
   const today = localToday()
   const hasPlan =
     !!planSnap.document || planSnap.mode === 'corrupt' || (planSnap.unsaved && planSnap.mode === 'unavailable')
-  const hi = greeting(now)
+  const seen = new Date(now)
+  if (held !== null) seen.setHours(Math.floor(held / 60), held % 60)
+  const hi = greeting(seen)
 
   return (
     <Page className="home">
       {/* 卷首 */}
       <InkHero
-        artwork={scene}
+        artwork={wanted === ready ? wanted : scene}
+        sky={held === null ? true : phaseAt(Math.floor(held / 60))}
         title={hi.hello}
         date={<><DateIcon size={16} aria-hidden="true" />{cnDate(now)} · {termLabel(solarTerm(now))}</>}
         line={hi.line}
@@ -214,7 +234,16 @@ export default function Home(): JSX.Element {
             <span>搜索全站</span>
           </button>
         </>}
-      />
+      >
+        <DayTrack onPreview={setHeld} />
+      </InkHero>
+
+      {pins.length > 0 && (
+        <nav className="home-pins" aria-label="我的常用">
+          <Star size={17} aria-hidden="true" />
+          {pins.map(p => <Link key={p.path} to={p.path}>{p.label}</Link>)}
+        </nav>
+      )}
 
       <React.Suspense fallback={<div className="hold-height" style={hold(374, 309)}><Link to="/invest/daily">每日决策中心</Link></div>}><HomeToday/></React.Suspense>
 

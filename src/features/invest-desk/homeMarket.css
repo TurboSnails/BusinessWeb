@@ -15,8 +15,8 @@
 
 /* 重点结论 */
 .hm-focus { display: grid; grid-template-columns: minmax(0, 1fr) auto 16px; gap: 14px; align-items: center; width: 100%; border-width: 1px 0 0; border-style: solid; background: var(--rf-wash); }
-.hm-focus[data-tone='support'] { background: rgb(31 122 80 / 5%); }
-.hm-focus[data-tone='risk'] { background: rgb(166 58 43 / 5%); }
+.hm-focus[data-tone='support'] { background: color-mix(in srgb, var(--down) 5%, transparent); }
+.hm-focus[data-tone='risk'] { background: color-mix(in srgb, var(--up) 5%, transparent); }
 .hm-focus > span { display: grid; gap: 2px; }
 .hm-focus b, .hm-gap b { font-size: 15px; font-weight: 600; }
 .hm-focus:hover b { text-decoration: underline; text-underline-offset: 3px; }
@@ -31,10 +31,10 @@
 .hm-grid li:hover { background: var(--rf-wash); }
 .hm-grid button { min-width: 0; padding: 12px 0 12px 22px; border: 0; background: none; }
 .hm-label b { display: block; font-size: 15px; font-weight: 600; }
-.hm-trend { color: #7E8983; }
+.hm-trend { color: var(--text-secondary); }
 [data-tone='support'] .hm-trend { color: var(--rf-down); }
-[data-tone='watch'] .hm-trend { color: #B07A1E; }
-[data-tone='risk'] .hm-trend { color: #A8382A; }
+[data-tone='watch'] .hm-trend { color: var(--warm-ink); }
+[data-tone='risk'] .hm-trend { color: var(--tone-bad); }
 .hm-trend svg { display: block; width: 110px; height: 34px; }
 .hm-value { text-align: right; }
 .hm-value strong { margin-right: 3px; font-size: 18px; font-weight: 600; letter-spacing: -.01em; }

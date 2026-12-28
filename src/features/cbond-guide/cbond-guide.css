@@ -53,10 +53,9 @@
 .cg-alerts > h2 { margin-bottom: 8px; }
 .cg-danger, .cg-warning {
   padding: 10px 14px;
-  border-left: 4px solid var(--up);
   color: var(--up-ink);
-  background: var(--system-red-light);
-  border-radius: 0 6px 6px 0;
+  background: var(--tone-bad-soft);
+  border-radius: 12px;
 }
 .cg-danger + .cg-danger { margin-top: 8px; }
 .cg-danger[data-kind='maturity'] {
@@ -114,7 +113,7 @@
 .cg-page {
   /* 两条序列色：深绿 / 琥珀，经 dataviz 校验（色弱分辨 ΔE 18.9）；琥珀对比不足 3:1，所以每年数值另有文字 */
   --cg-strategy: #2F7A4D;
-  --cg-index: #D9A441;
+  --cg-index: var(--system-yellow);
 }
 .cg-eyebrow {
   color: var(--warm-ink);
@@ -196,7 +195,6 @@
 .cg-formula {
   padding: 12px 14px;
   border-radius: 10px;
-  border-left: 4px solid var(--accent);
   background: var(--accent-soft);
 }
 .cg-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 10px; }
@@ -278,11 +276,11 @@
 
 
 .cg-market {
-  --cg-market-low: #387251;
+  --cg-market-low: var(--accent-ink);
   --cg-market-typical: var(--text-secondary);
   --cg-market-high: var(--warm-ink);
   --cg-market-very-high: var(--up-ink);
-  --cg-market-chart: #216a72;
+  --cg-market-chart: var(--tone-cyan);
 }
 .cg-market-conclusion { line-height: 1.7; }
 .cg-market-conclusion strong { color: var(--text-primary); }
@@ -326,3 +324,6 @@
   .cg-market-scales { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .cg-market-scale { padding-block: 7px; }
 }
+
+/* 夜里底色深，原来的系列色看不清，换亮一档 */
+:root[data-theme='dark'] .cg-page { --cg-strategy: #5fc489; }

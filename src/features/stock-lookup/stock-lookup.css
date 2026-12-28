@@ -17,7 +17,7 @@
   --sl-fall: var(--system-red);
   --sl-rise-ink: var(--system-green);
   --sl-fall-ink: var(--system-red);
-  --sl-rating-strongBuy: #1B7F4A;
+  --sl-rating-strongBuy: var(--system-green-ink);
   --sl-rating-strongSell: #8E3426;
 }
 /* 通用 Badge 的 up/down（财报超预期、内部人买卖、期权看涨/看跌）跟随本页市场配色 */
@@ -69,7 +69,7 @@
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: var(--bg-card, #fff);
+  background: var(--bg-card);
   font-size: 1rem;
 }
 
@@ -89,10 +89,10 @@
   margin: 0;
   padding: 0.25rem 0;
   list-style: none;
-  background: var(--bg-card, #fff);
+  background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 8px;
-  box-shadow: 0 8px 24px rgb(0 0 0 / 8%);
+  box-shadow: 0 8px 24px rgb(var(--shade) / 8%);
   max-height: 280px;
   overflow: auto;
 }
@@ -107,7 +107,7 @@
 
 .sl-search__list li.is-active,
 .sl-search__list li:hover {
-  background: var(--bg-muted, #f5f5f5);
+  background: var(--bg-muted, var(--bg-secondary));
 }
 
 .sl-search__sym {
@@ -211,7 +211,7 @@
   padding: 1rem;
   border: 1px dashed var(--border);
   border-radius: 10px;
-  background: var(--bg-muted, #f7f7f7);
+  background: var(--bg-muted, var(--bg-secondary));
 }
 
 .sl-news__toolbar {
@@ -432,7 +432,7 @@
   height: 10px;
   margin: 0.75rem 0 0.5rem;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--sl-fall), #c9b86a, var(--sl-rise));
+  background: linear-gradient(90deg, var(--sl-fall), var(--tone-warn-mark), var(--sl-rise));
 }
 
 .sl-target__mark,
@@ -442,7 +442,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--bg-card);
   border: 2px solid var(--text);
   transform: translate(-50%, -50%);
 }
@@ -535,7 +535,7 @@
 }
 
 .sl-target__dot {
-  fill: #fff;
+  fill: var(--on-accent);
   stroke: var(--text);
   stroke-width: 2;
 }
@@ -674,7 +674,11 @@
   padding: 0.25rem 0.5rem;
   border: 1px solid var(--border);
   border-radius: 6px;
-  background: var(--bg-card, #fff);
+  background: var(--bg-card);
   color: var(--text);
   font-size: 0.9rem;
 }
+
+/* 夜里底色深，原来的系列色看不清，换亮一档 */
+:root[data-theme='dark'] .sl-page { --sl-rating-hold: #c9b766; }
+:root[data-theme='dark'] .sl-page[data-market="us"] { --sl-rating-strongSell: #e57f6e; }

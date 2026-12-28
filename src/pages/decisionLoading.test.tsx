@@ -17,7 +17,8 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-const rules = ['combined-strategy.json', 'macro-posture-daily.json', 'macro-posture.json']
+// macro-posture-recent.json 是构建时从日线切出的近段；这里用整份日线代替，结构相同
+const rules = ['combined-strategy.json', 'macro-posture-recent.json', 'macro-posture.json']
 it.each(['/invest/daily', '/invest'])('%s 优先请求正式读数，慢响应不会抢先给出结论', async path => {
   vi.stubGlobal('IntersectionObserver', class { observe() {} disconnect() {} unobserve() {} })
   const requests = new Map<string, RequestPriority | undefined>()
@@ -27,9 +28,9 @@ it.each(['/invest/daily', '/invest'])('%s 优先请求正式读数，慢响应�
     const file = String(url).split('/data/')[1]?.split('?')[0]
     if (!file) return new Response(null, { status: 404 })
     requests.set(file, init?.priority)
-    if (file === 'macro-posture-daily.json') await slow
+    if (file === 'macro-posture-recent.json') await slow
     try {
-      return new Response(readFileSync(resolve(__dirname, '../../public/data', file), 'utf8'))
+      return new Response(readFileSync(resolve(__dirname, '../../public/data', file === 'macro-posture-recent.json' ? 'macro-posture-daily.json' : file), 'utf8'))
     } catch {
       return new Response(null, { status: 404 })
     }

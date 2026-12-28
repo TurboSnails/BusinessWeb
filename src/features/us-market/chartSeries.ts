@@ -16,10 +16,17 @@ export function withinPriceRange(points: Point[], range: PriceRange): Point[] {
 
 /** Monday of the ISO week containing `date` (YYYY-MM-DD), used as a stable weekly bucket. */
 export function weekStart(date: string): string {
-  const time = Date.parse(date)
-  const shift = (new Date(time).getUTCDay() + 6) % 7 // Monday = 0 … Sunday = 6, in UTC
-  return new Date(time - shift * DAY).toISOString().slice(0, 10)
+  let monday = weekStarts.get(date)
+  if (monday === undefined) {
+    const time = Date.parse(date)
+    const shift = (new Date(time).getUTCDay() + 6) % 7 // Monday = 0 … Sunday = 6, in UTC
+    monday = new Date(time - shift * DAY).toISOString().slice(0, 10)
+    weekStarts.set(date, monday)
+  }
+  return monday
 }
+// 长序列按周分桶会对同一批日期反复算几万次
+const weekStarts = new Map<string, string>()
 
 export interface WeeklySeries {
   /** Last available close of each week, kept on its actual trading day. */

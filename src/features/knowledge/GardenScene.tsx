@@ -1,8 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
+import { useThemeName } from '../sky/useSky'
 import type { KnowledgeGraph } from './api'
 
 export type GardenNode = { path: string; title: string }
-const COLORS = ['#5B7B65', '#C9794F', '#6E9C94', '#D9A441', '#8C7B6B', '#A8708A', '#7BA3A8', '#8A9A5B']
+// 种子颜色写成 CSS 变量名，引擎画的时候读当前值，换昼夜时重读
+const COLORS = ['--accent', '--accent-warm', '--system-teal', '--system-purple', '--system-cyan', '--system-gray', '--seal', '--system-yellow']
 const SEED_COUNT = 90
 
 export function gardenCategory(path: string): string {
@@ -52,7 +54,7 @@ export default function GardenScene({ nodes, groups, edges, focus, zoom, decorat
   text?: GardenSceneText
 }): JSX.Element {
   const host = useRef<HTMLDivElement>(null)
-  const api = useRef<{ update(data: SceneData): void; setZoom(value: number): void; setPaused(value: boolean): void } | null>(null)
+  const api = useRef<{ update(data: SceneData): void; setZoom(value: number): void; setPaused(value: boolean): void; repaint(): void } | null>(null)
   const onFocusRef = useRef(onFocus), onBackRef = useRef(onBack)
   const [unsupported, setUnsupported] = useState(false)
   const data = useMemo(() => buildData(nodes, groups, edges, focus, decorative, categoryOf), [nodes, groups, edges, focus, decorative, categoryOf])
@@ -85,6 +87,8 @@ export default function GardenScene({ nodes, groups, edges, focus, zoom, decorat
   useEffect(() => { api.current?.update(data) }, [data])
   useEffect(() => { api.current?.setZoom(zoom) }, [zoom])
   useEffect(() => { api.current?.setPaused(paused) }, [paused])
+  const theme = useThemeName()
+  useEffect(() => { api.current?.repaint() }, [theme])
 
   return <div className="kb-garden-scene">
     <div className="kb-garden-scene-caption" aria-hidden="true"><span>{focus ? text.focus : decorative ? '知识，等待下一阵风' : text.idle}</span><i /></div>

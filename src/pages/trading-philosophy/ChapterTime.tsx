@@ -4,11 +4,11 @@ import React from 'react'
 export function ChapterTime(): JSX.Element {
   return (
   <section id="time" style={{
-    background: 'white',
+    background: 'var(--bg-card)',
     borderRadius: '12px',
     padding: '24px',
     marginBottom: '24px',
-    boxShadow: '0 2px 8px rgba(0,0,0,0.08)'
+    boxShadow: '0 2px 8px rgb(var(--shade) / 8%)'
   }}>
     <h2 style={{
       fontSize: '1.5rem',

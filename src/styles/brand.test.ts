@@ -10,8 +10,8 @@ describe('品牌文件', () => {
     expect(m.name).toBe('Live')
     expect(m.short_name).toBe('Live')
     expect(m.description).toContain('投资')
-    expect(m.theme_color).toBe('#FCFAF7')
-    expect(m.background_color).toBe('#FCFAF7')
+    expect(m.theme_color).toBe('#F1F5FA')
+    expect(m.background_color).toBe('#F1F5FA')
   })
 
   it('图标改为使用和顶栏相同的暖橙太阳', () => {

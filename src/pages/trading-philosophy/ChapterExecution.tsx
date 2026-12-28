@@ -5,11 +5,11 @@ import { TableWrap } from '../../components/ui'
 export function ChapterExecution(): JSX.Element {
   return (
   <section id="execution" style={{
-    background: 'white',
+    background: 'var(--bg-card)',
     borderRadius: '12px',
     padding: '24px',
     marginBottom: '24px',
-    boxShadow: '0 2px 8px rgba(0,0,0,0.08)'
+    boxShadow: '0 2px 8px rgb(var(--shade) / 8%)'
   }}>
     <h2 style={{
       fontSize: '1.5rem',
@@ -113,7 +113,7 @@ export function ChapterExecution(): JSX.Element {
           ⚡ 前提条件：先判断情绪周期（精细化量化）
         </p>
         <div style={{
-          background: 'rgba(255,255,255,0.6)',
+          background: 'color-mix(in srgb, var(--bg-card) 60%, transparent)',
           padding: '12px',
           borderRadius: '6px',
           marginBottom: '12px',
@@ -127,7 +127,7 @@ export function ChapterExecution(): JSX.Element {
             width: '100%',
             borderCollapse: 'collapse',
             fontSize: '0.85rem',
-            background: 'white',
+            background: 'var(--bg-card)',
             borderRadius: '6px',
             overflow: 'hidden'
           }}>
@@ -188,7 +188,7 @@ export function ChapterExecution(): JSX.Element {
         marginBottom: '16px'
       }}>
         <div style={{
-          background: 'rgba(255,255,255,0.6)',
+          background: 'color-mix(in srgb, var(--bg-card) 60%, transparent)',
           padding: '12px',
           borderRadius: '8px',
           marginBottom: '16px',
@@ -237,7 +237,7 @@ export function ChapterExecution(): JSX.Element {
           </div>
         </div>
         <div style={{
-          background: 'white',
+          background: 'var(--bg-card)',
           padding: '12px',
           borderRadius: '8px',
           marginTop: '16px',
@@ -272,7 +272,7 @@ export function ChapterExecution(): JSX.Element {
             width: '100%',
             borderCollapse: 'collapse',
             fontSize: '0.9rem',
-            background: 'white',
+            background: 'var(--bg-card)',
             borderRadius: '8px',
             overflow: 'hidden'
           }}>
@@ -299,7 +299,7 @@ export function ChapterExecution(): JSX.Element {
         <div style={{
           marginTop: '16px',
           padding: '12px',
-          background: 'white',
+          background: 'var(--bg-card)',
           borderRadius: '8px',
           border: '2px solid var(--down)'
         }}>
@@ -333,7 +333,7 @@ export function ChapterExecution(): JSX.Element {
             width: '100%',
             borderCollapse: 'collapse',
             fontSize: '0.9rem',
-            background: 'white',
+            background: 'var(--bg-card)',
             borderRadius: '8px',
             overflow: 'hidden'
           }}>
@@ -404,7 +404,7 @@ export function ChapterExecution(): JSX.Element {
                 key={index}
                 style={{
                   borderBottom: '1px solid var(--border-subtle)',
-                  background: index % 2 === 0 ? 'white' : 'var(--bg-secondary)'
+                  background: index % 2 === 0 ? 'var(--bg-card)' : 'var(--bg-secondary)'
                 }}
               >
                 <td style={{ padding: '12px', fontWeight: '600', color: 'var(--text-primary)' }}>{row.strength}</td>
@@ -458,7 +458,7 @@ export function ChapterExecution(): JSX.Element {
             <div
               key={index}
               style={{
-                background: 'white',
+                background: 'var(--bg-card)',
                 padding: '12px',
                 borderRadius: '8px',
                 textAlign: 'center',

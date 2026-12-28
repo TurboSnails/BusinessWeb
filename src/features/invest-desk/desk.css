@@ -15,7 +15,7 @@
 .idk :is(button,select,textarea):where(:not(.mp-timeline *)) { font: inherit; color: inherit; cursor: pointer; }
 .idk button:where(:not(.mp-timeline *)) { background: none; border: 0; padding: 0; }
 .idk button:disabled { opacity: .55; cursor: default; }
-.idk :is(button,a,select,summary,textarea):focus-visible { outline: 3px solid var(--accent-warm); outline-offset: 3px; }
+.idk :is(button,a,select,summary,textarea):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .idk :is(small,.idk-foot,footer) { color: var(--text-secondary); font-size: 13px; }
 .idk a { color: var(--accent-ink); }
 .idk summary { cursor: pointer; font-size: 14px; }
@@ -47,7 +47,7 @@
 .idk [data-tone="watch"] { --signal: var(--tone-warn); --wash: var(--tone-warn-soft); }
 .idk [data-tone="support"] { --signal: var(--tone-good); --wash: var(--tone-good-soft); }
 .idk [data-tone="neutral"] { --signal: var(--tone-info); --wash: var(--tone-info-soft); }
-.idk [data-tone="unknown"] { --signal: #555e6b; --wash: #eef0f3; }
+.idk [data-tone="unknown"] { --signal: var(--text-secondary); --wash: var(--bg-secondary); }
 .idk-hero { display: grid; grid-template-columns: 1.12fr 1fr; gap: 14px; }
 .idk-quote, .idk-decision {
   min-width: 0;
@@ -57,9 +57,9 @@
 }
 .idk-quote {
   display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto 1fr;
-  align-content:center; color:#23354b; background:var(--tone-info-soft); border:1px solid #d9e3ef;
+  align-content:center; color:var(--accent-text); background:var(--tone-info-soft); border:1px solid var(--border-subtle);
 }
-.idk .idk-quote small, .idk-quote p { color:#536579; }
+.idk .idk-quote small, .idk-quote p { color:var(--text-secondary); }
 .idk-quote summary { color:var(--tone-info); margin-top:6px; font-size:13px; }
 .idk .idk-quote p { font-size:13px; margin-top:5px; }
 .idk-decision {
@@ -87,7 +87,7 @@
 .idk .idk-focus small { color:color-mix(in srgb,var(--signal) 75%,var(--text-primary)); }
 .idk-signal { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 6px; color: var(--signal); background: var(--wash); font-weight: 600; font-size: .8rem; line-height: 1.45; }
 .idk-signal svg { flex: none; }
-.idk-focus .idk-group .idk-signal, .idk :is(.idk-guidance,.idk-regions a):is([data-tone="risk"],[data-tone="watch"]) > .idk-signal, .idk-tile[data-tone="risk"] .idk-signal, .idk-tile[data-tone="watch"] .idk-signal { background: var(--signal); color: white; }
+.idk-focus .idk-group .idk-signal, .idk :is(.idk-guidance,.idk-regions a):is([data-tone="risk"],[data-tone="watch"]) > .idk-signal, .idk-tile[data-tone="risk"] .idk-signal, .idk-tile[data-tone="watch"] .idk-signal { background: var(--signal); color: var(--on-accent); }
 .idk .idk-caption { margin-top:8px; flex-wrap:wrap; gap:10px; }
 .idk-key { display:flex; flex-wrap:wrap; gap:7px; }
 .idk .idk-key button {
@@ -147,11 +147,11 @@
 .idk details summary::marker { color: currentColor; }
 .idk-quote strong { font-size: 17px; }
 .idk-level { font-size: clamp(29px,3.5vw,38px); font-weight: 600; line-height: 1.25; margin-top: 10px; }
-.idk-level span { display:inline-block; font-size:13px; font-weight:500; color:#536579; }
-.idk-level span b { font-size:18px; color:#23354b; }
+.idk-level span { display:inline-block; font-size:13px; font-weight:500; color:var(--text-secondary); }
+.idk-level span b { font-size:18px; color:var(--accent-text); }
 .idk-period { gap:2px; }
-.idk-period button { font-size:13px; padding:6px 9px; color:#465d77; border-radius:6px; }
-.idk-period button[aria-pressed=true] { background:var(--tone-info); color:white; }
+.idk-period button { font-size:13px; padding:6px 9px; color:var(--accent-text); border-radius:6px; }
+.idk-period button[aria-pressed=true] { background:var(--tone-info); color:var(--on-accent); }
 .idk-period button[aria-pressed=false]:hover { background:var(--tone-info-soft); }
 .idk-plot { width:100%; height:112px; display:block; color:var(--tone-info-mark); margin:8px 0; }
 .idk-quote .idk-plot { height:calc(100% - 16px); min-height:110px; max-height:205px; align-self:center; }

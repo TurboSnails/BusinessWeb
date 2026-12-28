@@ -98,11 +98,11 @@
 }
 .dcf-verdict--buy {
   color: var(--up-ink);
-  background: rgba(196, 80, 63, 0.14);
+  background: color-mix(in srgb, var(--up) 14%, transparent);
 }
 .dcf-verdict--sell {
   color: var(--down-ink);
-  background: rgba(63, 154, 98, 0.14);
+  background: color-mix(in srgb, var(--down) 14%, transparent);
 }
 .dcf-up {
   color: var(--up-ink);
@@ -181,7 +181,7 @@
   border: 0;
   border-radius: var(--radius-sm);
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -233,7 +233,7 @@
   text-align: left;
 }
 .dcf-sens__center {
-  outline: 2px solid var(--text-primary, #333);
+  outline: 2px solid var(--text-primary, var(--text-tertiary));
   outline-offset: -2px;
   font-weight: 700;
 }
@@ -256,7 +256,6 @@
 .dcf-banner {
   margin: 0 0 14px;
   padding: 10px 14px;
-  border-left: 3px solid var(--accent);
   border-radius: var(--radius-sm);
   background: var(--accent-soft);
   color: var(--accent-ink);

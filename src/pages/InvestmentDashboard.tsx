@@ -128,7 +128,7 @@ function RegionView({ region, ...controls }: { region: Region } & RangeControls)
     return ()=>c.abort()
   },[region,refresh,day])
   const showPosture = region === 'us' || region === 'qqq' || region === 'global'
-  const posture = useDeskPosture(showPosture,day,refresh)
+  const posture = useDeskPosture(showPosture,day,refresh,true)
   const busy = !result && !failed
   const empty = failed || result?.every(b=>!b.stress && b.readings.every(r=>!r.metrics.length))
   const missing = new Set(result?.flatMap(b=>b.unavailable)).size

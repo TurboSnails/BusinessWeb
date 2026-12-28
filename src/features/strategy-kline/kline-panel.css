@@ -12,7 +12,7 @@
 .skl-summary p, .skl-caption p, .skl-why p { margin: 0; line-height: 1.7; }
 .skl-caveat { color: var(--up-ink); }
 .skl-note { margin: 0; color: var(--text-secondary); font-size: .82rem; line-height: 1.7; }
-.skl-banner { padding: .75rem; border: 1px solid var(--border-subtle); border-left: 4px solid var(--up); border-radius: 8px; background: var(--accent-soft); display: grid; gap: .4rem; }
+.skl-banner { padding: .75rem; border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--tone-bad-soft); display: grid; gap: .4rem; }
 .skl-banner p { margin: 0; line-height: 1.7; }
 .skl-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1rem; color: var(--text-secondary); font-size: .8125rem; }
 .skl-legend__note { color: var(--text-tertiary); }

@@ -21,17 +21,17 @@
 .side-industry h2 { margin: 5px 4px 0; font-size: 12px; color: var(--mut); }
 .pd-position .pp-scale {
   display: block; min-width: 84px; height: 17px; position: relative; border-radius: 3px;
-  background: linear-gradient(to right, #dfeee9 20%, #edf2f6 20% 80%, #f7e8d7 80%);
+  background: linear-gradient(to right, var(--chart-zone-low) 20%, var(--chart-zone-mid) 20% 80%, var(--chart-zone-high) 80%);
 }
-.pd-position .pp-scale i, .pd-position .pp-key { width: 7px; height: 7px; border-radius: 50%; background: #2567a8; }
+.pd-position .pp-scale i, .pd-position .pp-key { width: 7px; height: 7px; border-radius: 50%; background: var(--chart-blue); }
 .pd-position .pp-scale i { position: absolute; transform: translateX(-50%); top: 0; }
-.pd-position .pp-scale .pp-mark-5 { top: 5px; background: #996016; }
-.pd-position .pp-scale .pp-mark-10 { top: 10px; background: #b8326e; }
+.pd-position .pp-scale .pp-mark-5 { top: 5px; background: var(--chart-gold); }
+.pd-position .pp-scale .pp-mark-10 { top: 10px; background: var(--chart-c5); }
 .pd-position .pp-key { display: inline-block; margin-right: 4px; }
-.pd-position .pp-key-5 { background: #996016; }
-.pd-position .pp-key-10 { background: #b8326e; }
-.pd-position .pp-key-past { background: #2567a8; }
-.pd-position .pp-pair-key.has-seg .pp-key-past { background: #c4ccd4; }
+.pd-position .pp-key-5 { background: var(--chart-gold); }
+.pd-position .pp-key-10 { background: var(--chart-c5); }
+.pd-position .pp-key-past { background: var(--chart-blue); }
+.pd-position .pp-pair-key.has-seg .pp-key-past { background: var(--chart-tint); }
 .pd-position .pp-custom, .pd-position .pp-seg { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 13px; }
 .pd-position .pp-custom[hidden] { display: none; }
 .pd-position .pp-custom { margin-top: 8px; }
@@ -39,11 +39,11 @@
 .pd-position .pp-seg { padding: 4px 0; }
 .pd-position .pp-seg-name { min-width: 4.5em; font-weight: 600; }
 .pd-position .pp-seg-swatch { flex: none; }
-.pd-position input[type="date"] { min-height: 32px; padding: 2px 6px; border: 1px solid var(--pd-border); border-radius: 6px; font: inherit; background: #fff; color: inherit; }
-.pd-position .pp-seg-status { color: #b3402f; font-size: 12px; }
+.pd-position input[type="date"] { min-height: 32px; padding: 2px 6px; border: 1px solid var(--pd-border); border-radius: 6px; font: inherit; background: var(--pd-card); color: inherit; }
+.pd-position .pp-seg-status { color: var(--tone-bad); font-size: 12px; }
 .pd-position .pp-seg-status.is-note { color: var(--pd-mut); }
-.pd-position .pp-seg button { min-height: 32px; padding: 2px 10px; border: 1px solid var(--pd-border); border-radius: 6px; background: #fff; cursor: pointer; font: inherit; }
-.pd-position .pp-seg-add { min-height: 32px; padding: 2px 12px; border: 1px dashed var(--pd-primary); border-radius: 6px; background: #fff; color: var(--pd-primary); cursor: pointer; font: inherit; }
+.pd-position .pp-seg button { min-height: 32px; padding: 2px 10px; border: 1px solid var(--pd-border); border-radius: 6px; background: var(--pd-card); cursor: pointer; font: inherit; }
+.pd-position .pp-seg-add { min-height: 32px; padding: 2px 12px; border: 1px dashed var(--pd-primary); border-radius: 6px; background: var(--pd-card); color: var(--pd-primary); cursor: pointer; font: inherit; }
 .pd-position .pp-seg-add:disabled { opacity: .45; cursor: not-allowed; }
 .pd-position .pp-trend-plot { height: 270px; touch-action: pan-y; }   /* 竖滑滚动页面，横滑/双指给图表 */
 .pd-position .pp-pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
@@ -51,7 +51,7 @@
 .pd-position .pp-pair-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 4px; }
 .pd-position .pp-pair h4 { margin: 0; font-size: 13px; min-width: 0; overflow-wrap: anywhere; }
 .pd-position .pp-zoom-tools { display: flex; flex: none; gap: 6px; }
-.pd-position .pp-zoom-tools button { min-height: 28px; padding: 2px 10px; border: 1px solid var(--pd-border); border-radius: 6px; background: #fff; cursor: pointer; font: inherit; font-size: 12px; white-space: nowrap; }
+.pd-position .pp-zoom-tools button { min-height: 28px; padding: 2px 10px; border: 1px solid var(--pd-border); border-radius: 6px; background: var(--pd-card); cursor: pointer; font: inherit; font-size: 12px; white-space: nowrap; }
 .pd-position .pp-zoom-tools button[aria-pressed="true"] { background: var(--pd-primary-soft); color: var(--pd-primary); border-color: var(--pd-primary); font-weight: 650; }
 .pd-position .pp-zoom-tools button:disabled { opacity: .45; cursor: not-allowed; }
 .pd-position .pp-pair-plot { height: 270px; }

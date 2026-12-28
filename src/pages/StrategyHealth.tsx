@@ -78,7 +78,7 @@ function Board({rows}:{rows:Health[]}) {
     setParams(p,{preventScrollReset:true})
   }
   return <>
-    <section className="sh-overview" aria-label="总的情况">
+    <section className="sh-overview sky-block" aria-label="总的情况">
       <strong>{failures.length ? failures.map(r=>plainOf(r.record).title).join('、')+'：已判定没用' :
         review.length ? '有策略到了该复查的日子' : alerts.length ? alerts.length+' 个策略表现变差，要复查' : fresh.length ? <><span className="nowrap-unit">{rows.length} 个</span>策略中，<span className="nowrap-unit">{fresh.length} 个</span>有正式成绩{others.length ? <>，<span className="nowrap-unit">{others.length} 个</span>只作参考</> : ''}{blank > 0 ? <>，<span className="nowrap-unit">{blank} 个</span>还没有成绩</> : ''}</> : '暂时没有成绩可比'}</strong>
       <p>{noAlerts ? <>有正式成绩的 <span className="nowrap-unit">{fresh.length} 个</span>，暂时都没触发复查提醒。{hidden > 0 && <>还没有成绩的里面，<span className="nowrap-unit">{hidden} 个</span>先不公布。</>}</> : fresh.length ? `${fresh.length} 个策略有成绩可比，${recovering.length ? `其中 ${recovering.length} 个还没涨回之前的高点` : '都在各自的高点'}。记录还短，短期落后不算失效。` : '现在看不出哪个落后。短期落后不算失效。'}{invalid.length ? <><span className="nowrap-unit">{invalid.length} 个</span>数据没对上。</> : ''}</p>

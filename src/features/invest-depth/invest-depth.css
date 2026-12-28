@@ -4,7 +4,7 @@
 .idp-related ul { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0; padding: 0; list-style: none; }
 .idp-related a {
   display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 3px 12px;
-  border: 1px solid var(--border-subtle); border-radius: 999px; background: var(--bg-card, #fffdf8);
+  border: 1px solid var(--border-subtle); border-radius: 999px; background: var(--bg-card);
   color: var(--text-primary); text-decoration: none;
 }
 .idp-related a small { color: var(--text-secondary); font-size: .75rem; }

@@ -84,7 +84,7 @@ export function useDailyTasks(compact:boolean,owner?:OwnerSummary) {
   const rulesReady = !owner?.rules || (!owner.rules.loading && !!owner.rules.monthEnd)
   const {result,refresh:retry}=useCatalog(rulesReady && local.enabled)
   const upcoming=useUpcoming(local.items, rulesReady)
-  const gates=useReviewedGates(rulesReady)
+  const gates=useReviewedGates(rulesReady, true)
   const tasks=useMemo(()=>{
     const rows=[...owner?.tasks??[]]
     // 收益账本是可选的：没建就不算待办，也不算资料不全

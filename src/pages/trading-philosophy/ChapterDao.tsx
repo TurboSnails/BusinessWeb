@@ -31,7 +31,7 @@ export function ChapterDao(): JSX.Element {
           borderCollapse: 'separate',
           borderSpacing: '0',
           fontSize: '1rem',
-          background: 'rgba(255,255,255,0.5)',
+          background: 'color-mix(in srgb, var(--bg-card) 50%, transparent)',
           borderRadius: 'var(--radius-md)',
           overflow: 'hidden',
           border: '1px solid var(--system-gray5)'
@@ -71,14 +71,14 @@ export function ChapterDao(): JSX.Element {
                 key={index}
                 style={{
                   borderBottom: index < 2 ? '1px solid var(--border-subtle)' : 'none',
-                  background: index % 2 === 0 ? 'white' : 'var(--bg-secondary)',
+                  background: index % 2 === 0 ? 'var(--bg-card)' : 'var(--bg-secondary)',
                   transition: 'background 0.2s'
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.background = 'var(--bg-secondary)'
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.background = index % 2 === 0 ? 'white' : 'var(--bg-secondary)'
+                  e.currentTarget.style.background = index % 2 === 0 ? 'var(--bg-card)' : 'var(--bg-secondary)'
                 }}
               >
                 <td style={{
@@ -125,10 +125,10 @@ export function ChapterDao(): JSX.Element {
           width: '100%',
           borderCollapse: 'collapse',
           fontSize: '0.9rem',
-          background: 'white',
+          background: 'var(--bg-card)',
           borderRadius: '8px',
           overflow: 'hidden',
-          boxShadow: '0 1px 3px rgba(0,0,0,0.1)'
+          boxShadow: '0 1px 3px rgb(var(--shade) / 10%)'
         }}>
           <thead>
             <tr style={{
@@ -177,14 +177,14 @@ export function ChapterDao(): JSX.Element {
                 key={index}
                 style={{
                   borderBottom: index < 2 ? '1px solid var(--border-subtle)' : 'none',
-                  background: index % 2 === 0 ? 'white' : 'var(--bg-secondary)',
+                  background: index % 2 === 0 ? 'var(--bg-card)' : 'var(--bg-secondary)',
                   transition: 'background 0.2s'
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.background = 'var(--bg-secondary)'
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.background = index % 2 === 0 ? 'white' : 'var(--bg-secondary)'
+                  e.currentTarget.style.background = index % 2 === 0 ? 'var(--bg-card)' : 'var(--bg-secondary)'
                 }}
               >
                 <td style={{

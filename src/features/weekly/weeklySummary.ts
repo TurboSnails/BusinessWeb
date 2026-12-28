@@ -416,6 +416,7 @@ export function composeWeeklyEmail(s: WeeklySummary, site: string): { subject: s
     ...(s.notes.length ? [...s.notes, ''] : []),
     `打开候选池：${site}/candidates`, '', '—', FOOTER,
   ].join('\n')
+  // 邮件正文：收件端读不到站点变量，也不跟昼夜走，固定用浅色值
   const html = `<!doctype html><html lang="zh-CN"><body style="font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:15px;line-height:1.6;color:#1f2328;max-width:640px">
 <p>${escapeHtml(lead)}</p>
 ${s.empty ? `<p>${escapeHtml(s.emptyText)}</p>` : ''}${(s.empty ? contextSections(s) : s.sections).map(sec => `<h3 style="font-size:16px;margin:20px 0 8px">${escapeHtml(sec.title)} · ${sectionCount(sec)}</h3>

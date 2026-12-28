@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Live｜投资 · AI · 独立开发 · 自由生活</title>
     <meta name="description" content="投资 · AI · 独立开发 · 自由生活。《正念投资》作者的长期实验。" />
-    <meta name="theme-color" content="#FCFAF7" />
+    <meta name="theme-color" content="#F1F5FA" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Live" />
     <meta property="og:locale" content="zh_CN" />
@@ -17,6 +17,21 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/svg+xml" sizes="32x32" href="/favicon-32.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <script id="sky">
+      // 样式之前先定好天色和明暗，夜里打开不会先闪白屏。规则与 src/features/sky/sky.ts 相同（sky.test.ts 会比对）
+      ;(function (root, meta) {
+        var mode = null, h = new Date().getHours(), dark = false
+        try { mode = localStorage.getItem('live.sky') } catch (e) {}
+        try { dark = matchMedia('(prefers-color-scheme: dark)').matches } catch (e) {}
+        var phase = h < 5 || h >= 19 ? 'night' : h < 8 ? 'dawn' : h < 17 ? 'day' : 'dusk'
+        var night = mode === 'night' || (mode !== 'day' && (dark || phase === 'night'))
+        if (night) phase = 'night'
+        else if (phase === 'night') phase = 'day'
+        root.dataset.sky = phase
+        root.dataset.theme = night ? 'dark' : 'light'
+        meta.content = night ? '#0F1531' : { dawn: '#F5F4FA', day: '#F1F5FA', dusk: '#F7F4F3' }[phase]
+      })(document.documentElement, document.querySelector('meta[name="theme-color"]'))
+    </script>
     <script id="reopen">
       // 网站更新的一两分钟里，个别文件会读到别的版本或读不到，浏览器还可能把坏结果存下来，之后刷新也没用。
       // 这里先换掉坏缓存再重新打开，一分钟内最多三次；还不行才请人点按钮。入口文件也可能读坏，所以写在页面里。

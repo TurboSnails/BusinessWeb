@@ -141,10 +141,10 @@
 .mh-note {
   margin: 6px 0;
   padding: 6px 10px;
-  border-left: 3px solid var(--accent-warm);
-  background: var(--accent-warm-soft);
+  background: var(--tone-warn-soft);
   font-size: 0.86rem;
   line-height: 1.6;
+  border-radius: 12px;
 }
 
 .mh-links {
@@ -368,11 +368,11 @@
 .mh-warn {
   margin: 6px 0;
   padding: 6px 10px;
-  border-left: 3px solid var(--system-red);
-  background: var(--system-red-light);
+  background: var(--tone-bad-soft);
   color: var(--text-primary);
   font-size: 0.86rem;
   line-height: 1.6;
+  border-radius: 12px;
 }
 
 .mh-cand-off {

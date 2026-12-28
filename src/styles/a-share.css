@@ -124,7 +124,6 @@
 
 .limitup-desc {
   padding: 10px 12px;
-  border-left: 3px solid var(--accent);
   border-radius: 0 0 var(--radius-sm) var(--radius-sm);
   background: var(--accent-soft);
   color: var(--accent-ink);
@@ -222,7 +221,7 @@
 .sector-rank.is-top {
   border-radius: var(--radius-sm);
   background: var(--up);
-  color: #fff;
+  color: var(--on-accent);
   font-weight: 700;
 }
 

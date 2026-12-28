@@ -1,0 +1,12 @@
+.ui-dialog.pins-sheet { position: fixed; inset: auto 0 0; max-width: none; max-height: 78vh; padding-bottom: calc(16px + var(--safe-bottom)); border: 0; border-radius: 22px 22px 0 0; animation: sheet-up .24s var(--ease-out); }
+.pins-sheet__close { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--text-secondary); }
+.pins-sheet__add { width: 100%; min-height: 48px; margin-bottom: 10px; border: 1.5px dashed var(--accent); border-radius: 12px; background: none; color: var(--accent-ink); font: inherit; font-weight: 600; }
+.pins-sheet__empty { margin: 4px 0 12px; color: var(--text-secondary); font-size: 15px; }
+.pins-sheet h3 { margin: 16px 0 4px; font-size: 14px; color: var(--text-secondary); font-weight: 500; }
+.pins-list { margin: 0; padding: 0; list-style: none; }
+.pins-list li { display: flex; align-items: center; border-bottom: 1px solid var(--border-soft); }
+.pins-list li:last-child { border-bottom: 0; }
+.pins-list a { flex: 1; display: flex; align-items: center; min-height: 50px; color: var(--text-primary); font-weight: 550; text-decoration: none; }
+.pins-list a[aria-current]::before { content: ''; width: 7px; height: 7px; margin-right: 10px; border-radius: 50%; background: var(--sun); }
+.pins-list button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: var(--text-tertiary); }
+@media (min-width: 768px) { .ui-dialog.pins-sheet { inset: auto; max-width: 420px; border-radius: 18px; } }

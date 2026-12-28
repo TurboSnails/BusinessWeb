@@ -49,5 +49,5 @@
   .fq-pf-group { padding: 12px; }
   .fq-pf-rules li strong { flex-shrink: 1; }
 }
-.fq-pf-load { margin: 12px 0 4px; padding: 6px 14px; border: 1px solid var(--border, #d8d2c4); border-radius: 999px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.fq-pf-load { margin: 12px 0 4px; padding: 6px 14px; border: 1px solid var(--border, var(--border-subtle)); border-radius: 999px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 .fq-pf-load:hover, .fq-pf-load:focus-visible { border-color: currentColor; }

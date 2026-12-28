@@ -10,8 +10,8 @@
   --cs-support-bg: var(--tone-good-soft);
   --cs-info: var(--tone-info);
   --cs-info-bg: var(--tone-info-soft);
-  --cs-unknown: #555e6b;
-  --cs-unknown-bg: #eef0f3;
+  --cs-unknown: var(--text-secondary);
+  --cs-unknown-bg: var(--bg-secondary);
   --cs-tier-defense: var(--cs-risk);
   --cs-tier-lean-defense: var(--cs-watch);
   --cs-tier-neutral: var(--cs-info);
@@ -88,9 +88,9 @@
   top: var(--header-offset);
   z-index: 5;
   margin: 0 0 20px;
-  background: color-mix(in srgb, var(--bg-page, #fff) 92%, transparent);
+  background: color-mix(in srgb, var(--bg-page, var(--bg-card)) 92%, transparent);
   backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--border-subtle, #e5e5e0);
+  border-bottom: 1px solid var(--border-subtle);
 }
 .cs-toc__scroll {
   display: flex;
@@ -164,9 +164,9 @@
 .cs-diag__primary {
   margin: 0 0 12px;
   padding: 12px 16px;
-  border-left: 3px solid var(--accent, var(--tone-good));
-  background: var(--bg-secondary, #f7f6f2);
+  background: var(--accent-soft);
   line-height: 1.7;
+  border-radius: 12px;
 }
 .cs-diag__primary strong { margin-right: 0.6em; }
 .cs-diag__pending {
@@ -186,7 +186,7 @@
   min-height: 26px;
   padding: 2px 8px;
   border-radius: 999px;
-  background: var(--bg-secondary, #f7f6f2);
+  background: var(--bg-secondary);
   color: var(--text-secondary);
   font-size: 0.78rem;
   line-height: 1.4;
@@ -237,7 +237,7 @@
 }
 .cs-position__row {
   padding: 12px 0;
-  border-top: 1px solid var(--border-subtle, #e5e5e0);
+  border-top: 1px solid var(--border-subtle);
   min-width: 0;
 }
 .cs-position__row-head {
@@ -324,14 +324,14 @@
   margin: 12px 0 0;
   max-width: 48rem;
   padding: 10px 12px;
-  border-left: 3px solid var(--border-subtle, #ccc);
+  border-left: 3px solid var(--border-subtle, var(--system-gray3));
   font-size: 0.9rem;
   line-height: 1.65;
   color: var(--text-secondary);
 }
 
 .cs-research__details {
-  border: 1px solid var(--border-subtle, #e5e5e0);
+  border: 1px solid var(--border-subtle);
   border-radius: 8px;
   padding: 0;
   min-width: 0;
@@ -358,7 +358,7 @@
 }
 .cs-research__body {
   padding: 4px 14px 18px;
-  border-top: 1px solid var(--border-subtle, #e5e5e0);
+  border-top: 1px solid var(--border-subtle);
   min-width: 0;
 }
 .cs-research__market-intro {
@@ -398,7 +398,7 @@
 }
 .cs-table th, .cs-table td {
   padding: 10px 12px;
-  border-bottom: 1px solid var(--border-subtle, #e5e5e0);
+  border-bottom: 1px solid var(--border-subtle);
   text-align: left;
   vertical-align: top;
   font-size: 0.88rem;
@@ -492,7 +492,7 @@
 .cs-footer {
   margin-top: 24px;
   padding-top: 16px;
-  border-top: 1px solid var(--border-subtle, #e5e5e0);
+  border-top: 1px solid var(--border-subtle);
   font-size: 0.85rem;
   line-height: 1.65;
   color: var(--text-tertiary, var(--text-secondary));
@@ -518,7 +518,7 @@
   min-height: 44px;
   padding: 6px 8px;
   font-size: 1rem;
-  border: 1px solid var(--border-subtle, #ccc);
+  border: 1px solid var(--border-subtle, var(--system-gray3));
   border-radius: 6px;
 }
 .cs-page .mp-equity-cap__hint {
@@ -540,10 +540,9 @@
   margin: 16px 0 4px;
   padding: 14px 16px;
   max-width: 48rem;
-  border: 1px solid color-mix(in srgb, var(--accent, var(--tone-good)) 35%, var(--border-subtle, #e5e5e0));
-  border-left: 4px solid var(--accent, var(--tone-good));
+  border: 1px solid color-mix(in srgb, var(--accent, var(--tone-good)) 35%, var(--border-subtle));
   border-radius: var(--radius-md, 10px);
-  background: color-mix(in srgb, var(--accent, var(--tone-good)) 6%, var(--bg-card, #fff));
+  background: var(--accent-soft);
   color: var(--text-primary);
   text-decoration: none;
   transition: border-color 0.15s ease, background 0.15s ease;
@@ -551,7 +550,7 @@
 .cs-spec-entry:hover,
 .cs-spec-entry:focus-visible {
   border-color: var(--accent, var(--tone-good));
-  background: color-mix(in srgb, var(--accent, var(--tone-good)) 10%, var(--bg-card, #fff));
+  background: color-mix(in srgb, var(--accent, var(--tone-good)) 10%, var(--bg-card));
 }
 .cs-spec-entry:focus-visible { outline: 2px solid var(--accent, var(--tone-good)); outline-offset: 2px; }
 .cs-spec-entry__kicker { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em; color: var(--accent-ink, var(--accent, var(--tone-good))); }
@@ -561,7 +560,7 @@
 .cs-footer a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ===== 体验优化（2026-11-25）：结论卡在首屏、依据改卡片、矩阵改切换 ===== */
-.cs-page { --cs-card-bg: var(--bg-card, #fff); --cs-line: var(--border-subtle, #e5e5e0); }
+.cs-page { --cs-card-bg: var(--bg-card); --cs-line: var(--border-subtle, #e5e5e0); }
 .cs-head__lead { margin-bottom: 8px; font-size: 0.98rem; }
 
 /* 说明书入口：一行紧凑卡片 */
@@ -626,7 +625,7 @@
 .cs-chip--tier {
   border-color: transparent;
   background: var(--cs-tone);
-  color: #fff;
+  color: var(--on-accent);
   font-weight: 650;
 }
 .cs-execution {
@@ -647,7 +646,7 @@
 
 .cs-watch {
   margin:0; padding:10px 14px; border-radius:9px; font-size:.9rem; line-height:1.6;
-  background:var(--cs-info-bg); border-left:4px solid var(--cs-info);
+  background: var(--accent-soft);
 }
 .cs-watch.is-close { background:var(--cs-watch-bg); border-color:var(--cs-watch); }
 .cs-watch__label { color:var(--cs-info); margin-bottom:3px; }
@@ -693,8 +692,8 @@
 .cs-cap__kicker { margin:0 0 6px; font-size:.95rem; color:var(--cs-tone); font-weight:650; }
 .cs-allocation { display:grid; grid-template-columns:1fr auto; gap:4px; font-size:.82rem; color:var(--text-secondary); margin:10px 0; }
 .cs-allocation span:first-of-type { color:var(--cs-tone); font-weight:600; }
-.cs-allocation meter { grid-column:1/-1; width:100%; height:10px; border:0; border-radius:6px; background:#dce1e4; appearance:none; }
-.cs-allocation meter::-webkit-meter-bar { border:0; background:#dce1e4; height:10px; }
+.cs-allocation meter { grid-column:1/-1; width:100%; height:10px; border:0; border-radius:6px; background:var(--system-gray4); appearance:none; }
+.cs-allocation meter::-webkit-meter-bar { border:0; background:var(--system-gray4); height:10px; }
 .cs-allocation meter::-webkit-meter-optimum-value { background:var(--cs-tone); }
 .cs-allocation meter::-moz-meter-bar { background:var(--cs-tone); }
 .cs-cap__value {
@@ -726,7 +725,7 @@
   font-size: 1rem;
   border: 1px solid var(--cs-line);
   border-radius: 6px;
-  background: var(--bg-page, #fff);
+  background: var(--bg-page, var(--bg-card));
   color: var(--text-primary);
 }
 .cs-page .cs-cap__field input[aria-invalid="true"] {
@@ -800,9 +799,8 @@
 .cs-position__cell {
   margin: 0 0 14px;
   padding: 12px 16px;
-  border-left: 3px solid var(--accent, var(--tone-good));
-  background: color-mix(in srgb, var(--accent, var(--tone-good)) 5%, transparent);
-  border-radius: 0 8px 8px 0;
+  background: var(--accent-soft);
+  border-radius: 12px;
 }
 .cs-position__name { font-size: 1.25rem; }
 .cs-position__aside { margin: 0; }
@@ -985,9 +983,8 @@
 .cs-objective__rule { margin: 0 0 12px; padding-left: 1.3em; max-width: 48rem; line-height: 1.75; }
 .cs-objective__guard {
   margin: 0 0 10px;
-  background:var(--cs-watch-bg); border-radius:8px;
+  background: var(--tone-warn-soft); border-radius:8px;
   padding:12px 15px;
-  border-left: 3px solid var(--cs-watch);
   line-height: 1.7;
   font-size: 0.95rem;
 }
@@ -1046,7 +1043,7 @@
 .cs-change { min-width: 0; }
 .cs-change .cs-lead a, .cs-change .cs-muted a { color: var(--accent-ink, var(--text-primary)); text-underline-offset: 3px; }
 .cs-triggers--embedded { margin: 0 0 8px; }
-.cs-timeline { margin: 0 0 12px; padding: 0; list-style: none; max-width: 52rem; border-left: 2px solid var(--border-subtle, #e5e5e0); }
+.cs-timeline { margin: 0 0 12px; padding: 0; list-style: none; max-width: 52rem; border-left: 2px solid var(--border-subtle); }
 .cs-timeline__item { position: relative; display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 4px 12px; padding: 6px 0 10px 14px; }
 .cs-timeline__item::before {
   content: '';
@@ -1075,7 +1072,7 @@
 
 /* 细节：默认折叠 */
 .cs-details { min-width: 0; }
-.cs-details__box { border: 1px solid var(--border-subtle, #e5e5e0); border-radius: 8px; min-width: 0; }
+.cs-details__box { border: 1px solid var(--border-subtle); border-radius: 8px; min-width: 0; }
 .cs-details__summary {
   display: flex;
   flex-wrap: wrap;
@@ -1092,7 +1089,7 @@
 .cs-details__hint { font-size: 0.85rem; color: var(--text-tertiary, var(--text-secondary)); }
 .cs-details__hint::before { content: '展开'; }
 .cs-details__box[open] > summary .cs-details__hint::before { content: '收起'; }
-.cs-details__body { padding: 12px 14px 4px; border-top: 1px solid var(--border-subtle, #e5e5e0); min-width: 0; }
+.cs-details__body { padding: 12px 14px 4px; border-top: 1px solid var(--border-subtle); min-width: 0; }
 .cs-details__body > section[id] { scroll-margin-top: 128px; }
 
 /* QQQ 回撤风险提醒：独立辅助观察卡 */
@@ -1108,8 +1105,8 @@
 }
 .cs-qqq {
   min-width:0; margin:0 0 24px; padding:16px 20px;
-  border:1px solid var(--cs-line); border-left:4px solid var(--cs-flag);
-  border-radius:12px; background:var(--cs-card-bg);
+  border:1px solid var(--cs-line);
+  border-radius:12px; background: var(--tone-warn-soft);
 }
 :is(.cs-risk-link,.cs-qqq)[data-signal="risk"] { --cs-flag:var(--cs-risk); --cs-wash:var(--cs-risk-bg); }
 :is(.cs-risk-link,.cs-qqq)[data-signal="neutral"] { --cs-flag:var(--cs-info); --cs-wash:var(--cs-info-bg); }

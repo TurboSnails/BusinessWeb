@@ -33,7 +33,7 @@
 .fh-table td {
   padding: 0.4rem 0.65rem;
   vertical-align: baseline;
-  border-bottom: 1px solid var(--border-subtle, rgba(127, 127, 127, 0.22));
+  border-bottom: 1px solid var(--border-subtle, rgb(var(--wash) / 22%));
 }
 
 .fh-table thead th {

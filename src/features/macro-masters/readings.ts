@@ -195,9 +195,13 @@ function isStale(date: string, freq: Freq, asOf: string, now = new Date()): bool
 /** YYYY-MM-DD 且日历合法（拒 `2026-10-xx`、`2026-02-30`）。 */
 export function isValidIsoDate(date: string): boolean {
   if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return false
-  const ms = Date.parse(`${date}T12:00:00Z`)
-  if (!Number.isFinite(ms)) return false
-  return new Date(ms).toISOString().slice(0, 10) === date
+  // 逐点调用几万次，按日历直接算，不建 Date
+  const year = Number(date.slice(0, 4))
+  const month = Number(date.slice(5, 7))
+  const day = Number(date.slice(8))
+  if (month < 1 || month > 12 || day < 1) return false
+  const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0)
+  return day <= (month === 2 ? (leap ? 29 : 28) : month === 4 || month === 6 || month === 9 || month === 11 ? 30 : 31)
 }
 
 function shiftIsoDate(iso: string, deltaDays: number): string {
@@ -241,7 +245,10 @@ export function sanitizePoints(history: readonly Point[] | undefined | null, asO
     if (!Number.isFinite(value)) continue
     map.set(date, value)
   }
-  return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0])) as Point[]
+  const points = [...map.entries()] as Point[]
+  // 源数据多半已经按日期排好，排好的就不再排
+  return points.some((point, i) => i > 0 && points[i - 1][0] > point[0])
+    ? points.sort((a, b) => a[0].localeCompare(b[0])) : points
 }
 
 /** 每个 ISO 周保留最后一个观测。 */
@@ -515,6 +522,18 @@ function pointOnOrBefore(history: readonly Point[], target: string): Point | und
   return best
 }
 
+/** 同上，输入须已按日期升序（二分查找） */
+function sortedOnOrBefore(history: readonly Point[], target: string): Point | undefined {
+  let lo = 0
+  let hi = history.length
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1
+    if (history[mid][0] > target) hi = mid
+    else lo = mid + 1
+  }
+  return history[lo - 1]
+}
+
 function isUtcWednesday(date: string): boolean {
   return new Date(`${date}T12:00:00Z`).getUTCDay() === 3
 }
@@ -546,9 +565,9 @@ export function computeNetLiquidity(
   let lastRrpDate: string | undefined
   for (const [date] of assetsH) {
     if (!isUtcWednesday(date)) continue
-    const assets = pointOnOrBefore(assetsH, date)
-    const cash = pointOnOrBefore(tgaH, date)
-    const overnight = pointOnOrBefore(rrpH, date)
+    const assets = sortedOnOrBefore(assetsH, date)
+    const cash = sortedOnOrBefore(tgaH, date)
+    const overnight = sortedOnOrBefore(rrpH, date)
     if (!assets || !cash || !overnight) continue
     if (assets[0] !== date || cash[0] !== date) continue
     const rrpAge = (Date.parse(date) - Date.parse(overnight[0])) / DAY

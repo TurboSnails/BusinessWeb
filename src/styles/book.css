@@ -74,7 +74,7 @@ a.book-row:hover {
 .book-status-icon.is-draft,
 .book-row__status.is-draft { color: var(--warm-ink); }
 .book-status-icon.is-pending,
-.book-row__status.is-pending { color: var(--system-gray); }
+.book-row__status.is-pending { color: var(--text-tertiary); }
 
 .book-disclaimer {
   margin: var(--space-2) 0 var(--space-6);
@@ -243,8 +243,8 @@ a.book-row:hover {
 
 /* 在线书：蓝布封面作视觉锚点，正文沿用网站纸色。 */
 .book-page {
-  --book-blue: #294958;
-  --book-cover-text: #f7f5ed;
+  --book-blue: var(--accent-text);
+  --book-cover-text: var(--bg-secondary);
   --book-gold: #c5b481;
   max-width: 1060px;
 }
@@ -325,7 +325,7 @@ a.book-row:hover {
 .book-intro__description { max-width: 32em; margin: 0; color: var(--text-secondary); font-size: 15px; line-height: 1.9; }
 .book-intro__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-top: 26px; }
 .book-start { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 0 22px; border-radius: 7px; color: var(--book-cover-text); background: var(--book-blue); font-size: 15px; text-decoration: none; }
-.book-start:hover { background: #1e3b49; }
+.book-start:hover { background: var(--accent); }
 .book-secondary-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--accent-ink); font-size: 14px; text-decoration: none; }
 .book-secondary-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .book-intro__meta, .book-resume { margin: 18px 0 0; color: var(--text-secondary); font-size: 12px; line-height: 1.7; }
@@ -406,7 +406,7 @@ a.book-row:hover {
 .book-end-comments { width: calc(100% - 32px); max-width: 1028px; margin: 16px auto 64px; border-top: 1px solid var(--border-subtle); scroll-margin-top: 90px; }
 .book-end-comments > p { color: var(--text-secondary); font-size: 14px; line-height: 1.9; }
 .book-audio-scope--active { padding-bottom: 88px; }
-.book-audio-player { position: fixed; z-index: 45; bottom: max(16px, env(safe-area-inset-bottom)); right: 16px; width: min(340px, calc(100% - 32px)); max-height: calc(100dvh - 100px); overflow-y: auto; padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: 12px; color: var(--text-primary); background: var(--bg-card); box-shadow: 0 4px 20px rgba(58, 58, 52, 0.16); }
+.book-audio-player { position: fixed; z-index: 45; bottom: calc(var(--tabbar) + max(16px, var(--safe-bottom))); right: 16px; width: min(340px, calc(100% - 32px)); max-height: calc(100dvh - 100px); overflow-y: auto; padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: 12px; color: var(--text-primary); background: var(--bg-card); box-shadow: 0 4px 20px rgb(var(--shade) / 16%); }
 .book-audio-player--expanded { width: min(480px, calc(100% - 32px)); padding: 16px 18px; }
 .book-audio-player__heading { display: flex; align-items: center; gap: 4px; }
 .book-audio-player__heading > svg { flex: 0 0 auto; color: var(--accent-ink); }
@@ -448,7 +448,7 @@ a.book-row:hover {
 }
 
 @media (max-width: 640px) {
-  .book-audio-player { right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); width: min(320px, calc(100% - 20px)); padding: 8px 10px; }
+  .book-audio-player { right: 10px; bottom: calc(var(--tabbar) + max(10px, var(--safe-bottom))); width: min(320px, calc(100% - 20px)); padding: 8px 10px; }
   .book-audio-player--expanded { width: calc(100% - 20px); padding: 12px 14px; }
   .book-audio-player__controls { gap: 4px 10px; }
   .book-audio-player__settings { flex-basis: 100%; margin-left: 0; }
@@ -481,6 +481,6 @@ a.book-row:hover {
   .book-listen-actions, .book-section-listen, .book-audio-player, .book-end-comments { display: none; }
   .book-audio-scope--active { padding-bottom: 0; }
   .book-reading-page { display: block; max-width: none; padding: 0; }
-  .book-reading-page .book-reader { border: 0; padding: 0; background: white; color: black; font-size: 12pt; }
+  .book-reading-page .book-reader { border: 0; padding: 0; background: var(--bg-card); color: var(--text-primary); font-size: 12pt; }
   .book-reader .md-table { min-width: 0; }
 }

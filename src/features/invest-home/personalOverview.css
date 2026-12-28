@@ -18,9 +18,9 @@
 .iph-tasks a { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; color: var(--rf-pine); font-weight: 600; text-decoration: none; }
 .iph-tasks a:hover, .iph-results a:hover { text-decoration: underline; }
 /* 状态：圆点加文字 */
-.iph-personal [data-flag]::before { content: ''; display: inline-block; flex: none; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: #8C9691; }
-.iph-personal :is([data-flag='risk'], [data-flag='miss'])::before { background: #A8382A; }
-.iph-personal :is([data-flag='watch'], [data-flag='waiting'])::before { background: #B07A1E; }
+.iph-personal [data-flag]::before { content: ''; display: inline-block; flex: none; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--system-gray2); }
+.iph-personal :is([data-flag='risk'], [data-flag='miss'])::before { background: var(--tone-bad); }
+.iph-personal :is([data-flag='watch'], [data-flag='waiting'])::before { background: var(--tone-warn-mark); }
 .iph-personal [data-flag='met']::before { background: var(--rf-down); }
 @media (max-width: 900px) { .iph-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) {

@@ -1,0 +1,37 @@
+/* 日轨：左边是文字，右边是同一条时间轴（0 点到 24 点）。曲线是太阳高低，三条细杠是三地开盘时段。
+   放在天色重点块里，字和线都是浅色 */
+.daytrack { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 24px; align-items: center; color: var(--sky-ink); font-variant-numeric: tabular-nums; }
+.daytrack p { margin: 0; }
+.daytrack__say { align-self: end; padding-bottom: 6px; }
+.daytrack__say b { display: block; font: 700 1.75rem/1.15 var(--font-num); font-feature-settings: 'tnum'; }
+.daytrack__say span { font-size: 13px; color: var(--sky-sub); }
+
+.daytrack__arc { position: relative; height: 92px; }
+.daytrack__arc svg:not(.sky-face) { position: absolute; inset: 0; width: 100%; height: 100%; }
+.daytrack__curve { fill: none; stroke: var(--sun); stroke-width: 2.5; stroke-dasharray: 1 6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.daytrack__horizon { stroke: var(--sky-line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.daytrack__sun { position: absolute; z-index: 1; display: grid; place-items: center; width: 46px; height: 46px; margin: -23px 0 0 -23px; transition: left .5s var(--ease-out), top .5s var(--ease-out); pointer-events: none; filter: drop-shadow(0 0 14px var(--sky-glow)); }
+.daytrack__now { position: absolute; top: 40%; height: 146px; width: 1px; background: linear-gradient(transparent, var(--sun) 30%); transition: left .5s var(--ease-out); }
+.daytrack[data-held] :is(.daytrack__sun, .daytrack__now) { transition: none; }
+.daytrack__range { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: grab; touch-action: pan-y; }
+.daytrack__range:active { cursor: grabbing; }
+.daytrack__arc:has(.daytrack__range:focus-visible) .daytrack__sun { border-radius: 50%; outline: 2px solid var(--sky-ink); outline-offset: 2px; }
+
+.daytrack__rail { position: relative; display: block; height: 7px; border-radius: 4px; background: rgb(255 255 255 / 13%); }
+.daytrack__rail i { position: absolute; top: 0; bottom: 0; min-width: 3px; border-radius: 4px; background: rgb(255 255 255 / 60%); }
+.daytrack__rail[data-open] i { background: var(--sun); }
+.daytrack__name { display: flex; align-items: baseline; gap: 8px; font-size: 14px; line-height: 22px; color: var(--sky-sub); white-space: nowrap; }
+.daytrack__name b { min-width: 2.4em; color: var(--sky-ink); font-weight: 600; }
+.daytrack__name small { font-size: 13px; }
+.daytrack__name[data-open] { color: var(--sky-now); }
+
+@media (max-width: 639px) {
+  .daytrack { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .daytrack__say { display: flex; align-items: baseline; gap: 8px; padding: 0; }
+  .daytrack__say b { font-size: 1.35rem; }
+  .daytrack__arc { height: 70px; margin-bottom: 6px; }
+  /* 手机上文字和时段条上下叠，竖线只画到曲线底，不穿过字 */
+  .daytrack__now { height: 42px; }
+  .daytrack__name { margin-top: 5px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .daytrack__sun, .daytrack__now { transition: none; } }

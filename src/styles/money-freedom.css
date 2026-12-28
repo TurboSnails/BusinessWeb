@@ -20,8 +20,8 @@
 .mf-result div { padding: 14px 16px; border: 1px solid var(--border-subtle); border-radius: 14px; }
 .mf-result small { display: block; color: var(--text-secondary); }
 .mf-result strong { font-size: 1.3rem; }
-.mf-pos { color: var(--positive, #0a8a4a); }
-.mf-neg, .mf-warn { color: var(--negative, #c0392b); }
+.mf-pos { color: var(--positive, var(--down-ink)); }
+.mf-neg, .mf-warn { color: var(--negative, var(--tone-bad)); }
 .mf-rule { margin: 8px 0 0; }
 .mf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 14px; }
 .mf-notice { color: var(--text-secondary); font-size: .85rem; }

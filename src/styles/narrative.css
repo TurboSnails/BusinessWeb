@@ -21,7 +21,7 @@
 .ne-link { background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; font: inherit; }
 
 /* 总览 */
-.ne-headline { margin: 0 0 1rem; padding: 0.85rem 1rem; border-left: 3px solid var(--accent); background: var(--ne-soft); border-radius: var(--radius-sm); list-style: none; }
+.ne-headline { margin: 0 0 1rem; padding: 0.85rem 1rem; background: var(--accent-soft); border-radius: var(--radius-sm); list-style: none; }
 .ne-headline li { line-height: 1.6; }
 .ne-states { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: 0.5rem; margin-bottom: 0.5rem; }
 .ne-states__item { padding: 0.6rem 0.75rem; border-radius: var(--radius-md); background: var(--ne-soft); display: flex; flex-direction: column; }

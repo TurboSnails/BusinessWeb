@@ -10,14 +10,14 @@
 .sh-header button,.sh-empty button,.sh-tools input { display:inline-flex; align-items:center; gap:7px; min-height:40px; padding:6px 12px; border-radius:9px; background:var(--bg-card); border:1px solid var(--border-subtle); }
 .sh-tools input { width:min(100%,340px); }
 .sh-tools details[open] { width:100%; }
-.sh-overview,.sh-record { background:var(--bg-card); padding:20px; border:1px solid var(--border-subtle); border-radius:16px; }
-.sh-overview { background:var(--accent-soft); }
-.sh-overview strong { font-size:20px; color:var(--accent-ink); }
+.sh-record { background:var(--bg-card); padding:20px; border:1px solid var(--border-subtle); border-radius:16px; }
+.sh-overview { padding:24px 28px; border-radius:22px; }
+.sh-overview strong { font:700 clamp(1.4rem,2.1vw,1.7rem)/1.4 var(--font-num); }
 .sh-overview nav { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin-top:16px; }
 .sh-overview nav details { grid-column:1/-1; font-size:14px; }
 .sh-overview nav details div { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin-top:8px; }
 .sh-overview nav button { text-align:left; padding:10px 14px; border:1px solid var(--border-subtle); border-radius:10px; background:var(--bg-card); font-size:14px; }
-.sh-overview nav button[aria-pressed=true] { background:var(--pine); color:var(--pine-ink); }
+.sh-overview nav button[aria-pressed=true] { box-shadow:inset 0 -3px var(--sun); background:var(--accent-soft); }
 .sh-overview b,.sh-stats b { display:block; font-size:24px; }
 .sh-record,.sh-detail,.sh-checks { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; font-size:15px; }
 .sh-record h2 button { display:flex; align-items:center; gap:10px; width:100%; border:0; padding:0; text-align:left; background:transparent; font-size:18px; font-weight:650; }
@@ -67,7 +67,7 @@
 }
 .shr-controls button[aria-pressed=true],.shr-switch button[aria-pressed=true] { background:var(--pine); color:var(--pine-ink); }
 .shr-controls span { font-weight:700; }
-.shr-notice { padding:12px; border-left:3px solid var(--warm-ink); background:var(--accent-soft); justify-content:space-between; font-size:14px; }
+.shr-notice { padding:12px; background: var(--tone-warn-soft); justify-content:space-between; font-size:14px; border-radius: 12px; }
 .shr-notice strong { color:var(--warm-ink); }
 .shr-notice button[aria-pressed=true] { color:var(--text-secondary); }
 .shr-report { background:var(--bg-card); border:1px solid var(--border-subtle); padding:18px; border-radius:16px; display:grid; grid-template-columns:minmax(0,1fr); gap:10px; font-size:15px; }

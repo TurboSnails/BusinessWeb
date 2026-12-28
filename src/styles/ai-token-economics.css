@@ -73,7 +73,7 @@
      这组色在奶油底上经 OKLab 色差校验（dataviz validate_palette，--pairs all）：1/2/3/4/6/8 任意两两
      正常视觉 ΔE ≥ 16、色盲模拟 ΔE ≥ 7.5；7（青）与 4（蓝）正常视觉 ΔE 11，同图时靠图例与读数区分。 */
   --ts-1: #c93b3b; --ts-2: #199e70; --ts-3: #9085e9; --ts-4: #256abf;
-  --ts-5: var(--system-gray); --ts-6: #c98500; --ts-7: #127c8a; --ts-8: #e87ba4;
+  --ts-5: var(--system-gray); --ts-6: #c98500; --ts-7: var(--tone-cyan); --ts-8: #e87ba4;
   margin: var(--space-5) 0 var(--space-6); min-width: 0;
 }
 .ate-ts [data-tone="1"] { --tone: var(--ts-1); } .ate-ts [data-tone="2"] { --tone: var(--ts-2); }
@@ -306,7 +306,7 @@
 }
 
 /* ---------- 投资建议页签（2026-12-26 重写） ---------- */
-.ate-inv__stale { padding: var(--space-3) var(--space-4); border-left: 3px solid var(--system-orange); background: color-mix(in srgb, var(--system-orange) 8%, transparent); border-radius: var(--radius-sm); font-size: .9rem; }
+.ate-inv__stale { padding: var(--space-3) var(--space-4); background: var(--tone-warn-soft); border-radius: var(--radius-sm); font-size: .9rem; }
 
 /* 九个环节：一行一个，点开看理由 */
 .ate-lays { display: grid; }
@@ -338,3 +338,6 @@ a.ate-co__name { color: var(--accent-ink); text-decoration: underline; text-deco
 .ate-cal p { margin: 0; line-height: 1.65; }
 .ate-cal .ate-tag { margin-left: 8px; }
 .ate-cal__so { color: var(--text-secondary); font-size: .9rem; }
+
+/* 夜里底色深，原来的系列色看不清，换亮一档 */
+:where(:root[data-theme='dark']) .ate-ts { --ts-1: #f07070; --ts-4: #6aa8f0; }

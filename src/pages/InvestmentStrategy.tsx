@@ -193,7 +193,7 @@ export default function InvestmentStrategy(): JSX.Element {
                 desc: '市场亢奋，转向冷门+业绩反转股。行业景气度指标、产能利用率开始改善但未被市场定价的品种'
               },
               {
-                dot: '滞', bg: 'rgba(142,142,147,0.15)', color: 'var(--system-gray2)',
+                dot: '滞', bg: 'color-mix(in srgb, var(--system-gray) 15%, transparent)', color: 'var(--text-tertiary)',
                 title: '滞胀期 — 降仓防御',
                 desc: '两种策略均降仓至30%以下，切换防御性资产（消费、公用事业、黄金）'
               },
@@ -405,7 +405,7 @@ export default function InvestmentStrategy(): JSX.Element {
           style={{
             position: 'fixed', bottom: '24px', right: '24px',
             width: '44px', height: '44px', borderRadius: '50%',
-            background: 'var(--system-blue)', color: '#fff',
+            background: 'var(--system-blue)', color: 'var(--on-accent)',
             border: 'none', cursor: 'pointer',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             boxShadow: 'var(--shadow-lg)', zIndex: 100,

@@ -1,7 +1,7 @@
 .cn-observation {
   --cn-q30: #bc7024;
   --cn-mean: #5180bb;
-  --cn-base: #eff4fa;
+  --cn-base: var(--bg-secondary);
   --cn-high: var(--tone-warn-soft);
   --cn-selected: #c85324;
 }

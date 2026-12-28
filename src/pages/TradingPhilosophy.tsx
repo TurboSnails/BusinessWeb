@@ -218,7 +218,7 @@ export default function TradingPhilosophy(): JSX.Element {
             width: '48px',
             height: '48px',
             background: 'var(--accent)',
-            color: 'white',
+            color: 'var(--on-accent)',
             border: 'none',
             borderRadius: '50%',
             cursor: 'pointer',
@@ -232,11 +232,11 @@ export default function TradingPhilosophy(): JSX.Element {
           }}
           onMouseEnter={(e) => {
             e.currentTarget.style.transform = 'translateY(-4px)'
-            e.currentTarget.style.boxShadow = '0 6px 16px rgba(0,0,0,0.2)'
+            e.currentTarget.style.boxShadow = 'var(--shadow-lg)'
           }}
           onMouseLeave={(e) => {
             e.currentTarget.style.transform = 'translateY(0)'
-            e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)'
+            e.currentTarget.style.boxShadow = 'var(--shadow-lg)'
           }}
         >
           <ChevronUp size={24} />

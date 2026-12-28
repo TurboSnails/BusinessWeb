@@ -169,7 +169,7 @@ function BottomLine({ data }: { data: FactorLabData }): JSX.Element {
   const later = cands.filter(c => !OUTCOMES[c.factor])
   const count = (r: Outcome): number => judged.filter(c => OUTCOMES[c.factor].result === r).length
   return (
-    <section className="fl-bottom" aria-labelledby="fl-bottom-title" data-testid="fl-bottom-line">
+    <section className="fl-bottom sky-block" aria-labelledby="fl-bottom-title" data-testid="fl-bottom-line">
       <h2 id="fl-bottom-title" className="fl-bottom__title">一句话结论</h2>
       <p className="fl-bottom__lead">
         <strong>这些选股规则现在一条都不用，你的持仓不用动。</strong>

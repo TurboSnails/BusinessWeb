@@ -1,36 +1,37 @@
-/* 投资页统一外观（2026-12-22 用户定稿）：重点块 + 白色面板；色系跟网站首页一致：暖米底、深棕字、松绿、暖橙，图标用首页的四色浅底。大数字用细体。
-   效果图：docs/design/invest-refine-mock/。用法：页面根节点加 .rf，组件用 rf-*，页面专用 css 只管布局。
-   约定：一页只有一个 .rf-hero；暖橙（--rf-gold、--rf-mark）只给图标、刻度和选中线，不在浅底上写字；
+/* 投资页统一外观（2026-12-29 起跟「看天色」）：一块天色重点块 + 白色面板。规则见 docs/design/sky.md。
+   用法：页面根节点加 .rf，组件用 rf-*，页面专用 css 只管布局。
+   约定：一页只有一个 .rf-hero；黄色（--rf-mark）只表示「你在这里 / 现在」，不在浅底上写字；
    红涨绿跌只用于涨跌，且必须带正负号；状态用 .rf-dot 加文字。精简只指版面，不许删内容。 */
 .rf {
   --rf-bg: var(--bg-primary);
   --rf-text: var(--text-primary);
   --rf-text-small: var(--text-note);
   --rf-line: var(--border-subtle);
-  --rf-wash: rgb(91 64 37 / 3%);
-  --rf-track: rgb(91 64 37 / 8%);
-  --rf-pine: var(--pine);
+  --rf-wash: rgb(var(--wash) / 4%);
+  --rf-track: rgb(var(--wash) / 9%);
+  --rf-pine: var(--accent-ink);
   --rf-bar: var(--accent);
-  --rf-gold: #CC6431;
-  --rf-mark: var(--accent-warm);
-  --rf-sand: #EAD9C3;
-  --rf-up: #A63A2B;
-  --rf-down: #1F7A50;
-  --rf-up-wash: rgb(166 58 43 / 8%);
-  --rf-down-wash: rgb(31 122 80 / 8%);
-  --rf-hero-accent: #FFD49B;
-  --rf-hero-text: #FFF9EF;
-  --rf-hero-sub: #CBD9D1;
-  --rf-hero-note: #E3ECE6;
-  --rf-hero-line: rgb(255 255 255 / 13%);
-  --rf-hero-track: rgb(255 255 255 / 18%);
-  --rf-hero-qqq: #A9D3BF;
-  --rf-hero-spy: #B4C2BB;
-  --rf-hero-soft: #E2EAE4;
-  --rf-hero-up: #FFC7B2;
-  --rf-hero-down: #AEE8C8;
-  --rf-hero-deep: #25443A;
-  --rf-shadow: 0 0 0 1px var(--border-subtle), var(--shadow-sm);
+  --rf-gold: var(--accent);
+  --rf-mark: var(--sun);
+  --rf-sand: var(--system-gray3);
+  --rf-up: var(--up-ink);
+  --rf-down: var(--down-ink);
+  --rf-up-wash: color-mix(in srgb, var(--up) 10%, transparent);
+  --rf-down-wash: color-mix(in srgb, var(--down) 10%, transparent);
+  /* 重点块是一片天：颜色跟着 data-sky 走，字色固定为白 */
+  --rf-hero-accent: #CDE0FF;
+  --rf-hero-text: var(--sky-ink);
+  --rf-hero-sub: var(--sky-sub);
+  --rf-hero-note: #E9F0FB;
+  --rf-hero-line: var(--sky-line);
+  --rf-hero-track: rgb(255 255 255 / 20%);
+  --rf-hero-qqq: #A9E0EA;
+  --rf-hero-spy: #C3CFE6;
+  --rf-hero-soft: #EDF3FC;
+  --rf-hero-up: #FFC4BE;
+  --rf-hero-down: #A9EFCB;
+  --rf-hero-deep: var(--sky-1);
+  --rf-shadow: 0 0 0 1px var(--border-subtle);
   color: var(--rf-text);
   font-variant-numeric: tabular-nums;
 }
@@ -50,14 +51,8 @@
 .rf-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 16px; border: 0; border-radius: 99px; background: var(--bg-card); box-shadow: var(--rf-shadow); color: var(--rf-text); font: inherit; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; }
 .rf-icon { flex: none; width: 18px; height: 18px; color: var(--rf-gold); stroke-width: 1.6; }
 
-/* 重点块 */
-.rf-hero {
-  position: relative; overflow: hidden; border-radius: 16px; color: var(--rf-hero-text);
-  background:
-    radial-gradient(60% 110% at 100% 0, rgb(255 212 155 / 20%), transparent 62%),
-    linear-gradient(155deg, var(--pine), var(--rf-hero-deep) 80%);
-  box-shadow: var(--shadow-md);
-}
+/* 重点块：底色在 features/sky/sky.css */
+.rf-hero { position: relative; overflow: hidden; border-radius: 22px; }
 .rf-hero__body { padding: 24px; }
 .rf-hero .rf-sub { color: var(--rf-hero-sub); }
 .rf-hero .rf-link, .rf-hero .rf-icon { color: var(--rf-hero-accent); }
@@ -69,10 +64,10 @@
 .rf-why > summary { width: fit-content; padding: 4px 0; font-size: 14px; font-weight: 600; cursor: pointer; }
 .rf-why > summary::before { color: var(--rf-hero-accent); }
 .rf-why > .rf-sub { margin: 6px 0 0; }
-/* 大数字：整数部分细体，小数部分用 <small> */
-.rf-hero__big { font-size: 58px; font-weight: 300; line-height: 1.1; letter-spacing: -.04em; }
+/* 大数字用圆头字体，小数部分用 <small> */
+.rf-hero__big { font: 700 54px/1.1 var(--font-num); letter-spacing: -.02em; }
 .rf-hero__big small { color: var(--rf-hero-accent); font-size: .47em; letter-spacing: -.01em; }
-.rf-hero__big--mid { font-size: 40px; }
+.rf-hero__big--mid { font-size: 38px; }
 /* 重点块底部的指标格 */
 .rf-hero__cells { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rf-hero-line); }
 .rf-hero__cells > * { padding: 16px 12px 18px 24px; }
@@ -98,34 +93,35 @@
 .rf-pill.rf-down { background: var(--rf-down-wash); }
 .rf-hero .rf-up { color: var(--rf-hero-up); }
 .rf-hero .rf-down { color: var(--rf-hero-down); }
-.rf-hero .rf-pill.rf-up { background: rgb(13 23 20 / 26%); }
-.rf-hero .rf-pill.rf-down { background: rgb(13 23 20 / 26%); }
+.rf-hero .rf-pill.rf-up { background: rgb(8 14 40 / 30%); }
+.rf-hero .rf-pill.rf-down { background: rgb(8 14 40 / 30%); }
 .rf-tag { display: inline-block; padding: 3px 10px; border-radius: 99px; background: var(--rf-track); font-size: 13px; font-weight: 600; }
-.rf-hero .rf-tag { background: rgb(13 23 20 / 26%); color: var(--rf-hero-accent); }
-.rf-dot { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: #A39A91; }
-.rf-dot--good { background: var(--rf-down); }
-.rf-dot--warn { background: #B07A1E; }
-.rf-dot--bad { background: #A8382A; }
+.rf-hero .rf-tag { background: rgb(8 14 40 / 30%); color: var(--sky-now); }
+.rf-dot { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--system-gray2); }
+.rf-dot--good { background: var(--tone-good-mark); }
+.rf-dot--warn { background: var(--tone-warn-mark); }
+.rf-dot--bad { background: var(--tone-bad); }
 
 /* 公司图标：浅底深字，放代码或线性图标 */
-.rf-mono { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 12px; background: var(--panel-tint, #F6EFE4); color: var(--rf-text); font-size: 11px; font-weight: 700; letter-spacing: .02em; }
+.rf-mono { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 12px; background: var(--panel-tint, var(--bg-secondary)); color: var(--rf-text); font-size: 11px; font-weight: 700; letter-spacing: .02em; }
 .rf-mono > .rf-icon { color: var(--panel-ink, var(--rf-gold)); }
 .rf-mono--lg { width: 54px; height: 54px; border-radius: 15px; font-size: 13px; }
 /* 六位代码（A 股）缩小一号，不顶到边 */
 .rf-mono--long { font-size: 9.5px; letter-spacing: 0; }
 .rf-mono--lg.rf-mono--long { font-size: 12px; }
 /* 真实公司图标（组件 CompanyIcon）：铺满圆角，细边让白底图标在白面板上也有轮廓 */
-.rf-mono--logo { position: relative; overflow: hidden; background: #FFF; }
+.rf-mono--logo { position: relative; overflow: hidden; background: #fff; }
 .rf-mono--logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.rf-mono--logo::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(91 64 37 / 12%); }
+.rf-mono--logo::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(24 34 60 / 12%); }
 
-/* 标签页与分段按钮 */
-.rf-tabs { display: inline-flex; max-width: 100%; gap: 4px; margin: 26px 0 16px; padding: 4px; border-radius: 99px; background: rgb(91 64 37 / 6%); overflow-x: auto; scrollbar-width: none; }
-.rf-tab { min-height: 40px; padding: 0 20px; border: 0; border-radius: 99px; background: none; color: var(--rf-text-small); font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer; }
-.rf-tab[aria-selected='true'] { background: var(--bg-card); box-shadow: 0 1px 4px rgb(91 64 37 / 18%); color: var(--rf-text); font-weight: 600; }
+/* 标签页与全站页签一个样（黄线 = 你在这里）；分段按钮是筛选，用蓝色 */
+.rf-tabs { display: flex; gap: 24px; max-width: 100%; margin: 26px 0 16px; border-bottom: 1px solid var(--rf-line); overflow-x: auto; scrollbar-width: none; }
+.rf-tab { min-height: 44px; padding: 0; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--rf-text-small); font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer; }
+.rf-tab:hover { border-bottom-color: var(--rf-line); color: var(--rf-text); }
+.rf-tab[aria-selected='true'] { border-bottom-color: var(--rf-mark); color: var(--rf-text); font-weight: 700; }
 .rf-seg { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; }
 .rf-seg button { min-height: 36px; padding: 0; border: 0; background: none; color: var(--rf-text-small); font: inherit; cursor: pointer; }
-.rf-seg button[aria-pressed='true'] { box-shadow: inset 0 -2px var(--rf-gold); color: var(--rf-text); font-weight: 600; }
+.rf-seg button[aria-pressed='true'] { box-shadow: inset 0 -2px var(--accent); color: var(--rf-text); font-weight: 600; }
 
 /* 行与折叠 */
 .rf-row { padding: 13px 22px; border-top: 1px solid var(--rf-line); }

@@ -547,7 +547,7 @@
 .trend-theses h4 { margin: 0 0 6px; font-size: 1rem; }
 .trend-theses p { margin: 0 0 10px; font-size: 0.88rem; line-height: 1.75; }
 .trend-label { margin: var(--space-3) 0 6px; color: var(--text-secondary); font-size: 0.78rem; font-weight: 600; }
-.trend-wrong { margin: var(--space-3) 0 0 !important; padding: 8px 10px; border-left: 3px solid var(--system-red); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--system-red-light); font-size: 0.82rem !important; }
+.trend-wrong { margin: var(--space-3) 0 0 !important; padding: 8px 10px; border-radius: 12px; background: var(--tone-bad-soft); font-size: 0.82rem !important; }
 .trend-wrong span { display: block; color: var(--system-red-ink); font-size: 0.75rem; font-weight: 600; }
 
 .trend-causes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--space-3); margin-bottom: var(--space-2); }

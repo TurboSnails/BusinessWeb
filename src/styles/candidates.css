@@ -550,9 +550,9 @@
 }
 
 .decision-cooling.is-blocked {
-  border-left: 3px solid var(--accent-warm);
-  background: var(--accent-warm-soft);
+  background: var(--tone-warn-soft);
   color: var(--warm-ink);
+  border-radius: 12px;
 }
 
 .decision-cooling.is-blocked > p {
@@ -683,7 +683,7 @@
 
 .alert-note--warn {
   color: var(--text-primary);
-  border-left: 3px solid var(--warm, #c47b2d);
+  border-left: 3px solid var(--warm, var(--accent-warm));
   padding-left: var(--space-2);
 }
 

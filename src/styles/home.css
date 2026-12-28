@@ -1,3 +1,38 @@
+/* 首页卷首：一整块天。左边问好，右边一扇窗，底下是今天的日轨 */
+.ss-hero--sky { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 41%); column-gap: 32px; align-content: center; padding: 26px 26px 26px 40px; border-radius: 28px; transition: background .4s; }
+.ss-hero--sky > * { grid-column: 1; }
+.ss-hero--sky > .ss-hero__art { position: relative; grid-column: 2; grid-row: 1 / 7; align-self: stretch; min-height: 262px; border-radius: 20px; }
+.ss-hero--sky > .ss-hero__art img { position: absolute; inset: 0; transform: scale(1.24); transform-origin: 100% 62%; }
+.ss-hero--sky :is(.ss-hero__title, .ss-hero__line) { color: var(--sky-ink); }
+.ss-hero--sky .ss-hero__title { margin: 4px 0; }
+.ss-hero--sky .ss-hero__intro { color: var(--sky-sub); }
+.ss-hero--sky .ss-hero__date { align-self: end; padding-top: 6px; color: var(--sky-now); }
+.ss-hero--sky .ss-btn--primary { background: #fff; color: #1B3F7D; font-weight: 650; }
+.ss-hero--sky .ss-btn--primary:hover { background: var(--sky-now); }
+.ss-hero--sky .ss-search { border-color: rgb(255 255 255 / 42%); background: rgb(255 255 255 / 10%); color: #fff; }
+.ss-hero--sky .ss-search:hover { border-color: #fff; background: rgb(255 255 255 / 18%); }
+.ss-hero--sky > .daytrack { grid-column: 1 / -1; margin-top: 18px; padding: 6px 14px 0 0; }
+
+/* 我的常用：自己收藏的页面 */
+.home-pins { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+.home-pins > svg { flex: none; color: var(--accent-warm); fill: var(--sun); }
+.home-pins a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--border-subtle); border-radius: 99px; background: var(--bg-card); color: var(--text-primary); font-size: 15px; font-weight: 550; text-decoration: none; }
+.home-pins a:hover { border-color: var(--accent); color: var(--accent-ink); }
+
+@media (max-width: 899px) {
+  .ss-hero--sky { grid-template-columns: minmax(0, 1fr); padding: 20px; border-radius: 24px; }
+  .ss-hero--sky > .ss-hero__art { grid-column: 1; grid-row: auto; height: clamp(104px, 28vw, 230px); min-height: 0; margin-bottom: 14px; border-radius: 16px; }
+  .ss-hero--sky > .ss-hero__art img { transform: none; --art-position: 80% 70%; }
+  .ss-hero--sky > .daytrack { padding: 0; }
+}
+@media (max-width: 639px) {
+  .ss-hero--sky { margin-inline: -4px; padding: 14px 16px 18px; }
+  /* 搜索在底部导航里 */
+  .ss-hero--sky .ss-search { display: none; }
+  .home-pins { flex-wrap: nowrap; margin-inline: -16px; padding-inline: 16px; overflow-x: auto; scrollbar-width: none; }
+  .home-pins a { flex: none; min-height: 44px; }
+}
+
 .home-rules__list, .home-tools__list, .home-studies__list {
   display: grid;
   padding: 0;
@@ -16,12 +51,11 @@
   background: var(--panel-wash);
   border: 1px solid var(--panel-tint);
   border-radius: var(--radius-lg);
-  transition: border-color .18s, box-shadow .18s;
+  transition: border-color .18s;
 }
 
 .home-rule:is(:hover, :focus-within) {
   border-color: color-mix(in srgb, var(--panel-ink) 50%, var(--panel-tint));
-  box-shadow: var(--shadow-sm);
 }
 
 .home-rule h3, .home-rule h3 a {
@@ -53,7 +87,9 @@
 }
 
 .home-rule h3 a svg { flex: none; color: var(--panel-ink); }
-.home-rule__stage { flex: none; margin-left: auto; padding: 1px 7px; border-radius: 6px; font-size: 12px; font-weight: 600; color: #8b4a07; background: #ffedd2; }
+/* 标着「验证中」的卡片右边已经有标签，箭头让位，标题才放得下 */
+.home-rule h3:has(.home-rule__stage) a svg { display: none; }
+.home-rule__stage { flex: none; margin-left: auto; padding: 1px 7px; border-radius: 6px; font-size: 12px; font-weight: 600; color: var(--warm-ink); background: var(--tone-warn-soft); }
 
 .home-rule__icon, .home-tool > svg {
   flex: none;
@@ -68,7 +104,7 @@
 
 .home-rule p {
   font-size: .93rem;
-  color: #524b44;
+  color: var(--text-primary);
   line-height: 1.7;
   margin: 0;
 }
@@ -92,7 +128,6 @@
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
 }
 
 .home-studies__list { padding: 0 20px; }
@@ -314,14 +349,15 @@
   align-items: center;
   gap: clamp(8px, 1vw, 16px);
   padding: 15px 16px 15px 12px;
-  transition: border-color var(--dur-1), box-shadow var(--dur-1);
+  transition: border-color var(--dur-1);
 }
-.ss-door:is(:hover, :focus-visible) { border-color: var(--accent); box-shadow: var(--shadow-sm); }
+.ss-door:is(:hover, :focus-visible) { border-color: var(--accent); }
 .ss-door__art {
   width: 36%;
   flex: none;
   aspect-ratio: 3 / 2;
   height: auto;
+  border-radius: 10px;
 }
 .home .ss-book__cover { background: none; }
 .home .ss-book__cover img { display: block; width: 100%; height: auto; }

@@ -29,6 +29,7 @@ import {
 } from '../../chart-kernel'
 import { withAlpha } from '../../company-chart/lwModel'
 import { token } from '../../company-chart/lwTheme'
+import { useThemeName } from '../../sky/useSky'
 import { lookupMarketOf, riseFallTokens } from '../marketTone'
 import type { Bar, BarsPage, NewsItem, StockLookupApi, Timeframe } from '../types'
 import { TIMEFRAMES } from '../types'
@@ -357,6 +358,8 @@ export default function ChartWorkbench(props: ChartWorkbenchProps): JSX.Element 
   planRef.current = plan
 
   // 沪深港红涨绿跌（--up/--down）；美股绿涨红跌（--system-green/--system-red）
+  // 换昼夜时本组件重渲染并按新颜色重建图表（下面两处依赖 theme）；可见区间由 lastRangeRef 接回
+  const theme = useThemeName()
   const toneTokens = riseFallTokens(symbol)
   const rise = token(toneTokens.rise)
   const fall = token(toneTokens.fall)
@@ -998,7 +1001,7 @@ export default function ChartWorkbench(props: ChartWorkbenchProps): JSX.Element 
     }
     // bars 与指标数据变化走下面的 data effect；此处只在结构/库/周期/ready 时建图
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lib, state.status, tf, dataTf, structureKey, rise, fall, symbol, timezone])
+  }, [lib, state.status, tf, dataTf, structureKey, rise, fall, symbol, timezone, theme])
 
   // 数据更新（翻页、改指标参数）：setData + 无跳动左拼接
   useEffect(() => {
@@ -1109,7 +1112,7 @@ export default function ChartWorkbench(props: ChartWorkbenchProps): JSX.Element 
     })
     h.markers.setMarkers(markers)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [bars, news, newsOn, settings.commonSignals, smaPeriods, closes, volumes, rise, fall, timezone, tf, dataTf, structureKey])
+  }, [bars, news, newsOn, settings.commonSignals, smaPeriods, closes, volumes, rise, fall, timezone, tf, dataTf, structureKey, theme])
 
   /** 程序定位（不算用户手势、不翻页），并记下当前视图对应的网址区间 */
   function applyView(h: ChartHandles, preset: RangePreset | null) {

@@ -362,7 +362,7 @@
 }
 
 .hub-card:hover {
-  box-shadow: 0 4px 14px rgba(58, 58, 52, 0.06);
+  box-shadow: 0 4px 14px rgb(var(--shade) / 6%);
   transform: translateY(-1px);
 }
 
@@ -426,7 +426,7 @@
 }
 .hub-works a { align-content: start; padding: 18px 20px; }
 .hub-works b { font-size: 1rem; font-weight: 650; text-wrap: balance; }
-.life-section__head svg { color: var(--accent-warm); width: 23px; height: 23px; }
+.life-section__head svg { color: var(--accent); width: 23px; height: 23px; }
 .life-hub .life-section > :last-child { margin-bottom: 0; }
 
 @media (max-width: 1023px) {

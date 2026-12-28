@@ -2,6 +2,7 @@
 // （scripts/build-company-index.mjs 生成，和公司页同一套情景），用来列「离便宜最近的几家」，以及提醒旧页面已经有新结论。
 import { useEffect, useState } from 'react'
 import { loadDataJson } from '../../utils/dataJson'
+import { loadDataSlice } from '../../utils/dataSlice'
 import { OUTSIDE_REVIEWS } from './outsideReviews'
 
 export interface ReviewedGate {
@@ -86,22 +87,23 @@ export function findReviewed(list: readonly ReviewedGate[] | null, code: string)
 }
 
 /** 公司库的新结论，加上不在公司库里的几家。会话内共享缓存；读不到时是 null，页面其余部分照常 */
-export function useReviewedGateState(enabled = true) {
+export function useReviewedGateState(enabled = true, slim = false) {
   const [list, setList] = useState<ReviewedGate[] | null>()
   useEffect(() => {
     if (!enabled) return
     let alive = true
-    loadDataJson('company-refs.json').then(
+    // slim：这一页别处用不到公司库全量，只读复核过的那部分
+    ;(slim ? loadDataSlice('company-gates.json', 'company-refs.json', body => !!body.items) : loadDataJson('company-refs.json')).then(
       body => { if (alive) setList([...parseReviewedGates(body), ...OUTSIDE_REVIEWS]) },
       () => { if (alive) setList(null) },
     )
     return () => { alive = false }
-  }, [enabled])
+  }, [enabled, slim])
   return list
 }
 
-export function useReviewedGates(enabled = true): ReviewedGate[] | null {
-  return useReviewedGateState(enabled) ?? null
+export function useReviewedGates(enabled = true, slim = false): ReviewedGate[] | null {
+  return useReviewedGateState(enabled, slim) ?? null
 }
 
 /** 粗算离便宜价最近的几家，最多还差 within；market 是 us 时含纳指和外国公司 */

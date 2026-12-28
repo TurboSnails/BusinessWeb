@@ -221,9 +221,9 @@
   height: 110px;
 }
 
-.avs-tl__blk--0 { fill: #4e7690; }
-.avs-tl__blk--1 { fill: #3b8678; }
-.avs-tl__blk--2 { fill: #9a7440; }
+.avs-tl__blk--0 { fill: var(--accent-text); }
+.avs-tl__blk--1 { fill: var(--accent-ink); }
+.avs-tl__blk--2 { fill: var(--warm-ink); }
 
 .avs-tl__labels {
   margin-top: 8px;

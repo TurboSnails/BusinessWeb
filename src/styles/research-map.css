@@ -12,7 +12,7 @@
   line-height: 1.7;
   white-space: nowrap;
   color: var(--text-secondary);
-  background: var(--system-gray6, #f2f2f0);
+  background: var(--system-gray6, var(--bg-secondary));
 }
 .rm-pill[data-s='pass'] { color: var(--accent-ink); background: var(--accent-soft); }
 .rm-pill[data-s='fail'] { color: var(--warm-ink); background: var(--accent-warm-soft); }
@@ -20,7 +20,7 @@
 .rm-pill[data-s='doing'] { color: var(--text-primary); background: transparent; box-shadow: inset 0 0 0 1px var(--accent-ink, var(--cs-line)); }
 .rm-pill[data-s='note'] { color: var(--text-secondary); background: transparent; border: 1px solid var(--cs-line); line-height: 1.5; }
 .rm-pill[data-s='todo'] { color: var(--text-tertiary, var(--text-secondary)); background: transparent; border: 1px dashed var(--cs-line); line-height: 1.5; }
-.rm-pill[data-s='blocked'] { color: var(--text-tertiary, var(--text-secondary)); background: var(--system-gray6, #f2f2f0); text-decoration: line-through; text-decoration-thickness: 1px; }
+.rm-pill[data-s='blocked'] { color: var(--text-tertiary, var(--text-secondary)); background: var(--system-gray6, var(--bg-secondary)); text-decoration: line-through; text-decoration-thickness: 1px; }
 .rm-pill[data-s='warn'] { color: var(--warm-ink); background: transparent; border: 1px solid var(--accent-warm-soft); line-height: 1.5; }
 
 .rm-rows { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--cs-line); }

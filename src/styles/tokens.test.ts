@@ -6,15 +6,16 @@ const css = readFileSync(resolve(__dirname, '../index.css'), 'utf8')
 const html = readFileSync(resolve(__dirname, '../../index.html'), 'utf8')
 
 const TOKENS: Record<string, string> = {
-  '--bg-primary': '#FCFAF7',
+  '--bg-primary': '#F1F5FA',
   '--bg-card': '#FFFFFF',
-  '--text-primary': '#352F2B',
-  '--text-secondary': '#706861',
-  '--accent': '#457462',
-  '--accent-warm': '#DB713F',
-  '--border-subtle': '#EDE7E0',
-  '--up': '#C4503F',
-  '--down': '#3F9A62',
+  '--text-primary': '#18223C',
+  '--text-secondary': '#55607A',
+  '--accent': '#2E59A7',
+  '--sun': '#FFB938',
+  '--accent-warm': '#C76F00',
+  '--border-subtle': '#DBE3EE',
+  '--up': '#CC2F36',
+  '--down': '#14794F',
 }
 
 describe('设计变量', () => {
@@ -24,6 +25,12 @@ describe('设计变量', () => {
       expect(css).toMatch(re)
     })
   }
+
+  it('夜间配色把底色、文字、主色、涨跌都重新给了一遍', () => {
+    const dark = css.match(/:root\[data-theme='dark'\]\s*\{([^}]*)\}/)![1]
+    for (const name of Object.keys(TOKENS)) expect(dark, name).toContain(`${name}:`)
+    for (const name of ['--on-accent', '--accent-ink', '--border-soft', '--up-ink', '--down-ink', '--wash', '--shade']) expect(dark, name).toContain(`${name}:`)
+  })
 
   it('旧变量 --system-blue 映射到主色，老页面自动换肤', () => {
     expect(css).toMatch(/--system-blue\s*:\s*var\(--accent\)/)

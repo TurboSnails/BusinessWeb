@@ -1096,6 +1096,12 @@
     }
 
     root.addEventListener('hashchange', function () { route(); });
+    // 换昼夜后图表颜色要重读：整页按当前地址重画，保持滚动位置
+    if (root.MutationObserver) new root.MutationObserver(function () {
+      var y = root.scrollY;
+      route({ force: true, keepScroll: true });
+      root.scrollTo(0, y);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     route();
     restoreImports(); // 首屏先用数据包渲染，再异步套用本机保存的导入
   }

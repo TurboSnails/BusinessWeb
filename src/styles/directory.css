@@ -29,10 +29,10 @@
   border-radius: var(--radius-full);
 }
 .directory-filters button:hover { border-color: var(--accent); }
-.directory-filters button[aria-pressed=true] { color: white; background: var(--accent); }
+.directory-filters button[aria-pressed=true] { color: var(--on-accent); background: var(--accent); }
 .directory-results section + section { margin-top: 30px; }
 .directory-results h2 { font-size: 1.17rem; margin: 0 0 10px; }
-.directory-results h2 svg { color: var(--accent-warm); }
+.directory-results h2 svg { color: var(--accent); }
 .directory-results ul {
   display: grid;
   list-style: none;

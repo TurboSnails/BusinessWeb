@@ -17,7 +17,7 @@
 .hf .pf-plain { color: var(--rf-text-small); font-size: .95rem; line-height: 1.6; }
 
 /* 重点块上面的结论卡：紧挨深色块，不再加阴影 */
-.hf .plain-card { margin-bottom: 20px; box-shadow: none; }
+.hf .plain-card { margin-bottom: 20px; }
 .hf .plain-card[data-tone] > h3 { font-weight: 650; }
 .hf .plain-card__do { margin-top: 8px; line-height: 26px; }
 .hf .plain-card__do b { font-weight: 600; }

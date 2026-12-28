@@ -21,7 +21,7 @@
 .tec-note { margin: 6px 0; color: var(--text-secondary); font-size: .8rem; line-height: 1.6; }
 .tec-lead { margin: 0 0 12px; color: var(--text-secondary); font-size: .9rem; line-height: 1.7; }
 .tec-disclaimer { margin: 10px 0 0; color: var(--text-secondary); font-size: .8rem; }
-.tec-na { color: var(--text-secondary); opacity: .7; font-size: .75rem; }
+.tec-na { color: var(--text-tertiary); font-size: .75rem; }
 
 .tec-glance__list { display: grid; gap: 10px; margin: 0; padding-left: 1.2em; line-height: 1.75; }
 .tec-glance__list strong { color: var(--text-primary); }
@@ -140,3 +140,6 @@
 @media (pointer: coarse) {
   .tec-chip { min-height: 40px; }
 }
+
+/* 夜里底色深，原来的系列色看不清，换亮一档 */
+:root[data-theme='dark'] .tec-page { --tec-heat-4: color-mix(in srgb, var(--accent) 38%, var(--bg-card)); --tec-heat-5: color-mix(in srgb, var(--accent) 47%, var(--bg-card)); --tec-s6: #9a8cf0; }

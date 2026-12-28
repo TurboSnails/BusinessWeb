@@ -1,5 +1,5 @@
 .weekly-brief { display: grid; gap: .85rem; padding: clamp(1rem, 2.2vw, 1.45rem); border: 1px solid var(--border-subtle); border-radius: var(--radius-md, 12px); background: var(--bg-card); min-width: 0; }
-.weekly-brief[data-state="stale"] { border-color: var(--accent-warm, #C9794F); }
+.weekly-brief[data-state="stale"] { border-color: var(--accent-warm); }
 .weekly-brief__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .75rem; }
 .weekly-brief__head h2 { margin: 0; font-size: clamp(1.15rem, 2.6vw, 1.4rem); }
 .weekly-brief__state { padding: .15rem .5rem; border-radius: 999px; font-size: .75rem; background: var(--accent-soft); color: var(--accent-ink); }

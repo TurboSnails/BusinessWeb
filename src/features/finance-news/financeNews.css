@@ -53,7 +53,7 @@
 .fn-event__excerpt { display: -webkit-box; margin: var(--space-1) 0 0; overflow: hidden; color: var(--text-secondary); font-size: .875rem; line-height: 1.7; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
 .fn-event__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--space-3); margin-top: var(--space-2); color: var(--text-tertiary); font-size: .75rem; font-variant-numeric: tabular-nums; line-height: 1.6; }
 .fn-event__tags, .fn-event__related, .fn-event__reports-toggle { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 4px; }
-.fn-dot { color: var(--border-subtle); }
+.fn-dot { color: var(--text-tertiary); }
 .fn-event__theme { color: var(--accent-ink); text-decoration: none; }
 .fn-event__theme:hover { text-decoration: underline; }
 .fn-event__code { color: var(--text-secondary); font-weight: 600; }
@@ -77,7 +77,7 @@
 /* ---------- 按天回看：时间线 ---------- */
 .fn-filters { position: relative; z-index: 2; margin-bottom: var(--space-3); padding: var(--space-2); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-card); }
 @media (min-width: 1024px) {
-  .fn-filters { position: sticky; top: calc(var(--header-offset) + var(--space-2)); box-shadow: 0 6px 16px -12px rgba(53, 47, 43, .25); }
+  .fn-filters { position: sticky; top: calc(var(--header-offset) + var(--space-2)); box-shadow: 0 6px 16px -12px rgb(var(--shade) / 25%); }
   /* 吸顶后盖住与顶栏之间的缝，免得下面的列表从缝里露出来 */
   .fn-filters::before { content: ""; position: absolute; right: -1px; bottom: 100%; left: -1px; height: calc(var(--space-2) + 2px); background: var(--bg-primary); }
 }

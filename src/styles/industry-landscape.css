@@ -1,6 +1,6 @@
 .industry-workspace {
-  --industry-accent: #35634d;
-  --industry-tint: #edf3ee;
+  --industry-accent: var(--accent-ink);
+  --industry-tint: var(--bg-secondary);
   max-width: 1240px;
   margin: 0 auto;
   padding: 10px 24px 64px;
@@ -8,7 +8,7 @@
 }
 .industry-workspace--semi {
   --industry-accent: #395e87;
-  --industry-tint: #edf1f6;
+  --industry-tint: var(--bg-secondary);
 }
 .industry-intro {
   display: flex;
@@ -276,8 +276,8 @@
   border-radius: 6px;
 }
 .industry-workspace mark {
-  background: #f5e4a4;
-  color: #473914;
+  background: var(--tone-warn-soft);
+  color: var(--warm-ink);
   border-radius: 2px;
   padding: 0 1px;
 }
@@ -356,7 +356,7 @@
 .industry-page .gtabs__groups { gap: 4px; padding: 4px 0 6px; }
 .industry-page .gtabs__group-btn { border: none; border-radius: 7px; }
 .industry-page .gtabs__group-btn:hover { background: var(--accent-soft); }
-.industry-page .gtabs__group-btn[aria-pressed="true"] { background: var(--accent-ink); color: #fff; }
+.industry-page .gtabs__group-btn[aria-pressed="true"] { background: var(--accent-ink); color: var(--on-accent); }
 .industry-page .gtabs__group-btn[aria-pressed="true"]::after { display: none; }
 .industry-page .industry-intro .idp-related { margin: 0 0 0 auto; }
 .industry-guide {
@@ -389,11 +389,11 @@
 .industry-guide svg, .industry-across svg, .industry-search > svg { flex-shrink: 0; }
 .industry-guide small { color: var(--industry-accent); font-size: 12px; font-weight: 400; }
 .industry-guide button:hover { background: var(--industry-tint); }
-.industry-guide .industry-benefit { background: var(--industry-accent); color: white; }
+.industry-guide .industry-benefit { background: var(--industry-accent); color: var(--on-accent); }
 .industry-guide .industry-benefit small { color: inherit; }
-.industry-guide .industry-benefit:hover { background: #233f37; }
-.industry-guide .industry-benefit:focus-visible { outline-color: white; }
-.industry-source-note summary { color: #845924; }
+.industry-guide .industry-benefit:hover { background: var(--pine); }
+.industry-guide .industry-benefit:focus-visible { outline-color: var(--bg-card); }
+.industry-source-note summary { color: var(--warm-ink); }
 .industry-source-note a { display: inline-block; color: var(--industry-accent); }
 .industry-search select, .industry-paging select {
   font: inherit;
@@ -413,8 +413,8 @@
   border-top: 1px solid var(--border-subtle);
   margin-top: 6px;
 }
-.industry-band[data-group="风险与验证"] { color: #945213; }
-.industry-band[data-group="公司索引"] { color: #365b97; }
+.industry-band[data-group="风险与验证"] { color: var(--warm-ink); }
+.industry-band[data-group="公司索引"] { color: var(--accent-text); }
 .industry-directory-title { font-size: 14px; color: var(--text-primary); font-weight: 600; }
 .industry-directory small { flex-shrink: 0; }
 .industry-node--root > .industry-node-children { padding: 0; margin: 0; border: none; }
@@ -460,7 +460,7 @@
   cursor: pointer;
 }
 .industry-filters button { border: 1px solid var(--border-subtle); }
-.industry-filters button[aria-pressed="true"] { color: white; background: var(--industry-accent); }
+.industry-filters button[aria-pressed="true"] { color: var(--on-accent); background: var(--industry-accent); }
 .industry-next a:hover, .industry-next button:enabled:hover, .industry-across button:hover,
 .industry-filters button[aria-pressed="false"]:hover, .industry-expand-actions button:hover { background: var(--industry-tint); }
 .industry-workspace button:disabled { opacity: .45; cursor: default; }
@@ -541,3 +541,6 @@
   margin-left: 4px;
   padding-left: 10px;
 }
+
+/* 夜里底色深，原来的系列色看不清，换亮一档 */
+:root[data-theme='dark'] .industry-workspace--semi { --industry-accent: #8fb8e4; }

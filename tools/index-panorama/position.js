@@ -7,8 +7,15 @@
   var M = root.PanoPositionMath;
   var STORE_KEY = 'pano.position.view.v1';
   // 时间段颜色按列表位置固定；象限里段内的点不用形状区分，改为同色数字（按日期从 0 起编号）
-  var segColors = ['#257de0', '#ec4647', '#00b894', '#6a4ce2', '#008a17', '#ee7fac'];
-  var GRAY_POINT = '#c4ccd4', GRAY_LINE = '#dde2e8';
+  // 图表颜色读 styles.css 的 --chart-*（昼夜两套）
+  function C(name, fallback) { return root.PanoTheme ? root.PanoTheme.color(name, fallback) : fallback; }
+  // 数组里的颜色写成取值器，换昼夜后重画时读到新值
+  function themedAt(list, i, name, fallback) {
+    Object.defineProperty(list, i, { enumerable: true, get: function () { return C(name, fallback); } });
+    return list;
+  }
+  var segColors = ['#2E59A7', '#B06200', '#237A84', '#7A5FA8', '#B0447A', '#5E7320'].map(String);
+  segColors.forEach(function (fallback, i) { themedAt(segColors, i, '--chart-c' + (i + 1), fallback); });
 
   // 存储不可用时的内存兜底：保存最近一次视图，切页签/换指数重新渲染仍可恢复（同 detail.js 的做法）
   var memView = null;
@@ -27,10 +34,10 @@
   var windows = [[3, '近3年分位'], [5, '近5年分位'], [10, '近10年分位']];
   var RAW_PRICE = 'priceRaw';
   var fields = [
-    ['price', '收盘点位', '#2567a8'], ['pe', '市盈率', '#996016'], ['eps', '每股盈利', '#7350a1'],
-    ['amt', '成交额', '#237c74'], ['volume', '成交量', '#5b7f1f'], ['mcap', '市值', '#64748b'], ['turn', '换手率', '#a04a7a'],
-    ['profitExp', '价格/PE', '#bb4a38']
-  ];
+    ['price', '收盘点位', '--chart-c1', '#2E59A7'], ['pe', '市盈率', '--chart-c2', '#B06200'], ['eps', '每股盈利', '--chart-c4', '#7A5FA8'],
+    ['amt', '成交额', '--chart-c3', '#237A84'], ['volume', '成交量', '--chart-c6', '#5E7320'], ['mcap', '市值', '--chart-c8', '#5B6785'],
+    ['turn', '换手率', '--chart-c5', '#B0447A'], ['profitExp', '价格/PE', '--chart-c7', '#A8502A']
+  ].map(function (f) { return themedAt([f[0], f[1], ''], 2, f[2], f[3]); });
 
   function escape(text) {
     return String(text).replace(/[&<>"']/g, function (c) {
@@ -62,8 +69,7 @@
     var axis = {
       type: 'value', name: name, min: 0, max: 100,
       nameLocation: 'middle', nameGap: 27,
-      axisLabel: { formatter: '{value}%', hideOverlap: true },
-      splitLine: { lineStyle: { color: '#e8eef4' } }
+      axisLabel: { formatter: '{value}%', hideOverlap: true }
     };
     if (quadrant) {
       axis.splitNumber = 5;
@@ -181,7 +187,7 @@
     function pairRuleText() { return freq === 'day' ? '仅配对有同日观测的数据' : '仅配对同一' + unitWord[freq] + '两项都有数据的'; }
     function lastPointText() { return freq === 'day' ? '总时段内最后一次同日观测' : '总时段内' + lastPeriod[freq]; }
     // 分位走势额外可叠加真实收盘价（实际点位，画在右轴，不是分位），放在第一个、默认显示
-    var trendFields = [[RAW_PRICE, '真实收盘价', '#1f2937']].concat(fieldList);
+    var trendFields = [themedAt([RAW_PRICE, '真实收盘价', ''], 2, '--chart-raw', '#18223C')].concat(fieldList);
     var LABELED = [RAW_PRICE, 'amt', 'volume', 'turn'];   // 名称随显示频率变的指标
     function updateLabels() {
       data.quadrants.forEach(function (q, i) {
@@ -344,8 +350,8 @@
           label: { offset: [0, seg.c * 13] } }, { xAxis: seg.to }];
       });
       var bandSeries = { name: '时间段', type: 'line', data: [], silent: true, yAxisIndex: 0,
-        markArea: { silent: true, label: { position: 'insideTop', color: '#475569', fontSize: 11,
-          backgroundColor: 'rgba(255,255,255,0.8)', padding: [1, 3] }, data: bands } };
+        markArea: { silent: true, label: { position: 'insideTop', color: C('--chart-label', '#465069'), fontSize: 11,
+          backgroundColor: C('--chart-label-bg', 'rgba(255,255,255,0.85)'), padding: [1, 3] }, data: bands } };
       var graph = {
         animation: false, grid: { left: 48, right: hasRaw ? 60 : 20, top: 26, bottom: 44 },
         // 提示框表头取坐标轴指示器的标签：只显示日期（放大后 ECharts 默认会带上 00:00:00）
@@ -360,7 +366,7 @@
           { type: 'slider', height: 14, bottom: 2 }],
         // 拖选加段：隐藏工具栏 + takeGlobalCursor 触发横向刷选（同象限「框选」，选区框同色）；选区外系列不变暗
         brush: { xAxisIndex: 0, outOfBrush: { colorAlpha: 1 },
-          brushStyle: { color: 'rgba(37, 103, 168, 0.2)', borderColor: '#2567a8', borderWidth: 1 } },
+          brushStyle: { color: C('--chart-brush', 'rgba(46,89,167,0.2)'), borderColor: C('--chart-blue', '#2E59A7'), borderWidth: 1 } },
         toolbox: { show: true, itemSize: 0, left: -9999, top: -9999, feature: { brush: { type: ['lineX'] } } },
         // markArea 的层级只认顶层组件的 z（系列级 z 无效，且只在图表初始化时读取）：放到指标线（z 3）之上
         markArea: { z: 4 },
@@ -575,12 +581,12 @@
         var pastName = tinted ? '其他日期' : '过去位置';
         var series = [
           { name: '历史轨迹', type: 'line', data: points, encode: { x: 0, y: 1 }, showSymbol: false, silent: true, z: 1,
-            lineStyle: { color: tinted ? GRAY_LINE : '#6889a8', opacity: tinted ? .9 : .48, width: 1 },
-            markLine: { silent: true, symbol: 'none', label: { show: false }, lineStyle: { color: '#9fb2c4', type: 'dashed' },
+            lineStyle: { color: tinted ? C('--chart-tint-line', '#DBE3EE') : C('--chart-price', '#8296BC'), opacity: tinted ? .9 : .48, width: 1 },
+            markLine: { silent: true, symbol: 'none', label: { show: false }, lineStyle: { color: C('--chart-axis', '#7F8AA3'), type: 'dashed' },
               data: [{ xAxis: 50 }, { yAxis: 50 }] } },
           { name: pastName, type: 'scatter', z: 2, data: points.slice(0, -1).map(function (point, index) {
             return { value: point, itemStyle: { opacity: tinted ? .8 : .17 + .55 * index / Math.max(1, points.length - 2) } };
-          }), encode: { x: 0, y: 1 }, symbolSize: 5, itemStyle: { color: tinted ? GRAY_POINT : '#2567a8' } }
+          }), encode: { x: 0, y: 1 }, symbolSize: 5, itemStyle: { color: tinted ? C('--chart-tint', '#C6CFDE') : C('--chart-blue', '#2E59A7') } }
         ];
         okSegs.forEach(function (k, n) {
           if (!segPoints[n].length) return;
@@ -592,10 +598,10 @@
           series.push({ name: name, type: 'scatter', data: segPoints[n], encode: { x: 0, y: 1 }, z: 4,
             symbolSize: 12, itemStyle: { color: 'rgba(0,0,0,0)' },
             label: { show: true, position: 'inside', formatter: function (p) { return String(p.dataIndex); },
-              color: segColors[c], fontSize: 11, fontWeight: 'bold', textBorderColor: '#fff', textBorderWidth: 2 } });
+              color: segColors[c], fontSize: 11, fontWeight: 'bold', textBorderColor: C('--chart-surface', '#FFFFFF'), textBorderWidth: 2 } });
         });
         series.push({ name: '最新位置', type: 'scatter', data: [current], encode: { x: 0, y: 1 }, symbolSize: 11,
-          itemStyle: { color: '#996016', borderColor: '#fff', borderWidth: 1.5 }, z: 6 });
+          itemStyle: { color: C('--chart-gold', '#A8690F'), borderColor: C('--chart-surface', '#FFFFFF'), borderWidth: 1.5 }, z: 6 });
         var z = zoomState[i];
         var yAxis = percentAxis(label(q.yKey) + '分位', true, z && z.y);
         yAxis.nameGap = 48;   // 放大后纵轴标签带 1 位小数（如 72.0%）更宽，轴名再让出一些才不压字
@@ -614,7 +620,7 @@
           } },
           dataZoom: zoomOption(i),
           toolbox: { show: true, itemSize: 0, left: -9999, top: -9999, feature: { dataZoom: { filterMode: 'none', xAxisIndex: 0, yAxisIndex: 0,
-            brushStyle: { color: 'rgba(37, 103, 168, 0.2)', borderColor: '#2567a8', borderWidth: 1 } } } },
+            brushStyle: { color: C('--chart-brush', 'rgba(46,89,167,0.2)'), borderColor: C('--chart-blue', '#2E59A7'), borderWidth: 1 } } } },
           series: series
         };
         if (pairCharts[i]) {

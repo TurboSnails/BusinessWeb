@@ -43,3 +43,37 @@
 
   return { attach: attach, edgePoint: edgePoint, gridRect: gridRect };
 });
+
+/* 图表配色：画布读不了 CSS 变量，取 styles.css 里 --chart-* 的当前值；换昼夜后 app.js 重画。 */
+(function (root) {
+  'use strict';
+  function color(name, fallback) {
+    var doc = root.document;
+    if (!root.getComputedStyle || !doc || !doc.documentElement) return fallback;
+    try { return root.getComputedStyle(doc.documentElement).getPropertyValue(name).trim() || fallback; } catch (e) { return fallback; }
+  }
+  // echarts.init 的主题对象：坐标轴、提示框、缩放条这些默认色跟着昼夜走
+  function echarts() {
+    var text = color('--chart-text', '#5F6A84'), grid = color('--chart-grid', '#E8EEF6'), axis = color('--chart-axis', '#7F8AA3');
+    var surface = color('--chart-surface', '#FFFFFF'), label = color('--chart-label', '#465069');
+    var ax = {
+      axisLine: { lineStyle: { color: axis } }, axisTick: { lineStyle: { color: axis } }, axisLabel: { color: text },
+      nameTextStyle: { color: text }, splitLine: { lineStyle: { color: grid } }
+    };
+    return {
+      backgroundColor: 'transparent', textStyle: { color: label }, categoryAxis: ax, valueAxis: ax, timeAxis: ax,
+      tooltip: {
+        backgroundColor: surface, borderColor: axis, textStyle: { color: label },
+        axisPointer: { lineStyle: { color: axis }, crossStyle: { color: axis } }
+      },
+      axisPointer: { lineStyle: { color: axis }, crossStyle: { color: axis }, label: { backgroundColor: label, color: surface } },
+      dataZoom: {
+        borderColor: grid, fillerColor: color('--chart-brush', 'rgba(46,89,167,0.2)'), textStyle: { color: text },
+        handleStyle: { color: surface, borderColor: axis }, moveHandleStyle: { color: axis, opacity: 0.5 },
+        dataBackground: { lineStyle: { color: axis }, areaStyle: { color: grid } },
+        selectedDataBackground: { lineStyle: { color: axis }, areaStyle: { color: grid } }
+      }
+    };
+  }
+  root.PanoTheme = { color: color, echarts: echarts };
+})(typeof self !== 'undefined' ? self : this);

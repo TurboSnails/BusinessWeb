@@ -2,7 +2,7 @@
   /* 偏进攻 uses the site's accent ink; 偏防守 a warning red, independent of price up/down colours. */
   --lean-offense: var(--accent-ink);
   /* 偏防守警示色，不用涨跌令牌，避免与美股绿涨红跌混淆 */
-  --lean-defense: var(--danger, #a53e32);
+  --lean-defense: var(--danger, var(--tone-bad));
   --us-chg-up: var(--system-green);
   --us-chg-down: var(--system-red);
   display: grid;
@@ -90,7 +90,7 @@
 .us-market__return .us-chg--down { color: var(--us-chg-down); font-weight: 700; }
 .us-market__stance { padding: .8rem 1rem; border-radius: var(--radius-md, 12px); background: var(--bg-primary); border: 1px solid var(--border-subtle); border-inline-start: 3px solid var(--text-secondary); }
 .us-market__stance[data-state="修复证据增强"] { border-inline-start-color: var(--accent-ink); }
-.us-market__stance[data-state="防守压力上升"] { border-inline-start-color: var(--danger, #a53e32); }
+.us-market__stance[data-state="防守压力上升"] { border-inline-start-color: var(--danger, var(--up)); }
 .us-market__stance > strong { font-size: 1.25rem; }
 .us-market__stance > p { color: var(--text-secondary); font-size: .9rem; margin: .35rem 0 .8rem; }
 .us-market__stance dl { display: grid; gap: .3rem; margin: 0; }
