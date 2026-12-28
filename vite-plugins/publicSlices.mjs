@@ -3,12 +3,110 @@
  * build 写入 dist；dev 中间件按请求现切。页面先请求切片，拿不到再回退到完整文件。
  *
  * us-market-data.json：74 个序列、磁盘 2.1 MB（压缩后约 229 KB），美股图表只读 series.volume（约 7 KB）。
+ *
+ * 切片规则：只删页面用不到的部分，用切片算出的结果必须和完整文件一致（publicSlices.test.js 逐项对照）。
+ * 源文件不合格（页面原本会判为缺失或异常）时不生成切片，让页面照旧读完整文件。
  */
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { loadTsModule } from './loadTsModule.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+
+const isDay = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
+const positive = list => list.every(value => typeof value === 'number' && Number.isFinite(value) && value > 0)
+
+/** 价格文件通过页面读取器（portfolio-rebalance/data.ts）的同一组检查才返回；close 不合格时页面当它不存在 */
+function priceSeries(body, symbol) {
+  const { dates, adjClose, close } = body ?? {}
+  if (body?.symbol !== symbol || !Array.isArray(dates) || !Array.isArray(adjClose) || !dates.length ||
+      dates.length !== adjClose.length || !dates.every(isDay) || !positive(adjClose) ||
+      dates.some((day, i) => i > 0 && day <= dates[i - 1])) return null
+  return { dates, adjClose, close: Array.isArray(close) && close.length === dates.length && positive(close) ? close : undefined }
+}
+
+/** 作者模拟持仓只看建仓日之后的收盘价（investment-plan/ownerMarks.ts），十几份多年历史合成一小份 */
+function ownerMarksSlice(allocation, read) {
+  const from = allocation.start
+  const listed = new Set(read('data/portfolio-prices/index.json').items.map(item => item.symbol))
+  const series = {}
+  for (const code of ownerCodes(allocation)) {
+    if (!listed.has(code)) return null
+    const full = priceSeries(read(`data/portfolio-prices/${code}.json`), code)
+    if (!full) return null
+    let start = full.dates.length
+    while (start > 0 && full.dates[start - 1] >= from) start -= 1
+    series[code] = { dates: full.dates.slice(start), ...(full.close && { close: full.close.slice(start) }) }
+  }
+  return { from, series }
+}
+
+/** 市场面板只用最后 540 个交易日（invest-desk/structure.ts），QQQ 回撤提醒要 250 日均线和近一年高点 */
+export const PRICE_TAIL = 600
+const priceTail = symbol => ({
+  from: `data/portfolio-prices/${symbol}.json`,
+  to: `data/portfolio-prices-recent/${symbol}.json`,
+  pick: data => {
+    // QQQ 回撤提醒会检查整段收盘价，有一行不对就不切
+    const full = priceSeries(data, symbol)
+    if (!full?.close || data.dates.length <= PRICE_TAIL) return null
+    const tail = list => list.slice(-PRICE_TAIL)
+    const { dates, close, adjClose, ...rest } = data
+    delete rest.dividends
+    return { ...rest, dates: tail(dates), close: tail(close), adjClose: tail(adjClose) }
+  },
+})
+
+/** 首页与每日决策只要最新档位、最近一次月末正式档和本月标普收盘；时间线仍读完整文件 */
+export const POSTURE_DAYS = 120
+function postureRecent(data, read, parsePosture) {
+  if (!parsePosture(data, data.end)) return null
+  const cut = new Date(Date.parse(`${data.end}T00:00:00Z`) - POSTURE_DAYS * 86400000).toISOString().slice(0, 10)
+  const official = data.rows.findLastIndex(row => row[4] === 1)
+  const recent = data.rows.findIndex(row => row[0] >= cut)
+  const rows = data.rows.slice(Math.min(recent, official < 0 ? recent : official, data.rows.length - 2))
+  return { ...data, start: rows[0][0], rows, changes: [], disclosures: [] }
+}
+
+/** 市场面板读的美股序列（invest-desk 的 us.ts / qqq.ts / sentiment.ts）；数字是只取最后几期的序列 */
+export const DESK_SERIES = Object.freeze({
+  spxPe: null, spxFactSetFpe: null, shillerCape: null, finraDebtYoy: null, cftcSpxLev: null, cftcSpxAsset: null,
+  cftcNdxLev: null, cftcNdxAsset: null, spxEarningsNow: null, spxForwardEpsChange: null, spxEarningsThisYear: null,
+  fearGreed: 400, vixDaily: 400, retailBull: 400, retailBear: 400,
+})
+function deskMarket(data) {
+  if (!data?.series) return null
+  const series = {}
+  for (const [key, keep] of Object.entries(DESK_SERIES)) {
+    const one = data.series[key]
+    if (one === undefined) continue
+    series[key] = keep && Array.isArray(one?.history) ? { ...one, history: one.history.slice(-keep) } : one
+  }
+  return { ...data, series }
+}
+
+/** 作者持仓代码（含两项基准） */
+const ownerCodes = allocation => new Set([...Object.keys(allocation.benchmarks), ...allocation.groups.flatMap(g => g.members.map(m => m.code))])
+
+/** 每日决策的「最近财报」只看作者持仓；整份记录页面解析不过时不切 */
+function ownerEarnings(data, read, mod) {
+  const payload = mod.payload(data)
+  if (!mod.parse(payload).success) return null
+  const codes = ownerCodes(read('../src/features/investment-plan/ownerAllocation.json'))
+  return { ...payload, events: payload.events.filter(event => codes.has(event.code)) }
+}
+
+/** 个股预警（macro/riskStage.ts）只看每个指标的最新读数，不用历史 */
+const latestOnly = data => data?.series && ({ ...data, series: Object.fromEntries(Object.entries(data.series).map(([key, one]) => [key, { latest: one?.latest }])) })
+
+function latestPeriods(body, read, mod) {
+  if (!body?.data) return null
+  return { ...body, data: Object.fromEntries(Object.entries(body.data).map(([code, one]) => {
+    const last = mod.latest(one)
+    return [code, { periods: last ? [last] : [] }]
+  })) }
+}
 
 export const PUBLIC_SLICES = Object.freeze([
   {
@@ -16,13 +114,29 @@ export const PUBLIC_SLICES = Object.freeze([
     to: 'data/us-market-volume.json',
     pick: data => ({ series: { volume: data?.series?.volume ?? null } }),
   },
+  { from: 'src/features/investment-plan/ownerAllocation.json', root: true, to: 'data/owner-marks-prices.json', pick: ownerMarksSlice },
+  priceTail('SPY'),
+  priceTail('QQQ'),
+  { from: 'data/macro-posture-daily.json', to: 'data/macro-posture-recent.json', modules: { parsePosture: ['src/features/invest-desk/posture.ts', 'parsePosture'] }, pick: (data, read, mod) => postureRecent(data, read, mod.parsePosture) },
+  { from: 'data/us-market-data.json', to: 'data/us-market-desk.json', pick: deskMarket },
+  { from: 'data/macro-us.json', to: 'data/macro-us-latest.json', pick: latestOnly },
+  { from: 'data/earnings-track.json', to: 'data/earnings-track-owner.json', modules: { parse: ['src/features/research-hub/earningsTrack.ts', 'parseEarningsTrack'], payload: ['src/utils/datasetEnvelope.ts', 'datasetPayload'] }, pick: ownerEarnings },
+  // 主升浪列表每只只显示、排序最近一段区间；历史区间和上涨原因展开时再读完整文件
+  { from: 'data/etf-uptrend/detail.json', to: 'data/etf-uptrend/detail-latest.json', modules: { latest: ['src/features/etf-uptrend/model.ts', 'latestPeriod'] }, pick: latestPeriods },
+  // 每日决策只列复核过便宜价（w）的公司
+  { from: 'data/company-refs.json', to: 'data/company-gates.json', pick: data => data?.items && ({ ...data, items: Object.fromEntries(Object.entries(data.items).filter(([, item]) => item?.w)) }) },
 ])
 
-/** 读源文件并切片；源文件缺失或不是 JSON 时返回 null（不生成切片，页面会回退到完整文件） */
-export function buildSlice(slice, publicDir = path.join(ROOT, 'public')) {
+/** 读源文件并切片；源文件缺失、不是 JSON 或不适合切时返回 null（不生成切片，页面会回退到完整文件） */
+export async function buildSlice(slice, publicDir = path.join(ROOT, 'public')) {
   try {
-    const data = JSON.parse(fs.readFileSync(path.join(publicDir, slice.from), 'utf8'))
-    return JSON.stringify(slice.pick(data))
+    const read = file => JSON.parse(fs.readFileSync(path.join(publicDir, file), 'utf8'))
+    const source = JSON.parse(fs.readFileSync(path.join(slice.root ? ROOT : publicDir, slice.from), 'utf8'))
+    // 页面自己的解析函数：源文件过不了它就不切
+    const mod = {}
+    for (const [name, [file, exported]] of Object.entries(slice.modules ?? {})) mod[name] = (await loadTsModule(path.join(ROOT, file), 'public-slices-'))[exported]
+    const out = slice.pick(source, read, mod)
+    return out ? JSON.stringify(out) : null
   } catch {
     return null
   }
@@ -36,18 +150,19 @@ export function publicSlicesPlugin({ slices = PUBLIC_SLICES, publicDir = path.jo
         const url = (req.url || '').split('?')[0]
         const slice = slices.find(s => url.endsWith(`/${s.to}`))
         if (!slice) return next()
-        const text = buildSlice(slice, publicDir)
-        if (text === null) return next()
-        res.setHeader('Content-Type', 'application/json; charset=utf-8')
-        res.setHeader('Cache-Control', 'no-store')
-        res.end(text)
+        buildSlice(slice, publicDir).then(text => {
+          if (text === null) return next()
+          res.setHeader('Content-Type', 'application/json; charset=utf-8')
+          res.setHeader('Cache-Control', 'no-store')
+          res.end(text)
+        }, next)
       })
     },
-    writeBundle(outputOptions) {
+    async writeBundle(outputOptions) {
       if (!outputOptions.dir) return
       for (const slice of slices) {
-        const text = buildSlice(slice, publicDir)
-        if (text === null) { this.warn(`[public-slices] 跳过 ${slice.to}：读不到 ${slice.from}`); continue }
+        const text = await buildSlice(slice, publicDir)
+        if (text === null) { this.warn(`[public-slices] 跳过 ${slice.to}：${slice.from} 读不到或不适合切`); continue }
         const dest = path.join(outputOptions.dir, slice.to)
         fs.mkdirSync(path.dirname(dest), { recursive: true })
         fs.writeFileSync(dest, text)

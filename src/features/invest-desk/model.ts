@@ -1,6 +1,7 @@
 import { buildMoneyCredit, type MoneyCredit } from './moneyCredit'
 import { readCnContext, type CnContext } from './cnContext'
 import { loadDataJson } from '../../utils/dataJson'
+import { loadDataSlice } from '../../utils/dataSlice'
 import { isCalendarDate } from '../../utils/datasetEnvelope'
 import { sentiment } from './sentiment'
 import { tape, tapeInputs, type Tape } from './tape'
@@ -21,6 +22,12 @@ export const inputs: Record<Market, string[]> = {
   qqq: ['us-market-data', 'macro-us', 'us-market-breadth', 'portfolio-prices/QQQ', 'index-history', 'tech-etf-compare', 'earnings-track'],
   cn: ['cn-market-data', 'macro-cn', 'index-history', 'market-cycle-breadth-history', 'return-benchmark-csi300'],
   hk: ['macro-hk', 'index-history', 'market-cycle-breadth-history', 'market-cycle-hk-pe-history', 'market-cycle-auto', 'cycle-hk-south', 'market-cycle'],
+}
+/** 面板只用到这几份文件的一小部分：先读构建时切出的小文件 */
+const SLICES: Record<string, [string, (body: Record<string, unknown>) => boolean]> = {
+  'us-market-data': ['us-market-desk', body => !!body.series],
+  'portfolio-prices/SPY': ['portfolio-prices-recent/SPY', body => Array.isArray(body.dates)],
+  'portfolio-prices/QQQ': ['portfolio-prices-recent/QQQ', body => Array.isArray(body.dates)],
 }
 export type Board = {
   money?: MoneyCredit
@@ -70,7 +77,8 @@ export async function loadBoards(which: Market | 'global', day: string, signal: 
   const data: Datasets = {}
   await Promise.all([...new Set([...selected.flatMap(m => [...inputs[m],...tapeInputs[m]]), 'stress-signal', ...(which === 'cn' ? ['cn-desk-context','cn-money-credit'] : [])])].map(async key => {
     try {
-      const raw = await loadDataJson(key + '.json', { signal, fresh, timeoutMs: 14000, priority: 'low' })
+      const options = { signal, fresh, timeoutMs: 14000, priority: 'low' } as const
+      const raw = SLICES[key] ? await loadDataSlice(SLICES[key][0] + '.json', key + '.json', SLICES[key][1], options) : await loadDataJson(key + '.json', options)
       const fields = object(raw)
       if (Object.keys(fields).length && !['error','unavailable','failed'].includes(String(fields.status))) data[key] = raw
     } catch { /* Keep the other data sources usable. */ }

@@ -28,6 +28,7 @@ import { computeTracking, trackInputs } from '../investment-plan/tracking'
 import { useCompositePosture } from '../macro-posture/composite/load'
 import { readEquityCap } from '../macro-posture/composite/useEquityCapInput'
 import { loadDataJson } from '../../utils/dataJson'
+import { loadDataSlice } from '../../utils/dataSlice'
 import type { OwnerSummary } from './DailyTasks'
 import type { Task } from './dailyHero'
 import { BIG_DROP_TASK, broadTasks, cbondTasks, holdOffTask, ownerBook, ownerCalendar, ownerTasks, premiumTask, recentReports, startTask, swingExitTasks, yearlyTask } from './ownerModel'
@@ -35,9 +36,9 @@ import { nextDates } from './dateList'
 
 const SHORT = { us: 'SPY ', qqq: 'QQQ ', cn: 'A 股', hk: '港股' }
 
-function useRules(day: string, attempt: number) {
+function useRules(day: string, attempt: number, recentPosture: boolean) {
   const [strategy, setStrategy] = useState<LoadedStrategy | null>()
-  const { data } = useDeskPosture(true, day, attempt)
+  const { data } = useDeskPosture(true, day, attempt, recentPosture)
   const composite = useCompositePosture(undefined, attempt)
   useEffect(() => {
     let alive = true
@@ -93,7 +94,7 @@ function useMarkets(day: string, attempt: number, enabled: boolean, near: boolea
   useEffect(() => {
     if (!enabled) return
     const c = new AbortController()
-    loadDataJson<unknown>(QQQ_PRICES_FILE, { signal: c.signal, fresh: attempt > 0, timeoutMs: 20_000 })
+    loadDataSlice<unknown>('portfolio-prices-recent/QQQ.json', QQQ_PRICES_FILE, body => Array.isArray(body.dates), { signal: c.signal, fresh: attempt > 0, timeoutMs: 20_000 })
       .then(raw => {
         if (c.signal.aborted) return
         const risk = evaluateQqqRisk(raw, new Date())
@@ -170,16 +171,30 @@ export function stockWarning(snap: MacroSnapshot | null | undefined): Task | nul
   return { title, note: `${action}只管新买个股，不改股票比例。`, to: '/watch', tone: 'info' }
 }
 
+/** 个股预警只看最新读数 */
+function useLatestMacro(enabled: boolean, attempt: number) {
+  const [snap, setSnap] = useState<MacroSnapshot | null>()
+  useEffect(() => {
+    let alive = true
+    setSnap(undefined)
+    if (!enabled) return
+    loadDataSlice<MacroSnapshot>('macro-us-latest.json', 'macro-us.json', body => !!body.series, { fresh: attempt > 0, timeoutMs: 15_000 })
+      .then(body => { if (alive) setSnap(body ?? null) }).catch(() => { if (alive) setSnap(null) })
+    return () => { alive = false }
+  }, [enabled, attempt])
+  return snap
+}
+
 /**
  * attempt 大于 0 表示用户点了刷新，绕过缓存重读。
  * lazyMarkets：首页只在没有要处理的事时才需要市场提醒，到那时再读四个市场的数据；个股预警也只在每日决策页读。
  */
-export function useDailyOwner(day: string, { attempt = 0, lazyMarkets = false, nearMarkets = true }: { attempt?: number; lazyMarkets?: boolean; nearMarkets?: boolean } = {}) {
-  const { loading, cap, plan, monthEnd, awaiting, spDrop } = useRules(day, attempt)
+export function useDailyOwner(day: string, { attempt = 0, lazyMarkets = false, nearMarkets = true, recentPosture = false }: { attempt?: number; lazyMarkets?: boolean; nearMarkets?: boolean; recentPosture?: boolean } = {}) {
+  const { loading, cap, plan, monthEnd, awaiting, spDrop } = useRules(day, attempt, recentPosture)
   const rulesReady = useIdleAfter(!loading && monthEnd !== null)
   const marks = useOwnerMarks(rulesReady)
   const valuation = useOwnerValuation(rulesReady)
-  const track = useEarningsTrack(rulesReady)
+  const track = useEarningsTrack(rulesReady, true)
   const { now, bought, held, capital, shares, premium, domestic, monthlyBought, loading: domesticLoading } = useDomesticTasks(attempt, rulesReady, monthEnd, plan)
   const book = useMemo(() => ownerBook(marks), [marks])
   const value = useMemo(() => ownerValue(marks), [marks])
@@ -192,7 +207,7 @@ export function useDailyOwner(day: string, { attempt = 0, lazyMarkets = false, n
   const markets = useMarkets(day, attempt, rulesReady && needsSignals, nearMarkets && !ownerPending)
   const checking = ownerPending || (needsSignals && markets.riskLoading && !spDrop)
   const { signals } = markets
-  const macro = useRuleFile<MacroSnapshot>(rulesReady && !lazyMarkets ? 'macro-us.json' : null, undefined, attempt)
+  const macro = useLatestMacro(rulesReady && !lazyMarkets, attempt)
   const stock = useMemo(() => stockWarning(macro), [macro])
   const { month: awaitMonth = '', ready = '' } = awaiting ?? {}
   const bigDrop = spDrop || markets.qqqDrop

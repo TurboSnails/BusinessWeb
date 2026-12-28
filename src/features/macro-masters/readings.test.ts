@@ -13,6 +13,7 @@ import {
   policyRateMoves,
   sanitizePoints,
   weeklyLastObservations,
+  isValidIsoDate,
 } from './readings'
 import { crossAssetCutoff } from './macroContext'
 import type { SeriesMap } from './readings'
@@ -1580,4 +1581,20 @@ describe('前瞻市盈率样本分位与股权风险溢价代理（2026-12-02 �
     expect(full.some(([d]) => d >= '2020-01-08' && d < '2020-07-01')).toBe(false)
     expect(full.length).toBeLessThan(pe.length)
   })
+})
+
+it('isValidIsoDate 与按 Date 往返判断一致', () => {
+  const byDate = (date: string) => {
+    const ms = Date.parse(`${date}T12:00:00Z`)
+    return Number.isFinite(ms) && new Date(ms).toISOString().slice(0, 10) === date
+  }
+  const two = (n: number) => String(n).padStart(2, '0')
+  for (const year of ['0000', '0004', '1900', '2000', '2023', '2024', '2100', '9999']) {
+    for (let month = 0; month <= 13; month += 1) {
+      for (let day = 0; day <= 32; day += 1) {
+        const date = `${year}-${two(month)}-${two(day)}`
+        expect(isValidIsoDate(date), date).toBe(byDate(date))
+      }
+    }
+  }
 })

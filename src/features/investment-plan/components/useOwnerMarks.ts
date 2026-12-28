@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
 import { OWNER_ENTRY } from '../ownerPortfolio'
 import { isCompleteQuote, ownerMarks, type Quotes } from '../ownerMarks'
-import { usePriceData } from './usePriceData'
+import { useOwnerHistory } from './useOwnerHistory'
 
 const codes = OWNER_ENTRY ? Object.keys(OWNER_ENTRY.prices) : []
 const endpoint = (import.meta.env.VITE_API_BASE || '').replace(/\/$/, '') + '/api/market-data/owner-quotes'
 
 export function useOwnerMarks(enabled = true) {
-  const { book, status } = usePriceData(codes, enabled && !!OWNER_ENTRY)
+  const { book, status } = useOwnerHistory(codes, enabled && !!OWNER_ENTRY)
   const [latest, setLatest] = useState<Quotes | null>(null)
   // 第一次实时行情请求结束前（成功或失败），以及日线未读完时，数字只是建仓价，标签要说清楚
   const [quoteSettled, setQuoteSettled] = useState(false)
