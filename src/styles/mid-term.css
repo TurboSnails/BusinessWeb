@@ -165,16 +165,23 @@
 
 /* ---------- 相关公司：按评级分组的彩色卡片 ----------
    色板经 dataviz 校验（正常视力两两 ΔE ≥ 15）；蓝紫两色对红色弱接近，所以每组另有记号和文字，颜色只作辅助。
-   琥珀对底色对比只有 3:1：颜色只用在边框、圆点和浅底，文字一律用正文色。 */
+   夜里另给一套亮的，记号在两种底色上都看得清；文字一律用正文色。 */
 .mt-page {
   --mt-g-priority: var(--down-ink);
   --mt-g-hold: #2F7A4D;
   --mt-g-conditional: #2563B0;
-  --mt-g-pricey: #C9952A;
+  --mt-g-pricey: #94650A;
   --mt-g-watch: var(--text-secondary);
-  --mt-g-risky: #A04BC0;
+  --mt-g-risky: #8B3BAB;
   --mt-g-avoid: #B5352B;
   --mt-g-unrated: var(--text-secondary);
+}
+[data-theme='dark'] .mt-page {
+  --mt-g-hold: #7CCB9B;
+  --mt-g-conditional: #86AEFF;
+  --mt-g-pricey: #F0BE5E;
+  --mt-g-risky: #D79BF0;
+  --mt-g-avoid: #FF9C92;
 }
 .mt-board [data-group='priority'] { --mt-g: var(--mt-g-priority); }
 .mt-board [data-group='hold'] { --mt-g: var(--mt-g-hold); }
@@ -244,7 +251,6 @@
   min-width: 0;
   padding: 12px 14px;
   border: 1px solid var(--border-subtle);
-  border-left: 4px solid var(--mt-g);
   border-radius: 8px;
   background: linear-gradient(90deg, color-mix(in srgb, var(--mt-g) 7%, var(--bg-card)), var(--bg-card) 55%);
 }

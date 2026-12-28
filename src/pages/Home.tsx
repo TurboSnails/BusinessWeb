@@ -109,7 +109,7 @@ function HomeTools(): JSX.Element {
       <SectionHead
         title={<><LayoutGrid aria-hidden="true" />常用工具</>}
         titleId="home-tools-title"
-        aside="常看的页面，点页面右上角的星标就能放到首页。"
+        aside="点页面右上角的星标，也能放到首页"
         more={<Link to="/directory">全站目录 <ArrowRight size={16} aria-hidden="true" /></Link>}
       />
       <ul className="home-tools__list ui-tones">

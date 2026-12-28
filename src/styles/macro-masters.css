@@ -1061,11 +1061,11 @@
 .mm-detail__error {
   margin: 0 0 14px;
   padding: 12px 14px;
-  border-left: 3px solid var(--accent-warm, var(--accent));
-  background: var(--accent-warm-soft, var(--bg-secondary));
+  background: var(--tone-warn-soft);
   color: var(--warm-ink, var(--text-primary));
   font-size: 0.875rem;
   line-height: 1.75;
+  border-radius: 12px;
 }
 
 .mm-detail__reading-tools {
@@ -1288,8 +1288,8 @@
 
 .mm-detail__limits {
   padding: 20px 22px;
-  border-left: 3px solid var(--accent-warm, var(--accent));
-  background: var(--bg-secondary, var(--bg-card));
+  background: var(--tone-warn-soft);
+  border-radius: 12px;
 }
 
 .mm-detail__limits h2 {
@@ -1765,11 +1765,11 @@
   display: grid;
   gap: 16px 24px;
   padding: 16px 18px;
-  background: var(--bg-secondary, var(--bg-card));
-  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
   font-size: 0.9rem;
   line-height: 1.65;
   color: var(--text-secondary);
+  border-radius: 12px;
 }
 .mm-panel--cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .mm-panel--cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -2108,11 +2108,11 @@
   min-width: 0;
   margin: 0 0 14px;
   padding: 10px 12px;
-  border-left: 2px solid var(--accent);
-  background: var(--bg-secondary, var(--bg-card));
+  background: var(--accent-soft);
   color: var(--text-secondary);
   font-size: 12px;
   line-height: 1.6;
+  border-radius: 12px;
 }
 .mm-compare__coverage p {
   min-width: 0;

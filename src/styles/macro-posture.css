@@ -246,10 +246,10 @@
 .mp-conclusion__missing {
   margin: 0 0 12px;
   padding: 10px 12px;
-  border-left: 3px solid var(--warm-ink, var(--tone-warn));
-  background: color-mix(in srgb, var(--warm-ink, var(--tone-warn)) 8%, transparent);
+  background: var(--tone-warn-soft);
   color: var(--text-primary);
   font-size: 0.92rem;
+  border-radius: 12px;
 }
 
 .mp-conclusion__missing ul {
@@ -733,11 +733,11 @@
 .mp-masters__summary {
   margin: 0 0 12px;
   padding: 10px 12px;
-  border-left: 3px solid var(--accent, var(--text-primary));
-  background: color-mix(in srgb, var(--accent, var(--text-primary)) 6%, transparent);
+  background: var(--accent-soft);
   font-size: 0.92rem;
   line-height: 1.6;
   color: var(--text-primary);
+  border-radius: 12px;
 }
 
 .mp-masters__list {
@@ -1297,11 +1297,11 @@
 .mp-candidate-research__prereg {
   margin: 0 0 16px;
   padding: 12px 14px;
-  border-left: 3px solid var(--accent, var(--text-primary));
-  background: color-mix(in srgb, var(--accent, var(--text-primary)) 6%, transparent);
+  background: var(--accent-soft);
   color: var(--text-secondary);
   font-size: 0.9rem;
   line-height: 1.65;
+  border-radius: 12px;
 }
 
 .mp-candidate-research__prereg p {
@@ -1593,11 +1593,11 @@
 .mp-market__prereg {
   margin: 0 0 14px;
   padding: 10px 14px;
-  border-left: 3px solid var(--accent, var(--text-primary));
-  background: color-mix(in srgb, var(--accent, var(--text-primary)) 6%, transparent);
+  background: var(--accent-soft);
   color: var(--text-secondary);
   font-size: 0.9rem;
   line-height: 1.65;
+  border-radius: 12px;
 }
 
 .mp-market__verdict {

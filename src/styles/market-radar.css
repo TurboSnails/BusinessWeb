@@ -578,11 +578,11 @@
 .mp-market__prereg {
   margin: 0 0 14px;
   padding: 10px 14px;
-  border-left: 3px solid var(--accent, var(--text-primary));
-  background: color-mix(in srgb, var(--accent, var(--text-primary)) 6%, transparent);
+  background: var(--accent-soft);
   color: var(--text-secondary);
   font-size: 0.9rem;
   line-height: 1.65;
+  border-radius: 12px;
 }
 .mp-market__verdict {
   margin: 0 0 18px;
@@ -1016,9 +1016,8 @@ button.mr-zoom__key[aria-pressed="false"] i { opacity: 0.35; }
   margin: 0 0 18px;
   max-width: 48rem;
   padding: 12px 14px;
-  border-left: 3px solid var(--warm-ink, var(--tone-warn));
   border-radius: var(--radius-sm, 6px);
-  background: var(--bg-secondary);
+  background: var(--tone-warn-soft);
   font-size: 0.92rem;
   line-height: 1.7;
   color: var(--text-secondary);

@@ -43,10 +43,10 @@
 .weekly-review__remind {
   margin: 0;
   padding: 10px 12px;
-  border-left: 3px solid var(--hub-link, var(--accent-ink));
   background: var(--accent-soft);
   font-size: 0.9rem;
   line-height: 1.5;
+  border-radius: 12px;
 }
 
 .weekly-review form {

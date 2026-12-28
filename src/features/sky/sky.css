@@ -13,8 +13,40 @@
 @keyframes sky-blink { 40%, 60% { transform: scaleY(.1); } }
 @keyframes sky-twinkle { 50% { transform: scale(1.5) rotate(40deg); } }
 
-/* 一块天：标题、日轨放在上面 */
-.sky-block { background: radial-gradient(120% 90% at 82% 0, var(--sky-glow), transparent 45%), linear-gradient(160deg, var(--sky-1), var(--sky-2) 62%, var(--sky-3) 118%); color: var(--sky-ink); }
+/* 一块天：首页卷首、投资页重点块、每页最上面的结论卡都用它。一页只有一块，写的是这一页最要紧的那句话。
+   把常用变量换成适合天色的值，里面的按钮、链接、小格子不用另写样式 */
+.sky-block, .rf-hero, .plain-card:not(.plain-card ~ .plain-card, .hf *) {
+  --text-primary: var(--sky-ink);
+  --text-secondary: var(--sky-sub);
+  --text-note: var(--sky-sub);
+  --text-tertiary: var(--sky-sub);
+  --accent: #CDE0FF;
+  --accent-ink: #E3EDFF;
+  --accent-text: #E3EDFF;
+  --accent-soft: rgb(255 255 255 / 14%);
+  --on-accent: #1B3F7D;
+  --warm-ink: var(--sky-now);
+  --accent-warm: var(--sky-now);
+  /* 天色里的小格子比天深一点，字才清楚 */
+  --bg-card: rgb(8 18 56 / 24%);
+  --bg-secondary: rgb(8 18 56 / 22%);
+  --bg-primary: rgb(8 18 56 / 22%);
+  --system-gray6: rgb(8 18 56 / 22%);
+  --border-subtle: var(--sky-line);
+  --border-soft: var(--sky-line);
+  --up: #FFC4BC; --up-ink: #FFCFC9;
+  --down: #8FE5BB; --down-ink: #A9EFCB;
+  --tone-good: #A9EFCB; --tone-good-ink: #A9EFCB; --tone-good-mark: #8FE5BB; --tone-good-soft: rgb(143 229 187 / 18%);
+  --tone-warn: var(--sky-now); --tone-warn-ink: var(--sky-now); --tone-warn-mark: var(--sun); --tone-warn-soft: rgb(255 216 143 / 18%);
+  --tone-bad: #FFCFC0; --tone-bad-ink: #FFCFC0; --tone-bad-mark: #FF9F85; --tone-bad-soft: rgb(255 159 133 / 20%);
+  --tone-info: #E3EDFF; --tone-info-soft: rgb(255 255 255 / 14%);
+  background:
+    radial-gradient(46% 90% at 100% 0, var(--sky-glow), transparent 66%),
+    linear-gradient(118deg, var(--sky-1), var(--sky-2) 78%, color-mix(in srgb, var(--sky-2) 84%, var(--sky-3)));
+  color: var(--sky-ink);
+}
+.sky-block :is(h1, h2, h3), .plain-card:not(.plain-card ~ .plain-card, .hf *) > h3 { color: inherit; }
+:is(.sky-block, .rf-hero, .plain-card:not(.plain-card ~ .plain-card, .hf *)) :focus-visible { outline-color: var(--sky-ink) !important; }
 
 /* 换天色：新的一套从点击处铺开，不要浏览器默认的淡入淡出 */
 .sky-turning::view-transition-old(root), .sky-turning::view-transition-new(root) { animation: none; mix-blend-mode: normal; }

@@ -53,10 +53,9 @@
 .cg-alerts > h2 { margin-bottom: 8px; }
 .cg-danger, .cg-warning {
   padding: 10px 14px;
-  border-left: 4px solid var(--up);
   color: var(--up-ink);
-  background: var(--system-red-light);
-  border-radius: 0 6px 6px 0;
+  background: var(--tone-bad-soft);
+  border-radius: 12px;
 }
 .cg-danger + .cg-danger { margin-top: 8px; }
 .cg-danger[data-kind='maturity'] {
@@ -196,7 +195,6 @@
 .cg-formula {
   padding: 12px 14px;
   border-radius: 10px;
-  border-left: 4px solid var(--accent);
   background: var(--accent-soft);
 }
 .cg-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 10px; }

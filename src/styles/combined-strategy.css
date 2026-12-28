@@ -164,9 +164,9 @@
 .cs-diag__primary {
   margin: 0 0 12px;
   padding: 12px 16px;
-  border-left: 3px solid var(--accent, var(--tone-good));
-  background: var(--bg-secondary);
+  background: var(--accent-soft);
   line-height: 1.7;
+  border-radius: 12px;
 }
 .cs-diag__primary strong { margin-right: 0.6em; }
 .cs-diag__pending {
@@ -541,9 +541,8 @@
   padding: 14px 16px;
   max-width: 48rem;
   border: 1px solid color-mix(in srgb, var(--accent, var(--tone-good)) 35%, var(--border-subtle));
-  border-left: 4px solid var(--accent, var(--tone-good));
   border-radius: var(--radius-md, 10px);
-  background: color-mix(in srgb, var(--accent, var(--tone-good)) 6%, var(--bg-card));
+  background: var(--accent-soft);
   color: var(--text-primary);
   text-decoration: none;
   transition: border-color 0.15s ease, background 0.15s ease;
@@ -647,7 +646,7 @@
 
 .cs-watch {
   margin:0; padding:10px 14px; border-radius:9px; font-size:.9rem; line-height:1.6;
-  background:var(--cs-info-bg); border-left:4px solid var(--cs-info);
+  background: var(--accent-soft);
 }
 .cs-watch.is-close { background:var(--cs-watch-bg); border-color:var(--cs-watch); }
 .cs-watch__label { color:var(--cs-info); margin-bottom:3px; }
@@ -800,9 +799,8 @@
 .cs-position__cell {
   margin: 0 0 14px;
   padding: 12px 16px;
-  border-left: 3px solid var(--accent, var(--tone-good));
-  background: color-mix(in srgb, var(--accent, var(--tone-good)) 5%, transparent);
-  border-radius: 0 8px 8px 0;
+  background: var(--accent-soft);
+  border-radius: 12px;
 }
 .cs-position__name { font-size: 1.25rem; }
 .cs-position__aside { margin: 0; }
@@ -985,9 +983,8 @@
 .cs-objective__rule { margin: 0 0 12px; padding-left: 1.3em; max-width: 48rem; line-height: 1.75; }
 .cs-objective__guard {
   margin: 0 0 10px;
-  background:var(--cs-watch-bg); border-radius:8px;
+  background: var(--tone-warn-soft); border-radius:8px;
   padding:12px 15px;
-  border-left: 3px solid var(--cs-watch);
   line-height: 1.7;
   font-size: 0.95rem;
 }
@@ -1108,8 +1105,8 @@
 }
 .cs-qqq {
   min-width:0; margin:0 0 24px; padding:16px 20px;
-  border:1px solid var(--cs-line); border-left:4px solid var(--cs-flag);
-  border-radius:12px; background:var(--cs-card-bg);
+  border:1px solid var(--cs-line);
+  border-radius:12px; background: var(--tone-warn-soft);
 }
 :is(.cs-risk-link,.cs-qqq)[data-signal="risk"] { --cs-flag:var(--cs-risk); --cs-wash:var(--cs-risk-bg); }
 :is(.cs-risk-link,.cs-qqq)[data-signal="neutral"] { --cs-flag:var(--cs-info); --cs-wash:var(--cs-info-bg); }

@@ -33,7 +33,7 @@
 .bv-items ol { margin: 0 0 8px; padding: 0; list-style: none; max-height: 50vh; overflow-y: auto; }
 .bv-items a { display: block; padding: 8px 4px; color: var(--text-primary); font-size: .88rem; line-height: 1.5; text-decoration: none; overflow-wrap: anywhere; }
 .bv-items a:hover { color: var(--accent-ink); }
-.bv-preamble { margin: 16px 0; padding: 0 16px; border: 1px solid var(--border-subtle); border-left: 3px solid var(--accent-warm, var(--accent)); border-radius: var(--radius-md); background: var(--bg-card); }
+.bv-preamble { margin: 16px 0; padding: 0 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--tone-warn-soft); }
 .bv-preamble[open] > summary { border-bottom: 1px solid var(--border-subtle); }
 
 .bv-pager { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; margin: 14px 0; }

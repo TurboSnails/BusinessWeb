@@ -201,11 +201,11 @@
 .lab-dir__cautions li {
   margin: 0 0 var(--space-2);
   padding: var(--space-3) var(--space-4);
-  border-left: 3px solid var(--accent-warm);
-  background: var(--accent-warm-soft);
+  background: var(--tone-warn-soft);
   color: var(--warm-ink);
   line-height: 1.7;
   overflow-wrap: anywhere;
+  border-radius: 12px;
 }
 
 .lab-dir__cautions li:last-child {

@@ -184,7 +184,7 @@
 }
 
 /* 检查日动线（2026-12-21）：只在检查日窗口出现 */
-.lp-guide { margin-bottom: 16px; padding: 14px 16px; border: 1px solid var(--border-subtle); border-left: 4px solid var(--tone-warn-mark); border-radius: 12px; background: var(--bg-card); }
+.lp-guide { margin-bottom: 16px; padding: 14px 16px; border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--tone-warn-soft); }
 .lp-guide .ip-h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; }
 .lp-guide__steps { display: grid; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; counter-reset: guide; }
 .lp-guide__steps li { counter-increment: guide; }

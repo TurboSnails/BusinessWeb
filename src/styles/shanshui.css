@@ -119,7 +119,8 @@ a.ss-btn--primary{color:var(--pine-ink)}
   gap: 30px;
   align-items: center;
   padding: 32px 4%;
-  background: var(--tone-warn-soft);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
   border-radius: 22px;
 }
 .ss-book__cover, .book-card__art, .ss-unlock__scene {
@@ -129,6 +130,8 @@ a.ss-btn--primary{color:var(--pine-ink)}
   background: url('../assets/library.webp') 0 100% / 200% 200% no-repeat;
   mix-blend-mode: multiply;
 }
+/* 夜里没法把白底叠掉，改成一张圆角的浅色画片 */
+[data-theme='dark'] :is(.ss-book__cover, .book-card__art, .ss-unlock__scene) { mix-blend-mode: normal; border-radius: 16px; overflow: hidden; }
 .ss-book small { color: var(--warm-ink); font-size: .91rem; }
 .ss-book h2 { font-size: 1.8rem; margin: 4px 0 8px -.45em; }
 .ss-book p { margin: 0 0 20px; color: var(--text-secondary); max-width: 36em; }

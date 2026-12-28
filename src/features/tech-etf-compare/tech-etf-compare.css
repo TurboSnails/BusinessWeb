@@ -21,7 +21,7 @@
 .tec-note { margin: 6px 0; color: var(--text-secondary); font-size: .8rem; line-height: 1.6; }
 .tec-lead { margin: 0 0 12px; color: var(--text-secondary); font-size: .9rem; line-height: 1.7; }
 .tec-disclaimer { margin: 10px 0 0; color: var(--text-secondary); font-size: .8rem; }
-.tec-na { color: var(--text-secondary); opacity: .7; font-size: .75rem; }
+.tec-na { color: var(--text-tertiary); font-size: .75rem; }
 
 .tec-glance__list { display: grid; gap: 10px; margin: 0; padding-left: 1.2em; line-height: 1.75; }
 .tec-glance__list strong { color: var(--text-primary); }

@@ -87,6 +87,8 @@
 }
 
 .home-rule h3 a svg { flex: none; color: var(--panel-ink); }
+/* 标着「验证中」的卡片右边已经有标签，箭头让位，标题才放得下 */
+.home-rule h3:has(.home-rule__stage) a svg { display: none; }
 .home-rule__stage { flex: none; margin-left: auto; padding: 1px 7px; border-radius: 6px; font-size: 12px; font-weight: 600; color: var(--warm-ink); background: var(--tone-warn-soft); }
 
 .home-rule__icon, .home-tool > svg {
@@ -355,6 +357,7 @@
   flex: none;
   aspect-ratio: 3 / 2;
   height: auto;
+  border-radius: 10px;
 }
 .home .ss-book__cover { background: none; }
 .home .ss-book__cover img { display: block; width: 100%; height: auto; }

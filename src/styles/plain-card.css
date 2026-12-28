@@ -1,9 +1,6 @@
-/* 页面最上面的大白话卡片：一句结论、要不要动、几行现状（市场雷达、宏观攻守共用） */
-.plain-card { margin-bottom: 16px; padding: 24px; border: 1px solid var(--border-subtle); border-radius: 16px; background: var(--bg-secondary); box-shadow: var(--shadow-sm); line-height: 1.7; }
-/* 四边同样的细边；好、坏两种状态只把细边染上浅浅的状态色 */
-.plain-card[data-tone='bad'] { border-color: color-mix(in srgb, var(--tone-bad) 26%, var(--bg-card)); }
-.plain-card[data-tone='good'] { border-color: color-mix(in srgb, var(--tone-good) 26%, var(--bg-card)); }
-.plain-card[data-tone] > h3 { margin: 0; font-size: 1.375rem; font-weight: 700; line-height: 30px; }
+/* 页面最上面的大白话卡片：一句结论、要不要动、几行现状。第一张是一块天色（底色和里面的变量在 features/sky/sky.css），同级后面的几张是白卡 */
+.plain-card { margin-bottom: 20px; padding: 24px 28px; border-radius: 22px; background: var(--bg-card); line-height: 1.7; }
+.plain-card[data-tone] > h3 { margin: 0; font: 700 clamp(1.4rem, 2.1vw, 1.7rem)/1.4 var(--font-num); }
 /* 换行只在标点和空格处，不把一个词拆到两行；一段太长放不下时改回普通换行（data-long） */
 .plain-card > h3, .plain-card dd { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
 .plain-card > h3[data-long], .plain-card dd[data-long] { word-break: normal; overflow-wrap: break-word; }
@@ -14,7 +11,7 @@
 .plain-card dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
 /* 六行时排成三列两行，免得最后一个单独掉下来 */
 .plain-card dl:has(> :nth-child(6)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.plain-card dl > div { padding: 12px 16px; border-radius: 10px; background: var(--bg-card); }
+.plain-card dl > div { padding: 11px 16px; border-radius: 12px; background: var(--bg-secondary); }
 .plain-card dt { color: var(--text-note); font-size: .875rem; line-height: 22px; }
 .iv-plain dd { white-space: pre-line; }
 .plain-card dd { margin: 0; color: var(--text-primary); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 26px; }
@@ -22,7 +19,7 @@
 .plain-card [data-tone='good'] dd { color: var(--tone-good); }
 .plain-card__history { margin: 16px 0 0; color: var(--text-note); font-size: .875rem; line-height: 24px; }
 @media (max-width: 640px) {
-  .plain-card { padding: 16px; }
+  .plain-card { padding: 18px; border-radius: 20px; }
   .plain-card dl, .plain-card dl:has(> :nth-child(6)) { grid-template-columns: 1fr; gap: 0; }
   .plain-card dl > div { display: flex; gap: 12px; justify-content: space-between; padding: 7px 0; border-radius: 0; background: none; }
   .plain-card dl > div + div { border-top: 1px solid var(--border-subtle); }

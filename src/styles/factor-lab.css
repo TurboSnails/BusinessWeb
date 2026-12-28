@@ -3,14 +3,11 @@
 /* 一句话结论 */
 .fl-bottom {
   margin: 0 0 32px;
-  padding: 16px 18px;
-  border: 1px solid var(--cs-line);
-  border-left: 4px solid var(--accent-ink, var(--text-primary));
-  border-radius: 10px;
-  background: var(--cs-card-bg);
+  padding: 24px 28px;
+  border-radius: 22px;
 }
 .fl-bottom__title { margin: 0 0 6px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; color: var(--text-secondary); }
-.fl-bottom__lead { margin: 0 0 14px; font-size: 1.05rem; line-height: 1.6; }
+.fl-bottom__lead { margin: 0 0 14px; font: 700 clamp(1.4rem, 2.1vw, 1.7rem)/1.4 var(--font-num); }
 .fl-bottom__note { margin: 14px 0 0; font-size: 0.88rem; line-height: 1.7; color: var(--text-secondary); }
 .fl-stats {
   list-style: none;

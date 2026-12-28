@@ -306,7 +306,7 @@
 }
 
 /* ---------- 投资建议页签（2026-12-26 重写） ---------- */
-.ate-inv__stale { padding: var(--space-3) var(--space-4); border-left: 3px solid var(--system-orange); background: color-mix(in srgb, var(--system-orange) 8%, transparent); border-radius: var(--radius-sm); font-size: .9rem; }
+.ate-inv__stale { padding: var(--space-3) var(--space-4); background: var(--tone-warn-soft); border-radius: var(--radius-sm); font-size: .9rem; }
 
 /* 九个环节：一行一个，点开看理由 */
 .ate-lays { display: grid; }

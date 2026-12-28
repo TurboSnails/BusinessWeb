@@ -74,7 +74,7 @@ a.book-row:hover {
 .book-status-icon.is-draft,
 .book-row__status.is-draft { color: var(--warm-ink); }
 .book-status-icon.is-pending,
-.book-row__status.is-pending { color: var(--system-gray); }
+.book-row__status.is-pending { color: var(--text-tertiary); }
 
 .book-disclaimer {
   margin: var(--space-2) 0 var(--space-6);

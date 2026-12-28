@@ -59,8 +59,7 @@
 
 .vf-advice {
   padding: 14px 16px 6px; border-radius: 8px;
-  background: color-mix(in srgb, var(--accent) 6%, var(--bg-card));
-  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
 }
 .vf-advice__head { margin: 0 0 8px; }
 .vf-tag {
@@ -90,8 +89,7 @@
 /* 按新目标（2026-12-06）：页首说明、一览表读数、每个页签开头的读数卡 */
 .vf-objective {
   margin: 0 0 20px; padding: 14px 16px 6px; border-radius: 8px;
-  background: var(--bg-card); border: 1px solid var(--border-subtle);
-  border-left: 3px solid var(--accent);
+  background: var(--accent-soft); border: 1px solid var(--border-subtle);
 }
 .vf-objective__title { margin: 0 0 8px; font-size: 1rem; }
 .vf-objective__groups { margin: 0 0 10px; padding-left: 1.2em; font-size: 0.9rem; line-height: 1.8; }
