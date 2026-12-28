@@ -3,6 +3,7 @@
 import gzip
 import json
 import math
+from functools import partial
 
 import numpy as np
 import pandas as pd
@@ -21,19 +22,19 @@ def money(close, op, shares, ratio, cash, k, entry, exit_):
     net = raw + future - delta - friction
     bp = 1e4 / base
     assert max(base * 1.001, op * bought * 1.002, entry * k + friction) < 3e6
-    return dict(
-        shares=shares,
-        bought=bought,
-        value=base,
-        raw=raw * bp,
-        wait=(raw - delta) * bp,
-        future=future * bp,
-        cost=friction * bp,
-        net=net * bp,
-        yuan=net,
-        double=(net - delta - friction) * bp,
-        tick=(net - bought * 0.001 * 1.0008) * bp,
-    )
+    return {
+        "shares": shares,
+        "bought": bought,
+        "value": base,
+        "raw": raw * bp,
+        "wait": (raw - delta) * bp,
+        "future": future * bp,
+        "cost": friction * bp,
+        "net": net * bp,
+        "yuan": net,
+        "double": (net - delta - friction) * bp,
+        "tick": (net - bought * 0.001 * 1.0008) * bp,
+    }
 
 
 def check_bar(b, day, k):
@@ -81,8 +82,7 @@ def panel():
         if b["open"] <= a["settle"] * 0.905:
             blocked.append("exit")
 
-        def out(start, end):
-            return money(close, op, shares, ratio, dividend, k, start, end)
+        out = partial(money, close, op, shares, ratio, dividend, k)
 
         regular = out(last[0], b["open"])
         scale = k * 10000 / regular["value"]
@@ -122,11 +122,11 @@ def inference(x, start):
     acc = np.r_[0, np.cumsum(np.r_[z, z[:21]])]
     length = np.minimum(21, n - np.arange(start.shape[1]) * 21)
     sim = (acc[start + length] - acc[start]).sum(1) / n
-    return dict(
-        mean=mean,
-        t=mean * n / math.sqrt(max(s, 1e-20)),
-        p=float((1 + np.sum(sim >= mean)) / (1 + len(sim))),
-    )
+    return {
+        "mean": mean,
+        "t": mean * n / math.sqrt(max(s, 1e-20)),
+        "p": float((1 + np.sum(sim >= mean)) / (1 + len(sim))),
+    }
 
 
 def tail(x):
@@ -140,47 +140,47 @@ def analyze(g, start):
     stats = {col: inference(g[col], start) for col in ["net", "reduction"]}
     a = g.nsmallest(math.ceil(0.05 * len(g)), "wait")
     summaries = {
-        col: dict(
-            mean=g[col].mean(),
-            abs=g[col].abs().mean(),
-            loss=tail(g[col]),
-            worst=g[col].min(),
-            same=g.loc[a.index, col].mean(),
-            positive=int((g[col] > 0).sum()),
-        )
+        col: {
+            "mean": g[col].mean(),
+            "abs": g[col].abs().mean(),
+            "loss": tail(g[col]),
+            "worst": g[col].min(),
+            "same": g.loc[a.index, col].mean(),
+            "positive": int((g[col] > 0).sum()),
+        }
         for col in ["wait", "net", "late", "double", "tick", "bad"]
     }
-    return dict(
-        n=len(g),
-        start=g.day.iloc[0],
-        end=g.next.iloc[-1],
-        match=int(g.match.sum()),
-        missing=0,
-        blocks=int(g.flag.ne("").sum()),
-        test=stats,
-        p=max(y["p"] for y in stats.values()),
-        scenarios=summaries,
-        early=int(pre.sum()),
-        before=g[pre].net.mean(),
-        after=g[~pre].net.mean(),
-        trim=np.sort(g.net)[:-10].mean(),
-        noSplit=g[~g.adjusted].net.mean(),
-        avg=g[["raw", "future", "cost", "tail", "night", "spot", "yuan"]]
+    return {
+        "n": len(g),
+        "start": g.day.iloc[0],
+        "end": g.next.iloc[-1],
+        "match": int(g.match.sum()),
+        "missing": 0,
+        "blocks": int(g.flag.ne("").sum()),
+        "test": stats,
+        "p": max(y["p"] for y in stats.values()),
+        "scenarios": summaries,
+        "early": int(pre.sum()),
+        "before": g[pre].net.mean(),
+        "after": g[~pre].net.mean(),
+        "trim": np.sort(g.net)[:-10].mean(),
+        "noSplit": g[~g.adjusted].net.mean(),
+        "avg": g[["raw", "future", "cost", "tail", "night", "spot", "yuan"]]
         .mean()
         .to_dict(),
-        worst=worst.to_dict(),
-        byYear={
-            y: dict(
-                n=len(z),
-                wait=z.wait.mean(),
-                net=z.net.mean(),
-                absDiff=z.reduction.mean(),
-                double=z.double.mean(),
-                late=z.late.mean(),
-            )
+        "worst": worst.to_dict(),
+        "byYear": {
+            y: {
+                "n": len(z),
+                "wait": z.wait.mean(),
+                "net": z.net.mean(),
+                "absDiff": z.reduction.mean(),
+                "double": z.double.mean(),
+                "late": z.late.mean(),
+            }
             for y, z in g.groupby(g.day.str[:4])
         },
-    )
+    }
 
 
 def holm(results):
