@@ -28,6 +28,15 @@ describe('BlogArticle', () => {
     expect(screen.getByRole('link', { name: /标题after/ }).getAttribute('href')).toBe('/blog/after')
     expect(screen.getByRole('link', { name: /正念投资/ }).getAttribute('href')).toBe('/first-book')
   })
+  it('splits a weekly title into a date kicker and the theme inside one heading', async () => {
+    const weekly = { ...entry('weekly'), title: '周报｜2026 年 12 月 21 日—25 日：美股上涨' }
+    render(<MemoryRouter initialEntries={['/blog/weekly']}><Routes><Route path="/blog/:slug" element={<BlogArticle entries={[weekly]} markdownLoader={markdown} cloudApi={emptyCloud} />} /></Routes></MemoryRouter>)
+    const h1 = screen.getByRole('heading', { level: 1 })
+    expect(h1.textContent).toBe(weekly.title)
+    expect(h1.querySelector('.blog-article-head__kicker')?.textContent).toBe('周报｜2026 年 12 月 21 日—25 日：')
+    expect(screen.queryByText(/^更新/)).toBeTruthy()
+    await waitFor(() => expect(screen.getByText('正文')).toBeTruthy())
+  })
   it('copies the current link and reports success without Web Share', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined)
     vi.stubGlobal('navigator', { clipboard: { writeText } })

@@ -30,7 +30,7 @@ export const publishedManifest: BlogEntry[] = [
     "publishedAt": "2026-12-26",
     "file": "src/content/blog/posts/weekly-market-review-2026-12-25.md",
     "status": "published",
-    "updatedAt": "2026-12-26"
+    "updatedAt": "2026-12-28"
   },
   {
     "slug": "weekly-market-review-2026-12-18",

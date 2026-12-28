@@ -1,4 +1,4 @@
-import { Marked } from 'marked'
+import { Marked, type Token } from 'marked'
 
 export interface BlogHeading {
   id: string
@@ -20,7 +20,16 @@ function safeUrl(value: string, baseUrl: string): string | null {
   return `${baseUrl.replace(/\/$/, '')}/${trimmed.replace(/^\.\//, '')}`
 }
 
-export function renderBlogMarkdown(markdown: string, baseUrl: string): { html: string; toc: BlogHeading[] } {
+const LEAD_HEADING = /^(先说结论|一句话结论)$/
+
+/** 博客正文的阅读排版：结论段成卡片、表格可横向滚动、「来源：」行弱化。原始 HTML 已被转义，这里只会匹配到渲染器自己的标签。 */
+function articleLayout(html: string): string {
+  return html
+    .replace(/<table>/g, '<div class="blog-table"><table>').replace(/<\/table>/g, '</table></div>')
+    .replace(/<p>来源：/g, '<p class="blog-source">来源：')
+}
+
+export function renderBlogMarkdown(markdown: string, baseUrl: string, { layout = false }: { layout?: boolean } = {}): { html: string; toc: BlogHeading[] } {
   const toc: BlogHeading[] = []
   const seen = new Map<string, number>()
   const parser = new Marked({ gfm: true, renderer: {
@@ -49,5 +58,16 @@ export function renderBlogMarkdown(markdown: string, baseUrl: string): { html: s
       return `<img src="${escapeHtml(safe)}" alt="${escapeHtml(alt)}"${title ? ` title="${escapeHtml(title)}"` : ''} loading="lazy">`
     },
   } })
-  return { html: parser.parse(markdown) as string, toc }
+  if (!layout) return { html: parser.parse(markdown) as string, toc }
+  const groups: Token[][] = [[]]
+  for (const token of parser.lexer(markdown)) {
+    if (token.type === 'heading' && token.depth === 2) groups.push([])
+    groups[groups.length - 1].push(token)
+  }
+  const html = groups.map(tokens => {
+    const part = parser.parser(tokens)
+    const first = tokens[0]
+    return first?.type === 'heading' && LEAD_HEADING.test(first.text.trim()) ? `<section class="blog-lead">${part}</section>\n` : part
+  }).join('')
+  return { html: articleLayout(html), toc }
 }

@@ -168,7 +168,7 @@ export default function BlogEditor({ cloudApi = blogCloudApi, staticEntries = pu
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
-  const preview = useMemo(() => mode === 'preview' ? renderBlogMarkdown(form.content, import.meta.env.BASE_URL || '/').html : '', [mode, form.content])
+  const preview = useMemo(() => mode === 'preview' ? renderBlogMarkdown(form.content, import.meta.env.BASE_URL || '/', { layout: true }).html : '', [mode, form.content])
   const update = (patch: Partial<Form>) => setForm(previous => ({ ...previous, ...patch }))
 
   /** 上传一张图片并返回公开地址；口令失效时清掉口令 */

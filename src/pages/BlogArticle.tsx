@@ -16,6 +16,12 @@ function dateLabel(date: string): string {
   return new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`))
 }
 
+/** 「周报｜日期区间：主题」这类标题拆成小字的栏目日期和大字的主题，读起来先看到主题。 */
+function splitTitle(title: string): { kicker: string; clauses: string[] } {
+  const match = title.match(/^(周报|财报)｜([^：]+)：(.+)$/)
+  return match ? { kicker: `${match[1]}｜${match[2]}`, clauses: match[3].split(/(?<=，)/) } : { kicker: '', clauses: [] }
+}
+
 const nextStep: Record<string, { path: string; label: string; description: string }> = {
   '投资': { path: '/first-book', label: '走进《正念投资》', description: '从文章回到一套完整的投资方法。' },
   'AI': { path: '/ai', label: '探索 AI 实验室', description: '看看这些想法如何做成真实的工具。' },
@@ -46,14 +52,14 @@ export default function BlogArticle({ entries, markdownLoader = loadBlogMarkdown
     setCloudPost(null)
     if (staticPost) {
       markdownLoader(staticPost.file).then(markdown => {
-        if (active) setBody(renderBlogMarkdown(markdown, baseUrl))
+        if (active) setBody(renderBlogMarkdown(markdown, baseUrl, { layout: true }))
       }).catch(() => { if (active) setError(true) })
     } else {
       // 不在构建清单里的链接：到在线文章里找。私密文章只在带口令时返回，访客得到 404。
       cloudApi.read(slug, auth.token || undefined).then(value => {
         if (!active) return
         setCloudPost(cloudEntry(value))
-        setBody(renderBlogMarkdown(value.content, baseUrl))
+        setBody(renderBlogMarkdown(value.content, baseUrl, { layout: true }))
       }).catch(e => {
         if (!active) return
         if (e instanceof BlogCloudError && e.status === 401) auth.forget()
@@ -74,6 +80,7 @@ export default function BlogArticle({ entries, markdownLoader = loadBlogMarkdown
   const index = posts.findIndex(item => item.slug === slug)
   const adjacent = index < 0 ? [] : [posts[index - 1], posts[index + 1]].filter((item): item is BlogEntry => Boolean(item))
   const related = posts.filter(item => item.slug !== slug && item.category === post.category && !adjacent.some(other => other.slug === item.slug)).slice(0, 2)
+  const heading = splitTitle(post.title)
   const cta = nextStep[post.category] || nextStep['投资']
 
   async function share() {
@@ -100,20 +107,22 @@ export default function BlogArticle({ entries, markdownLoader = loadBlogMarkdown
   }
 
   const toc = body?.toc || []
-  const tocLinks = toc.map(heading => <li key={heading.id} className={heading.depth === 3 ? 'is-subsection' : ''}><a href={`#${heading.id}`}>{heading.title}</a></li>)
+  const tocLinks = toc.map(item => <li key={item.id} className={item.depth === 3 ? 'is-subsection' : ''}><a href={`#${item.id}`}>{item.title}</a></li>)
 
   return <Page variant="reading" className="blog-reader">
     <Link to="/blog" className="blog-back"><ArrowLeft size={17} aria-hidden="true" /> 返回博客</Link>
     <header className="blog-article-head">
-      <p className="blog-eyebrow">{post.category} / JOURNAL</p>
-      <h1>{post.title}</h1>
+      {!heading.kicker && <p className="blog-eyebrow">{post.category}</p>}
+      <h1>{heading.kicker ? <><span className="blog-article-head__kicker">{heading.kicker}<span className="visually-hidden">：</span></span>{heading.clauses.map(clause => <span key={clause} className="blog-article-head__clause">{clause}</span>)}</> : post.title}</h1>
       <p className="blog-article-head__summary">{post.summary}</p>
-      <div className="blog-article-head__meta"><span>发布 <time dateTime={post.publishedAt}>{dateLabel(post.publishedAt)}</time></span>{post.updatedAt && <span>更新 <time dateTime={post.updatedAt}>{dateLabel(post.updatedAt)}</time></span>}</div>
-      <div className="blog-article-actions">
-        {post.visibility !== 'private' && <button type="button" onClick={share}><Share2 size={17} aria-hidden="true" /> 分享文章</button>}
-        {post.visibility === 'private' && <span className="blog-private-badge"><Lock size={13} aria-hidden="true" /> 私密 · 只有解锁编辑后可见</span>}
-        {auth.owner && post.source === 'cloud' && <Link to={`/blog/${post.slug}/edit`} className="blog-article-actions__edit"><PenLine size={16} aria-hidden="true" /> 编辑文章</Link>}
-        <span role="status" aria-live="polite">{shareStatus}</span>
+      <div className="blog-article-head__foot">
+        <div className="blog-article-head__meta"><span>发布 <time dateTime={post.publishedAt}>{dateLabel(post.publishedAt)}</time></span>{post.updatedAt && post.updatedAt !== post.publishedAt && <span>更新 <time dateTime={post.updatedAt}>{dateLabel(post.updatedAt)}</time></span>}</div>
+        <div className="blog-article-actions">
+          {post.visibility !== 'private' && <button type="button" onClick={share}><Share2 size={17} aria-hidden="true" /> 分享文章</button>}
+          {post.visibility === 'private' && <span className="blog-private-badge"><Lock size={13} aria-hidden="true" /> 私密 · 只有解锁编辑后可见</span>}
+          {auth.owner && post.source === 'cloud' && <Link to={`/blog/${post.slug}/edit`} className="blog-article-actions__edit"><PenLine size={16} aria-hidden="true" /> 编辑文章</Link>}
+          <span role="status" aria-live="polite">{shareStatus}</span>
+        </div>
       </div>
     </header>
     {toc.length > 0 && <details className="blog-toc-mobile"><summary>文章目录</summary><ol>{tocLinks}</ol></details>}
