@@ -698,6 +698,12 @@ table.corr td .n { display: block; font-size: 9px; opacity: .75; font-weight: 40
   .card-hd .tools { margin-left: 0; justify-content: flex-start; }
   .detail-bar .spacer { display: none; }
 }
+/* 最窄的手机：顶栏收紧一点，不把页面撑出横向滚动 */
+@media (max-width: 350px) {
+  .topbar { gap: 4px; padding: 0 6px; }
+  .topbar > .ivs__open { padding: 0 8px; }
+  .topbar-actions .btn { padding: 4px 6px; }
+}
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
