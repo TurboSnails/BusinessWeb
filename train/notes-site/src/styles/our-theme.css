@@ -732,6 +732,9 @@ main :is(button, a, input, select, summary):focus-visible {
   text-decoration: none;
 }
 
+:root[data-theme='dark'] .live-brand__sun,
+:root:not([data-theme='dark']) .live-brand__moon { display: none; }
+
 .live-brand__name {
   font: 800 1.6rem/1 var(--font-num);
   letter-spacing: -.03em;
