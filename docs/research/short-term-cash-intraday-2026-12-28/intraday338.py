@@ -228,7 +228,7 @@ def run():
     for k in RULES:
         full = panels[k[:6]]
         d = full[full.valid]
-        cases = {"all": simulate(full, k)}
+        cases = {"all": simulate(full, k, "all")}
         for mode in [
             "base",
             "double",

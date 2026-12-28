@@ -27,7 +27,7 @@ test('两站的短线报告、交互图与仓库附件都有对应目标', () =>
     assert.equal(pages.get('research/short-term/' + file), readFileSync('docs/research/' + file, 'utf8'))
   }
   const ledger = readFileSync('docs/research/LEDGER.md', 'utf8').split('\n')
-  for (let id = 159; id <= 337; id++) {
+  for (let id = 159; id <= 338; id++) {
     const { title, dir, chart } = catalog[id]
     const line = ledger.find(row => row.startsWith(`| L-${id} |`))
     assert.ok(line?.includes(`[${title}](${dir}/`), `L-${id} 登记簿和目录应一致`)
@@ -139,7 +139,7 @@ test('两站的短线报告、交互图与仓库附件都有对应目标', () =>
   assert.match(transfer, /href="RESULTS.html"/)
   assert.doesNotMatch(transfer, /__ROWS__/)
   const today = pages.get('research/short-term/short-term-review-2026-12-28.html')
-  for (const id of [326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337]) {
+  for (const id of [326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338]) {
     const path = catalog[id].dir + '/viewer.html'
     assert.ok(today.includes('href="' + path + '"'))
     const chart = pages.get('research/short-term/' + path)

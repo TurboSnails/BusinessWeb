@@ -1,6 +1,6 @@
 # 短线策略分类总览
 
-L-159 至 L-337 · 75 组策略 · 179 个研究编号 · 178 份结果文档 · 138 张交互图。L-178 与 L-179 共用一份报告。
+L-159 至 L-338 · 76 组策略 · 180 个研究编号 · 179 份结果文档 · 139 张交互图。L-178 与 L-179 共用一份报告。
 
 [策略组表](short-term-groups.csv) · [逐项研究明细](short-term-studies.csv) · [研究登记簿](LEDGER.md)
 
@@ -12,9 +12,9 @@ L-159 至 L-337 · 75 组策略 · 179 个研究编号 · 178 份结果文档 ·
 |[可转债](#market-1)|1|7|5|13|
 |[基金与指数](#market-2)|0|3|4|7|
 |[期货期权](#market-3)|3|1|7|11|
-|[现金管理](#market-4)|1|0|1|2|
+|[现金管理](#market-4)|1|0|2|3|
 |[海外市场](#market-5)|0|8|6|14|
-|全部|5|31|39|75|
+|全部|5|31|40|76|
 
 ## 观察中的策略
 
@@ -660,7 +660,7 @@ Binance 与 Bybit 日费差超过 2.7 基点后配对，BTC 192 个起点，ETH 
 
 <a id="market-4"></a>
 
-## 现金管理（2 组）
+## 现金管理（3 组）
 
 ### 闲置现金午后做一天期逆回购
 
@@ -672,6 +672,14 @@ Binance 与 Bybit 日费差超过 2.7 基点后配对，BTC 192 个起点，ETH 
 - [L-281 逆回购同到期报价与多日时点](short-term-repo-match-2026-12-27/RESULTS.md) · [方案](short-term-repo-match-2026-12-27/PLAN.md) · [交互图](short-term-repo-match-2026-12-27/viewer.html)
 - [L-315 股票收盘前后十分钟的一天期逆回购](short-term-repo-fill-2026-12-27/RESULTS.md) · [方案](short-term-repo-fill-2026-12-27/PLAN.md) · [交互图](short-term-repo-fill-2026-12-27/viewer.html)
 - [L-330 短线账户的利息与选股盈亏](short-term-repo-balance-2026-12-28/RESULTS.md) · [方案](short-term-repo-balance-2026-12-28/PLAN.md) · [交互图](short-term-repo-balance-2026-12-28/viewer.html)
+
+### 华宝添益日内买卖、银华日利与逆回购
+
+**亏损或落后** · 11 万元相对午后回购累计 −1,733.08 元
+
+货币 ETF 开盘买入 1,000 份，午后卖出再做 GC001。988 天华宝添益交易亏 1,588 元，回购利息少 145.08 元。即使开盘不让价，卖出只让一厘也少赚 745.08 元。两只基金八组均落后。
+
+- [L-338 货币 ETF 日内买卖后做逆回购](short-term-cash-intraday-2026-12-28/RESULTS.md) · [方案](short-term-cash-intraday-2026-12-28/PLAN.md) · [交互图](short-term-cash-intraday-2026-12-28/viewer.html)
 
 ### 买折价货币 ETF 代替逆回购
 
