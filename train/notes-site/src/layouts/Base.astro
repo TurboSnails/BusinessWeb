@@ -94,7 +94,13 @@ const lastIdx = crumbs.length - 1;
     <header class="live-header">
       <div class="live-header__bar">
         <a class="live-brand" href={mainSite}>
-          <img src={`${mainSite}favicon.svg`} width="34" height="34" alt="" />
+          <img class="live-brand__sun" src={`${mainSite}favicon.svg`} width="34" height="34" alt="" />
+          {/* 夜里换成月亮，和主站 src/features/sky/SkyFace.tsx 同一张脸 */}
+          <svg class="live-brand__moon" width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+            <path fill="#FFD98A" d="M27.6 30.4A14 14 0 1 1 21 6.2a11.4 11.4 0 0 0 6.6 24.2Z" />
+            <path fill="none" stroke="#643B23" stroke-width="1.9" stroke-linecap="round" d="M9.4 19.4q1.6 1.5 3.2 0m3.6.6q1.6 1.5 3.2 0M12.4 25.2q2.2 1.8 4.6.2" />
+            <path fill="#FFF1CB" d="m30.5 9 1.1 2.9 2.9 1.1-2.9 1.1-1.1 2.9-1.1-2.9-2.9-1.1 2.9-1.1Z" />
+          </svg>
           <span class="live-brand__name">Live</span>
         </a>
         <nav class="live-nav" aria-label="主导航">

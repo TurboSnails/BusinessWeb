@@ -516,7 +516,7 @@ table.grid.compact th, table.grid.compact td { padding: 7px 6px; }
 .rank-filter { margin: 0 0 8px; }
 
 /* ---------- 首页：大白话卡片与收起的块 ---------- */
-.plain-card { margin-bottom: 14px; padding: 16px 18px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--sun); border-radius: var(--radius); line-height: 1.7; font-size: 14px; }
+.plain-card { margin-bottom: 14px; padding: 16px 18px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); line-height: 1.7; font-size: 14px; }
 .plain-card h2 { margin: 0 0 6px; font-size: 19px; line-height: 1.4; }
 .plain-card p { margin: 0 0 8px; }
 .plain-card dl { margin: 0 0 8px; }
@@ -575,7 +575,7 @@ section[aria-labelledby="hMain"] { padding: 10px 12px; background: var(--card); 
 .ov-choice .seg button { gap: 5px; padding-inline: 8px; }
 .ov-notice {
   margin: 0 0 8px; padding: 6px 10px; font-size: 11.5px; color: var(--goldtx);
-  background: var(--goldbg); border-left: 3px solid var(--sun); border-radius: 0 6px 6px 0;
+  background: var(--goldbg); border-radius: 8px;
 }
 
 /* ---------- 相关性矩阵 ---------- */
@@ -613,7 +613,7 @@ table.corr td .n { display: block; font-size: 9px; opacity: .75; font-weight: 40
 .dialog-inner { padding: 18px 20px 16px; }
 .dialog h2 { font-size: 16px; margin-bottom: 8px; }
 .dialog-note { font-size: 12.5px; color: var(--text-2); margin: 0 0 8px; }
-.dialog-rule { background: var(--goldbg); border-left: 3px solid var(--sun); padding: 6px 10px; border-radius: 4px; }
+.dialog-rule { background: var(--goldbg); padding: 8px 12px; border-radius: 8px; }
 .dialog-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
 .file-label { position: relative; }
 .file-label:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
