@@ -1,0 +1,28 @@
+{
+  "BTC": {
+    "spec": {
+      "instId": "BTC-USDT-SWAP",
+      "ctVal": "0.01",
+      "ctMult": "1",
+      "ctValCcy": "BTC",
+      "lotSz": "0.01",
+      "minSz": "0.01",
+      "tickSz": "0.1"
+    },
+    "recentN": 208,
+    "maxDiff": 0.0
+  },
+  "ETH": {
+    "spec": {
+      "instId": "ETH-USDT-SWAP",
+      "ctVal": "0.1",
+      "ctMult": "1",
+      "ctValCcy": "ETH",
+      "lotSz": "0.01",
+      "minSz": "0.01",
+      "tickSz": "0.01"
+    },
+    "recentN": 208,
+    "maxDiff": 0.0
+  }
+}
