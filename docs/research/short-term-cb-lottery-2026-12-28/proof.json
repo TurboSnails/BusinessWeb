@@ -1,0 +1,2874 @@
+{
+  "110088": {
+    "cap": true,
+    "hash": "0664b72b39b99ca48bb10e58766768c1a8b774ea18a052d60d770bcb8fdb3e96",
+    "offer": "finalpage/2022-09-09/1214568738.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "110089": {
+    "cap": true,
+    "hash": "8c061d9d7db12077b2da2d2868122998d96022a404f503dbd2067b73f3075981",
+    "offer": "finalpage/2022-09-20/1214629719.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "110090": {
+    "cap": true,
+    "hash": "562a07404d853575d2badc237fe0ca3743933ae93e281c5eaadd78fc4276dd0e",
+    "offer": "finalpage/2022-09-21/1214635349.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "110091": {
+    "cap": true,
+    "hash": "6cc698766bb4c188a6ed4c09d54d1bef3c0a0b98ad06fbcee6019d9d531052f1",
+    "offer": "finalpage/2022-12-09/1215305043.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "110092": {
+    "cap": true,
+    "hash": "5ad6c9497cb41248d3a85b67ffe904cab3f57c2920355171415fe22b7768fbb5",
+    "offer": "finalpage/2023-01-04/1215519621.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "110093": {
+    "cap": true,
+    "hash": "5f80f03dd27b8592f6898624765b0c073b99583b4b53f51916b35dcfa310ba81",
+    "offer": "finalpage/2023-03-14/1216110265.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "110094": {
+    "cap": true,
+    "hash": "031d895c57cccd9b0ad0be545d98d497378007ab0d648aab3179b2d99008a401",
+    "offer": "finalpage/2023-07-14/1217292613.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "110095": {
+    "cap": true,
+    "hash": "d4012c4088ae65508992ebf2331425438e80a933f3d4713f2f9a988b58fbac43",
+    "offer": "finalpage/2023-08-04/1217460888.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "110096": {
+    "cap": true,
+    "hash": "f4041308183eaa8ccf3471996473bd36cb202100f06547652c7fc1a2a4b69e20",
+    "offer": "finalpage/2024-08-08/1220815917.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "110097": {
+    "cap": true,
+    "hash": "a7b507811c2d365c2be9b078d199482cf368b37d86bf0163e7e630ee8f4ccfad",
+    "offer": "finalpage/2024-10-22/1221451959.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "110098": {
+    "cap": true,
+    "hash": "666d2351b3d189abe4dda75ca8c939d81a5ea796d9896234373cc9f7d00be0eb",
+    "offer": "finalpage/2024-12-23/1222102823.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "110099": {
+    "cap": true,
+    "hash": "1f05c91510ec0565c777a87354153fad852487551a806558c52b5abf7995f733",
+    "offer": "finalpage/2025-10-09/1224697640.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "110100": {
+    "cap": true,
+    "hash": "23806fc84b5fc7fa5240998783805e813541d84c4d0e8b3ab8585ec0eb04781b",
+    "offer": "finalpage/2026-01-20/1224940518.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "110101": {
+    "cap": true,
+    "hash": "e785baf6dedf89e9f590293e4544069cea1fec7e37dcb26487394e30b29b02b7",
+    "offer": "finalpage/2026-06-22/1225379952.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "110102": {
+    "cap": true,
+    "hash": "cfe5415d1a8000721dba40b176d51ce3efeb0bfe4783d09deaf64db8f1b32031",
+    "offer": "finalpage/2026-07-10/1225417736.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "110103": {
+    "cap": true,
+    "hash": "502eca182b518d642d3e53b8ea845d4c5b74d47eeaa98738918c2bac695b9212",
+    "offer": "finalpage/2026-07-22/1225435836.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "111006": {
+    "cap": true,
+    "hash": "babfdae5510f8d5c791018db8a42af76dbd9d24a0abc171d430990affda927b4",
+    "offer": "finalpage/2022-08-09/1214252055.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "111007": {
+    "cap": true,
+    "hash": "b87d243b68b43bd48a2e7f315ea4d789eaf0dd622c0f79e666e0016bead3f5f8",
+    "offer": "finalpage/2022-09-30/1214711744.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "111008": {
+    "cap": true,
+    "hash": "47bdea906b35455b0781b6ec19ee32f76891ad70c5329c0153035125c677aca3",
+    "offer": "finalpage/2022-10-31/1214977428.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "111009": {
+    "cap": true,
+    "hash": "b8bbda7d6a1ddc73845301a064880664b1070b7d395daefb57415fcf9498bb15",
+    "offer": "finalpage/2022-11-03/1215014081.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "111010": {
+    "cap": true,
+    "hash": "fc43f6bde03790f845cfbbbd577a1f2db9e50589a38155df2efbf0b331fff60d",
+    "offer": "finalpage/2022-11-10/1215060118.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "111011": {
+    "cap": true,
+    "hash": "22b52eb04449cadc6335bb8b59af2f7b2cb4eb936ac90b242d82faf63b5e2710",
+    "offer": "finalpage/2022-12-29/1215470858.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "111012": {
+    "cap": true,
+    "hash": "6e4cda3cc64b4bf7b176b06d9d50d76e450990f61617f996948275f1db264ebd",
+    "offer": "finalpage/2022-12-30/1215484507.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "111013": {
+    "cap": true,
+    "hash": "346b073e5c0e57cdb756f1eee8125df463b6cb2768ceaf245eb9f735da01e819",
+    "offer": "finalpage/2023-03-04/1216050977.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "111014": {
+    "cap": true,
+    "hash": "62a62377ba831132055a21f4594bfcbae86ee5f59c9fd69dcb845dcf68f03c7a",
+    "offer": "finalpage/2023-06-16/1217075445.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "111015": {
+    "cap": true,
+    "hash": "cdb853860cf46c0333b1103f591d0ad0d10fb0eba41272e226a133a119390148",
+    "offer": "finalpage/2023-07-04/1217202847.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "111016": {
+    "cap": true,
+    "hash": "7afecea45310cee821e4edcd74a96f58bdb4bb6e9f8882b7126315b5db28b63b",
+    "offer": "finalpage/2023-07-21/1217347498.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "111017": {
+    "cap": true,
+    "hash": "7ffd324d958809dde63b034243db2d40b2cdea54cba1c800611dfe8cce2dfdde",
+    "offer": "finalpage/2023-08-11/1217511620.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "111018": {
+    "cap": true,
+    "hash": "241b9738db02f1e1b8f7ae4358c6bb668e84a566f970de6fe9210ea752ffecde",
+    "offer": "finalpage/2023-12-21/1218674678.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "111019": {
+    "cap": true,
+    "hash": "9ef25e95df5611d4da3c2fc8bebcc314dab9c7ea140d4e4c2c99148539f6a8f9",
+    "offer": "finalpage/2024-04-15/1219612071.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "111020": {
+    "cap": true,
+    "hash": "343a6f444ba082d3456fb095a68b62285022d63ff5228474355f6e7e054a7a84",
+    "offer": "finalpage/2024-07-18/1220664021.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "111021": {
+    "cap": true,
+    "hash": "94b2bf613a651f54a59fd28ec0ece454433012fa363fa4b319c3ce73c3b45863",
+    "offer": "finalpage/2024-07-24/1220711710.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "111022": {
+    "cap": true,
+    "hash": "2437d05a5b0c0e1654d9b3b8345c663c997b06de7445304c7cbe79b9bf48c5a4",
+    "offer": "finalpage/2025-06-16/1223880119.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "111023": {
+    "cap": true,
+    "hash": "640c27e73e224b9b89a04cfeedab59dca1f783158aa037dfe3ce63acd76575c5",
+    "offer": "finalpage/2025-07-01/1224039356.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "111024": {
+    "cap": true,
+    "hash": "8d07f37a315061b5155f2f3ad9bba0d13b090f7f1a62e7e5243446e4c2e4dc88",
+    "offer": "finalpage/2025-12-09/1224859305.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "111025": {
+    "cap": true,
+    "hash": "d020253a916ad25e51773f4764aca7cd2ce37bc6f83de2bf923d62465b986c76",
+    "offer": "finalpage/2026-06-23/1225382071.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "111026": {
+    "cap": true,
+    "hash": "6ad36678ac0cf653fb4c097bb96ec7940f0ecf6f2c87a8421c0e26e4fb963777",
+    "offer": "finalpage/2026-08-04/1225454498.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "111027": {
+    "cap": true,
+    "hash": "fb53e5ec09ed61b170e99900e0a7d56d8047faea463ccf0644b6ffb5f5ebc1a6",
+    "offer": "finalpage/2026-11-12/1225667742.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113062": {
+    "cap": true,
+    "hash": "6ad7695a1ec579e34b855790a5dbfa63568555d7b40d855c93643131dceaffcc",
+    "offer": "finalpage/2022-09-13/1214579679.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113063": {
+    "cap": true,
+    "hash": "081fa85f55f1bffde981c63d3530475a2b26eef2e66c4ce18ec7a22bfe033f47",
+    "offer": "finalpage/2022-10-31/1214977265.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113064": {
+    "cap": true,
+    "hash": "693d9e1c25af1bc1de4c318e2140622cba994c6d03dae5d91707cbf75cd4aeef",
+    "offer": "finalpage/2022-11-14/1215099164.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113065": {
+    "cap": true,
+    "hash": "d29aff15274cb53eecf9b6c8644f50e77fa61244de500eb9e5cdf2e3fb3f5916",
+    "offer": "finalpage/2022-11-25/1215197008.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113066": {
+    "cap": true,
+    "hash": "556c42b65575fbb8e91b42d1033c8aabf655d011a50ae2351eb7d840088b3a5a",
+    "offer": "finalpage/2023-03-14/1216110749.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113067": {
+    "cap": true,
+    "hash": "6d24b46e4ac215007b6cfe20aaa764b4b04f74ffca6f1fe3a55669fa6a0cc9a9",
+    "offer": "finalpage/2023-07-25/1217376693.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113068": {
+    "cap": true,
+    "hash": "f6c17a5af87a59559c632b8595548d744f79ebfe9c3b884544ec3f56887ba40c",
+    "offer": "finalpage/2023-07-26/1217386115.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113069": {
+    "cap": true,
+    "hash": "c9e2c5a8dd64175e53b86917981b2d645299a4bc79f03554211b80f273e1fcbc",
+    "offer": "finalpage/2023-12-20/1218666175.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113070": {
+    "cap": true,
+    "hash": "ed84978d60328e10bbe5e532b0c8b6846e51a07646c60f67f7cce64e309a4e8f",
+    "offer": "finalpage/2025-01-07/1222246344.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113654": {
+    "cap": true,
+    "hash": "e83d6186ca49481ef31817d3af3dcb5d8ebb445ef55ef7de807c02a4ed6efff5",
+    "offer": "finalpage/2022-08-02/1214191283.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113655": {
+    "cap": true,
+    "hash": "89ec59aa852579cfd67905dd0c72b9ea15c0502a5e74b0247e1eb5567c7d668b",
+    "offer": "finalpage/2022-08-03/1214203104.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113656": {
+    "cap": true,
+    "hash": "9dca824e8d14c8e1900283580b4cbb02f3ae3327bf46359c95c710c9d68d724b",
+    "offer": "finalpage/2022-08-30/1214448571.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113657": {
+    "cap": true,
+    "hash": "6016af8aaaf3cb28ba4da8d86e8766faaa93aebbae715feba49d1422e2af3a83",
+    "offer": "finalpage/2022-09-27/1214682207.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113658": {
+    "cap": true,
+    "hash": "73e7bebc9c2aaa1f0edf808f4e8aec6f4f59a355e3c1b9b00a5230619cdeedfc",
+    "offer": "finalpage/2022-09-14/1214586515.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113659": {
+    "cap": true,
+    "hash": "150dfb1712c6d36dd93dca3018810a98d8eaca7f3dfde4553f33c08f279fa970",
+    "offer": "finalpage/2022-10-12/1214750056.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113660": {
+    "cap": true,
+    "hash": "6948cfb555b3f7351c321bf6c08d6a4e6aa76ca41d22668a2d01ca2ef2164e0f",
+    "offer": "finalpage/2022-11-15/1215110154.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113661": {
+    "cap": true,
+    "hash": "71bbc7c8c0c16c900684a9df80d869f8f9cc8fac83c86f044e456f9613e12e97",
+    "offer": "finalpage/2022-11-18/1215141525.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113662": {
+    "cap": true,
+    "hash": "6d8adad4ccbd2e82402e3fd1b2909ea3dea68f30d4ca1b745e718f46c3b4f891",
+    "offer": "finalpage/2022-11-23/1215176282.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113663": {
+    "cap": true,
+    "hash": "780913f8c94677aa6e278e576bf12c7ad791af05531744d866c2a9398fe73710",
+    "offer": "finalpage/2022-11-24/1215187219.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113664": {
+    "cap": true,
+    "hash": "60995ca349741c6799a925a5e07c589458c3853d756aaca76c6fb6ee1345e4fb",
+    "offer": "finalpage/2022-12-01/1215244464.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113665": {
+    "cap": true,
+    "hash": "d33d58056d27b40cee44217092f02bcf99c155cd03c4351a698cdad41be7e249",
+    "offer": "finalpage/2022-12-13/1215334556.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113666": {
+    "cap": true,
+    "hash": "227a3e4208cfe0251908ada5085bc98e61530f94bcef80e39fda12bbf3de84d6",
+    "offer": "finalpage/2023-02-21/1215907734.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113667": {
+    "cap": true,
+    "hash": "c7f030e37d6c75ad12fe0895b4aa631b3b5492a68a454592f78f000002cdfa02",
+    "offer": "finalpage/2023-03-15/1216116484.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113668": {
+    "cap": true,
+    "hash": "c176750fc6ebfff50317532d969cc81cb2f2b8f129cc68cf6e54573fd379308b",
+    "offer": "finalpage/2023-03-23/1216191420.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113669": {
+    "cap": true,
+    "hash": "f3813a2701d705d47aaa31bac30cb09304bb3e90e11e57a4f9c1766e47eec1d0",
+    "offer": "finalpage/2023-03-31/1216280152.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113670": {
+    "cap": true,
+    "hash": "a882e3978376598ae6f478b7855acac7ece15f3f2c67550895aaba4d83f05e75",
+    "offer": "finalpage/2023-04-13/1216392489.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113671": {
+    "cap": true,
+    "hash": "75708b4453af4c101e087368aa1ecd3df9eab0c70b488c9786460fff5e11040b",
+    "offer": "finalpage/2023-07-06/1217218540.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113672": {
+    "cap": true,
+    "hash": "492260b3a2603bcb21ac9a95cfc0c3b267d9cce50103e397b551892f2d09dc90",
+    "offer": "finalpage/2023-07-14/1217293406.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113673": {
+    "cap": true,
+    "hash": "52e29a90120ac4a77c2dd6513f7c577cb090c0dc5393447040b1d9cf706efa9f",
+    "offer": "finalpage/2023-07-14/1217293526.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113674": {
+    "cap": true,
+    "hash": "fd255705737d8abd86eed337c7f3470d8c54942989695d69771379d9955ce388",
+    "offer": "finalpage/2023-07-19/1217323883.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113675": {
+    "cap": true,
+    "hash": "2ffbf99a3f4e8335eb4f8ea05d659f7ab3d62b70f53e850c4800a3a6117b3332",
+    "offer": "finalpage/2023-08-09/1217491627.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113676": {
+    "cap": true,
+    "hash": "b8830374d3a2d54b9a50b6d7e1b8a926eefe6a19b0c623ac76f82cf38d21d68d",
+    "offer": "finalpage/2023-08-16/1217544398.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113677": {
+    "cap": true,
+    "hash": "8eada5efd2f5eed52705033a4340719fdbf72b4857a3578fe24b4b753808b090",
+    "offer": "finalpage/2023-09-12/1217825705.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113678": {
+    "cap": true,
+    "hash": "32804378c31a5fa020f8cf9bee8889c3aebdfdf64db724ff47e9af28e6bf2636",
+    "offer": "finalpage/2023-10-17/1218049057.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113679": {
+    "cap": true,
+    "hash": "612818a2e69bf74909a4bcb6c0e3c3c23e98a3facb62567d813e47acc9593c65",
+    "offer": "finalpage/2023-10-24/1218123855.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113680": {
+    "cap": true,
+    "hash": "8c7105a13a4f71d1bfa1ab4ab2d812873fc897530f93583f36fe5ff066c7f2fa",
+    "offer": "finalpage/2023-11-13/1218315198.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113681": {
+    "cap": true,
+    "hash": "ea5f9afa8ad292550d4ebede658348f986f70c0bea037b2a912c3f5503124341",
+    "offer": "finalpage/2023-12-27/1218734283.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113682": {
+    "cap": true,
+    "hash": "682c0ad446d44cf7fddc812214a9e26b547b7e60ae7771fd18dc6c353bbd7e09",
+    "offer": "finalpage/2024-02-29/1219210672.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113683": {
+    "cap": true,
+    "hash": "cc7df56552511cf0aa3ef8bb139bdf60db77442b5a1d0530b05460701693a605",
+    "offer": "finalpage/2024-03-26/1219405385.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113684": {
+    "cap": true,
+    "hash": "e562074d29eb0fbc56b21879ae299a886d861058d37d3f71214c1c5acaf6b371",
+    "offer": "finalpage/2024-03-28/1219429795.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113685": {
+    "cap": true,
+    "hash": "d8b8f44712bbd4fcaec897e840c21254cc3b19ec3e68fedc91d002babb444619",
+    "offer": "finalpage/2024-06-12/1220324752.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113686": {
+    "cap": true,
+    "hash": "04d6a34ca859633f7269cd50967b78c4cf5dc6a954ca2d3d867829bf45ffb053",
+    "offer": "finalpage/2024-06-28/1220483758.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113687": {
+    "cap": true,
+    "hash": "cd11dc5087dc78cb2894a1d0b069704cf25aada0af2555d169cfe2ecf5db1e7a",
+    "offer": "finalpage/2024-07-10/1220589204.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113688": {
+    "cap": true,
+    "hash": "f67972fe480bba85c90a4350d2bb07328b5af23ec7dbde2900d7ea9d46544562",
+    "offer": "finalpage/2024-10-15/1221384753.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113689": {
+    "cap": true,
+    "hash": "a3389b30da621da6c200e7d300eae6317a6fa3bea534ebbc7fa9fefc9e657df8",
+    "offer": "finalpage/2024-10-15/1221384757.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113690": {
+    "cap": true,
+    "hash": "87de131c00a7f35430b3116b0de63ab57d264b10cf15467f19d9a559021842c3",
+    "offer": "finalpage/2024-10-21/1221442805.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113691": {
+    "cap": true,
+    "hash": "17875eab5246daafc486a168fabff4cd29cdfd0898697696c04ccb8bd1f4bfd4",
+    "offer": "finalpage/2024-10-24/1221489543.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113692": {
+    "cap": true,
+    "hash": "7208f0c266f2d416106eef8687f88bc5e1836e71c6757b0e3236be58ca93f1c0",
+    "offer": "finalpage/2024-10-29/1221544143.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113693": {
+    "cap": true,
+    "hash": "ab1e335bfe4e20236d59b6783465235e1915d124d0558903a3e5566022a5d3d4",
+    "offer": "finalpage/2025-03-14/1222789259.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113694": {
+    "cap": true,
+    "hash": "33ca16fed3cc2b03a90d7b4ea37b7a91f98acb2470b14eb51d10f4e87fb85e10",
+    "offer": "finalpage/2025-04-03/1222993105.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113695": {
+    "cap": true,
+    "hash": "9bcdae5c084e615b4aff5687f4c550ef22fcf675abdb1a064cb7b710e138161c",
+    "offer": "finalpage/2025-06-18/1223900741.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113696": {
+    "cap": true,
+    "hash": "4392d849e193abc92a58a37ac680aa1fa1021880953dbb84152338f2a81cc990",
+    "offer": "finalpage/2025-06-27/1224000387.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113697": {
+    "cap": true,
+    "hash": "8b3103a62f17e23eaa1e7e0cfdc77ddeb38354de648dd82aa6188497facfe96e",
+    "offer": "finalpage/2025-09-17/1224664833.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113698": {
+    "cap": true,
+    "hash": "fd7dbc409ab0011617040ab2b900b457414f3b23a53281484fc7c0dedc1e77a8",
+    "offer": "finalpage/2025-08-13/1224462941.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113699": {
+    "cap": true,
+    "hash": "01f35c4c3e096937c2496786c85ed2dd9ed5b9b2dae1ddf7b53c66de8dbea0fb",
+    "offer": "finalpage/2025-09-24/1224677364.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113700": {
+    "cap": true,
+    "hash": "e17b0684a36bf7136c4474f8904c7916f1c511478769345dff3748c14c401d4e",
+    "offer": "finalpage/2026-02-03/1224963675.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113701": {
+    "cap": true,
+    "hash": "19d5c775fabb51ce56622381bb1e16cac171e603aefc3ceba9ca0894109b74a5",
+    "offer": "finalpage/2026-02-27/1224986356.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113702": {
+    "cap": true,
+    "hash": "1093a6757f876936a4c8bb37c87ea565c3332cee7b6b1a87a805ca8e1f065212",
+    "offer": "finalpage/2026-04-14/1225099612.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113703": {
+    "cap": true,
+    "hash": "d027cdf873a7235d9b650aea47d73090cd8bd2c183bcde700ba77ab735ae3c8e",
+    "offer": "finalpage/2026-06-04/1225349730.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113704": {
+    "cap": true,
+    "hash": "70308bcdc840175b44d1ecd03bd840d8a704b8e8cbd1dd1b5eae0cb4625b2fc4",
+    "offer": "finalpage/2026-06-08/1225356320.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113705": {
+    "cap": true,
+    "hash": "68c8e2b177621553f57bab4cafcc4967f5934633394107dc52f21e86c7913bb3",
+    "offer": "finalpage/2026-06-11/1225363377.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113706": {
+    "cap": true,
+    "hash": "bab37cd465f29c7078961d4a56d406d9538a6ad9e12a6acc4fe46c9615f6f19e",
+    "offer": "finalpage/2026-06-11/1225362961.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113707": {
+    "cap": true,
+    "hash": "527d5b088e0e6178be61b5be9b4bb2bd1696581f31016d6bb7aa593259b7c69f",
+    "offer": "finalpage/2026-07-01/1225401631.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113708": {
+    "cap": true,
+    "hash": "38210271e26e671991f16160c1e51892e4f942a67f452a99973fd49dc44193bd",
+    "offer": "finalpage/2026-07-13/1225420515.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113709": {
+    "cap": true,
+    "hash": "fa5925ba835491f72b12754878e969fd0c06d16b129b274665db58f6524dcf66",
+    "offer": "finalpage/2026-07-28/1225443633.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113710": {
+    "cap": true,
+    "hash": "0ea5a1f1470b5e0e08e3a2c51ce45c791b696a1cb7c0a764dd4910c0007bd0b3",
+    "offer": "finalpage/2026-09-01/1225538061.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113711": {
+    "cap": true,
+    "hash": "a65452a4308b761a3b283b21ccaa9c84be9540d89d04ae6acb270b28621fb0d7",
+    "offer": "finalpage/2026-09-23/1225577327.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "113712": {
+    "cap": true,
+    "hash": "49dba3314853579168f34056738f13e8ea88e37b0eb9a7570e6f2ce4a90d772d",
+    "offer": "finalpage/2026-11-19/1225678669.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118016": {
+    "cap": true,
+    "hash": "365cd69148e475fba93994191e99787c15d9b2d2cded56fc9070bdafcf5aa0aa",
+    "offer": "finalpage/2022-08-03/1214203418.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118017": {
+    "cap": true,
+    "hash": "4f777bb6319f2ebd92b4eb3bd5464132df9b21944eb2799ea3e338f81f3bc49c",
+    "offer": "finalpage/2022-08-04/1214213790.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118018": {
+    "cap": true,
+    "hash": "b2bdad9a8457d6c5d46b14ad60da52ec83afd4eb55b9171ae62312badec42ae5",
+    "offer": "finalpage/2022-08-16/1214297603.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118019": {
+    "cap": true,
+    "hash": "3b614e1c5d672d904f5540d84104166515331ac5e231e443bd7ed6f7a561b323",
+    "offer": "finalpage/2022-09-14/1214586853.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118020": {
+    "cap": true,
+    "hash": "2b083a447b4f433e22826d59254dc47698456f660e8df8029d31182ade9533c5",
+    "offer": "finalpage/2022-09-21/1214635807.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118021": {
+    "cap": true,
+    "hash": "1fb84d91c8e254f837f11b3bb64bc94b931d04fb77edf814b38979fe812bd1db",
+    "offer": "finalpage/2022-09-23/1214650181.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118022": {
+    "cap": true,
+    "hash": "c6bfe5590112d97d9d7e621a5bcbd1993647fd1c735b30f560035013f1cd5f4f",
+    "offer": "finalpage/2022-09-30/1214711769.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118023": {
+    "cap": true,
+    "hash": "8a514cea886dce9a7f8b4db1ae1d36fc24305697ddf780b0e19a62d2885448af",
+    "offer": "finalpage/2022-10-11/1214741238.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118024": {
+    "cap": true,
+    "hash": "44ddff086e7f1ba604e439b914cb04b898b7669b85764b37ddf56276f45e1b8f",
+    "offer": "finalpage/2022-10-20/1214842548.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118025": {
+    "cap": true,
+    "hash": "c9048d8235eaec1cfad955a9536f62ec261a59efbd7a3f86dc5376b1a1935aa3",
+    "offer": "finalpage/2022-10-20/1214841781.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118026": {
+    "cap": true,
+    "hash": "3c893c945db575270770cdf8d482778db7006daa8bd49266c220fa6ed579217a",
+    "offer": "finalpage/2022-10-20/1214842443.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118027": {
+    "cap": true,
+    "hash": "2ce66270879bd7fe0358cacd1c7e8be83f4f4ef984e8a6563236b45c4aece6f0",
+    "offer": "finalpage/2022-11-24/1215187524.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118028": {
+    "cap": true,
+    "hash": "d21e29283782b999ad002d7e63c0132e0dd45ce57e2ad2335f69e9ccf979e05d",
+    "offer": "finalpage/2022-12-02/1215255677.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118029": {
+    "cap": true,
+    "hash": "137465efa0538a0139740a7528690dfab630f08f5a49bb95f0a224b2e53738ea",
+    "offer": "finalpage/2022-12-13/1215333181.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118030": {
+    "cap": true,
+    "hash": "dcbf52892313e6efef373a7eb9aab7096a74c76240111c0aa8663e87312981de",
+    "offer": "finalpage/2022-12-28/1215464658.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118031": {
+    "cap": true,
+    "hash": "4d60cea90895eef03ac12bbee51c143cb59c9de273a40ce131ccc99ea0987361",
+    "offer": "finalpage/2023-02-09/1215806101.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118032": {
+    "cap": true,
+    "hash": "c2bc64daaf931c8d65cc8624323bf4114e4482aac96ca729b9143dfc30d01b45",
+    "offer": "finalpage/2023-03-06/1216051410.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118033": {
+    "cap": true,
+    "hash": "2799248acaffa2a5d71442adb992d078789b0aa23240854d4953809f224f68a1",
+    "offer": "finalpage/2023-03-17/1216138855.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118034": {
+    "cap": true,
+    "hash": "810b2deee167933fe08187447d761f187e1976ad810a72d74fb2dcbe7c80af1c",
+    "offer": "finalpage/2023-04-18/1216443698.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118035": {
+    "cap": true,
+    "hash": "118f360e7010a18b683799f39e617b157341c7a3852d26558c5544eb28b4cc6e",
+    "offer": "finalpage/2023-06-08/1217013166.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118036": {
+    "cap": true,
+    "hash": "8a0c987c113d3dd614a6f5b0ecb2ca90719532e6a4d1f8808a1799eb3706f7d5",
+    "offer": "finalpage/2023-06-26/1217134322.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118037": {
+    "cap": true,
+    "hash": "db1345d9e9a194ba93d25597c9a36bbbf80f2c42998adbef362250e1cf7972a4",
+    "offer": "finalpage/2023-07-04/1217204970.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118038": {
+    "cap": true,
+    "hash": "0d8795848e2b6ee05e817444b04bef015ab04f34b967e00a215abed335abb913",
+    "offer": "finalpage/2023-07-13/1217284438.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118039": {
+    "cap": true,
+    "hash": "33abc6d693e9ae7aae1f8ae6ded51c33bcc4609bbdfa6b8ec23a64816606c537",
+    "offer": "finalpage/2023-07-18/1217315744.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118040": {
+    "cap": true,
+    "hash": "1973beac82dfd0993457c9b9c85ff51899575f1e486de54636170220eff02a44",
+    "offer": "finalpage/2023-07-21/1217347372.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118041": {
+    "cap": true,
+    "hash": "68f7d8e9025a11609f8561540c6f6f9809bbb153747b14d9c21ddb992e81a72a",
+    "offer": "finalpage/2023-07-27/1217395492.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118042": {
+    "cap": true,
+    "hash": "1b1898211d1b36b9850c1ac9347b147d5d65a80930187d2946bb66b4fd52b003",
+    "offer": "finalpage/2023-08-08/1217479615.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118043": {
+    "cap": true,
+    "hash": "cc97d4377338583899ba7befc84d4662a8935b30373b458b73275b7168e5d9a4",
+    "offer": "finalpage/2023-08-10/1217501665.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118044": {
+    "cap": true,
+    "hash": "1288a2dda0c5a352ef3b20196b4ddcfc06da39a83d23584e6d5451dad9a40eeb",
+    "offer": "finalpage/2023-09-07/1217796720.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118045": {
+    "cap": true,
+    "hash": "8653b5d29597fcf70d68bbefaaa873878839318cc3b78fe491df198c284471f1",
+    "offer": "finalpage/2023-09-08/1217805487.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118046": {
+    "cap": true,
+    "hash": "87912f652be7bbfe3abc86d170a6571f4bea13ccdf5ad773b413f8a750ad9557",
+    "offer": "finalpage/2023-12-13/1218594834.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118048": {
+    "cap": true,
+    "hash": "69e1aa14bb494533f16abcf1ea300268b97eb8400b48e3f4a627f89c732638e7",
+    "offer": "finalpage/2024-06-28/1220483891.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118049": {
+    "cap": true,
+    "hash": "47cd084b45e060adeed8ae9b7e5085b4aa1d194ac33b9d5acadac491d0abc17f",
+    "offer": "finalpage/2024-08-05/1220791440.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118050": {
+    "cap": true,
+    "hash": "31806f2cd6adee923fa5a11f495259dd28e63bdb9530cb72695a09967b79f4a0",
+    "offer": "finalpage/2024-08-19/1220904611.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118051": {
+    "cap": true,
+    "hash": "a54b3a6bca73a3521d9649827a2bc2ee0efac150f03331f1ffb46d678fd96170",
+    "offer": "finalpage/2024-11-26/1221836308.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118052": {
+    "cap": true,
+    "hash": "ce75adcd0ca4a04930f8f28ff8cdc09a0d43f5170ecf4db3b983a60c63aa2ec0",
+    "offer": "finalpage/2025-03-11/1222759769.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118053": {
+    "cap": true,
+    "hash": "3168ecf3e5f6f6b1fff4743e640ee4c59f763573c67328d2d846ed38f71dfc78",
+    "offer": "finalpage/2025-03-14/1222789764.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118054": {
+    "cap": true,
+    "hash": "8ba939a969cb335a039f93aa2b6e24f638519ed82ad93512e26d703a8e1d4d2d",
+    "offer": "finalpage/2025-04-02/1222984840.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118055": {
+    "cap": true,
+    "hash": "00b89b7af240c43e170d3c48f991a3439735b0a84cfeb2b0ec94ddcf328e108f",
+    "offer": "finalpage/2025-04-07/1223013316.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118056": {
+    "cap": true,
+    "hash": "9940fd15398496ad725eac200c4399f932638c9ceed727a462510f8b99f518bb",
+    "offer": "finalpage/2025-06-09/1223816512.pdf",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118057": {
+    "cap": true,
+    "hash": "31785bcfc7e887303028971d83e16bdeef1b39699df2c3b3230b17b6fbd21f0c",
+    "offer": "finalpage/2025-06-24/1223956606.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118058": {
+    "cap": true,
+    "hash": "f61416326c119dc9af868e975bedbe5a38cffd15af33b3d4af3eed3c968bcb56",
+    "offer": "finalpage/2025-08-04/1224377796.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118059": {
+    "cap": true,
+    "hash": "8ed0514f40aca580e569cd05a020dbad405f88e695c77e594de13856711f2a93",
+    "offer": "finalpage/2025-10-30/1224766158.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118060": {
+    "cap": true,
+    "hash": "c87dbe53e9c0c83aebc1056126eeed638ff86a990884de6d8ba93256d14c55e3",
+    "offer": "finalpage/2025-11-12/1224799404.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118061": {
+    "cap": true,
+    "hash": "9f90e5277b66587dd6b614283b8cf22c69c429bf2ef0b45e6478c7f11a17490a",
+    "offer": "finalpage/2025-11-19/1224813504.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118062": {
+    "cap": true,
+    "hash": "d3857ed70403d895d8941db80fcef4dda517fb4279c6638be69ee0ff7eb9b63c",
+    "offer": "finalpage/2025-12-10/1224863271.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118063": {
+    "cap": true,
+    "hash": "82c643a0c316fe7336b38417990f7f3f369c2e9ada9e81b444a7aa5a987b8d19",
+    "offer": "finalpage/2025-12-23/1224892391.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118064": {
+    "cap": true,
+    "hash": "b2f83bbec11e54cb274cc7631df05c1624d2f97f4af5739c961318663a13b579",
+    "offer": "finalpage/2026-01-06/1224920447.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118065": {
+    "cap": true,
+    "hash": "c02d3e779402b469a25e1a6549c2d0c9dadf4539f24ece75ba72d3e966a9d8fe",
+    "offer": "finalpage/2026-01-20/1224940689.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118066": {
+    "cap": true,
+    "hash": "b08141cf5cba79fd2ea02692e7a3e5791289333b826b5903d37f8b261b974311",
+    "offer": "finalpage/2026-02-26/1224984611.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118067": {
+    "cap": true,
+    "hash": "23d7031eacf55eccb585dae531bab0478d911047810f1911a8d4d93179fa4c67",
+    "offer": "finalpage/2026-03-16/1225010500.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118068": {
+    "cap": true,
+    "hash": "b68178a656231bb03b3382852752862b68721696088f46e041e86d3344e243cf",
+    "offer": "finalpage/2026-06-02/1225343216.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118069": {
+    "cap": true,
+    "hash": "79f78d9ef23dcd4ecb1cabb63c4c4fa4589c2e5bfaa77fa29c2520078334a9a3",
+    "offer": "finalpage/2026-06-09/1225358601.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118070": {
+    "cap": true,
+    "hash": "3ee51e529a5e01cf3cd0d6d1a0098911fc09f67e3789c6efc7758c7401ac9bcb",
+    "offer": "finalpage/2026-06-16/1225372495.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118071": {
+    "cap": true,
+    "hash": "22238aa41aa2e8bffe4934764baea762b90bb1ec2abf2b473ec18a5b78bbe5bc",
+    "offer": "finalpage/2026-06-18/1225377181.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118072": {
+    "cap": true,
+    "hash": "3bc751a6ad68ad80080659012d67f245777a5ed64e7ee243110220e8c56cfaab",
+    "offer": "finalpage/2026-06-22/1225379929.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118073": {
+    "cap": true,
+    "hash": "6836977a7176f5798349422694be8a6e0e4178eef13ddded8988c2b46195e10f",
+    "offer": "finalpage/2026-07-15/1225425013.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118074": {
+    "cap": true,
+    "hash": "c4390d05466e2e50d7dd9c3d3a31220c2f744ab63319d3f4ba3f61ed4775d277",
+    "offer": "finalpage/2026-07-24/1225439633.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118075": {
+    "cap": true,
+    "hash": "cf2d1442157a393ff0754d9b11f5f138304ec353bd1feb08dd2fee04a7d283e1",
+    "offer": "finalpage/2026-07-27/1225442117.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118076": {
+    "cap": true,
+    "hash": "9f972d44872a1f9d782f120c1f08ca49f7ad795be43c482dd117d6caa87ccf1e",
+    "offer": "finalpage/2026-08-04/1225456311.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118077": {
+    "cap": true,
+    "hash": "bf212470ca7b595c2e94c0781a9c8958895d34d13ca0bd4a5b1ab14faff9255c",
+    "offer": "finalpage/2026-09-24/1225580208.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "118078": {
+    "cap": true,
+    "hash": "d44aab4592e6c16467488c8b232e92855566f8916610456e51bfd8464253746c",
+    "offer": "finalpage/2026-10-19/1225610016.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123154": {
+    "cap": true,
+    "hash": "fd2dd21c6af91e9a1c1286e9dbb375d52e009886a60f27ba0cfcff107f26aa64",
+    "offer": "finalpage/2022-08-03/1214203318.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123155": {
+    "cap": true,
+    "hash": "e159fa29a32191061100948b6fded5594b04aab8b7aec40c897f6b16385cd480",
+    "offer": "finalpage/2022-08-10/1214261456.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123156": {
+    "cap": true,
+    "hash": "e4e9df10e58394ed1ee124177d30b883be28366cb3b6f10094257d4cbffcc6a4",
+    "offer": "finalpage/2022-08-12/1214276726.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123157": {
+    "cap": true,
+    "hash": "e3fe101d9e253f2dbae7808385741476e5a191d4f4aa76b24657c2d1448c3fd1",
+    "offer": "finalpage/2022-08-26/1214408054.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123158": {
+    "cap": true,
+    "hash": "2466e151a97464123d30955c42caa667567a106a7d8636f5ee7697daf01c67cc",
+    "offer": "finalpage/2022-09-22/1214641671.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123159": {
+    "cap": true,
+    "hash": "7842f126c6d02f2ffe2d97a236097dc8132ccf5f1094b5073d47a1999cd8982f",
+    "offer": "finalpage/2022-09-23/1214651158.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123160": {
+    "cap": true,
+    "hash": "13b1c4288e66e148eb6a741389df66675571634a71dd63cf79af299a61ddb5e0",
+    "offer": "finalpage/2022-09-26/1214665328.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123161": {
+    "cap": true,
+    "hash": "7252da56bfa1fd7e2cfc0184c9d67ec9541c09c2ce5c4ef1be1cc5a3001cfc88",
+    "offer": "finalpage/2022-09-30/1214713140.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123162": {
+    "cap": true,
+    "hash": "9d58cc284ac532b610b0eae1e1fb9e93636d803065d3ca444c500c44e83e7df5",
+    "offer": "finalpage/2022-10-12/1214750800.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123163": {
+    "cap": true,
+    "hash": "eb4fe7776149d35147eb3e238aef7a5b6ca9406e40f82a77e1fba3098776e948",
+    "offer": "finalpage/2022-10-12/1214750689.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123164": {
+    "cap": true,
+    "hash": "fbc0d50a6cb047c521431402f384bc1e077483cc049ff247fb2be14e0775a001",
+    "offer": "finalpage/2022-10-19/1214824458.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123165": {
+    "cap": true,
+    "hash": "2694cec710b4a88bd8509724a196f6fbf10ea2dcd00b281e8de309b14048af97",
+    "offer": "finalpage/2022-10-25/1214882490.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123166": {
+    "cap": true,
+    "hash": "5a549d01caeab4024838191604035c7b2dfde3c503304a0a20aa1ce03c5233aa",
+    "offer": "finalpage/2022-10-31/1214966019.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123167": {
+    "cap": true,
+    "hash": "85350b30ea9f0fff446fbd88f43c0a0cd6c20963855c2f5e785df4f0a9d92d26",
+    "offer": "finalpage/2022-11-15/1215109847.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123168": {
+    "cap": true,
+    "hash": "06afdc2eecc7825218e04a67ccc0a95c85c224955f905559114f0c612520142f",
+    "offer": "finalpage/2022-11-21/1215151623.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123169": {
+    "cap": true,
+    "hash": "8fd2f8f9cc4e7786caf6ad0098fbece38def7591fe2114fddf3d9fc60decd652",
+    "offer": "finalpage/2022-11-21/1215152131.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123170": {
+    "cap": true,
+    "hash": "02cf6ec0a712acc1ffb2b959d59cf156b9c5a1b97ebff2c14f84b54883fef6d9",
+    "offer": "finalpage/2022-11-22/1215167749.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123171": {
+    "cap": true,
+    "hash": "e420f261a6736f384d3754da3f9b94bacb528b751a48084be2a1e01f665a5875",
+    "offer": "finalpage/2022-11-24/1215187396.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123172": {
+    "cap": true,
+    "hash": "3860300e460f9d5115f21ca79c4be0788ad8e15d8b9c8cc5322adabf66a4bb9b",
+    "offer": "finalpage/2022-12-13/1215332615.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123173": {
+    "cap": true,
+    "hash": "f6c116182ebaf3b255977b9073d00fcb199645dca3f01d0fb155656e38b60ce6",
+    "offer": "finalpage/2022-12-28/1215464519.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123174": {
+    "cap": true,
+    "hash": "82f8752ab5b450ac53cf56a8ec451b718037b1c28001b88e932f4c16a845e142",
+    "offer": "finalpage/2023-02-13/1215830251.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123175": {
+    "cap": true,
+    "hash": "9a6db862d8aea7101e304830573fde77502ea366af49c92bbfa01f5540e34d67",
+    "offer": "finalpage/2023-02-20/1215889222.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123176": {
+    "cap": true,
+    "hash": "d7388e303404ce66988ac7c15fd27c1f763c2b0bfa3b51e66b74aab2790905ad",
+    "offer": "finalpage/2023-02-28/1215990366.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123177": {
+    "cap": true,
+    "hash": "854cfb100d4356d4d0213635dacc334c14272c5f5bbbe1006dcd6fea9bd2b8e3",
+    "offer": "finalpage/2023-02-28/1215991811.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123178": {
+    "cap": true,
+    "hash": "c29c7ad73d6c9f135abec305bca4d1d91debadaab329250707df2d0a2f0d6889",
+    "offer": "finalpage/2023-03-02/1216024774.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123179": {
+    "cap": true,
+    "hash": "f8e74b086b7b74f51ab66abb690fd68d4d5f8e63ae26fedf94c8748a80461dc5",
+    "offer": "finalpage/2023-03-03/1216042119.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123180": {
+    "cap": true,
+    "hash": "cc1023226ff339aab471749501fa240821d0f0dc1bc4976c7c81eef2275ea07e",
+    "offer": "finalpage/2023-03-07/1216055692.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123181": {
+    "cap": true,
+    "hash": "bef6e2255da235dec64e88df5700c55ed50d0291a8cd7b1ed9a083cd3e827fd1",
+    "offer": "finalpage/2023-03-17/1216137492.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123182": {
+    "cap": true,
+    "hash": "047268b80c66f8e74e73528828420b0bd2f18bf2a9914f3596682acae672c410",
+    "offer": "finalpage/2023-03-20/1216149685.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123183": {
+    "cap": true,
+    "hash": "9a965d1efbcc280dc994f38220dc37e88fd64de1fd64fda562e477ea88ad7df9",
+    "offer": "finalpage/2023-03-21/1216169468.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123184": {
+    "cap": true,
+    "hash": "27d49040a7a39d183fbdc74fbc9b8a15de1d884f275f4c66f916de0f47be69da",
+    "offer": "finalpage/2023-03-21/1216169153.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123185": {
+    "cap": true,
+    "hash": "ec4e4ce5723edf0913539cedc8ce0ac188cff790668907f3ed1d11815263e98a",
+    "offer": "finalpage/2023-03-29/1216246718.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123186": {
+    "cap": true,
+    "hash": "cddb093014272748d6eb3d9d8c8f312c3251829a85b648a740d4d0afa1cec814",
+    "offer": "finalpage/2023-03-29/1216247201.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123187": {
+    "cap": true,
+    "hash": "ae601c44d69bcc22f6bcb4c92496d04e44b576d5b14f19f6bdf39dcc1b276397",
+    "offer": "finalpage/2023-03-31/1216273921.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123188": {
+    "cap": true,
+    "hash": "0535cb5605a5814b6038ad2e9e0672dd1bf7cf98c6c1c243f3db61d5e1bc2dd6",
+    "offer": "finalpage/2023-03-31/1216277492.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123189": {
+    "cap": true,
+    "hash": "7932dd05b5e1b941b1f8f07e9c3118b85f6974e22a370679f865c4f9a8af18fb",
+    "offer": "finalpage/2023-04-03/1216298005.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123190": {
+    "cap": true,
+    "hash": "8ca33b75a1e61c5e493495d2f85e6258b5a5856e9d31a2dab4fe894cf6dce22d",
+    "offer": "finalpage/2023-04-04/1216320755.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123191": {
+    "cap": true,
+    "hash": "b70461241f3ffa51221f563b6925b42b3943a2c27151337ebc6390e5f43a182d",
+    "offer": "finalpage/2023-04-06/1216331411.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123192": {
+    "cap": true,
+    "hash": "7353d42a7e04633a2fd32bf63bbe8882e3d6a98ed62b8d4aa5e6561a7a0b4f02",
+    "offer": "finalpage/2023-04-11/1216371013.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123193": {
+    "cap": true,
+    "hash": "b6c2b77aaeaafda0a5be14cbb55f4dc5d84c4a56439d2309640162ef21dc7864",
+    "offer": "finalpage/2023-04-11/1216371119.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123194": {
+    "cap": true,
+    "hash": "ab2398cb8c664b57c363140d2be3920a26cf2c6597f0dd829885ca277bf8aab3",
+    "offer": "finalpage/2023-04-12/1216380803.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123195": {
+    "cap": true,
+    "hash": "d7dce1370f4f9c2523a7b78e89f1a87926b6f2eb69d96918de552e3f2445a1b5",
+    "offer": "finalpage/2023-04-12/1216392106.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123196": {
+    "cap": true,
+    "hash": "b7d6da2ac24e2ea393908b6e81afb6143a537189d68b95f06497d6c62662d924",
+    "offer": "finalpage/2023-04-14/1216405645.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123197": {
+    "cap": true,
+    "hash": "253d306a0a18c769500a22452258f62230f81a90b864d438456310f8caefac52",
+    "offer": "finalpage/2023-04-29/1216691845.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123198": {
+    "cap": true,
+    "hash": "c3a15352d976e610c245247e130a549f485518b49fae8d76a3ef855ecee8f482",
+    "offer": "finalpage/2023-06-06/1216993923.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123199": {
+    "cap": true,
+    "hash": "e696711704f6b392915f3f77a4eedc9fd707bd62986b80d96b5a7581daa18492",
+    "offer": "finalpage/2023-06-08/1217013428.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123200": {
+    "cap": true,
+    "hash": "52b4ee05c57bcd0ff53a3dfc66320edb017f9ec91db250dabb4a854fb124ed34",
+    "offer": "finalpage/2023-06-21/1217107707.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123201": {
+    "cap": true,
+    "hash": "6ffe906b1e49254fb57251e280250c93c7fb56b1a7f1567c0a5d10d3c2c75fa0",
+    "offer": "finalpage/2023-06-21/1217107044.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123202": {
+    "cap": true,
+    "hash": "174df03feb93151535eb2c641c22202437f977f22e447a6e6e429e7e0051294a",
+    "offer": "finalpage/2023-06-29/1217156715.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123203": {
+    "cap": true,
+    "hash": "000c35f65eb1b53161e423c1cee0e53828ca582cc3c297cbb0b999e35aba2cbf",
+    "offer": "finalpage/2023-06-29/1217156554.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123204": {
+    "cap": true,
+    "hash": "d15dd1499adac772c312fd67e3dc4e06dd8da3536663497d57498529adb6cd2e",
+    "offer": "finalpage/2023-07-11/1217265251.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123205": {
+    "cap": true,
+    "hash": "613ab5c0f5ccaf330e9dedcb3239a1d36a0495adadc26ef6602971b144483a73",
+    "offer": "finalpage/2023-07-13/1217284594.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123206": {
+    "cap": true,
+    "hash": "ec0c33626e18f5518511fa041a9d402d7bf5b64d932e83d6fcbd0f29b9776952",
+    "offer": "finalpage/2023-07-18/1217317124.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123207": {
+    "cap": true,
+    "hash": "bbc3f6ab091725a69710f51aa78f0d4de516ee42ce1dee987de65ea7cfc5b464",
+    "offer": "finalpage/2023-07-19/1217323747.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123208": {
+    "cap": true,
+    "hash": "1d66a84cebf5575b7f54077fdf52c4809e82eb84fd806e284f87f46370d5f8d1",
+    "offer": "finalpage/2023-07-20/1217334131.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123209": {
+    "cap": true,
+    "hash": "ccbd791e432a945097140c9348b6830c6cf90ef90ce362866f4f856ceb1cf216",
+    "offer": "finalpage/2023-07-24/1217361910.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123210": {
+    "cap": true,
+    "hash": "df1d4722b537139b2c1f39244a61cea519d809fa5ba713644f87177b2deaa243",
+    "offer": "finalpage/2023-07-25/1217376325.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123211": {
+    "cap": true,
+    "hash": "a079c60d19f79e16c26dcf707153fceb62162fa1c19b163a4fed6492d6da8ff1",
+    "offer": "finalpage/2023-07-25/1217375850.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123212": {
+    "cap": true,
+    "hash": "aa172353965f3d6fea41c092c2938f1e50c9c1a4db03d0a7aca72eff0188347a",
+    "offer": "finalpage/2023-07-25/1217376825.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123213": {
+    "cap": true,
+    "hash": "a8af044121602384ed6b1ae5ecd5c7c2f2bd132fbc4188adb6f2c6b130e6b6ac",
+    "offer": "finalpage/2023-07-26/1217386199.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123214": {
+    "cap": true,
+    "hash": "b7f1fa7dc0e5c67416e70a7784abf312d3016d270a10835894b20a39e97c090a",
+    "offer": "finalpage/2023-07-27/1217395317.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123215": {
+    "cap": true,
+    "hash": "d33533fcb93093f0284c00067f8ee05a86af5caa467b9f9b53a98dc605ac495d",
+    "offer": "finalpage/2023-08-01/1217433169.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123216": {
+    "cap": true,
+    "hash": "024495d9f6b97b2608377f4b823961504bbe5256a2db25c788bfe07aece0523d",
+    "offer": "finalpage/2023-08-02/1217445062.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123217": {
+    "cap": true,
+    "hash": "9280cc59d9936cc9b24609e17799fdcf444be867cd5860064fe3ad8adda96e18",
+    "offer": "finalpage/2023-08-04/1217460826.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123218": {
+    "cap": true,
+    "hash": "aefd10ebd7f41779ae27648e4693840c07ef64d8ff7fe1e89f102ea81959fb6d",
+    "offer": "finalpage/2023-08-08/1217479851.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123219": {
+    "cap": true,
+    "hash": "c4c0a200c25c9cdf309b07e13b53eab9c9ec70f382d217429c1100f2d3bb90bb",
+    "offer": "finalpage/2023-08-09/1217492201.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123220": {
+    "cap": true,
+    "hash": "f6b52b05bd6eefae6da9102c91e71d777408531ae1be810c919d4abadd43f6b7",
+    "offer": "finalpage/2023-08-16/1217544359.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123221": {
+    "cap": true,
+    "hash": "611f103d24098450eb2ac6028b274958fcb5b7f2e546be9639b5dd4c80ca6b99",
+    "offer": "finalpage/2023-08-21/1217577379.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123222": {
+    "cap": true,
+    "hash": "682cb642b4e50b20df891de0be169c6b973ade681cdd26ec7e5846c248a791dd",
+    "offer": "finalpage/2023-09-06/1217785124.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123223": {
+    "cap": true,
+    "hash": "cdb8b740e9648c5c8bf5b4b8b6eca9c4cc6cebba3264a6498ff2938c0e840d7b",
+    "offer": "finalpage/2023-09-13/1217835207.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123224": {
+    "cap": true,
+    "hash": "1549e6b562024659c2b51ec8f1cc3a5f313a9b5cc6fc51dad58270f02eaa21e6",
+    "offer": "finalpage/2023-09-15/1217859804.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123225": {
+    "cap": true,
+    "hash": "3ed746404a9a2d7a70c77916d6f96efcd5e457316eed86d06777ee1ec3c361d4",
+    "offer": "finalpage/2023-09-28/1217971385.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123226": {
+    "cap": true,
+    "hash": "3b97086eff755647c8f2bdddcb2920397f439d0a2d47acbada091326ee7bb0f1",
+    "offer": "finalpage/2023-10-12/1218014935.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123227": {
+    "cap": true,
+    "hash": "5b06b3779e9181ead337d953016b56d900d06796145caf301abcfd70298ab703",
+    "offer": "finalpage/2023-10-18/1218061706.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123228": {
+    "cap": true,
+    "hash": "5d2b9229a46e696ff50e13f16ce4cdb5481375bc16a42427e38b298f02993527",
+    "offer": "finalpage/2023-10-18/1218063009.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123229": {
+    "cap": true,
+    "hash": "9792dc7d16986dcc16d7e97b9e87401b246508f32b79cfbf1075467f98391cc2",
+    "offer": "finalpage/2023-10-19/1218078074.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123230": {
+    "cap": true,
+    "hash": "8de83f818d0b9ec0614e081d3fa47ce070e45ba71d6148322e94415194d41280",
+    "offer": "finalpage/2023-11-07/1218269920.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123231": {
+    "cap": true,
+    "hash": "b4f7b86d8ecb172c83efc6f9cc5ca099cbad316f290011f2a8c4df2e3adf7d36",
+    "offer": "finalpage/2023-11-07/1218270819.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123232": {
+    "cap": true,
+    "hash": "c2f6b75a63ef61f4ca9cfda9cbb548b09e02604cfd83ef02cafdfb334cc069dc",
+    "offer": "finalpage/2023-11-23/1218409358.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123233": {
+    "cap": true,
+    "hash": "4519078808f8e19d007a5ae07a3814b0a111962a14c245bf3f755df8f701713f",
+    "offer": "finalpage/2023-11-27/1218433493.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123234": {
+    "cap": true,
+    "hash": "b5d74be2f115ecde034d0f44145ec945883c6fbc77f3c47fd735f7ceded361a1",
+    "offer": "finalpage/2023-12-07/1218536224.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123235": {
+    "cap": true,
+    "hash": "adef9bd58f3fb7f733e0405f12840b816e0321e5ed2ae158dd0b403f9055773d",
+    "offer": "finalpage/2023-12-19/1218656679.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123236": {
+    "cap": true,
+    "hash": "53ba428d68c3973b1cffaa3687bcdfb7620e402c27f628c6368b333191b99cb9",
+    "offer": "finalpage/2023-12-20/1218667015.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123237": {
+    "cap": true,
+    "hash": "2ed34fa905d2bd3f07571e9861a9ff24d66f09f392208f8372b8d453ab01ca03",
+    "offer": "finalpage/2024-01-02/1218771178.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123238": {
+    "cap": true,
+    "hash": "7e441ebf033d87c8a26e315e26b5e7121e57f830b24b7c3bf1c92009b9ba5c07",
+    "offer": "finalpage/2024-01-09/1218831939.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123239": {
+    "cap": true,
+    "hash": "9d431d22a2bff51a448919898d27730123e06e2ed2d9a71e59da7a2ff20bc9aa",
+    "offer": "finalpage/2024-01-17/1218917245.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123240": {
+    "cap": true,
+    "hash": "6539b11eb721164e66c2dee5d96ee4a0536df62ae9aad967549c88d8d4ba9a35",
+    "offer": "finalpage/2024-01-29/1219011675.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123241": {
+    "cap": true,
+    "hash": "ab67ccf7ad182e24f01bf3b76d9c52d2a944c5c7274d0a170823d1e3b4c667f3",
+    "offer": "finalpage/2024-07-03/1220520223.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123242": {
+    "cap": true,
+    "hash": "070897265d9c25452c94c452f3c1d8779d39c0b2d97118d08b2bedd1c6a3be2a",
+    "offer": "finalpage/2024-07-04/1220528124.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123243": {
+    "cap": true,
+    "hash": "900e3a25dc5c8794682898de306d7d398f3b4d9ad0a3443f6800ef715ed94033",
+    "offer": "finalpage/2024-07-08/1220541579.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123244": {
+    "cap": true,
+    "hash": "a4d85253bb448ef59e35b57959368cc16de237cd7bd8aa69c8d6f86a3a67589a",
+    "offer": "finalpage/2024-07-30/1220747079.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123245": {
+    "cap": true,
+    "hash": "9b641039dae4ac9e353173247e0419367856a645667aad2c584ad5b5129742b7",
+    "offer": "finalpage/2024-08-12/1220835165.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123246": {
+    "cap": true,
+    "hash": "a91bac593b2e4809e5795d071b03994b9f9e47c73fb5486fb0d38e1e3f55c001",
+    "offer": "finalpage/2024-08-14/1220862383.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123247": {
+    "cap": true,
+    "hash": "3495ade689544aea3ba86d701a3161b920b1e288a46ea4a91fc951e1241f1dc0",
+    "offer": "finalpage/2024-08-14/1220862365.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123248": {
+    "cap": true,
+    "hash": "9aa230c9bc07293c6902b7fce5b53d78ecf70f72d0b20a7204e1b7d79fd68d68",
+    "offer": "finalpage/2024-08-19/1220894924.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123249": {
+    "cap": true,
+    "hash": "82b4257e3c1738389fb52587828096da0624253557b5b1bfb177716ee878c8bc",
+    "offer": "finalpage/2024-10-22/1221451837.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123250": {
+    "cap": true,
+    "hash": "c81298b40ef85693112aafa5fdd3c63f743d23fcc050fd4a5c8ff13a8d99b24b",
+    "offer": "finalpage/2024-11-05/1221627206.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123251": {
+    "cap": true,
+    "hash": "4e41297d0f8877b8816877ec86bbe7d151b8b2d8bdddaf1a11603133caa16c9a",
+    "offer": "finalpage/2024-12-19/1222066056.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123252": {
+    "cap": true,
+    "hash": "58e201f71795b0527446d57249b716fb080e17163738341eef5c47a7f681ca6f",
+    "offer": "finalpage/2025-01-03/1222211031.pdf",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123253": {
+    "cap": true,
+    "hash": "5a7df504d73ac15e0340ee519c2fe80054705697d6e3228d14c5d05489699f47",
+    "offer": "finalpage/2025-03-11/1222760206.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123254": {
+    "cap": true,
+    "hash": "65f29e2c4ad5951b2282a08d412af349700ca4ddd5dd961dd5e0e68a927cd2b3",
+    "offer": "finalpage/2025-03-20/1222845668.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123255": {
+    "cap": true,
+    "hash": "6f345c5c212f1bfc29704971685e177311c36977f439e1175518331dbf32bbcd",
+    "offer": "finalpage/2025-03-31/1222948005.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123256": {
+    "cap": true,
+    "hash": "afb975a5c3acabb97ddcfb5691b101105e6a5019c0d62941d682ba6b2eafae51",
+    "offer": "finalpage/2025-05-27/1223683789.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123257": {
+    "cap": true,
+    "hash": "ada589b12c8238d34ea406cb7e36674a0c7989e8a4d3965b94b1a87706a665cc",
+    "offer": "finalpage/2025-06-12/1223848750.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123258": {
+    "cap": true,
+    "hash": "b6d62eb9b0c881e42301e8f26054591ad12d193339ad95516380a3070bb6a71d",
+    "offer": "finalpage/2025-08-26/1224573761.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123259": {
+    "cap": true,
+    "hash": "5045183ae4846c5dc97ba43b6dd027d28ffb68092b522a6d1d489ecce176ffb0",
+    "offer": "finalpage/2025-10-15/1224712024.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123260": {
+    "cap": true,
+    "hash": "f736145ea8bd95239fb52272eeb6e04a28bea0bb0e9cd6fe6ed92c1bfa1ca391",
+    "offer": "finalpage/2025-11-05/1224787276.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123261": {
+    "cap": true,
+    "hash": "de3a7c6ccdb14dbeae8fb83a3e82f6cf24100e11e371d2d018c719fdecdcb965",
+    "offer": "finalpage/2025-12-03/1224845754.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123262": {
+    "cap": true,
+    "hash": "ec4942a99d351b2cd23b5511019c15fbee2e60f6accf2053a489db17f14d7bb2",
+    "offer": "finalpage/2025-12-09/1224859934.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123263": {
+    "cap": true,
+    "hash": "da2547dad556a5408f29b98971de65e95ebad3d6363395d33b6dfb2bc69043de",
+    "offer": "finalpage/2025-12-11/1224867611.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123264": {
+    "cap": true,
+    "hash": "d21335bd1418eb45211e02e110aecf0ef20d1e192bdb159222679ccfa95f59c1",
+    "offer": "finalpage/2025-12-24/1224894954.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123265": {
+    "cap": true,
+    "hash": "2015e77ae8de5735fe0f933e667f376dac3cfd6c31716bfda50d4cda95692e7e",
+    "offer": "finalpage/2026-01-14/1224932512.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123266": {
+    "cap": true,
+    "hash": "e05d8f9d302c5302a3cfcee0d3ca54f4387668905aa177adf8f99d46e3f60b18",
+    "offer": "finalpage/2026-03-16/1225009257.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123267": {
+    "cap": true,
+    "hash": "45495a7d611b31236ff1eda3737ea7ed944c3d20f3a7cd75b08191b06cff9691",
+    "offer": "finalpage/2026-04-14/1225100075.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123268": {
+    "cap": true,
+    "hash": "5457fe37d9e71f291a4cdb13ff71beffec04ef411d5aae4c2fddb18162b9e0ad",
+    "offer": "finalpage/2026-04-15/1225102005.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123269": {
+    "cap": true,
+    "hash": "93741f948bb17514f004c73d4c2910961c18b191b04fc14112d8e3152a654e7e",
+    "offer": "finalpage/2026-04-16/1225107993.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123270": {
+    "cap": true,
+    "hash": "9c2eaec17218130cba4a3625f0c61a912bf44b3af9643a23f33d1be6fbcc21db",
+    "offer": "finalpage/2026-05-28/1225334217.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123271": {
+    "cap": true,
+    "hash": "cc4589a5f586528fb0b96046b55c1ea671f9e6be25c77c5981a9a5380680f049",
+    "offer": "finalpage/2026-05-29/1225336553.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123272": {
+    "cap": true,
+    "hash": "295f2a3d590f6b497008a13cbb267b5f979f6e3da32a23d58fbd66e1e0fd2fd7",
+    "offer": "finalpage/2026-06-09/1225358455.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123273": {
+    "cap": true,
+    "hash": "cabb4621a5781701d7726ed8367246ab9f223060e06057b10556141b5f471aa4",
+    "offer": "finalpage/2026-06-15/1225369367.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123274": {
+    "cap": true,
+    "hash": "ff521039e7d6f621a69cd7bfbd2ced4fff73a0a9219f75a18b1ecc89df4d6d46",
+    "offer": "finalpage/2026-06-24/1225384349.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123275": {
+    "cap": true,
+    "hash": "4019306a0c8632b7be01439f86f740099cffdbe75f17e733561345479732dfdd",
+    "offer": "finalpage/2026-07-07/1225412238.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123276": {
+    "cap": true,
+    "hash": "3a14f51aa8e23e791c8413b37c5b73c767c706575ad7a066185e5fc815b1e2a2",
+    "offer": "finalpage/2026-07-16/1225426818.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123277": {
+    "cap": true,
+    "hash": "a1cc6549fc1e4e3d781ec0c48d5d17700d4429502e6d246eca42194c50eb5422",
+    "offer": "finalpage/2026-07-27/1225441444.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123278": {
+    "cap": true,
+    "hash": "063bcce2cf030ef57dd4076ebd0f6d0d7a8cb29c489a8a47d7e0f4800451f309",
+    "offer": "finalpage/2026-07-28/1225443886.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123279": {
+    "cap": true,
+    "hash": "5d93ff0ee750049c0a104899eb8327fde6b0948237e443a27fcf1f42cb925ac9",
+    "offer": "finalpage/2026-07-30/1225447303.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123280": {
+    "cap": true,
+    "hash": "aa5c75fa611e157b313754166902dacb180eb00a574be09600a5ebf9f3960a63",
+    "offer": "finalpage/2026-07-31/1225448867.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123281": {
+    "cap": true,
+    "hash": "b32e424074cae7769ad97adc58035c630150b1335220dd779a574923a9e50f39",
+    "offer": "finalpage/2026-08-04/1225456271.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123282": {
+    "cap": true,
+    "hash": "a512e0d863082ecb96b6deaf683b31ac587a1071f3a933e03e24e88631bfdd94",
+    "offer": "finalpage/2026-08-13/1225470842.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123283": {
+    "cap": true,
+    "hash": "b239227f656384745bdf3bc68df8a56f4338870ca7a721355a00939101140587",
+    "offer": "finalpage/2026-08-14/1225472669.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123284": {
+    "cap": true,
+    "hash": "a9e81fd4ed0f9c6ec4e418e62d3548458c7809f4c892801f1100de036cc2d2a5",
+    "offer": "finalpage/2026-08-17/1225475469.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123285": {
+    "cap": true,
+    "hash": "690d231ff149aea850b69870dd2b0a7ad9b43f72aa0922f3be6bb420412eb31b",
+    "offer": "finalpage/2026-09-08/1225551941.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123286": {
+    "cap": true,
+    "hash": "b8c3c28933eb2873f7a6fcfddb881db3629e84d5038e8cae9f2de564429e7d80",
+    "offer": "finalpage/2026-09-21/1225573274.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123287": {
+    "cap": true,
+    "hash": "5e901e434efb8d5488f6b4266c387a85a25aac26141d61f5eb107e11ecd3657f",
+    "offer": "finalpage/2026-09-23/1225577597.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123288": {
+    "cap": true,
+    "hash": "92a609dfcf14b41cdeaa1fe9cb88e9c90471646f45eddea15de28bab61868997",
+    "offer": "finalpage/2026-09-24/1225580001.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123289": {
+    "cap": true,
+    "hash": "61e907991bc81e8bc7ad589ca184f7272bff68bec3f670c5f42dfb5f37d43ef0",
+    "offer": "finalpage/2026-10-14/1225603538.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123290": {
+    "cap": true,
+    "hash": "c6c0589cd6a31eb67a39a33fca274281788cccb38a91f88b51ae796f49740432",
+    "offer": "finalpage/2026-10-16/1225607458.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "123291": {
+    "cap": true,
+    "hash": "e32b000f43c509559c42b729c469d96ea3e383be9ba7a9c803f1d22a172cf820",
+    "offer": "finalpage/2026-10-27/1225627233.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127068": {
+    "cap": true,
+    "hash": "9867213a448adccfbca5708e62d97d89857899c586252abbe40f42a68ec85ae5",
+    "offer": "finalpage/2022-08-10/1214261098.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127069": {
+    "cap": true,
+    "hash": "aebcd5833ae5305f64ef7728dc0778da92e72123182f8990b333205a7591bb14",
+    "offer": "finalpage/2022-08-10/1214261211.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127070": {
+    "cap": true,
+    "hash": "8ff826a2fea466a3916903f507e64314bf1d03a22d99f4825c3726990ac8707b",
+    "offer": "finalpage/2022-08-13/1214288462.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127071": {
+    "cap": true,
+    "hash": "282c1941ab65179a19be1838e3bdc28d365b7aabfdff64aa9ee616c9e79a95c9",
+    "offer": "finalpage/2022-08-18/1214319897.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127072": {
+    "cap": true,
+    "hash": "15d80107586a401ae176bb33a9ec9daff25c10603d68b903811dabbdc21e2c3b",
+    "offer": "finalpage/2022-09-20/1214630306.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127073": {
+    "cap": true,
+    "hash": "bab93bd8ccfc731a78ba999cf139502472b3c3865ef5ecf0636759cf5f25c490",
+    "offer": "finalpage/2022-09-21/1214636452.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127074": {
+    "cap": true,
+    "hash": "341ca68444cbb5f5bd2d4be98c5fdaffc486b9690addc5e43c678debf161200a",
+    "offer": "finalpage/2022-10-11/1214741526.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127075": {
+    "cap": true,
+    "hash": "c10eb78d72badb241d585397d65169e3e488566bfcbfa138977847fa2ee1fa1d",
+    "offer": "finalpage/2022-10-17/1214794767.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127076": {
+    "cap": true,
+    "hash": "9b4de3b6fd9faa1edb114e0e62c3333669bea9bde515b0eaec93025114e9b8db",
+    "offer": "finalpage/2022-10-21/1214854841.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127077": {
+    "cap": true,
+    "hash": "87c869f433e4bde273377542c63bbb259c4c996159e17695c5daa466bc4793ad",
+    "offer": "finalpage/2022-11-30/1215232829.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127078": {
+    "cap": true,
+    "hash": "5c7de3db0e03a506774dd4929829f97e01824803b7a2af1993a25399d6ea8832",
+    "offer": "finalpage/2022-12-12/1215319357.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127079": {
+    "cap": true,
+    "hash": "66422cac3db6d42f297d7ca80790b260e165ae3e56034aa1a22f1f95fb7c0f15",
+    "offer": "finalpage/2022-12-14/1215345303.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127080": {
+    "cap": true,
+    "hash": "85da72976d16755f0c8f376c8c22439ec736e5f27bbdb84c1fa80f8ee1be77a0",
+    "offer": "finalpage/2022-12-28/1215464846.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127081": {
+    "cap": true,
+    "hash": "f716cd9a5fe8fb7984cbd01956b2a7d1123bd7a1cb24ccfbacba5f17285d603b",
+    "offer": "finalpage/2023-03-01/1216004121.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127082": {
+    "cap": true,
+    "hash": "80446a5e4ea8a78e8f4ac1531b0dfcd7b5a2c8454f88c73a7a6bcc31a267ec2a",
+    "offer": "finalpage/2023-03-07/1216056089.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127083": {
+    "cap": true,
+    "hash": "618d43a053cd76e57502693c922223a6e8e7f4c47344db5fd0597db8f6717498",
+    "offer": "finalpage/2023-03-22/1216180355.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127084": {
+    "cap": true,
+    "hash": "7cc73bd68e91aa1ce9e5e56b6eba76a2d9e78a78a423627b46c3b718f9362241",
+    "offer": "finalpage/2023-03-23/1216192182.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127085": {
+    "cap": true,
+    "hash": "7c14679fd9dd8a4a9cff4cfe0041eba07883e8860c66c3c63efdb3d1c1579094",
+    "offer": "finalpage/2023-04-07/1216345478.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127086": {
+    "cap": true,
+    "hash": "28fd5564bbc5cba42b0b830e670b4bf2dee02a6b25e92d2fa29d3a2a8a3f1d12",
+    "offer": "finalpage/2023-06-08/1217013139.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127087": {
+    "cap": true,
+    "hash": "6ae85b58dfe8be80e0c6cfc3d3cc1f0dec3314c83efcee0b2474c594f4e4b236",
+    "offer": "finalpage/2023-06-12/1217030222.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127088": {
+    "cap": true,
+    "hash": "ef75fba0e7e8a20197a27c5811d0e0d00e9721ec74027ad59e0d540957e60c9a",
+    "offer": "finalpage/2023-06-29/1217155439.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127089": {
+    "cap": true,
+    "hash": "7005f5ca9f280f6f8a1e15e82ad7478654d8ec7ee05557424bce6b7a46c41ac1",
+    "offer": "finalpage/2023-07-14/1217293812.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127090": {
+    "cap": true,
+    "hash": "198c8be10d22e6339b70c50510ac8564117b4c0e88b8c2bc3c8e0e31da4dcf04",
+    "offer": "finalpage/2023-07-20/1217334544.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127091": {
+    "cap": true,
+    "hash": "e6adc14ce7f178563fb1df9be1090f70087d29d1c96854d04127793d28d6060d",
+    "offer": "finalpage/2023-08-21/1217576789.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127092": {
+    "cap": true,
+    "hash": "6d2fd0801bde3343fb87895e5227954953314763dbfc4d9215f49348ebfacb9b",
+    "offer": "finalpage/2023-09-19/1217886496.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127093": {
+    "cap": true,
+    "hash": "0790b48fb0c20a3bcd09e235849b734d95f13b33efa30a47ccac4b7dd909c99b",
+    "offer": "finalpage/2023-10-13/1218022062.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127094": {
+    "cap": true,
+    "hash": "e88b946741bf0013e1f0946aa10f74d0531e1afd84630bbd60348b3cf4d5517d",
+    "offer": "finalpage/2023-10-14/1218032504.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127095": {
+    "cap": true,
+    "hash": "eeb5d8856f498c64315b3a3777791749dd501475ec37dd7d5731ffdb7809c08e",
+    "offer": "finalpage/2023-10-16/1218033089.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127096": {
+    "cap": true,
+    "hash": "533915cafb83a0512d47fde3399160ed6ce66c2c3b43ba40807b3056db5e39fc",
+    "offer": "finalpage/2023-10-23/1218110532.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127097": {
+    "cap": true,
+    "hash": "9117a421d087f6de8d12e3d93f88476b42b562721cddeb9e2811cf64a056c5c1",
+    "offer": "finalpage/2023-10-24/1218123449.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127098": {
+    "cap": true,
+    "hash": "352fc8112a28f6b1b604770960808b87c05175daa94edc67182db4d3e10e46a4",
+    "offer": "finalpage/2023-11-22/1218394718.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127099": {
+    "cap": true,
+    "hash": "a55923df41c85083cd580fbadf8badc58b1a4925bc815b07dde00e52526c485d",
+    "offer": "finalpage/2023-12-04/1218498536.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127100": {
+    "cap": true,
+    "hash": "ee81c5295fe6c370e61293655be78693a294aa436ad6b0cf29dd3d1f25218088",
+    "offer": "finalpage/2023-12-19/1218657530.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127101": {
+    "cap": true,
+    "hash": "6aa2cd37195d8418ca9f8af6fba36c4b440f119cdf8a843f2d62e559dbb31f4a",
+    "offer": "finalpage/2023-12-20/1218666636.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127102": {
+    "cap": true,
+    "hash": "578230094c8535e3822f4959421d101095cc8035a40cedeb7c0f9d4766673627",
+    "offer": "finalpage/2023-12-21/1218675819.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127103": {
+    "cap": true,
+    "hash": "3a1119701ba8e7a51d09a0c89d5cf36f7ff35e63e5a4008b22a74cf37ac1f866",
+    "offer": "finalpage/2023-12-29/1218751488.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127104": {
+    "cap": true,
+    "hash": "8bfd630c9abf2ebae1b1b92875c4fe3e5b525a710a03653b3063bf40305200d2",
+    "offer": "finalpage/2024-01-23/1218969887.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127105": {
+    "cap": true,
+    "hash": "3a9755ddb1af12432bee86f52ab51ebe32133cbee2f5535f279a73ead82d68cb",
+    "offer": "finalpage/2024-01-30/1219028927.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127106": {
+    "cap": true,
+    "hash": "8990612214ebb822444152fea024b39bd58c7a01e58e7901726a1eccd82d59b2",
+    "offer": "finalpage/2024-08-09/1220825058.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127107": {
+    "cap": true,
+    "hash": "03c245f7b6d9d124c39f817497221e9051d760d9c3535f0c9280d2598fee2cc8",
+    "offer": "finalpage/2024-11-14/1221713510.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127108": {
+    "cap": true,
+    "hash": "a0c9a2bd769dbefc94c99963dfebad988720f0e69089bab4846afa197c02bb4e",
+    "offer": "finalpage/2025-03-26/1222895276.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127109": {
+    "cap": true,
+    "hash": "909e4dc76203468a8af40da39c79e025386c6b71fe02e5449e542d0bd2ef663e",
+    "offer": "finalpage/2025-06-12/1223848717.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127110": {
+    "cap": true,
+    "hash": "02e5c041046824b3e01f9b80159dec85a88998c2731c9072622812d5dd198f92",
+    "offer": "finalpage/2025-07-07/1224085606.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127111": {
+    "cap": true,
+    "hash": "6556636f0f4e577fdea13e9cc7187a02ddd072800a125a0bacfa5ee02f8b2632",
+    "offer": "finalpage/2025-08-18/1224500138.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127112": {
+    "cap": true,
+    "hash": "4d31c08559d503613bd2a3581968f734395926cb5088a06be4570098ab3aa68a",
+    "offer": "finalpage/2026-01-14/1224932794.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127113": {
+    "cap": true,
+    "hash": "dc9b78dd9f2274edf806fc3dce8468b34ccf52f51b4b856b34c86c1b62798644",
+    "offer": "finalpage/2026-03-05/1224995637.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127114": {
+    "cap": true,
+    "hash": "83fa05299851b402b84b419da3b554b15657ce2a5bd82a468f39504d9c0ba7c3",
+    "offer": "finalpage/2026-06-24/1225384065.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127115": {
+    "cap": true,
+    "hash": "003ba5004027721e93bd05f1a3b88a691709a762b068dd4ed15d89e75a5bb936",
+    "offer": "finalpage/2026-07-22/1225436037.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127116": {
+    "cap": true,
+    "hash": "ce4389167dfbd7ff614f49a1235b94db96dab485d706d257e1f85bdb4c4c0330",
+    "offer": "finalpage/2026-09-15/1225564371.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127117": {
+    "cap": true,
+    "hash": "950571bbbccfd7244f27baf1508ea27a89114fa81a3289f26fe7f46cc1eff8d5",
+    "offer": "finalpage/2026-09-21/1225572950.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127118": {
+    "cap": true,
+    "hash": "ac4441f695c8129306d124b741442b04fca25e5221e44fd29f4d19dd7a37c0ad",
+    "offer": "finalpage/2026-10-13/1225602401.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127119": {
+    "cap": true,
+    "hash": "509aa093208f412ea9e90ec37ad468166689c8565ec5b9ed64691252cd684613",
+    "offer": "finalpage/2026-10-20/1225611334.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  },
+  "127120": {
+    "cap": true,
+    "hash": "819bf8d031a82194d78e8c3ca6a69535603b1ca04720b960105704437c3dfa2f",
+    "offer": "finalpage/2026-10-23/1225617312.PDF",
+    "pay": true,
+    "stock": true,
+    "sub": true
+  }
+}

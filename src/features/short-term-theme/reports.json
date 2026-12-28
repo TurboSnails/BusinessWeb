@@ -193,5 +193,6 @@
   "350": {"title": "年初持仓遇业绩预告下调暂卖十天", "dir": "short-term-revision-exit-2026-12-28", "chart": "viewer.html"},
   "351": {"title": "春节中盘的同行配对和复市量价", "dir": "short-term-cny-pairs-2026-12-28", "chart": "viewer.html"},
   "352": {"title": "业绩说明会记录披露与阴缩阳放", "dir": "short-term-visits-2026-12-28", "chart": "viewer.html"},
-  "353": {"title": "强赎预警后暂卖可转债五天", "dir": "short-term-cb-warning-2026-12-28", "chart": "viewer.html"}
+  "353": {"title": "强赎预警后暂卖可转债五天", "dir": "short-term-cb-warning-2026-12-28", "chart": "viewer.html"},
+  "354": {"title": "信用申购可转债，中签后首日开盘卖", "dir": "short-term-cb-lottery-2026-12-28", "chart": "viewer.html"}
 }
