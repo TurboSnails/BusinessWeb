@@ -2,8 +2,24 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+  <meta name="theme-color" content="#F1F5FA">
+  <script id="sky">
+    // 样式之前先定好天色和明暗，夜里打开不会先闪白屏。规则与 src/features/sky/sky.ts 相同（sky.test.ts 会比对）
+    ;(function (root, meta) {
+      var mode = null, h = new Date().getHours(), dark = false
+      try { mode = localStorage.getItem('live.sky') } catch (e) {}
+      try { dark = matchMedia('(prefers-color-scheme: dark)').matches } catch (e) {}
+      var phase = h < 5 || h >= 19 ? 'night' : h < 8 ? 'dawn' : h < 17 ? 'day' : 'dusk'
+      var night = mode === 'night' || (mode !== 'day' && (dark || phase === 'night'))
+      if (night) phase = 'night'
+      else if (phase === 'night') phase = 'day'
+      root.dataset.sky = phase
+      root.dataset.theme = night ? 'dark' : 'light'
+      meta.content = night ? '#0F1531' : { dawn: '#F5F4FA', day: '#F1F5FA', dusk: '#F7F4F3' }[phase]
+    })(document.documentElement, document.querySelector('meta[name="theme-color"]'))
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
   <title>指数全景｜宽基与行业估值分位</title>
   <meta name="description" content="A 股宽基、行业与主题指数的点位与估值分位，另附港股、美股主要宽基作跨境对照；详情含可自定义时段的位置象限与已核实相关 ETF。静态收盘数据包。">
   <link rel="canonical" href="https://business-web-black.vercel.app/index-panorama/">
