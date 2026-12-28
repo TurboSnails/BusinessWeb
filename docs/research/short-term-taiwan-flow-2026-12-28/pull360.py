@@ -1,22 +1,17 @@
 """Capture TWSE prices, flows and corporate actions. Reuse throttled L-318 client."""
 
-from pathlib import Path
 import sys
-from datetime import date, timedelta
+from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.with_name("short-term-tw-replica-2026-12-27")))
 import pull318 as client
 
 client.SOURCES.update(
+    full=client.SOURCES["f"].replace("ALLBUT0999", "ALL"),
     alt=client.SOURCES["cal"].replace("0050", "2330"),
-    action="rwd/zh/exRight/TWT49U?startDate={d}&endDate={end}&response=json",
+    halfyear="rwd/zh/exRight/TWT49U?startDate=20250101&endDate=20250630&response=json",
 )
-for m in range(1, 7):
-    end = date(2025, m + 1, 1) - timedelta(days=1)
-    client.SOURCES[f"adj{m}"] = client.SOURCES["action"].replace(
-        "{end}", f"{end:%Y%m%d}"
-    )
 
 
 def calendar(read):
@@ -43,10 +38,10 @@ def calendar(read):
 def collect(cache):
     cache.mkdir(parents=True, exist_ok=True)
     days = calendar(lambda k, d: client.get(cache, k, d))
+    client.get(cache, "full", "20250407")
+    client.get(cache, "halfyear")
     missing = []
-    for k, d in [(k, d) for d in days for k in ["p", "f"]] + [
-        (f"adj{m}", f"2025{m:02}01") for m in range(1, 7)
-    ]:
+    for k, d in [(k, d) for d in days for k in ["p", "f"]]:
         try:
             client.get(cache, k, d)
         except RuntimeError:

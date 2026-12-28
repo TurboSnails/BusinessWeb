@@ -199,5 +199,6 @@
   "356": {"title": "信用申购转债，早期单账户样本复核", "dir": "short-term-cb-history-2026-12-28", "chart": "viewer.html"},
   "357": {"title": "转债信用申购的缴款峰值与补款风险", "dir": "short-term-cb-reserve-2026-12-28", "chart": "viewer.html"},
   "358": {"title": "诉讼和解、撤诉和判决披露后的十日收益", "dir": "short-term-litigation-2026-12-28", "chart": "viewer.html"},
-  "359": {"title": "阴缩阳放与基金持仓变化", "dir": "short-term-fund-footprint-2026-12-28", "chart": "viewer.html"}
+  "359": {"title": "阴缩阳放与基金持仓变化", "dir": "short-term-fund-footprint-2026-12-28", "chart": "viewer.html"},
+  "360": {"title": "台股投信买入榜和五日收益", "dir": "short-term-taiwan-flow-2026-12-28", "chart": "viewer.html"}
 }
