@@ -1,4 +1,4 @@
-#date	2026-12-24
+#date	2026-12-25
 000001	平安银行	gn_rzrq,gn_wzbj,gn_byjj,gn_sbzc,gn_bxzc,gn_qszc,gn_szbd,gn_jjzc
 000002	万 科Ａ	gn_hHg,gn_rzrq,gn_qhgn,gn_bxzc,gn_QFIIzc,gn_szbd,gn_jjzc,gn_gqjl
 000006	深振业Ａ	gn_qhgn,gn_szbd
@@ -1175,7 +1175,7 @@
 002686	亿利达	gn_gykc,gn_zjtx,gn_zzgn
 002687	乔治白	
 002688	金河生物	gn_wscl
-002689	ST远智	gn_fd,gn_fn
+002689	远大智能	gn_fd,gn_fn
 002690	美亚光电	gn_3Ddy,gn_ka
 002691	*ST冀凯	gn_xaxq,gn_jjj
 002692	远程股份	
@@ -3092,10 +3092,10 @@
 600248	陕建股份	gn_sgn,gn_cgjr
 600249	两面针	gn_jrcg,gn_cgjr
 600250	南京商旅	
-600251	XD新疆冠	gn_lk,gn_xqzy,gn_skgn,gn_sbzc
+600251	新疆冠农	gn_lk,gn_xqzy,gn_skgn,gn_sbzc
 600252	中恒集团	gn_rzrq,gn_swym,gn_ka,gn_jrcg,gn_cgjr
 600255	鑫科材料	gn_ldc,gn_wjqy,gn_cdgn,gn_myyx,gn_cgjr
-600256	广汇能源	gn_tzh,gn_rzrq,gn_yyq,gn_yqgg,gn_bxzc,gn_jjzc,gn_xny
+600256	XD广汇能	gn_tzh,gn_rzrq,gn_yyq,gn_yqgg,gn_bxzc,gn_jjzc,gn_xny
 600257	大湖股份	gn_bjgn,gn_scp1,gn_rzrq,gn_czt,gn_tdlz,gn_tygn,gn_sygg,gn_yjys
 600258	首旅酒店	gn_zzgn,gn_fcss
 600259	中稀有色	gn_hnzm,gn_xqzy,gn_rzrq,gn_qszc
@@ -3516,7 +3516,7 @@
 600802	福建水泥	gn_hxxa,gn_jrcg,gn_cgjr
 600803	新奥股份	gn_stny,gn_swrl
 600805	悦达投资	gn_ljfl,gn_rzrq,gn_smx,gn_tsl,gn_yhfz,gn_cgjr
-600807	济高发展	gn_hjgn,gn_rzrq,gn_skgn,gn_zczr
+600807	ST高发	gn_hjgn,gn_rzrq,gn_skgn,gn_zczr
 600808	马钢股份	gn_hHg,gn_wjqy
 600809	山西汾酒	gn_bjgn,gn_rzrq,gn_jjzc
 600810	神马股份	gn_jaz
@@ -3750,7 +3750,7 @@
 601330	绿色动力	gn_ljfl
 601333	广深铁路	gn_hHg,gn_rzrq
 601336	新华保险	gn_hHg,gn_rzrq,gn_sbzc,gn_qszc
-601339	百隆东方	gn_myyx,gn_yjys,gn_byjj,gn_cgjr
+601339	XD百隆东	gn_myyx,gn_yjys,gn_byjj,gn_cgjr
 601360	三六零	
 601366	利群股份	
 601368	绿城水务	gn_wscl
@@ -3818,7 +3818,7 @@
 601789	宁波建工	gn_rzrq,gn_yjys
 601798	蓝科高新	gn_tzh,gn_zjtx,gn_yyq,gn_sgn
 601799	星宇股份	gn_wlw,gn_qcdz,gn_gqjl
-601800	中国交建	gn_fd,gn_hHg,gn_rzrq,gn_qszc,gn_QFIIzc
+601800	XD中国交	gn_fd,gn_hHg,gn_rzrq,gn_qszc,gn_QFIIzc
 601801	皖新传媒	gn_rzrq,gn_wjqy,gn_whzx
 601808	中海油服	gn_krb,gn_hHg,gn_rzrq,gn_hgzb,gn_yqgg,gn_byjj,gn_bxzc,gn_xtzc,gn_yq50
 601811	新华文轩	gn_hHg
@@ -4204,13 +4204,13 @@
 603402	陕西旅游	
 603406	天富龙	
 603407	长裕集团	
-603408	建霖家居	
+603408	XD建霖家	
 603409	汇通控股	
 603416	信捷电气	
 603418	友升股份	
 603421	鼎信通讯	
 603429	*ST集友	
-603435	嘉德利	
+603435	XD嘉德利	
 603439	三力制药	gn_zjtx
 603444	吉比特	
 603448	天博智能	
@@ -4501,7 +4501,7 @@
 605008	长鸿高科	
 605009	豪悦护理	
 605011	杭州热电	
-605016	百龙创园	gn_zjtx
+605016	XD百龙创	gn_zjtx
 605018	长华集团	
 605020	永和股份	
 605028	世茂能源	
@@ -5157,7 +5157,7 @@
 688711	宏微科技	
 688712	北芯生命	
 688716	中研股份	
-688717	XD艾罗能	
+688717	艾罗能源	
 688718	唯赛勃	
 688719	爱科赛博	
 688720	艾森股份	
@@ -5209,6 +5209,7 @@
 688809	强一股份	
 688811	有研复材	
 688813	泰金新能	
+688815	N羲禾	
 688816	易思维	
 688818	电科蓝天	
 688819	天能股份	gn_ndc
@@ -5310,7 +5311,7 @@
 920117	龙鑫智能	
 920118	太湖远大	
 920119	美德乐	
-920121	XD江天科	
+920121	江天科技	
 920122	中纺标	
 920123	芭薇股份	
 920124	南特科技	
