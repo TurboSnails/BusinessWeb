@@ -134,7 +134,7 @@ export default function EtfGuide(): JSX.Element {
         <PlainCard
           testId="etf-guide-plain"
           title="想长期投资，又不想挑个股？"
-          action={<>先做<Link to="/invest/start#start-assessment">入门自测</Link>，看看这笔钱多久会用到。适合长期投股票，再比较美国大盘基金 <a href="#broad" onClick={() => openFold('broad')}>{broadExamples}</a>。</>}
+          action={<>先做<Link className="etf-guide__first-step" to="/invest/start#start-assessment">入门自测</Link>，看看这笔钱多久会用到。适合长期投股票，再比较美国大盘基金 <a href="#broad" onClick={() => openFold('broad')}>{broadExamples}</a>。</>}
           rows={PLAIN_ROWS}
           note="大盘也会跌，历史上跌掉过一半。急着用的钱别放进来。"
         />

@@ -14,11 +14,12 @@
 }
 .risk-summary {
   --signal: #526070;
-  background: color-mix(in srgb, var(--signal) 6%, var(--bg-card));
+  --signal-wash: color-mix(in srgb, var(--signal) 6%, var(--bg-card));
+  background: var(--signal-wash);
   border-color: color-mix(in srgb, var(--signal) 26%, var(--bg-card));
 }
 .risk-summary[data-level="0"] { --signal: var(--tone-good); }
-.risk-summary[data-level="1"] { --signal: var(--tone-warn); }
+.risk-summary[data-level="1"] { --signal: var(--tone-warn); --signal-wash: #FAF4F0; }
 .risk-summary[data-level="2"] { --signal: var(--tone-bad); }
 .risk-summary[data-level="3"] { --signal: var(--tone-plum); }
 .risk-line { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; }
@@ -73,6 +74,17 @@
   .risk-summary p { font-size: 13px; }
   .risk-actions { margin-top: 8px; padding: 4px 0; }
   .risk-bottom { margin-top: 4px; }
+}
+/* 市场快览里的精简卡：只有标题用状态色，原因和做法用正文色 */
+.risk-brief .risk-summary { border-radius: 16px; }
+.risk-brief .risk-line small { color: var(--text-note); font-size: 13px; }
+.risk-brief .risk-reason { color: var(--text-primary); font-weight: 500; }
+.risk-brief .risk-do { color: var(--text-primary); }
+@media (min-width: 1024px) {
+  .risk-brief .risk-summary { padding: 24px 24px 18px; }
+  .risk-brief .risk-summary h2 { margin-top: 12px; }
+  .risk-brief .risk-summary p { font-size: 16px; }
+  .risk-brief .risk-summary .risk-reason { margin-top: 8px; }
 }
 .risk-evidence details > summary::before { content: none; display: none; }
 .risk-evidence .risk-tag { white-space: nowrap; }

@@ -5,11 +5,15 @@
   --bg-card: #FFFFFF;
   --text-primary: #352F2B;
   --text-secondary: #706861;
+  /* 说明文字、分组名：比 --text-secondary 深一档 */
+  --text-note: #5F5750;
   --accent: #457462;
   --accent-soft: rgba(69, 116, 98, 0.10);
   --accent-warm: #DB713F;
   --accent-warm-soft: rgba(219, 113, 63, 0.11);
   --border-subtle: #EDE7E0;
+  /* 列表行间的细线，比边框更浅 */
+  --border-soft: #F3EEE8;
   --up: #C4503F;
   --down: #3F9A62;
   /* 浅色底上的深色文字 */

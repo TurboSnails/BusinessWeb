@@ -1,28 +1,49 @@
 /* ETF 类型与风险：分层目录 + 紧凑条目（适合 / 风险并排，窄屏上下叠；跟踪、介绍和出处点开看） */
-.etf-guide__related { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 0; font-size: 0.9rem; }
-.etf-guide__related span { color: var(--text-secondary); }
-.etf-guide__related { align-items: center; }
-.etf-guide__related a { display: inline-flex; align-items: center; min-height: 32px; }
-.etf-guide__nav { display: grid; gap: 6px; margin-top: 12px; }
+.etf-guide { --page-title-leading: 1.2; }
+.etf-guide .page-head { margin-bottom: 32px; }
+.etf-guide .page-head h1.visually-hidden { margin-bottom: 16px; }
+
+/* 顶部结论卡：.page-head p 会清掉段落的边距和颜色，这里补回来 */
+.etf-guide .plain-card[data-tone] > h3 { margin-bottom: 8px; }
+.etf-guide .plain-card__do { margin-bottom: 16px; color: var(--text-note); }
+.etf-guide .plain-card__do b { color: var(--text-primary); }
+.etf-guide .plain-card__do a { color: var(--accent-ink); }
+.etf-guide .plain-card__do .etf-guide__first-step { font-weight: 600; }
+.etf-guide .plain-card__history { margin-top: 16px; color: var(--text-note); font-size: 1rem; line-height: 26px; }
+@media (min-width: 640px) {
+  .etf-guide .plain-card dl > div { padding: 10px 12px; }
+  .etf-guide .plain-card dt { font-size: 0.8125rem; line-height: 20px; }
+  .etf-guide .plain-card dd { margin-top: 2px; line-height: 24px; }
+}
+
+.etf-guide__related { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 8px 0 0; font-size: 0.875rem; line-height: 22px; }
+.etf-guide__related span { margin-right: 24px; padding-right: 24px; color: var(--text-note); }
+.etf-guide__related a { display: inline-flex; align-items: center; min-height: 32px; color: var(--accent-ink); }
+@media (max-width: 640px) { .etf-guide__related span { margin-right: 0; padding-right: 0; } }
+.etf-guide__nav { display: grid; gap: 8px; margin-top: 12px; }
 .etf-guide__layer-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
-.etf-guide__layer-name { flex: 0 0 8.5em; font-size: 0.8rem; font-weight: 600; color: var(--accent-ink, var(--accent)); }
-.etf-guide__layer-links { flex: 1 1 0; display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
-.etf-guide__layer-links a { min-height: 32px; display: inline-flex; align-items: center; }
+.etf-guide__layer-name { flex: 0 0 8.5em; font-size: 0.8125rem; font-weight: 600; line-height: 20px; color: var(--text-note); }
+.etf-guide__layer-links { flex: 1 1 0; display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.etf-guide__layer-links a { min-height: 32px; display: inline-flex; align-items: center; background: var(--bg-secondary); box-shadow: inset 0 0 0 1px var(--border-subtle); color: var(--text-primary); font-size: 0.875rem; line-height: 22px; text-decoration: none; }
+.etf-guide__layer-links a:hover { background: var(--accent-soft); color: var(--accent-ink); }
 .etf-guide__layer-links a:focus-visible,
 .etf-guide__related a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 @media (max-width: 640px) { .etf-guide__layer-nav { display: grid; } }
 
-.etf-layer { margin: 0 0 20px; }
+.etf-layer { margin: 0 0 32px; }
 .etf-layer__head {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px;
-  margin: 0 0 12px; padding: 6px 0; border-bottom: 2px solid var(--accent);
-  font-size: 0.85rem; color: var(--text-secondary);
+  margin: 0; padding: 6px 0; border-bottom: 1px solid rgb(49 95 79 / 30%);
+  font-size: 0.8125rem; color: var(--text-note);
 }
-.etf-layer__head strong { font-size: 1rem; color: var(--accent-ink, var(--accent)); }
-.etf-layer__head a { margin-left: auto; }
-.etf-layer__head a + a { margin-left: 0; }
+.etf-layer__head strong { font-size: 1.125rem; color: var(--accent-ink, var(--accent)); }
+.etf-layer__head a { margin-left: auto; color: var(--accent-ink); font-size: 0.875rem; }
+.etf-layer__head a + a { margin-left: 0; color: var(--accent-text); }
 .etf-school { scroll-margin-top: 90px; }
+/* 分层标题已是 18px，层内的折叠标题小一档 */
+.etf-school.pf-wrap .pf-summary h2 { font-size: 1rem; line-height: 24px; }
+.etf-school .pf-plain { line-height: 1.52; }
 .etf-school__list { display: grid; gap: 0; border-top: 1px solid var(--border-subtle, #e5e5e0); }
 
 .etf-item { padding: 12px 0; border-bottom: 1px solid var(--border-subtle, #e5e5e0); }
