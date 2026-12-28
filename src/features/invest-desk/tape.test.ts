@@ -87,6 +87,16 @@ it('美股区分成交异动与关注度，每组最多 5 行，标全市场路�
   expect(us[1].note).toMatch(/关注度/)
 })
 
+it('美股两榜独立更新，保留各自日期并排除晚于查询日的榜单', () => {
+  const earlier = '2026-12-15'
+  const data = { 'us-volume-surge': surge, 'us-trending': { ...trending, asOf: earlier } }
+  expect(tape('us', data, day).map(group => [group.title, group.date])).toEqual([
+    ['成交量异动', day],
+    ['关注度', earlier],
+  ])
+  expect(titles(tape('us', data, earlier))).toEqual(['关注度'])
+})
+
 it('非法 day、未来 asOf、坏结构不产出；yahoo 不可用时回退 apewisdom', () => {
   expect(tape('us', { 'us-volume-surge': surge, 'us-trending': trending }, '2026-13-40')).toEqual([])
   expect(tape('us', { 'us-volume-surge': { ...surge, asOf: '2026-12-17' }, 'us-trending': trending }, day)).toEqual([
@@ -130,11 +140,13 @@ it('真实样本：美股两份与 A 股板块可产出有限行，港股按通�
   const kpl = JSON.parse(readFileSync('public/data/kpl-plates.json', 'utf8'))
   const hk = JSON.parse(readFileSync('public/data/ths-tab-hk.json', 'utf8'))
   const usDay = volume.asOf
+  const dates = new Map([['成交量异动', volume.asOf], ['关注度', trend.asOf]])
   const us = tape('us', { 'us-volume-surge': volume, 'us-trending': trend }, usDay)
   expect(us.length).toBeGreaterThanOrEqual(1)
   expect(us.length).toBeLessThanOrEqual(2)
   for (const group of us) {
-    expect(group.date).toBe(usDay)
+    expect(group.date).toBe(dates.get(group.title))
+    expect(group.date <= usDay).toBe(true)
     expect(group.rows.length).toBeGreaterThan(0)
     expect(group.rows.length).toBeLessThanOrEqual(5)
     expect(group.note).toMatch(/美股样本/)
