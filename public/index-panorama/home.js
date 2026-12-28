@@ -24,7 +24,12 @@
     { code: '000688.SH', name: '科创50' }
   ];
   // 叠加线颜色按加入顺序分配；10 色对应同屏上限
-  var PALETTE = ['#1d5c9e', '#a8741a', '#0f6e56', '#c0392b', '#6b5ca5', '#1f8fb5', '#c8692f', '#5b6b7f', '#8a3d6b', '#4f7a28'];
+  // 图表颜色读 styles.css 的 --chart-*（昼夜两套）
+  function C(name, fallback) { return root.PanoTheme ? root.PanoTheme.color(name, fallback) : fallback; }
+  var PALETTE = ['#2E59A7', '#B06200', '#237A84', '#7A5FA8', '#B0447A', '#5E7320', '#A8502A', '#5B6785', '#2F7FB0', '#7A4B2E'];
+  PALETTE.forEach(function (fallback, i) {
+    Object.defineProperty(PALETTE, i, { enumerable: true, get: function () { return C('--chart-c' + (i + 1), fallback); } });
+  });
   var MAX_OVERLAY = 10;
   // 叠加默认组合：上证 / 沪深300 / 中证500（数据包里没有的代码自动跳过）
   var OVERLAY_DEFAULT = ['000001.SH', '000300.SH', '000905.SH'];
@@ -370,13 +375,12 @@
   }
 
   // ---------------- 区块：分类平均涨跌 ----------------
-  // 红涨绿跌连续色阶（±3% 封顶）：绿 #0f6e56 → 米 #e8d9a8 → 红 #c0392b
-  function mix(a, b, t) { return a.map(function (x, i) { return Math.round(x + (b[i] - x) * t); }); }
+  // 红涨绿跌连续色阶（±3% 封顶），用 color-mix 混进卡片底色，昼夜都压得住正文色
+  function mixCard(name, t) { return 'color-mix(in srgb, var(' + name + ') ' + Math.round(t * 45) + '%, var(--card))'; }
   function heatColor(v) {
-    if (!isNum(v)) return { bg: '#eef1f5', light: true };
-    var t = Math.max(-1, Math.min(1, v / 3)), mid = [232, 217, 168];
-    var rgb = t >= 0 ? mix(mid, [192, 57, 43], t) : mix(mid, [15, 110, 86], -t);
-    return { bg: 'rgb(' + rgb.join(',') + ')', light: Math.abs(t) < 0.45 };
+    if (!isNum(v)) return { bg: 'var(--line2)' };
+    var t = Math.max(-1, Math.min(1, v / 3));
+    return { bg: mixCard(t >= 0 ? '--up' : '--down', Math.abs(t)) };
   }
   function heatHTML() {
     var groups = dict(), order = [];
@@ -404,7 +408,7 @@
       var col = heatColor(avg);
       var excluded = mem.filter(function (m) { return used.indexOf(m) < 0; }).map(function (m) { return m.s.name + '（' + (m.q.date || '无数据') + '）'; });
       var title = c + '：' + (D ? D + ' 收盘，计入 ' + used.length + ' 只' + (skipped ? '；未计入（非本组同日）：' + excluded.join('、') : '') : '无同日涨跌数据');
-      return '<button type="button" class="heat-cell' + (col.light ? ' light' : '') + '" style="background:' + col.bg + '" data-action="cat" data-key="' + esc(c) + '" aria-pressed="' + (st.cat === c) + '" title="' + esc(title) + '" aria-label="' + esc(title + '，平均涨跌 ' + fmtPct(avg)) + '">' +
+      return '<button type="button" class="heat-cell" style="background:' + col.bg + '" data-action="cat" data-key="' + esc(c) + '" aria-pressed="' + (st.cat === c) + '" title="' + esc(title) + '" aria-label="' + esc(title + '，平均涨跌 ' + fmtPct(avg)) + '">' +
         '<span class="hn">' + esc(c) + '</span><span class="hv">' + fmtPct(avg) + '</span>' +
         '<span class="hm">' + (D ? esc(D.slice(5)) + ' · ' + used.length + '/' + mem.length + ' 只' + (skipped ? ' · ' + skipped + ' 只异日' : '') : '无同日数据') + '</span></button>';
     }).join('');
@@ -560,9 +564,7 @@
   function fmtCorr(v) { if (!isNum(v)) return '—'; var t = v.toFixed(2); return t === '-0.00' ? '0.00' : t; }
   function corrColor(v) {
     if (!isNum(v)) return { bg: 'var(--card-soft)', fg: 'var(--muted)' };
-    var a = Math.min(1, Math.abs(v));
-    var rgb = v >= 0 ? [18, 63, 109] : [200, 105, 47];
-    return { bg: 'rgba(' + rgb.join(',') + ',' + (0.08 + a * 0.82).toFixed(3) + ')', fg: a > 0.55 ? '#fff' : 'var(--text)' };
+    return { bg: mixCard(v >= 0 ? '--accent' : '--accent-warm', Math.min(1, Math.abs(v))), fg: 'var(--text)' };
   }
   function drawOverlay() {
     var ov = st.container && st.container.querySelector('#ovBody');
@@ -589,15 +591,15 @@
       ov.innerHTML = meta;
     } else {
       ov.innerHTML = '<div class="chart" id="ovChart" role="img" aria-label="多指数共同起点叠加走势图"></div>' + meta;
-      var ch = root.echarts.init(ov.querySelector('#ovChart'));
+      var ch = root.echarts.init(ov.querySelector('#ovChart'), root.PanoTheme ? root.PanoTheme.echarts() : null);
       st.charts.overlay = ch;
       ch.setOption({
         animation: false,
-        color: res.lines.map(function (l) { return colorOf[l.code] || '#5b6b7f'; }),
+        color: res.lines.map(function (l) { return colorOf[l.code] || C('--chart-c8', '#5B6785'); }),
         grid: { left: 46, right: 16, top: 30, bottom: 52 },
-        tooltip: { trigger: 'axis', confine: true, axisPointer: { type: 'cross', snap: true, crossStyle: { color: '#718096', type: 'dashed', width: 1 } }, valueFormatter: function (v) { return isNum(v) ? v.toFixed(2) : '—'; } },
-        xAxis: { type: 'category', data: res.dates, boundaryGap: false, axisLabel: { color: '#94a3b8' }, axisLine: { lineStyle: { color: '#e2e8f0' } } },
-        yAxis: { type: 'value', scale: true, name: '起点=100', nameTextStyle: { color: '#94a3b8' }, axisLabel: { color: '#94a3b8' }, splitLine: { lineStyle: { color: '#f0f3f7' } } },
+        tooltip: { trigger: 'axis', confine: true, axisPointer: { type: 'cross', snap: true, crossStyle: { color: C('--chart-axis', '#7F8AA3'), type: 'dashed', width: 1 } }, valueFormatter: function (v) { return isNum(v) ? v.toFixed(2) : '—'; } },
+        xAxis: { type: 'category', data: res.dates, boundaryGap: false },
+        yAxis: { type: 'value', scale: true, name: '起点=100' },
         // 不拦截 touchmove 默认动作：配合 CSS touch-action: pan-y，手机竖滑滚动页面
         dataZoom: [{ type: 'inside', preventDefaultMouseMove: false }, { type: 'slider', height: 18, bottom: 10 }],
         series: res.lines.map(function (l) {

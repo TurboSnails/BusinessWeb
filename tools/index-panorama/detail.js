@@ -26,17 +26,26 @@
     profitExp: ['价格/PE', '点']
   };
   var FIELDS = ['price', 'chg', 'pe', 'pb', 'dy', 'mcap', 'amt', 'turn', 'eps', 'roe', 'bps', 'volume', 'np'];
-  var COLORS = {
-    primary: '#1d5c9e', gold: '#a8741a', band: 'rgba(168,116,26,0.10)', grid: '#eef1f5',
-    text: '#94a3b8', up: '#c0392b', down: '#0f6e56', dd: '#0f6e56', ddFill: 'rgba(15,110,86,0.14)',
-    bar: 'rgba(107,92,165,0.55)', zoneLow: 'rgba(15,110,86,0.08)', zoneMid: 'rgba(232,217,168,0.22)', zoneHigh: 'rgba(192,57,43,0.07)'
-  };
+  // 图表颜色读 styles.css 的 --chart-*（昼夜两套）
+  function C(name, fallback) { return root.PanoTheme ? root.PanoTheme.color(name, fallback) : fallback; }
+  var COLORS = {};
+  [['primary', '--chart-blue', '#2E59A7'], ['gold', '--chart-gold', '#A8690F'], ['grid', '--chart-grid', '#E8EEF6'],
+    ['text', '--chart-text', '#5F6A84'], ['axis', '--chart-axis', '#7F8AA3'], ['surface', '--chart-surface', '#FFFFFF'],
+    ['price', '--chart-price', '#8296BC'], ['low', '--chart-low', '#1D6A73'], ['high', '--chart-high', '#9A5A00'],
+    ['dd', '--down', '#14794F'], ['ddFill', '--chart-dd-fill', 'rgba(20,121,79,0.14)'], ['bar', '--chart-bar', 'rgba(122,95,168,0.55)'],
+    ['zoneLow', '--chart-zone-low', 'rgba(58,150,161,0.11)'], ['zoneMid', '--chart-zone-mid', 'rgba(127,138,163,0.09)'],
+    ['zoneHigh', '--chart-zone-high', 'rgba(219,143,31,0.13)']].forEach(function (c) {
+    Object.defineProperty(COLORS, c[0], { get: function () { return C(c[1], c[2]); } });
+  });
+  // 给对象补一个随昼夜变化的 color 属性
+  function themed(obj, name, fallback) {
+    Object.defineProperty(obj, 'color', { enumerable: true, get: function () { return C(name, fallback); } });
+  }
 
   var state = null;
 
   // 主图叠加收盘点位（右轴）：默认开启；用户关闭后在切换页签、换指数时保持，浏览器允许时记住
   var OVERLAY_KEY = 'pano.detail.overlayPrice';
-  var OVERLAY_COLOR = '#9fb4d0';
   var overlayPricePref = readOverlayPref();
   function readOverlayPref() {
     try { return !(root.localStorage && root.localStorage.getItem(OVERLAY_KEY) === '0'); } catch (e) { return true; }
@@ -282,7 +291,7 @@
       el.innerHTML = empty('图表库未加载，仅显示数值统计。');
       return;
     }
-    var chart = root.echarts.init(el, null, { renderer: 'canvas' });
+    var chart = root.echarts.init(el, root.PanoTheme ? root.PanoTheme.echarts() : null, { renderer: 'canvas' });
     chart.setOption(option);
     if (root.PanoChartEdge) root.PanoChartEdge.attach(chart); // 左右轴边距吸附可见区间首末观测
     state.charts.push(chart);
@@ -293,13 +302,13 @@
     return {
       animation: false,
       grid: { left: 52, right: 52, top: 26, bottom: 46, containLabel: false },
-      tooltip: { trigger: 'axis', confine: true, axisPointer: { type: 'cross', snap: true, crossStyle: { color: '#718096', type: 'dashed', width: 1 } } },
+      tooltip: { trigger: 'axis', confine: true, axisPointer: { type: 'cross', snap: true, crossStyle: { color: COLORS.axis, type: 'dashed', width: 1 } } },
       xAxis: {
         type: 'time', axisLine: { lineStyle: { color: COLORS.grid } },
         axisLabel: { color: COLORS.text, hideOverlap: true }, splitLine: { show: false }
       },
       // 不拦截 touchmove 默认动作：配合 CSS touch-action: pan-y，手机竖滑滚动页面，横滑和双指仍平移/缩放图表
-      dataZoom: [{ type: 'inside', preventDefaultMouseMove: false }, { type: 'slider', height: 14, bottom: 6, showDetail: false, borderColor: '#e2e8f0', fillerColor: 'rgba(29,92,158,0.08)' }],
+      dataZoom: [{ type: 'inside', preventDefaultMouseMove: false }, { type: 'slider', height: 14, bottom: 6, showDetail: false, fillerColor: C('--chart-brush', 'rgba(46,89,167,0.2)') }],
       textStyle: { fontFamily: 'inherit' }
     };
   }
@@ -333,15 +342,20 @@
   // 主图悬浮：图表库只列出离悬停点最近的系列（日频价格会挤掉周频指标），这里补齐两条线，
   // 当日没有观测的系列取截至当日最近一次观测，由 tooltipHtml 注明其日期
   var TIMING_MARKS = {
-    'top-start': { name: '顶部钝化开始', color: '#b33c30', symbol: 'emptyCircle', size: 12, glyph: '○' },
-    'bottom-start': { name: '底部钝化开始', color: '#087c67', symbol: 'emptyCircle', size: 12, glyph: '○' },
-    'top-formed': { name: '顶部结构形成', color: '#b33c30', symbol: 'diamond', size: 9, glyph: '◆' },
-    'bottom-formed': { name: '底部结构形成', color: '#087c67', symbol: 'diamond', size: 9, glyph: '◆' },
-    'top-nine': { name: '高9', color: '#b33c30', symbol: 'circle', size: 12, digit: true, glyph: '9' },
-    'bottom-nine': { name: '低9', color: '#087c67', symbol: 'circle', size: 12, digit: true, glyph: '9' },
-    'top-blunt-nine': { name: '顶部钝化＋高9', color: '#b33c30', symbol: 'circle', size: 18, combo: true, glyph: '⑨' },
-    'bottom-blunt-nine': { name: '底部钝化＋低9', color: '#087c67', symbol: 'circle', size: 18, combo: true, glyph: '⑨' }
+    'top-start': { name: '顶部钝化开始', symbol: 'emptyCircle', size: 12, glyph: '○' },
+    'bottom-start': { name: '底部钝化开始', symbol: 'emptyCircle', size: 12, glyph: '○' },
+    'top-formed': { name: '顶部结构形成', symbol: 'diamond', size: 9, glyph: '◆' },
+    'bottom-formed': { name: '底部结构形成', symbol: 'diamond', size: 9, glyph: '◆' },
+    'top-nine': { name: '高9', symbol: 'circle', size: 12, digit: true, glyph: '9' },
+    'bottom-nine': { name: '低9', symbol: 'circle', size: 12, digit: true, glyph: '9' },
+    'top-blunt-nine': { name: '顶部钝化＋高9', symbol: 'circle', size: 18, combo: true, glyph: '⑨' },
+    'bottom-blunt-nine': { name: '底部钝化＋低9', symbol: 'circle', size: 18, combo: true, glyph: '⑨' }
   };
+  // 顶部 / 底部信号用留意、正常两色，不借涨跌色
+  Object.keys(TIMING_MARKS).forEach(function (kind) {
+    if (kind.indexOf('top') === 0) themed(TIMING_MARKS[kind], '--chart-high', '#9A5A00');
+    else themed(TIMING_MARKS[kind], '--chart-low', '#1D6A73');
+  });
   function timingEnabled(metric, series) {
     return metric === 'price' && root.PanoTiming && root.PanoTiming.supports(series.code);
   }
@@ -446,12 +460,12 @@
       opt.grid.right = 18; // 单轴图不留右轴空位
     }
     var tipLines = [{ id: metric, name: info.label, data: pairs, color: COLORS.gold }];
-    if (hasOverlay) tipLines.push({ id: 'price', name: '收盘点位', data: overlay, color: OVERLAY_COLOR });
+    if (hasOverlay) tipLines.push({ id: 'price', name: '收盘点位', data: overlay, color: COLORS.price });
     opt.tooltip.formatter = mainTooltip(metric, tipLines, events, resonance);
     var marks = [];
-    if (isNum(st.q20)) marks.push({ yAxis: st.q20, name: '20%分位', lineStyle: { color: COLORS.down, type: 'dashed', opacity: 0.6 }, label: { formatter: '20% ' + fmtNum(st.q20, 2), color: COLORS.down } });
-    if (isNum(st.q80)) marks.push({ yAxis: st.q80, name: '80%分位', lineStyle: { color: COLORS.up, type: 'dashed', opacity: 0.6 }, label: { formatter: '80% ' + fmtNum(st.q80, 2), color: COLORS.up } });
-    if (isNum(st.mean)) marks.push({ yAxis: st.mean, name: '均值', lineStyle: { color: '#8a94a6', type: 'dotted' }, label: { formatter: '均值 ' + fmtNum(st.mean, 2), color: '#8a94a6' } });
+    if (isNum(st.q20)) marks.push({ yAxis: st.q20, name: '20%分位', lineStyle: { color: COLORS.low, type: 'dashed', opacity: 0.8 }, label: { formatter: '20% ' + fmtNum(st.q20, 2), color: COLORS.low } });
+    if (isNum(st.q80)) marks.push({ yAxis: st.q80, name: '80%分位', lineStyle: { color: COLORS.high, type: 'dashed', opacity: 0.8 }, label: { formatter: '80% ' + fmtNum(st.q80, 2), color: COLORS.high } });
+    if (isNum(st.mean)) marks.push({ yAxis: st.mean, name: '均值', lineStyle: { color: COLORS.axis, type: 'dotted' }, label: { formatter: '均值 ' + fmtNum(st.mean, 2), color: COLORS.axis } });
     opt.series = [{
       id: metric, name: info.label, type: 'line', data: pairs, showSymbol: pairs.length < 60, symbolSize: 4,
       sampling: 'lttb', lineStyle: { width: 1.6, color: COLORS.gold }, itemStyle: { color: COLORS.gold },
@@ -465,7 +479,7 @@
     if (hasOverlay) {
       opt.series.push({
         id: 'price', name: '收盘点位', type: 'line', yAxisIndex: 1, data: overlay, showSymbol: false, sampling: 'lttb', z: 1,
-        lineStyle: { width: 1.2, color: OVERLAY_COLOR }, itemStyle: { color: OVERLAY_COLOR }
+        lineStyle: { width: 1.2, color: COLORS.price }, itemStyle: { color: COLORS.price }
       });
     }
     Object.keys(TIMING_MARKS).forEach(function (kind) {
@@ -480,7 +494,7 @@
         z: numbered ? 6 : mark.symbol === 'diamond' ? 5 : 4, itemStyle: itemStyle,
         label: numbered ? {
           show: true, formatter: '9', position: mark.combo ? 'top' : 'inside', distance: 1, color: mark.color,
-          fontWeight: 900, fontSize: mark.combo ? 12 : 15, textBorderColor: '#fff', textBorderWidth: 2.5
+          fontWeight: 900, fontSize: mark.combo ? 12 : 15, textBorderColor: COLORS.surface, textBorderWidth: 2.5
         } : undefined,
         data: points.map(function (event) { return [event.date, event.close]; })
       });
@@ -501,10 +515,10 @@
       });
       if (markers.length) opt.series.push({
         id: 'resonance', name: '四指数共振', type: 'scatter', data: markers, symbol: 'circle', symbolSize: 15, z: 8,
-        itemStyle: { borderColor: '#fff', borderWidth: 1 },
+        itemStyle: { borderColor: COLORS.surface, borderWidth: 1 },
         label: {
           show: true, formatter: function (point) { return String(point.value[2]); },
-          position: 'inside', color: '#fff', fontSize: 10, fontWeight: 800
+          position: 'inside', color: COLORS.surface, fontSize: 10, fontWeight: 800
         }
       });
     }
@@ -621,7 +635,7 @@
     var ovAvail = overlayAllowed(metric) && overlayPricePairs(sl, pairs).length > 0;
     var ovOn = ovAvail && overlayPricePref;
     var ovBtn = ovAvail ? '<button type="button" class="pd-ov-toggle' + (ovOn ? ' is-on' : '') + '" data-pd-overlay="price" aria-pressed="' + ovOn +
-      '" title="' + (ovOn ? '隐藏' : '显示') + '收盘点位叠加"><i style="background:' + OVERLAY_COLOR + '"></i>收盘点位（右轴）</button>' : '';
+      '" title="' + (ovOn ? '隐藏' : '显示') + '收盘点位叠加"><i style="background:' + COLORS.price + '"></i>收盘点位（右轴）</button>' : '';
     return '<section class="pd-card pd-main pd-bigcard">' + title + '<div class="pd-bc-kpi">' + kpis + '</div>' + cover +
       '<div class="pd-chart pd-chart-main" data-pd-chart="main" role="img" aria-label="' + esc(info.label) + '历史走势与20/80分位带' + (ovOn ? '，叠加收盘点位（右轴）' : '') + '"></div>' +
       '<div class="pd-plot-legend"><span><i style="background:' + COLORS.gold + '"></i>' + esc(info.label) + '</span>' + ovBtn + (timingEnabled(metric, series) ? timingLegend() : '') +
@@ -905,7 +919,7 @@
     var vbOn = !!(vb && vb.status === 'ok' && pricePairsOk(sl));
     return '<section class="pd-card pd-turn' + (vb ? ' pd-turn-vb' : '') + '">' + head + '<div class="pd-stats pd-stats-3">' + stats + '</div>' +
       '<div class="pd-chart pd-chart-mini' + (vbOn ? ' pd-chart-vb' : '') + '" data-pd-chart="turn"' + (vbOn ? ' data-pd-vb="1"' : '') + ' role="img" aria-label="成交额柱状图与收盘点位' + (vbOn ? '，含量能见底观察信号标注' : '') + '"></div>' +
-      '<div class="pd-plot-legend"><span><i style="background:' + COLORS.bar + ';height:9px"></i>成交额</span><span><i style="background:#9fb4d0"></i>收盘点位</span>' +
+      '<div class="pd-plot-legend"><span><i style="background:' + COLORS.bar + ';height:9px"></i>成交额</span><span><i style="background:var(--chart-price)"></i>收盘点位</span>' +
       (vbOn ? VB_KINDS.map(function (k) { return '<span><i class="pd-vb-key" style="background:' + k.color + '"></i>' + esc(k.label) + '</span>'; }).join('') : '') +
       (fieldCoverage(series, 'turn', st.anchor).count ? '<span>换手率见“来源与覆盖”</span>' : '') + '</div>' +
       awtBlock +
@@ -917,7 +931,6 @@
   // C[t] = amt[t] + 10/11 × C[t-1]，连续段首值 C = 11 × amt；等效日均 C/11 = 成交额 EMA(21)（恒等）。“近似”只指对原软件的复现。
   // 每只指数只用它自己的 amt；市场以数据里的 market 字段为准（fetch_data 写入、CSV 合并保留），不按代码后缀猜。港股/美股不启用。
   var AWT_GROUP = 'pd-turn-awt';
-  var AWT_COLOR = '#1d5c9e';
   function awtEnabled(series) {
     return !!(series && series.market === 'A' && M() && typeof M().amtWeightedTrend === 'function');
   }
@@ -984,7 +997,7 @@
     return '<div class="pd-awt">' + head + '<div class="pd-stats pd-stats-3">' + stats + '</div>' +
       '<p class="pd-foot pd-awt-note' + (segCount < aw.span || valid.length < 2 ? ' pd-awt-warn' : '') + '">' + esc(notes.join('；')) + '。</p>' +
       '<div class="pd-chart pd-chart-awt" data-pd-chart="awt" role="img" aria-label="' + esc(series.name || series.code) + '成交额加权趋势（21 日，近似）折线，单位亿元"></div>' +
-      '<div class="pd-plot-legend"><span><i style="background:' + AWT_COLOR + '"></i>成交额加权累加 C（亿元）</span><span>悬浮可看等效日均 C÷11 与原始成交额</span><span>空缺 = 成交额缺失断点</span></div>' +
+      '<div class="pd-plot-legend"><span><i style="background:' + COLORS.primary + '"></i>成交额加权累加 C（亿元）</span><span>悬浮可看等效日均 C÷11 与原始成交额</span><span>空缺 = 成交额缺失断点</span></div>' +
       defs + '</div>';
   }
   function awtDefinitionHtml(aw) {
@@ -1026,7 +1039,7 @@
     var gaps = data.length - nValid;
     o.series = [{ id: 'awt', name: '成交额加权累加 C', type: 'line', data: data, connectNulls: false,
       showSymbol: nValid < 60, symbolSize: 4, sampling: gaps ? undefined : 'lttb',
-      lineStyle: { width: 1.4, color: AWT_COLOR }, itemStyle: { color: AWT_COLOR } }];
+      lineStyle: { width: 1.4, color: COLORS.primary }, itemStyle: { color: COLORS.primary } }];
     return o;
   }
 
@@ -1035,11 +1048,15 @@
   var VB_HORIZONS = [5, 20, 60];
   // 图上标注：缩量日（全部）/ 缩量触发（链起点）/ 价格企稳 / 放量反弹；全部画在收盘点位轴上
   var VB_KINDS = [
-    { key: 'shrinkAll', id: 'vb-shrink', label: '缩量日', color: '#7fa894', symbol: 'circle', size: 4 },
-    { key: 'shrinkTrigger', id: 'vb-trigger', label: '缩量触发（链起点）', color: '#0f6e56', symbol: 'circle', size: 7 },
-    { key: 'stable', id: 'vb-stable', label: '价格企稳', color: '#a8741a', symbol: 'diamond', size: 9 },
-    { key: 'rebound', id: 'vb-rebound', label: '放量反弹', color: '#c0392b', symbol: 'triangle', size: 11 }
+    { key: 'shrinkAll', id: 'vb-shrink', label: '缩量日', symbol: 'circle', size: 4 },
+    { key: 'shrinkTrigger', id: 'vb-trigger', label: '缩量触发（链起点）', symbol: 'circle', size: 7 },
+    { key: 'stable', id: 'vb-stable', label: '价格企稳', symbol: 'diamond', size: 9 },
+    { key: 'rebound', id: 'vb-rebound', label: '放量反弹', symbol: 'triangle', size: 11 }
   ];
+  themed(VB_KINDS[0], '--chart-tint', '#C6CFDE');
+  themed(VB_KINDS[1], '--chart-low', '#1D6A73');
+  themed(VB_KINDS[2], '--chart-gold', '#A8690F');
+  themed(VB_KINDS[3], '--up', '#CC2F36');
   var VB_GROUPS = [
     ['rebound', '放量反弹'], ['stable', '价格企稳'], ['shrinkTrigger', '缩量触发（链起点）'],
     ['shrinkAll', '缩量日（全部）'], ['baseline', '基准：全部可判定交易日']
@@ -1269,7 +1286,7 @@
       if (pricePairs.length) {
         to.yAxis.push(valueAxis('点', function (v) { return fmtNum(v, 0); }, 'right'));
         to.yAxis[1].splitLine = { show: false };
-        to.series.push({ id: 'price', name: '收盘点位', type: 'line', yAxisIndex: 1, data: pricePairs, showSymbol: false, sampling: 'lttb', lineStyle: { width: 1.2, color: '#9fb4d0' }, itemStyle: { color: '#9fb4d0' } });
+        to.series.push({ id: 'price', name: '收盘点位', type: 'line', yAxisIndex: 1, data: pricePairs, showSymbol: false, sampling: 'lttb', lineStyle: { width: 1.2, color: COLORS.price }, itemStyle: { color: COLORS.price } });
         var vb = el.getAttribute('data-pd-vb') === '1' ? vbResult(series, st) : null;
         if (vb && vb.status === 'ok' && sl.d.length) {
           var lo = sl.d[0], hi = sl.d[sl.d.length - 1];

@@ -1,22 +1,41 @@
-// 【本站新增】把朋友页面写死的 Tailwind 色值，在构建时换成主站「暖白与松绿」色板（src/index.css :root）。
+// 【本站新增】把朋友页面写死的 Tailwind 色值，在构建时换成主站「看天色」色板（src/index.css :root）。
 // 只在构建产物里替换，朋友的源码一行不动；以后重新同步他的页面，配色自动跟着主站走。
 //
 // 对应规则：按色系、按色阶一一对应——
-//   slate（灰）→ 主站暖灰；sky / blue / indigo / cyan（强调）→ 主站绿 accent；
-//   red / rose（涨）→ 主站 --up；green / emerald（跌）→ 主站 --down；amber / orange / yellow → 主站暖色；
-//   teal、purple 映射到主站的青灰、褐灰。白色 → 卡片底色 #FFFFFF。
+//   slate（灰）→ 冷蓝灰；sky / blue / indigo / cyan（强调）→ 群青；
+//   red / rose（涨）→ 主站 --up；green / emerald（跌）→ 主站 --down；amber / orange / yellow → 暖黄；
+//   teal、purple 映射到青、紫。白色 → 卡片底色 #FFFFFF。
+//
+// 夜里怎么办（recolorFile）：
+//   - CSS（.css、<style> 块、style="…" 属性）里直接换成 var(--color-…)，夜间色阶一覆盖就跟着变；
+//   - SVG 属性和 JS 字符串里仍换成白天的十六进制（var() 在那里不一定有效），
+//     夜里由 nightSvgOverrides() 生成的 CSS 按属性值接管（样式表优先级高于 SVG 表现属性）。
 const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
 
-/** 主站色阶（与 src/index.css 的变量对齐：500/600 ≈ 主色，700/800 ≈ 深色文字 ink） */
+/** 白天色阶（与 src/index.css 的变量对齐：500/600 ≈ 主色，700/800 ≈ 深色文字 ink） */
 export const OUR_RAMPS = {
-  neutral: ['#FCFAF7', '#F6F3EE', '#EDE7E0', '#E3DED7', '#968E86', '#756D65', '#706861', '#524A44', '#352F2B', '#2E2925', '#22221E'],
-  accent: ['#EFF6F2', '#E2EEE8', '#CADDD4', '#A2BFB2', '#749C8C', '#598575', '#457462', '#3D6D5A', '#315F4F', '#2F4537', '#22322A'],
-  up: ['#F8EAE6', '#F4DDD7', '#EBC4BA', '#E0A396', '#D2786A', '#C4503F', '#C4503F', '#A8402F', '#8E3426', '#6E281D', '#561F17'],
-  down: ['#EAF4EC', '#D8EBDD', '#B5D9BF', '#8CC39C', '#5FAE7C', '#3F9A62', '#3F9A62', '#2A6B45', '#235A3A', '#1B452D', '#143422'],
-  warm: ['#FBF3E4', '#F6E6CC', '#EDD3A8', '#E8C77A', '#D9A441', '#DB713F', '#DB713F', '#9C4D25', '#723C20', '#5A2F19', '#472514'],
-  teal: ['#EDF4F2', '#DCEAE7', '#BED8D3', '#9CC2BB', '#7EAEA6', '#6E9C94', '#5E8C84', '#4E766F', '#3F615B', '#314C47', '#253935'],
-  mauve: ['#F5F1EC', '#EBE3DA', '#DCD0C3', '#C5B6A6', '#A99786', '#8C7B6B', '#7A6A5B', '#66584B', '#53473C', '#42382F', '#322A23'],
+  neutral: ['#F1F5FA', '#E8EEF6', '#DBE3EE', '#C6CFDE', '#656F8B', '#5F6A84', '#55607A', '#465069', '#2A3452', '#18223C', '#101830'],
+  accent: ['#EEF3FB', '#E0E9F8', '#C5D5F0', '#9AB5E2', '#6289CD', '#3F6BB8', '#2E59A7', '#2A5198', '#21437F', '#1B3566', '#112345'],
+  up: ['#FCEDED', '#F8D8D8', '#F1B8BA', '#E88F92', '#DA5D62', '#CC2F36', '#CC2F36', '#A3242B', '#8A1E24', '#6C171C', '#4A0F13'],
+  down: ['#E6F4EC', '#D2ECDD', '#A9DCC0', '#75C49A', '#3EA474', '#14794F', '#14794F', '#0E6243', '#0B5037', '#083D2A', '#05291C'],
+  warm: ['#FFF6E0', '#FFEDC2', '#FFE09A', '#FFCE66', '#F0A52E', '#C76F00', '#C76F00', '#854800', '#6E3B00', '#572E00', '#3D2000'],
+  teal: ['#E7F3F5', '#D3EAED', '#ADD7DD', '#80C0C9', '#4FA7B1', '#3A96A1', '#2B8791', '#1D6A73', '#17565E', '#114248', '#0A2E32'],
+  mauve: ['#F3EFFA', '#E8E0F4', '#D3C5E9', '#B9A4DA', '#9A80C6', '#8266B2', '#7A5FA8', '#654C8E', '#523D74', '#40305B', '#2C2140'],
 };
+
+/** 夜间色阶：中性色整体反转，其余色系浅级变深底、深级变亮字 */
+export const NIGHT_RAMPS = {
+  neutral: ['#1C254A', '#222C55', '#2C3765', '#47538A', '#8D99C2', '#98A4CC', '#AEB8DA', '#C0C9E6', '#D9DFF5', '#E9EDFB', '#F5F7FF'],
+  accent: ['#1D2955', '#243468', '#2F427F', '#47609F', '#6C8BD6', '#7C9FF0', '#8FB0FF', '#A3BFFF', '#B4CAFF', '#CFDDFF', '#E5EDFF'],
+  up: ['#3B2238', '#4A2739', '#6B2F3F', '#94404A', '#E0666A', '#FF7F78', '#FF7F78', '#FFA29C', '#FFB9B4', '#FFD0CC', '#FFE5E3'],
+  down: ['#163545', '#184048', '#1F5650', '#2C7560', '#3FAE80', '#4FCB93', '#4FCB93', '#84E0B4', '#A5EAC8', '#C4F2DB', '#E0F9EC'],
+  warm: ['#352D3C', '#433536', '#5E4530', '#8A6530', '#D69A3C', '#FFC24D', '#FFC24D', '#FFD27D', '#FFDD9C', '#FFE9BF', '#FFF4DF'],
+  teal: ['#17334F', '#1A3D57', '#23535F', '#316F76', '#56B4BF', '#5FBEC8', '#6CC4CD', '#7FD0D8', '#A5DFE4', '#C6EBEE', '#E3F6F7'],
+  mauve: ['#2A2554', '#332C62', '#453B78', '#5E4F96', '#9A83C9', '#AC93DC', '#BBA3E8', '#CDB2F2', '#DCCAF6', '#E9DEF9', '#F4EFFC'],
+};
+
+/** 色板之外单独保留的两种线色（斐波那契扩展、MACD 卖点）：[变量名, 白天, 夜里] */
+const SPARE = [['--train-pink', '#B8447A', '#F394C4'], ['--train-fuchsia', '#9A3FB0', '#E08BEF']];
 
 /** Tailwind v4 默认色板里朋友页面用到的色系（十六进制），按 STEPS 顺序 */
 const TAILWIND = {
@@ -51,9 +70,12 @@ export const FAMILY_TO_RAMP = {
 /** 朋友页面里不在 Tailwind 色板上的零散色值，按最接近的主站色处理 */
 const EXTRA = {
   '#ffffff': '#FFFFFF', '#fff': '#FFFFFF',
-  '#eef2f6': '#F6F3EE', '#e8edf5': '#EFE9DC', '#dde3ec': '#EDE7E0', '#fafaff': '#FDFBF5',
-  '#f8faff': '#FBF9F5', '#fcfdff': '#FDFCF9', '#f4f7fc': '#F6F3EE', '#f5faff': '#F8F5EF', '#f7f9fc': '#F8F5EF',
-  '#168575': '#3F8F6E', '#d84a4a': '#C4503F',
+  '#eef2f6': '#E8EEF6', '#eef2f7': '#E8EEF6', '#e8edf5': '#E8EEF6', '#dde3ec': '#DBE3EE', '#fafaff': '#F1F5FA',
+  '#f8faff': '#F1F5FA', '#fcfdff': '#F1F5FA', '#f4f7fc': '#E8EEF6', '#f5faff': '#F1F5FA', '#f7f9fc': '#F1F5FA',
+  '#172033': '#18223C', '#667085': '#5F6A84', '#f4e4c4': '#FFE09A', '#fffbf2': '#FFF6E0', '#926323': '#854800',
+  '#b45353': '#A3242B', '#fdf0ef': '#FCEDED', '#e8f5ef': '#E6F4EC',
+  '#168575': '#14794F', '#d84a4a': '#CC2F36',
+  '#db2777': '#B8447A', '#c026d3': '#9A3FB0',
 };
 
 export const HEX_MAP = (() => {
@@ -65,14 +87,37 @@ export const HEX_MAP = (() => {
   return map;
 })();
 
-/** Tailwind 工具类引用的 --color-* 变量覆盖（写进 src/styles/our-theme.css 的同一张表） */
-export function tailwindVarOverrides() {
-  const lines = ['  --color-white: #FFFFFF;', '  --color-black: #22221E;'];
+const varLines = (ramps, white) => {
+  const lines = [`  --color-white: ${white};`, '  --color-black: #101830;']
   for (const family of Object.keys(TAILWIND)) {
-    const ours = OUR_RAMPS[FAMILY_TO_RAMP[family]];
-    STEPS.forEach((step, i) => lines.push(`  --color-${family}-${step}: ${ours[i]};`));
+    const ours = ramps[FAMILY_TO_RAMP[family]]
+    STEPS.forEach((step, i) => lines.push(`  --color-${family}-${step}: ${ours[i]};`))
   }
-  return `:root {\n${lines.join('\n')}\n}\n`;
+  return lines
+};
+
+/** Tailwind 工具类引用的 --color-* 变量覆盖，白天和夜里两份（写进 src/styles/our-theme.css 的同一张表） */
+export function tailwindVarOverrides() {
+  const day = [...varLines(OUR_RAMPS, '#FFFFFF'), ...SPARE.map(([name, light]) => `  ${name}: ${light};`)];
+  const night = [...varLines(NIGHT_RAMPS, '#182043'), ...SPARE.map(([name, , dark]) => `  ${name}: ${dark};`)];
+  return `:root {\n${day.join('\n')}\n}\n:root[data-theme='dark'] {\n${night.join('\n')}\n}\n`;
+}
+
+/** 白天十六进制（大写）→ 变量名。每个色系只取一个代表族名；同色的相邻色阶取靠前的 */
+const VAR_OF = (() => {
+  const map = new Map(SPARE.map(([name, light]) => [light, name]));
+  const family = { neutral: 'slate', accent: 'sky', up: 'red', down: 'green', warm: 'amber', teal: 'teal', mauve: 'purple' };
+  for (const [ramp, hexes] of Object.entries(OUR_RAMPS)) {
+    hexes.forEach((hex, i) => { if (!map.has(hex)) map.set(hex, `--color-${family[ramp]}-${STEPS[i]}`); });
+  }
+  return map;
+})();
+
+/** 夜里给 SVG 表现属性换色。用 :where 保持零优先级：盖得过属性，盖不过页面自己的样式 */
+export function nightSvgOverrides() {
+  const colors = [...VAR_OF, ['#FFFFFF', '--bg-card'], ['#FFF', '--bg-card']];
+  return colors.flatMap(([hex, name]) => ['fill', 'stroke', 'stop-color'].map(prop =>
+    `:where(:root[data-theme='dark'] svg [${prop}='${hex}' i]) { ${prop}: var(${name}); }`)).join('\n') + '\n';
 }
 
 // 只认独立的色值：前面不是字母数字、& 或 #（避开 &#123; 实体与 id 片段），后面不再跟十六进制字符。
@@ -96,6 +141,39 @@ export function recolor(code) {
   });
 }
 
+const mix = (color, percent) => `color-mix(in srgb, ${color} ${percent}%, transparent)`;
+// 白色按用途分：当字色时是「实色块上的字」，其余是卡片底
+const white = prop => (prop === 'color' ? 'var(--on-accent)' : 'var(--bg-card)');
+
+/** 一条 CSS 声明的值：色值换成变量引用 */
+function declarationValue(prop, value) {
+  return value
+    .replace(/rgba?\(\s*255[\s,]+255[\s,]+255\s*[,/]\s*([\d.]+)(%?)\s*\)/g, (_, a, pct) => mix(white(prop), pct ? Number(a) : Math.round(Number(a) * 100)))
+    .replace(/(?<![-\w.])white(?![-\w(])/g, () => white(prop))
+    .replace(HEX_RE, (match, body) => {
+      const full = body.length <= 4 ? [...body].map(c => c + c).join('') : body;
+      const hit = HEX_MAP.get(`#${full.slice(0, 6).toLowerCase()}`);
+      if (!hit) return match;
+      const color = hit === '#FFFFFF' ? white(prop) : `var(${VAR_OF.get(hit)})`;
+      return full.length === 8 ? mix(color, Math.round(parseInt(full.slice(6), 16) / 2.55)) : color;
+    });
+}
+
+/** CSS 文本（样式表、style 块、style 属性）里的颜色换成变量引用 */
+export function recolorCss(css) {
+  return css.replace(/(?<![\w-])((?:--)?[a-zA-Z][\w-]*)(\s*:\s*)([^;{}]+)(?=[;}]|$)/g,
+    (_, prop, colon, value) => prop + colon + declarationValue(prop, value));
+}
+
+/** 按文件类型换色：CSS 部分用变量，其余（SVG 属性、JS 字符串）仍用十六进制 */
+export function recolorFile(code, file) {
+  if (file.endsWith('.css')) return recolorCss(code);
+  const styled = code
+    .replace(/(<style[^>]*>)([\s\S]*?)(<\/style>)/g, (_, open, body, close) => open + (file.endsWith('.astro') ? recolorCss(body) : body) + close)
+    .replace(/(\sstyle=)(["'])((?:(?!\2)[^\n])*)\2/g, (_, attr, quote, body) => attr + quote + recolorCss(body) + quote);
+  return recolor(styled);
+}
+
 /** 界面文字改名：朋友页面里的「ETF 复盘」在本站叫「Train 策略」（按钮、提示、报错文案）。 */
 export const RELABEL = [['ETF 复盘', 'Train 策略']];
 
@@ -114,7 +192,8 @@ export function ourPalette({ roots }) {
       if (file.includes('/node_modules/')) return null;
       if (!norm.some(root => file.startsWith(root))) return null;
       if (!/\.(astro|css|ts|mts|js|mjs)$/.test(file)) return null;
-      const next = relabel(recolor(code));
+      // .astro 里的 style 块编译时是单独的虚拟模块（?astro&type=style…lang.css），内容是纯 CSS
+      const next = relabel(recolorFile(code, /[?&]type=style\b|lang\.css$/.test(id) ? `${file}.css` : file));
       return next === code ? null : { code: next, map: null };
     },
   };
