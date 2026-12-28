@@ -14,6 +14,7 @@ import { recentReports } from '../src/features/invest-home/ownerModel'
 import { stockWarning } from '../src/features/invest-home/useDailyOwner'
 import { parseEarningsTrack } from '../src/features/research-hub/earningsTrack'
 import { datasetPayload } from '../src/utils/datasetEnvelope'
+import { asDetailMap, latestPeriod, sortRows } from '../src/features/etf-uptrend/model'
 
 const read = file => JSON.parse(fs.readFileSync(path.resolve('public/data', file), 'utf8'))
 const readIf = file => fs.existsSync(path.resolve('public/data', file)) ? read(file) : undefined
@@ -108,5 +109,18 @@ describe('public slices', () => {
     const parse = raw => parseEarningsTrack(datasetPayload(raw)).data
     const full = parse(read('earnings-track.json'))
     for (const day of [full.asOf, '2026-10-20', '2027-01-25']) expect(recentReports(parse(body), day)).toEqual(recentReports(full, day))
+  })
+
+  it('主升浪列表用切片排出的顺序和区间与完整文件一致', async () => {
+    const { body } = await build('etf-uptrend/detail-latest.json')
+    const sliced = asDetailMap(body)
+    const full = asDetailMap(read('etf-uptrend/detail.json'))
+    const codes = Object.keys(full)
+    expect(Object.keys(sliced)).toEqual(codes)
+    for (const code of codes) expect(latestPeriod(sliced[code])).toEqual(latestPeriod(full[code]))
+    const rows = codes.map(code => [code, code, 0])
+    for (const key of ['start', 'dur', 'rise', 'steps']) {
+      expect(sortRows(rows, { key, dir: 'desc' }, sliced)).toEqual(sortRows(rows, { key, dir: 'desc' }, full))
+    }
   })
 })

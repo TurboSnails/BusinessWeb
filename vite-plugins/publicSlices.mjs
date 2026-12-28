@@ -100,6 +100,14 @@ function ownerEarnings(data, read, mod) {
 /** 个股预警（macro/riskStage.ts）只看每个指标的最新读数，不用历史 */
 const latestOnly = data => data?.series && ({ ...data, series: Object.fromEntries(Object.entries(data.series).map(([key, one]) => [key, { latest: one?.latest }])) })
 
+function latestPeriods(body, read, mod) {
+  if (!body?.data) return null
+  return { ...body, data: Object.fromEntries(Object.entries(body.data).map(([code, one]) => {
+    const last = mod.latest(one)
+    return [code, { periods: last ? [last] : [] }]
+  })) }
+}
+
 export const PUBLIC_SLICES = Object.freeze([
   {
     from: 'data/us-market-data.json',
@@ -113,6 +121,8 @@ export const PUBLIC_SLICES = Object.freeze([
   { from: 'data/us-market-data.json', to: 'data/us-market-desk.json', pick: deskMarket },
   { from: 'data/macro-us.json', to: 'data/macro-us-latest.json', pick: latestOnly },
   { from: 'data/earnings-track.json', to: 'data/earnings-track-owner.json', modules: { parse: ['src/features/research-hub/earningsTrack.ts', 'parseEarningsTrack'], payload: ['src/utils/datasetEnvelope.ts', 'datasetPayload'] }, pick: ownerEarnings },
+  // 主升浪列表每只只显示、排序最近一段区间；历史区间和上涨原因展开时再读完整文件
+  { from: 'data/etf-uptrend/detail.json', to: 'data/etf-uptrend/detail-latest.json', modules: { latest: ['src/features/etf-uptrend/model.ts', 'latestPeriod'] }, pick: latestPeriods },
   // 每日决策只列复核过便宜价（w）的公司
   { from: 'data/company-refs.json', to: 'data/company-gates.json', pick: data => data?.items && ({ ...data, items: Object.fromEntries(Object.entries(data.items).filter(([, item]) => item?.w)) }) },
 ])

@@ -2,12 +2,14 @@ import React from 'react'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { resetDataJsonCache } from '../utils/dataJson'
 import EtfUptrendLab from './EtfUptrendLab'
 
 afterEach(() => {
   cleanup()
   vi.unstubAllGlobals()
   localStorage.clear()
+  resetDataJsonCache()
 })
 
 const INDEX = {
@@ -95,5 +97,31 @@ describe('EtfUptrendLab 顶部结论', () => {
     expect(screen.queryByTestId('up-plain')).toBeNull()
     expect(await screen.findByRole('alert')).toBeTruthy()
     expect(screen.queryByTestId('up-plain')).toBeNull()
+  })
+})
+
+describe('EtfUptrendLab 历史区间按需读取', () => {
+  const period = (start_day: string) => ({ start_day, end_day: start_day, duration: 1, period_rise: 2, step_signal_count: 0, step_signal_dates: [] })
+  const envelope = (periods: unknown[], reasons?: unknown) => ({ schemaVersion: 1, source: [], data: { '20:510300': { periods, reasons } } })
+
+  it('列表只读切片，展开一行才读完整文件', async () => {
+    const urls: string[] = []
+    const files: Record<string, unknown> = {
+      'index.json': INDEX, '2026-11-26.json': DAY,
+      'detail-latest.json': envelope([period('2026-11-02')]),
+      'detail.json': envelope([period('2026-11-02'), period('2025-03-04')], { '2026-11-02': [{ title: '资金流入', content: '' }] }),
+    }
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => {
+      const name = String(input).split('/').at(-1)!
+      urls.push(name)
+      return name in files ? { ok: true, status: 200, json: async () => files[name] } : { ok: false, status: 404, json: async () => ({}) }
+    }))
+    render(<MemoryRouter><EtfUptrendLab /></MemoryRouter>)
+    const row = (await screen.findByText('沪深300ETF')).closest('tr')!
+    expect(row.textContent).toContain('2026-11-02')
+    expect(urls).not.toContain('detail.json')
+    fireEvent.click(row)
+    expect(await screen.findByText('资金流入')).toBeTruthy()
+    expect(screen.getAllByText('2025-03-04').length).toBeGreaterThan(0)
   })
 })

@@ -11,6 +11,7 @@ import {
   type Day, type Detail, type Filters, type Reconstructed, type SortKey, type SortState, type UptrendIndex,
 } from '../features/etf-uptrend/model'
 import { DataJsonError, loadDataJson } from '../utils/dataJson'
+import { loadDataSlice } from '../utils/dataSlice'
 import { monthDay } from '../utils/monthDay'
 import '../features/etf-uptrend/etf-uptrend.css'
 
@@ -19,7 +20,9 @@ const fmtT = (s?: string) => (s ? s.replace('T', ' ').slice(0, 16) : '—')
 
 export default function EtfUptrendLab(): JSX.Element {
   const [index, setIndex] = useState<UptrendIndex | null>(null)
+  // 列表只要每只最近一段区间（detail 切片）；展开某一行时才读完整的历史区间与上涨原因
   const [detail, setDetail] = useState<Record<string, Detail>>({})
+  const [full, setFull] = useState<Record<string, Detail>>()
   const [dayCache, setDayCache] = useState<Record<string, Day>>({})
   const [dayKey, setDayKey] = useState('')
   const [filters, setFilters] = useState<Filters>(() => loadFilters())
@@ -38,6 +41,8 @@ export default function EtfUptrendLab(): JSX.Element {
   const retry = () => {
     setIndex(null)
     setDetail({})
+    setFull(undefined)
+    setOpen(null)
     setDayCache({})
     setDayKey('')
     setError('')
@@ -51,7 +56,7 @@ export default function EtfUptrendLab(): JSX.Element {
     Promise.all([
       // 重试（retryKey>0）时跳过会话缓存：「暂无存档」这类成功但为空的结果也要重新确认
       loadDataJson<unknown>(`${DIR}index.json`, { fresh: retryKey > 0 }),
-      loadDataJson<unknown>(`${DIR}detail.json`, { fresh: retryKey > 0 }).catch((e: unknown) => { if (e instanceof DataJsonError) return {}; throw e }),
+      loadDataSlice<unknown>(`${DIR}detail-latest.json`, `${DIR}detail.json`, body => !!body.data, { fresh: retryKey > 0 }).catch((e: unknown) => { if (e instanceof DataJsonError) return {}; throw e }),
     ]).then(([idxBody, detailBody]) => {
       if (!live) return
       const idx = asIndex(idxBody)
@@ -63,6 +68,19 @@ export default function EtfUptrendLab(): JSX.Element {
     }).catch(e => { if (live) { setError(e instanceof Error ? e.message : '加载失败'); setLoading(false) } })
     return () => { live = false }
   }, [retryKey])
+
+  useEffect(() => {
+    if (!open || full) return
+    let live = true
+    loadDataJson<unknown>(`${DIR}detail.json`, { fresh: retryKey > 0 })
+      .then(body => { if (live) setFull(asDetailMap(body)) })
+      .catch(e => {
+        if (!live) return
+        if (e instanceof DataJsonError) setFull({})
+        else setError(e instanceof Error ? e.message : '加载失败')
+      })
+    return () => { live = false }
+  }, [open, full, retryKey])
 
   useEffect(() => {
     if (!dayKey || dayCache[dayKey]) return
@@ -347,7 +365,8 @@ export default function EtfUptrendLab(): JSX.Element {
                       {isOpen && (
                         <tr className="up-detail">
                           <td colSpan={7}>
-                            <DetailPanel code={code} name={name} detail={detail[code]} />
+                            {/* 这只有记录但完整历史还在路上时先留空，不能说成「还没取到」 */}
+                            {(full || !detail[code]) && <DetailPanel code={code} name={name} detail={full ? full[code] : undefined} />}
                           </td>
                         </tr>
                       )}
