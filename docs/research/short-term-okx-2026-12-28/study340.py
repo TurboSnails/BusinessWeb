@@ -92,7 +92,7 @@ def matched(z, c):
         both[venue] = x[coin & x.hour.eq(17) & ~x.missIn & ~x.missOut].set_index("day")
     idx = z.index.intersection(both["Binance"].index).intersection(both["Bybit"].index)
     both = {k: x.loc[idx] for k, x in both.items()}
-    flags = pd.DataFrame({k: x.active for k, x in both.items()})
+    flags = pd.DataFrame({k: x.active for k, x in both.items()}).rename_axis("day")
     total = flags.sum(axis=1)
     groups = {}
     for k, x in both.items():

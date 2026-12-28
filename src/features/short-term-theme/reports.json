@@ -179,5 +179,6 @@
   "336": {"title": "送转预披露、派现与阴缩阳放", "dir": "short-term-stock-distribution-2026-12-28", "chart": "viewer.html"},
   "337": {"title": "季度与永续合约的十日价差", "dir": "short-term-perp-quarter-2026-12-28", "chart": "viewer.html"},
   "338": {"title": "货币 ETF 日内买卖后做逆回购", "dir": "short-term-cash-intraday-2026-12-28", "chart": "viewer.html"},
-  "339": {"title": "投产、试生产、复产与阴缩阳放", "dir": "short-term-production-2026-12-28", "chart": "viewer.html"}
+  "339": {"title": "投产、试生产、复产与阴缩阳放", "dir": "short-term-production-2026-12-28", "chart": "viewer.html"},
+  "340": {"title": "OKX 高资金费十日配对与三所重叠", "dir": "short-term-okx-2026-12-28", "chart": "viewer.html"}
 }

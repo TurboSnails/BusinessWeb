@@ -1,6 +1,6 @@
 # 短线策略分类总览
 
-L-159 至 L-339 · 77 组策略 · 181 个研究编号 · 180 份结果文档 · 140 张交互图。L-178 与 L-179 共用一份报告。
+L-159 至 L-340 · 77 组策略 · 182 个研究编号 · 181 份结果文档 · 141 张交互图。L-178 与 L-179 共用一份报告。
 
 [策略组表](short-term-groups.csv) · [逐项研究明细](short-term-studies.csv) · [研究登记簿](LEDGER.md)
 
@@ -581,12 +581,13 @@ L-159 至 L-339 · 77 组策略 · 181 个研究编号 · 180 份结果文档 ·
 
 **观察中** · 10 日净均 +0.265%
 
-Binance 十日净均，ETH +0.331%、BCH +0.345%、XRP +0.441%。Bybit 复核未过线。2023 年起四币双倍成本均亏。62 笔按逐笔同秒同向限量，扣占款后 BTC、ETH、XRP 均亏，BCH 一笔两小时未平清。未验证实际成交。
+Binance 十日净均，ETH +0.331%、BCH +0.345%、XRP +0.441%。Bybit、OKX 复核均未过线。OKX 两个一万 USDT 账户，BTC 亏 21.87、ETH 赚 46.59，计入年化 4% 占款后均亏。2023 年起四币双倍成本均亏。62 笔按逐笔同秒同向限量，扣占款后 BTC、ETH、XRP 均亏，BCH 一笔两小时未平清。未验证实际成交。
 
 - [L-300 资金费高时买现货、卖永续，能覆盖双边成本吗？](short-term-funding-2026-12-27/RESULTS.md) · [方案](short-term-funding-2026-12-27/PLAN.md) · [交互图](short-term-funding-2026-12-27/viewer.html)
 - [L-301 高资金费配对换到 Bybit，十日收益能复现吗？](short-term-bybit-2026-12-27/RESULTS.md) · [方案](short-term-bybit-2026-12-27/PLAN.md) · [交互图](short-term-bybit-2026-12-27/viewer.html)
 - [L-319 高资金费配对扩展至 BCH 与 XRP](short-term-funding-risk-2026-12-27/RESULTS.md) · [方案](short-term-funding-risk-2026-12-27/PLAN.md) · [交互图](short-term-funding-risk-2026-12-27/viewer.html)
 - [L-322 高资金费配对的逐秒成交审计](short-term-funding-sync-2026-12-27/RESULTS.md) · [方案](short-term-funding-sync-2026-12-27/PLAN.md) · [交互图](short-term-funding-sync-2026-12-27/viewer.html)
+- [L-340 OKX 高资金费十日配对与三所重叠](short-term-okx-2026-12-28/RESULTS.md) · [方案](short-term-okx-2026-12-28/PLAN.md) · [交互图](short-term-okx-2026-12-28/viewer.html)
 
 ### BTC 高资金费时用现货抵押、卖出币本位永续
 

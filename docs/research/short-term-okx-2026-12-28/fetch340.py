@@ -7,6 +7,7 @@ import sys
 import time
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
+from datetime import timedelta
 from pathlib import Path
 
 import pandas as pd
@@ -61,8 +62,8 @@ def tasks():
                     name,
                     f"https://static.okx.com/cdn/okex/traderecords/{folder}/monthly/{t:%Y%m}/{name}?v=1001",
                 )
-        for t in pd.date_range(DAYS[0], DAYS[-1] + pd.Timedelta(hours=23), freq="100h"):
-            stop = (t + pd.Timedelta(hours=100)).value // 10**6
+        for t in pd.date_range(DAYS[0], DAYS[-1] + timedelta(hours=23), freq="100h"):
+            stop = (t + timedelta(hours=100)).value // 10**6
             yield (
                 f"{c}-{stop}.json",
                 API

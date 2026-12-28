@@ -1,5 +1,7 @@
 """Convert calendar-hour marks and traded minutes to the L-300 panel."""
 
+from datetime import timedelta
+
 import numpy as np
 import pandas as pd
 from fetch340 import DAYS, HERE
@@ -38,7 +40,7 @@ def read(c):
     d["f"] = f.rate.groupby(f.index.normalize()).sum()
     actual = f.index + pd.to_timedelta(f.lag.to_numpy(), unit="s")
     cash = f.rate * a.open.loc[actual.floor("h")].to_numpy()
-    d.loc[DAYS + pd.Timedelta(hours=17) <= actual[2::3], "f"] = np.nan
+    d.loc[DAYS + timedelta(hours=17) <= actual[2::3], "f"] = np.nan
     d["cash"] = cash.groupby(f.index.normalize()).sum()
     d["negative"] = cash.clip(upper=0).groupby(f.index.normalize()).sum()
     d["other"] = d.cash
@@ -54,7 +56,7 @@ def read(c):
         z = prices(x.loc[k])
         for h, m in [(17, 0), (17, 5), (18, 0)]:
             key = str(h) if m == 0 else "late"
-            y = z.reindex(DAYS + pd.Timedelta(hours=h, minutes=m))
+            y = z.reindex(DAYS + timedelta(hours=h, minutes=m))
             for col, suffix in [
                 ("price", ""),
                 ("qty", "Vol"),

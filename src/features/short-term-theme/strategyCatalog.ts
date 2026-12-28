@@ -42,8 +42,8 @@ export const catalog: StrategyGroup[] = [
   {
     title: 'BTC 高资金费时买现货、卖等量永续合约', market: '期货期权', level: '观察中',
     metric: { days: 10, net: 0.265 },
-    finding: 'Binance 十日净均，ETH +0.331%、BCH +0.345%、XRP +0.441%。Bybit 复核未过线。2023 年起四币双倍成本均亏。62 笔按逐笔同秒同向限量，扣占款后 BTC、ETH、XRP 均亏，BCH 一笔两小时未平清。未验证实际成交。',
-    sources: [300, 301, 319, 322],
+    finding: 'Binance 十日净均，ETH +0.331%、BCH +0.345%、XRP +0.441%。Bybit、OKX 复核均未过线。OKX 两个一万 USDT 账户，BTC 亏 21.87、ETH 赚 46.59，计入年化 4% 占款后均亏。2023 年起四币双倍成本均亏。62 笔按逐笔同秒同向限量，扣占款后 BTC、ETH、XRP 均亏，BCH 一笔两小时未平清。未验证实际成交。',
+    sources: [300, 301, 319, 322, 340],
   },
   {
     title: 'BTC 高资金费时用现货抵押、卖出币本位永续', market: '期货期权', level: '观察中',
