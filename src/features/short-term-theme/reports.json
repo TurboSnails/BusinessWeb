@@ -201,5 +201,6 @@
   "358": {"title": "诉讼和解、撤诉和判决披露后的十日收益", "dir": "short-term-litigation-2026-12-28", "chart": "viewer.html"},
   "359": {"title": "阴缩阳放与基金持仓变化", "dir": "short-term-fund-footprint-2026-12-28", "chart": "viewer.html"},
   "360": {"title": "台股投信买入榜和五日收益", "dir": "short-term-taiwan-flow-2026-12-28", "chart": "viewer.html"},
-  "361": {"title": "中签转债卖出受阻与个人亏损概率", "dir": "short-term-cb-open-2026-12-28", "chart": "viewer.html"}
+  "361": {"title": "中签转债卖出受阻与个人亏损概率", "dir": "short-term-cb-open-2026-12-28", "chart": "viewer.html"},
+  "362": {"title": "注册制打新与单户缴款", "dir": "short-term-ipo-2026-12-28", "chart": "viewer.html"}
 }
