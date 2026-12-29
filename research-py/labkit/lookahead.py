@@ -210,7 +210,8 @@ def _first_difference(base: dict, other: dict, cut: pd.Timestamp) -> tuple[pd.Ti
 def _replay(study: Path, raw: Mapping[str, pd.DataFrame], until: pd.Timestamp | None, hash_seed: int) -> dict[str, Any]:
     with tempfile.TemporaryDirectory(prefix="labkit-replay-") as folder:
         job, out = Path(folder) / "job.pkl", Path(folder) / "out.pkl"
-        job.write_bytes(pickle.dumps({"study": str(study), "raw": dict(raw), "until": until, "out": str(out)}))
+        with job.open("wb") as f:              # 直接写文件：全市场的表有上 GB，不在内存里多留一份
+            pickle.dump({"study": str(study), "raw": dict(raw), "until": until, "out": str(out)}, f)
         path = os.pathsep.join(p for p in (str(ROOT), os.environ.get("PYTHONPATH")) if p)
         env = {**os.environ, "PYTHONPATH": path, "PYTHONHASHSEED": str(hash_seed), "PYTHONDONTWRITEBYTECODE": "1"}
         # 研究代码打印的内容可能含收益，一律丢弃
@@ -218,7 +219,15 @@ def _replay(study: Path, raw: Mapping[str, pd.DataFrame], until: pd.Timestamp | 
                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         if not out.exists():
             return {"crash": f"重放进程异常退出，返回码 {done.returncode}"}
-        return pickle.loads(out.read_bytes())
+        with out.open("rb") as f:
+            return pickle.load(f)
+
+
+def _fit_in_memory(raw: Mapping[str, pd.DataFrame], memory: int | None = None) -> int:
+    """一半内存放得下几个重放。实测一个重放前后要占原始表的五倍左右；全市场原始表近 1 GB，24 GB 的电脑同时跑两个。"""
+    memory = memory or os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES")
+    size = sum(int(table.memory_usage().sum()) for table in raw.values())
+    return max(1, int(memory / 2 // max(5 * size, 1)))
 
 
 def _check_tables(raw: Mapping[str, pd.DataFrame], raw_time: Mapping[str, KnownAt | str],
@@ -254,7 +263,8 @@ def check_study(study_def: Path, raw: Mapping[str, pd.DataFrame], *, cuts: int =
         raise ValueError(f"原始表 {CALENDAR} 只许有一列日期，现有 {list(dates.columns)}；它不截断也不打乱，别的内容请另放一张表")
     notes = tuple(parse_notes(study))
     # 每个子进程都要重新导入 pandas，并行四个足够，再多只会抢内存
-    with ThreadPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:
+    workers = min(4, os.cpu_count() or 1, _fit_in_memory(raw))
+    with ThreadPoolExecutor(max_workers=workers) as pool:
         first, second = pool.map(lambda seed: _replay(study, raw, None, seed), (1, 2))
         for run in (first, second):
             if "lookahead" in run:
@@ -277,11 +287,15 @@ def check_study(study_def: Path, raw: Mapping[str, pd.DataFrame], *, cuts: int =
                     extra |= {halts[0], halts[-1]}
         points = sorted({*points, *extra})
 
+        del second, run                        # 全市场研究一份结果就近 1 GB
+
         def one(job: tuple[int, pd.Timestamp, str]) -> dict[str, Any]:
+            """重放完当场比，只留结论：二十来份结果攒到最后再比，全市场研究要占二十多 GB。"""
             i, cut, mode = job
             changed = (truncate(raw, raw_time, cut, close_time) if mode == "截断" else
                        poison(raw, raw_time, cut, close_time, seed=i, factor=2.0 if i % 2 else 0.5))
-            return _replay(study, changed, cut, 1)
+            got = _replay(study, changed, cut, 1)
+            return got if "crash" in got or "lookahead" in got else {"diff": _first_difference(first, got, cut)}
         jobs = [(i, cut, mode) for i, cut in enumerate(points) for mode in ("截断", "毒化")]
         results = list(pool.map(one, jobs))
 
@@ -294,8 +308,8 @@ def check_study(study_def: Path, raw: Mapping[str, pd.DataFrame], *, cuts: int =
             crashed.append(f"{cut.date()} {mode}后重放出错：{got['crash']}")
         elif "lookahead" in got:
             bad.append((got["lookahead"], "decision", "decide", cut))
-        elif diff := _first_difference(first, got, cut):
-            bad.append((*diff, cut))
+        elif got["diff"]:
+            bad.append((*got["diff"], cut))
     if bad:
         date, what, name, cut = min(bad, key=lambda x: (x[0], x[1] == "decision"))
         return LookaheadReport("lookahead", str(date.date()), what, name, str(cut.date()), labels, notes)
