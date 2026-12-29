@@ -1,0 +1,231 @@
+"""登记簿：查重、冷却、名额、登记。全部在临时 git 仓库里做，真实 LEDGER.md 一个字节都不能动。"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import multiprocessing
+import shutil
+import subprocess
+from datetime import date
+from pathlib import Path
+
+import pytest
+
+from labkit import registry as R
+from labkit.errors import LabError
+
+REAL = Path(R.__file__).resolve().parents[2]
+HEAD = "# 研究登记簿\n\n| 编号 | 日期 | 候选 | 预注册 | 标的 / 数据 | 候选数 | 结论 |\n|---|---|---|---|---|---|---|\n"
+TAIL = "\n合计：约 79 个。\n\n备注（2026-11-28）：L-999 不是登记行。\n"
+TODAY = date(2027, 2, 1)
+
+
+def git(repo, *args):
+    return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *args], cwd=repo, check=True,
+                          capture_output=True, text=True).stdout
+
+
+def old_row(n, title="旧研究"):
+    return f"| L-{n:03d} | 2026-12-29 | [{title}](x/PLAN.md) | 待提交 | 美股 | 0 确认，1 项探索 | 待算 |\n"
+
+
+@pytest.fixture
+def repo(tmp_path):
+    root = tmp_path / "repo"
+    (root / "docs/research").mkdir(parents=True)
+    git(tmp_path, "init", "-q", "-b", "main", str(root))
+    (root / "docs/research/LEDGER.md").write_text(HEAD + old_row(405) + old_row(406) + TAIL, encoding="utf-8")
+    git(root, "add", "."), git(root, "commit", "-qm", "init")
+    return root
+
+
+def entry(slug="demo", **kw):
+    base = dict(folder=f"{slug}-2027-02-01", plan="PLAN.md", date="2027-02-01", title="年末消费", market="US", method="macro-timing",
+                data="美股 1967 至 2025", confirm=0, explore=1)
+    return R.Entry(**{**base, **kw})
+
+
+def ledger(repo):
+    return (repo / "docs/research/LEDGER.md").read_text(encoding="utf-8")
+
+
+# ---------------------------------------------------------------- 登记
+def test_register_inserts_after_last_row(repo):
+    assert R.register(R.Lab(repo), entry()) == "L-407"
+    lines = ledger(repo).splitlines()
+    i = next(i for i, x in enumerate(lines) if x.startswith("| L-407"))
+    assert lines[i - 1].startswith("| L-406") and lines[i + 1] == "" and lines[i + 2].startswith("合计")
+    assert ledger(repo).endswith(TAIL)
+    assert lines[i] == ("| L-407 | 2027-02-01 | [年末消费](demo-2027-02-01/PLAN.md) | 待提交 | 美股 1967 至 2025 "
+                        "〔市场=US；方法=macro-timing；确认=0；探索=1〕 | 0 确认，1 项探索 | 待算 |")
+
+
+def test_register_takes_max_of_origin_main(repo):
+    text = ledger(repo)
+    (repo / "docs/research/LEDGER.md").write_text(HEAD + old_row(405) + old_row(406) + old_row(412) + TAIL)
+    git(repo, "commit", "-qam", "别人推的")
+    git(repo, "update-ref", "refs/remotes/origin/main", "HEAD")
+    (repo / "docs/research/LEDGER.md").write_text(text)
+    assert R.register(R.Lab(repo), entry()) == "L-413"
+
+
+def test_register_twice_keeps_number(repo):
+    lab = R.Lab(repo)
+    assert R.register(lab, entry()) == R.register(lab, entry()) == "L-407"
+    assert ledger(repo).count("| L-407 ") == 1
+
+
+def test_register_renumbers_only_when_taken(repo):
+    lab = R.Lab(repo)
+    R.register(lab, entry())
+    p = repo / "docs/research/LEDGER.md"
+    p.write_text(ledger(repo).replace(TAIL, old_row(407, "别人的") + TAIL))
+    with pytest.raises(LabError, match="已冻结"):
+        R.register(lab, entry(), frozen=True)
+    assert R.register(lab, entry()) == "L-408"
+    assert "| L-408 | 2027-02-01 | [年末消费]" in ledger(repo) and "| L-407 | 2026-12-29 | [别人的]" in ledger(repo)
+
+
+def test_register_retries_when_file_changes_underneath(repo, monkeypatch):
+    lab, real, calls = R.Lab(repo), R.next_number, []
+
+    def racing(lab_, text):
+        n = real(lab_, text)
+        if not calls:
+            calls.append(1)
+            p = repo / "docs/research/LEDGER.md"
+            p.write_text(ledger(repo).replace(TAIL, old_row(407, "手工加的") + TAIL))
+        return n
+
+    monkeypatch.setattr(R, "next_number", racing)
+    assert R.register(lab, entry()) == "L-408"
+    assert "手工加的" in ledger(repo)
+
+
+def _worker(repo, slug, barrier, out):
+    barrier.wait()
+    out.put(R.register(R.Lab(repo), entry(slug)))
+
+
+def test_two_processes_never_share_a_number(repo):
+    ctx = multiprocessing.get_context("spawn")
+    n = 4
+    barrier, out = ctx.Barrier(n), ctx.Queue()
+    procs = [ctx.Process(target=_worker, args=(repo, f"s{i}", barrier, out)) for i in range(n)]
+    [p.start() for p in procs]
+    got = sorted(out.get(timeout=60) for _ in procs)
+    [p.join() for p in procs]
+    assert got == ["L-407", "L-408", "L-409", "L-410"]
+    text = ledger(repo)
+    assert text.endswith(TAIL) and all(text.count(f"| {i} |") == 1 for i in got)
+    assert git(repo, "status", "--porcelain").split() == ["M", "docs/research/LEDGER.md"]      # 没有暂存、没有遗留文件
+
+
+def test_worktrees_share_the_lock(repo, tmp_path):
+    git(repo, "worktree", "add", "-q", str(tmp_path / "wt"), "-b", "b")
+    assert R.lock_path(R.Lab(repo), "ledger") == R.lock_path(R.Lab(tmp_path / "wt"), "ledger")
+
+
+@pytest.mark.parametrize("bad", [dict(title="a|b"), dict(title="a\nb"), dict(method="x；y"), dict(data="〔市场=CN〕"), dict(market="MARS")])
+def test_bad_fields_rejected(repo, bad):
+    before = ledger(repo)
+    with pytest.raises(LabError):
+        R.register(R.Lab(repo), entry(**bad))
+    assert ledger(repo) == before
+
+
+def test_ledger_without_rows_is_rejected(repo):
+    (repo / "docs/research/LEDGER.md").write_text("# 空\n")
+    with pytest.raises(LabError, match="登记行"):
+        R.register(R.Lab(repo), entry())
+
+
+def test_default_paths_follow_injected_root_and_git_is_read_only(repo):
+    lab = R.Lab(repo)
+    assert all(p.is_relative_to(repo) for p in (lab.ledger, lab.registry, lab.texts, lab.research))
+    assert R.Lab().root == REAL
+    for verb in ("add", "commit", "push", "stash", "checkout", "restore", "fetch"):
+        with pytest.raises(AssertionError):
+            R.git(repo, verb)
+
+
+# ---------------------------------------------------------------- 读产物
+def write_registry(lab, rows, texts=None, sha=None):
+    lab.registry.parent.mkdir(parents=True, exist_ok=True)
+    sha = sha or hashlib.sha256(lab.ledger.read_bytes()).hexdigest()
+    lab.registry.write_text(json.dumps({"ledgerSha256": sha, "rows": rows}))
+    lab.texts.write_text(json.dumps({"schemaVersion": 1, **(texts or {})}))
+
+
+def row(key, **kw):
+    base = dict(key=key, id=key, line=1, date="2027-01-15", title="宏观消费择时", market="美股", method=None, confirm=0, explore=1,
+                verdict="不通过", conclusion="落后", links=[], structured=False, warnings=[])
+    return {**base, **kw}
+
+
+def test_stale_product_without_node_is_an_error(repo, monkeypatch):
+    lab = R.Lab(repo)
+    write_registry(lab, [row("L-406")], sha="0" * 64)
+    monkeypatch.setattr(shutil, "which", lambda _: None)
+    with pytest.raises(LabError, match="Node"):
+        R.load(lab)
+    write_registry(lab, [row("L-406")], {"L-406": "全文"})
+    rows, texts = R.load(lab)
+    assert rows[0]["id"] == "L-406" and texts["L-406"] == "全文"
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="没有 Node")
+def test_stale_product_is_regenerated_by_the_real_parser(repo):
+    if not (REAL / "scripts/build-research-registry.mjs").exists():
+        pytest.skip("解析器还没合入")
+    shutil.copytree(REAL / "scripts", repo / "scripts", ignore=shutil.ignore_patterns("node_modules", "*.test.mjs"))
+    lab = R.Lab(repo)
+    R.register(lab, entry())
+    rows, _ = R.load(lab)
+    mine = rows[-1]
+    assert (mine["id"], mine["market"], mine["method"], mine["confirm"], mine["explore"], mine["structured"]) == \
+        ("L-407", "美股", "macro-timing", 0, 1, True)
+
+
+def test_search_matches_all_words_in_full_text():
+    rows = [row("L-001", title="可转债双低", date="2026-01-01"), row("L-002", title="可转债打新"), row("L-003", title="黄金")]
+    texts = {"L-001": "年化更高", "L-002": "年化更低", "L-003": "提到可转债"}
+    assert [r["id"] for r in R.search(rows, texts, "可转债")] == ["L-002", "L-001", "L-003"]       # 题目命中在前，新的在前
+    assert [r["id"] for r in R.search(rows, texts, "可转债 双低")] == ["L-001"]
+    assert R.search(rows, texts, "不存在") == []
+
+
+# ---------------------------------------------------------------- 冷却与名额
+def screen(rows, **kw):
+    base = dict(title="消费增速择时", market="US", method="macro-timing", confirm=0, today=TODAY)
+    return R.screen(rows, **{**base, **kw})
+
+
+def test_cooldown_blocks_structured_same_method():
+    hit = row("L-401", structured=True, method="macro-timing", title="别的写法")
+    assert [r["id"] for r in screen([hit]).blocking] == ["L-401"]
+    for miss in (dict(method="momentum"), dict(market="A股"), dict(verdict="线索"), dict(date="2026-10-01")):
+        assert not screen([{**hit, **miss}]).blocking
+
+
+def test_old_rows_only_warn_as_possible():
+    got = screen([row("L-300", title="美国消费增速择时"), row("L-301", title="黄金季节性")])
+    assert not got.blocking and [r["id"] for r in got.possible] == ["L-300"]
+    assert not screen([row("L-300", title="美国消费增速择时", date="2026-10-01")]).possible        # 过了冷却期
+    assert [r["id"] for r in screen([row("L-300", title="美国消费增速择时", date="2026-10-01")]).nearest] == ["L-300"]
+
+
+def test_quota():
+    used = [row(f"L-{i}", structured=True, confirm=2, verdict="进行中", title="无关") for i in (500, 501)]
+    assert screen(used, confirm=1).quota_full
+    assert not screen(used, confirm=0).quota_full                       # 探索不占名额
+    assert not screen(used, confirm=1, market="CN").quota_full
+    assert not screen([{**r, "date": "2026-11-15"} for r in used], confirm=1).quota_full
+    assert R.quarter_quota(date(2026, 12, 31)) == 2 and R.quarter_quota(TODAY) == 4
+
+
+def test_unreadable_counts_are_listed_not_treated_as_zero():
+    got = screen([row("L-600", confirm=None, title="无关"), row("L-601", confirm=4, title="无关")], confirm=1)
+    assert not got.quota_full                                           # 旧行不自动拒绝
+    assert [r["id"] for r in got.unclear] == ["L-600"] and got.used_old == 4

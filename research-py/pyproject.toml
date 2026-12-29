@@ -18,6 +18,11 @@ dependencies = [
 
 [dependency-groups]
 dev = ["pytest>=8.3,<9"]
+profile = [
+    "memray>=1.20,<2",
+    "pyinstrument>=5,<6",
+    "viztracer>=1,<2",
+]
 
 [tool.uv]
 package = false
