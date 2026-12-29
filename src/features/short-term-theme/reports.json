@@ -224,5 +224,6 @@
   "381": {"title": "日经 ETF 的尾盘成交量与高溢价底仓择时", "dir": "short-term-nikkei-execution-2026-12-29", "chart": "viewer.html"},
   "382": {"title": "行政处罚事先告知与正式决定后的十日收益", "dir": "short-term-penalty-2026-12-29", "chart": "viewer.html"},
   "383": {"title": "最近十只新债亏损时暂停信用申购", "dir": "short-term-cb-pause-issues-2026-12-29", "chart": "viewer.html"},
-  "384": {"title": "信用申购前看转股价值与同日择券", "dir": "short-term-cb-strike-2026-12-29", "chart": "viewer.html"}
+  "384": {"title": "信用申购前看转股价值与同日择券", "dir": "short-term-cb-strike-2026-12-29", "chart": "viewer.html"},
+  "385": {"title": "分红持仓满月后再卖", "dir": "short-term-dividend-clock-2026-12-29", "chart": "viewer.html"}
 }

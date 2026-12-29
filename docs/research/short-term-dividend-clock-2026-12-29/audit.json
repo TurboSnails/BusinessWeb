@@ -1,0 +1,26 @@
+{
+  "pairs": 125094,
+  "maxErrorBp": 6.0254023992456496e-12,
+  "bothNoSale": 20,
+  "lateNoSale": 34,
+  "A": {
+    "mean": 13.008274814938439,
+    "zeroExceptional": 20.50511521216261,
+    "equalLot": 17.64486283636906,
+    "worstDay": -1520.5860341977666,
+    "yearsPositive": 6,
+    "down2pct": 0.14142165091850928,
+    "differentDates": 125001,
+    "extraDelay": 88
+  },
+  "H": {
+    "mean": 52.21257025944391,
+    "zeroExceptional": 54.65704581293087,
+    "equalLot": 52.14719657980834,
+    "worstDay": -1620.4561331933853,
+    "yearsPositive": 8,
+    "down2pct": 0.0756127237962802,
+    "differentDates": 17248,
+    "extraDelay": 6
+  }
+}
