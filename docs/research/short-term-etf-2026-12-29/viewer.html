@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>议息间隔的五日收益差 · L-390</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; background:#f5f6f2; color:#182e40; font:16px/1.55 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+main { max-width:800px; margin:auto; padding:clamp(14px,4vw,34px) }
+header,.row,.axis { display:flex; justify-content:space-between; align-items:baseline; gap:6px }
+header { font-size:14px; padding-bottom:12px; border-bottom:1px solid #bac7cb }
+a { color:#135c72; text-underline-offset:3px }
+h1 { margin:20px 0 6px; font-size:clamp(22px,4vw,32px); line-height:1.3 }
+h2 { font-size:19px; margin:0 }
+p { margin:6px 0 }
+.note,.axis,small,header { color:#455967 }
+.note,small,.axis { font-size:14px }
+nav { display:grid; grid-template-columns:repeat(4,1fr); gap:5px; margin:16px 0 }
+button { border:1px solid #a1b4ba; background:white; color:#193b51; font:inherit; font-weight:650; min-height:44px; border-radius:5px; padding:0 3px; cursor:pointer }
+button:hover { border-color:#14374d }
+button[aria-pressed=true] { background:#14374d; color:white; border-color:#14374d }
+button:focus-visible { outline:3px solid #a44415; outline-offset:2px }
+section { background:white; border-radius:8px; border:1px solid #d0dadd; padding:clamp(12px,3vw,26px) }
+.summary { display:grid; grid-template-columns:repeat(3,1fr); margin:12px 0 18px; border-bottom:1px solid #d8dfe0; padding-bottom:14px; text-align:center }
+.summary strong { display:block; font-size:clamp(18px,4vw,26px) }
+.summary div+div { border-left:1px solid #d8dfe0 }
+.axis span { width:25%; text-align:center }
+.axis span:first-child { width:12.5%; text-align:left }
+.axis span:last-child { width:12.5%; text-align:right }
+.period { margin-top:14px }
+.positive { color:#006752 }
+.negative { color:#a43a12 }
+.track { position:relative; height:21px; margin:5px 0; background:#eff2f3 }
+.track::after { content:""; position:absolute; left:50%; top:-3px; bottom:-3px; width:1px; background:#233948 }
+.bar { position:absolute; top:3px; bottom:3px; background:currentColor }
+footer { margin-top:14px }
+@media(max-width:420px) {
+ body { font-size:15px }
+ small,.note,.axis { font-size:13px }
+ .row small { display:block }
+}
+</style>
+<main>
+<header><a href="RESULTS.md">← 回测报告</a><span>L-390 · 美股</span></header>
+<h1>议息后隔周买入，能跑赢前五天吗？</h1>
+<p>2022 年以来，四只 ETF 均落后。全期四项检验均未过观察线。</p>
+<nav aria-label="切换基金">
+<button type="button" data-symbol="SPY" aria-pressed="true">SPY</button>
+<button type="button" data-symbol="QQQ" aria-pressed="false">QQQ</button>
+<button type="button" data-symbol="IWM" aria-pressed="false">IWM</button>
+<button type="button" data-symbol="OEF" aria-pressed="false">OEF</button>
+</nav>
+<section aria-live="polite" aria-atomic="true">
+<h2 id="fund"></h2>
+<p id="range" class="note"></p>
+<div class="summary">
+<div><small>五日净均</small><strong id="net"></strong></div>
+<div><small>前五日毛均</small><strong id="ref"></strong></div>
+<div><small>平均差额</small><strong id="diff"></strong></div>
+</div>
+<h2>各时期平均差额</h2>
+<p class="note">每笔五日净收益减去前五日毛收益，单位为基点。</p>
+<div class="axis" aria-hidden="true"><span>−80</span><span>−40</span><span>0</span><span>+40</span><span>+80</span></div>
+<div id="periods"></div>
+</section>
+<footer class="note">
+<p>每次预定议息声明后，第 8 和第 18 个交易日收盘分别买入，持有五个交易日。买卖各扣 5 基点。100 基点等于 1%。</p>
+<p>按声明年份分段，交易日计数跳过休市日。各基金共用交易日期，按声明年聚类，四项单侧检验做 Holm 校正。历史探索未验证实际成交。</p>
+</footer>
+<noscript>请启用 JavaScript，或打开上方回测报告查看全部数据。</noscript>
+</main>
+<script>
+const data = {"SPY": {"n": 395, "net": 28.142085332333345, "ref": 11.988042150943272, "diff": 16.154043181390072, "holm": 0.5688207299282881, "byPeriod": {"2002-2016": {"n": 240, "winPct": 57.08333333333333, "net": 35.431321203516525, "diff": 50.03789471089248, "ref": -14.606573507375954, "gross": 45.47177275049236}, "2017-2021": {"n": 78, "winPct": 67.94871794871796, "net": 30.780521136312903, "diff": -22.67422549294445, "ref": 53.45474662925735, "gross": 40.816319556658414}, "2022-2026": {"n": 77, "winPct": 50.649350649350644, "net": 2.7496879064324378, "diff": -50.12542968201883, "ref": 52.875117588451275, "gross": 12.757441471119957}}}, "QQQ": {"n": 395, "net": 40.606863960701226, "ref": 22.214140666714716, "diff": 18.392723293986514, "holm": 0.5688207299282881, "byPeriod": {"2002-2016": {"n": 240, "winPct": 58.75, "net": 55.270459206013506, "diff": 60.128131643298204, "ref": -4.857672437284696, "gross": 65.33064728465213}, "2017-2021": {"n": 78, "winPct": 62.82051282051282, "net": 37.173445642898386, "diff": -36.3013500392501, "ref": 73.47479568214848, "gross": 47.215640185811836}, "2022-2026": {"n": 77, "winPct": 53.246753246753244, "net": -1.6198403261341494, "diff": -56.287280392277765, "ref": 54.66744006614361, "gross": 8.383507370963342}}}, "IWM": {"n": 395, "net": 41.70398334487464, "ref": -1.6692487572051207, "diff": 43.37323210207977, "holm": 0.10329659990172765, "byPeriod": {"2002-2016": {"n": 240, "winPct": 56.666666666666664, "net": 49.53964216415096, "diff": 70.34127833440917, "ref": -20.801636170258202, "gross": 59.59376167478346}, "2017-2021": {"n": 78, "winPct": 53.84615384615385, "net": 35.43479956042766, "diff": 20.610750135223306, "ref": 14.824049425204361, "gross": 45.47525458750057}, "2022-2026": {"n": 77, "winPct": 53.246753246753244, "net": 23.631752417089576, "diff": -17.624917279014397, "ref": 41.25666969610398, "gross": 33.66039849254321}}}, "OEF": {"n": 395, "net": 23.248353775006695, "ref": 14.859748635909327, "diff": 8.388605139097365, "holm": 0.5688207299282881, "byPeriod": {"2002-2016": {"n": 240, "winPct": 57.08333333333333, "net": 29.122527685878314, "diff": 41.24903229943511, "ref": -12.126504613556799, "gross": 39.15623166649718}, "2017-2021": {"n": 78, "winPct": 64.1025641025641, "net": 27.889199667715797, "diff": -31.27142295032662, "ref": 59.16062261804242, "gross": 37.92145266822781}, "2022-2026": {"n": 77, "winPct": 55.84415584415584, "net": 0.23812366798723184, "diff": -53.858412101240134, "ref": 54.096535769227366, "gross": 10.24336441202618}}}}
+const names = {SPY:'标普 500', QQQ:'纳指 100', IWM:'罗素 2000', OEF:'标普 100'}
+const el = id => document.getElementById(id)
+const fmt = value => (value < 0 ? '−' : '+') + Math.abs(value).toFixed(2)
+const buttons = document.querySelectorAll('[data-symbol]')
+function render(symbol) {
+  const s = data[symbol]
+  buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.symbol === symbol)))
+  el('fund').textContent = symbol + ' · ' + names[symbol]
+  el('range').textContent = '2002.01–2026.11 · ' + s.n + ' 笔 · Holm p = ' + s.holm.toFixed(3)
+  for (const key of ['net','ref','diff']) el(key).textContent = fmt(s[key])
+  el('periods').innerHTML = Object.entries(s.byPeriod).map(([period,row]) => {
+    const positive = row.diff >= 0
+    const tone = positive ? 'positive' : 'negative'
+    const width = Math.abs(row.diff) / 160 * 100
+    return `<div class="period" data-period="${period}">
+      <div class="row"><span>${period.replace('-', '–')} <small>${row.n} 笔</small></span>
+      <strong class="${tone}">${positive ? '领先' : '落后'} ${Math.abs(row.diff).toFixed(2)}</strong></div>
+      <div class="track" aria-hidden="true"><div class="bar ${tone}" style="${positive ? 'left' : 'right'}:50%;width:${width}%"></div></div>
+      <div class="note">净均 ${fmt(row.net)} · 前五日毛均 ${fmt(row.ref)}</div>
+    </div>`
+  }).join('')
+}
+buttons.forEach(b => b.addEventListener('click', () => render(b.dataset.symbol)))
+render('SPY')
+</script>
+</html>

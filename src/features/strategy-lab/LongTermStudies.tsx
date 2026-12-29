@@ -1,0 +1,126 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import world from '../../../docs/research/long-term-2026-12-29/summary.json'
+import domestic from '../../../docs/research/long-term-domestic-2026-12-29/results.json'
+import './long-term-studies.css'
+
+type Reading = { cagr: number; mdd: number }
+type Window = Record<'B' | 'E1' | 'E2', Reading>
+type Study = {
+  id: string
+  path: string
+  title: string
+  rules: Record<keyof Window, string>
+  description: string
+  note: string
+  frequency: string
+  periods: Record<string, Window>
+}
+
+const cn = domestic.windows
+const studies: Study[] = [
+  {
+    id: 'L-388', path: 'long-term-2026-12-29', title: '每年从 14 国股市中选 5 国',
+    rules: { E1: '过去三年涨幅最低', E2: '过去三年 β 最低', B: '14 国等权' },
+    description: '用截至 11 月的三年美元含息数据选市场，年末等权买入五国。低 β 指历史收益对整体市场波动较不敏感。',
+    note: '低 β 组合全期年化略高。2003 年起落后等权，2015 年起回撤也更深。历史国家组合与可交易基金存在差异。',
+    frequency: '月末',
+    periods: {
+      ...world.main,
+      '三倍交易成本 · 全期': world.stress['1981-2025'],
+    },
+  },
+  {
+    id: 'L-389', path: 'long-term-domestic-2026-12-29', title: '分红变化能否指导股债配置？',
+    rules: { E1: '股票选分红增长较快者', E2: '减派部分转国债', B: '股六债四' },
+    description: '基准持有沪深 300、中证红利和上证国债各 30%、30%、40%。每半年按两只股票指数过去一年分红点数的同比变化调整。',
+    note: '两条规则全期收益都低于股六债四。早期指数分红点数有异常。可切换到指数发布后且已有两年记录的窗口，检查结果是否依赖回溯数据。',
+    frequency: '每日收盘',
+    periods: {
+      '2007 至 2026 年 7 月': cn.full,
+      '2007 年至 2017 年 1 月': cn.first,
+      '2017 年至 2026 年 7 月': cn.second,
+      '指数发布满两年后': cn.postLaunch,
+      '2020 年起': cn.recent,
+      '双倍费用 · 全期': cn.doubleCost,
+      '调仓晚五日 · 全期': cn.late,
+    },
+  },
+]
+
+function percent(n: number) {
+  return (n * 100).toFixed(2).replace('-', '−') + '%'
+}
+
+function difference(n: number) {
+  if (Math.abs(n) < 0.00005) return '持平'
+  return '差 ' + (n > 0 ? '+' : '−') + (Math.abs(n) * 100).toFixed(2)
+}
+
+function Comparison({ study }: { study: Study }) {
+  const [period, setPeriod] = useState(Object.keys(study.periods)[0])
+  const [sort, setSort] = useState('return')
+  const rows = study.periods[period]
+  const ordered = (['E1', 'E2', 'B'] as const).slice().sort((a, b) => sort === 'return'
+    ? rows[b].cagr - rows[a].cagr : Math.abs(rows[a].mdd) - Math.abs(rows[b].mdd))
+  const path = import.meta.env.BASE_URL + 'research/long-term/' + study.path + '/'
+  return (
+    <section className="lh-study" aria-labelledby={study.id}>
+      <header>
+        <div><span>{study.id}</span><h3 id={study.id}>{study.title}</h3></div>
+        <div className="lh-links">
+          <a href={path + 'RESULTS.html'}>回测报告</a>
+          <a href={path + 'PLAN.html'}>事前方案</a>
+        </div>
+      </header>
+      <p>{study.description}</p>
+      <div className="lh-controls">
+        <label>样本与压力测试
+          <select value={period} onChange={event => setPeriod(event.target.value)}>
+            {Object.keys(study.periods).map(key => <option key={key}>{key}</option>)}
+          </select>
+        </label>
+        <label>组内排序
+          <select value={sort} onChange={event => setSort(event.target.value)}>
+            <option value="return">年化收益从高到低</option>
+            <option value="drawdown">最大回撤从浅到深</option>
+          </select>
+        </label>
+      </div>
+      <div aria-live="polite">
+        <table aria-label={study.id + ' ' + period}>
+          <thead><tr><th scope="col">配置规则</th><th scope="col">年化收益</th><th scope="col">最大回撤</th></tr></thead>
+          <tbody>
+            {ordered.map(key => {
+              const row = rows[key]
+              const drop = Math.abs(row.mdd)
+              const base = key === 'B'
+              return (
+                <tr key={key} data-base={base}>
+                  <th scope="row">{study.rules[key]}{base && <small>基准</small>}</th>
+                  <td>{percent(row.cagr)}{!base && <small>{difference(row.cagr - rows.B.cagr)}</small>}</td>
+                  <td>{percent(-drop)}{!base && <small>{difference(Math.abs(rows.B.mdd) - drop)}</small>}</td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p className="lh-key">回撤按{study.frequency}净值计算。差值为相对基准的百分点，正值表示收益更高或回撤更浅。</p>
+      <p className="lh-finding">{study.note}</p>
+    </section>
+  )
+}
+
+export default function LongTermStudies() {
+  return (
+    <div className="lh-studies">
+      <div className="lh-header">
+        <h2>中长线策略回测</h2>
+        <Link to="/invest/short-term-theme#st-ranking">短线策略排名</Link>
+      </div>
+      <p>按市场和调仓周期分组。以下为既有历史样本的探索结果，尚未通过独立验证。</p>
+      {studies.map(study => <Comparison key={study.id} study={study} />)}
+    </div>
+  )
+}

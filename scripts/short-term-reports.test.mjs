@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { shortTermReportsPlugin } from '../vite-plugins/shortTermReports.mjs'
+import { shortTermReportsPlugin, longTermReportsPlugin } from '../vite-plugins/shortTermReports.mjs'
 import { shortTermArchive } from './short-term-archive.mjs'
 
 test('分类总览和两张 CSV 与登记簿及页面分组一致', () => {
@@ -227,6 +227,9 @@ test('两站的短线报告、交互图与仓库附件都有对应目标', () =>
   assert.match(incidence386, /同一策略，换个建仓日/)
   assert.match(incidence386, /高派息池 · 满月/)
   assert.doesNotMatch(incidence386, /__DATA__/)
+  const timing390 = catalog[390].dir + '/viewer.html'
+  assert.ok(pages.get('research/short-term/short-term-review-2026-12-29.html').includes('href="' + timing390 + '"'))
+  assert.match(pages.get('research/short-term/' + timing390), /href="RESULTS.html"/)
   const fund387 = catalog[387].dir + '/viewer.html'
   assert.ok(pages.get('research/short-term/short-term-review-2026-12-29.html').includes('href="' + fund387 + '"'))
   const visit387 = pages.get('research/short-term/' + fund387)
@@ -251,6 +254,24 @@ test('两站的短线报告、交互图与仓库附件都有对应目标', () =>
           assert.ok(found, name + ' → ' + href)
         }
       }
+    }
+  }
+})
+
+test('中长线的方案和报告各有独立地址，返回中长线页签', () => {
+  const pages = new Map()
+  longTermReportsPlugin().generateBundle.call({
+    emitFile({ fileName, source }) { pages.set(fileName, source) },
+  })
+  for (const dir of ['long-term-2026-12-29', 'long-term-domestic-2026-12-29']) {
+    const folder = 'research/long-term/' + dir + '/'
+    const report = pages.get(folder + 'RESULTS.html')
+    const plan = pages.get(folder + 'PLAN.html')
+    assert.match(report, /href="PLAN.html"/)
+    assert.match(plan, /href="RESULTS.html"/)
+    for (const html of [report, plan]) {
+      assert.ok(html.includes('href="../../../invest/strategy-lab/?tab=long"'))
+      assert.doesNotMatch(html, /短线策略回测与情绪分/)
     }
   }
 })

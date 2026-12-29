@@ -6,6 +6,7 @@ import PlainCard from '../components/PlainCard'
 import { IN_PLAN } from '../features/strategy-lab/data/plan-use'
 import EffectiveStrategies from '../features/strategy-lab/EffectiveStrategies'
 import ResearchMap from '../features/strategy-lab/ResearchMap'
+import LongTermStudies from '../features/strategy-lab/LongTermStudies'
 import StrategySummary from '../features/strategy-lab/StrategySummary'
 import LibraryOverview from '../features/strategy-lab/LibraryOverview'
 import LabDiscipline from '../features/strategy-lab/LabDiscipline'
@@ -117,7 +118,7 @@ const studyOfAnchor = (hash: string): LabStudy | null => LAB_STUDIES.find(s => s
 const ownerOfSubAnchor = (hash: string): LabStudy | null =>
   LAB_STUDIES.filter(s => hash.startsWith(`${s.id}-`)).sort((a, b) => b.id.length - a.id.length)[0] ?? null
 const isHistory = (hash: string): boolean => hash === 'lab-v01' || hash.startsWith('lab-v01-')
-const KNOWN_PARAMS: string[] = ['overview', 'all', 'summary', 'rank', 'forward', 'monitor', 'method', 'audit', 'map', 'topic', ...TOPIC_ORDER]
+const KNOWN_PARAMS: string[] = [...TAB_ORDER, 'summary', 'rank', 'monitor', 'audit', ...TOPIC_ORDER]
 
 /**
  * 地址 → 页签。顺序：锚点指向的研究（或历史版本）> ?tab=（新旧值都认）> 研究里的子锚点 > 总览。
@@ -359,6 +360,8 @@ export default function StrategyLab(): JSX.Element {
               </div>
             </section>
           </>
+        ) : tab === 'long' ? (
+          <LongTermStudies />
         ) : tab === 'forward' ? (
           <ForwardCalendar />
         ) : tab === 'map' ? (

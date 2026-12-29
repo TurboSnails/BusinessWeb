@@ -1,11 +1,11 @@
 // Only the listed reviews, their reports and finished interactive figures.
-// Data, scripts and plans stay in the repository. Relative links work under either site base.
+// Raw data and scripts stay in the repository. Relative links work under either site base.
 import { readFileSync } from 'node:fs'
 import { join, posix, resolve } from 'node:path'
 import { marked } from 'marked'
 
 const root = resolve(import.meta.dirname, '../docs/research')
-const prefix = 'research/short-term/'
+const longDirs = ['long-term-2026-12-29', 'long-term-domestic-2026-12-29']
 const repo = 'https://github.com/TurboSnails/BusinessWeb/blob/main/docs/research/'
 const days = [29, 28, 27, 26, 25]
 const archive = ['short-term-index.md', 'short-term-groups.csv', 'short-term-studies.csv']
@@ -19,7 +19,7 @@ function files() {
   return new Map([...archive, ...reviews, ...sources].map(file => [file.replace(/\.md$/, '.html'), file]))
 }
 
-function render(name, pages) {
+function render(name, pages, long) {
   const file = pages.get(name)
   const source = readFileSync(join(root, file), 'utf8')
   if (file.endsWith('.csv')) return source
@@ -56,29 +56,40 @@ function render(name, pages) {
   .archive table:not(:first-of-type) th:last-child{width:5em}
 }
 </style>
-<nav><a href="${posix.relative(dir,'../../invest/short-term-theme')}/">短线策略回测与情绪分</a>
+<nav>${long ? `<a href="${posix.relative(dir, '../../invest/strategy-lab')}/?tab=long">中长线策略</a>${back}` : `<a href="${posix.relative(dir,'../../invest/short-term-theme')}/">短线策略回测与情绪分</a>
 ${back}
 ${file === archive[0] ? '' : `<a href="${link(posix.relative(dir, archive[0]))}">分类总览与下载</a>`}
-${reviews.map((review, i) => `<a href="${link(posix.relative(dir, review))}">12 月 ${days[i]} 日汇总</a>`).join('\n')}</nav>
+${reviews.map((review, i) => `<a href="${link(posix.relative(dir, review))}">12 月 ${days[i]} 日汇总</a>`).join('\n')}`}</nav>
 <main${file === archive[0] ? ' class="archive"' : ''}>${body}</main></html>`
 }
 
 export function shortTermReportsPlugin() {
+  return reportPlugin('short-term', files)
+}
+
+export function longTermReportsPlugin() {
+  return reportPlugin('long-term', () => new Map(longDirs.flatMap(dir =>
+    ['PLAN', 'RESULTS'].map(key => [dir + '/' + key + '.html', dir + '/' + key + '.md']))))
+}
+
+function reportPlugin(scope, collect) {
+  const prefix = 'research/' + scope + '/'
+  const long = scope === 'long-term'
   return {
-    name: 'short-term-reports',
+    name: scope + '-reports',
     configureServer(server) {
-      const pages = files()
+      const pages = collect()
       const base = server.config.base + prefix
       server.middlewares.use((req, res, next) => {
         const path = req.url?.split('?')[0] ?? ''
         if (!path.startsWith(base) || !pages.has(path.slice(base.length))) return next()
         res.setHeader('Content-Type', path.endsWith('.csv') ? 'text/csv; charset=utf-8' : 'text/html; charset=utf-8')
-        res.end(render(path.slice(base.length), pages))
+        res.end(render(path.slice(base.length), pages, long))
       })
     },
     generateBundle() {
-      const pages = files()
-      for (const name of pages.keys()) this.emitFile({ type: 'asset', fileName: prefix + name, source: render(name, pages) })
+      const pages = collect()
+      for (const name of pages.keys()) this.emitFile({ type: 'asset', fileName: prefix + name, source: render(name, pages, long) })
     },
   }
 }

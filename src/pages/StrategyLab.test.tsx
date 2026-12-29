@@ -93,11 +93,11 @@ describe('研究中页签', () => {
     expect(within(table).getAllByRole('row')).toHaveLength(5)
   })
 
-  it('页签收拢为六个：总览 · 全部研究 · 哪天出结果 · 研究地图 · 方法与可信度 · 按主题；默认总览', () => {
+  it('研究库页签覆盖总览 · 全部研究 · 中长线策略 · 哪天出结果 · 研究地图 · 方法与可信度 · 按主题；默认总览', () => {
     renderPage()
     const tabs = screen.getAllByRole('tab').map(t => t.textContent)
     const count = (tab: string): number => LAB_STUDIES.filter(x => x.tab === tab).length
-    expect(tabs).toEqual(['总览', '全部研究', `哪天出结果 · ${MONITOR_RECORDS.length}`, '研究地图', `方法与可信度 · ${count('audit')}`, `按主题 · ${LAB_STUDIES.length - count('audit')}`])
+    expect(tabs).toEqual(['总览', '全部研究', '中长线策略', `哪天出结果 · ${MONITOR_RECORDS.length}`, '研究地图', `方法与可信度 · ${count('audit')}`, `按主题 · ${LAB_STUDIES.length - count('audit')}`])
     expect(screen.getByRole('tab', { name: '总览' }).getAttribute('aria-selected')).toBe('true')
     expect(screen.getByTestId('lab-intro')).toBeTruthy()
     expect(screen.queryByTestId('lab-cards')).toBeNull()
@@ -806,4 +806,20 @@ describe('研究中 · 最上面的结论卡', () => {
     expect(card.textContent).toContain('今天不用根据这张研究表操作。想看作者本月怎么安排，打开「我的策略」。')
     expect(within(card).getByRole('link', { name: '「我的策略」' }).getAttribute('href')).toBe('/invest/my-rules')
   })
+})
+
+it('中长线按同组同窗口排名，修改样本不会改变另一市场的比较', () => {
+  renderPage(at('long'))
+  const [world, domestic] = screen.getAllByRole('table', { name: /^L-38[89]/ })
+  const first = (table: HTMLElement) => within(table).getAllByRole('rowheader')[0].textContent
+  expect(first(world)).toContain('β 最低')
+  expect(first(domestic)).toContain('股六债四')
+  expect(domestic.textContent).toContain('7.39%')
+  const windows = screen.getAllByLabelText('样本与压力测试')
+  fireEvent.change(windows[0], { target: { value: '2003-2025' } })
+  expect(world.textContent).toContain('差 −0.76')
+  expect(first(domestic)).toContain('股六债四')
+  fireEvent.change(screen.getAllByLabelText('组内排序')[1], { target: { value: 'drawdown' } })
+  expect(first(domestic)).toContain('分红增长较快')
+  expect(screen.getAllByRole('link', { name: '回测报告' })[0].getAttribute('href')).toContain('research/long-term/long-term-2026-12-29/RESULTS.html')
 })

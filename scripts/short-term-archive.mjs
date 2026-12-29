@@ -74,7 +74,7 @@ export function shortTermArchive() {
   const details = ids.reduce((sum, id) => sum + (report(id).supplements?.length ?? 0), 0)
   const overview = [
     '# 短线策略分类总览', '',
-    'L-' + ids[0] + ' 至 L-' + ids.at(-1) + ' · ' + catalog.length + ' 组策略 · ' + ids.length +
+    '短线研究最新编号 L-' + ids.at(-1) + ' · ' + catalog.length + ' 组策略 · ' + ids.length +
     ' 个研究编号 · ' + docs.size + ' 份主文档 · ' + details + ' 份复核明细 · ' + n + ' 张交互图。L-178 与 L-179 共用一份报告。', '',
     '[策略组表](short-term-groups.csv) · [逐项研究明细](short-term-studies.csv) · [研究登记簿](LEDGER.md)', '',
     '先看回测结论，再查相同持有期的收益。每组首篇报告提供展示指标，随后列出变体和复核。观察中仅供跟踪，仍需验证。组别结论不能代替每条规则的检验结果。', '',

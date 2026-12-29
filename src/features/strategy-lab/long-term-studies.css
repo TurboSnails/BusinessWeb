@@ -1,0 +1,27 @@
+.lh-studies { container-type: inline-size; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.lh-studies p { margin: 8px 0 16px; line-height: 1.7; font-size: .92rem; }
+.lh-header, .lh-study header, .lh-study header > div, .lh-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.lh-header, .lh-study header { justify-content: space-between; }
+.lh-header h2, .lh-study h3 { margin: 0; font-size: 1.14rem; }
+.lh-header h2 { font-size: 1.35rem; }
+.lh-studies a { color: var(--accent-ink, var(--text-primary)); font-size: .9rem; text-decoration: underline; text-underline-offset: .22em; }
+.lh-study { padding: 24px 0; border-top: 1px solid var(--border-subtle); }
+.lh-study header span { color: var(--text-secondary); font-weight: 600; font-size: .85rem; }
+.lh-controls { margin-bottom: 16px; }
+.lh-controls label { display: grid; gap: 4px; color: var(--text-secondary); font-size: .83rem; }
+.lh-controls select { padding: 7px 10px; min-height: 42px; background: var(--cs-card-bg); color: var(--text-primary); border: 1px solid var(--cs-line); border-radius: 6px; font: inherit; font-size: .92rem; }
+.lh-study table { border-collapse: collapse; width: 100%; table-layout: fixed; font-size: .95rem; }
+.lh-study :is(th, td) { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); text-align: right; }
+.lh-study th:first-child { text-align: left; width: 40%; }
+.lh-study td, .lh-study th[scope='row'] { font-weight: 600; }
+.lh-study thead th, .lh-study small, .lh-study .lh-key { color: var(--text-secondary); font-size: .82rem; font-weight: 400; }
+.lh-study small { display: block; margin-top: 2px; }
+.lh-study tr[data-base='true'] { background: color-mix(in srgb, var(--text-primary) 5%, transparent); }
+.lh-study .lh-finding { margin: 0; border-inline-start: 3px solid var(--accent-ink, currentColor); padding-inline-start: 12px; }
+@container (max-width: 510px) {
+  .lh-controls label { flex: 1 1 100%; min-width: 0; }
+  .lh-controls select { min-width: 0; max-width: 100%; }
+  .lh-study :is(th, td) { padding: 9px 3px; font-size: .85rem; }
+  .lh-study small { font-size: .77rem; }
+  .lh-study .lh-links { width: 100%; }
+}
