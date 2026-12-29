@@ -1,6 +1,6 @@
 # 短线策略分类总览
 
-短线研究最新编号 L-390 · 113 组策略 · 230 个研究编号 · 229 份主文档 · 10 份复核明细 · 189 张交互图。L-178 与 L-179 共用一份报告。
+短线研究最新编号 L-394 · 115 组策略 · 233 个研究编号 · 232 份主文档 · 10 份复核明细 · 190 张交互图。L-178 与 L-179 共用一份报告。
 
 [策略组表](short-term-groups.csv) · [逐项研究明细](short-term-studies.csv) · [研究登记簿](LEDGER.md)
 
@@ -12,9 +12,9 @@
 |[可转债](#market-1)|3|9|8|20|
 |[基金与指数](#market-2)|2|5|5|12|
 |[期货期权](#market-3)|3|2|7|12|
-|[现金管理](#market-4)|1|0|2|3|
-|[海外市场](#market-5)|0|10|11|21|
-|全部|11|46|56|113|
+|[现金管理](#market-4)|1|0|3|4|
+|[海外市场](#market-5)|0|10|12|22|
+|全部|11|46|58|115|
 
 ## 观察中的策略
 
@@ -46,16 +46,17 @@
 |6|+1.148%|[台股阴缩阳放后买入](short-term-tw-flow-2026-12-26/RESULTS.md)|有收益但未过线|
 |7|+0.75%|[美股行业分化时买弱势行业](short-term-dispersion-2026-12-25/RESULTS.md)|有收益但未过线|
 |8|+0.281%|[美联储两次议息之间，偶数周买宽基 ETF](short-term-etf-2026-12-29/RESULTS.md)|有收益但未过线|
-|9|+0.03%|[VIX 上升、VVIX 下降后买标普 500 ETF](short-term-vvix-2026-12-27/RESULTS.md)|亏损或落后|
-|10|-0.05%|[VIX 期货升水时买反向波动率 ETF](short-term-vx-curve-2026-12-27/RESULTS.md)|亏损或落后|
-|11|-0.06%|[分红期间暂停转股首日买入深市可转债](short-term-cb-pause-2026-12-27/RESULTS.md)|亏损或落后|
-|12|-0.188%|[跟随大宗交易和北向资金](short-term-absorption-2026-12-26/RESULTS.md)|亏损或落后|
-|13|-0.264%|[回售申报首日买可转债](short-term-cb-put-2026-12-27/RESULTS.md)|亏损或落后|
-|14|-0.278%|[现金分红除息后次日买入](short-term-ex-cash-2026-12-27/RESULTS.md)|亏损或落后|
-|15|-0.288%|[转债减持、评级与付息事件](short-term-cb-holder-2026-12-26/RESULTS.md)|亏损或落后|
-|16|-0.604%|[阴线缩量、阳线放量后买入](short-term-volume-2026-12-25/RESULTS.md)|亏损或落后|
-|17|-0.811%|[缩量二次探底与放量后回踩](short-term-troughs-2026-12-25/RESULTS.md)|亏损或落后|
-|18|-1.233%|[台股投信净买入金额前五名](short-term-taiwan-flow-2026-12-28/RESULTS.md)|亏损或落后|
+|9|+0.12%|[美债一级交易商获配偏高，交割后买国债 ETF](short-term-auction-us-2026-12-29/RESULTS.md)|亏损或落后|
+|10|+0.03%|[VIX 上升、VVIX 下降后买标普 500 ETF](short-term-vvix-2026-12-27/RESULTS.md)|亏损或落后|
+|11|-0.05%|[VIX 期货升水时买反向波动率 ETF](short-term-vx-curve-2026-12-27/RESULTS.md)|亏损或落后|
+|12|-0.06%|[分红期间暂停转股首日买入深市可转债](short-term-cb-pause-2026-12-27/RESULTS.md)|亏损或落后|
+|13|-0.188%|[跟随大宗交易和北向资金](short-term-absorption-2026-12-26/RESULTS.md)|亏损或落后|
+|14|-0.264%|[回售申报首日买可转债](short-term-cb-put-2026-12-27/RESULTS.md)|亏损或落后|
+|15|-0.278%|[现金分红除息后次日买入](short-term-ex-cash-2026-12-27/RESULTS.md)|亏损或落后|
+|16|-0.288%|[转债减持、评级与付息事件](short-term-cb-holder-2026-12-26/RESULTS.md)|亏损或落后|
+|17|-0.604%|[阴线缩量、阳线放量后买入](short-term-volume-2026-12-25/RESULTS.md)|亏损或落后|
+|18|-0.811%|[缩量二次探底与放量后回踩](short-term-troughs-2026-12-25/RESULTS.md)|亏损或落后|
+|19|-1.233%|[台股投信净买入金额前五名](short-term-taiwan-flow-2026-12-28/RESULTS.md)|亏损或落后|
 
 ### 持有 10 日
 
@@ -116,10 +117,11 @@
 
 **观察中** · 高派息组晚卖平均增量 +52.21 基点
 
-仅单次派息率至少 3% 的已有持仓过线。711 个原定卖出日平均少缴红利税 50.89 基点，7.56% 的单笔情景少拿超过市值的 2%。20 万元十仓按固定日程建仓，四种安排年均增量为 6.36 至 64.82 元，每年中位数均为零，均未过线。
+仅单次派息率至少 3% 的已有持仓过线。711 个原定卖出日平均少缴红利税 50.89 基点，7.56% 的单笔情景少拿超过市值的 2%。20 万元十仓按固定日程建仓，四种安排年均增量为 6.36 至 64.82 元，每年中位数均为零。分批持仓模拟中，卖单只有一半能节税时增量为 26.88 基点，旧仓先卖时仅 1.48 基点。
 
 - [L-385 分红持仓满月后再卖](short-term-dividend-clock-2026-12-29/RESULTS.md) · [方案](short-term-dividend-clock-2026-12-29/PLAN.md) · [交互图](short-term-dividend-clock-2026-12-29/viewer.html)
 - [L-386 固定日程持仓遇到满月节税的频率](short-term-dividend-frequency-2026-12-29/RESULTS.md) · [方案](short-term-dividend-frequency-2026-12-29/PLAN.md) · [交互图](short-term-dividend-frequency-2026-12-29/viewer.html)
+- [L-393 高派息股满月延卖，分批持仓实际能省多少税](short-term-dividend-fifo-2026-12-29/RESULTS.md) · [方案](short-term-dividend-fifo-2026-12-29/PLAN.md)
 
 ### 基金公司短期回访与阴缩阳放
 
@@ -931,7 +933,7 @@ Binance 与 Bybit 日费差超过 2.7 基点后配对，BTC 192 个起点，ETH 
 
 <a id="market-4"></a>
 
-## 现金管理（3 组）
+## 现金管理（4 组）
 
 ### 闲置现金午后做一天期逆回购
 
@@ -943,6 +945,14 @@ Binance 与 Bybit 日费差超过 2.7 基点后配对，BTC 192 个起点，ETH 
 - [L-281 逆回购同到期报价与多日时点](short-term-repo-match-2026-12-27/RESULTS.md) · [方案](short-term-repo-match-2026-12-27/PLAN.md) · [交互图](short-term-repo-match-2026-12-27/viewer.html)
 - [L-315 股票收盘前后十分钟的一天期逆回购](short-term-repo-fill-2026-12-27/RESULTS.md) · [方案](short-term-repo-fill-2026-12-27/PLAN.md) · [交互图](short-term-repo-fill-2026-12-27/viewer.html)
 - [L-330 短线账户的利息与选股盈亏](short-term-repo-balance-2026-12-28/RESULTS.md) · [方案](short-term-repo-balance-2026-12-28/PLAN.md) · [交互图](short-term-repo-balance-2026-12-28/viewer.html)
+
+### 逆回购按午间利率挂单，没成交再补做
+
+**亏损或落后** · 沪市每十万元累计差额 −115.70 元
+
+一天期逆回购 988 天，严格超过挂单利率才计成交，其余等到 15 点后补做。沪深比 13 点后直接出借分别少赚 115.70 和 78.96 元。即使碰价全成，也只多得 2.91 元和少得 0.28 元。
+
+- [L-394 逆回购按午间利率挂单，没成交再补做](short-term-repo-limit-2026-12-29/RESULTS.md) · [方案](short-term-repo-limit-2026-12-29/PLAN.md) · [交互图](short-term-repo-limit-2026-12-29/viewer.html)
 
 ### 华宝添益日内买卖、银华日利与逆回购
 
@@ -964,7 +974,7 @@ Binance 与 Bybit 日费差超过 2.7 基点后配对，BTC 192 个起点，ETH 
 
 <a id="market-5"></a>
 
-## 海外市场（21 组）
+## 海外市场（22 组）
 
 ### 美联储两次议息之间，偶数周买宽基 ETF
 
@@ -1053,6 +1063,14 @@ TLT 共 291 个月。2019 年起优势减弱，沪市两只国债 ETF 净均均�
 美国 EIA 周报后次日买 XLE，174 笔中 101 笔盈利。去掉最佳五笔只剩 5.64 基点，2012–2018 年跑输标普 500。四种库存组合均未过线。
 
 - [L-313 美国石油库存周报后买能源股](short-term-oil-2026-12-27/RESULTS.md) · [方案](short-term-oil-2026-12-27/PLAN.md) · [交互图](short-term-oil-2026-12-27/viewer.html)
+
+### 美债一级交易商获配偏高，交割后买国债 ETF
+
+**亏损或落后** · 5 日净均 +0.12%
+
+TLT 交割日收盘买入，全部 82 笔净均为正。有同年同类对照的 76 笔净均为 −0.58 基点，落后对照 25.08 基点。IEF 全部 83 笔净均为 −9.89 基点。2022 年起两只都亏。
+
+- [L-391 美债一级交易商获配偏高，交割后买国债 ETF](short-term-auction-us-2026-12-29/RESULTS.md) · [方案](short-term-auction-us-2026-12-29/PLAN.md)
 
 ### 美股宽基盘中下跌后收盘限价买入
 

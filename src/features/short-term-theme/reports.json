@@ -228,5 +228,8 @@
   "385": {"title": "分红持仓满月后再卖", "dir": "short-term-dividend-clock-2026-12-29", "chart": "viewer.html"},
   "386": {"title": "固定日程持仓遇到满月节税的频率", "dir": "short-term-dividend-frequency-2026-12-29", "chart": "viewer.html"},
   "387": {"title": "基金公司短期回访与阴缩阳放", "dir": "short-term-fund-return-2026-12-29", "chart": "viewer.html"},
-  "390": {"title": "美联储两次议息之间，偶数周买宽基 ETF", "dir": "short-term-etf-2026-12-29", "chart": "viewer.html"}
+  "390": {"title": "美联储两次议息之间，偶数周买宽基 ETF", "dir": "short-term-etf-2026-12-29", "chart": "viewer.html"},
+  "391": {"title": "美债一级交易商获配偏高，交割后买国债 ETF", "dir": "short-term-auction-us-2026-12-29"},
+  "393": {"title": "高派息股满月延卖，分批持仓实际能省多少税", "dir": "short-term-dividend-fifo-2026-12-29"},
+  "394": {"title": "逆回购按午间利率挂单，没成交再补做", "dir": "short-term-repo-limit-2026-12-29", "chart": "viewer.html"}
 }

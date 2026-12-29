@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>午间利率挂单的成交假设 · L-394</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f4;color:#183139;font:16px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:780px;margin:auto;padding:28px 18px}
+nav,header,.buttons,.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+nav,small,.note{font-size:.88rem;color:#48616a}
+nav{border-bottom:1px solid #c9d7d7;padding-bottom:14px}
+a{color:#12565c;text-underline-offset:4px}
+h1{font-size:clamp(1.45rem,5vw,2rem);line-height:1.35;margin:24px 0 8px}
+h2{font-size:1.03rem;margin:0}
+p{margin:8px 0 20px}
+button{font:inherit;font-size:.94rem;padding:9px 16px;border:1px solid #c5d6d8;color:inherit;background:white;border-radius:6px;cursor:pointer}
+button[aria-pressed=true]{background:#154956;color:white;border-color:#154956}
+section{background:white;border:1px solid #d7e1e0;border-radius:12px;padding:clamp(14px,3vw,24px);margin:20px 0}
+input{width:100%;accent-color:#136d68;margin:12px 0 0;cursor:pointer}
+output{font-size:1.3rem;font-weight:bold}
+.row{margin:0 0 6px}
+.track{background:#edf2f2;height:13px;position:relative}
+.track:after{content:'';position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid #45636a}
+.bar{position:absolute;top:0;bottom:0;background:#0b786c}
+.bar[data-neg=true]{background:#b14724}
+#chart{margin:24px 0}
+.item{margin-bottom:18px}
+#difference{font-size:1.5rem;font-weight:bold;display:block}
+#example{margin:8px 0 0}
+@media(max-width:420px){main{padding:18px 12px}.buttons{width:100%}.buttons button{flex:auto;padding:9px 5px}.item .row{font-size:.9rem}}
+</style>
+<main>
+<nav><a href="RESULTS.md">← 回测报告</a><span>L-394　现金管理</span></nav>
+<h1>碰到挂单利率，能成交多少？</h1>
+<p>10 万元一天期逆回购，按上午末笔利率挂单，14 点撤余单，15 点后补做。与同一市场午后直接出借比较。</p>
+<header><h2>2022.11 — 2026.12　共 988 天</h2>
+<div class="buttons"><button data-m="H" aria-pressed="true">沪市 204001</button><button data-m="S" aria-pressed="false">深市 131810</button></div></header>
+<section>
+<div class="row"><label for="fill">仅碰价日的假设成交率</label><output id="ratio" for="fill">0%</output></div>
+<input type="range" id="fill" min="0" max="100" value="0" step="1">
+<div class="row"><small>全部等到补做</small><small>碰价全部成交</small></div>
+<p id="counts" class="note"></p>
+<div id="chart"></div>
+<div aria-live="polite"><strong id="difference"></strong><div id="annual"></div></div>
+<p class="note" style="margin-bottom:0">柱长均按累计增减金额绘制，中心线为零。滑块只改变触及限价但未超过的日期，假设这些日期有相同的整单成交概率，按两种情景加权。无法由分时行情判断排队位置。</p>
+</section>
+<h2>主情景中少赚最多的一天</h2>
+<p id="example"></p>
+<p class="note">单笔手续费假设 1 元。实际利率、成交和撤单均有不确定性。这里只有固定本金的利息差，未计复投。</p>
+</main>
+<script>
+const data={"H":{"main":{"n":988,"span":1491,"cents":-11570,"bp":-2.8323608316566062,"mean":-11.710526315789474},"t":-3.427170373567367,"p":0.9996950468627772,"early":{"n":988,"span":1491,"cents":687910,"bp":168.40184439973171,"mean":696.2651821862348},"earned":{"n":988,"span":1491,"cents":676340,"bp":165.56948356807513,"mean":684.5546558704453},"fallback":{"n":988,"span":1491,"cents":626177,"bp":153.28947350771293,"mean":633.7823886639676},"vsLate":{"n":988,"span":1491,"cents":50163,"bp":12.280010060362173,"mean":50.772267206477736},"touch":{"n":988,"span":1491,"cents":291,"bp":0.0712374245472837,"mean":0.29453441295546556},"cancel":{"n":988,"span":1491,"cents":-11676,"bp":-2.8583098591549296,"mean":-11.817813765182187},"idle":{"n":988,"span":1491,"cents":-70856,"bp":-17.345700871898053,"mean":-71.7165991902834},"slip":{"n":988,"span":1491,"cents":-13613,"bp":-3.3324916163648557,"mean":-13.77834008097166},"cross":{"n":901,"span":1342,"cents":341,"bp":0.09274590163934426,"mean":0.37846836847946724},"miss":{"n":87,"span":149,"cents":-11911,"bp":-29.17795302013423,"mean":-136.90804597701148},"pre":{"n":510,"span":771,"cents":-4557,"bp":-2.157334630350195,"mean":-8.935294117647059},"post":{"n":478,"span":720,"cents":-7013,"bp":-3.555201388888889,"mean":-14.671548117154812},"recent":{"n":235,"span":352,"cents":-1380,"bp":-1.430965909090909,"mean":-5.872340425531915},"holiday":{"n":24,"span":153,"cents":-5443,"bp":-12.984934640522875,"mean":-226.79166666666666},"normal":{"n":964,"span":1338,"cents":-6127,"bp":-1.671416292974589,"mean":-6.355809128630705},"trim":{"n":978,"span":1457,"cents":-11793,"bp":-2.9543205216197665,"mean":-12.058282208588958},"delay":{"n":89,"span":133,"cents":-985,"bp":-2.7031954887218044,"mean":-11.067415730337078},"delayBase":{"n":89,"span":133,"cents":-1195,"bp":-3.2795112781954887,"mean":-13.426966292134832},"aligned":{"n":89,"span":133,"cents":-985,"bp":-2.7031954887218044,"mean":-11.067415730337078},"alignedBase":{"n":89,"span":133,"cents":-1195,"bp":-3.2795112781954887,"mean":-13.426966292134832},"worst":{"market":"H","day":"2025-01-24","span":9,"limit":3095,"high":3095,"immediate":3095,"late":1985,"crossed":false,"earned":4795,"early":7532,"fallback":4795,"diff":-2737,"vsLate":0,"touch":0,"cancel":-2737,"idle":-7532,"slip":-2861,"delay":null,"aligned":false},"holm":1,"observe":false,"pairs":[[-196,4],[-427,4],[-322,6],[-201,0],[-44,0],[-165,0],[-96,0],[-32,1],[-104,1],[-54,1],[-30,3],[-230,0],[-1126,16],[-70,0],[2,1],[-4,2],[-240,7],[-31,2],[-25,4],[-34,0],[-10,1],[-132,0],[-21,1],[2,3],[-86,1],[-8,3],[10,2],[-63,1],[-42,2],[-60,2],[-338,2],[-86,0],[-4,1],[-31,2],[-20,7],[-51,1],[-10,1],[-271,4],[-273,1],[-2737,0],[-26,0],[-111,0],[-11,0],[-38,0],[-230,0],[-50,2],[-20,0],[-78,4],[-25,1],[-15,2],[3,0],[-17,0],[-34,2],[-235,4],[-45,0],[-163,1],[-63,1],[-168,4],[-10,1],[-37,0],[-312,4],[-263,4],[-76,0],[-115,5],[-39,3],[-15,1],[-417,0],[-37,1],[-32,5],[-19,2],[-46,0],[-70,2],[-9,2],[-15,1],[-931,11],[-60,0],[-106,0],[-15,2],[-41,4],[-54,0]]},"S":{"main":{"n":988,"span":1491,"cents":-7896,"bp":-1.9329577464788732,"mean":-7.991902834008097},"t":-4.062923493301655,"p":0.9999757690416146,"early":{"n":988,"span":1491,"cents":682920,"bp":167.18028169014084,"mean":691.2145748987854},"earned":{"n":988,"span":1491,"cents":675024,"bp":165.24732394366197,"mean":683.2226720647774},"fallback":{"n":988,"span":1491,"cents":621591,"bp":152.16681086519114,"mean":629.1406882591093},"vsLate":{"n":988,"span":1491,"cents":53433,"bp":13.080513078470824,"mean":54.08198380566802},"touch":{"n":988,"span":1491,"cents":-28,"bp":-0.006854460093896713,"mean":-0.02834008097165992},"cancel":{"n":988,"span":1491,"cents":-7996,"bp":-1.9574379610999328,"mean":-8.093117408906883},"idle":{"n":988,"span":1491,"cents":-64111,"bp":-15.694510395707578,"mean":-64.88967611336032},"slip":{"n":988,"span":1491,"cents":-10004,"bp":-2.4490006706908116,"mean":-10.125506072874494},"cross":{"n":888,"span":1337,"cents":523,"bp":0.14277860882572924,"mean":0.588963963963964},"miss":{"n":100,"span":154,"cents":-8419,"bp":-19.954123376623375,"mean":-84.19},"pre":{"n":510,"span":771,"cents":-3711,"bp":-1.756828793774319,"mean":-7.276470588235294},"post":{"n":478,"span":720,"cents":-4185,"bp":-2.1215625,"mean":-8.755230125523013},"recent":{"n":235,"span":352,"cents":-1524,"bp":-1.580284090909091,"mean":-6.485106382978723},"holiday":{"n":24,"span":153,"cents":-1820,"bp":-4.341830065359477,"mean":-75.83333333333333},"normal":{"n":964,"span":1338,"cents":-6076,"bp":-1.657503736920777,"mean":-6.3029045643153525},"trim":{"n":978,"span":1449,"cents":-8074,"bp":-2.033823326432022,"mean":-8.25562372188139},"delay":{"n":89,"span":133,"cents":-539,"bp":-1.4792105263157893,"mean":-6.056179775280899},"delayBase":{"n":89,"span":133,"cents":-210,"bp":-0.5763157894736841,"mean":-2.359550561797753},"aligned":{"n":89,"span":133,"cents":-539,"bp":-1.4792105263157893,"mean":-6.056179775280899},"alignedBase":{"n":89,"span":133,"cents":-210,"bp":-0.5763157894736841,"mean":-2.359550561797753},"worst":{"market":"S","day":"2023-04-27","span":6,"limit":2600,"high":2600,"immediate":2570,"late":1930,"crossed":false,"earned":3073,"early":4125,"fallback":3073,"diff":-1052,"vsLate":0,"touch":49,"cancel":-1052,"idle":-4125,"slip":-1135,"delay":null,"aligned":false},"holm":1,"observe":false,"pairs":[[-45,2],[-34,0],[-52,2],[-55,4],[-78,0],[-26,3],[-72,2],[-45,2],[-37,1],[-70,0],[-238,0],[-74,0],[-43,0],[-107,1],[-1052,49],[-10,3],[-13,13],[-45,4],[-30,0],[-202,0],[-31,1],[-71,0],[-6,2],[-184,11],[0,0],[-56,2],[-60,4],[-254,9],[-37,0],[-102,13],[-307,0],[-4,1],[-1,6],[-16,6],[-35,3],[-28,0],[-53,9],[-48,7],[-22,4],[-25,0],[-10,1],[11,1],[-280,0],[-59,2],[-34,2],[-48,4],[-78,0],[-21,4],[-40,0],[-62,0],[-218,4],[10,0],[-304,4],[-243,4],[-349,4],[-76,1],[-120,2],[-148,4],[-46,4],[-73,1],[-16,0],[-19,0],[-119,0],[-156,5],[7,2],[-11,1],[45,4],[-46,1],[-119,1],[-59,0],[-46,0],[-14,1],[-748,24],[-20,4],[-80,1],[-28,0],[-61,2],[-12,0],[-30,0],[-9,2],[-45,0],[-12,4],[-52,2],[-24,4],[17,1],[-72,3],[-15,0]]}}
+const el=id=>document.getElementById(id)
+let market='H'
+function signed(value){return (value<0?'−':value>0?'+':'')+Math.abs(value).toFixed(2)}
+function render(){
+ const d=data[market], p=Number(el('fill').value)/100
+ const hit=d.cross.cents/100
+ const at=d.pairs.reduce((n,[a,b])=>n+a*(1-p)+b*p,0)/100
+ const miss=(d.miss.cents-d.pairs.reduce((n,[a])=>n+a,0))/100
+ // Interpolate in integer hundredths of a cent, then round once.
+ const percent=Number(el('fill').value)
+ const units=d.main.cents*(100-percent)+d.touch.cents*percent
+ const total=Math.sign(units)*Math.round(Math.abs(units)/100)/100
+ el('ratio').textContent=el('fill').value+'%'
+ el('counts').textContent='严格穿价 '+d.cross.n+' 天计作成交，仅碰价 '+d.pairs.length+' 天按滑块估算。其余 '+(d.miss.n-d.pairs.length)+' 天按 15 点后首笔补做。'
+ const items=[['超过挂单利率',hit],['只碰到挂单利率',at],['没碰到挂单利率',miss]]
+ el('chart').innerHTML=items.map(([label,v])=>{
+   const width=Math.abs(v)/120*50
+   return '<div class="item"><div class="row"><span>'+label+'</span><b>'+signed(v)+' 元</b></div><div class="track"><div class="bar" data-neg="'+(v<0)+'" style="left:'+(v<0?50-width:50)+'%;width:'+width+'%"></div></div></div>'
+ }).join('')
+ el('difference').textContent='合计 '+signed(total)+' 元'
+ el('annual').textContent='相对 13 点后直接出借，年化差 '+signed(units/10000*36.5/d.main.span)+' 基点'
+ const w=d.worst
+ el('example').textContent=w.day+'，计息 '+w.span+' 天。午间挂单利率 '+(w.limit/1000).toFixed(3)+'%，午后首笔 '+(w.immediate/1000).toFixed(3)+'%，第一小时最高 '+(w.high/1000).toFixed(3)+'%。若没排到成交，15 点后按 '+(w.late/1000).toFixed(3)+'% 补做，少得 '+(-w.diff/100).toFixed(2)+' 元。'
+}
+const buttons=document.querySelectorAll('[data-m]')
+buttons.forEach(b=>b.onclick=()=>{market=b.dataset.m;buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()})
+el('fill').oninput=render
+render()
+</script>
+</html>

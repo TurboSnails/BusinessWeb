@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import world from '../../../docs/research/long-term-2026-12-29/summary.json'
+import currency from '../../../docs/research/long-term-currency-2026-12-29/summary.json'
 import domestic from '../../../docs/research/long-term-domestic-2026-12-29/results.json'
 import './long-term-studies.css'
 
@@ -44,6 +45,17 @@ const studies: Study[] = [
       '2020 年起': cn.recent,
       '双倍费用 · 全期': cn.doubleCost,
       '调仓晚五日 · 全期': cn.late,
+    },
+  },
+  {
+    id: 'L-392', path: 'long-term-currency-2026-12-29', title: '实际汇率走弱后，股市表现如何？',
+    rules: { E1: '实际汇率最弱五国', E2: '弱汇率加本币股市筛选', B: '14 国等权' },
+    description: '每半年按过去一年的实际有效汇率变化排序，预留两个月后买入变化率最低的五国。第二种先选汇率最弱的七国，再买其中本币股市涨幅最高的五国。均按美元计收益。',
+    note: '直接按汇率选国，全期年化多 1.27 个百分点，但差值的 95% 区间为 −0.23 至 +2.82 个百分点。2022 至 2025 年直接选国落后 0.13 个百分点，加本币股市筛选则领先 1.37 个百分点，两者回撤都更深。历史汇率可能修订。',
+    frequency: '月末',
+    periods: {
+      ...currency.main,
+      '三倍交易成本 · 全期': currency.stress['1981-2025'],
     },
   },
 ]
