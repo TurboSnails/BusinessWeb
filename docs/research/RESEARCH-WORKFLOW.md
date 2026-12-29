@@ -67,11 +67,11 @@
 
 ## 内核算得对不对
 
-用它重算过两项旧研究：宏观攻守 v2.2 与可转债双低 L-093，逐日净值最大相对差都在 1e-13 以下。顺带查清了双低用到事后信息的影响：只用当时可知的信息，年化 12.28%，原来是 12.40%。明细见 add-research-kernel 的 `research/PARITY.md`，测试在 `research-py/tests/test_labkit_parity.py`。
+用它重算过两项旧研究：宏观攻守 v2.2 与可转债双低 L-093，逐日净值最大相对差都在 1e-13 以下。顺带查清了双低用到事后信息的影响：只用当时可知的信息，年化 12.28%，原来是 12.40%。明细见 [PARITY](../../openspec/changes/archive/2026-12-29-add-research-kernel/research/PARITY.md)，测试在 `research-py/tests/test_labkit_parity.py`。
 
 ## 从哪些开源项目学了什么
 
-11 个项目逐个看过，结论和证据在 [`openspec/changes`](../../openspec/changes/) 的 add-research-kernel 里。没有把任何一个装进来当底座。
+11 个项目逐个看过，结论和证据在 [A-engine](../../openspec/changes/archive/2026-12-29-add-research-kernel/research/A-engine.md)（引擎类）、[B-data](../../openspec/changes/archive/2026-12-29-add-research-kernel/research/B-data.md)（数据类）和 [C-tools](../../openspec/changes/archive/2026-12-29-add-research-kernel/research/C-tools.md)（工具类）。没有把任何一个装进来当底座。
 
 | 学了设计 | 直接用工具 | 不用 |
 |---|---|---|

@@ -1,6 +1,6 @@
 """数据体检九项。只报告，不改数：更正要写成研究里看得见的显式覆盖。
 
-阈值出自 openspec/changes/add-research-kernel/research/B-data.md 第 2 节「体检清单与默认阈值」。
+阈值出自 openspec/changes/archive/2026-12-29-add-research-kernel/research/B-data.md 第 2 节「体检清单与默认阈值」。
 输出只有条数、资产与日期，不含任何收益数字——冻结之前也会运行它。
 """
 

@@ -1,7 +1,7 @@
 """labkit 的公共类型与接口（契约）。
 
 唯一 owner：manager。其他模块只导入，不在别处重复定义。
-设计依据：openspec/changes/add-research-kernel/design.md 第 2、3、5 节。
+设计依据：openspec/changes/archive/2026-12-29-add-research-kernel/design.md 第 2、3、5 节。
 
 时间约定：所有时间戳都是「行情所在市场的当地时间、不带时区」，时区写在 PanelMeta.tz。
 「交易日 t」指当天零点的 Timestamp；「决策时点」指 t 日收盘时刻（t + PanelMeta.close_time）。

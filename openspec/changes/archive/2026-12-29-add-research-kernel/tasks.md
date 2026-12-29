@@ -46,4 +46,4 @@
 ## 9. 审查、文档、发布
 - [x] 9.1 独立代码审查（规范轴 + 规格轴）与独立找错；修复。
 - [x] 9.2 `docs/research/RESEARCH-WORKFLOW.md`（人看）、`agent-kit/common-brief.md`（agent 用，改掉「写 SPEC.md、不许改登记簿」两条旧规矩）。[C16]
-- [ ] 9.3 验证报告、全量检查、发布、线上核对、归档本 change。
+- [x] 9.3 验证报告、全量检查、发布、线上核对、归档本 change。

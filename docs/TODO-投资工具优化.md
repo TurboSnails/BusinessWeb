@@ -64,7 +64,7 @@
 ### 研究内核 labkit（2026-12-29 起，用法见 [RESEARCH-WORKFLOW](research/RESEARCH-WORKFLOW.md)）
 
 - [ ] `factorlab/backtest.py:168` 的 `perf_stats` 算最大回撤漏了起点 1：首段就亏时回撤偏浅。它是预注册冻结的引擎文件，没有改；下次解冻时修，并核对引用它的结论。新研究用 `labkit.metrics`，没有这个问题。
-- [ ] 旧研究的回撤函数有 14 份漏了起点。7 份已复算，判定都不变（L-076 一处对照数字已更正）；剩下的没复算，不能说「结论不变」。清单和补跑办法见 `openspec/changes/archive/` 里 add-research-kernel 的 `research/D-local-audit.md` 3.2 节，先补死猫跳（约 24 分钟）。
+- [ ] 旧研究的回撤函数有 14 份漏了起点。7 份已复算，判定都不变（L-076 一处对照数字已更正）；剩下的没复算，不能说「结论不变」。清单和补跑办法见 [D-local-audit](../openspec/changes/archive/2026-12-29-add-research-kernel/research/D-local-audit.md) 3.2 节，先补死猫跳（约 24 分钟）。
 - [ ] 可转债双低前推：登记日已过、还没摘牌的转债，只靠清单里改写后的到期日剔除；清单没及时改写就会漏进名单。每月冻结名单时看一眼强赎公告。历史预期比原数字低约 0.1 个百分点，规则不改。
 - [ ] 核对两处 Ken French 原始文件（`docs/research/daily-recheck-2026-11-28/inputs/raw/`、`docs/research/defensive-tilt-2026-11-26/inputs/industry.json`）是否该留在仓库里，等用户定。新研究的这类文件只留本机。
 - L-411（年末消费增速）不通过，同类想法冷却到 2027-03-29。
