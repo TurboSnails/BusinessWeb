@@ -22,7 +22,7 @@ export default function EtfOverview({ summary, status, onRetry, onPickGroup }: {
   const maxAbs = Math.max(...groups.map(g => Math.abs(g.avg20)), 0.1)
   const seg = (n: number) => `${(n / counted) * 100}%`
   return (
-    <PlainFold id="etf-overview" title="今天一眼看" plain={groups.length > 1 ? `近 20 日${groups[0].name}最强，${groups[groups.length - 1].name}最弱。` : '各板块近 20 日的涨跌。'}>
+    <PlainFold id="etf-overview" half title="今天一眼看" plain={groups.length > 1 ? `近 20 日${groups[0].name}最强，${groups[groups.length - 1].name}最弱。` : '各板块近 20 日的涨跌。'}>
       <div className="etf-overview__head">
         <span className="etf-overview__asof">
           {summary.session.kind === 'intraday'

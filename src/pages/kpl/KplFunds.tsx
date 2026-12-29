@@ -147,7 +147,7 @@ export default function KplFunds(): JSX.Element {
             <RankingTable id="kf-industry-in" title="大单净买入最多的行业" label="行业板块净流入 Top 15" asOf={rankings.asOf} rows={rankings.industries.inflow} industry />
             <RankingTable id="kf-industry-out" title="大单净卖出最多的行业" label="行业板块净流出 Top 15" asOf={rankings.asOf} rows={rankings.industries.outflow} industry />
           </>}
-          <MoodFold id="kf-about" title="这些数怎么来的" plain="大单、小单是数据公司按每笔成交大小估出来的。">
+          <MoodFold id="kf-about" note title="这些数怎么来的" plain="大单、小单是数据公司按每笔成交大小估出来的。">
             <p className="mm-method kf-dates" role="status">
               <span>曲线 / 当日摘要：{view.historyAsOf}{view.historyFrom === 'full' && '（沿用存档）'}</span>
               <span>采集：{new Date(view.historyGeneratedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false })}（北京）</span>

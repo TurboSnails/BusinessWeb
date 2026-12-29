@@ -18,6 +18,7 @@ import { hasCandidate } from '../features/candidates/store'
 import { useUrlTab } from '../hooks/useUrlTab'
 import { fmtMoney, fmtMultiple, fmtPct } from '../utils/format'
 import { hold } from '../utils/hold'
+import { useWide } from '../hooks/useWide'
 import '../styles/radar.css'
 
 type MarketFilter = 'all' | 'cn' | 'hk' | 'us'
@@ -98,6 +99,7 @@ type ReviewOf = (r: RadarRow) => ReviewedGate | undefined
 const isPricey = (g: ReviewedGate | undefined): boolean => !!g && notCheap(g)
 
 function LaneTable({ lane, rows, inPool, toggle, reviewOf }: { lane: Lane; rows: RadarRow[]; inPool: (r: RadarRow) => boolean; toggle: (r: RadarRow) => void; reviewOf: ReviewOf }): JSX.Element {
+  const wide = useWide()
   return (
     <TableWrap label={`${LANE[lane].title}公司列表`} className="radar-table-wrap" stickyHeader>
       <table className={`radar-table radar-table--${lane}`}>
@@ -118,7 +120,8 @@ function LaneTable({ lane, rows, inPool, toggle, reviewOf }: { lane: Lane; rows:
             const review = reviewOf(r)
             const price = review?.price ?? r.item.px
             const currency = review?.currency || r.item.ccy
-            const checks = <><CardMetrics r={r} muted={!!review} /><Checks r={r} /></>
+            const rough = <CardMetrics r={r} muted={!!review} />
+            const checks = <>{rough}<Checks r={r} /></>
             return <tr key={r.key}>
               <td>{i + 1}</td>
               <td className="radar-company">
@@ -128,7 +131,10 @@ function LaneTable({ lane, rows, inPool, toggle, reviewOf }: { lane: Lane; rows:
               </td>
               <td className="radar-lane-price">{price.toFixed(2)} {{ CNY: '元', HKD: '港元', USD: '美元' }[currency] ?? currency}</td>
               <td>{review ? <><ReviewLink review={review}>{reviewVerdict(review, 2)}</ReviewLink><small>复核于 {review.date}</small></> : '还没复核'}</td>
-              <td>{review ? <details><summary>看电脑初筛依据</summary>{checks}</details> : checks}</td>
+              {/* 复核过的：电脑上直接列检查项，粗算价格容易和复核结论混淆，仍收着 */}
+              <td>{!review ? checks : wide
+                ? <><Checks r={r} /><details className="radar-rough"><summary>看电脑粗算的价格</summary>{rough}</details></>
+                : <details><summary>看电脑初筛依据</summary>{checks}</details>}</td>
               <td className="radar-score">{r.score}</td>
               <td className="radar-action"><CandidateButton on={inPool(r)} onClick={() => toggle(r)} /></td>
             </tr>

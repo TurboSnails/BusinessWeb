@@ -1,4 +1,5 @@
 import { SINGLE_RULE_NOTE } from './labels'
+import { Details } from '../../components/ui/Details'
 import React, { useState } from 'react'
 import PlainFold from '../../components/PlainFold'
 import CapComparisonTable from '../macro-posture/composite/CapComparisonTable'
@@ -37,10 +38,10 @@ function CapPreview(): JSX.Element {
           <dd>每年{sample.dCagrPp < 0 ? '少' : '多'}赚 {Math.abs(sample.dCagrPp).toFixed(1)} 个百分点</dd>
         </div>
       </dl>
-      <details className="cs-research-fold">
+      <Details foldId="evidence" className="cs-research-fold">
         <summary>全部上限与标普的对照表</summary>
         <CapComparisonTable highlight={sample.cap} />
-      </details>
+      </Details>
     </div>
   )
 }
@@ -95,10 +96,10 @@ export default function EvidencePanel({ data }: { data: CombinedStrategyFile }):
         及格线是每年最多少赚 {CAGR_GUARD_PP} 个百分点，只有 {CAP_ROWS.filter(r => r.guardOk).map(r => `${r.cap}%`).join('、')} 及格。限制得越低，跌得越少，也少赚得越多。
       </p>
 
-      <details className="cs-evidence__more" data-testid="cs-evidence-caliber">
+      <Details foldId="caliber" className="cs-evidence__more" data-testid="cs-evidence-caliber">
         <summary>跌多深有几种算法（按天、按周、按月）</summary>
         <CaliberTable data={data} />
-      </details>
+      </Details>
     </PlainFold>
   )
 }

@@ -1,4 +1,5 @@
 import React from 'react'
+import { Details } from './ui/Details'
 import { monthDay } from '../utils/monthDay'
 import { glueNumbers, hasLongRun } from '../utils/plainWrap'
 
@@ -23,7 +24,7 @@ export default function PlainCard({ date, title, action, rows, rowsSummary, note
       {date && <small><time className="nowrap-unit" dateTime={date}>{monthDay(date)}</time></small>}
       <h3 data-long={hasLongRun(title, 14) || undefined}>{glueNumbers(title)}</h3>
       <p className="plain-card__do"><b>要做什么：</b>{action}</p>
-      {rowsSummary && rows.length ? <details><summary>{rowsSummary}</summary>{list}</details> : list}
+      {rowsSummary && rows.length ? <Details foldId="rows"><summary>{rowsSummary}</summary>{list}</Details> : list}
       {note && <p className="plain-card__history">{note}</p>}
     </div>
   )

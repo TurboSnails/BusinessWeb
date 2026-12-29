@@ -2,6 +2,7 @@
 // 亏钱效应、百日新高、盘中涨停 / 跌停家数曲线（按股池时间还原的近似）。
 // 数据：public/data/kpl-review.json（scripts/kpl-review.mjs 收盘后生成）。盘后统计，不是买卖建议。
 import React, { useEffect, useState } from 'react'
+import { Details } from '../../components/ui/Details'
 import { Link } from 'react-router-dom'
 import { EmptyState, LoadError, Page, PageDataFreshness, Segmented, TableWrap } from '../../components/ui'
 import { PageTitle } from '../../components/ui/PageTabs'
@@ -158,7 +159,7 @@ function Highlights({ d }: { d: Data }): JSX.Element {
         </div>
       )}
     </MoodFold>
-    <MoodFold id="kb-review-tagstats" title="这些标签第二天怎样" plain={ts.days ? `这是过去 ${ts.days} 天的统计，不能说明明天会涨。` : '样本还在攒。'}>
+    <MoodFold id="kb-review-tagstats" half title="这些标签第二天怎样" plain={ts.days ? `这是过去 ${ts.days} 天的统计，不能说明明天会涨。` : '样本还在攒。'}>
       <p className="mm-method">{ts.days ? `样本：${ts.from} 至 ${ts.to} 共 ${ts.days} 个交易日的标签股，在下一交易日的表现。` : '从本页开始采集之日起逐日累积，下一交易日收盘后出现第一批样本。'}</p>
       <TableWrap label="标签次日表现">
         <table className="ui-table kd-table">
@@ -184,7 +185,7 @@ function Highlights({ d }: { d: Data }): JSX.Element {
 function Loss({ d }: { d: Data }): JSX.Element {
   const s = d.summary
   return (
-    <MoodFold id="kb-review-loss" title="亏钱效应" plain={`昨天涨停、今天跌超 7% 的有 ${s.bigLoss} 只，跌停 ${s.dt} 家。`} description="大面指昨天涨停、今天跌 7% 以上；炸板指涨停后没封住。">
+    <MoodFold id="kb-review-loss" half title="亏钱效应" plain={`昨天涨停、今天跌超 7% 的有 ${s.bigLoss} 只，跌停 ${s.dt} 家。`} description="大面指昨天涨停、今天跌 7% 以上；炸板指涨停后没封住。">
       <dl className="rv-stats">
         <div><dt>大面</dt><dd className={s.bigLoss ? 'mm-down' : undefined}>{s.bigLoss}<small>家</small></dd></div>
         <div><dt>跌停</dt><dd className="mm-down">{s.dt}<small>家</small></dd></div>
@@ -223,14 +224,14 @@ function NewHighs({ d }: { d: Data }): JSX.Element {
           <ul className="rv-groups" aria-label="百日新高按行业">
             {n.groups.map(g => (
               <li key={g.industry} className="rv-group">
-                <details>
+                <Details foldId={`high-${g.industry}`}>
                   <summary className="summary-plain"><b>{g.industry}</b> <span>{g.count} 家</span></summary>
                   <ul className="rv-chips">
                     {g.stocks.map(s => (
                       <li key={s.code}><span>{s.name}</span><small>{s.code}</small> <span className={tone(s.pct)}>{pct(s.pct)}</span>{s.fresh ? <span className="kd-tag is-strong">新增</span> : null}</li>
                     ))}
                   </ul>
-                </details>
+                </Details>
               </li>
             ))}
           </ul>
@@ -296,7 +297,7 @@ function ReviewBody({ d }: { d: Data }): JSX.Element {
       <Loss d={d} />
       <NewHighs d={d} />
       <Intraday d={d} />
-      <MoodFold id="kb-review-method" title="口径与来源" plain="收盘后的公开数据，规则是本站自己定的。">
+      <MoodFold id="kb-review-method" note title="口径与来源" plain="收盘后的公开数据，规则是本站自己定的。">
         <p className="mm-method">{d.note}</p>
         <p className="mm-method">{METHOD.skipped}</p>
         <p className="mm-method">来源：{d.sources.map((s, i) => <React.Fragment key={s.id}>{i ? '、' : ''}<a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></React.Fragment>)}。</p>

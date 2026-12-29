@@ -93,7 +93,7 @@ export default function PlateRanking(): JSX.Element {
   return (
     <>
       {newest && <Verdict date={newest} plates={byDate[newest]} />}
-      <PlainFold id="plate-ranking-how" title="这张表怎么读" plain="涨停股数和涨跌幅，按天排开。">
+      <PlainFold id="plate-ranking-how" note title="这张表怎么读" plain="涨停股数和涨跌幅，按天排开。">
         <p className="limitup-note">
           近 {DAYS} 个交易日出现涨停的概念板块，日期从新到旧。排序从最近一天起：当天涨幅超过 {HOT_THRESHOLD_PCT}% 的板块在前，再看更早一天。「涨停板」是该板块当天涨停股数，「连板率」是前一交易日涨停的股票今天继续涨停的比例。只列有涨停股的板块，没有出现的日期显示 --；已排除 ST 与「其他」。不构成投资建议。
         </p>

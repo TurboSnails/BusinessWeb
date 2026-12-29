@@ -1,4 +1,5 @@
 import React from 'react'
+import { Details } from '../../components/ui/Details'
 import { OctagonAlert, Info } from 'lucide-react'
 import { loadErrorDetail } from '../../components/ui'
 import {
@@ -41,7 +42,7 @@ function Facts({ r }: { r: QqqRiskReading }): JSX.Element {
 
 function Evidence(): JSX.Element {
   return (
-    <details className="cs-qqq__more" data-testid="cs-qqq-evidence">
+    <Details foldId="qqq" className="cs-qqq__more" data-testid="cs-qqq-evidence">
       <summary>过去照这个信号卖，结果怎样</summary>
       <p className="cs-small">
         用 {E.period} 的数据算，每月底看前一天收盘，低于平均价就全换成短期国债，否则拿着 QQQ，每次买或卖扣 {E.costPct}%。
@@ -58,7 +59,7 @@ function Evidence(): JSX.Element {
       <p className="cs-small cs-muted">
         上面的提醒看每天收盘，这里的历史只在月底换，两者不是一回事。
       </p>
-    </details>
+    </Details>
   )
 }
 

@@ -18,6 +18,7 @@ import {
   type FundIndustry, type FundRow, type Holding, type Investor, type KplHolders as Data, type MarginIndustry, type MarginRow,
 } from '../../features/kpl-holders/model'
 import { loadDataJson } from '../../utils/dataJson'
+import { isWide } from '../../hooks/useWide'
 import '../../styles/market-mood.css'
 import '../../styles/kpl-daban.css'
 import '../../styles/kpl-holders.css'
@@ -197,13 +198,13 @@ function FundsCard({ d }: { d: Data }): JSX.Element {
 
 /* ---------- 牛散追踪 ---------- */
 const PAGE = 30
-const FIRST = 6
+const first = (): number => (isWide() ? 20 : 6)
 type StockHit = Holding & { holder: string }
 function InvestorsCard({ d }: { d: Data }): JSX.Element {
   const v = d.investors
   const [q, setQ] = useState('')
   const [picked, setPicked] = useState<string | null>(null)
-  const [limit, setLimit] = useState(FIRST)
+  const [limit, setLimit] = useState(first)
   const query = q.trim()
   const people = useMemo<Investor[]>(() => (v ? (query ? v.list.filter(p => p.name.includes(query)) : v.list) : []), [v, query])
   const hits = useMemo<StockHit[]>(() => (v && query ? v.list.flatMap(p => p.items.filter(s => s.code.includes(query) || s.name.includes(query)).map(s => ({ ...s, holder: p.name }))) : []), [v, query])
@@ -215,7 +216,7 @@ function InvestorsCard({ d }: { d: Data }): JSX.Element {
       {!v ? <p className="mm-empty">十大流通股东数据暂缺</p> : (
         <>
           <div className="hd-bar">
-            <label className="hd-search">按股东名或股票检索<input type="search" value={q} placeholder="姓名 / 股票名称 / 代码" onChange={e => { setQ(e.target.value); setLimit(e.target.value.trim() ? PAGE : FIRST) }} /></label>
+            <label className="hd-search">按股东名或股票检索<input type="search" value={q} placeholder="姓名 / 股票名称 / 代码" onChange={e => { setQ(e.target.value); setLimit(e.target.value.trim() ? PAGE : first()) }} /></label>
           </div>
           {sel && (
             <div className="hd-picked">
@@ -292,7 +293,7 @@ function Body({ d }: { d: Data }): JSX.Element {
         <MarginCard d={d} />
         <FundsCard d={d} />
         <InvestorsCard d={d} />
-        <MoodFold id="hd-about" title="总数和数据来源" plain={`数据截至 ${cnDay(d.asOf)}，这里是各项总数和数据出处。`}>
+        <MoodFold id="hd-about" note title="总数和数据来源" plain={`数据截至 ${cnDay(d.asOf)}，这里是各项总数和数据出处。`}>
           <TopPanel d={d} />
           <Callout title="口径与来源">
             <p>{d.note} {METHOD.skip}</p>

@@ -5,12 +5,13 @@ import currency from '../../../docs/research/long-term-currency-2026-12-29/summa
 import transfer from '../../../docs/research/long-term-currency-transfer-2026-12-29/summary.json'
 import etf from '../../../docs/research/long-term-currency-etf-2026-12-29/summary.json'
 import allocation from '../../../docs/research/long-term-allocation-2026-12-29/summary.json'
+import oil from '../../../docs/research/long-term-structure-2026-12-29/summary.json'
 import sectors from '../../../docs/research/long-term-diversification-2026-12-29/summary.json'
 import domestic from '../../../docs/research/long-term-domestic-2026-12-29/results.json'
 import './long-term-studies.css'
 
 type Reading = { cagr: number; mdd: number }
-type Rules<T> = { B: T; E1: T; E2?: T; S?: T; M?: T }
+type Rules<T> = { B: T; E1: T; E2?: T; S?: T; M?: T; K?: T }
 type Window = Rules<Reading>
 type Study = {
   id: string
@@ -131,6 +132,22 @@ const studies: Study[] = [
       'ETF · 三倍成本 · 全期': sectors.etf.stress['2005-01:2025-12'],
     },
   },
+  {
+    id: 'L-413', path: 'long-term-structure-2026-12-29', title: '油价突破三年高点后，美股减半能少亏多少？',
+    rules: { E1: '突破后美股减半', B: '美股满仓', K: '固定持股 79.83%（事后对照）' },
+    description: 'WTI 季均价超过此前 12 季最高值，等满一个月，再将股票仓位降至一半，余款持短债。持续一年，再突破就重新计时，其余时间满仓。每月末调仓，股票单边成本 0.1%。',
+    note: '全期最大回撤比满仓浅 15.16 个百分点，年化少 0.53 个百分点。按全期平均仓位做事后对照，择时组合年化多 0.79 个百分点，重抽样的 95% 区间为 −0.12 至 +1.69 个百分点。择时优势仍不确定。',
+    frequency: '月末',
+    periods: {
+      '1951 至 2025 年': oil.main['1951-01:2025-12'],
+      '1951 至 1987 年': oil.main['1951-01:1987-12'],
+      '1988 至 2025 年': oil.main['1988-01:2025-12'],
+      '2004 至 2025 年': oil.main['2004-01:2025-12'],
+      '2015 至 2025 年': oil.main['2015-01:2025-12'],
+      '双倍成本 · 全期': oil.stress['1951-01:2025-12'],
+      '再晚一个月 · 全期': oil.late['1951-01:2025-12'],
+    },
+  },
 ]
 
 function percent(n: number) {
@@ -146,7 +163,7 @@ function Comparison({ study }: { study: Study }) {
   const [period, setPeriod] = useState(Object.keys(study.periods)[0])
   const [sort, setSort] = useState('return')
   const rows = study.periods[period]
-  const ordered = (['E1', 'E2', 'B', 'S', 'M'] as const)
+  const ordered = (['E1', 'E2', 'B', 'S', 'M', 'K'] as const)
     .flatMap(key => {
       const row = rows[key]
       return row ? [{ key, row }] : []

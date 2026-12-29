@@ -1,6 +1,7 @@
-// 「我的持仓」标签里的一节：一行标题加一句由真实数据得出的结论，点开是完整内容。
+// 「我的持仓」标签里的一节：一行标题加一句由真实数据得出的结论，下面是完整内容；电脑上铺开，手机上收着。
 // 展开状态交给浏览器管；带锚点进入时由 OwnerPortfolioView 直接展开。
 import React, { useState } from 'react'
+import { useWideOpen } from '../../../hooks/useWideOpen'
 import { ChevronRight, type LucideIcon } from 'lucide-react'
 
 export function OwnerFold({ id, title, icon: Icon, note, className, detailsId, defaultOpen = false, testId, children }: {
@@ -18,9 +19,10 @@ export function OwnerFold({ id, title, icon: Icon, note, className, detailsId, d
   children: React.ReactNode
 }): JSX.Element {
   const [initial] = useState(defaultOpen)
+  const fold = useWideOpen(id, initial)
   return (
     <section className={className} aria-labelledby={id} data-testid={testId}>
-      <details id={detailsId} className="rf-panel rf-fold" open={initial || undefined}>
+      <details id={detailsId} className="rf-panel rf-fold" open={fold.open || undefined} onClick={fold.onClick}>
         <summary className="summary-plain">
           <span className="rf-mono" aria-hidden="true"><Icon className="rf-icon" /></span>
           <div>

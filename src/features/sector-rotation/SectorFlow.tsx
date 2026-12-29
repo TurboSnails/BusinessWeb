@@ -133,7 +133,7 @@ export default function SectorFlow(): JSX.Element {
 
   return <>
     <Verdict data={data} />
-    <PlainFold id="sector-flow-how" title="这些数怎么算的" plain="钱进钱出是估出来的。">
+    <PlainFold id="sector-flow-how" note title="这些数怎么算的" plain="钱进钱出是估出来的。">
       <p className="limitup-note">
         净流入 = 流入资金 − 流出资金；占成交额 = 区间净流入 ÷ 区间成交额（新浪「净流入率」口径，按成交单方向估算，不代表能识别的机构资金）。
         行业为证监会行业分类（覆盖约九成以上成交额），概念为新浪概念，同一只股票可属于多个概念，概念合计不等于全市场。

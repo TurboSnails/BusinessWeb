@@ -207,7 +207,7 @@ export default function ThsScreener(): JSX.Element {
           <p className="mm-method">{METHOD.seeded}</p>
         </PlainFold>
 
-        <PlainFold id="ths-screener-notes" title="口径与来源" plain="这些名单是怎么算的、数据从哪里来。">
+        <PlainFold id="ths-screener-notes" note title="口径与来源" plain="这些名单是怎么算的、数据从哪里来。">
           <p className="mm-method">数据日期 {data.asOf}（{data.store.source === 'kline' ? '东方财富日 K 回补的快照' : '新浪收盘行情'}） · 当日有行情 {data.store.stocks} 只 · 快照仓 {data.store.from} ~ {data.store.to}，{data.store.days} 个交易日 · 计算时间：{new Date(data.generatedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false })}（北京）</p>
           <Callout tone="warn" title="历史统计，不是买卖信号">{METHOD.nature}</Callout>
           <div className="mm-method ts-callout">

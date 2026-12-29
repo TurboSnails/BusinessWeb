@@ -275,7 +275,7 @@ function Body({ d }: { d: Data }): JSX.Element {
       <Indices d={d} />
       <Slots d={d} />
       <Boards d={d} />
-      <MoodFold id="kb-tl-method" title="口径与来源" plain="收盘后用公开数据拼出来的，不解释为什么涨跌。">
+      <MoodFold id="kb-tl-method" note title="口径与来源" plain="收盘后用公开数据拼出来的，不解释为什么涨跌。">
         <p className="mm-method">{METHOD.live} 数据日期：{d.date}。</p>
         <p className="mm-method">{d.note}</p>
         <p className="mm-method">{METHOD.skipped}</p>

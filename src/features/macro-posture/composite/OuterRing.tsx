@@ -104,7 +104,7 @@ export default function OuterRing({ items }: { items: OuterItem[] }): JSX.Elemen
   const others = b.filter(i => i.status !== 'warn' && (filter === 'all' || i.status === filter))
 
   return (
-    <PlainFold className="mp-outer" id="mp-outer" title="外圈（不计票）" plain={`${b.length} 盏预警灯亮了 ${lit.length} 盏。只是提醒，不改股票比例。`}>
+    <PlainFold className="mp-outer" id="mp-outer" half title="外圈（不计票）" plain={`${b.length} 盏预警灯亮了 ${lit.length} 盏。只是提醒，不改股票比例。`}>
       <p className="mp-section-lead">
         B 级预警影响置信度；C 级作背景；D 级待接入。都不改最终档位。
       </p>

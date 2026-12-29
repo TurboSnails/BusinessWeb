@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes, useNavigate } from 'react-router-dom'
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
+import { MQ } from '../../../styles/breakpoints'
 import { ownerMarks } from '../ownerMarks'
 import { OWNER_ENTRY, OWNER_LINES, ownerPlanDocument } from '../ownerPortfolio'
 import { ModelTrackingView } from './ModelTrackingView'
@@ -193,4 +194,18 @@ it('默认露前 3 个仓位；搜索能搜到收起的仓位，清空后仍只�
   expect(screen.queryByRole('button', { name: /个仓位$/ })).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: '清空仓位搜索' }))
   expect(within(list).getAllByRole('listitem')).toHaveLength(3)
+})
+
+it('电脑上九个仓位全列出，每只证券的股数、成本、现价直接看得到；点开后不重复', () => {
+  vi.stubGlobal('matchMedia', (q: string) => ({ matches: q === MQ.lg, media: q, addEventListener: () => {}, removeEventListener: () => {} }))
+  try {
+    render(<MemoryRouter><OwnerSeats marks={ownerMarks(OWNER_ENTRY, {}, null)} holdings={[]} linkFor={code => ({ href: '/stock/' + code, title: code })} /></MemoryRouter>)
+    expect(screen.queryByRole('button', { name: /再看|只看前/ })).toBeNull()
+    const list = screen.getByRole('group', { name: LIST })
+    const lines = [...list.querySelectorAll('.hf-lines li')]
+    expect(lines).toHaveLength(OWNER_LINES.length)
+    expect(lines.map(x => x.textContent).join('|')).toMatch(/CBRS188 股成本 \$127\.04现价 \$127\.04/)
+    fireEvent.click(list.querySelector('summary')!)
+    expect(list.querySelectorAll('.hf-lines li').length).toBeLessThan(OWNER_LINES.length)
+  } finally { vi.unstubAllGlobals() }
 })

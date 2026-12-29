@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react'
+import { Details } from '../../components/ui/Details'
 import { ClipboardPen } from 'lucide-react'
 import './weeklyReviewForm.css'
 import {
@@ -246,7 +247,7 @@ export function WeeklyReview({ today }: { today: string }): JSX.Element {
         </label>
       )}
 
-      <details>
+      <Details foldId="month">
         <summary>本月小结</summary>
         <div className="weekly-review__fold">
           {summary.weekCount === 0 ? (
@@ -262,9 +263,9 @@ export function WeeklyReview({ today }: { today: string }): JSX.Element {
             </>
           )}
         </div>
-      </details>
+      </Details>
 
-      <details>
+      <Details foldId="past">
         <summary>往期记录</summary>
         <div className="weekly-review__fold">
           {past.length === 0 ? (
@@ -284,7 +285,7 @@ export function WeeklyReview({ today }: { today: string }): JSX.Element {
             </ul>
           )}
         </div>
-      </details>
+      </Details>
     </section>
   )
 }

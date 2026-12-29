@@ -187,7 +187,7 @@ export function ValuationView({ data: initial, onData, initialIndex }: { initial
       <PlainFold id="iv-compare" title="几个指数比涨跌" plain="挑 2 到 4 个，看谁涨得多。">
         <IndexExplorer indexes={data.indexes} />
       </PlainFold>
-      <PlainFold id="iv-notes" title="数据从哪来" plain="各个数字的来源，和不能直接比的地方。">
+      <PlainFold id="iv-notes" note title="数据从哪来" plain="各个数字的来源，和不能直接比的地方。">
         <ul>
           <li>价格：{data.sourceNote.split('；')[0]}，月收盘；A股注册指数使用腾讯指数月线，具体观测日期见各指数展开说明。GitHub Action 每周六随宏观数据更新，抓取时间不代表每个字段的实际观测日期。</li>
           <li>NDX、SOX 的 PE：没有免费的指数 PE 接口，所以逐只取成分股的 Forward PE（未来 12 个月预期）和市值，按市值加权汇总。成分股名单是近似的，未与官方名单核对，权重也不是指数的实际权重，读数与官方或 FactSet 口径会有出入，适合和自己的历史比。历史从第一次更新起每月记一个点，满 24 个月才显示分位。</li>

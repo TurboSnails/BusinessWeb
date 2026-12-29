@@ -29,9 +29,9 @@ const SECTIONS = [
 
 const CN_NUM = ['一', '二', '三', '四', '五', '六', '七', '八', '九']
 
-function Chapter({ id, no, title, plain, lead, children }: { id: string; no: number; title: string; plain: string; lead?: React.ReactNode; children: React.ReactNode }): JSX.Element {
+function Chapter({ id, no, title, plain, lead, note, children }: { id: string; no: number; note?: boolean; title: string; plain: string; lead?: React.ReactNode; children: React.ReactNode }): JSX.Element {
   return (
-    <PlainFold id={id} title={`${CN_NUM[no - 1]}、${title}`} plain={plain}>
+    <PlainFold id={id} note={note} title={`${CN_NUM[no - 1]}、${title}`} plain={plain}>
       {lead && <div className="opc-head"><p>{lead}</p></div>}
       {children}
     </PlainFold>
@@ -263,7 +263,7 @@ export default function AiVideoStudio(): JSX.Element {
         </div>
 </Chapter>
 
-      <Chapter id="avs-refs" no={9} title="参考资料" plain={`共 ${REFERENCES.length} 条出处，可点开核对`} lead={<>检索于 {AVS_CHECKED}。选型综合官方项目、模型卡、API 文档和工作流适配资料，不是同条件独立实测；版本、价格、授权以部署时的官方文档为准。</>}>
+      <Chapter id="avs-refs" note no={9} title="参考资料" plain={`共 ${REFERENCES.length} 条出处，可点开核对`} lead={<>检索于 {AVS_CHECKED}。选型综合官方项目、模型卡、API 文档和工作流适配资料，不是同条件独立实测；版本、价格、授权以部署时的官方文档为准。</>}>
         <ol className="avs-reflist" data-testid="avs-refs">
           {REFERENCES.map(r => (
             <li key={r.no} id={`avs-ref-${r.no}`}>

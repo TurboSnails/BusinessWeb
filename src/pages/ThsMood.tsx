@@ -142,7 +142,7 @@ const BUCKETS: Array<{ key: keyof ThsLatest['buckets']; label: string; up: boole
 function Distribution({ l }: { l: ThsLatest }): JSX.Element {
   const max = Math.max(...BUCKETS.map(b => l.buckets[b.key]), 1)
   return (
-    <MoodFold id="ths-distribution" title="涨跌分布" plain={`${riseFall(l.up, l.down)}${l.medianPct === null ? '' : `，排在正中间那只${l.medianPct >= 0 ? '涨' : '跌'} ${num(Math.abs(l.medianPct), 2)}%`}。`}>
+    <MoodFold id="ths-distribution" half title="涨跌分布" plain={`${riseFall(l.up, l.down)}${l.medianPct === null ? '' : `，排在正中间那只${l.medianPct >= 0 ? '涨' : '跌'} ${num(Math.abs(l.medianPct), 2)}%`}。`}>
       <ul className="mm-buckets" aria-label="涨跌幅分布">
         {BUCKETS.map(b => {
           const n = l.buckets[b.key]
@@ -177,7 +177,7 @@ function TrendCard({ m }: { m: ThsMoodData }): JSX.Element {
   const [range, setRange] = useState<Range>('60')
   const pts = sliceRange(m.trendHistory, range).map(d => ({ date: d.date, value: view === 'rsi' ? d.rsi : d.score }))
   return (
-    <MoodFold id="ths-trend" title="盘面评分 · 强弱指数" plain={t ? `大盘短期走势${t.level}：5 个条件符合 ${t.score} 个。` : '大盘指数当天没取到。'} actions={<RangeSwitch value={range} onChange={setRange} label="强弱指数时间范围" />}>
+    <MoodFold id="ths-trend" half title="盘面评分 · 强弱指数" plain={t ? `大盘短期走势${t.level}：5 个条件符合 ${t.score} 个。` : '大盘指数当天没取到。'} actions={<RangeSwitch value={range} onChange={setRange} label="强弱指数时间范围" />}>
       {t ? (
         <>
           <p className="ths-trend__head">
@@ -204,7 +204,7 @@ function VaneCard({ m }: { m: ThsMoodData }): JSX.Element {
   const v = m.latest.vane
   const [range, setRange] = useState<Range>('60')
   return (
-    <MoodFold id="ths-vane" title="短线市场风向标" plain={v.avgOpen === null ? '前一天没有可看的热门涨停股。' : `前一天最热的涨停股，当天开盘平均 ${pct(v.avgOpen)}。`}
+    <MoodFold id="ths-vane" half title="短线市场风向标" plain={v.avgOpen === null ? '前一天没有可看的热门涨停股。' : `前一天最热的涨停股，当天开盘平均 ${pct(v.avgOpen)}。`}
       actions={<RangeSwitch value={range} onChange={setRange} label="风向标时间范围" />}
       description="观察昨日最热涨停股今日竞价（开盘）表现">
       <ul className="ths-kv" aria-label="风向标统计">
@@ -240,7 +240,7 @@ function FcbCard({ l }: { l: ThsLatest }): JSX.Element {
   const plain = f.groups ? `前一天涨停时排队买的钱相对多的一组，当天平均 ${pct(f.groups.high.avgPct)}；少的一组 ${pct(f.groups.low.avgPct)}。`
     : f.top.length ? `当天涨停时排队买的钱相对最多的是${f.top[0].name}。` : '当天没有可比的涨停股。'
   return (
-    <MoodFold id="ths-fcb" title="涨停封成比" plain={plain} description={`今日涨停股封成比中位数 ${num(f.median, 2)}`}>
+    <MoodFold id="ths-fcb" half title="涨停封成比" plain={plain} description={`今日涨停股封成比中位数 ${num(f.median, 2)}`}>
       {groups ? (
         <TableWrap label="昨日涨停按封成比分组的今日表现">
           <table className="mm-table">
@@ -319,7 +319,7 @@ function ZtTable({ l }: { l: ThsLatest }): JSX.Element {
 function TenCard({ l }: { l: ThsLatest }): JSX.Element {
   const t = l.ten
   return (
-    <MoodFold id="ths-ten" title="近10日涨停数" plain={t.top.length ? `最近 ${t.covered} 个交易日里，涨停两次以上的有 ${t.multi} 只，最多的一只涨停了 ${t.top[0].count} 次。` : '还没有数据。'} description={`近 ${t.window} 个交易日里涨停 2 次及以上的股票 ${t.multi} 只${t.covered < t.window ? `（目前只覆盖 ${t.covered} 天）` : ''}`}>
+    <MoodFold id="ths-ten" half title="近10日涨停数" plain={t.top.length ? `最近 ${t.covered} 个交易日里，涨停两次以上的有 ${t.multi} 只，最多的一只涨停了 ${t.top[0].count} 次。` : '还没有数据。'} description={`近 ${t.window} 个交易日里涨停 2 次及以上的股票 ${t.multi} 只${t.covered < t.window ? `（目前只覆盖 ${t.covered} 天）` : ''}`}>
       {t.top.length ? (
         <ol className="ths-ten" aria-label="近10日涨停数排行">
           {t.top.map(s => <li key={s.code}><span>{s.name}<small>{s.code}</small></span><b>{s.count} 次</b>{s.todayZt && <em>今日涨停</em>}</li>)}
@@ -335,7 +335,7 @@ function Review({ m }: { m: ThsMoodData }): JSX.Element {
   const prev = previousDay(m)
   const [range, setRange] = useState<Range>('60')
   return (
-    <MoodFold id="ths-review" title="每日市场复盘" plain={`当天 ${m.latest.zt} 家涨停${prev ? `，上一个交易日 ${prev.zt} 家` : ''}。`} actions={<RangeSwitch value={range} onChange={setRange} label="涨停家数时间范围" />}>
+    <MoodFold id="ths-review" half title="每日市场复盘" plain={`当天 ${m.latest.zt} 家涨停${prev ? `，上一个交易日 ${prev.zt} 家` : ''}。`} actions={<RangeSwitch value={range} onChange={setRange} label="涨停家数时间范围" />}>
       <p className="mm-comment">{m.latest.review}</p>
       <MoodChart points={sliceRange(m.history, range).map(d => ({ date: d.date, value: d.zt, muted: !!d.seeded }))} label="每日涨停家数" format={x => x.toFixed(0)} />
       <p className="mm-method">复盘文字按固定规则由当日统计拼成，不含预测。下图为每日涨停家数（含 ST）。</p>
@@ -379,7 +379,7 @@ function Body({ m }: { m: ThsMoodData }): JSX.Element {
       <ZtTable l={l} />
       <TenCard l={l} />
       <Review m={m} />
-      <PlainFold id="ths-source" title="口径与来源" plain="数字从哪里来、怎么算的。">
+      <PlainFold id="ths-source" note title="口径与来源" plain="数字从哪里来、怎么算的。">
       <Callout title="口径与来源">
         <p>{m.note}{hasSeeded ? ` ${METHOD.seeded}` : ''}</p>
         <p>同花顺里有、本页没做的模块：</p>

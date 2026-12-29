@@ -127,6 +127,14 @@
 .hf-weight__mark { fill: var(--rf-mark); }
 .hf .is-drift { color: var(--warm-ink); font-weight: 600; }
 
+/* 电脑上直接列出的每只证券：和上面的名称左对齐，各行同一列对齐 */
+.hf-holdings .hf-lines { margin: 0; padding: 0 22px 12px 78px; list-style: none; color: var(--rf-text-small); font-size: 13px; }
+.hf-lines li { display: grid; grid-template-columns: 56px 56px 100px 104px 104px 136px minmax(0, 1fr) minmax(0, 1fr); gap: 0 10px; align-items: baseline; font-variant-numeric: tabular-nums; }
+.hf-lines a { display: inline-flex; align-items: center; min-height: 24px; color: var(--rf-pine); font-weight: 600; }
+.hf-lines i, .hf-lines em { font-style: normal; }
+.hf-lines em { margin-left: 4px; }
+.hf-lines__gain { text-align: right; white-space: nowrap; }
+
 /* 展开后的证券与仓位计划 */
 .hf-detail { padding: 4px 22px 14px 78px; background: var(--rf-wash); font-size: 13.5px; }
 .hf-security { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 7fr); gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--rf-line); }

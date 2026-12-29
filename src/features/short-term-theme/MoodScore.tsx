@@ -100,7 +100,7 @@ export default function MoodScore({ r, verdict }: { r: Reading; verdict: MoodVer
       </div>
       <Card as="section" title={`近 ${c.history.length} 个交易日`}><History rows={c.history} /></Card>
 
-      <More title="每一项今天是多少">
+      <More foldId="mood-items" title="每一项今天是多少">
       <Card as="section" title="每一项今天是多少" description="位置：在过去的日子里从低到高排在哪，0 最冷、100 最热。跌停越多位置越低。"><div className="st-block">
         <TableWrap label="情绪分每一项">
           <table className="ui-table st-table st-items">

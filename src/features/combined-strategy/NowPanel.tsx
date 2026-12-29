@@ -1,4 +1,5 @@
 import { lastUsSession } from '../../../scripts/lib/macro-posture/calendar.mjs'
+import { Details } from '../../components/ui/Details'
 import { awaitingOfficial, monthText, tierReadyText } from './freshness'
 import InputDates from './InputDates'
 import React from 'react'
@@ -117,7 +118,7 @@ export default function NowPanel({
       </div>
 
       <div className="cs-now__folds">
-        <details className="cs-now__more" data-testid="cs-now-more" id="cs-actions">
+        <Details foldId="actions" className="cs-now__more" data-testid="cs-now-more" id="cs-actions">
           <summary><ClipboardList size={17} aria-hidden="true"/>这个月的三件事和规矩</summary>
           <div className="cs-fold-body">
             <p className="cs-now__scope" data-testid="cs-now-scope">
@@ -141,7 +142,7 @@ export default function NowPanel({
             </ol>
 
             {current.heat === 'hot' ? (
-              <details className="cs-discipline" data-testid="cs-discipline">
+              <Details foldId="discipline" className="cs-discipline" data-testid="cs-discipline">
                 <summary>
                   <strong className="cs-discipline__label">偏热时的纪律</strong>
                   标普跌 20% 时，按建议的不设上限（100%），按月调整的那部分钱大约跌 17%（自设上限 70% 约 12%）。规则不会提前躲开。
@@ -156,11 +157,11 @@ export default function NowPanel({
                   依据：宏观没问题但偏热时开始的 9 次回调，本策略中位承受标普约 85% 的跌幅；用利差走阔、VIX 放大、新高变少等提前预警的 7 种写法都没有通过，这些现象多在回调开始后才出现。
                   {' '}<Link to="/invest/strategy/spec">说明书第十章</Link>
                 </p>
-              </details>
+              </Details>
             ) : null}
           </div>
-        </details>
-        <details className="cs-now__more" id="cs-allocation">
+        </Details>
+        <Details foldId="allocation" className="cs-now__more" id="cs-allocation">
           <summary><Layers3 size={17} aria-hidden="true"/>各个市场怎么放、我的持仓怎么样</summary>
           <div className="cs-fold-body">
             <ol className="cs-now__plan" data-testid="cs-now-plan">
@@ -180,7 +181,7 @@ export default function NowPanel({
               </li>
             </ol>
           </div>
-        </details>
+        </Details>
       </div>
       <div id="cs-input-dates" className="cs-input-dates">
         <InputDates current={current} />

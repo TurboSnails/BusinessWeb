@@ -1,4 +1,5 @@
 import React from 'react'
+import { Details } from '../../components/ui/Details'
 import { Link } from 'react-router-dom'
 import {
   RECOMMENDED_CAP_TEXT,
@@ -100,7 +101,7 @@ export default function CapCalculator({
       <p id={hintId} className="cs-cap__def">
         只算按月调整的那部分钱，不是你全部的美股。上限保存在当前浏览器，与宏观攻守页共用。
       </p>
-      <details className="cs-cap__why">
+      <Details foldId="cap-why" className="cs-cap__why">
         <summary data-testid="mp-equity-cap-recommend">
           {isRecommended
             ? `上限为什么建议 ${RECOMMENDED_EQUITY_CAP}%（不设上限）`
@@ -112,7 +113,7 @@ export default function CapCalculator({
           {' '}<Link to="/invest/strategy/spec">依据</Link>
         </p>
         <CapComparisonTable />
-      </details>
+      </Details>
     </div>
   )
 }

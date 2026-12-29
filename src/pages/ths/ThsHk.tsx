@@ -207,7 +207,7 @@ export default function ThsHk(): JSX.Element {
         {data.ah ? <AhSection data={data.ah} /> : <EmptyState title="AH 溢价暂缺">来源未返回完整数据。</EmptyState>}
         {data.holdings ? <HoldingsSection data={data.holdings} /> : <EmptyState title="港股通持股暂缺">来源未返回完整数据。</EmptyState>}
         {data.short ? <ShortSection data={data.short} /> : <EmptyState title="港股卖空暂缺">来源未返回完整数据。</EmptyState>}
-        <PlainFold id="ths-hk-notes" title="口径与未做的部分" plain="数据从哪里来、哪些没做。">
+        <PlainFold id="ths-hk-notes" note title="口径与未做的部分" plain="数据从哪里来、哪些没做。">
         <p className="mm-method">对照同花顺 App 的南下资金、AH 溢价分析、港股通持股与卖空比例异动。港股交易日历与 A 股不同，四块数据各自标注日期；恒指等指数行情见 <Link to="/pulse">股市热力图</Link> 与 <Link to="/monitor">宏观温度</Link>。</p>
         <p className="mm-method">采集时间：{new Date(data.generatedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false })}（北京）。某一块当天采集失败时沿用上一次的结果，以该块标注的日期为准。</p>
         <Callout title="口径与未做的部分">

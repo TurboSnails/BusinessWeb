@@ -1,0 +1,136 @@
+{
+  "all": {
+    "count": 44,
+    "holdLoss": 1128632.77,
+    "original": {
+      "reduced": 25,
+      "unchanged": 16,
+      "worse": 3,
+      "saved": 109180.49,
+      "fraction": 0.09673694836984044,
+      "excludingBest": 87073.14
+    },
+    "stress": {
+      "reduced": 22,
+      "unchanged": 16,
+      "worse": 6,
+      "saved": 65897.05,
+      "fraction": 0.058386617641803897,
+      "excludingBest": 49900.16
+    }
+  },
+  "deep": {
+    "count": 12,
+    "holdLoss": 831485.21,
+    "original": {
+      "reduced": 8,
+      "unchanged": 3,
+      "worse": 1,
+      "saved": 69886.71,
+      "fraction": 0.08405045472787183,
+      "excludingBest": 47779.36
+    },
+    "stress": {
+      "reduced": 8,
+      "unchanged": 3,
+      "worse": 1,
+      "saved": 37376.66,
+      "fraction": 0.04495168350619249,
+      "excludingBest": 21379.77
+    }
+  },
+  "recent": {
+    "count": 0,
+    "holdLoss": 0.0,
+    "original": {
+      "reduced": 0,
+      "unchanged": 0,
+      "worse": 0,
+      "saved": 0.0,
+      "fraction": null,
+      "excludingBest": null
+    },
+    "stress": {
+      "reduced": 0,
+      "unchanged": 0,
+      "worse": 0,
+      "saved": 0.0,
+      "fraction": null,
+      "excludingBest": null
+    }
+  },
+  "deepest": [
+    {
+      "entry_date": "2020-10-26",
+      "exit_date": "2021-02-08",
+      "asset": "CB",
+      "net_ret": "0.0060518929675691",
+      "recovered": "2021-07-08",
+      "peak_cents": 149320387,
+      "loss_cents": 14163068,
+      "saved_cents": 903671,
+      "stress_saved_cents": 175357,
+      "stress_ret": "0.0011743674358411"
+    },
+    {
+      "entry_date": "2018-05-15",
+      "exit_date": "2018-10-18",
+      "asset": "CB",
+      "net_ret": "-0.0006141312649912",
+      "recovered": "2019-02-18",
+      "peak_cents": 102979613,
+      "loss_cents": 8713567,
+      "saved_cents": -63243,
+      "stress_saved_cents": -341725,
+      "stress_ret": "-0.0033183752593826"
+    },
+    {
+      "entry_date": "2019-04-08",
+      "exit_date": "2019-06-06",
+      "asset": "CB",
+      "net_ret": "0.0090659843900195",
+      "recovered": "2019-09-04",
+      "peak_cents": 117431153,
+      "loss_cents": 8696289,
+      "saved_cents": 1064629,
+      "stress_saved_cents": 360706,
+      "stress_ret": "0.0030716380686477"
+    },
+    {
+      "entry_date": "2022-01-19",
+      "exit_date": "2022-04-26",
+      "asset": "CB",
+      "net_ret": "0.0131248178498021",
+      "recovered": "",
+      "peak_cents": 168439290,
+      "loss_cents": 10508537,
+      "saved_cents": 2210735,
+      "stress_saved_cents": 1599689,
+      "stress_ret": "0.0094971250472499"
+    },
+    {
+      "entry_date": "2020-01-22",
+      "exit_date": "2020-02-03",
+      "asset": "CB",
+      "net_ret": "0.0010222479960796",
+      "recovered": "2020-02-12",
+      "peak_cents": 127391788,
+      "loss_cents": 6685671,
+      "saved_cents": 130226,
+      "stress_saved_cents": 91779,
+      "stress_ret": "0.0007204467528158"
+    }
+  ],
+  "last": {
+    "entry_date": "2022-01-19",
+    "exit_date": "2022-04-26",
+    "asset": "CB",
+    "net_ret": "0.0131248178498021",
+    "recovered": "",
+    "peak_cents": 168439290,
+    "loss_cents": 10508537,
+    "saved_cents": 2210735,
+    "stress_saved_cents": 1599689,
+    "stress_ret": "0.0094971250472499"
+  }
+}

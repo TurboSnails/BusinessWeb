@@ -1,0 +1,106 @@
+{
+  "confirm": 0,
+  "custom": {
+    "basis": null,
+    "checks": [
+      {
+        "id": "W1",
+        "label": "至少 50 笔",
+        "lhs": "e.n",
+        "on_fail": "样本不足",
+        "op": ">=",
+        "rhs": 50
+      },
+      {
+        "id": "W2",
+        "label": "笔均至少 0.2%",
+        "lhs": "e.mean",
+        "on_fail": "不通过",
+        "op": ">=",
+        "rhs": 0.002
+      },
+      {
+        "id": "W3",
+        "label": "t 至少为 3",
+        "lhs": "e.t",
+        "on_fail": "不通过",
+        "op": ">=",
+        "rhs": 3
+      },
+      {
+        "id": "W4",
+        "label": "单侧 p 不高于 0.05",
+        "lhs": "e.p",
+        "on_fail": "不通过",
+        "op": "<=",
+        "rhs": 0.05
+      },
+      {
+        "id": "W5",
+        "label": "前半笔均为正",
+        "lhs": "e.mean@half1",
+        "on_fail": "不通过",
+        "op": ">",
+        "rhs": 0
+      },
+      {
+        "id": "W6",
+        "label": "后半笔均为正",
+        "lhs": "e.mean@half2",
+        "on_fail": "不通过",
+        "op": ">",
+        "rhs": 0
+      },
+      {
+        "id": "W7",
+        "label": "去最佳年笔均为正",
+        "lhs": "e.mean@drop_best_year",
+        "on_fail": "不通过",
+        "op": ">",
+        "rhs": 0
+      },
+      {
+        "id": "W8",
+        "label": "双倍成本笔均为正",
+        "lhs": "e.mean@cost2x",
+        "on_fail": "不通过",
+        "op": ">",
+        "rhs": 0
+      },
+      {
+        "id": "W9",
+        "label": "推迟五分钟笔均为正",
+        "lhs": "e.mean@late",
+        "on_fail": "不通过",
+        "op": ">",
+        "rhs": 0
+      }
+    ],
+    "gate": "none",
+    "output": "trades",
+    "replicate_tol": 1e-09
+  },
+  "data": {
+    "benchmark_basis": "price",
+    "limit": null,
+    "strategy_basis": "price",
+    "survivorship": "不适用"
+  },
+  "data_note": "Kraken BTC/USD 五分钟，2018–2025 年",
+  "date": "2026-12-29",
+  "engine": "custom",
+  "exception": [],
+  "explore": 1,
+  "id": "L-414",
+  "kind": "explore",
+  "market": "OTHER",
+  "method": "btc-weekend-reopen",
+  "not_variant_of": [],
+  "plan": "PLAN.md",
+  "reason": "",
+  "registered": true,
+  "schema": 1,
+  "seen_data": true,
+  "slug": "short-term-weekend-gap",
+  "title": "周末比特币跌超 2%，等周日傍晚买入能回补吗？"
+}

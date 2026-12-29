@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { Details } from '../../components/ui/Details'
 import './scenarioLab.css'
 
 export const PERIODS = [3, 6, 12] as const
@@ -69,7 +70,7 @@ export function ScenarioLab() {
   const [store, setStore] = useState<Store>(initial)
   const set = (s: Scenario, k: keyof Cell, v: string) =>
     setStore(prev => ({ ...prev, [period]: { ...prev[period], [s]: { ...prev[period][s], [k]: v } } }))
-  return <details className="idk-scenario">
+  return <Details foldId="scenario" className="idk-scenario">
     <summary>情景测算 · 盈利与估值</summary>
     <div className="idk-scenario-body">
       <p className="idk-scenario-note">价格回报 = (1 + 每股盈利变化率) × (1 + 市盈率变化率) − 1。请使用相同期间、相同口径的假设。</p>
@@ -85,5 +86,5 @@ export function ScenarioLab() {
       </p>
       <p className="idk-scenario-note">只算价格回报，不含股息。结果取决于输入的假设。输入只在本页内存，刷新即清空。</p>
     </div>
-  </details>
+  </Details>
 }

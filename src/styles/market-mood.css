@@ -1,9 +1,22 @@
 /* 短线情绪页（/market-mood）。A 股习惯：红涨绿跌，用 --up / --down；颜色全部取站点变量，深色模式随变量切换。 */
-.mm-page { --page-title-leading: 1.2; display: flex; flex-direction: column; gap: 16px; }
-/* 间距由 gap 给；页签和结论卡再加自己的下边距，和后面的内容拉开。免责说明排到页尾，先看内容 */
-.container.mm-page > h1.visually-hidden, .mm-page > .page-data-freshness { margin-bottom: 0; }
+.mm-page { display: flex; flex-direction: column; gap: 16px; }
+/* 间距由 gap 给，页签、数据日期和结论卡不再加下边距。免责说明排到页尾，先看内容 */
+.container.mm-page > h1.visually-hidden { margin-bottom: 0; }
+.mm-page > :is(.gtabs, .plain-card, .page-data-freshness) { margin-bottom: 0; }
 .mm-page > .mm-disclaimer { order: 1; }
+@media (min-width: 768px) {
+  .container.mm-page, .ivs__main:has(> .mm-page) > .section-chrome { padding-top: 8px; }
+}
+/* 市场情绪页的结论卡：小格子里数字大、说明小；带涨跌色的格子保留自己的颜色 */
+@media (min-width: 768px) {
+  .mm-figures dl dd { font-size: 14px; font-weight: 500; line-height: 28px; }
+  .mm-figures dl dd .nowrap-unit { font-size: 22px; font-weight: 700; line-height: 28px; }
+  .mm-figures dl > :not([data-tone='good'], [data-tone='bad']) > dd { color: var(--text-note); }
+  .mm-figures dl > :not([data-tone='good'], [data-tone='bad']) .nowrap-unit { color: var(--text-primary); }
+}
+
 .mm-card { margin: 0; }
+.mm-card > .ui-card__desc { line-height: 24px; }
 /* 收起的各块紧挨着排，只靠细线分开 */
 .mm-folds { min-width: 0; }
 .mm-fold__actions { display: flex; flex-wrap: wrap; margin-bottom: 10px; }
@@ -14,11 +27,12 @@
 
 /* 顶部总览 */
 .mm-top { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.mm-top__cell { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.mm-top__label { color: var(--text-secondary); font-size: 0.82rem; }
-.mm-top__value { font-size: 1.6rem; font-variant-numeric: tabular-nums; line-height: 1.2; }
-.mm-top__sub { color: var(--text-secondary); font-size: 0.82rem; }
-.mm-top__badge { align-self: flex-start; font-size: 0.78rem; padding: 2px 8px; border-radius: var(--radius-full); border: 1px solid var(--border-primary); color: var(--text-secondary); }
+.mm-top__cell { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.mm-top__label, .mm-top__sub { color: var(--text-secondary); font-size: 13px; line-height: 20px; }
+.mm-top__value { font-size: 22px; font-variant-numeric: tabular-nums; line-height: 28px; }
+/* 成交额放量、缩量不是涨跌，不用红绿；板块页同一位置写的是涨跌幅，颜色照旧 */
+.mm-page:has(> .mm-figures) .mm-top__sub b { color: var(--text-primary); }
+.mm-top__badge { align-self: flex-start; font-size: 13px; line-height: 20px; padding: 0 8px; border-radius: var(--radius-full); border: 1px solid var(--border-primary); background: var(--bg-primary); color: var(--text-secondary); }
 .mm-top__badge.is-hot { color: var(--up-ink); border-color: var(--up); }
 .mm-top__badge.is-cold { color: var(--down-ink); border-color: var(--down); }
 
@@ -29,10 +43,14 @@
 .mm-thermo__fill.is-mid { fill: var(--text-tertiary); }
 .mm-thermo__fill.is-cold { fill: var(--down); }
 .mm-thermo__mark { stroke: var(--bg-card); stroke-width: 0.6; }
-.mm-thermo__scale { display: flex; justify-content: space-between; color: var(--text-tertiary); font-size: 0.75rem; margin-top: 4px; }
+.mm-thermo__scale { display: flex; justify-content: space-between; color: var(--text-tertiary); font-size: 13px; line-height: 20px; margin-top: 4px; }
+/* 两端的字比中间长，用边距让 30、70 对准上面的刻度 */
+.mm-thermo__scale [data-at='cold'] { margin-right: 12px; }
+.mm-thermo__scale [data-at='low'] { margin-left: 16px; }
+.mm-thermo__scale [data-at='high'] { margin-right: 16px; }
 .mm-thermo__value { margin: 8px 0 0; }
-.mm-thermo__value strong { font-size: 1.8rem; font-variant-numeric: tabular-nums; }
-.mm-thermo__value span { color: var(--text-secondary); margin-left: 6px; }
+.mm-thermo__value strong { font-size: 22px; font-variant-numeric: tabular-nums; line-height: 28px; }
+.mm-thermo__value span { color: var(--text-secondary); font-size: 14px; line-height: 24px; margin-left: 6px; }
 .mm-comment { margin: 12px 0 0; line-height: 1.7; }
 
 /* 涨跌统计 */
@@ -40,11 +58,12 @@
 .mm-split .is-up, .mm-buckets .is-up { fill: var(--up); }
 .mm-split .is-down, .mm-buckets .is-down { fill: var(--down); }
 .mm-split .is-flat, .mm-buckets .is-flat { fill: var(--system-gray); }
-.mm-split__legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.85rem; color: var(--text-secondary); margin: 8px 0 12px; }
+.mm-split__legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; line-height: 24px; color: var(--text-secondary); margin: 8px 0 12px; }
+.mm-split__legend :is(.mm-up, .mm-down) { font-weight: 600; }
 .mm-buckets { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; align-items: end; }
 .mm-buckets li { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
 .mm-buckets__col { width: 70%; height: 110px; display: block; }
-.mm-buckets__n { font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+.mm-buckets__n { font-size: 13px; font-variant-numeric: tabular-nums; line-height: 20px; }
 .mm-buckets__label { font-size: 0.75rem; line-height: 1.3; min-height: 2.6em; color: var(--text-secondary); text-align: center; }
 
 /* 涨停表现 */

@@ -1,4 +1,5 @@
 import React from 'react'
+import { Details } from '../../../components/ui/Details'
 import type { PriceIndex, Rule, RunInput } from '../types'
 
 export type ReferencePreset = {
@@ -75,7 +76,7 @@ export function missingSymbolsForPreset(index: PriceIndex, preset: ReferencePres
 
 function ResearchObservations(): JSX.Element {
   return (
-    <details className="pr-research">
+    <Details foldId="research" className="pr-research">
       <summary className="summary-plain"><span>本页研究观察（特定历史样本，不是通用结论）</span><span className="pr-research__toggle" aria-hidden="true" /></summary>
       <div className="pr-research__body">
         <p>以下观察来自 2021-08-25 至 2026-11-20 的固定研究网格，以及 2018-07 以来的补充候选测试。组合和规则均为事后探索，网格之间高度相关，比例不是独立实验的置信区间，也不是未来胜率。</p>
@@ -90,7 +91,7 @@ function ResearchObservations(): JSX.Element {
         </ol>
         <p>历史回测不计税，未做显著性检验；大跌时机械买入低配资产可能加仓基本面已经恶化的股票，回测规则本身不是补仓依据。以上不构成买卖建议。</p>
       </div>
-    </details>
+    </Details>
   )
 }
 

@@ -1,5 +1,6 @@
 import React from 'react'
 import { Download } from 'lucide-react'
+import { Details } from '../ui'
 import { INVESTMENT_SKILLS, INVESTMENT_SKILL_TAG, investmentSkillDownloadUrl } from '../../data/investmentSkills'
 import { WRITING_SKILLS } from '../../data/writingSkills'
 import DevTeamSkillCard from './DevTeamSkillCard'
@@ -54,10 +55,10 @@ export default function SkillCatalog(): JSX.Element {
               <p className="skill-card__focus">{skill.focus}</p>
               <p>{skill.description}</p>
               <p><strong>产出：</strong>{skill.outputs}</p>
-              <details className="skill-example">
+              <Details foldId={`try-${skill.id}`} className="skill-example">
                 <summary>试一句提示词</summary>
                 <p>{skill.example}</p>
-              </details>
+              </Details>
               <a className="skill-download" href={investmentSkillDownloadUrl(`${skill.id}.zip`)} download={`${skill.id}.zip`} aria-label={`下载${skill.name}完整 ZIP`}>
                 <Download size={16} aria-hidden="true" /> 下载完整 ZIP
               </a>
@@ -75,10 +76,10 @@ export default function SkillCatalog(): JSX.Element {
             <p className="skill-card__focus">Seedance 分镜 · 特效与节奏设计</p>
             <p>把场景、产品或广告创意整理成逐镜头的视频生成提示词，细化运镜、转场、慢动作与视觉效果。原包面向 Seedance 2.0，适合视频概念、产品短片和品牌广告的分镜规划。</p>
             <p><strong>产出：</strong>镜头特效时间线、特效总清单、特效密度图和整体节奏弧线。</p>
-            <details className="skill-example">
+            <Details foldId="try-video" className="skill-example">
               <summary>试一句提示词</summary>
               <p>用 video-prompt-builder 为一双越野跑鞋写 15 秒视频提示词：山地、日落、单人跑步，包含分镜、运镜、转场和节奏设计。</p>
-            </details>
+            </Details>
             <div className="skill-download-actions">
               <a className="skill-download" href={`${import.meta.env.BASE_URL}ai-skills/chatGPT_video_prompt_builder.skill`} download="chatGPT_video_prompt_builder.skill">
                 <Download size={16} aria-hidden="true" /> 下载原始 .skill
@@ -102,10 +103,10 @@ export default function SkillCatalog(): JSX.Element {
               <p>{skill.description}</p>
               <p><strong>产出：</strong>{skill.outputs}</p>
               {'note' in skill && <p>{skill.note}</p>}
-              <details className="skill-example">
+              <Details foldId={`try-${skill.id}`} className="skill-example">
                 <summary>试一句提示词</summary>
                 <p>{skill.example}</p>
-              </details>
+              </Details>
               <a className="skill-download" href={`${import.meta.env.BASE_URL}ai-skills/${skill.id}.zip`} download={`${skill.id}.zip`} aria-label={`下载${skill.name}完整 ZIP`}>
                 <Download size={16} aria-hidden="true" /> 下载完整 ZIP
               </a>
@@ -120,7 +121,7 @@ export default function SkillCatalog(): JSX.Element {
         </div>
       </PlainFold>
 
-      <PlainFold id="skill-install" title="下载后怎么用" plain="解压后整个文件夹放进项目，重开对话再提需求">
+      <PlainFold id="skill-install" note title="下载后怎么用" plain="解压后整个文件夹放进项目，重开对话再提需求">
         <div className="skill-install">
         <ol>
           <li>解压 ZIP，保留每套 Skill 的整个文件夹，包括 SKILL.md 和 references。</li>

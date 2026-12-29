@@ -1,6 +1,6 @@
 import React from 'react'
 import PlainFold from '../../../components/PlainFold'
-import { Badge } from '../../../components/ui'
+import { Badge, Details } from '../../../components/ui'
 import { formatPricePoint } from './labels'
 import { tacticalPlain } from './plain'
 import type { Current } from './types'
@@ -30,7 +30,7 @@ export default function TacticalBreakers({ current }: { current: Current }): JSX
   const active = current.breakers.filter(b => b.active)
   const mtd = current.tactical?.mtd
   return (
-    <PlainFold className="mp-tactical" id="mp-tactical" title="战术修正与熔断" plain={tacticalPlain(current)}>
+    <PlainFold className="mp-tactical" id="mp-tactical" half title="战术修正与熔断" plain={tacticalPlain(current)}>
       <div className="mp-tactical__grid">
         <article className="mp-tactical__card" data-tone={current.tactical.below ? 'risk' :
           mtd?.below ? 'watch' : current.tactical.below == null ? 'unknown' : 'good'}>
@@ -61,7 +61,7 @@ export default function TacticalBreakers({ current }: { current: Current }): JSX
               ))}
             </ul>
           )}
-          <details className="mp-tactical__all">
+          <Details foldId="breakers-all" className="mp-tactical__all">
             <summary>全部熔断规则</summary>
             <ul className="mp-breaker-list">
               {current.breakers.map(item => (
@@ -73,7 +73,7 @@ export default function TacticalBreakers({ current }: { current: Current }): JSX
                 </li>
               ))}
             </ul>
-          </details>
+          </Details>
         </article>
       </div>
     </PlainFold>

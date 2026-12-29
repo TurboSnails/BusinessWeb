@@ -61,7 +61,7 @@ function rankingRows(rows: RankedStock[], source: DailySource | undefined, dataD
 function StockRanking({ title, rows, kind, source }: { title: string; rows: RankedStock[]; kind: 'amount' | 'turnover'; source?: DailySource }): JSX.Element {
   const first = rows[0]
   const plain = !first ? '这个榜单没拿到。' : kind === 'amount' ? `买卖钱数最多的是 ${first.name}。` : `换手最多的是 ${first.name}（换手率 = 当天有多少股份换了主人）。`
-  return <PlainFold id={`daily-${kind}`} title={title} plain={plain}>
+  return <PlainFold id={`daily-${kind}`} half title={title} plain={plain}>
     <p className="daily-note">{`新浪 A 股排名（沪深北），腾讯核验报价日期。${source?.status === 'partial' ? ` ${source.note}。` : ''}`}</p>
     {rows.length ? <TableWrap label={title}><table className="ui-table daily-table"><thead><tr><th scope="col">股票</th><th scope="col">{kind === 'amount' ? '成交额 / 亿' : '换手率'}</th><th scope="col">涨跌幅</th></tr></thead><tbody>{rows.map(row => <tr key={row.symbol}><td><a href={`https://gu.qq.com/${row.symbol}`} target="_blank" rel="noopener noreferrer">{row.name}</a><small>{row.code}</small></td><td>{valueText(row[kind], kind === 'turnover' ? '%' : '')}</td><td className={tone(row.change)}>{row.change > 0 ? '+' : ''}{valueText(row.change, '%')}</td></tr>)}</tbody></table></TableWrap>
       : <EmptyState title="榜单暂不可用">尚未取得日期匹配的完整报价，请稍后刷新。</EmptyState>}

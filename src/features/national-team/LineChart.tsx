@@ -92,7 +92,7 @@ export default function LineChart({ periods, series, format, label }: {
         )}
       </svg>
       <figcaption className="nt-chart__caption" aria-live="polite">
-        {hover === null ? '点一下图，看各期数值' : (
+        {hover === null ? '指到图上，看各期数值' : (
           <>
             <b>{periods[hover]}</b>
             {shown.map(s => (

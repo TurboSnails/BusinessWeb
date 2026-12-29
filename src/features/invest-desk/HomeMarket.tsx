@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { isWide } from '../../hooks/useWide'
 import { ArrowUpRight, ChartLine, ChevronRight, ShieldCheck } from 'lucide-react'
 import { useNearViewport } from '../../hooks/useNearViewport'
 import { hold } from '../../utils/hold'
@@ -172,7 +173,7 @@ function MarketReadings({ board, open }: { board: Board; open: (key: DetailKey) 
   const signals = board.readings.map(r => ({ ...signalOf(r, board), id: r.id, metrics: r.metrics }))
   const filter = signals.some(s => s.tone === requestedTone) ? requestedTone : undefined
   const matched = signals.filter(s => !filter || filter === s.tone)
-  const [all, setAll] = useState(false)
+  const [all, setAll] = useState(isWide)
   // 筛选时全部列出；默认只露前两项
   const visible = filter || all ? matched : matched.slice(0, SHOWN)
   return <>

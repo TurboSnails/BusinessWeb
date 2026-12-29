@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Details } from '../components/ui/Details'
 import { Link, useLocation, useNavigate, useNavigationType } from 'react-router-dom'
 import {
   Activity, Archive, ArrowLeftRight, Banknote, BookOpen, Bot, BriefcaseBusiness,
@@ -354,7 +355,7 @@ export default function InvestHub(): JSX.Element {
                 className={'inv-group inv-category' + (groupId === group.id ? ' is-target' : '')}>
                 {stageIndex >= 0 && <p className="inv-stage"><b>{stageIndex + 1}</b>{steps[stageIndex].name}</p>}
                 {group.collapsed || group.id === 'portfolio'
-                  ? <details className="rf-panel rf-fold" open={group.id === groupId}>
+                  ? <Details foldId={`group-${group.id}`} className="rf-panel rf-fold" open={group.id === groupId}>
                       <summary>
                         <span className="rf-mono">{group.collapsed ? <Archive className="rf-icon" aria-hidden="true" /> : <PieChart className="rf-icon" aria-hidden="true" />}</span>
                         <span>
@@ -364,7 +365,7 @@ export default function InvestHub(): JSX.Element {
                         <ChevronRight className="rf-chevron" size={16} aria-hidden="true" />
                       </summary>
                       <GroupEntries group={group} />
-                    </details>
+                    </Details>
                   : <>
                       <div className="inv-heading">
                         <h3 className="rf-h2">{group.title}</h3>

@@ -26,10 +26,10 @@ export function ResultsView({ comparison, baseline, index, input }: {
     <div className="pr-results" id="pr-results">
       <div className="pr-results__status" role="status"><span>回测区间 <strong>{result.start} — {result.end}</strong></span><span>美股涨跌色：收益为正绿色，为负红色；回撤使用正文色。</span></div>
       {result.startAdjusted && <Callout tone="info" title="起点已自动顺延">所选代码与基准的共同交易日从 {result.start} 开始，早于该日的数据不参与本次计算。</Callout>}
-      <PlainFold id="pr-summary" title="文字总结" plain="把这次算出来的结果用几段话说一遍。">
+      <PlainFold id="pr-summary" half title="文字总结" plain="把这次算出来的结果用几段话说一遍。">
         <AutoConclusions comparison={comparison} index={index} input={input} />
       </PlainFold>
-      <PlainFold id="pr-compare" title="换几种拿法比一比" plain={`同样的钱，按现在的规则最后是 ${money(result.finalAmount)}，一直不动是 ${money(comparison.custom.hold.finalAmount)}。`}>
+      <PlainFold id="pr-compare" half title="换几种拿法比一比" plain={`同样的钱，按现在的规则最后是 ${money(result.finalAmount)}，一直不动是 ${money(comparison.custom.hold.finalAmount)}。`}>
         <ComparisonGrid comparison={comparison} />
       </PlainFold>
       <DataNotices index={index} input={input} />

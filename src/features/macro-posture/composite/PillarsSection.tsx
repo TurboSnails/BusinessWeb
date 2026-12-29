@@ -1,4 +1,5 @@
 import React, { useId, useState } from 'react'
+import { Details } from '../../../components/ui/Details'
 import PlainFold from '../../../components/PlainFold'
 import { Badge } from '../../../components/ui'
 import { formatContributionSum, formatNum2, scoreBadge, toneClass } from './labels'
@@ -193,12 +194,12 @@ function PillarCard({ pillar }: { pillar: Pillar }): JSX.Element {
       <ScoreBar score={pillar.score} />
       <p className="mp-pillar__summary">{pillar.summary}</p>
       <PillarSparkline history={pillar.history} />
-      <details className="mp-pillar__details">
+      <Details foldId={`pillar-${pillar.id}`} className="mp-pillar__details">
         <summary>组件明细（{pillar.components.length}）</summary>
         <ul className="mp-component-list">
           {pillar.components.map(item => <ComponentRow key={item.id} item={item} />)}
         </ul>
-      </details>
+      </Details>
     </article>
   )
 }

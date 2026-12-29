@@ -1,5 +1,6 @@
 // /invest/my-rules「只在境内买」：填多少钱，就把上面的方案换算成一笔一笔的金额。独立一块，不写回方案、规则信号或持仓。
 import React, { useEffect, useState } from 'react'
+import { Details } from '../../../components/ui/Details'
 import { Link } from 'react-router-dom'
 import { beijingDate, bondWindowText, domesticBondList, nextBuyDay, nextDomesticWindow } from '../../cbond-guide/model'
 import { useBondLists } from '../../cbond-guide/useGuideData'
@@ -166,7 +167,7 @@ export function OwnerPlanDomestic({ readings, fetcher }: { readings: Pick<Return
         <li><b>美国遗产税：</b>不是美国人，人不在了，名下的美国股票和美国 ETF 超过 6 万美元就要申报，最高收 40%。<a href="https://www.irs.gov/individuals/international-taxpayers/some-nonresidents-with-us-assets-must-file-estate-tax-returns" target="_blank" rel="noreferrer">美国国税局 ↗</a> 中国不在能减免的国家名单里。<a href="https://www.irs.gov/businesses/small-businesses-self-employed/estate-gift-tax-treaties-international" target="_blank" rel="noreferrer">名单 ↗</a></li>
       </ul>
       <p className="ip-muted">3% 只是避免多付钱的线。要不要交税，看个人情况。办之前问懂税的人。</p>
-      <details className="rules-plan-more">
+      <Details foldId="domestic-more" className="rules-plan-more">
         <summary>股票比例变了改多少、为什么等到 {line}、管理期货怎么办</summary>
         <TableWrap label="各档位境内金额">
           <table className="ip-table ip-stack-table ip-compact-cards" data-testid="ip-owner-plan-domestic-tiers">
@@ -181,7 +182,7 @@ export function OwnerPlanDomestic({ readings, fetcher }: { readings: Pick<Return
         <p>易方达 LOF 的溢价这一年多大约只有 ETF 的一半，2026-09-15 还在 {line} 以内。代价是费用高一点、又留了 5% 左右现金：2024 到 2026 年净值比博时 ETF 少涨约 2.7%。所以 ETF 不贵时还是先选 ETF。</p>
         <p>场外标普 500 基金替代不了：2026-12-22 只有摩根标普 500A（017641）能买，每天限 1 元，其余都暂停申购。</p>
         <p>境内买不到 DBMF 和 KMLM，原来放管理期货的钱改放货币基金，慢熊里会比原方案多跌一些。</p>
-      </details>
+      </Details>
       </>}
     </PlainFold>
   )

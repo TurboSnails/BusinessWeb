@@ -507,7 +507,7 @@ function Body({ d }: { d: Data }): JSX.Element {
       <RiskCard d={d} />
       <BuybackCard d={d} />
       <ReportsCard r={d.reports} error={d.reportsError} />
-      <PlainFold id="ths-dc-notes" title="总数、口径与来源" plain="几个总数、数据从哪里来、怎么算的。">
+      <PlainFold id="ths-dc-notes" note title="总数、口径与来源" plain="几个总数、数据从哪里来、怎么算的。">
       <TopPanel d={d} />
       <Callout title="口径与来源">
         <p>{d.note} {METHOD.skip}</p>

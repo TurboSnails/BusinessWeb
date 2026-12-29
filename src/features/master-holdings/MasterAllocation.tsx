@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { loadDataJson } from '../../utils/dataJson'
+import { isWide } from '../../hooks/useWide'
 import { categoryOf } from './CrossSummary'
 import { classifyExits, isDisplayHolding, optionsNotRelisted, prevOptionNotional } from './exits'
 import { fmtUsd, fmtWeight } from './format'
@@ -237,12 +238,12 @@ function sideLeftNote(row: HoldingRow): string {
   return bits.length ? `仍留${bits.join('·')}` : '仍有其他持仓'
 }
 
-/** 这一季动了哪些：新进按行业或主题归组；真正清仓与「清股票仍留期权/可转债」分开；上季期权本季未再列出单说；超过 12 个折叠 */
+/** 这一季动了哪些：新进按行业或主题归组；真正清仓与「清股票仍留期权/可转债」分开；上季期权本季未再列出单说；手机上超过 12 个折叠 */
 function Changes({ master, groupOf, refs }: { master: MasterEntry; groupOf: GroupOf; refs: CompanyRefIndex | null | undefined }): JSX.Element {
-  const [openNew, setOpenNew] = useState(false)
-  const [openExit, setOpenExit] = useState(false)
-  const [openSide, setOpenSide] = useState(false)
-  const [openOpt, setOpenOpt] = useState(false)
+  const [openNew, setOpenNew] = useState(isWide)
+  const [openExit, setOpenExit] = useState(isWide)
+  const [openSide, setOpenSide] = useState(isWide)
+  const [openOpt, setOpenOpt] = useState(isWide)
   const added = useMemo(() => master.holdings.filter(row => row.shares > 0 && hasComparison(row) && row.action === 'new'), [master])
   const { cleared, stockGoneSideLeft } = useMemo(() => classifyExits(master), [master])
   const optionsGone = useMemo(() => optionsNotRelisted(master), [master])

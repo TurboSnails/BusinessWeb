@@ -1,4 +1,5 @@
 import React from 'react'
+import { Details } from '../../components/ui/Details'
 import TriggersPanel from './TriggersPanel'
 import { DOWNGRADE_NOTE, DOWNGRADE_RULES, changeTimeline, monthText, type ChangeItem } from './decision'
 import { formatSharePct, tierLabel, visibleText } from './labels'
@@ -33,7 +34,7 @@ export default function ChangePanel({
 
       <TriggersPanel embedded />
 
-      <details className="cs-research-fold">
+      <Details foldId="change-a" className="cs-research-fold">
         <summary>哪些研究什么时候出结果 · {timeline.length} 项</summary>
         <p className="cs-muted">这些是唯一真正没见过的数据。到期前不投钱，判过了也只是「可以考虑」，改不改由你定。</p>
         <ol className="cs-timeline" data-testid="cs-change-timeline">
@@ -48,8 +49,8 @@ export default function ChangePanel({
             </li>
           ))}
         </ol>
-      </details>
-      <details className="cs-research-fold">
+      </Details>
+      <Details foldId="change-b" className="cs-research-fold">
         <summary>什么情况下该换掉这条规则</summary>
         <ul className="cs-change__rules" data-testid="cs-change-downgrade">
           {DOWNGRADE_RULES.map(line => <li key={line}>{line}</li>)}
@@ -58,7 +59,7 @@ export default function ChangePanel({
           {DOWNGRADE_NOTE}
           <span className="cs-small">（L-107 停用 / 降级条件，2026-11-30 冻结）</span>
         </p>
-      </details>
+      </Details>
     </section>
   )
 }

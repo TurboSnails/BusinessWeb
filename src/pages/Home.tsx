@@ -245,7 +245,7 @@ export default function Home(): JSX.Element {
         </nav>
       )}
 
-      <React.Suspense fallback={<div className="hold-height" style={hold(374, 309)}><Link to="/invest/daily">每日决策中心</Link></div>}><HomeToday/></React.Suspense>
+      <React.Suspense fallback={<div className="hold-height" style={hold(785, 387)}><Link to="/invest/daily">每日决策中心</Link></div>}><HomeToday/></React.Suspense>
 
       <nav aria-label="浏览栏目" className="home-doors">
         {SECTIONS.map(d => (

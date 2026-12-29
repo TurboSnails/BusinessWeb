@@ -1,4 +1,5 @@
 import InvestmentOutline from '../components/InvestmentOutline'
+import { Details } from '../components/ui/Details'
 import { useState, type ReactNode } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
@@ -282,14 +283,14 @@ export function MidTermThemeView({ theme }: { theme: Theme }): JSX.Element {
                 <p>{result.text}</p>
                 <p><b>对判断的影响</b>{result.so}</p>
                 <p className="mt-outcome__src">出处 {result.sources.map(s => <a key={s.href} href={s.href} target="_blank" rel="noreferrer">{s.label} ↗</a>)}</p>
-                <details><summary>原计划看什么</summary>{c.watch}</details>
+                <Details foldId={`plan-${c.when}-${c.what}`}><summary>原计划看什么</summary>{c.watch}</Details>
               </div> : c.watch,
             ]
           })}
         />
       </PlainFold>
 
-      <PlainFold id="mt-check" title="盯哪些数字，什么算看错" plain={`${theme.indicators.length} 个要盯的数字，${theme.invalidation.length} 种要认错的情况。`}>
+      <PlainFold id="mt-check" half title="盯哪些数字，什么算看错" plain={`${theme.indicators.length} 个要盯的数字，${theme.invalidation.length} 种要认错的情况。`}>
         <div className="mt-two">
           {[{ title: '跟踪指标', items: theme.indicators }, { title: '失效条件', items: theme.invalidation }].map(({ title, items }) =>
             <section key={title} className="mt-section" aria-label={title}>
@@ -316,11 +317,11 @@ export function MidTermThemeView({ theme }: { theme: Theme }): JSX.Element {
         </PlainFold>
       )}
 
-      <PlainFold id="mt-news" title="本周相关新闻" plain="自动从财经热点里挑出来的，看个大概就行。">
+      <PlainFold id="mt-news" half title="本周相关新闻" plain="自动从财经热点里挑出来的，看个大概就行。">
         <ThemeNews theme={theme.id} />
       </PlainFold>
 
-      <PlainFold id="mt-more" title="想看得更细" plain="各个细分方向和资料的入口。">
+      <PlainFold id="mt-more" half title="想看得更细" plain="各个细分方向和资料的入口。">
         <LinkGrid items={theme.directions} label={`${theme.title}细分方向`} />
         <h3 className="mt-sub">资料与延伸阅读</h3>
         <LinkGrid items={theme.entries} label={`${theme.title}其它入口`} />

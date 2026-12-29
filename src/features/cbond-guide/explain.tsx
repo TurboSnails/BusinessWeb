@@ -1,4 +1,5 @@
 import PlainFold, { openFold } from '../../components/PlainFold'
+import { Details } from '../../components/ui/Details'
 import { tradingDaysBetween } from '../../../scripts/lib/trading-calendar.mjs'
 import { FAQ, PAINS, PROFIT_SOURCES, RULES, TIE_POINTS, TYPICAL, YEARLY } from './content'
 import type { guideState } from './model'
@@ -55,7 +56,7 @@ export function MonthProgress({ state, ready, today }: { state: State; ready: bo
 
 export function Intro() {
   return (
-    <PlainFold id="cg-intro" title="平时不用盯盘，每月换一次" plain="手里拿 20 只，每个月底按新名单换一换。">
+    <PlainFold id="cg-intro" half title="平时不用盯盘，每月换一次" plain="手里拿 20 只，每个月底按新名单换一换。">
     <div className="cg-stack">
       <p className="cg-eyebrow">给第一次买转债的你</p>
       <p className="cg-lead">
@@ -141,7 +142,7 @@ export function Principle({ example }: { example: Ranking | null }) {
 
 export function Rules() {
   return (
-    <PlainFold id="cg-rules" title="买卖规则，就这几条" plain="每月底挑 20 只、每只放一样多的钱，下一个交易日开始换，中间不动。">
+    <PlainFold id="cg-rules" half title="买卖规则，就这几条" plain="每月底挑 20 只、每只放一样多的钱，下一个交易日开始换，中间不动。">
     <div className="cg-stack">
       <p className="cg-eyebrow">交易策略</p>
       <ol className="cg-rules" role="list">
@@ -160,21 +161,21 @@ export function Rules() {
 
 export function Faq({ market }: { market: Market | null }) {
   return (
-    <PlainFold id="cg-faq" title="常见问题" plain="平时不用盯盘；买几只、亏了怎么办也在这里回答。">
+    <PlainFold id="cg-faq" half title="常见问题" plain="平时不用盯盘；买几只、亏了怎么办也在这里回答。">
     <div className="cg-stack">
       <p className="cg-eyebrow">你可能想问</p>
       <div className="cg-faq">
-        <details className="cg-qa">
+        <Details foldId="qa-start" className="cg-qa">
           <summary>现在是好时候开始吗？</summary>
           <p>这套规则每月照常按名单换仓，市场贵不贵只供你了解当下的风险。</p>
           {market ? <MarketConclusion latest={market.latest} /> : <p>最近的市场行情暂时看不到，可以稍后刷新再看。</p>}
           <p>市场回落时，名单里的转债也可能一起跌。想稳一点，可以分两三个月慢慢建仓，这样仓位和收益会跟规则口径有偏差。</p>
-        </details>
+        </Details>
         {FAQ.map(item => (
-          <details key={item.q} className="cg-qa">
+          <Details foldId={item.q} key={item.q} className="cg-qa">
             <summary>{item.q}</summary>
             <p>{item.a}</p>
-          </details>
+          </Details>
         ))}
       </div>
     </div>

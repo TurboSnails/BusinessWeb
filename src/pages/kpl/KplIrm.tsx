@@ -18,6 +18,7 @@ import {
 } from '../../features/kpl-irm/model'
 import StockTable, { pct, tone, type Col } from '../../features/kpl-daban/StockTable'
 import { isMissingDataError, loadDataJson } from '../../utils/dataJson'
+import { isWide } from '../../hooks/useWide'
 import '../../styles/market-mood.css'
 import '../../styles/kpl-daban.css'
 import '../../styles/kpl-irm.css'
@@ -130,13 +131,13 @@ function Keywords({ d, s, onPick }: { d: Data; s: DaySummary; onPick: (kw: strin
 
 /* ---------- 问答检索 ---------- */
 const PAGE = 30
-const FIRST = 5
+const first = (): number => (isWide() ? 12 : 5)
 function QaList({ d, s, query, setQuery }: { d: Data; s: DaySummary; query: string; setQuery: (q: string) => void }): JSX.Element {
   const load = useJson<IrmDay>(s.file, body => asIrmDay(body, s.date))
   const [cat, setCat] = useState<'all' | CatId>('all')
   const [plat, setPlat] = useState<'all' | Platform>('all')
-  const [limit, setLimit] = useState(FIRST)
-  useEffect(() => { setLimit(FIRST) }, [s.date, cat, plat, query])
+  const [limit, setLimit] = useState(first)
+  useEffect(() => { setLimit(first) }, [s.date, cat, plat, query])
   const filtered = useMemo(() => {
     const items = load.state === 'ok' ? load.data.items : []
     const k = query.trim()
@@ -311,10 +312,10 @@ function IrmBody({ d }: { d: Data }): JSX.Element {
           <QaList d={d} s={s} query={query} setQuery={setQuery} />
         </MoodFold>
         <Letters d={d} />
-        <MoodFold id="ir-rules" title="问答是怎么分类的" plain={`按关键词自动分成 ${d.rules.cats.length} 类，不代表判断。`}>
+        <MoodFold id="ir-rules" note half title="问答是怎么分类的" plain={`按关键词自动分成 ${d.rules.cats.length} 类，不代表判断。`}>
           <Rules d={d} />
         </MoodFold>
-        <MoodFold id="ir-about" title="数据从哪里来" plain={`数据截至 ${cnDay(d.asOf)}，来自两个交易所的问答平台等。`}>
+        <MoodFold id="ir-about" note half title="数据从哪里来" plain={`数据截至 ${cnDay(d.asOf)}，来自两个交易所的问答平台等。`}>
           <Callout title="口径与来源">
             <p>{d.note}</p>
             <p>{METHOD.qa}</p>

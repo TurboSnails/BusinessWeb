@@ -96,7 +96,7 @@ export default function CbondGuide(): JSX.Element {
         holdingRank={holdings.rankDate} inWindow={inWindow} holding={state.key === 'holding'} mayJoin={mayJoin}
         nextExecution={state.schedule?.execDate ?? null} alerts={risks} now={now} {...coverage} />
       <MarketPosition market={marketData} loading={market.kind === 'loading'} />
-      <PlainFold id="cg-calendar" title="加到日历" plain={calendar.length ? `可以把 ${calendar.length} 期换仓提醒存进手机日历。` : '接下来的换仓日期还没确认。'}>
+      <PlainFold id="cg-calendar" half title="加到日历" plain={calendar.length ? `可以把 ${calendar.length} 期换仓提醒存进手机日历。` : '接下来的换仓日期还没确认。'}>
         <div className="cg-stack">
           <p><button type="button" onClick={() => downloadCalendar(now)} disabled={!calendar.length}>下载日历</button></p>
           <p>{calendar.length ? `导出已确认日期的 ${calendar.length} 期。排序日 17:00 提醒查名单，换仓第一天 09:30 提醒开始换。` : '接下来的调仓日期待确认。'}</p>

@@ -1,4 +1,5 @@
-import React from 'react'
+import React, { useState } from 'react'
+import { isWide } from '../hooks/useWide'
 import PlainCard from '../components/PlainCard'
 import { Page } from '../components/ui'
 import InvestmentOutline, { type OutlineItem } from '../components/InvestmentOutline'
@@ -48,6 +49,7 @@ function daysSince(date: string): number {
 }
 
 export default function BondFundReport(): JSX.Element {
+  const [html] = useState(() => isWide() ? foldedBody.replaceAll('<details class="pf-fold', '<details open class="pf-fold') : foldedBody)
   const age = daysSince(BOND_REPORT_DATE)
   return (
     <Page className="bond-report-page">
@@ -65,7 +67,7 @@ export default function BondFundReport(): JSX.Element {
         />
       </div>
       {outline.length >= 4 && <InvestmentOutline label="债基报告目录" items={outline} />}
-      <article className="bond-report" aria-label="债基推荐报告原文" dangerouslySetInnerHTML={{ __html: foldedBody }} />
+      <article className="bond-report" aria-label="债基推荐报告原文" dangerouslySetInnerHTML={{ __html: html }} />
     </Page>
   )
 }

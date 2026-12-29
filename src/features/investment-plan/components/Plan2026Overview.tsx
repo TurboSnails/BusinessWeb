@@ -1,4 +1,5 @@
 import React from 'react'
+import { Details } from '../../../components/ui/Details'
 import { CalendarDays, ChevronRight, ClipboardCheck, PieChart, RotateCcw } from 'lucide-react'
 import { SIGNALS, computeStage, signalTone } from '../../macro/stages'
 import { ageInDays } from '../../macro/indicators'
@@ -121,10 +122,10 @@ export function Overview({ values, today, nextEvent, generatedAt, live, onOpen }
         </div>
       </div>
       <Funding onOpen={() => onOpen('allocation')} />
-      <details className="annual-principles">
+      <Details foldId="principles" className="annual-principles">
         <summary>计划原则与执行纪律</summary>
         <p>事先写好触发信号和应对动作。到检查日再看配置偏离，按回撤梯度分批执行。备用金独立，主动亏损不用底仓填补。</p>
-      </details>
+      </Details>
     </div>
   )
 }

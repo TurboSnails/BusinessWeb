@@ -87,9 +87,9 @@
 .pm-rows tbody tr + tr { border-top: 1px solid var(--border-subtle); }
 .pm-rows th[scope='row'] { padding: 5px 8px 5px 0; text-align: left; font-weight: 500; color: var(--text-primary); }
 .pm-rows td { padding: 5px 0; white-space: nowrap; }
-.pm-rows td:nth-child(3) { padding-left: 8px; font-size: 0.78rem; }
+.pm-rows td:nth-child(3) { padding: 5px 8px; font-size: 0.78rem; }
 .pm-row__bar { display: inline-flex; align-items: center; gap: 6px; }
-.pm-row__bar svg { width: 54px; height: 6px; border-radius: 3px; background: var(--accent-soft); }
+.pm-row__bar svg { width: 46px; height: 6px; border-radius: 3px; background: var(--accent-soft); }
 .pm-row__bar rect { fill: var(--accent); }
 .pm-row__bar b { min-width: 3.2em; font-variant-numeric: tabular-nums; color: var(--text-primary); }
 .pm-row__spark { display: block; width: 64px; height: 20px; margin-left: auto; }

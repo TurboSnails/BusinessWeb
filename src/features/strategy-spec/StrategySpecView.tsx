@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { isWide } from '../../hooks/useWide'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { ChevronDown, ListOrdered } from 'lucide-react'
 import { Dialog, TableWrap } from '../../components/ui'
@@ -92,7 +93,7 @@ function Section({ section, groupLabel, plain }: { section: SpecSection; groupLa
   const lead = section.blocks.findIndex(block => block.type === 'p' || block.type === 'note') === 0 ? 1 : 0
   const foldLabel = !plain && blocks.length - lead > 2 ? FOLDED[section.id] : undefined
   const linkedInside = (hash.startsWith(`#ss-${section.id}-`) && !hash.endsWith('-title')) || (Boolean(plain) && hash === `#ss-${section.id}`)
-  const [open, setOpen] = useState(linkedInside)
+  const [open, setOpen] = useState(() => linkedInside || isWide())
   // 在同一次渲染里展开，滚动定位时目标已经可见；之后读者仍可自己收起
   const [seenHash, setSeenHash] = useState(hash)
   if (hash !== seenHash) {

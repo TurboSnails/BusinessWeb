@@ -1,5 +1,6 @@
 // 每日决策页的版面：深色块一件事、另外留意、中间内容（组合与市场）、底部入口。取舍在 dailyHero。
 import { indices } from '../invest-desk/structure'
+import { Details } from '../../components/ui/Details'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
@@ -66,8 +67,8 @@ function Hero({ hero, rules }: { hero: DailyHero; rules?: DailyRules }) {
             {lead && <p className={state === 'gap' ? 'rf-sub' : 'rf-tag'}>{lead}</p>}
           </div>
           {body.map(text => <p className="rf-hero__text" key={text}>{text}</p>)}
-          {hero.why.length > 0 && <details className="rf-why"><summary>为什么这么说</summary>
-            {hero.why.map(text => <p className="rf-sub" key={text}>{text}</p>)}</details>}
+          {hero.why.length > 0 && <Details foldId="why" className="rf-why"><summary>为什么这么说</summary>
+            {hero.why.map(text => <p className="rf-sub" key={text}>{text}</p>)}</Details>}
           {link && <Link className="rf-link" to={link.to}>{link.label}<ChevronRight size={15} aria-hidden="true"/></Link>}
         </div>
         {line && <TriggerChart line={line}/>}
@@ -84,8 +85,8 @@ function Row({ to, title, note, details, dot, label }: { to: string; title: stri
     <span className="dr-state"><i className={dot} aria-hidden="true"/>{label}</span>
     <span><b>{title}</b><small className="rf-sub dr-task-note">{note}</small></span>
     <ChevronRight className="rf-chevron" size={16} aria-hidden="true"/>
-  </Link>{details && <details className="dr-task-details"><summary>看持仓依据和上限</summary>
-    {details.map(line => <p key={line}>{line}</p>)}</details>}</li>
+  </Link>{details && <Details foldId="basis" className="dr-task-details"><summary>看持仓依据和上限</summary>
+    {details.map(line => <p key={line}>{line}</p>)}</Details>}</li>
 }
 
 /** 「添加关注公司」只是可选入口，不与要关注的事混在一起，也不算进件数 */

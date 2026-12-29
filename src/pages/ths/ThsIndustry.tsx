@@ -143,7 +143,7 @@ export default function ThsIndustry(): JSX.Element {
         <Summary data={data} />
         <IndustryCard data={data} />
         <ContribCard data={data} />
-        <PlainFold id="ths-industry-notes" title="口径与未纳入项" plain={`分数怎么打的；另有 ${METHOD.skipped.length} 项数据没做。`}>
+        <PlainFold id="ths-industry-notes" note title="口径与未纳入项" plain={`分数怎么打的；另有 ${METHOD.skipped.length} 项数据没做。`}>
           <p className="mm-method">采集时间：{new Date(data.generatedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false })}（北京）。得分、分位与贡献均为历史统计描述，不构成投资建议。</p>
           <p className="mm-method ti-formula">{METHOD.score(data.method)}</p>
           <p className="mm-method">{METHOD.returns}</p>

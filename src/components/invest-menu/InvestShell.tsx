@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ChevronRight, House, Menu, PanelLeftClose, PanelLeftOpen, Search, Star, X } from 'lucide-react'
-import { INVEST_DESKS, entryLabel, resolveInvestTarget, topLevelLinks, type HubLink } from '../../data/siteMap'
+import { INVEST_DESKS, entryLabel, resolveInvestTarget, topLevelLinks, type HubLink, type InvestDesk } from '../../data/siteMap'
 import { usePins } from '../../features/pins/store'
 import { currentPagePath } from '../../features/recent-pages/useTrackRecent'
 import { resolveInvestTrail } from '../invest-trail/investTrail'
@@ -9,6 +9,8 @@ import SectionChrome from '../SectionChrome'
 import SmartLink from '../SmartLink'
 import { Dialog } from '../ui/Dialog'
 import { DESK_ICONS } from './deskIcons'
+import DeskFlyout from './DeskFlyout'
+import { useHoverPeek } from './useHoverPeek'
 import '../../styles/invest-theme.css'
 import './investMenu.css'
 
@@ -47,6 +49,9 @@ const matches = (word: string) => {
   return ENTRIES.filter(e => [entryLabel(e.link), e.link.label, e.desk.title, e.group].some(t => t.toLowerCase().includes(q)))
 }
 
+/** 指到哪个分类、它在菜单里的高度；已经展开的分类不用再弹 */
+type Peek = (desk: InvestDesk | null, e: React.PointerEvent<HTMLElement>) => void
+
 /** 自己收藏的页面，排在十个分类前面。当前页在这里也标出来 */
 function MenuPins(): JSX.Element | null {
   const { pathname, search } = useLocation()
@@ -59,8 +64,8 @@ function MenuPins(): JSX.Element | null {
   </div>
 }
 
-/** 十个分类和各自的功能。当前分类默认展开，其余点箭头展开；点分类名进入分类首页；上面能打字直接找 */
-function InvestMenu({ place, onNavigate }: { place: InvestPlace; onNavigate?: () => void }): JSX.Element {
+/** 十个分类和各自的功能。当前分类默认展开，其余用鼠标指一下就在旁边列出功能，也能点箭头就地展开；上面能打字直接找 */
+function InvestMenu({ place, onNavigate, onPeek }: { place: InvestPlace; onNavigate?: () => void; onPeek?: Peek }): JSX.Element {
   const { pathname } = useLocation()
   const [toggled, setToggled] = useState<Record<string, boolean>>({})
   const [word, setWord] = useState('')
@@ -93,7 +98,7 @@ function InvestMenu({ place, onNavigate }: { place: InvestPlace; onNavigate?: ()
           const open = toggled[desk.id] ?? current
           const groups = desk.groups.map(g => ({ g, links: topLevelLinks(g) })).filter(x => x.links.length > 0)
           return (
-            <li key={desk.id} className="ivm__desk" data-current={current || undefined}>
+            <li key={desk.id} className="ivm__desk" data-current={current || undefined} onPointerEnter={onPeek && (e => onPeek(open ? null : desk, e))}>
               <div className="ivm__row">
                 <Link className="ivm__title" to={`/invest?section=${desk.id}`} aria-current={current ? (atHome ? 'page' : 'true') : undefined}>
                   <Icon className="ivm__icon" aria-hidden="true" />{desk.title}
@@ -121,12 +126,12 @@ function InvestMenu({ place, onNavigate }: { place: InvestPlace; onNavigate?: ()
 }
 
 /** 收起后的窄栏：只留图标，把宽度让给表格 */
-function MiniMenu({ place }: { place: InvestPlace }): JSX.Element {
+function MiniMenu({ place, onPeek }: { place: InvestPlace; onPeek: Peek }): JSX.Element {
   return <nav className="ivm-mini" aria-label="投资菜单">
     <Link to="/invest" title="投资首页" aria-label="投资首页"><House className="ivm__icon" aria-hidden="true" /></Link>
     {INVEST_DESKS.map(desk => {
       const Icon = DESK_ICONS[desk.id]
-      return <Link key={desk.id} to={`/invest?section=${desk.id}`} title={desk.title} aria-label={desk.title} aria-current={desk.id === place.deskId ? 'true' : undefined}><Icon className="ivm__icon" aria-hidden="true" /></Link>
+      return <Link key={desk.id} to={`/invest?section=${desk.id}`} aria-label={desk.title} aria-current={desk.id === place.deskId ? 'true' : undefined} onPointerEnter={e => onPeek(desk, e)}><Icon className="ivm__icon" aria-hidden="true" /></Link>
     })}
   </nav>
 }
@@ -142,6 +147,11 @@ export default function InvestShell({ children }: { children: React.ReactNode })
   const [mini, setMini] = useState(readMini)
   const sheetRef = useRef<HTMLDivElement>(null)
   const railRef = useRef<HTMLDivElement>(null)
+  const fly = useHoverPeek<{ desk: InvestDesk; top: number }>()
+  const peek: Peek = (desk, e) => {
+    const rail = e.currentTarget.closest('.ivs__rail')
+    fly.peek(desk && rail ? { desk, top: e.currentTarget.getBoundingClientRect().top - rail.getBoundingClientRect().top } : null, e)
+  }
   useEffect(() => setOpen(false), [pathname, search])
   useEffect(() => {
     const show = () => setOpen(true)
@@ -178,8 +188,9 @@ export default function InvestShell({ children }: { children: React.ReactNode })
   const desk = place && INVEST_DESKS.find(d => d.id === place.deskId)
   return (
     <div className={place ? 'ivs' : undefined} data-rail={place && mini ? 'mini' : undefined}>
-      {place && <aside className="ivs__rail">
-        <div className="ivs__scroll" ref={railRef}>{mini ? <MiniMenu place={place} /> : <InvestMenu place={place} />}</div>
+      {place && <aside className="ivs__rail" onPointerLeave={fly.leave} onKeyDown={e => { if (e.key === 'Escape') fly.close() }}>
+        <div className="ivs__scroll" ref={railRef}>{mini ? <MiniMenu place={place} onPeek={peek} /> : <InvestMenu place={place} onPeek={peek} />}</div>
+        {fly.value && <div className="ivf-wrap" onPointerEnter={fly.keep}><DeskFlyout {...fly.value} here={place.path} onPick={fly.close} /></div>}
         <button type="button" className="ivs__flip" aria-label={mini ? '展开左侧栏' : '收起左侧栏'} title={mini ? '展开左侧栏' : '收起左侧栏'} onClick={flip}>
           {mini ? <PanelLeftOpen size={18} aria-hidden="true" /> : <><PanelLeftClose size={18} aria-hidden="true" />收起</>}
         </button>

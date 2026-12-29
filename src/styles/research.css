@@ -768,13 +768,7 @@ a.rn-cand {
   font-size: 0.8rem;
 }
 
-.rn-info-bar .page-data-freshness {
-  margin: 0;
-  padding: 0;
-  border: none;
-  background: transparent;
-  font-size: inherit;
-}
+.rn-info-bar .page-data-freshness { margin: 0; font-size: inherit; }
 
 .rn-info-bar__links {
   display: inline-flex;

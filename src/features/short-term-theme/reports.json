@@ -243,5 +243,7 @@
   "406": {"title": "巴西零股相对整手异常贵或便宜，次日买整手", "dir": "short-term-brazil-odd-2026-12-29", "chart": "viewer.html"},
   "407": {"title": "东证指数和中韩半导体 ETF，旧溢价能否避损", "dir": "short-term-etf-evidence-2026-12-29"},
   "408": {"title": "配债资格确定后，买入被卖出的正股有反弹吗？", "dir": "short-term-domestic-event-2026-12-29", "chart": "viewer.html"},
-  "410": {"title": "稳定币跌破 0.99 美元，等回到一美元再卖", "dir": "short-term-stablecoin-2026-12-29", "chart": "viewer.html"}
+  "410": {"title": "稳定币跌破 0.99 美元，等回到一美元再卖", "dir": "short-term-stablecoin-2026-12-29", "chart": "viewer.html"},
+  "412": {"title": "转债暂卖能减轻原持仓每次从高点跌到谷底的损失吗", "dir": "short-term-execution-2026-12-29", "chart": "viewer.html"},
+  "414": {"title": "周末比特币跌超 2%，等周日傍晚买入能回补吗？", "dir": "short-term-weekend-gap-2026-12-29", "chart": "viewer.html"}
 }

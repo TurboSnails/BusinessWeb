@@ -108,13 +108,13 @@ function Detail({ d }: { d: StockDetail }): JSX.Element {
       <p className="ks-quote">前复权收盘 <strong>{num(d.close, 2)} 元</strong><span className={tone(d.pct)}>{pct(d.pct)}</span></p>
       {d.concepts.length > 0 && <p className="mm-method">所属概念：{d.concepts.join('、')}</p>}
     </PlainFold>
-    <PlainFold id="ks-interval" title="区间统计" plain={`${span(5)}，${span(60)}，${span(250)}。`}>
+    <PlainFold id="ks-interval" half title="区间统计" plain={`${span(5)}，${span(60)}，${span(250)}。`}>
       <TableWrap label="区间统计表"><table className="ks-table"><thead><tr><th>区间</th><th>涨幅</th><th>最大回撤</th><th>振幅</th><th>平均换手</th><th>成交额合计</th></tr></thead>
         <tbody>{d.intervals.map(r => <tr key={r.days}><th scope="row" title={`${r.from ?? '基期不足'} 至 ${r.to ?? '—'}`}>{r.days} 日</th><td className={tone(r.change)}>{pct(r.change)}</td><td>{pct(r.drawdown, 2, false)}</td><td>{pct(r.amplitude, 2, false)}</td><td>{pct(r.avgTurnover, 2, false)}</td><td>{money(r.amount)}</td></tr>)}</tbody></table></TableWrap>
       <p className="mm-method">最大回撤是这段时间里从高点最多跌了多少；振幅是最高和最低差多少；换手是有多少股份换了主人。</p>
       <p className="mm-method">{METHOD.interval}</p>
     </PlainFold>
-    <PlainFold id="ks-months" title="月度收益率" plain={d.months.length ? `图里 ${d.months.length} 个月，${rose} 个月涨、${sank} 个月跌。` : '没拿到每个月的涨跌。'}>
+    <PlainFold id="ks-months" half title="月度收益率" plain={d.months.length ? `图里 ${d.months.length} 个月，${rose} 个月涨、${sank} 个月跌。` : '没拿到每个月的涨跌。'}>
       <MoodChart points={d.months} label="月度收益率" kind="bar" colorBy="sign" format={v => pct(v)} tick={date => date.slice(2, 7)} />
       {d.months.some(m => m.partial) && <p className="mm-method">当前月未结束，月内收益截至 {d.asOf}。</p>}
       <p className="mm-method">{METHOD.months}</p>
