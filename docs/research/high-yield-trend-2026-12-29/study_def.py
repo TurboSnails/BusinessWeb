@@ -59,7 +59,7 @@ class HighYieldTrend:
     version = 1
     fields = ("close",)
     features = ()
-    lookback = 260
+    lookback = 200                          # 10 个月末最多跨 193 根；再长会推迟首次决定
     schedule = Schedule("month_end")
 
     def decide(self, view, state):
