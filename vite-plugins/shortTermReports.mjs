@@ -5,7 +5,7 @@ import { join, posix, resolve } from 'node:path'
 import { marked } from 'marked'
 
 const root = resolve(import.meta.dirname, '../docs/research')
-const longDirs = ['long-term-2026-12-29', 'long-term-domestic-2026-12-29', 'long-term-currency-2026-12-29', 'long-term-currency-transfer-2026-12-29', 'long-term-currency-etf-2026-12-29', 'long-term-allocation-2026-12-29']
+const longDirs = ['long-term-2026-12-29', 'long-term-domestic-2026-12-29', 'long-term-currency-2026-12-29', 'long-term-currency-transfer-2026-12-29', 'long-term-currency-etf-2026-12-29', 'long-term-allocation-2026-12-29', 'long-term-diversification-2026-12-29']
 const repo = 'https://github.com/TurboSnails/BusinessWeb/blob/main/docs/research/'
 const days = [29, 28, 27, 26, 25]
 const archive = ['short-term-index.md', 'short-term-groups.csv', 'short-term-studies.csv']

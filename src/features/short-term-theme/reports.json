@@ -240,5 +240,8 @@
   "402": {"title": "巴西同公司两类股票涨幅分化后买落后股", "dir": "short-term-brazil-pairs-2026-12-29", "chart": "viewer.html"},
   "403": {"title": "日经 ETF 的旧溢价，能否从华夏基金申赎清单复原", "dir": "short-term-qdii-audit-2026-12-29"},
   "404": {"title": "打新只中一只会亏吗，大额缴款与破发会同时出现吗？", "dir": "short-term-ipo-risk-2026-12-29", "chart": "viewer.html"},
-  "406": {"title": "巴西零股相对整手异常贵或便宜，次日买整手", "dir": "short-term-brazil-odd-2026-12-29", "chart": "viewer.html"}
+  "406": {"title": "巴西零股相对整手异常贵或便宜，次日买整手", "dir": "short-term-brazil-odd-2026-12-29", "chart": "viewer.html"},
+  "407": {"title": "东证指数和中韩半导体 ETF，旧溢价能否避损", "dir": "short-term-etf-evidence-2026-12-29"},
+  "408": {"title": "配债资格确定后，买入被卖出的正股有反弹吗？", "dir": "short-term-domestic-event-2026-12-29", "chart": "viewer.html"},
+  "410": {"title": "稳定币跌破 0.99 美元，等回到一美元再卖", "dir": "short-term-stablecoin-2026-12-29", "chart": "viewer.html"}
 }

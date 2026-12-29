@@ -5,11 +5,12 @@ import currency from '../../../docs/research/long-term-currency-2026-12-29/summa
 import transfer from '../../../docs/research/long-term-currency-transfer-2026-12-29/summary.json'
 import etf from '../../../docs/research/long-term-currency-etf-2026-12-29/summary.json'
 import allocation from '../../../docs/research/long-term-allocation-2026-12-29/summary.json'
+import sectors from '../../../docs/research/long-term-diversification-2026-12-29/summary.json'
 import domestic from '../../../docs/research/long-term-domestic-2026-12-29/results.json'
 import './long-term-studies.css'
 
 type Reading = { cagr: number; mdd: number }
-type Rules<T> = { B: T; E1: T; E2?: T; S?: T }
+type Rules<T> = { B: T; E1: T; E2?: T; S?: T; M?: T }
 type Window = Rules<Reading>
 type Study = {
   id: string
@@ -112,6 +113,24 @@ const studies: Study[] = [
       '三倍交易成本 · 全期': allocation.stress['1963-01:2025-12'],
     },
   },
+  {
+    id: 'L-409', path: 'long-term-diversification-2026-12-29', title: '美股每年选五个行业，能减少一起下跌的风险吗？',
+    rules: { E1: '选平均相关性最低的五个', E2: '选差月重合最少的五个', B: '行业全池等权', M: '美股大盘参照' },
+    description: '每年查看过去 60 个月，等额买入五个行业。第一条规则看收益的相关性，第二条看各行业最差的 12 个月有多少重合。长样本覆盖 11 个行业，基金样本使用 9 只行业 ETF。大盘参照分别为美国市场与 SPY。',
+    note: '低相关组合在长样本中最大回撤浅 3.09 个百分点，年化少 0.36 个百分点。在 ETF 样本中年化领先 0.22 个百分点，去掉 2022 年后落后 0.34 个百分点。2015 年以来，低相关组合的收益和回撤都不及全池等权。',
+    frequency: '月末',
+    periods: {
+      '行业 · 1932 至 2025 年': sectors.main['1932-01:2025-12'],
+      '行业 · 1932 至 1978 年': sectors.main['1932-01:1978-12'],
+      '行业 · 1979 至 2025 年': sectors.main['1979-01:2025-12'],
+      '行业 · 2005 至 2025 年': sectors.main['2005-01:2025-12'],
+      '行业 · 三倍成本 · 全期': sectors.stress['1932-01:2025-12'],
+      'ETF · 2005 至 2025 年': sectors.etf.main['2005-01:2025-12'],
+      'ETF · 2005 至 2014 年': sectors.etf.main['2005-01:2014-12'],
+      'ETF · 2015 至 2025 年': sectors.etf.main['2015-01:2025-12'],
+      'ETF · 三倍成本 · 全期': sectors.etf.stress['2005-01:2025-12'],
+    },
+  },
 ]
 
 function percent(n: number) {
@@ -127,7 +146,7 @@ function Comparison({ study }: { study: Study }) {
   const [period, setPeriod] = useState(Object.keys(study.periods)[0])
   const [sort, setSort] = useState('return')
   const rows = study.periods[period]
-  const ordered = (['E1', 'E2', 'B', 'S'] as const)
+  const ordered = (['E1', 'E2', 'B', 'S', 'M'] as const)
     .flatMap(key => {
       const row = rows[key]
       return row ? [{ key, row }] : []

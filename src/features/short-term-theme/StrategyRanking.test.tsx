@@ -32,7 +32,7 @@ describe('短线策略回测分类', () => {
     expect(selectStrategies('', '做 T', 'evidence').some(item => item.sources.includes(159))).toBe(true)
     expect(selectStrategies('A 股选股', '阴缩阳放', 'evidence').some(item => item.sources.includes(173))).toBe(true)
     expect(selectStrategies('', '', 'recent').slice(0, 10).map(row => row.sources)).toEqual([
-      [406], [362, 404], [378, 379, 381, 403], [402], [354, 356, 357, 361, 401], [400], [398], [397], [396], [394],
+      [410], [408], [407], [406], [362, 404], [378, 379, 381, 403], [402], [354, 356, 357, 361, 401], [400], [398],
     ])
     expect(selectStrategies('海外市场', 'L-390', '5')[0]).toMatchObject({
       level: '有收益但未过线', sources: [390], metric: { days: 5, net: 0.281 },
@@ -52,7 +52,10 @@ describe('短线策略回测分类', () => {
     expect(selectStrategies('基金与指数', 'L-403', 'recent')[0].finding).toContain('1,082 个旧净值')
     expect(selectStrategies('A 股选股', 'L-404', 'recent')[0].finding).toContain('28.26%')
     expect(selectStrategies('海外市场', 'L-406', 'recent')[0].metric).toMatchObject({ value: '−21.97 基点' })
-    for (const id of [396, 398, 400, 402, 403, 404, 406]) expect(selectStrategies('', 'L-' + id, '5')).toHaveLength(0)
+    expect(selectStrategies('基金与指数', 'L-407', 'recent')[0].level).toBe('有收益但未过线')
+    expect(selectStrategies('A 股选股', 'L-408', 'recent')[0].finding).toContain('−0.294%')
+    expect(selectStrategies('海外市场', 'L-410', 'recent')[0].finding).toContain('UST 一笔净亏')
+    for (const id of [396, 398, 400, 402, 403, 404, 406, 407, 408, 410]) expect(selectStrategies('', 'L-' + id, '5')).toHaveLength(0)
     for (const id of [388, 389, 392, 395]) expect(selectStrategies('', 'L-' + id, 'recent')).toHaveLength(0)
     expect(selectStrategies('A 股选股', 'L-387', '10')[0]).toMatchObject({
       level: '有收益但未过线', sources: [387], metric: { days: 10, net: 0.327 },
@@ -430,7 +433,7 @@ describe('短线策略回测分类', () => {
     expect(container.querySelector('.sr-return')).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: '观察中 11' }))
     expect(lit()).toBe(11)
-    fireEvent.click(screen.getByRole('button', { name: '全部 121' }))
+    fireEvent.click(screen.getByRole('button', { name: '全部 124' }))
     fireEvent.change(screen.getByLabelText('排序方式'), { target: { value: '10' } })
     const width = () => screen.getByText('+1.81%').parentElement!.querySelector('.sr-positive')!.getAttribute('width')!
     const globalWidth = width()

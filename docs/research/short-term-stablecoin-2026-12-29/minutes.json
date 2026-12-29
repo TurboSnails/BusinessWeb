@@ -1,0 +1,35 @@
+{
+  "url": "https://assets.kraken.com/marketing/institutions/Kraken_OHLCVT_Full.zip.part0{0..4}",
+  "size": 9546553626,
+  "part": 2097152000,
+  "files": [
+    {
+      "name": "USDTUSD_1.csv",
+      "offset": 7575063246,
+      "compressed": 57659683,
+      "crc32": "b1989868",
+      "sha256": "20013a28840ebce0632d4545b4e5bd2d78ae1abdc6b238ac5f5fb31ea887b868"
+    },
+    {
+      "name": "USDCUSD_1.csv",
+      "offset": 7302757066,
+      "compressed": 31370230,
+      "crc32": "62dfaa50",
+      "sha256": "72b9d3b077192cd2058a7885b438af0cc5c40890e821d6f1281ac474baeaffb6"
+    },
+    {
+      "name": "DAIUSD_1.csv",
+      "offset": 1655746082,
+      "compressed": 13367753,
+      "crc32": "18d87d80",
+      "sha256": "f815cb56493d2e87b99172a7b013215d222f31ad6d3782dbaf75871a43335aae"
+    },
+    {
+      "name": "USTUSD_1.csv",
+      "offset": 7678587757,
+      "compressed": 3773324,
+      "crc32": "1f194ddd",
+      "sha256": "2ae5db7ce194ea79d554f122724f024111e19f762d5d8eee847b8e4ee4b5e0d3"
+    }
+  ]
+}
