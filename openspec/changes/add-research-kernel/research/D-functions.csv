@@ -1,0 +1,1552 @@
+category,file,line,name,variant,verdict,note
+cagr,docs/research/ah-rotation-2026-11-30/replicate.py,81,cagr,276c4e02323c,一致,P=12
+mdd,docs/research/ah-rotation-2026-11-30/replicate.py,88,mdd,0f2bff39db99,一致,returns/ndarray
+sharpe,docs/research/ah-rotation-2026-11-30/replicate.py,95,sharpe,ec7cd06a419a,口径不同,超额÷总收益标准差 P=12
+read,docs/research/ah-rotation-2026-11-30/run.py,16,load,ef96c7fc6ee1,,
+cagr,docs/research/ah-rotation-2026-11-30/run.py,114,cagr,1f7ef4db7fe2,一致,P=12
+mdd,docs/research/ah-rotation-2026-11-30/run.py,119,mdd,ea199c682111,一致,returns/ndarray
+sharpe,docs/research/ah-rotation-2026-11-30/run.py,125,sharpe,89f8e4b016a1,口径不同,超额÷总收益标准差 P=12
+stats,docs/research/ah-rotation-2026-11-30/run.py,130,stats,2b4aa9fb1d8a,未测,不含回撤
+bootstrap,docs/research/ah-rotation-2026-11-30/run.py,287,stationary_boot,f2ec5ef614fa,,
+cagr,docs/research/ah-rotation-2026-11-30/run.py,339,annual,eaaee121b94d,未测,"需要 2 个参数 ['r', 'w']"
+sim_cost,docs/research/annual-rebalance-2026-12-16/run.py,22,simulate,96ce367d5965,,
+stats,docs/research/annual-rebalance-2026-12-16/run.py,73,metrics,4842c477c166,未测,净值输入或自定义结构
+stats,docs/research/bofa-css-2026-12-01/export_ui.py,103,perf,c45caafed7aa,未测,不含回撤
+stats,docs/research/bofa-css-2026-12-01/lev.py,32,metrics,0ee625383e65,未测,TypeError: metrics() takes 1 positional argument but 3 were given
+stats,docs/research/bofa-css-2026-12-01/run.py,254,window_stats,cdce656ce14f,未测,不含回撤
+stats,docs/research/bofa-css-2026-12-01/run.py,381,metrics,91140a6d6824,未测,TypeError: metrics() takes 1 positional argument but 3 were given
+read,docs/research/btc-gold-ratio-2026-12-21/run.py,14,load_btc,6cfe42c8c408,,
+read,docs/research/btc-gold-ratio-2026-12-21/run.py,26,load_gold,d1bc120e394e,,
+sim_cost,docs/research/calendar-cn-2026-11-30/replicate.py,54,simulate,ef0023af640b,,
+stats,docs/research/calendar-cn-2026-11-30/replicate.py,63,stats,beb3591a5175,未测,TypeError: stats() takes 1 positional argument but 3 were given
+mdd,docs/research/calendar-cn-2026-11-30/replicate.py,135,mdd_only,d8e4a23da433,一致,returns/series
+stats,docs/research/calendar-cn-2026-11-30/run.py,105,metrics,40049b9663c3,未测,NameError: name 'DATES' is not defined
+mdd,docs/research/calendar-cn-2026-11-30/run.py,257,mdd_of,b1d63a412653,一致,returns/ndarray
+holm,docs/research/calendar-cn-2026-11-30/run.py,403,holm,6e514e7ea3bb,一致,两假设版本
+stats,docs/research/calendar-cn-2026-11-30/run.py,449,window_stats,1371fcb822cf,未测,不含回撤
+sha256,docs/research/calendar-us-2026-11-30/common.py,60,sha256,fe7b0d31661d,,
+sha256,docs/research/calendar-us-2026-11-30/common.py,92,check_sha,f6e462a2cdb1,,
+read,docs/research/calendar-us-2026-11-30/common.py,99,load_main,c56f1e0d007f,,
+read,docs/research/calendar-us-2026-11-30/common.py,111,load_indep,7a49c88d10f3,,
+read,docs/research/calendar-us-2026-11-30/common.py,132,load_daily,a2e6cb7b657d,,
+cagr,docs/research/calendar-us-2026-11-30/replicate.py,65,cagr,53045376c6a9,一致,P=12
+mdd,docs/research/calendar-us-2026-11-30/replicate.py,69,mdd,670de70684fb,一致,returns/ndarray
+sharpe,docs/research/calendar-us-2026-11-30/replicate.py,75,sharpe,729278e056ef,一致,超额÷超额标准差 P=12
+sim_cost,docs/research/calendar-us-2026-11-30/run.py,77,sim,8cdfeddff434,,
+sha256,docs/research/canary-taa-2026-11-30/ctcommon.py,48,sha,fe7b0d31661d,,
+read,docs/research/canary-taa-2026-11-30/ctcommon.py,132,load,4f237de62b82,,
+read,docs/research/canary-taa-2026-11-30/fetch.py,28,fetch,1df9cf417681,,
+sim_cost,docs/research/canary-taa-2026-11-30/replicate.py,85,simulate,44f67479d813,,
+stats,docs/research/canary-taa-2026-11-30/replicate.py,98,stats,8601428861b7,未测,TypeError: stats() takes 1 positional argument but 3 were given
+mdd,docs/research/canary-taa-2026-11-30/run.py,32,mdd_info,287e20d602f2,一致,returns/ndarray
+read,docs/research/cbond-double-low-2026-11-30/common_data.py,23,load_snapshot,cd8ca6818d3b,,
+sha256,docs/research/cbond-double-low-2026-11-30/fetch.py,57,sha,60daaddf3708,,
+stats,docs/research/cbond-double-low-2026-11-30/replicate.py,236,metrics,e30bd8645127,未测,净值输入或自定义结构
+sim_cost,docs/research/cbond-double-low-2026-11-30/run.py,101,backtest,f42df3e3a95c,,
+stats,docs/research/cbond-double-low-2026-11-30/run.py,144,stats,77e3c8626641,未测,净值输入或自定义结构
+holm,docs/research/cbond-double-low-2026-11-30/run.py,241,holm,dbc16e636d3a,一致,输入 list
+sim_cost,docs/research/cn-cta-2026-11-30/run.py,149,simulate,a0ccfa6bf8d9,,
+stats,docs/research/cn-cta-2026-11-30/run.py,213,stats,31c36a36deb6,未测,NameError: name 'RET_DATES' is not defined
+mdd,docs/research/cn-cta-2026-11-30/run.py,228,mdd_of,b1d63a412653,一致,returns/ndarray
+sim_cost,docs/research/cn-cta-2026-11-30/run.py,180,cost,d769e851c3b0,,
+stats,docs/research/cn-gold-leg-2026-11-30/replicate.py,100,stats,f15fece72c76,未测,AttributeError: 'numpy.ndarray' object has no attribute 'loc'
+mdd,docs/research/cn-gold-leg-2026-11-30/replicate.py,127,mdd_only,1af1c4631f39,一致,returns/ndarray
+sim_cost,docs/research/cn-gold-leg-2026-11-30/run.py,101,simulate,2d5b3993c3b7,,
+stats,docs/research/cn-gold-leg-2026-11-30/run.py,153,metrics,e9a614726410,未测,需要 3 个参数
+mdd,docs/research/cn-gold-leg-2026-11-30/run.py,173,mdd_of,0f2bff39db99,一致,returns/ndarray
+stats,docs/research/cn-gold-leg-2026-11-30/run.py,370,month_stats,2bb7723398c8,未测,不含回撤
+read,docs/research/cn-select-frontier-2026-12-06/cb_terms.py,49,load_terms,7f199e51d332,,
+read,docs/research/cn-select-frontier-2026-12-06/explore_dce.py,23,load_with_dce,2d1f3f0395de,,
+read,docs/research/cn-select-frontier-2026-12-06/fut_data.py,14,load,06260b77390c,,
+read,docs/research/cn-select-frontier-2026-12-06/rerun_cp.py,28,load_stocks,101152d7b70d,,
+stats,docs/research/cn-select-frontier-2026-12-06/run.py,299,month_stats,b91394bcd1e2,口径不同,returns/ndarray 百分数
+stats,docs/research/cn-select-frontier-2026-12-06/run.py,401,stats,2251bdbf5dce,未测,方法（带 self）
+sha256,docs/research/cn-timing-frontier-2026-12-06/run.py,23,sha,8ee95f79e936,,
+read,docs/research/cn-timing-frontier-2026-12-06/run.py,28,load,b6b76a8bb797,,
+stats,docs/research/cn-timing-frontier-2026-12-06/run.py,60,metrics,f7ca274b6ce2,未测,TypeError: metrics() takes from 1 to 2 positional arguments but 3 were given
+sharpe,docs/research/cn-timing-frontier-2026-12-06/run.py,74,sharpe,6810072bc571,一致,超额÷超额标准差 P=244
+mdd,docs/research/cn-timing-frontier-2026-12-06/run.py,83,mdd_of,20dabb410a08,口径不同,returns/ndarray 百分数
+holm,docs/research/cn-timing-frontier-2026-12-06/run.py,311,holm,30cce12d4ff2,口径不同,输出是否拒绝（α=0.1），与 Holm 逐步拒绝一致
+stats,docs/research/cn-us-allocation-2026-11-30/run.py,67,stats,ef674109f5a1,未测,TypeError: stats() takes 1 positional argument but 3 were given
+read,docs/research/country-momentum-2026-11-26/run.py,33,load,18f8c26a3c0b,,
+stats,docs/research/country-momentum-2026-11-26/run.py,68,stats,fec2c6965118,未测,"IndexError: only integers, slices (`:`), ellipsis (`...`), numpy.newaxis (`None`"
+holm,docs/research/country-momentum-2026-11-26/run.py,179,holm,2ad4aa9fafac,一致,输入 dict
+read,docs/research/cross-market-combo-2026-11-30/datacheck.py,10,load,8514fa2323d1,,
+cagr,docs/research/cross-market-combo-2026-11-30/replicate.py,115,ann,276c4e02323c,一致,P=12
+mdd,docs/research/cross-market-combo-2026-11-30/replicate.py,122,mdd,0f2bff39db99,一致,returns/ndarray
+sharpe,docs/research/cross-market-combo-2026-11-30/replicate.py,131,sharpe,53f1befad15a,未测,"第二参数是日期 ['rs', 'ms']，需要同文件现金数据"
+bootstrap,docs/research/cross-market-combo-2026-11-30/replicate.py,222,boot_p,d59ea508c6a9,,
+sha256,docs/research/cross-market-combo-2026-11-30/run.py,14,sha,6bec0b2d0240,,
+read,docs/research/cross-market-combo-2026-11-30/run.py,18,load_snap,8514fa2323d1,,
+stats,docs/research/cross-market-combo-2026-11-30/run.py,183,stats,2fb45131d8f6,未测,TypeError: stats() takes from 1 to 2 positional arguments but 3 were given
+bootstrap,docs/research/cross-market-combo-2026-11-30/run.py,272,boot_idx,9a88344eacd2,,
+mdd,docs/research/cross-market-combo-2026-11-30/run.py,282,mdd_mat,d4e68c90de1c,一致,returns/2d
+holm,docs/research/cross-market-combo-2026-11-30/run.py,287,holm,dcc6d887979d,一致,输入 dict
+mdd,docs/research/cross-market-combo-2026-11-30/run.py,265,mdd,a46e566ac139,一致,returns/series
+read,docs/research/crypto-trend-2026-11-27/count.py,16,load,c70d3521ca52,,
+read,docs/research/crypto-trend-2026-11-27/run.py,93,load_spot,2b35ea2d7611,,
+sim_cost,docs/research/crypto-trend-2026-11-27/run.py,151,unit_cost,832869b3a390,,
+sim_cost,docs/research/crypto-trend-2026-11-27/run.py,222,trade,103f45a86688,,
+stats,docs/research/crypto-trend-2026-11-27/run.py,252,metrics,beceb85c6848,口径不同,returns/ndarray 取正数
+bootstrap,docs/research/crypto-trend-2026-11-27/run.py,514,bootstrap_weight,1b681efc7f4d,,
+bootstrap,docs/research/crypto-trend-2026-11-27/run.py,565,historical_bootstrap,ef5fee646c83,,
+read,docs/research/daily-recheck-2026-11-28/run.py,46,read_kf_daily,42e9e5bd8496,,
+sharpe,docs/research/daily-recheck-2026-11-28/run.py,104,sharpe,4dc7f6b9fd79,一致,超额÷超额标准差 P=252
+mdd,docs/research/daily-recheck-2026-11-28/run.py,109,maxdd,ed8ff32d1dd1,一致,returns/ndarray
+stats,docs/research/daily-recheck-2026-11-28/run.py,115,dstats,428fbb1fc865,未测,不含回撤
+stats,docs/research/daily-recheck-2026-11-28/run.py,121,mstats,77cb043c9282,一致,returns/ndarray
+sim_cost,docs/research/daily-recheck-2026-11-28/run.py,239,fee,f796d9aa8998,,
+read,docs/research/dead-cat-bounce-2026-11-28/count_h1.py,74,load_ff_total_return,3d01964e3b7b,,
+read,docs/research/dead-cat-bounce-2026-11-28/count_h1.py,92,load_intl,215c9c6a4f20,,
+stats,docs/research/dead-cat-bounce-2026-11-28/count_h2_filtered.py,257,summarize,b779a73015c6,未测,不含回撤
+read,docs/research/dead-cat-bounce-2026-11-28/count_h3.py,287,load_arrays,5245086a2df2,,
+read,docs/research/dead-cat-bounce-2026-11-28/replication/compare.py,106,load_events_main,ec73866474b2,,
+sha256,docs/research/dead-cat-bounce-2026-11-28/replication/run.py,86,sha256,90c8d356fee4,,
+nw_t,docs/research/dead-cat-bounce-2026-11-28/replication/run.py,105,nw_t,02ec28870e5e,一致,lag lag=6
+read,docs/research/dead-cat-bounce-2026-11-28/replication/run.py,125,load_data,9ca10d19c9f5,,
+bootstrap,docs/research/dead-cat-bounce-2026-11-28/replication/run.py,453,block_boot_p,2587ac61a310,,
+holm,docs/research/dead-cat-bounce-2026-11-28/replication/run.py,867,holm,ab4185d3fa42,一致,输入 dict
+sim_cost,docs/research/dead-cat-bounce-2026-11-28/replication/run.py,355,match,0ed89b3cdddc,,
+sha256,docs/research/dead-cat-bounce-2026-11-28/run_main.py,70,sha256,c9d8fec34692,,
+nw_t,docs/research/dead-cat-bounce-2026-11-28/run_main.py,93,nw_mean,ed59a9a4c14d,一致,ndarray lag=60
+bootstrap,docs/research/dead-cat-bounce-2026-11-28/run_main.py,111,block_bootstrap_p,3b76e0505273,,
+holm,docs/research/dead-cat-bounce-2026-11-28/run_main.py,132,holm,245a9ac1e6fb,一致,输入 dict
+stats,docs/research/dead-cat-bounce-2026-11-28/run_main.py,143,perf,71710337bb19,真错,returns/ndarray 漏掉起点 1：首期 -30% 的序列给 -0.0300，应为 -0.3000
+read,docs/research/dead-cat-bounce-2026-11-28/run_main.py,173,load_data,68f46de6b06b,,
+read,docs/research/dead-cat-bounce-2026-11-28/run_main.py,291,load_cn_extras,92d39a343d67,,
+sim_cost,docs/research/dead-cat-bounce-us-2026-11-30/replication/check.py,32,slip,3235dca8c45c,,
+nw_t,docs/research/dead-cat-bounce-us-2026-11-30/replication/check.py,148,nw_t,825de1187a51,一致,ndarray lag=60
+stats,docs/research/dead-cat-bounce-us-2026-11-30/replication/check.py,197,perf,e4f30e61f240,真错,returns/ndarray 漏掉起点 1：首期 -30% 的序列给 -0.0300，应为 -0.3000
+read,docs/research/dead-cat-bounce-us-2026-11-30/usdata.py,40,load_raw,b0696630b9be,,
+sha256,docs/research/defensive-sleeve-us-2026-11-30/dscommon.py,42,_sha,fe7b0d31661d,,
+read,docs/research/defensive-sleeve-us-2026-11-30/dscommon.py,66,load_cpi,9aa8511323d8,,
+read,docs/research/defensive-sleeve-us-2026-11-30/dscommon.py,86,load_tip,09377fffc99c,,
+read,docs/research/defensive-sleeve-us-2026-11-30/dscommon.py,103,load,1d60b0372b76,,
+sim_cost,docs/research/defensive-sleeve-us-2026-11-30/replicate.py,77,simulate,780a943cf763,,
+stats,docs/research/defensive-sleeve-us-2026-11-30/replicate.py,101,stats,cc77204e38ed,未测,TypeError: stats() takes 1 positional argument but 3 were given
+sha256,docs/research/defensive-trend-2026-11-26/inputs/build.py,435,sha,25b5c9eaf8c6,,
+sha256,docs/research/defensive-trend-2026-11-26/inputs/fetch.py,84,sha,0ca8740823d4,,
+read,docs/research/defensive-trend-2026-11-26/run.py,38,load,d5d837605a88,,
+sharpe,docs/research/defensive-trend-2026-11-26/run.py,46,sharpe,8bf2c3c308b4,一致,超额÷超额标准差 P=12
+stats,docs/research/defensive-trend-2026-11-26/run.py,187,summarize,6df0f64325b0,未测,不含回撤
+sha256,docs/research/divergent-cn-select-2026-11-30/build_signal.py,33,sha,25b5c9eaf8c6,,
+read,docs/research/divergent-cn-select-2026-11-30/build_signal.py,50,load_records,e101eb792273,,
+sha256,docs/research/divergent-cn-select-2026-11-30/run.py,40,sha,25b5c9eaf8c6,,
+read,docs/research/divergent-cn-select-2026-11-30/run.py,45,load_prices,4d3f8adbff77,,
+read,docs/research/divergent-cn-select-2026-11-30/run.py,78,load_signal,d9852cceca2d,,
+stats,docs/research/divergent-cn-select-2026-11-30/run.py,131,metrics,dfce456b068f,未测,TypeError: metrics() takes 1 positional argument but 3 were given
+holm,docs/research/divergent-cn-select-2026-11-30/run.py,506,holm,2596d3451de2,一致,输入 dict
+read,docs/research/divergent-cn-timing-2026-11-30/check.py,22,load_series,975ae402dd2e,,
+stats,docs/research/divergent-late-cycle-2026-11-30/run.py,180,stats,04adb371ef41,未测,TypeError: stats() takes 1 positional argument but 3 were given
+cagr,docs/research/divergent-late-cycle-2026-11-30/run.py,248,cagr_of,f2d9be1ac895,未测,ZeroDivisionError: division by zero
+sha256,docs/research/divergent-rotation-2026-11-30/replicate.py,48,sha256,14d6f0f46649,,
+cagr,docs/research/divergent-rotation-2026-11-30/replicate.py,55,cagr,f27475c56b01,一致,P=12
+mdd,docs/research/divergent-rotation-2026-11-30/replicate.py,63,max_dd,580065bbd572,一致,returns/ndarray
+sharpe,docs/research/divergent-rotation-2026-11-30/replicate.py,77,sharpe,dca36c2f0146,一致,超额÷超额标准差 P=12
+stats,docs/research/divergent-rotation-2026-11-30/replicate.py,92,stats,e23edc7b495b,未测,不含回撤
+sim_cost,docs/research/divergent-rotation-2026-11-30/replicate.py,100,simulate,c76a9387827a,,
+read,docs/research/divergent-rotation-2026-11-30/replicate.py,127,load_kf,4a75ef9b8740,,
+read,docs/research/divergent-rotation-2026-11-30/replicate.py,150,load_etf,c1ecee764843,,
+read,docs/research/divergent-rotation-2026-11-30/run.py,43,load,27538e7f0518,,
+stats,docs/research/divergent-rotation-2026-11-30/run.py,182,stats,903358477098,一致,returns/series
+holm,docs/research/divergent-rotation-2026-11-30/run.py,201,holm,2ad4aa9fafac,一致,输入 dict
+stats,docs/research/divergent-rotation-2026-11-30/run.py,371,summ,233911ebea00,未测,不含回撤
+sha256,docs/research/divergent-trend-2026-11-30/run.py,51,sha,25b5c9eaf8c6,,
+sim_cost,docs/research/divergent-trend-2026-11-30/run.py,265,simulate,b721b762d301,,
+cagr,docs/research/divergent-trend-2026-11-30/run.py,275,cagr,af48e7d5fb71,一致,P=12
+mdd,docs/research/divergent-trend-2026-11-30/run.py,282,mdd,1ac921434cba,一致,returns/ndarray
+stats,docs/research/divergent-trend-2026-11-30/run.py,307,stats,045aa8a27d10,未测,不含回撤
+sha256,docs/research/divergent-vol-2026-11-30/build_inputs.py,33,sha,25b5c9eaf8c6,,
+read,docs/research/divergent-vol-2026-11-30/build_inputs.py,37,load,b674a192f730,,
+stats,docs/research/divergent-vol-2026-11-30/run.py,211,stats,a6425f41ee73,未测,不含回撤
+cagr,docs/research/divergent-vol-2026-11-30/run.py,231,cagr,71dbb3fdcff1,未测,TypeError: 'NoneType' object is not subscriptable
+stats,docs/research/dividend-lowvol-standalone-2026-12-16/run.py,36,stats,34edf4357e17,未测,净值输入或自定义结构
+sha256,docs/research/dividend-spread-cycle-2026-11-29/run.py,41,sha,25b5c9eaf8c6,,
+read,docs/research/dividend-spread-cycle-2026-11-29/run.py,45,load_json,1581d6ff77fa,,
+stats,docs/research/dividend-spread-cycle-2026-11-29/run.py,299,metrics,e44e1f37b58e,未测,不含回撤
+sha256,docs/research/dividend-spread-variants-2026-11-30/_base.py,42,sha,25b5c9eaf8c6,,
+read,docs/research/dividend-spread-variants-2026-11-30/_base.py,46,load_json,1581d6ff77fa,,
+stats,docs/research/dividend-spread-variants-2026-11-30/_base.py,300,metrics,e44e1f37b58e,未测,不含回撤
+stats,docs/research/dividend-spread-variants-2026-11-30/lv_replay.py,8,window_stats,c811a0cc90d5,未测,需要 5 个参数
+stats,docs/research/drawdown-control-2026-11-30/replicate.py,87,stats,a583a2c357da,未测,TypeError: stats() takes 2 positional arguments but 3 were given
+holm,docs/research/drawdown-control-2026-11-30/run.py,152,holm,1a102ab9750d,一致,输入 list
+stats,docs/research/drawdown-control-2026-11-30/run.py,161,summary,b66078907a00,未测,不含回撤
+sha256,docs/research/erp-rsrs-forward-2026-12-06/check_formula.py,32,sha,8ee95f79e936,,
+stats,docs/research/erp-rsrs-forward-2026-12-06/check_formula.py,62,stats,47a33b2884e4,未测,不含回撤
+stats,docs/research/erp-rsrs-forward-2026-12-06/check_formula.py,95,summ,26d3315cb4eb,未测,TypeError: summ() takes 1 positional argument but 3 were given
+read,docs/research/erp-timing-cn-2026-11-28/count.py,18,load,0b5eeb4db7a4,,
+read,docs/research/erp-timing-cn-2026-11-28/diag.py,17,load,0b5eeb4db7a4,,
+mdd,docs/research/erp-timing-cn-2026-11-28/diag.py,183,mdd,1a542890d2ef,真错,returns/ndarray 漏掉起点 1：首期 -30% 的序列给 -0.0300，应为 -0.3000
+sha256,docs/research/erp-timing-cn-2026-11-28/run.py,35,sha,8ee95f79e936,,
+read,docs/research/erp-timing-cn-2026-11-28/run.py,39,jload,c2f79fd2f84f,,
+stats,docs/research/erp-timing-cn-2026-11-28/run.py,134,stats,2b65ba6b4838,一致,returns/ndarray
+stats,docs/research/etf-adjust-audit-2026-11-30/replicate.py,135,wstats,7847ab2745de,未测,需要 4 个参数
+read,docs/research/etf-adjust-audit-2026-11-30/replicate.py,162,load_json,8a14b3d06098,,
+stats,docs/research/etf-adjust-audit-2026-11-30/replicate.py,186,summ,bea3dff48d18,未测,不含回撤
+read,docs/research/etf-flow-signal-cn-2026-11-28/build_flows.py,81,load_prices,7f066385eeab,,
+read,docs/research/etf-flow-signal-cn-2026-11-28/count_exchange.py,27,load_idx,9808232162de,,
+read,docs/research/etf-flow-signal-cn-2026-11-28/count_exchange.py,109,load_ths,ea622ebb2e1e,,
+read,docs/research/etf-flow-signal-cn-2026-11-28/count_ths.py,20,load_ths,e2a4efeb584b,,
+read,docs/research/etf-flow-signal-cn-2026-11-28/count_ths.py,29,load_idx,dff26d7769f9,,
+read,docs/research/etf-flow-signal-cn-2026-11-28/diag.py,38,load_idx,5d85cffe793f,,
+read,docs/research/etf-flow-signal-cn-2026-11-28/diag.py,50,load_agg,1761cc753e1b,,
+sharpe,docs/research/etf-flow-signal-cn-2026-11-28/diag.py,140,sharpe,8f0b47fe188a,未测,TypeError: unsupported operand type(s) for -: 'list' and 'float'
+mdd,docs/research/etf-flow-signal-cn-2026-11-28/diag.py,145,mdd,d0c37ea2734b,真错,returns/2d 漏掉起点 1：首期 -30% 的序列给 -0.0300，应为 -0.3000
+sha256,docs/research/etf-flow-signal-cn-2026-11-28/make_sources.py,10,sha,3279f86b03e5,,
+read,docs/research/etf-hk-cross-frontier-2026-12-06/fetch_inputs.py,15,load,541f4cd7f495,,
+cagr,docs/research/etf-hk-cross-frontier-2026-12-06/replicate.py,98,cagr,276c4e02323c,一致,P=12
+mdd,docs/research/etf-hk-cross-frontier-2026-12-06/replicate.py,105,mdd,0f2bff39db99,一致,returns/ndarray
+sharpe,docs/research/etf-hk-cross-frontier-2026-12-06/replicate.py,112,sharpe,dee151daaf40,口径不同,超额÷总收益标准差 P=12
+read,docs/research/etf-hk-cross-frontier-2026-12-06/run.py,15,load,4664a335ef79,,
+cagr,docs/research/etf-hk-cross-frontier-2026-12-06/run.py,123,cagr,49cf6c75c051,一致,P=12
+mdd,docs/research/etf-hk-cross-frontier-2026-12-06/run.py,127,mdd,ee087bbc354d,一致,returns/ndarray
+sharpe,docs/research/etf-hk-cross-frontier-2026-12-06/run.py,132,sharpe,ff069a5167fe,口径不同,超额÷总收益标准差 P=12
+stats,docs/research/etf-hk-cross-frontier-2026-12-06/run.py,137,stats,3673113b4609,未测,不含回撤
+stats,docs/research/etf-hk-cross-frontier-2026-12-06/run.py,281,summarize,819cd2d96bb2,未测,不含回撤
+cagr,docs/research/etf-rotation-cn-2026-11-30/replicate.py,153,ann,fd7754292efc,未测,NameError: name 'T' is not defined
+mdd,docs/research/etf-rotation-cn-2026-11-30/replicate.py,158,mdd,0f2bff39db99,一致,returns/ndarray
+sharpe,docs/research/etf-rotation-cn-2026-11-30/replicate.py,164,sharpe,b770ce89508d,未测,NameError: name 'rc' is not defined
+read,docs/research/etf-rotation-cn-2026-11-30/run.py,21,load_inputs,4664a335ef79,,
+stats,docs/research/etf-rotation-cn-2026-11-30/run.py,268,stats,1e2901572779,一致,returns/ndarray
+sha256,docs/research/etf-timing-confirm-2005-2026-11-28/replication/run.py,68,sha256_file,be22b6e54b9f,,
+read,docs/research/etf-timing-confirm-2005-2026-11-28/replication/run.py,125,load_inputs,d7cd7913e4a3,,
+read,docs/research/etf-timing-confirm-2005-2026-11-28/replication/run.py,151,load_l004,7e215e18b079,,
+read,docs/research/etf-timing-confirm-2005-2026-11-28/replication/run.py,162,load_cash,1e146e44e338,,
+stats,docs/research/etf-timing-confirm-2005-2026-11-28/replication/run.py,279,window_stats,606258d0a6a3,未测,需要 4 个参数
+read,docs/research/etf-timing-lowvol-2026-11-29/replication/build_extra.py,28,load,e88edd9c05ad,,
+sha256,docs/research/etf-timing-lowvol-2026-11-29/replication/rep.py,41,sha256,6bec0b2d0240,,
+mdd,docs/research/etf-timing-lowvol-2026-11-29/replication/rep.py,235,max_dd,41dcc73c25ce,口径不同,nav/ndarray 百分数
+stats,docs/research/etf-timing-lowvol-2026-11-29/replication/rep.py,246,stats,7e9fe9008a5c,未测,不含回撤
+stats,docs/research/etf-timing-lowvol-2026-11-29/replication/rep.py,255,summarize,11e9a945cad0,未测,不含回撤
+sha256,docs/research/etf-timing-periods-2026-11-29/replication/rep.py,45,sha256,6bec0b2d0240,,
+stats,docs/research/etf-timing-periods-2026-11-29/replication/rep.py,117,window_stats,073a79aab008,未测,不含回撤
+stats,docs/research/etf-timing-periods-2026-11-29/replication/rep.py,139,summary,cfb5ccc37308,未测,不含回撤
+stats,docs/research/etf-y1-vs-l-2026-12-01/replicate.py,317,stats,d11e332ddd36,未测,需要 4 个参数
+stats,docs/research/etf-y1-vs-l-2026-12-01/replicate.py,429,summ,f1366acd4667,未测,不含回撤
+read,docs/research/execution-audit-cn-2026-11-30/replicate.py,21,jload,5f041672e00d,,
+sim_cost,docs/research/execution-audit-cn-2026-11-30/replicate.py,31,cost,e397f89832c6,,
+stats,docs/research/execution-audit-cn-2026-11-30/replicate.py,336,wstats,66b9f57cc1ef,未测,净值输入或自定义结构
+sim_cost,docs/research/execution-audit-cn-2026-11-30/run.py,180,cost,801833366424,,
+sha256,docs/research/factor-sleeve-us-2026-11-30/common.py,29,_sha,fe7b0d31661d,,
+read,docs/research/factor-sleeve-us-2026-11-30/common.py,33,load_modules,c5f7e267875e,,
+read,docs/research/factor-sleeve-us-2026-11-30/common.py,43,load_legs,d324364de5f7,,
+sha256,docs/research/factor-sleeve-us-2026-11-30/fetch_inputs.py,27,sha,fe7b0d31661d,,
+sim_cost,docs/research/factor-sleeve-us-2026-11-30/replicate.py,41,sim,eb0b2c428a8e,,
+stats,docs/research/factor-sleeve-us-2026-11-30/replicate.py,59,stats,eac3d2947935,未测,TypeError: stats() takes 1 positional argument but 3 were given
+bootstrap,docs/research/factor-sleeve-us-2026-11-30/replicate.py,93,boot,ae2616c8b80a,,
+sim_cost,docs/research/factor-sleeve-us-2026-11-30/run.py,72,sim,939f7d1b1d52,,
+bootstrap,docs/research/factor-sleeve-us-2026-11-30/run.py,127,boot_p,f1c82fdc2c69,,
+stats,docs/research/factorlab/rounds/R9_us_kf.py,43,stats,0743f6d6e3e0,未测,不含回撤
+sharpe,docs/research/forward-review-2026-11-30/power.py,23,sharpe,45eb6b82f27e,一致,超额÷超额标准差 P=12
+stats,docs/research/forward-review-2026-11-30/power.py,245,stats,b32bacb940d4,真错,returns/ndarray 漏掉起点 1：首期 -30% 的序列给 -0.0300，应为 -0.3000
+sim_cost,docs/research/full-rebacktest-2026-12-22/alt/cb.py,145,simulate,d93f2e38a381,,
+sim_cost,docs/research/full-rebacktest-2026-12-22/alt/compare/fac_cmp05.py,83,sim,6c623e00e6ed,,
+sim_cost,docs/research/full-rebacktest-2026-12-22/alt/compare/fac_tier.py,88,slip,065da9f9da60,,
+sim_cost,docs/research/full-rebacktest-2026-12-22/alt/compare/fac_tier.py,93,sim,801c23806292,,
+nw_t,docs/research/full-rebacktest-2026-12-22/alt/compare/lowvol_backfill.py,14,nw,f42f4a6bc03f,一致,ndarray lag=6
+mdd,docs/research/full-rebacktest-2026-12-22/alt/lib.py,24,mdd,af6488c0601b,一致,nav/ndarray
+stats,docs/research/full-rebacktest-2026-12-22/alt/lib.py,41,stats,331d3b054c8e,未测,不含回撤
+bootstrap,docs/research/full-rebacktest-2026-12-22/alt/lib.py,122,boot,fb512b7a808c,,
+sim_cost,docs/research/full-rebacktest-2026-12-22/alt/s1b_capacity.py,18,sim,0d5efac8752a,,
+read,docs/research/full-rebacktest-2026-12-22/alt/s4_style.py,5,load,6ff99e44333e,,
+read,docs/research/full-rebacktest-2026-12-22/alt/s5_sim.py,10,load,160f666ccb6c,,
+sim_cost,docs/research/full-rebacktest-2026-12-22/alt/s7_factor.py,86,slip,065da9f9da60,,
+sim_cost,docs/research/full-rebacktest-2026-12-22/alt/s7_factor.py,91,sim,801c23806292,,
+holm,docs/research/full-rebacktest-2026-12-22/audit/repro/cross_cn_placebo.py,13,holm,a65798dc8f11,一致,输入 dict
+mdd,docs/research/full-rebacktest-2026-12-22/audit/repro/cross_cn_rule4.py,38,mdd,c5fcfb4e9569,一致,nav/ndarray
+holm,docs/research/full-rebacktest-2026-12-22/audit/repro/holm_2026q4.py,24,holm,3c53e17c029a,一致,输入 list
+sim_cost,docs/research/full-rebacktest-2026-12-22/audit/repro/r2_daily_exec.py,34,sim,9b88985e1e8b,,
+sim_cost,docs/research/full-rebacktest-2026-12-22/audit/repro/v22_net_drift.py,21,sim,8bcc1266c277,,
+sim_cost,docs/research/full-rebacktest-2026-12-22/cn/cross_alt_cb.py,11,sim,375346bd7a65,,
+bootstrap,docs/research/full-rebacktest-2026-12-22/cn/cross_audit.py,6,bootd,74a2942d1165,,
+read,docs/research/full-rebacktest-2026-12-22/cn/lib.py,16,jload,e36adf5129eb,,
+mdd,docs/research/full-rebacktest-2026-12-22/cn/lib.py,173,mdd,a266d2ac6a50,一致,nav/ndarray
+stats,docs/research/full-rebacktest-2026-12-22/cn/lib.py,176,stats,cf6ffc95db8d,未测,不含回撤
+bootstrap,docs/research/full-rebacktest-2026-12-22/cn/lib.py,230,boot,8b93d87a6a6c,,
+read,docs/research/full-rebacktest-2026-12-22/manager/check_series.py,8,load,c24bc75baab3,,
+cagr,docs/research/full-rebacktest-2026-12-22/manager/check_series.py,11,cagr,6158ee91650d,未测,"需要 2 个参数 ['d', 'v']"
+mdd,docs/research/full-rebacktest-2026-12-22/manager/check_series.py,12,mdd,2d8f77aecb6c,一致,nav/ndarray
+mdd,docs/research/full-rebacktest-2026-12-22/us/engine.py,35,mdd,c068c1722e35,一致,nav/ndarray
+stats,docs/research/full-rebacktest-2026-12-22/us/engine.py,37,stats,77d323b9cc8b,未测,不含回撤
+bootstrap,docs/research/full-rebacktest-2026-12-22/us/engine.py,49,boot,d811569ccb8d,,
+read,docs/research/full-rebacktest-2026-12-22/us/equal_mdd.py,6,load,71670078c9bd,,
+sha256,docs/research/gsr-vix-bottom-2026-11-29/build_inputs.py,37,sha,25b5c9eaf8c6,,
+stats,docs/research/gsr-vix-bottom-2026-11-29/run.py,203,stats,1d0154e1823d,未测,不含回撤
+cagr,docs/research/gsr-vix-bottom-2026-11-29/run.py,223,cagr,57b15e2c816d,未测,NameError: name 'MAIN' is not defined
+stats,docs/research/gsr-vix-bottom-2026-11-29/run.py,303,summary,882fab88d95a,未测,不含回撤
+read,docs/research/gsr-vix-event-2026-11-29/run.py,35,load_spy,7075f8b12368,,
+stats,docs/research/gsr-vix-event-2026-11-29/run.py,130,summarize,482f24442960,未测,不含回撤
+read,docs/research/heat-more-2026-11-26/inputs/build.py,31,read_yahoo,19a9e8f46b11,,
+holm,docs/research/heat-more-2026-11-26/run.py,110,holm,2ad4aa9fafac,一致,输入 dict
+read,docs/research/hk-dividend-2026-11-30/replicate.py,10,load,d4168f569512,,
+stats,docs/research/hk-dividend-2026-11-30/replicate.py,109,stats,af85a82a7204,未测,TypeError: 'int' object is not iterable
+bootstrap,docs/research/hk-dividend-2026-11-30/replicate.py,169,boot_p,12c63c81bf1d,,
+read,docs/research/hk-dividend-2026-11-30/run.py,13,load,909f6ed798f8,,
+stats,docs/research/hk-dividend-2026-11-30/run.py,97,stats,194a4983eaf7,未测,抽取失败 NameError: name 'ex' is not defined
+bootstrap,docs/research/hk-dividend-2026-11-30/run.py,170,stationary_boot_p,76a6a0fb45dd,,
+holm,docs/research/hk-dividend-2026-11-30/run.py,188,holm,1415504823a1,一致,输入 dict
+mdd,docs/research/hk-dividend-2026-11-30/run.py,318,daily_mdd,2573fe7cbe87,一致,nav/series
+read,docs/research/hk-dividend-etf-cn-2026-11-30/fetch_fx.py,20,fetch,a949d9313765,,
+read,docs/research/hk-dividend-etf-cn-2026-11-30/run.py,24,load,b0f7bbc8945e,,
+cagr,docs/research/hk-dividend-etf-cn-2026-11-30/run.py,142,ann_of,0e7c25115c55,未测,TypeError: 'builtin_function_or_method' object is not subscriptable
+mdd,docs/research/hk-dividend-etf-cn-2026-11-30/run.py,149,mdd_of,d175b8c38d69,未测,TypeError: mdd_of() takes 1 positional argument but 3 were given
+mdd,docs/research/hk-short-south-2026-11-28/diag.py,235,mdd,031c46831c64,真错,returns/ndarray 漏掉起点 1：首期 -30% 的序列给 -0.0300，应为 -0.3000
+sharpe,docs/research/hk-short-south-2026-11-28/diag.py,239,sharpe,1f3d2c2b2415,口径不同,超额÷超额标准差 ddof=0 P=252 (调用方传超额)
+stats,docs/research/hk-short-south-2026-11-28/diag.py,278,stats,0489a72123da,未测,不含回撤
+sha256,docs/research/hk-short-south-2026-11-28/manifest_raw.py,4,sha,6bec0b2d0240,,
+sha256,docs/research/hk-short-south-2026-11-28/run.py,25,sha,6bec0b2d0240,,
+mdd,docs/research/hk-short-south-2026-11-28/run.py,281,mdd_info,bba6d120c99d,未测,TypeError: mdd_info() takes 2 positional arguments but 3 were given
+sharpe,docs/research/hk-short-south-2026-11-28/run.py,287,sharpe,b1efe3019b0b,口径不同,超额÷超额标准差 ddof=0 P=252
+stats,docs/research/hk-short-south-2026-11-28/run.py,297,summary,1acc710a0d0d,未测,不含回撤
+sim_cost,docs/research/hk-timing-2026-11-30/replicate.py,74,sim,8921c45bc832,,
+cagr,docs/research/hk-timing-2026-11-30/replicate.py,81,cagr,276c4e02323c,一致,P=12
+mdd,docs/research/hk-timing-2026-11-30/replicate.py,88,mdd,0f2bff39db99,一致,returns/ndarray
+read,docs/research/hk-timing-2026-11-30/run.py,16,load_inputs,4664a335ef79,,
+sim_cost,docs/research/hk-timing-2026-11-30/run.py,63,sim,981d5cd5bc42,,
+cagr,docs/research/hk-timing-2026-11-30/run.py,69,cagr,49cf6c75c051,一致,P=12
+mdd,docs/research/hk-timing-2026-11-30/run.py,74,mdd,aa2d8b6a3f2c,一致,returns/ndarray
+sharpe,docs/research/hk-timing-2026-11-30/run.py,89,sharpe,ff069a5167fe,口径不同,超额÷总收益标准差 P=12
+stats,docs/research/hk-timing-2026-11-30/run.py,94,stats,632c6c5553d6,未测,不含回撤
+holm,docs/research/hk-timing-2026-11-30/run.py,128,holm,96b9b350898b,一致,输入 list
+stats,docs/research/insider-buyback-cn-2026-11-28/power.py,47,stats,cd1d7ff0d924,未测,不含回撤
+stats,docs/research/insider-buyback-cn-2026-11-28/replication/rep.py,328,perf,b15e6f9f81d4,未测,净值输入或自定义结构
+read,docs/research/insider-buyback-cn-2026-11-28/replication/rep.py,348,load_official,aaedbef46fd3,,
+read,docs/research/insider-buyback-cn-2026-11-28/replication/rep.py,388,load_events,0f6a4364be8d,,
+nw_t,docs/research/insider-buyback-cn-2026-11-28/replication/rep.py,536,nw_stats,1b50815f412c,一致,lag lag=6
+sim_cost,docs/research/insider-buyback-cn-2026-11-28/replication/rep.py,196,slip,ca71f6e3d404,,
+read,docs/research/insider-buyback-cn-2026-11-28/replication/rep_events.py,57,load_calendar,13cb37262612,,
+read,docs/research/insider-buyback-cn-2026-11-28/replication/rep_events.py,70,load_exchange,f89c36a16020,,
+read,docs/research/insider-buyback-cn-2026-11-28/replication/rep_events.py,118,load_cninfo,280c56ae7431,,
+sha256,docs/research/insider-buyback-cn-2026-11-28/run.py,59,sha256_file,90c8d356fee4,,
+read,docs/research/insider-buyback-cn-2026-11-28/run.py,138,load_panel,888e551dd264,,
+read,docs/research/insider-buyback-cn-2026-11-28/run.py,175,load_official,1a1c84382967,,
+stats,docs/research/insider-buyback-cn-2026-11-28/run.py,226,perf,07c47d65f2e6,未测,TypeError: perf() takes 2 positional arguments but 3 were given
+nw_t,docs/research/insider-buyback-cn-2026-11-28/run.py,246,nw_mean,f77ea2695293,一致,lag lag=6
+sim_cost,docs/research/insider-buyback-cn-2026-11-28/run.py,507,simulate,6b5c54fce2e4,,
+sim_cost,docs/research/insider-buyback-cn-2026-11-28/run.py,651,sim,6bf8e85151af,,
+stats,docs/research/insider-buyback-cn-2026-11-28/run.py,661,summary,a869bcbcbde0,未测,方法（带 self）
+sha256,docs/research/l077k2-forward-2026-12-06/fetch_inputs.py,34,sha,25b5c9eaf8c6,,
+read,docs/research/l077k2-forward-2026-12-06/overlap.py,36,load_modules,c5f7e267875e,,
+read,docs/research/l077k2-forward-2026-12-06/overlap.py,63,load_etf,e64fa66196b1,,
+sha256,docs/research/late-cycle-frontier-2026-12-06/build_inputs.py,29,sha,fe7b0d31661d,,
+read,docs/research/late-cycle-frontier-2026-12-06/build_inputs.py,33,fetch,c2b0e1ee7192,,
+sha256,docs/research/late-cycle-frontier-2026-12-06/common.py,52,sha256,fe7b0d31661d,,
+sha256,docs/research/late-cycle-frontier-2026-12-06/common.py,56,check_sha,66c4219f2bd0,,
+read,docs/research/late-cycle-frontier-2026-12-06/common.py,96,load_portfolio,363402c84eec,,
+read,docs/research/late-cycle-frontier-2026-12-06/common.py,106,load_gw,d736821e5856,,
+read,docs/research/late-cycle-frontier-2026-12-06/common.py,197,load_industry,9e89a0c71f0c,,
+sim_cost,docs/research/late-cycle-frontier-2026-12-06/replicate.py,99,simulate,5e859b6ff2cc,,
+stats,docs/research/late-cycle-frontier-2026-12-06/replicate.py,112,summ,0842000e87cf,未测,TypeError: summ() takes 1 positional argument but 3 were given
+cagr,docs/research/late-cycle-frontier-2026-12-06/run.py,45,cagr,276c4e02323c,一致,P=12
+mdd,docs/research/late-cycle-frontier-2026-12-06/run.py,52,mdd,1ac921434cba,一致,returns/ndarray
+stats,docs/research/late-cycle-frontier-2026-12-06/run.py,62,stats,09eb0940d0b9,未测,不含回撤
+stats,docs/research/liquidity-defense-2026-11-28/report_items.py,47,summary,83d8830b2581,未测,不含回撤
+read,docs/research/liquidity-defense-2026-11-28/run.py,23,load,4a896521efd8,,
+sharpe,docs/research/liquidity-defense-2026-11-28/run.py,68,sharpe,8090f3aeccf1,一致,超额÷超额标准差 P=252 (调用方传超额)
+mdd,docs/research/liquidity-defense-2026-11-28/run.py,73,maxdd,0978c51cc513,真错,returns/series 漏掉起点 1：首期 -30% 的序列给 -0.0300，应为 -0.3000
+read,docs/research/long-term-2026-12-29/run.py,20,read_panel,be44b776efd0,,
+sim_cost,docs/research/long-term-2026-12-29/run.py,86,simulate,7c189ee085e8,,
+mdd,docs/research/long-term-2026-12-29/run.py,109,drawdown,0a539e068c8f,口径不同,returns/ndarray 取正数
+stats,docs/research/long-term-2026-12-29/run.py,119,metrics,1f897e0c19e5,未测,不含回撤
+cagr,docs/research/long-term-2026-12-29/run.py,130,annual,45d037990c2b,未测,NameError: name 'YEARS' is not defined
+stats,docs/research/long-term-2026-12-29/run.py,165,summary,134037a10908,未测,不含回撤
+sim_cost,docs/research/long-term-allocation-2026-12-29/run.py,65,simulate,146fde3ba957,,
+mdd,docs/research/long-term-allocation-2026-12-29/run.py,98,drawdown,83d48abac59e,口径不同,returns/ndarray 取正数
+stats,docs/research/long-term-allocation-2026-12-29/run.py,108,metrics,d5e3d85a0114,未测,不含回撤
+stats,docs/research/long-term-allocation-2026-12-29/run.py,116,summary,f74d22d30419,未测,不含回撤
+sim_cost,docs/research/long-term-currency-2026-12-29/run.py,62,simulate,941e5d4c0091,,
+stats,docs/research/long-term-currency-2026-12-29/run.py,130,summary,13b03aabccb1,未测,不含回撤
+read,docs/research/long-term-currency-etf-2026-12-29/run.py,27,load_data,b768997ea2f7,,
+sim_cost,docs/research/long-term-currency-etf-2026-12-29/run.py,83,simulate,e9f12c4f0df6,,
+mdd,docs/research/long-term-currency-etf-2026-12-29/run.py,125,drawdown,95ef1a01dd19,未测,TypeError: drawdown() takes 2 positional arguments but 3 were given
+stats,docs/research/long-term-currency-etf-2026-12-29/run.py,134,summary,fe823ae94609,未测,不含回撤
+read,docs/research/long-term-currency-etf-2026-12-29/run.py,28,load,eb5376b6b416,,
+read,docs/research/long-term-currency-transfer-2026-12-29/inputs.py,72,read_panel,bafc3689b0c4,,
+sim_cost,docs/research/long-term-currency-transfer-2026-12-29/run.py,33,simulate,43bcb3e5b4ea,,
+stats,docs/research/long-term-currency-transfer-2026-12-29/run.py,51,summary,89ed3c672110,未测,不含回撤
+sim_cost,docs/research/long-term-diversification-2026-12-29/run.py,86,simulate,ac83de54a544,,
+stats,docs/research/long-term-diversification-2026-12-29/run.py,116,metrics,2dd841435592,未测,TypeError: metrics() takes 2 positional arguments but 3 were given
+stats,docs/research/long-term-diversification-2026-12-29/run.py,130,summary,9219bdb2afa3,未测,不含回撤
+read,docs/research/long-term-domestic-2026-12-29/run389.py,24,load,d86a9014b535,,
+sim_cost,docs/research/long-term-domestic-2026-12-29/run389.py,114,simulate,4e8b17cb32a8,,
+stats,docs/research/long-term-domestic-2026-12-29/run389.py,135,summarize,d95d6e298a89,未测,净值输入或自定义结构
+holm,docs/research/long-term-domestic-2026-12-29/run389.py,168,holm,c401d5b1f707,一致,输入 dict
+stats,docs/research/lowvol-broad-2026-12-16/run.py,86,stats,09cbf82d2472,未测,净值输入或自定义结构
+sim_cost,docs/research/lowvol-broad-2026-12-16/run.py,103,simulate,426df2823963,,
+read,docs/research/lowvol-core-cn-2026-11-28/count.py,16,load_csi,915b0ecec5ca,,
+read,docs/research/lowvol-core-cn-2026-11-28/replication/compare.py,20,load,5bbb3f8c8e25,,
+read,docs/research/lowvol-core-cn-2026-11-28/replication/run.py,44,load_indices,c92452fc06d3,,
+nw_t,docs/research/lowvol-core-cn-2026-11-28/replication/run.py,94,newey_west,8c5c76a6864a,未测,TypeError: 'int' object is not iterable
+cagr,docs/research/lowvol-core-cn-2026-11-28/replication/run.py,112,annualized,b238de7d072b,一致,P=252
+stats,docs/research/lowvol-core-cn-2026-11-28/replication/run.py,116,metrics,68dc3b993bab,未测,TypeError: metrics() takes 1 positional argument but 3 were given
+mdd,docs/research/lowvol-core-cn-2026-11-28/replication/run.py,706,drawdown,b69b6a85669c,一致,nav/2d
+cagr,docs/research/managed-futures-2026-11-28/calib.py,94,cagr,e5c9ed0b76b5,一致,P=12
+mdd,docs/research/managed-futures-2026-11-28/calib.py,102,mdd_mat,a85d8665981a,一致,returns/ndarray
+stats,docs/research/managed-futures-2026-11-28/calib.py,120,stats,cc91de4c23ec,未测,不含回撤
+nw_t,docs/research/managed-futures-2026-11-28/calib.py,132,nw_p,c5e5927317ba,未测,TypeError: nw_p() takes 1 positional argument but 2 were given
+sha256,docs/research/managed-futures-2026-11-28/run.py,84,sha256,90c8d356fee4,,
+cagr,docs/research/managed-futures-2026-11-28/run.py,116,cagr,1aea7fce84eb,一致,P=12
+mdd,docs/research/managed-futures-2026-11-28/run.py,120,mdd,cdbc74473557,一致,returns/ndarray
+sharpe,docs/research/managed-futures-2026-11-28/run.py,136,sharpe,385a907830a8,一致,超额÷超额标准差 P=12
+nw_t,docs/research/managed-futures-2026-11-28/run.py,141,nw_p,2bbb49d702fe,一致,ndarray lag=3
+read,docs/research/managed-futures-2026-11-28/run.py,182,read_tsmom,048b4fa46c98,,
+read,docs/research/managed-futures-2026-11-28/run.py,215,read_century,239b299f1973,,
+read,docs/research/managed-futures-2026-11-28/run.py,248,read_etf,ce364c0416a2,,
+sim_cost,docs/research/managed-futures-2026-11-28/run.py,370,simulate,893ae9efc393,,
+stats,docs/research/managed-futures-2026-11-28/run.py,393,summary,48d5821b505a,未测,不含回撤
+bootstrap,docs/research/minvol-intl-v2-2026-12-05/replicate.py,130,bootstrap,bab340296168,,
+holm,docs/research/minvol-intl-v2-2026-12-05/replicate.py,153,holm,f74c3fe425d0,一致,输入 dict
+stats,docs/research/minvol-intl-v2-2026-12-05/run.py,52,stats,ab17aa4c9036,一致,returns/ndarray
+holm,docs/research/minvol-intl-v2-2026-12-05/run.py,179,holm,f0d5b18b0434,一致,输入 dict
+read,docs/research/minvol-intl-v2-2026-12-05/run.py,196,load_inputs,76a936b58756,,
+sim_cost,docs/research/money-credit-cn-2026-11-30/replicate.py,92,simulate,9446c44471e8,,
+stats,docs/research/money-credit-cn-2026-11-30/replicate.py,110,stats,48013f93da6b,未测,TypeError: stats() takes 2 positional arguments but 3 were given
+mdd,docs/research/money-credit-cn-2026-11-30/replicate.py,124,mdd_only,0f2bff39db99,一致,returns/ndarray
+stats,docs/research/money-credit-cn-2026-11-30/run.py,260,metrics,5698264d0638,未测,"IndexError: only integers, slices (`:`), ellipsis (`...`), numpy.newaxis (`None`"
+mdd,docs/research/money-credit-cn-2026-11-30/run.py,279,mdd_of,f82c3af62adf,一致,returns/ndarray
+holm,docs/research/money-credit-cn-2026-11-30/run.py,370,holm,96b9b350898b,一致,输入 list
+read,docs/research/mood-composite-2026-12-23/features.py,53,load,e449150ea48f,,
+nw_t,docs/research/mood-composite-2026-12-23/ledger.py,10,hac_t,21edd3dc1f40,一致,ndarray lag=20
+sim_cost,docs/research/multi-factor-combo-cn-2026-12-16/run.py,171,simulate,d5a672b8e941,,
+read,docs/research/nasdaq-semis-heat-2026-11-26/inputs/build.py,51,read_fred,133285d33f87,,
+read,docs/research/nasdaq-semis-heat-2026-11-26/inputs/build.py,59,read_yahoo,a26ca7d85310,,
+read,docs/research/nasdaq-semis-heat-2026-11-26/inputs/build.py,85,read_nasdaq,0e713a5d5597,,
+read,docs/research/nasdaq-semis-heat-2026-11-26/inputs/fetch.py,61,fetch,97546dc08374,,
+holm,docs/research/nasdaq-semis-heat-2026-11-26/run.py,122,holm,2ad4aa9fafac,一致,输入 dict
+read,docs/research/objective-rescore-2026-12-06/scripts/dd.py,15,load,f55521c75a1c,,
+read,docs/research/objective-rescore-2026-12-06/scripts/purebeta.py,15,load,f55521c75a1c,,
+read,docs/research/objective-rescore-2026-12-06/scripts/stress.py,15,load,f55521c75a1c,,
+read,docs/research/option-hedge-2026-11-26/inputs/build.py,48,load_cboe,167b0deb788a,,
+read,docs/research/option-hedge-2026-11-26/inputs/build.py,68,load_yahoo_chart,492e32c0cdd6,,
+read,docs/research/option-hedge-2026-11-26/inputs/build.py,79,load_spx_repo,cee9cc105dec,,
+read,docs/research/option-hedge-2026-11-26/inputs/build.py,84,load_all,9e53a3a5eef0,,
+read,docs/research/option-hedge-2026-11-26/inputs/fetch.py,34,fetch,e448174c8dc6,,
+read,docs/research/option-hedge-2026-11-26/run.py,56,load_cboe,1fa251258fb5,,
+sha256,docs/research/option-income-us-2026-11-30/build.py,31,sha,fe7b0d31661d,,
+read,docs/research/option-income-us-2026-11-30/build.py,47,read_master_monthly,d2481e3212f6,,
+read,docs/research/option-income-us-2026-11-30/build.py,65,read_cdn,8f388d19e528,,
+read,docs/research/option-income-us-2026-11-30/build.py,81,read_put_daily_old,865262fbb482,,
+read,docs/research/option-income-us-2026-11-30/build.py,92,read_yahoo,36d31bf81368,,
+sha256,docs/research/option-income-us-2026-11-30/common.py,34,_sha,fe7b0d31661d,,
+read,docs/research/option-income-us-2026-11-30/common.py,38,load_modules,c5f7e267875e,,
+sha256,docs/research/option-income-us-2026-11-30/fetch_inputs.py,37,sha,fe7b0d31661d,,
+cagr,docs/research/option-income-us-2026-11-30/replicate.py,111,cagr,153b78954152,一致,P=12
+mdd,docs/research/option-income-us-2026-11-30/replicate.py,115,mdd,2055c7133f40,一致,returns/ndarray
+sharpe,docs/research/option-income-us-2026-11-30/replicate.py,120,sharpe,92d310505532,未测,"第二参数是日期 ['r', 'ms']，需要同文件现金数据"
+bootstrap,docs/research/option-income-us-2026-11-30/replicate.py,196,boot,c37bcc5756ef,,
+mdd,docs/research/option-income-us-2026-11-30/replicate.py,226,dd,0cf62d0c7c02,一致,nav/series
+mdd,docs/research/option-income-us-2026-11-30/run.py,139,mdd_list,0ccb24ab36d4,未测,TypeError: mdd_list() takes 1 positional argument but 3 were given
+bootstrap,docs/research/option-income-us-2026-11-30/run.py,156,boot_p,b53115cd744d,,
+holm,docs/research/option-income-us-2026-11-30/run.py,180,holm,96b9b350898b,一致,输入 list
+mdd,docs/research/option-income-us-2026-11-30/run.py,189,daily_mdd,bcad06047d59,未测,TypeError: daily_mdd() takes 2 positional arguments but 3 were given
+mdd,docs/research/option-income-us-2026-11-30/run.py,192,mdd,9e151c4fcd8b,未测,TypeError: mdd() takes 1 positional argument but 3 were given
+sha256,docs/research/option-sentiment-us-2026-11-30/build_inputs.py,26,sha,fe7b0d31661d,,
+read,docs/research/option-sentiment-us-2026-11-30/build_inputs.py,30,read,a4866567714b,,
+stats,docs/research/option-sentiment-us-2026-11-30/replicate.py,77,metrics,4387fa617bdf,未测,TypeError: metrics() takes 2 positional arguments but 3 were given
+cagr,docs/research/option-sentiment-us-2026-11-30/run.py,71,cagr,2fa55003f282,未测,"需要 2 个参数 ['series', 'ms']"
+mdd,docs/research/option-sentiment-us-2026-11-30/run.py,75,mdd,34d2a8d4995e,未测,TypeError: mdd() takes 2 positional arguments but 3 were given
+sha256,docs/research/option-sentiment-us-2026-11-30/signals.py,29,_sha,fe7b0d31661d,,
+read,docs/research/option-sentiment-us-2026-11-30/signals.py,39,load_raw,212f3ce9c6c3,,
+mdd,docs/research/options-calendar-frontier-2026-12-06/replicate.py,58,dd,a253984de731,一致,returns/ndarray
+mdd,docs/research/options-calendar-frontier-2026-12-06/run.py,42,maxdd,71e98582bc9b,未测,TypeError: maxdd() takes 1 positional argument but 3 were given
+sharpe,docs/research/options-calendar-frontier-2026-12-06/run.py,46,sharpe,45eb6b82f27e,一致,超额÷超额标准差 P=12
+read,docs/research/options-calendar-frontier-2026-12-06/run.py,61,load_intl,b4d5be29bf34,,
+nw_t,docs/research/options-calendar-frontier-2026-12-06/run.py,317,nw_t,d16255fa6663,未测,ValueError: all the input array dimensions except for the concatenation axis mus
+read,docs/research/overview-backtests-2026-12-16/run.py,14,read,16af018266ef,,
+stats,docs/research/overview-backtests-2026-12-16/run.py,18,metrics,5b19f530dd47,未测,不含回撤
+stats,docs/research/overview-backtests-2026-12-16/run.py,28,stats,17bd4b65fd95,未测,净值输入或自定义结构
+read,docs/research/owner-portfolio-rescore-2026-12-22/scripts/verify_page.py,11,load,a5cccc8da8ed,,
+mdd,docs/research/owner-portfolio-rescore-2026-12-22/scripts/verify_page.py,44,drawdown,6c6621daa406,口径不同,nav/ndarray 取正数
+sha256,docs/research/portfolio-modules-2026-11-29/diagnose.py,89,sha256,fe7b0d31661d,,
+cagr,docs/research/portfolio-modules-2026-11-29/diagnose.py,107,cagr,276c4e02323c,一致,P=12
+mdd,docs/research/portfolio-modules-2026-11-29/diagnose.py,114,mdd,0f2bff39db99,一致,returns/ndarray
+read,docs/research/portfolio-modules-2026-11-29/diagnose.py,241,read_legs,c70f8ca8b7d0,,
+read,docs/research/portfolio-modules-2026-11-29/diagnose.py,290,read_tsmom,2a811f10b692,,
+bootstrap,docs/research/portfolio-modules-2026-11-29/diagnose.py,624,boot_ci,2eb96731b551,,
+sha256,docs/research/portfolio-modules-2026-11-29/rerun_frozen.py,93,sha,fe7b0d31661d,,
+sim_cost,docs/research/portfolio-sizing-2026-11-30/run.py,65,simulate,2c93a657f8d0,,
+stats,docs/research/portfolio-sizing-2026-11-30/run.py,78,stats,97ad55a12a62,未测,净值输入或自定义结构
+sha256,docs/research/predictor-zoo-us-2026-11-30/build_inputs.py,37,sha,fe7b0d31661d,,
+read,docs/research/predictor-zoo-us-2026-11-30/build_inputs.py,48,read_sheet,28c8b13cc407,,
+sha256,docs/research/predictor-zoo-us-2026-11-30/common.py,57,sha256,fe7b0d31661d,,
+sha256,docs/research/predictor-zoo-us-2026-11-30/common.py,61,check_sha,8c4aa3028817,,
+read,docs/research/predictor-zoo-us-2026-11-30/common.py,82,load_raw,9cf300a50cee,,
+read,docs/research/predictor-zoo-us-2026-11-30/common.py,148,load_portfolio,02348182e4fb,,
+sha256,docs/research/profit-cycle-cn-2026-12-16/fetch.py,28,sha,25b5c9eaf8c6,,
+sim_cost,docs/research/profit-cycle-cn-2026-12-16/replicate.py,205,simulate,dc89cfb930d4,,
+stats,docs/research/profit-cycle-cn-2026-12-16/run.py,187,metrics,f8b2806897c9,未测,"IndexError: only integers, slices (`:`), ellipsis (`...`), numpy.newaxis (`None`"
+mdd,docs/research/profit-cycle-cn-2026-12-16/run.py,209,mdd_of,f82c3af62adf,一致,returns/ndarray
+cagr,docs/research/profit-cycle-cn-2026-12-16/run.py,215,cagr_of,fe94bcdcd80d,一致,按日历天 365.25
+holm,docs/research/profit-cycle-cn-2026-12-16/run.py,300,holm,96b9b350898b,一致,输入 list
+sim_cost,docs/research/qdii-premium-2026-11-30/replicate.py,110,simulate,19955cbff401,,
+read,docs/research/qqq-spy-pe-2026-12-16/audit.py,5,read,ac3d6699ea88,,
+read,docs/research/qqq-spy-pe-2026-12-16/backtest.py,14,read_monthly,bf07a120991b,,
+sim_cost,docs/research/qqq-spy-pe-2026-12-16/backtest.py,113,simulate,af49f8dd372b,,
+read,docs/research/qqq-spy-pe-2026-12-16/cross/audit.py,6,read,6af558f90154,,
+read,docs/research/qqq-spy-pe-2026-12-16/cross/backtest.py,32,load_daily,15602674cfb6,,
+sim_cost,docs/research/qqq-spy-pe-2026-12-16/cross/backtest.py,91,simulate,318f12b7aa15,,
+stats,docs/research/qqq-spy-pe-2026-12-16/cross/backtest.py,111,metrics,9fb5b372eba9,未测,净值输入或自定义结构
+read,docs/research/qqq-spy-pe-2026-12-16/cross/build_daily.py,17,load,66bc2dbc2c53,,
+read,docs/research/qqq-spy-pe-2026-12-16/defense/audit.py,5,read,6af558f90154,,
+sim_cost,docs/research/qqq-spy-pe-2026-12-16/defense/audit.py,32,trade,90bccc18b8ea,,
+mdd,docs/research/qqq-spy-pe-2026-12-16/defense/qqq_defense.py,145,mdd,a74d75d7808f,一致,nav/ndarray
+stats,docs/research/qqq-spy-pe-2026-12-16/defense/qqq_defense.py,157,metrics,48f9a5ecb1a4,未测,不含回撤
+read,docs/research/qqq-spy-pe-2026-12-16/dual/audit_dual.py,6,read,ac3d6699ea88,,
+bootstrap,docs/research/qqq-spy-pe-2026-12-16/dual/dual.py,49,bootstrap,7add60488ae5,,
+read,docs/research/qqq-spy-pe-2026-12-16/export_ui.py,25,read_csv,364af63807ba,,
+read,docs/research/qqq-spy-pe-2026-12-16/extract_pe.py,4,read,d53166d9687f,,
+read,docs/research/qqq-spy-pe-2026-12-16/ma/audit.py,6,read,ac3d6699ea88,,
+sim_cost,docs/research/qqq-spy-pe-2026-12-16/ma/audit.py,41,simulate,8ab8d64b95d8,,
+read,docs/research/qqq-spy-pe-2026-12-16/ma/backtest.py,17,load,d4e24a83be16,,
+sim_cost,docs/research/qqq-spy-pe-2026-12-16/ma/backtest.py,86,simulate,9122cc86540e,,
+mdd,docs/research/qqq-spy-pe-2026-12-16/ma/backtest.py,117,mdd,17c4d5c56452,一致,nav/ndarray
+stats,docs/research/qqq-spy-pe-2026-12-16/ma/backtest.py,126,metrics,ab99195fc99e,未测,不含回撤
+stats,docs/research/qqq-spy-pe-2026-12-16/ma/review_report.py,25,stats,33f5f2e487e9,未测,不含回撤
+read,docs/research/qqq-spy-pe-2026-12-16/memory/audit.py,6,read,ac3d6699ea88,,
+sim_cost,docs/research/qqq-spy-pe-2026-12-16/memory/backtest.py,64,simulate,ee0c005edc88,,
+stats,docs/research/qqq-spy-pe-2026-12-16/memory/backtest.py,80,metrics,b381a7a73de9,未测,需要 4 个参数
+stats,docs/research/qqq-spy-pe-2026-12-16/memory/review_report.py,5,summary,20d721c86fbd,未测,不含回撤
+read,docs/research/qqq-spy-pe-2026-12-16/triple/triple.py,15,read,258135efe657,,
+sim_cost,docs/research/qqq-spy-pe-2026-12-16/triple/triple.py,108,simulate,e2051bc25309,,
+sha256,docs/research/recent-health-2026-11-30/run.py,40,sha,fe7b0d31661d,,
+stats,docs/research/recent-health-2026-11-30/run.py,53,mstats,b8d09135a635,一致,returns/ndarray
+stats,docs/research/recent-health-2026-11-30/run.py,62,dstats,910100ccc382,未测,需要 3 个参数
+sim_cost,docs/research/recent-health-2026-11-30/run.py,607,unit_cost,d100e0d092a0,,
+read,docs/research/reliability-audit-2026-12-05/run.py,67,load,6c14d1d62a64,,
+mdd,docs/research/reliability-audit-2026-12-05/run.py,287,mdd,a253984de731,一致,returns/ndarray
+cagr,docs/research/reliability-audit-2026-12-05/run.py,292,cagr,e5c9ed0b76b5,一致,P=12
+nw_t,docs/research/reliability-audit-2026-12-05/run.py,155,nw_t,40f7df392b3a,口径不同,ndarray lag=12 自协方差除以 n-k
+sha256,docs/research/return-objective-2026-11-28/build_inputs.py,26,sha,25b5c9eaf8c6,,
+stats,docs/research/return-objective-2026-11-28/run.py,118,stats,ef21a89c1f8a,未测,需要 3 个参数
+read,docs/research/return-objective-2026-11-28/run.py,329,read,ddf817edc7fb,,
+bootstrap,docs/research/role-portfolio-2026-12-23/run.py,22,boot,b93da49e1aad,,
+stats,docs/research/role-portfolio-2026-12-23/verify.py,61,stats,5b6c87d00c31,未测,净值输入或自定义结构
+bootstrap,docs/research/role-portfolio-2026-12-23/verify.py,102,bootstrap,044ffa0b34f1,,
+read,docs/research/rotation-frontier-2026-12-06/replicate.py,36,read_inputs,fd3a104f3cea,,
+sha256,docs/research/rotation-frontier-2026-12-06/run.py,50,sha,25b5c9eaf8c6,,
+read,docs/research/rotation-frontier-2026-12-06/run.py,55,read_kf_daily,0e2e1755f7d0,,
+read,docs/research/rotation-frontier-2026-12-06/run.py,79,load,98476f2b9270,,
+stats,docs/research/rotation-frontier-2026-12-06/run.py,147,stats,b895d71095cb,一致,returns/series
+mdd,docs/research/rotation-frontier-2026-12-06/run.py,158,mdd,5e0ba3e89cc1,一致,returns/ndarray
+cagr,docs/research/rotation-frontier-2026-12-06/run.py,163,cagr,1f7ef4db7fe2,一致,P=12
+holm,docs/research/rotation-frontier-2026-12-06/run.py,283,holm,c0c92793b1b4,一致,输入 dict
+cagr,docs/research/rotation-generalize-2026-11-30/replicate.py,198,ann_of,bf2531c7beab,一致,周期由调用方传 T
+read,docs/research/rotation-generalize-2026-11-30/run.py,21,load_inputs,4664a335ef79,,
+stats,docs/research/rotation-generalize-2026-11-30/run.py,233,stats,02addc4c5d8c,一致,returns/ndarray
+read,docs/research/sector-early-climb-2026-11-29/run.py,34,load,b125b53a3ade,,
+stats,docs/research/sector-early-climb-2026-11-29/run.py,155,stats,6375be807b32,一致,returns/series
+holm,docs/research/sector-early-climb-2026-11-29/run.py,176,holm,2ad4aa9fafac,一致,输入 dict
+read,docs/research/sector-rotation-2026-11-26/run.py,29,load,866f1db2067b,,
+stats,docs/research/sector-rotation-2026-11-26/run.py,96,stats,8a8d1407ed20,一致,returns/series
+holm,docs/research/sector-rotation-2026-11-26/run.py,114,holm,2ad4aa9fafac,一致,输入 dict
+stats,docs/research/sell-in-may-intl-2026-11-30/replicate.py,72,metrics,7a7f66650e45,一致,returns/ndarray
+read,docs/research/sell-in-may-intl-2026-11-30/run.py,30,load_levels,8375fd604971,,
+cagr,docs/research/sell-in-may-intl-2026-11-30/run.py,83,ann,cd8d8db96fd3,一致,P=12
+mdd,docs/research/sell-in-may-intl-2026-11-30/run.py,88,mdd,241b12101fad,一致,returns/ndarray
+sharpe,docs/research/sell-in-may-intl-2026-11-30/run.py,94,sharpe,c34e2c5555d0,一致,超额÷超额标准差 P=12
+stats,docs/research/sell-in-may-intl-2026-11-30/run.py,100,stats,7f018ca672c0,未测,不含回撤
+nw_t,docs/research/sell-in-may-intl-2026-11-30/run.py,333,nw_t,d7e7080aeb2c,一致,ndarray lag=6
+sim_cost,docs/research/semiannual-2026-12-16/run.py,27,simulate,82ec76390758,,
+stats,docs/research/semiannual-2026-12-16/run.py,96,metrics,95912d071624,未测,净值输入或自定义结构
+sha256,docs/research/sentiment-us-2026-11-30/build_inputs.py,32,sha,fe7b0d31661d,,
+read,docs/research/sentiment-us-2026-11-30/replicate.py,16,read_snapshot,62f7433f75d5,,
+stats,docs/research/sentiment-us-2026-11-30/replicate.py,62,summarize,02f97eb2709c,一致,returns/ndarray
+read,docs/research/sentiment-us-2026-11-30/run.py,48,load,94c2000b1f8f,,
+stats,docs/research/sentiment-us-2026-11-30/run.py,113,stats,300dc7351523,未测,不含回撤
+cagr,docs/research/shibor-rotation-cn-2026-12-14/run.py,169,cagr,aaeb23306ee5,未测,TypeError: unsupported operand type(s) for +: 'int' and 'list'
+mdd,docs/research/shibor-rotation-cn-2026-12-14/run.py,173,mdd,7c2b71e54845,口径不同,returns/ndarray 取正数
+sharpe,docs/research/shibor-rotation-cn-2026-12-14/run.py,187,sharpe,206968cbd5fc,未测,"第二参数是日期 ['r', 'dates']，需要同文件现金数据"
+stats,docs/research/shibor-rotation-cn-2026-12-14/run.py,196,stats,370570b613d1,未测,不含回撤
+read,docs/research/short-term-abnormal-2026-12-28/best_docs342.py,14,fetch,2f3399cdcbfe,,
+stats,docs/research/short-term-abnormal-2026-12-28/check342.py,9,summarize,b514cf6e2fb4,未测,不含回撤
+read,docs/research/short-term-abnormal-2026-12-28/docs342.py,14,fetch,027d762aea14,,
+read,docs/research/short-term-abnormal-2026-12-28/explain342.py,13,read,6b4b92e4c246,,
+read,docs/research/short-term-abnormal-2026-12-28/fetch342.py,15,fetch,e16507fe0745,,
+sha256,docs/research/short-term-abnormal-2026-12-28/study342.py,20,digest,9a2b00ab8852,,
+sim_cost,docs/research/short-term-absorption-2026-12-25/checks204.py,11,match,303864c6a9b1,,
+read,docs/research/short-term-absorption-2026-12-25/stats204.py,9,load_events,893dcb50c778,,
+stats,docs/research/short-term-absorption-2026-12-26/absorb264.py,319,stats,c98583c2c966,未测,不含回撤
+read,docs/research/short-term-absorption-2026-12-26/check264.py,11,load,3c7952c9763e,,
+read,docs/research/short-term-ah-lead-2026-12-28/explain341.py,14,read,99e8ed380bd4,,
+sha256,docs/research/short-term-ah-lead-2026-12-28/study341.py,20,digest,0901fb8cf2c9,,
+read,docs/research/short-term-ah-lead-2026-12-28/test_ah341.py,9,read,c4571d327652,,
+read,docs/research/short-term-allot-2026-12-25/allot189.py,25,read,909c2c2a2d9d,,
+stats,docs/research/short-term-allot-2026-12-25/direction189.py,78,summarize,a233fd9c5d42,未测,不含回撤
+sim_cost,docs/research/short-term-allot-2026-12-25/pdf189.py,32,match,8837cd2d2672,,
+stats,docs/research/short-term-annual-letter-2026-12-27/audit299.py,20,stats,1fff5c547ad0,未测,不含回撤
+sim_cost,docs/research/short-term-annual-letter-2026-12-27/checkpdf299.py,24,match,bfb95e2300be,,
+read,docs/research/short-term-annual-letter-2026-12-27/fetch299.py,57,fetch,ff778f164c80,,
+sha256,docs/research/short-term-annual-letter-2026-12-27/reply299.py,20,digest,233d2fe69076,,
+read,docs/research/short-term-asia-closed-2026-12-27/audit298.py,17,load,f0661c970479,,
+read,docs/research/short-term-asia-closed-2026-12-27/closed298.py,26,read,cdd6ef1584ef,,
+read,docs/research/short-term-auction-2026-12-25/fetch181.py,20,fetch,34b36df14baa,,
+read,docs/research/short-term-auction-2026-12-25/fetch181.py,33,read,e2952275cad0,,
+stats,docs/research/short-term-auction-2026-12-25/study181.py,118,summarize,12e139b5b3fb,未测,不含回撤
+read,docs/research/short-term-auction-us-2026-12-29/study391.py,23,read,f0661c970479,,
+sim_cost,docs/research/short-term-auction-us-2026-12-29/study391.py,106,match,57c4b7a60a23,,
+stats,docs/research/short-term-auction-us-2026-12-29/study391.py,137,summary,ad1e5e3f674e,未测,不含回撤
+stats,docs/research/short-term-award-2026-12-27/audit305.py,98,summary,10461c199396,未测,不含回撤
+sha256,docs/research/short-term-award-2026-12-27/award305.py,20,digest,293098d5bc61,,
+read,docs/research/short-term-basis-carry-2026-12-27/audit278.py,23,load,241756256247,,
+sim_cost,docs/research/short-term-basis-carry-2026-12-27/audit278.py,31,sim,6e043aa0b204,,
+sim_cost,docs/research/short-term-basis-carry-2026-12-27/study278.py,59,fee,912af18fe92d,,
+holm,docs/research/short-term-basis-carry-2026-12-27/study278.py,199,holm,b36eaf116a70,一致,输入 dict
+stats,docs/research/short-term-basis-carry-2026-12-27/study278.py,206,stats,954dd43472e4,未测,不含回撤
+stats,docs/research/short-term-basis-carry-2026-12-27/study278.py,225,summarize,bf50714b94a3,未测,不含回撤
+sim_cost,docs/research/short-term-block-2026-12-25/account182.py,6,fees,859492d22014,,
+read,docs/research/short-term-bls-2026-12-27/check288.py,16,read,d4d43496f0b4,,
+read,docs/research/short-term-bls-2026-12-27/dates288.py,31,fetch,079ecb9bf60f,,
+read,docs/research/short-term-bls-2026-12-27/run288.py,20,load,492f949676c1,,
+holm,docs/research/short-term-bls-2026-12-27/run288.py,162,holm,b9a3c451144b,一致,输入 dict
+stats,docs/research/short-term-bls-2026-12-27/run288.py,185,summarize,a486a2f8f514,未测,不含回撤
+read,docs/research/short-term-bond-end-2026-12-25/capture.py,16,load,b09ab02c2df0,,
+sim_cost,docs/research/short-term-bond-end-2026-12-25/study180.py,59,trade,cf4e729d912d,,
+stats,docs/research/short-term-bond-end-2026-12-25/study180.py,127,summarize,e095a77fd3d6,未测,不含回撤
+stats,docs/research/short-term-brazil-2026-12-29/study398.py,160,summary,69caaabac02c,未测,不含回撤
+sim_cost,docs/research/short-term-brazil-odd-2026-12-29/odd406.py,82,match,e8b68ecfe81f,,
+nw_t,docs/research/short-term-brazil-odd-2026-12-29/odd406.py,136,hac,c1b34db57fb9,一致,ndarray lag=20
+stats,docs/research/short-term-brazil-odd-2026-12-29/odd406.py,153,summary,e81d66efdf2f,未测,TypeError: summary() takes 1 positional argument but 3 were given
+read,docs/research/short-term-brazil-pairs-2026-12-29/pairs402.py,26,load,ac69a77f2ad6,,
+stats,docs/research/short-term-brazil-pairs-2026-12-29/pairs402.py,174,stats,a55945888820,未测,TypeError: stats() takes 1 positional argument but 3 were given
+read,docs/research/short-term-breadth-2026-12-25/early/l177_early.py,16,read_basis_points,e0712388eafd,,
+read,docs/research/short-term-breadth-2026-12-25/modern/l177_modern_etf.py,18,load_modern,6a2bc512c893,,
+stats,docs/research/short-term-breadth-2026-12-25/modern/l177_modern_etf.py,56,summarize,9938d039b91b,未测,不含回撤
+read,docs/research/short-term-breadth-2026-12-25/study.py,20,read,6ba1b6ac4473,,
+sha256,docs/research/short-term-breadth-2026-12-25/study.py,24,digest,b6e76b05eb38,,
+nw_t,docs/research/short-term-breadth-2026-12-25/study.py,79,hac,397e3eb644cd,未测,AttributeError: 'numpy.ndarray' object has no attribute 'index'
+read,docs/research/short-term-bybit-2026-12-27/fetch301.py,34,fetch,48bae54c840d,,
+sha256,docs/research/short-term-bybit-2026-12-27/test_301.py,23,digest,6565738a6089,,
+stats,docs/research/short-term-bybit-2026-12-27/venue301.py,83,summarize,af76217a5964,未测,净值输入或自定义结构
+read,docs/research/short-term-cash-demand-2026-12-27/audit279.py,18,read,241756256247,,
+sim_cost,docs/research/short-term-cash-demand-2026-12-27/audit279.py,129,trade,de87548e72e9,,
+stats,docs/research/short-term-cash-demand-2026-12-27/audit279.py,234,summary,593f32bf2010,未测,不含回撤
+stats,docs/research/short-term-cash-demand-2026-12-27/study279.py,155,stats,c6443a8c1345,未测,不含回撤
+holm,docs/research/short-term-cash-demand-2026-12-27/study279.py,180,holm,b36eaf116a70,一致,输入 dict
+read,docs/research/short-term-cash-intraday-2026-12-28/audit338.py,19,read,64b1263e4019,,
+sim_cost,docs/research/short-term-cash-intraday-2026-12-28/intraday338.py,98,simulate,3ea5ec21445f,,
+read,docs/research/short-term-cb-auction-2026-12-25/vendor211.py,61,fetch,a5b981742804,,
+read,docs/research/short-term-cb-book-2026-12-25/etf210.py,12,fetch,5f87f4d3f4a5,,
+read,docs/research/short-term-cb-budget-2026-12-28/amount355.py,39,read,cdd6ef1584ef,,
+stats,docs/research/short-term-cb-budget-2026-12-28/budget355.py,49,stats,ea0842940f7e,未测,不含回撤
+stats,docs/research/short-term-cb-capital-2026-12-27/capital297.py,85,summarize,ce490362f04e,未测,净值输入或自定义结构
+sim_cost,docs/research/short-term-cb-capital-2026-12-27/capital297.py,96,simulate,fc23f71dd378,,
+sim_cost,docs/research/short-term-cb-capital-2026-12-27/capital297.py,133,fill,76eca333508f,,
+read,docs/research/short-term-cb-capital-2026-12-27/test_297.py,12,read,d6e7fa7a9e30,,
+stats,docs/research/short-term-cb-combined-2026-12-26/replay251.py,169,summary,d99425311858,未测,需要 3 个参数
+read,docs/research/short-term-cb-combined-2026-12-26/view251.py,8,read,91a5208cc4dd,,
+holm,docs/research/short-term-cb-convert-2026-12-25/stats212.py,105,holm,4f1d323373bc,一致,输入 dict_rows
+read,docs/research/short-term-cb-coupon-2026-12-26/check254.py,21,download,4462c02baac9,,
+read,docs/research/short-term-cb-coupon-2026-12-26/select254.py,18,load,19e63a0048b4,,
+sim_cost,docs/research/short-term-cb-coupon-2026-12-26/trade254.py,13,trade,34b13d2551b0,,
+stats,docs/research/short-term-cb-decisions-2026-12-25/diagnose209.py,84,summarize,a5f424cf85eb,未测,不含回撤
+read,docs/research/short-term-cb-decisions-2026-12-25/events209.py,217,load,5a584dc82fc7,,
+sim_cost,docs/research/short-term-cb-decisions-2026-12-25/trade209.py,15,trade,fc2837ae827e,,
+read,docs/research/short-term-cb-entitlement-2026-12-28/terms374.py,27,read,cdd6ef1584ef,,
+stats,docs/research/short-term-cb-exit-2026-12-27/stats283.py,12,summary,68c25a7d7f50,未测,净值输入或自定义结构
+read,docs/research/short-term-cb-fill-2026-12-25/fetch199.py,21,fetch,fbd5aacf7edf,,
+sim_cost,docs/research/short-term-cb-fill-2026-12-25/replay199.py,108,simulate,27a9e3dbfc26,,
+sha256,docs/research/short-term-cb-forward-2026-12-26/forward252.py,84,digest,fbd0da164dc1,,
+read,docs/research/short-term-cb-forward-2026-12-26/forward252.py,115,read,d0b5ffb4344a,,
+stats,docs/research/short-term-cb-forward-2026-12-26/score252.py,87,summary,92886947580f,未测,不含回撤
+read,docs/research/short-term-cb-history-2026-12-28/fetch356.py,109,download,2c7c9facdb7a,,
+stats,docs/research/short-term-cb-history-2026-12-28/history356.py,83,stats,7f6e45123766,未测,不含回撤
+read,docs/research/short-term-cb-history-2026-12-28/quote356.py,8,fetch,970ddd9fa9fc,,
+stats,docs/research/short-term-cb-holder-2026-12-26/run231.py,126,summary,d777ca9e768c,未测,不含回撤
+stats,docs/research/short-term-cb-holders-2026-12-26/audit256.py,140,summary,af534d4156ba,未测,不含回撤
+read,docs/research/short-term-cb-incidence-2026-12-28/sources375.py,22,read,cdd6ef1584ef,,
+read,docs/research/short-term-cb-incidence-2026-12-28/sources375.py,37,fetch,b5651808bfda,,
+sim_cost,docs/research/short-term-cb-index-2026-12-25/events207.py,106,trade,1408c53f7e15,,
+read,docs/research/short-term-cb-index-2026-12-25/fill207.py,16,fetch,2a935c4d04e5,,
+read,docs/research/short-term-cb-index-2026-12-25/lag207.py,13,fetch,a5177f16c3d7,,
+stats,docs/research/short-term-cb-index-2026-12-25/mechanism207.py,130,metrics,8dc2ae7e7c72,未测,不含回撤
+read,docs/research/short-term-cb-index-2026-12-25/pcf207.py,37,download,142c9fd76be9,,
+sim_cost,docs/research/short-term-cb-limit-2026-12-27/limit282.py,69,match,4f4c416b6879,,
+sim_cost,docs/research/short-term-cb-limit-2026-12-27/limit282.py,162,trade,2db806c8a030,,
+sim_cost,docs/research/short-term-cb-limit-2026-12-27/limit282.py,214,simulate,2e5cee2439f4,,
+read,docs/research/short-term-cb-limit-2026-12-27/stats282.py,11,load,2c86f55096ed,,
+nw_t,docs/research/short-term-cb-limit-2026-12-27/stats282.py,30,hac,903117206637,一致,ndarray lag=20
+holm,docs/research/short-term-cb-limit-2026-12-27/stats282.py,50,holm,45fd01cecee2,一致,输入 list
+stats,docs/research/short-term-cb-lottery-2026-12-28/lottery354.py,133,stats,6e6fe2354eac,未测,不含回撤
+stats,docs/research/short-term-cb-lottery-2026-12-28/lottery354.py,157,metrics,c841bb2f78ed,未测,不含回撤
+sim_cost,docs/research/short-term-cb-lottery-2026-12-28/lottery354.py,174,simulate,d65559266dd1,,
+sim_cost,docs/research/short-term-cb-lottery-2026-12-28/proof354.py,18,match,8954401643a2,,
+read,docs/research/short-term-cb-lottery-2026-12-28/terms354.py,34,fetch,3a7c7472b68a,,
+read,docs/research/short-term-cb-maturity-2026-12-26/fetch261.py,67,load,19e63a0048b4,,
+stats,docs/research/short-term-cb-maturity-2026-12-26/run261.py,186,summarize,89e0cc409d8f,未测,不含回撤
+stats,docs/research/short-term-cb-open-2026-12-27/bars284.py,100,summarize,9d431028f2ae,未测,不含回撤
+sim_cost,docs/research/short-term-cb-open-2026-12-27/path284.py,57,trade,59b9c6746151,,
+sim_cost,docs/research/short-term-cb-open-2026-12-27/path284.py,120,costs,0153c94f92e5,,
+read,docs/research/short-term-cb-open-2026-12-28/audit361.py,19,read,241756256247,,
+read,docs/research/short-term-cb-open-2026-12-28/risk361.py,73,load,fdfde3db11a6,,
+stats,docs/research/short-term-cb-open-2026-12-28/risk361.py,223,summary,9245da7a3b22,未测,不含回撤
+read,docs/research/short-term-cb-open-2026-12-28/source361.py,28,fetch,6a98572017eb,,
+stats,docs/research/short-term-cb-parity-2026-12-25/stats208.py,72,summarize,4e22c8fce2e2,未测,不含回撤
+stats,docs/research/short-term-cb-partials-2026-12-26/replay255.py,167,summary,9e24413c9834,未测,净值输入或自定义结构
+read,docs/research/short-term-cb-pause-issues-2026-12-29/fetch383.py,112,download,2c7c9facdb7a,,
+read,docs/research/short-term-cb-pause-issues-2026-12-29/quote383.py,8,fetch,970ddd9fa9fc,,
+read,docs/research/short-term-cb-pause-issues-2026-12-29/study383.py,38,read,cdd6ef1584ef,,
+read,docs/research/short-term-cb-peer-book-2026-12-26/check273.py,14,read,1b8475a00f90,,
+stats,docs/research/short-term-cb-peer-book-2026-12-26/check273.py,181,stats,f83ab8f97c3c,未测,不含回撤
+sim_cost,docs/research/short-term-cb-peer-book-2026-12-26/peer273.py,17,fills,75bdd9d086f6,,
+sim_cost,docs/research/short-term-cb-peer-book-2026-12-26/peer273.py,106,simulate,bfdbab26df37,,
+stats,docs/research/short-term-cb-peer-book-2026-12-26/peer273.py,196,metrics,d9f778f8e5db,未测,净值输入或自定义结构
+stats,docs/research/short-term-cb-peer-book-2026-12-26/peer273.py,239,summarize,512a9b44e717,未测,不含回撤
+read,docs/research/short-term-cb-peer-book-2026-12-26/source273.py,16,read,f0661c970479,,
+read,docs/research/short-term-cb-put-2026-12-27/pdf292.py,21,load,19e63a0048b4,,
+read,docs/research/short-term-cb-put-2026-12-27/pdf292.py,85,fetch,93449ef40d73,,
+read,docs/research/short-term-cb-rating-2026-12-26/select248.py,16,load,19e63a0048b4,,
+sim_cost,docs/research/short-term-cb-redemption-2026-12-26/match246.py,8,match,7cf48ba72401,,
+read,docs/research/short-term-cb-redemption-2026-12-26/render246.py,8,read,d98c773dd26e,,
+read,docs/research/short-term-cb-reserve-2026-12-28/reserve357.py,21,load,8e0e1507c9c8,,
+read,docs/research/short-term-cb-reserve-2026-12-29/reserve401.py,58,read_inputs,786b221c3270,,
+sim_cost,docs/research/short-term-cb-reserve-2026-12-29/reserve401.py,182,simulate,22fb6225cdd7,,
+read,docs/research/short-term-cb-reset-2026-12-26/select253.py,20,load,19e63a0048b4,,
+read,docs/research/short-term-cb-sale-2026-12-27/sale314.py,30,load,ed27a58c0033,,
+stats,docs/research/short-term-cb-sale-2026-12-27/sale314.py,213,summarize,4c94be17b2bf,未测,不含回撤
+stats,docs/research/short-term-cb-sale-2026-12-27/sale314.py,218,stats,e5c0a33ad4b8,未测,不含回撤
+holm,docs/research/short-term-cb-sale-2026-12-27/sale314.py,239,holm,195f56c64fc7,一致,输入 dict
+read,docs/research/short-term-cb-sale-2026-12-27/source314.py,68,fetch,5601e0953f4d,,
+read,docs/research/short-term-cb-strike-2026-12-29/audit384.py,22,load,cdd6ef1584ef,,
+sha256,docs/research/short-term-cb-strike-2026-12-29/study384.py,15,digest,5a69db29d67f,,
+stats,docs/research/short-term-cb-strike-2026-12-29/study384.py,181,stats,2e386d07e183,未测,不含回撤
+read,docs/research/short-term-cb-supply-2026-12-25/fetch197.py,25,read,f0661c970479,,
+read,docs/research/short-term-cb-supply-2026-12-25/fetch197.py,53,load,45a0c26ff834,,
+stats,docs/research/short-term-cb-supply-2026-12-25/sibling197.py,62,stats,6a00af10a616,未测,不含回撤
+read,docs/research/short-term-cb-synchronous-2026-12-26/fetch262.py,25,read,f0661c970479,,
+read,docs/research/short-term-cb-synchronous-2026-12-26/fetch262.py,43,load,c537313b4375,,
+read,docs/research/short-term-cb-synchronous-2026-12-26/fetch262.py,70,download,e1df757498d1,,
+stats,docs/research/short-term-cb-synchronous-2026-12-26/replay262.py,154,summarize,ed80bc0e38c8,未测,不含回撤
+sim_cost,docs/research/short-term-cb-synchronous-2026-12-26/replay262.py,46,simulate,f9250ed501bb,,
+stats,docs/research/short-term-cb-timing-2026-12-25/measure198.py,90,summarize,dbeb63eec631,未测,不含回撤
+read,docs/research/short-term-cb-turnover-2026-12-27/audit293.py,18,read,d2553c5f840e,,
+stats,docs/research/short-term-cb-turnover-2026-12-27/run293.py,173,summary,409c62c46d66,未测,净值输入或自定义结构
+stats,docs/research/short-term-cb-turnover-2026-12-27/stress293.py,79,stats,353735f8f160,未测,不含回撤
+read,docs/research/short-term-cb-turnover-2026-12-27/view293.py,10,load,be9ef4b8ad93,,
+stats,docs/research/short-term-cb-waiver-2026-12-26/check220.py,63,metrics,05938deff3f8,未测,不含回撤
+read,docs/research/short-term-cb-waiver-2026-12-26/stats220.py,14,load,631a7524f2c8,,
+stats,docs/research/short-term-cb-waiver-2026-12-26/stats220.py,92,summarize,00fc7bf66adf,未测,不含回撤
+read,docs/research/short-term-cb-waiver-2026-12-26/test_l220.py,11,read,3db4ac6ef295,,
+read,docs/research/short-term-cb-waiver-2026-12-26/verify220.py,20,read,251ca6eb5c62,,
+sim_cost,docs/research/short-term-cb-warning-2026-12-28/study353.py,74,match,4a285c6cfdb2,,
+read,docs/research/short-term-cny-calendar-2026-12-26/calendar268.py,43,load,f801b4363fe9,,
+stats,docs/research/short-term-cny-calendar-2026-12-26/calendar268.py,210,summary,281a3d075af7,未测,不含回撤
+stats,docs/research/short-term-cny-calendar-2026-12-26/calendar268.py,252,stats,46909e63aa54,未测,不含回撤
+sim_cost,docs/research/short-term-cny-cross-2026-12-25/execution187.py,17,fee,3b4a9e1126db,,
+read,docs/research/short-term-cny-cross-2026-12-25/fetch187.py,7,fetch,24040fde6f60,,
+read,docs/research/short-term-cny-cross-2026-12-25/replay187.py,15,load,f0661c970479,,
+stats,docs/research/short-term-cny-cross-2026-12-25/replay187.py,108,summary,24a198d61b4a,未测,不含回撤
+read,docs/research/short-term-cny-cross-2026-12-25/verify187.py,10,read,36544a4ed2e0,,
+read,docs/research/short-term-cny-etf-2026-12-25/crosscheck.py,13,fetch,86eb3cb02356,,
+stats,docs/research/short-term-cny-etf-2026-12-25/replay.py,46,stats,2695d7805ae6,未测,不含回撤
+read,docs/research/short-term-cny-fills-2026-12-26/check271.py,16,read,241756256247,,
+sim_cost,docs/research/short-term-cny-fills-2026-12-26/fills271.py,116,cost,836f3a9e095e,,
+stats,docs/research/short-term-cny-fills-2026-12-26/fills271.py,210,summary,ea622df1bfc1,未测,不含回撤
+read,docs/research/short-term-cny-fills-2026-12-26/source271.py,17,fetch,5abd3e5d321a,,
+stats,docs/research/short-term-cny-industry-2026-12-25/stats194.py,16,metrics,9cbacd67078f,未测,不含回撤
+read,docs/research/short-term-cny-minute-2026-12-25/data203.py,24,read,241756256247,,
+read,docs/research/short-term-cny-minute-2026-12-25/data203.py,60,fetch,adfd9393928a,,
+sim_cost,docs/research/short-term-cny-minute-2026-12-25/execute203.py,49,fee,0d3ad0bed081,,
+sim_cost,docs/research/short-term-cny-minute-2026-12-25/execute203.py,61,match,d2c0621c012a,,
+stats,docs/research/short-term-cny-minute-2026-12-25/execute203.py,275,stats,90219165ae71,未测,不含回撤
+sim_cost,docs/research/short-term-cny-minute-2026-12-25/execute203.py,163,trade,ed77bb07bd28,,
+sim_cost,docs/research/short-term-cny-minute-2026-12-25/execute203.py,232,slip,924bd5910042,,
+read,docs/research/short-term-cny-nav-2026-12-27/audit312.py,26,read,ed27a58c0033,,
+stats,docs/research/short-term-cny-nav-2026-12-27/audit312.py,170,summarize,30e8a28a63a9,未测,不含回撤
+read,docs/research/short-term-cny-nav-2026-12-27/fetch312.py,17,fetch,7daefc6f9991,,
+read,docs/research/short-term-cny-pairs-2026-12-28/panel351.py,31,read,3b61265fb322,,
+sim_cost,docs/research/short-term-cny-pairs-2026-12-28/panel351.py,120,match,f31ea93db315,,
+stats,docs/research/short-term-cny-pairs-2026-12-28/publish351.py,51,stats,06acd0cab330,未测,不含回撤
+stats,docs/research/short-term-cny-pairs-2026-12-28/stats351.py,91,summarize,dcdf3e6bc329,未测,不含回撤
+read,docs/research/short-term-cny-quotes-2026-12-28/audit326.py,14,load,21861808c5ca,,
+read,docs/research/short-term-cny-quotes-2026-12-28/fetch326.py,48,read,a00532837b95,,
+sim_cost,docs/research/short-term-cny-quotes-2026-12-28/quotes326.py,128,trade,2e83ef7d77a1,,
+stats,docs/research/short-term-cny-quotes-2026-12-28/quotes326.py,188,summary,e8cd0ccf5707,未测,不含回撤
+stats,docs/research/short-term-cny-quotes-2026-12-28/stress326.py,51,summarize,20a3da7ff955,未测,不含回撤
+stats,docs/research/short-term-cny-rebound-2026-12-27/rebound290.py,24,summarize,ddcb034e5d08,未测,不含回撤
+read,docs/research/short-term-cny-rebound-2026-12-27/rebound290.py,54,load_indices,4a3267ffce11,,
+sim_cost,docs/research/short-term-cny-rebound-2026-12-27/rebound290.py,215,fee,6631d7b0a9f5,,
+read,docs/research/short-term-cny-rebound-2026-12-27/view290.py,9,read,6f3b67618ff7,,
+sim_cost,docs/research/short-term-cny-spread-2026-12-26/check267.py,83,cost,2dd5fceafe88,,
+sim_cost,docs/research/short-term-cny-spread-2026-12-26/spread267.py,27,fee,5fc1d70bb60b,,
+read,docs/research/short-term-cny-spread-2026-12-26/spread267.py,35,load,529ef3123fab,,
+mdd,docs/research/short-term-cny-spread-2026-12-26/spread267.py,209,drawdown,c8dff56e8293,一致,nav/ndarray
+stats,docs/research/short-term-cny-spread-2026-12-26/spread267.py,218,stats,3f13c5faaa1d,未测,不含回撤
+read,docs/research/short-term-conversion-sale-2026-12-26/convert227.py,37,load,9476ba591d31,,
+holm,docs/research/short-term-conversion-sale-2026-12-26/stats227.py,152,holm,93c7956fcf80,一致,输入 dict
+stats,docs/research/short-term-credit-discount-2026-12-26/credit260.py,223,summarize,a46f187289bf,未测,不含回撤
+read,docs/research/short-term-credit-discount-2026-12-26/fetch260.py,24,read,f0661c970479,,
+read,docs/research/short-term-credit-discount-2026-12-26/fetch260.py,82,fetch,12f7d6650ca6,,
+read,docs/research/short-term-csi-calendar-2026-12-26/test_l222.py,15,read,91a5208cc4dd,,
+sim_cost,docs/research/short-term-csi-calendar-2026-12-26/windows222.py,63,trade,e07bd29b1de0,,
+read,docs/research/short-term-dispersion-2026-12-25/l170_dispersion.py,39,load,bc1b3fd0936c,,
+nw_t,docs/research/short-term-dispersion-2026-12-25/l170_dispersion.py,114,hac,84e1eb504159,未测,TypeError: 'int' object is not subscriptable
+holm,docs/research/short-term-dispersion-2026-12-25/l170_dispersion.py,125,holm,442d9fc75174,一致,输入 list
+stats,docs/research/short-term-dispersion-2026-12-25/l170_dispersion.py,156,metrics,40b5cd6c004c,未测,需要 5 个参数
+sim_cost,docs/research/short-term-dispersion-cross-2026-12-25/l172.py,73,trades,daba5e2baffe,,
+stats,docs/research/short-term-dispersion-cross-2026-12-25/l172.py,101,stats,37d3cbe892c9,未测,不含回撤
+sha256,docs/research/short-term-dividend-clock-2026-12-29/study385.py,21,digest,933cb713ca5c,,
+sim_cost,docs/research/short-term-dividend-clock-2026-12-29/study385.py,104,fill,c09fc76cee4d,,
+stats,docs/research/short-term-dividend-clock-2026-12-29/study385.py,192,summarize,867013cf81b5,未测,不含回撤
+read,docs/research/short-term-dividend-fifo-2026-12-29/audit393.py,29,read,9b7200ff3207,,
+stats,docs/research/short-term-dividend-fifo-2026-12-29/audit393.py,148,summary,5439f0dfdb7a,未测,不含回撤
+sha256,docs/research/short-term-dividend-frequency-2026-12-29/study386.py,27,digest,6f4818724285,,
+stats,docs/research/short-term-dividend-frequency-2026-12-29/study386.py,65,summary,bdb43a3f52b1,未测,不含回撤
+read,docs/research/short-term-domestic-event-2026-12-29/study408.py,17,read,a4f795855a75,,
+sim_cost,docs/research/short-term-domestic-event-2026-12-29/study408.py,28,fee,750cba31cdd3,,
+sim_cost,docs/research/short-term-domestic-event-2026-12-29/study408.py,32,trade,ff4d40c2b82d,,
+stats,docs/research/short-term-domestic-event-2026-12-29/study408.py,138,stats,46c8065dd8bb,未测,不含回撤
+stats,docs/research/short-term-domestic-event-2026-12-29/study408.py,158,summary,31875c48f831,未测,不含回撤
+sim_cost,docs/research/short-term-drug-2026-12-27/audit317.py,12,slip,cca1bf83e3eb,,
+read,docs/research/short-term-drug-2026-12-27/docs317.py,29,fetch,66b8e81d485c,,
+sha256,docs/research/short-term-drug-2026-12-27/study317.py,20,digest,6c8fd5ecf766,,
+read,docs/research/short-term-drug-2026-12-27/test_l317.py,12,read,cb47e34aa6b5,,
+read,docs/research/short-term-ecb-2026-12-27/audit302.py,78,load,1625883cd6cb,,
+read,docs/research/short-term-ecb-2026-12-27/dates302.py,20,read_day,4a194eae9149,,
+read,docs/research/short-term-entry-clock-2026-12-26/fetch243.py,58,fetch,29554c472d14,,
+stats,docs/research/short-term-entry-clock-2026-12-26/tape243.py,61,summary,9121d11b2178,未测,不含回撤
+mdd,docs/research/short-term-entry-control-2026-12-26/control244.py,60,dd,d194c4682055,一致,nav/ndarray
+sim_cost,docs/research/short-term-entry-control-2026-12-26/control244.py,111,simulate,64fccc973d5e,,
+read,docs/research/short-term-entry-control-2026-12-26/traces244.py,15,read,b4f8a1a3ea4f,,
+stats,docs/research/short-term-esop-exit-2026-12-26/attribution235.py,51,stats,71638f1c448b,未测,不含回撤
+stats,docs/research/short-term-esop-progress-2026-12-28/follow376.py,101,summary,41d39a65f183,未测,不含回撤
+read,docs/research/short-term-esop-progress-2026-12-28/follow376.py,61,load,442c64b8cf99,,
+read,docs/research/short-term-esop-progress-2026-12-28/render376.py,11,load,3db4ac6ef295,,
+sha256,docs/research/short-term-esop-progress-2026-12-28/study376.py,20,digest,b861df37d49c,,
+read,docs/research/short-term-esop-progress-2026-12-28/text376.py,19,read,71273b780a3c,,
+read,docs/research/short-term-etf-2026-12-29/study390.py,21,read,d2553c5f840e,,
+sim_cost,docs/research/short-term-etf-2026-12-29/study390.py,62,trade,ba0842736d3b,,
+holm,docs/research/short-term-etf-2026-12-29/study390.py,137,holm,41b2d27bda9d,一致,输入 dict
+stats,docs/research/short-term-etf-2026-12-29/study390.py,146,summary,2c93c8999c7e,未测,不含回撤
+stats,docs/research/short-term-etf-dividend-2026-12-25/audit213.py,20,summarize,03074fc59992,未测,不含回撤
+sim_cost,docs/research/short-term-etf-dividend-2026-12-25/events213.py,123,simulate,ee061a4abb18,,
+sha256,docs/research/short-term-etf-dividend-2026-12-25/meta213.py,19,sha,0ca8740823d4,,
+read,docs/research/short-term-etf-dividend-2026-12-25/minute213.py,25,fetch,e57273603df9,,
+read,docs/research/short-term-etf-dividend-2026-12-25/quotes213.py,31,fetch,9acdd52a02e2,,
+read,docs/research/short-term-etf-dividend-2026-12-25/source213.py,32,read,4e9a0235cf1e,,
+read,docs/research/short-term-etf-dividend-2026-12-25/source213.py,63,fetch,c09a10da28be,,
+stats,docs/research/short-term-etf-dividend-2026-12-25/stats213.py,146,summarize,6929a2120fed,未测,不含回撤
+holm,docs/research/short-term-etf-dividend-2026-12-25/stats213.py,172,holm,f2b77c0c898a,未测,TypeError: 'float' object is not subscriptable
+read,docs/research/short-term-etf-evidence-2026-12-29/study407.py,23,read,d2553c5f840e,,
+read,docs/research/short-term-etf-intraday-2026-12-25/fetch200.py,18,read,241756256247,,
+sim_cost,docs/research/short-term-etf-intraday-2026-12-25/intraday200.py,140,trade,2bdfd94bd28e,,
+nw_t,docs/research/short-term-etf-intraday-2026-12-25/stats200.py,54,hac,b8e7e6ffb519,未测,无法适配签名
+stats,docs/research/short-term-etf-intraday-2026-12-25/stats200.py,86,stats,33dd25e0b9ec,未测,不含回撤
+read,docs/research/short-term-etf-opening-2026-12-25/fetch214.py,18,read,d2553c5f840e,,
+read,docs/research/short-term-etf-pay-2026-12-29/study396.py,20,read,d2553c5f840e,,
+stats,docs/research/short-term-etf-pay-2026-12-29/study396.py,124,summary,11047e756c65,未测,不含回撤
+sim_cost,docs/research/short-term-events-2026-12-25/account.py,10,fee,4f80041b2378,,
+sim_cost,docs/research/short-term-events-2026-12-25/account.py,20,simulate,0edd187fa418,,
+read,docs/research/short-term-events-2026-12-25/check_source.py,14,fetch,3703eeca3f2e,,
+holm,docs/research/short-term-events-2026-12-25/scan.py,188,holm,2acc26ce7b96,一致,输入 dict
+sim_cost,docs/research/short-term-ex-cash-2026-12-27/audit294.py,47,slip,2727f95f45f8,,
+sha256,docs/research/short-term-ex-cash-2026-12-27/cash294.py,26,digest,8e7a1c78b248,,
+read,docs/research/short-term-ex-cash-2026-12-27/cash294.py,66,read_raw,7b85395a8c1f,,
+sim_cost,docs/research/short-term-ex-cash-2026-12-27/cash294.py,233,simulate,43437a74825a,,
+read,docs/research/short-term-executives-2026-12-28/docs329.py,14,fetch,46cbac0344c0,,
+read,docs/research/short-term-executives-2026-12-28/fetch329.py,20,fetch,bc2cac34bf63,,
+sha256,docs/research/short-term-executives-2026-12-28/study329.py,12,digest,50d0eb2e4776,,
+read,docs/research/short-term-executives-2026-12-28/test_executives329.py,10,read,cb47e34aa6b5,,
+read,docs/research/short-term-expiry-2026-12-25/calendar_l169.py,14,read,0ea434363187,,
+stats,docs/research/short-term-expiry-2026-12-25/expiry_l169.py,134,summary,bbaa8aacb77a,未测,不含回撤
+nw_t,docs/research/short-term-expiry-2026-12-25/expiry_l169.py,144,hac,2f3713c04ae5,一致,ndarray lag=3
+holm,docs/research/short-term-expiry-2026-12-25/expiry_l169.py,157,holm,beba2841f8cc,一致,输入 list_rows
+read,docs/research/short-term-fed-eve-2026-12-27/fetch321.py,23,fetch,20bdab6e611f,,
+read,docs/research/short-term-fed-eve-2026-12-27/run321.py,22,read,d2553c5f840e,,
+stats,docs/research/short-term-fed-eve-2026-12-27/run321.py,164,stats,dea59959be1e,未测,不含回撤
+stats,docs/research/short-term-fed-eve-2026-12-27/run321.py,181,summarize,f16230bb2131,未测,不含回撤
+holm,docs/research/short-term-fed-eve-2026-12-27/run321.py,222,holm,a5dc5e6709d2,一致,输入 dict_rows
+read,docs/research/short-term-fed-eve-2026-12-27/test_l321.py,18,load,cdd6ef1584ef,,
+read,docs/research/short-term-first-buy-2026-12-25/attribution185.py,7,load,aae6ea250d29,,
+read,docs/research/short-term-first-buy-2026-12-25/l185.py,19,load,803b42abf22d,,
+stats,docs/research/short-term-five-percent-2026-12-26/actual240.py,119,stats,a8da956c981f,未测,不含回撤
+read,docs/research/short-term-five-percent-2026-12-26/attribution240.py,12,read,df7c8ef315f9,,
+sim_cost,docs/research/short-term-five-percent-2026-12-26/attribution240.py,113,trade,5d8aed350774,,
+stats,docs/research/short-term-flow-2026-12-25/cost_check.py,92,summarize,4b1514821faf,未测,净值输入或自定义结构
+sim_cost,docs/research/short-term-flow-2026-12-25/lots.py,38,cost,93e103a0a328,,
+sim_cost,docs/research/short-term-flow-2026-12-25/lots.py,83,trade,f86c3346cac8,,
+read,docs/research/short-term-flow-2026-12-25/outside.py,29,load_outside,362f8103e8f8,,
+read,docs/research/short-term-flow-2026-12-25/panel.py,59,load,676c86cf80d3,,
+sim_cost,docs/research/short-term-flow-2026-12-25/rotation.py,71,simulate,2d161aad04b1,,
+holm,docs/research/short-term-flow-2026-12-25/rotation.py,127,holm,b76b5b3811e0,一致,输入 dict
+stats,docs/research/short-term-flow-2026-12-25/rotation.py,133,stats,63711ac3c51c,未测,净值输入或自定义结构
+read,docs/research/short-term-forced-2026-12-26/news233.py,32,load,175f8d9c7c49,,
+sim_cost,docs/research/short-term-forced-2026-12-26/replay233.py,85,trade,6bcb76e6db2e,,
+stats,docs/research/short-term-forced-2026-12-26/replay233.py,99,summarize,aa4c508a2628,未测,不含回撤
+read,docs/research/short-term-fund-footprint-2026-12-28/fetch359.py,63,fetch,53dbf1ba4833,,
+read,docs/research/short-term-fund-footprint-2026-12-28/study359.py,12,read,d7b11af76f17,,
+sim_cost,docs/research/short-term-fund-footprint-2026-12-28/study359.py,166,trade,89235adbe010,,
+stats,docs/research/short-term-fund-footprint-2026-12-28/study359.py,183,summary,aa2440fa7822,未测,不含回撤
+read,docs/research/short-term-fund-return-2026-12-29/report387.py,9,read,f6b8a70a73db,,
+sha256,docs/research/short-term-fund-return-2026-12-29/study387.py,20,digest,8c0bdffa6e95,,
+read,docs/research/short-term-fund-return-2026-12-29/test_387.py,9,read,c8c0d4c43c6c,,
+read,docs/research/short-term-fund-return-2026-12-29/view387.py,11,read,0e358e4797a1,,
+stats,docs/research/short-term-funding-2026-12-26/account225.py,173,metrics,243b74a1c19d,未测,净值输入或自定义结构
+read,docs/research/short-term-funding-2026-12-26/capture225.py,12,fetch,1c5eb01e8cb5,,
+read,docs/research/short-term-funding-2026-12-26/events225.py,25,read,f0661c970479,,
+sim_cost,docs/research/short-term-funding-2026-12-26/events225.py,70,match,39fb91beb0a0,,
+sim_cost,docs/research/short-term-funding-2026-12-26/events225.py,113,trade,5f829bb2f0b9,,
+holm,docs/research/short-term-funding-2026-12-26/events225.py,184,holm,11f9ff9e6e0f,一致,输入 dict
+stats,docs/research/short-term-funding-2026-12-26/events225.py,193,summarize,7b93285c5c67,未测,不含回撤
+sim_cost,docs/research/short-term-funding-2026-12-26/placebo225.py,30,simulate,41bb557a088e,,
+holm,docs/research/short-term-funding-2026-12-27/carry300.py,213,holm,84d14841b44f,一致,输入 dict_rows
+read,docs/research/short-term-funding-2026-12-27/data300.py,16,read,30733134b1a5,,
+read,docs/research/short-term-funding-2026-12-27/fetch300.py,28,fetch,a4a250a30571,,
+stats,docs/research/short-term-funding-2026-12-27/inference300.py,29,stats,5daaf92407ab,未测,不含回撤
+read,docs/research/short-term-funding-risk-2026-12-27/audit319.py,19,load_closes,4188c69b0cd9,,
+sim_cost,docs/research/short-term-funding-risk-2026-12-27/replay319.py,72,fill,0b3caabfc87e,,
+read,docs/research/short-term-funding-sync-2026-12-27/fetch322.py,48,download,22f8704d1e41,,
+read,docs/research/short-term-funding-sync-2026-12-27/run322.py,33,load,80e85a751bcf,,
+sim_cost,docs/research/short-term-funding-sync-2026-12-27/run322.py,74,fills,7e3a763e29a7,,
+stats,docs/research/short-term-funding-sync-2026-12-27/run322.py,161,summarize,3f177d15dd5f,未测,不含回撤
+read,docs/research/short-term-funding-sync-2026-12-27/test_l322.py,18,read,62b47fba4f09,,
+sim_cost,docs/research/short-term-futures-basis-2026-12-26/spread229.py,114,match,5a33292a34a3,,
+holm,docs/research/short-term-futures-basis-2026-12-26/spread229.py,155,holm,dc9ea5643a6a,一致,输入 dict_rows
+sim_cost,docs/research/short-term-gap-audit-2026-12-25/match183.py,21,match,4d5ce0e7c83c,,
+read,docs/research/short-term-gap-audit-2026-12-25/notices183.py,9,download,abe1f7078b94,,
+read,docs/research/short-term-gap-calendar-2026-12-25/notices192.py,25,fetch,8edb769f964a,,
+stats,docs/research/short-term-gap-calendar-2026-12-25/replay192.py,132,summarize,4135d24815cc,未测,不含回撤
+read,docs/research/short-term-gap-components-2026-12-25/notices191.py,21,fetch,35d02357ce0c,,
+read,docs/research/short-term-gap-hk-2026-12-25/exchange184.py,12,fetch,f9003eb92187,,
+read,docs/research/short-term-gap-hk-2026-12-25/panel184.py,24,read,88535e2ed579,,
+stats,docs/research/short-term-gap-hk-2026-12-25/run184.py,45,summary,6fa23eebff3b,未测,不含回撤
+holm,docs/research/short-term-gap-hk-2026-12-25/run184.py,65,holm,56c24fe9b5a0,一致,输入 dict_rows
+sim_cost,docs/research/short-term-gap-twins-2026-12-27/check275.py,14,fee,021603127656,,
+sim_cost,docs/research/short-term-gap-twins-2026-12-27/check275.py,18,fill,3e99d2d10095,,
+read,docs/research/short-term-gap-twins-2026-12-27/source275.py,24,read,fba26ff672ae,,
+stats,docs/research/short-term-gap-twins-2026-12-27/twins275.py,171,stats,3c0b8658b7f8,未测,不含回撤
+read,docs/research/short-term-gold-clock-2026-12-26/audit272.py,17,read,f0661c970479,,
+read,docs/research/short-term-gold-clock-2026-12-26/gold272.py,19,read,f0661c970479,,
+stats,docs/research/short-term-gold-clock-2026-12-26/gold272.py,270,stats,76b26cd05663,未测,不含回撤
+sim_cost,docs/research/short-term-grants-2026-12-27/audit320.py,11,slip,cca1bf83e3eb,,
+read,docs/research/short-term-grants-2026-12-27/docs320.py,44,fetch,30c6d8c80f9c,,
+sha256,docs/research/short-term-grants-2026-12-27/study320.py,20,digest,fb4d1ff684bf,,
+read,docs/research/short-term-grants-2026-12-27/test_grants320.py,12,read,cb47e34aa6b5,,
+sim_cost,docs/research/short-term-haven-2026-12-25/haven201.py,15,fill,172e40a5a057,,
+read,docs/research/short-term-hk-2026-12-25/l165.py,30,load,4de4952e15ff,,
+nw_t,docs/research/short-term-hk-2026-12-25/l165.py,147,hac,174393149d0e,未测,无法适配签名
+holm,docs/research/short-term-hk-2026-12-25/l165.py,161,holm,b7738304ad65,一致,输入 list
+stats,docs/research/short-term-hk-2026-12-25/l165.py,168,summarize,7f74fb8aadba,未测,不含回撤
+read,docs/research/short-term-hk-disclosure-2026-12-27/test_alerts324.py,10,read,f71acbdd4a9b,,
+sim_cost,docs/research/short-term-hk-disclosure-2026-12-27/test_alerts324.py,102,fees,04dc25d9793c,,
+read,docs/research/short-term-hk-inverse-2026-12-26/bars259.py,9,fetch,eddcfb5cbcd6,,
+read,docs/research/short-term-index-night-2026-12-28/audit344.py,21,read,f0661c970479,,
+read,docs/research/short-term-index-night-2026-12-28/fetch344.py,52,read,07121cb2f6fa,,
+holm,docs/research/short-term-index-night-2026-12-28/study344.py,186,holm,f4782736e6cd,未测,TypeError: 'float' object is not subscriptable
+read,docs/research/short-term-inquiry-2026-12-25/fetch218.py,59,read,4e9a0235cf1e,,
+stats,docs/research/short-term-inquiry-2026-12-25/study218.py,149,summary,d838e8869e9a,未测,不含回撤
+read,docs/research/short-term-intraday-2026-12-28/fetch327.py,56,read,90551f80c57c,,
+sim_cost,docs/research/short-term-intraday-2026-12-28/study327.py,17,fee,a5d99a0b2077,,
+sim_cost,docs/research/short-term-intraday-2026-12-28/study327.py,25,fill,227acc94f687,,
+stats,docs/research/short-term-inventory-2026-12-25/stats206.py,18,metrics,e3bdfa6f7002,未测,净值输入或自定义结构
+stats,docs/research/short-term-inventory-2026-12-25/stats206.py,111,summary,264a92043d60,未测,不含回撤
+sim_cost,docs/research/short-term-inventory-2026-12-25/test_206.py,15,fill,71b70a5ff0e2,,
+sim_cost,docs/research/short-term-inverse-carry-2026-12-28/audit333.py,42,fill,3a82238b2f78,,
+sim_cost,docs/research/short-term-inverse-carry-2026-12-28/audit333.py,64,trade,c4dd59a55ce3,,
+read,docs/research/short-term-inverse-carry-2026-12-28/fetch333.py,31,download,38d5e710d86e,,
+stats,docs/research/short-term-inverse-carry-2026-12-28/inference333.py,30,stats,5daaf92407ab,未测,不含回撤
+read,docs/research/short-term-inverse-carry-2026-12-28/tape333.py,51,read,176315800f59,,
+read,docs/research/short-term-inverse-nav-2026-12-28/fetch335.py,36,fetch,eb0d8dc470ed,,
+read,docs/research/short-term-inverse-nav-2026-12-28/match335.py,14,read,3368aa0f75e5,,
+read,docs/research/short-term-inverse-nav-2026-12-28/panel335.py,25,read,ea1c36f0f2a8,,
+stats,docs/research/short-term-inverse-nav-2026-12-28/run335.py,100,summary,44adfd26750a,未测,不含回撤
+read,docs/research/short-term-ipo-2026-12-28/audit362.py,17,read,909c2c2a2d9d,,
+read,docs/research/short-term-ipo-2026-12-28/draw362.py,54,fetch,c3addecdc6bf,,
+read,docs/research/short-term-ipo-2026-12-28/ipo362.py,116,load,f33ceb6962d6,,
+nw_t,docs/research/short-term-ipo-2026-12-28/ipo362.py,127,hac,1121ede8cc37,一致,ndarray lag=3
+holm,docs/research/short-term-ipo-2026-12-28/ipo362.py,135,holm,3adcbe8cd26d,一致,输入 dict
+stats,docs/research/short-term-ipo-2026-12-28/ipo362.py,180,summary,61a4bf6e672a,未测,不含回撤
+read,docs/research/short-term-ipo-2026-12-28/source362.py,23,fetch,f7dc397f363e,,
+read,docs/research/short-term-ipo-cash-2026-12-28/cash363.py,30,read,d2128b2475d8,,
+sim_cost,docs/research/short-term-ipo-cash-2026-12-28/cash363.py,106,simulate,d1437810c778,,
+read,docs/research/short-term-ipo-cash-2026-12-28/verify363.py,19,read,0dfb71fbdb2e,,
+sim_cost,docs/research/short-term-ipo-position-2026-12-29/audit377.py,16,costs,1bf1b3a83985,,
+read,docs/research/short-term-ipo-position-2026-12-29/source377.py,32,load,b91cd4adaf4a,,
+read,docs/research/short-term-ipo-position-2026-12-29/source377.py,63,read,04ba904c8d54,,
+sim_cost,docs/research/short-term-ipo-position-2026-12-29/study377.py,33,fee,278128c7ce32,,
+sim_cost,docs/research/short-term-ipo-position-2026-12-29/study377.py,59,trade,4484a6d1d2ae,,
+read,docs/research/short-term-ipo-position-2026-12-29/study377.py,20,read,f0661c970479,,
+read,docs/research/short-term-ipo-risk-2026-12-29/risk404.py,31,load,cfec4aeca91d,,
+stats,docs/research/short-term-ipo-risk-2026-12-29/risk404.py,164,summarize,4251ba915ea5,未测,不含回撤
+read,docs/research/short-term-leader-2026-12-26/audit219.py,14,read,4e9a0235cf1e,,
+stats,docs/research/short-term-leader-2026-12-26/audit219.py,68,summarize,8cb24a8e60d6,未测,不含回撤
+stats,docs/research/short-term-leader-2026-12-26/render219.py,9,stats,b49348f649a9,未测,不含回撤
+read,docs/research/short-term-leverage-flow-2026-12-29/capture400.py,18,read,f0661c970479,,
+sim_cost,docs/research/short-term-leverage-flow-2026-12-29/study400.py,69,match,526af5682bb0,,
+stats,docs/research/short-term-leverage-flow-2026-12-29/study400.py,115,summary,ad1e5e3f674e,未测,不含回撤
+read,docs/research/short-term-litigation-2026-12-28/docs358.py,28,fetch,a2234b15d04e,,
+sha256,docs/research/short-term-litigation-2026-12-28/study358.py,19,digest,9cbc0aeaf3f3,,
+read,docs/research/short-term-lockup-promise-2026-12-28/bridge334.py,112,read,bbfda1c94019,,
+read,docs/research/short-term-lockup-promise-2026-12-28/docs334.py,14,fetch,027d762aea14,,
+stats,docs/research/short-term-lockup-promise-2026-12-28/explain334.py,12,summary,90eaced4ea2b,未测,不含回撤
+read,docs/research/short-term-lockup-promise-2026-12-28/fetch334.py,21,fetch,bc2cac34bf63,,
+sha256,docs/research/short-term-lockup-promise-2026-12-28/study334.py,13,digest,0df21a5cc886,,
+read,docs/research/short-term-lockup-promise-2026-12-28/test_promise334.py,10,read,cb47e34aa6b5,,
+read,docs/research/short-term-margin-2026-12-26/fetch232.py,70,load,a9b38b76bc47,,
+read,docs/research/short-term-margin-2026-12-26/persistence232.py,14,download,e08411b3525d,,
+nw_t,docs/research/short-term-margin-2026-12-26/stats232.py,15,hac,54694663ac73,未测,TypeError: hac() takes 1 positional argument but 2 were given
+stats,docs/research/short-term-margin-2026-12-26/stats232.py,32,summarize,3e6fe2a031dc,未测,不含回撤
+read,docs/research/short-term-margin-2026-12-26/test_margin232.py,11,read,b91cd4adaf4a,,
+read,docs/research/short-term-meal-2026-12-27/check274.py,17,load,efbf61e8543c,,
+holm,docs/research/short-term-meal-2026-12-27/meal274.py,256,holm,b9a3c451144b,一致,输入 dict
+read,docs/research/short-term-meal-2026-12-27/source274.py,46,read,f0661c970479,,
+read,docs/research/short-term-meal-2026-12-27/source274.py,54,fetch,5281659b03cf,,
+sim_cost,docs/research/short-term-merger-exit-2026-12-28/audit346.py,11,cost,71c4ef2998e1,,
+sha256,docs/research/short-term-merger-exit-2026-12-28/study346.py,26,digest,003df690c961,,
+sim_cost,docs/research/short-term-merger-exit-2026-12-28/study346.py,197,trade,82fa8d0ccec9,,
+read,docs/research/short-term-merger-vote-2026-12-28/fetch345.py,15,fetch,e16507fe0745,,
+stats,docs/research/short-term-merger-vote-2026-12-28/halt345.py,11,summary,eb26500ee9ee,未测,不含回撤
+read,docs/research/short-term-merger-vote-2026-12-28/official345.py,19,load,4aa87b29cb32,,
+read,docs/research/short-term-merger-vote-2026-12-28/replica345.py,11,read,ec32c71e3764,,
+sha256,docs/research/short-term-merger-vote-2026-12-28/study345.py,19,digest,9d78190b5a1b,,
+read,docs/research/short-term-merger-vote-2026-12-28/view345.py,12,read,1b530fc55fd3,,
+read,docs/research/short-term-merger-vote-2026-12-28/vote345.py,88,download,15abec82028b,,
+read,docs/research/short-term-metals-2026-12-28/fetch328.py,53,fetch,23bbbae61ed8,,
+read,docs/research/short-term-metals-2026-12-28/fetch328.py,57,read,7da2cea2ae42,,
+read,docs/research/short-term-metals-2026-12-28/study328.py,29,load,091378884103,,
+sim_cost,docs/research/short-term-metals-2026-12-28/study328.py,97,trade,7accdd6ccfeb,,
+sim_cost,docs/research/short-term-metals-2026-12-28/study328.py,104,fee,2d9861f0f40e,,
+read,docs/research/short-term-mix-rebalance-2026-12-26/run249.py,21,read,d4d43496f0b4,,
+sim_cost,docs/research/short-term-mix-rebalance-2026-12-26/run249.py,93,trade,339383cb8f55,,
+stats,docs/research/short-term-mix-rebalance-2026-12-26/run249.py,265,stats,badb76af5feb,未测,不含回撤
+read,docs/research/short-term-newcb-2026-12-25/audit195.py,14,read,f0661c970479,,
+read,docs/research/short-term-newcb-2026-12-25/fetch195.py,22,fetch,36394e282a52,,
+sim_cost,docs/research/short-term-newcb-2026-12-25/newcb195.py,208,trade,1ef84833ee62,,
+holm,docs/research/short-term-newcb-2026-12-25/stats195.py,105,holm,95acf337ef28,一致,输入 dict
+read,docs/research/short-term-newcb-audit-2026-12-25/market196.py,25,read,241756256247,,
+sim_cost,docs/research/short-term-newcb-audit-2026-12-25/market196.py,88,trade,539e8a839057,,
+stats,docs/research/short-term-newcb-audit-2026-12-25/report196.py,42,summarize,a4f1fae8a8a1,未测,不含回撤
+read,docs/research/short-term-newcb-cash-2026-12-26/after224.py,21,fetch,fca9659ef4f9,,
+read,docs/research/short-term-newcb-cash-2026-12-26/cash224.py,37,load,f0661c970479,,
+stats,docs/research/short-term-newcb-cash-2026-12-26/cash224.py,249,stats,ca5cdd9c126c,未测,净值输入或自定义结构
+holm,docs/research/short-term-newcb-cash-2026-12-26/cash224.py,284,holm,95fc32f02e94,一致,输入 dict
+stats,docs/research/short-term-newcb-cash-2026-12-26/overlay224.py,16,metrics,31abd7527e57,未测,净值输入或自定义结构
+sim_cost,docs/research/short-term-newcb-cash-2026-12-26/overlay224.py,26,simulate,8463c2ab8023,,
+read,docs/research/short-term-newcb-cash-2026-12-26/test_cash224.py,26,read,ddf817edc7fb,,
+read,docs/research/short-term-newcb-extension-2026-12-26/replay230.py,24,read,cd47ac0e19b2,,
+sim_cost,docs/research/short-term-newcb-extension-2026-12-26/replay230.py,111,trade,b17557e65c59,,
+sim_cost,docs/research/short-term-newcb-orders-2026-12-26/audit247.py,52,simulate,5812964da815,,
+stats,docs/research/short-term-newcb-orders-2026-12-26/audit247.py,229,stats,c4b5318f80de,未测,不含回撤
+read,docs/research/short-term-newcb-orders-2026-12-26/prepare247.py,74,download,66091a56bd57,,
+read,docs/research/short-term-newcb-timing-2026-12-26/book223.py,20,read,f0661c970479,,
+stats,docs/research/short-term-newcb-timing-2026-12-26/book223.py,157,summarize,59df8e3020f1,未测,净值输入或自定义结构
+bootstrap,docs/research/short-term-newcb-timing-2026-12-26/compare223.py,146,bootstrap,b2f84a3817b3,,
+sim_cost,docs/research/short-term-nikkei-execution-2026-12-29/study381.py,115,trade,62473ce66c53,,
+sha256,docs/research/short-term-north-holdings-2026-12-26/fetch263.py,27,digest,ce4af217847d,,
+read,docs/research/short-term-north-holdings-2026-12-26/fetch263.py,83,load,865495c0729a,,
+read,docs/research/short-term-north-holdings-2026-12-26/hold263.py,28,read,aa9013411a89,,
+sim_cost,docs/research/short-term-north-holdings-2026-12-26/hold263.py,268,match,dc66002c9776,,
+bootstrap,docs/research/short-term-north-holdings-2026-12-26/hold263.py,323,bootstrap,ab03d97cdc50,,
+stats,docs/research/short-term-north-holdings-2026-12-26/hold263.py,333,summary,a5efc929d47b,未测,不含回撤
+read,docs/research/short-term-north-holdings-2026-12-26/robust263.py,11,read,faab3bbb279b,,
+stats,docs/research/short-term-north-stock-2026-12-26/flow238.py,14,summarize,30813cc3c9bf,未测,不含回撤
+read,docs/research/short-term-north-stock-2026-12-26/missing238.py,10,read,ca66a726d5b5,,
+read,docs/research/short-term-north-stock-2026-12-26/render238.py,11,load,3db4ac6ef295,,
+read,docs/research/short-term-north-stock-2026-12-26/replay238.py,54,read,bbfda1c94019,,
+sim_cost,docs/research/short-term-notice-exit-2026-12-28/audit343.py,80,trade,fb7ef5a2bb39,,
+sim_cost,docs/research/short-term-notice-exit-2026-12-28/audit343.py,85,simulate,645a29d27b5a,,
+read,docs/research/short-term-notice-exit-2026-12-28/docs343.py,15,fetch,a730fb48ac84,,
+sha256,docs/research/short-term-notice-exit-2026-12-28/exit343.py,15,digest,ad9444d5cdd3,,
+read,docs/research/short-term-notice-exit-2026-12-28/original343.py,30,read,2e98752a3eba,,
+read,docs/research/short-term-notice-exit-2026-12-28/original343.py,38,load,5bbb3f8c8e25,,
+read,docs/research/short-term-oil-2026-12-27/oil313.py,31,read,60a0fe9f063b,,
+sim_cost,docs/research/short-term-oil-2026-12-27/oil313.py,239,simulate,c42d8aba66a8,,
+holm,docs/research/short-term-oil-2026-12-27/oil313.py,306,holm,6da9033e9742,一致,输入 dict
+read,docs/research/short-term-oil-2026-12-27/source313.py,38,fetch,273593e8e6e4,,
+read,docs/research/short-term-oil-premium-2026-12-29/audit380.py,20,read,0dfb71fbdb2e,,
+sim_cost,docs/research/short-term-oil-premium-2026-12-29/audit380.py,83,simulate,dd7b16a2e407,,
+bootstrap,docs/research/short-term-oil-premium-2026-12-29/study380.py,99,bootstrap,83148ac37d4d,,
+mdd,docs/research/short-term-oil-premium-2026-12-29/study380.py,194,drawdown,216cd0dd5716,口径不同,nav/ndarray 百分数
+read,docs/research/short-term-okx-2026-12-28/audit340.py,98,read,3c38d4472351,,
+read,docs/research/short-term-okx-2026-12-28/fetch340.py,74,download,486710c56be2,,
+read,docs/research/short-term-okx-2026-12-28/quotes340.py,28,read,aedc7333c535,,
+stats,docs/research/short-term-okx-2026-12-28/study340.py,66,summary,283c84d3661a,未测,净值输入或自定义结构
+sim_cost,docs/research/short-term-open-pressure-2026-12-28/pressure368.py,17,match,eea684e9b7aa,,
+stats,docs/research/short-term-open-pressure-2026-12-28/pressure368.py,34,stats,f687447d178e,未测,需要 3 个参数
+sim_cost,docs/research/short-term-open-pressure-2026-12-28/test_368.py,13,fill,dee56eef77f2,,
+read,docs/research/short-term-option-event-2026-12-27/panel286.py,21,read,4e9a0235cf1e,,
+read,docs/research/short-term-option-event-2026-12-27/panel286.py,73,load_day,f4f096fdea7c,,
+stats,docs/research/short-term-option-event-2026-12-27/stats286.py,98,stats,bcae8a07caa1,未测,不含回撤
+read,docs/research/short-term-option-week-2026-12-28/capture347.py,30,fetch,da4e180d6122,,
+read,docs/research/short-term-option-week-2026-12-28/study347.py,21,load,3f0879754d9e,,
+mdd,docs/research/short-term-option-week-2026-12-28/study347.py,169,drawdown,2fdf6495c1ef,一致,nav/ndarray
+stats,docs/research/short-term-option-week-2026-12-28/study347.py,173,summarize,44f73910b384,未测,不含回撤
+stats,docs/research/short-term-overnight-2026-12-25/overnight.py,110,perf,fa5de32f0b35,未测,净值输入或自定义结构
+stats,docs/research/short-term-overnight-2026-12-25/stress.py,20,summarize,858cd9054685,未测,不含回撤
+holm,docs/research/short-term-overnight-loc-2026-12-28/overnight373.py,44,holm,489bc7ffffab,一致,输入 list
+stats,docs/research/short-term-overnight-loc-2026-12-28/overnight373.py,131,summarize,5730fc7556ad,未测,不含回撤
+read,docs/research/short-term-pacific-2026-12-25/l168.py,38,load,add04cf875b3,,
+nw_t,docs/research/short-term-pacific-2026-12-25/l168.py,174,hac,5ed3f1602cb8,未测,TypeError: object of type 'int' has no len()
+holm,docs/research/short-term-pacific-2026-12-25/l168.py,189,holm,cf3530afdcff,一致,输入 list_rows
+stats,docs/research/short-term-pacific-2026-12-25/l168.py,257,summary,3060a67863a9,未测,不含回撤
+read,docs/research/short-term-parity-2026-12-27/source308.py,38,load,735da41cb6ce,,
+read,docs/research/short-term-parity-2026-12-27/source308.py,59,fetch,9fbe30327f2f,,
+sim_cost,docs/research/short-term-parity-2026-12-27/study308.py,108,simulate,e53eb43b848e,,
+read,docs/research/short-term-pcr-2026-12-26/audit250.py,11,read,791311f33d96,,
+stats,docs/research/short-term-pcr-2026-12-26/extract250.py,26,summarize,1da2bf7454c4,未测,不含回撤
+read,docs/research/short-term-pcr-2026-12-26/trades250.py,18,load,501899629a16,,
+sim_cost,docs/research/short-term-pcr-2026-12-26/trades250.py,97,match,45fa3fd140c6,,
+sim_cost,docs/research/short-term-pcr-2026-12-26/trades250.py,113,trade,f4dcd4e084d2,,
+stats,docs/research/short-term-peer-2026-12-25/attribution193.py,21,stats,1fd8c185cab5,未测,不含回撤
+read,docs/research/short-term-peer-2026-12-25/stats193.py,14,load,11ba05834aff,,
+stats,docs/research/short-term-peer-2026-12-25/stats193.py,44,summary,c772e8eb7306,未测,不含回撤
+read,docs/research/short-term-penalty-2026-12-29/docs382.py,18,fetch,3df264456f8c,,
+sha256,docs/research/short-term-penalty-2026-12-29/study382.py,19,digest,7e2e58dfe069,,
+sim_cost,docs/research/short-term-perp-gap-2026-12-27/pair316.py,121,fill,7abeb57432be,,
+stats,docs/research/short-term-perp-gap-2026-12-27/pair316.py,278,stats,8e8df5b1d9d3,未测,不含回撤
+read,docs/research/short-term-perp-quarter-2026-12-28/data337.py,83,load,baf1c01d977c,,
+stats,docs/research/short-term-perp-quarter-2026-12-28/inference337.py,27,stats,5daaf92407ab,未测,不含回撤
+read,docs/research/short-term-perp-quarter-2026-12-28/test_basis337.py,13,read,3db4ac6ef295,,
+sim_cost,docs/research/short-term-pledge-2026-12-27/audit310.py,12,slip,cca1bf83e3eb,,
+read,docs/research/short-term-pledge-2026-12-27/compare310.py,11,read,04d7c06fb7ee,,
+read,docs/research/short-term-pledge-2026-12-27/docs310.py,30,fetch,66b8e81d485c,,
+sha256,docs/research/short-term-pledge-2026-12-27/study310.py,23,digest,b6390ee45fcb,,
+read,docs/research/short-term-pledge-2026-12-27/test_l310.py,12,read,cb47e34aa6b5,,
+read,docs/research/short-term-preholiday-2026-12-28/audit349.py,45,read,f0661c970479,,
+stats,docs/research/short-term-preholiday-2026-12-28/study349.py,139,summarize,b8a07b090692,未测,不含回撤
+stats,docs/research/short-term-preholiday-2026-12-28/study349.py,162,stats,f27cac2fcf22,未测,不含回撤
+sha256,docs/research/short-term-pressure-2026-12-25/pressure.py,22,digest,a93e57599d8b,,
+stats,docs/research/short-term-pressure-2026-12-25/pressure.py,107,stats,d793137a4bc3,未测,不含回撤
+stats,docs/research/short-term-pressure-2026-12-25/pressure.py,117,summarize,9c807120c54e,未测,不含回撤
+read,docs/research/short-term-preview-2026-12-27/audit295.py,15,read,d777e7d98b43,,
+stats,docs/research/short-term-preview-2026-12-27/audit295.py,209,summary,cb70c4794495,未测,不含回撤
+read,docs/research/short-term-preview-2026-12-27/fetch295.py,78,download,5977595d6393,,
+sha256,docs/research/short-term-preview-2026-12-27/preview295.py,24,digest,6dcfaa0fa8cb,,
+read,docs/research/short-term-preview-2026-12-27/resolve295.py,41,read,909c2c2a2d9d,,
+read,docs/research/short-term-price-absorption-2026-12-26/audit239.py,14,read,f438bc1ac1ad,,
+stats,docs/research/short-term-price-absorption-2026-12-26/explain239.py,47,summary,2e33b731768e,未测,不含回撤
+sim_cost,docs/research/short-term-price-absorption-2026-12-26/ordered239.py,111,match,4f4004ef02b1,,
+stats,docs/research/short-term-price-absorption-2026-12-26/replica/verify239.py,92,summarize,5c35d23e56a9,未测,不含回撤
+read,docs/research/short-term-production-2026-12-28/bridge339.py,112,read,bbfda1c94019,,
+read,docs/research/short-term-production-2026-12-28/docs339.py,15,fetch,5d27561695b4,,
+read,docs/research/short-term-production-2026-12-28/fetch339.py,21,fetch,e16507fe0745,,
+read,docs/research/short-term-production-2026-12-28/review339.py,12,load,557feeb49701,,
+stats,docs/research/short-term-production-2026-12-28/review339.py,16,summarize,0e2e6fa977bd,未测,不含回撤
+sha256,docs/research/short-term-production-2026-12-28/study339.py,13,digest,b8730b346a53,,
+read,docs/research/short-term-production-2026-12-28/test_production339.py,10,read,cb47e34aa6b5,,
+read,docs/research/short-term-putwrite-2026-12-27/extract285.py,36,read,4e9a0235cf1e,,
+stats,docs/research/short-term-putwrite-2026-12-27/run285.py,162,summarize,c5bf8f6c82cf,未测,不含回撤
+stats,docs/research/short-term-qdii-audit-2026-12-29/audit403.py,82,summary,6117e1c99949,未测,不含回撤
+sim_cost,docs/research/short-term-qdii-audit-2026-12-29/audit403.py,90,fee,4488375dff75,,
+read,docs/research/short-term-qdii-audit-2026-12-29/capture403.py,18,read,f0661c970479,,
+read,docs/research/short-term-qdii-concentration-2026-12-29/audit379.py,16,read,0dfb71fbdb2e,,
+sim_cost,docs/research/short-term-qdii-concentration-2026-12-29/test_379.py,7,trade,c17796ec2f3b,,
+read,docs/research/short-term-qdii-gap-2026-12-28/check364.py,24,read,0dfb71fbdb2e,,
+stats,docs/research/short-term-qdii-gap-2026-12-28/check364.py,28,summary,83af5f351475,未测,不含回撤
+sim_cost,docs/research/short-term-qdii-gap-2026-12-28/warning364.py,47,trade,aa6d4b900893,,
+stats,docs/research/short-term-qdii-gap-2026-12-28/warning364.py,78,stats,303e78f1ac72,未测,不含回撤
+holm,docs/research/short-term-qdii-gap-2026-12-28/warning364.py,122,holm,a031225c4cf5,一致,输入 dict_rows
+mdd,docs/research/short-term-qdii-inventory-2026-12-28/inventory369.py,60,drawdown,5a6954ab889e,口径不同,nav/ndarray 百分数
+sim_cost,docs/research/short-term-qdii-inventory-2026-12-28/inventory369.py,68,simulate,85d765ab3c1b,,
+read,docs/research/short-term-qdii-lag-2026-12-28/audit372.py,19,load,888782671222,,
+sim_cost,docs/research/short-term-qdii-lag-2026-12-28/audit372.py,27,match,62eb9a911014,,
+stats,docs/research/short-term-qdii-lag-2026-12-28/lag372.py,77,summarize,5975d6313a74,未测,不含回撤
+stats,docs/research/short-term-qdii-pairs-2026-12-28/pairs366.py,122,stats,b4b2b693d3a0,未测,不含回撤
+read,docs/research/short-term-qdii-pairs-2026-12-28/replay366.py,21,load,0dfb71fbdb2e,,
+read,docs/research/short-term-qdii-resale-2026-12-28/audit371.py,18,load,888782671222,,
+read,docs/research/short-term-qdii-stale-2026-12-29/audit378.py,15,read,f0661c970479,,
+read,docs/research/short-term-qdii-timing-2026-12-28/render370.py,11,read,557feeb49701,,
+stats,docs/research/short-term-qdii-timing-2026-12-28/timing370.py,118,metrics,3f0d148b56f7,未测,净值输入或自定义结构
+stats,docs/research/short-term-qdii-timing-2026-12-28/timing370.py,169,summarize,5245826fa345,未测,不含回撤
+read,docs/research/short-term-qdii-transfer-2026-12-28/check365.py,13,read,c2d85ef41a96,,
+read,docs/research/short-term-qdii-transfer-2026-12-28/transfer365.py,18,read,0dfb71fbdb2e,,
+sim_cost,docs/research/short-term-quarterly-2026-12-27/audit304.py,56,trade,f69c3f5de13f,,
+read,docs/research/short-term-quarterly-2026-12-27/audit304.py,203,load,d6e7fa7a9e30,,
+read,docs/research/short-term-quarterly-2026-12-27/carry304.py,16,load,570f73f65964,,
+sim_cost,docs/research/short-term-quarterly-2026-12-27/carry304.py,56,fill,d1a208855564,,
+stats,docs/research/short-term-quarterly-2026-12-27/carry304.py,192,summary,33d39c8317c0,未测,不含回撤
+read,docs/research/short-term-quarterly-2026-12-27/ticks304.py,15,fetch,f713a43d67da,,
+read,docs/research/short-term-rebalance-2026-12-26/source221.py,49,load,579c0cac5bcf,,
+holm,docs/research/short-term-rebalance-2026-12-26/stats221.py,32,holm,84c1e18c55b4,一致,输入 dict
+read,docs/research/short-term-rebalance-2026-12-26/test_l221.py,14,read,91a5208cc4dd,,
+stats,docs/research/short-term-reit-2026-12-27/audit276.py,203,stats,b904ab752ec8,未测,不含回撤
+cagr,docs/research/short-term-reit-2026-12-27/fetch276.py,33,annual,787169ab2fad,未测,"需要 2 个参数 ['c', 'y']"
+read,docs/research/short-term-reit-2026-12-27/fetch276.py,55,fetch,35fbfcebb5a4,,
+read,docs/research/short-term-reit-2026-12-27/source276.py,27,read,f0661c970479,,
+sim_cost,docs/research/short-term-reit-2026-12-27/study276.py,64,simulate,29dbd109c5f6,,
+read,docs/research/short-term-reit-cash-2026-12-27/check277.py,12,load,f0661c970479,,
+stats,docs/research/short-term-reit-cash-2026-12-27/check277.py,54,summarize,2ee30b5385b1,未测,不含回撤
+sim_cost,docs/research/short-term-reit-cash-2026-12-27/study277.py,50,trade,fef217f4cdba,,
+holm,docs/research/short-term-reit-cash-2026-12-27/study277.py,197,holm,b36eaf116a70,一致,输入 dict
+read,docs/research/short-term-reit-supply-2026-12-29/collect397.py,16,fetch,f590f75665b0,,
+read,docs/research/short-term-reit-supply-2026-12-29/study397.py,23,load,9b629a146dd1,,
+sim_cost,docs/research/short-term-reit-supply-2026-12-29/study397.py,60,match,b78c978f2357,,
+stats,docs/research/short-term-repeat-2026-12-25/context178.py,15,summ,a882151cb208,未测,不含回撤
+read,docs/research/short-term-repeat-2026-12-25/fetch.py,20,download,fe3691c8bf5d,,
+read,docs/research/short-term-repeat-2026-12-25/japan.py,15,read,2a22700e885e,,
+stats,docs/research/short-term-repeat-2026-12-25/overlap.py,78,summarize,0869fb7356af,未测,不含回撤
+read,docs/research/short-term-repeat-insider-2026-12-26/source234.py,96,load,9b11ab6bd4a2,,
+read,docs/research/short-term-replication-2026-12-25/check_feed.py,11,fetch,97ff115ad18e,,
+read,docs/research/short-term-replication-2026-12-25/fetch.py,17,fetch,a4d43f3e6a38,,
+read,docs/research/short-term-repo-2026-12-25/audit186.py,11,read,aae6ea250d29,,
+read,docs/research/short-term-repo-2026-12-25/download186.py,10,load,06ec38c81b55,,
+read,docs/research/short-term-repo-2026-12-25/repo186.py,33,load,39cd05fdf17a,,
+holm,docs/research/short-term-repo-2026-12-25/repo186.py,147,holm,d54f2f969b63,真错,"输入 dict_rows；不符用例 ['zeros']：[1.0, 1.0, 1.0] 应为 [0.0, 0.0, 0.0]"
+stats,docs/research/short-term-repo-balance-2026-12-28/balance330.py,98,summarize,18935b1269f4,未测,不含回撤
+read,docs/research/short-term-repo-balance-2026-12-28/test_balance330.py,79,read,64b1263e4019,,
+read,docs/research/short-term-repo-clock-2026-12-26/check265.py,20,read,f0661c970479,,
+read,docs/research/short-term-repo-clock-2026-12-26/check265.py,67,read_csv,757278b059dd,,
+read,docs/research/short-term-repo-clock-2026-12-26/clock265.py,27,load,f0661c970479,,
+stats,docs/research/short-term-repo-clock-2026-12-26/clock265.py,235,summary,ceafae9d031c,未测,不含回撤
+sim_cost,docs/research/short-term-repo-fill-2026-12-27/close315.py,80,trade,f71eea43213b,,
+stats,docs/research/short-term-repo-fill-2026-12-27/close315.py,118,stats,425032fb50fe,未测,不含回撤
+stats,docs/research/short-term-repo-fill-2026-12-27/close315.py,132,summary,71f6b68ae9e7,未测,不含回撤
+read,docs/research/short-term-repo-fill-2026-12-27/close315.py,233,load,f0661c970479,,
+read,docs/research/short-term-repo-limit-2026-12-29/limit394.py,67,read,703b4f234618,,
+stats,docs/research/short-term-repo-limit-2026-12-29/limit394.py,114,stats,5369b1286956,未测,不含回撤
+nw_t,docs/research/short-term-repo-limit-2026-12-29/limit394.py,126,hac,5691c7088fc8,一致,ndarray lag=20
+stats,docs/research/short-term-repo-limit-2026-12-29/limit394.py,137,summarize,6378e2946b32,未测,不含回撤
+read,docs/research/short-term-repo-match-2026-12-27/audit281.py,16,read,cdd6ef1584ef,,
+read,docs/research/short-term-repo-match-2026-12-27/match281.py,22,load,cdd6ef1584ef,,
+stats,docs/research/short-term-repo-match-2026-12-27/match281.py,241,perf,4e9ca3dcff5b,未测,不含回撤
+stats,docs/research/short-term-repo-match-2026-12-27/match281.py,272,summarize,6cbe2b63c3ca,未测,不含回撤
+stats,docs/research/short-term-repo-match-2026-12-27/phase281.py,32,summary,f8376b8b9f34,未测,不含回撤
+stats,docs/research/short-term-reservations-2026-12-26/reserve226.py,254,stats,1e6ec1073787,未测,净值输入或自定义结构
+stats,docs/research/short-term-resume-2026-12-27/audit303.py,74,summary,35084e9fd75e,未测,不含回撤
+sha256,docs/research/short-term-resume-2026-12-27/resume303.py,21,digest,e98dd44d310f,,
+stats,docs/research/short-term-retest-2026-12-25/replica/verify190.py,60,summarize,dfb62fbabfe2,未测,不含回撤
+stats,docs/research/short-term-retest-2026-12-25/stats190.py,13,summarize,2443c49142f8,未测,不含回撤
+read,docs/research/short-term-revision-2026-12-28/contribution348.py,12,read,aa953562ca05,,
+read,docs/research/short-term-revision-2026-12-28/docs348.py,23,download,63a6ba2b3345,,
+read,docs/research/short-term-revision-2026-12-28/docs348.py,104,fetch,590c38d2b220,,
+read,docs/research/short-term-revision-2026-12-28/fetch348.py,15,fetch,7156ad4d6329,,
+sha256,docs/research/short-term-revision-2026-12-28/study348.py,20,digest,ab5cc417d7df,,
+read,docs/research/short-term-revision-2026-12-28/view348.py,11,read,0e358e4797a1,,
+sim_cost,docs/research/short-term-revision-exit-2026-12-28/audit350.py,13,fee,a80b14df1222,,
+sha256,docs/research/short-term-revision-exit-2026-12-28/study350.py,22,digest,191e0a32caaa,,
+sim_cost,docs/research/short-term-roll-2026-12-26/check269.py,75,cost,3060264c82fa,,
+read,docs/research/short-term-roll-2026-12-26/roll269.py,25,load,545f9bcf5398,,
+sim_cost,docs/research/short-term-roll-2026-12-26/roll269.py,61,fee,912af18fe92d,,
+stats,docs/research/short-term-roll-2026-12-26/roll269.py,195,summarize,520a59330b00,未测,净值输入或自定义结构
+holm,docs/research/short-term-roll-2026-12-26/roll269.py,239,holm,d84b2e199059,一致,输入 dict
+sim_cost,docs/research/short-term-roll-2026-12-26/test_roll269.py,64,trade,510ffb5f5ab4,,
+read,docs/research/short-term-scan-2026-12-23/cb_signal.py,54,load,f09e0c8df8e2,,
+sim_cost,docs/research/short-term-scan-2026-12-23/cb_signal.py,216,fills,cffcee95d2cb,,
+stats,docs/research/short-term-scan-2026-12-23/common_scan.py,35,stats,0e8eac5d2ce8,未测,不含回撤
+holm,docs/research/short-term-scan-2026-12-23/judge.py,22,holm,130cdc7ae6a3,口径不同,输出是否拒绝（α=0.05），与 Holm 逐步拒绝一致
+stats,docs/research/short-term-scan-2026-12-23/panel/scripts/literature-r2-overlap.py,84,summary,fafd02a3bd15,未测,不含回撤
+nw_t,docs/research/short-term-scan-2026-12-23/panel/scripts/skeptic-audit-earn.py,32,hac,3c8f420145a5,未测,AttributeError: 'numpy.ndarray' object has no attribute 'sort_index'
+sim_cost,docs/research/short-term-scan-2026-12-23/panel/scripts/skeptic-audit-stock.py,40,trade,e5708152832f,,
+nw_t,docs/research/short-term-scan-2026-12-23/panel/scripts/skeptic-power.py,43,hac_t,ba073efe2282,未测,无法适配签名
+sim_cost,docs/research/short-term-scan-2026-12-23/panel/scripts/skeptic-power.py,54,simulate,f4182322688a,,
+sim_cost,docs/research/short-term-scan-2026-12-23/run_cb.py,34,trades,777010ded68d,,
+sim_cost,docs/research/short-term-scan-2026-12-23/run_stock.py,58,trades,74092874a82f,,
+nw_t,docs/research/short-term-scan-2026-12-23/test_nnctrl.py,18,hac_t,8b6efa34146f,未测,ValueError: too many values to unpack (expected 2)
+sha256,docs/research/short-term-seats-2026-12-27/seats289.py,28,digest,af587d3bfb6b,,
+read,docs/research/short-term-seats-2026-12-27/tables289.py,9,load,a7712e801bc5,,
+sim_cost,docs/research/short-term-seats-2026-12-27/verify289.py,37,slip,a4bbb897bd8e,,
+read,docs/research/short-term-seo-stop-2026-12-28/bridge332.py,111,read,bbfda1c94019,,
+read,docs/research/short-term-seo-stop-2026-12-28/docs332.py,14,fetch,027d762aea14,,
+read,docs/research/short-term-seo-stop-2026-12-28/fetch332.py,22,fetch,bc2cac34bf63,,
+sha256,docs/research/short-term-seo-stop-2026-12-28/study332.py,13,digest,b225906f290a,,
+read,docs/research/short-term-seo-stop-2026-12-28/test_seo332.py,10,read,cb47e34aa6b5,,
+read,docs/research/short-term-seollal-2026-12-25/data202.py,19,read,241756256247,,
+sim_cost,docs/research/short-term-seollal-2026-12-25/seollal202.py,100,trade,7892729afe38,,
+cagr,docs/research/short-term-seollal-2026-12-25/seollal202.py,155,annual,4e94fe8ec34d,未测,"需要 4 个参数 ['pair', 'ds', 'anchor', 'market']"
+stats,docs/research/short-term-seollal-2026-12-25/seollal202.py,214,summary,f7aef1914ed1,未测,不含回撤
+read,docs/research/short-term-shared-cash-2026-12-27/cash287.py,29,read,70887be3463c,,
+stats,docs/research/short-term-shared-cash-2026-12-27/cash287.py,253,summary,3191b398a760,未测,不含回撤
+sim_cost,docs/research/short-term-shared-cash-2026-12-27/stress287.py,43,fills,0b77682d3f5f,,
+read,docs/research/short-term-shareholder-filter-2026-12-26/orders242.py,149,load,5b55bfa8c875,,
+read,docs/research/short-term-shareholders-2026-12-26/fetch241.py,55,fetch,8c670fdb5fec,,
+sim_cost,docs/research/short-term-shareholders-2026-12-26/mechanism241.py,9,match,abe44014e554,,
+stats,docs/research/short-term-shareholders-2026-12-26/mechanism241.py,45,summary,0754565557a9,未测,不含回撤
+read,docs/research/short-term-shareholders-2026-12-26/panel241.py,39,read,b91cd4adaf4a,,
+read,docs/research/short-term-shock-etf-2026-12-25/fetch_check.py,8,fetch,8f754c6adae9,,
+sha256,docs/research/short-term-shock-etf-2026-12-25/shock.py,22,digest,a93e57599d8b,,
+sim_cost,docs/research/short-term-shock-etf-2026-12-25/shock.py,26,trade,4a55b73517ff,,
+read,docs/research/short-term-south-holidays-2026-12-26/calendar257.py,43,fetch,ca9a9aab64d1,,
+read,docs/research/short-term-south-holidays-2026-12-26/check257.py,16,fetch,61fbdfacbd84,,
+sim_cost,docs/research/short-term-south-holidays-2026-12-26/study257.py,154,trade,36b7b1017050,,
+holm,docs/research/short-term-south-holidays-2026-12-26/study257.py,252,holm,955ba7efcfa9,一致,输入 dict_rows
+stats,docs/research/short-term-south-holidays-2026-12-26/study257.py,259,summarize,1d3abc5d3f47,未测,不含回撤
+read,docs/research/short-term-south-holidays-2026-12-26/test_257.py,16,load,19e63a0048b4,,
+read,docs/research/short-term-south-holidays-2026-12-26/viewer257.py,9,read,19e63a0048b4,,
+read,docs/research/short-term-south-placebo-2026-12-26/compare258.py,19,read,c537313b4375,,
+read,docs/research/short-term-south-placebo-2026-12-26/compare258.py,24,load,bfd60906143e,,
+stats,docs/research/short-term-south-placebo-2026-12-26/compare258.py,187,summary,6aec58d63470,未测,不含回撤
+read,docs/research/short-term-south-placebo-2026-12-26/fetch258.py,20,fetch,ef43d6560cc4,,
+read,docs/research/short-term-stablecoin-2026-12-29/model410.py,29,read,ac5ae68f1bbf,,
+sim_cost,docs/research/short-term-stablecoin-2026-12-29/model410.py,61,trade,1ddc187c7cee,,
+nw_t,docs/research/short-term-stablecoin-2026-12-29/model410.py,153,hac,073f26319e66,一致,ndarray lag=3
+stats,docs/research/short-term-stablecoin-2026-12-29/model410.py,165,summary,87035e8246b1,未测,不含回撤
+read,docs/research/short-term-stablecoin-2026-12-29/source410.py,19,fetch,a9f66e6669ed,,
+read,docs/research/short-term-stablecoin-2026-12-29/source410.py,51,download,deee98e581a7,,
+stats,docs/research/short-term-stake-2026-12-25/attribution215.py,45,summarize,2cf2b1d624e4,未测,不含回撤
+read,docs/research/short-term-stake-2026-12-25/fetch215.py,57,read,4e9a0235cf1e,,
+read,docs/research/short-term-stake-2026-12-25/stake215.py,34,load,08c059f4b46c,,
+stats,docs/research/short-term-stake-block-2026-12-25/audit216.py,8,summary,2f1642d96f6f,未测,不含回撤
+read,docs/research/short-term-stake-block-2026-12-25/source216.py,23,read,d2553c5f840e,,
+read,docs/research/short-term-stake-block-2026-12-25/study216.py,71,load,ebf39c94b01f,,
+read,docs/research/short-term-stock-distribution-2026-12-28/bridge336.py,112,read,bbfda1c94019,,
+read,docs/research/short-term-stock-distribution-2026-12-28/docs336.py,15,fetch,8df47a25a38f,,
+read,docs/research/short-term-stock-distribution-2026-12-28/fetch336.py,22,fetch,bc2cac34bf63,,
+sha256,docs/research/short-term-stock-distribution-2026-12-28/study336.py,13,digest,b68743816d07,,
+read,docs/research/short-term-stock-distribution-2026-12-28/test_distribution336.py,11,read,cb47e34aa6b5,,
+read,docs/research/short-term-subsidy-2026-12-27/docs323.py,29,fetch,775d59aca388,,
+sha256,docs/research/short-term-subsidy-2026-12-27/study323.py,18,digest,a374e3b7f895,,
+read,docs/research/short-term-subsidy-2026-12-27/test_subsidy323.py,11,read,cb47e34aa6b5,,
+read,docs/research/short-term-taiwan-flow-2026-12-28/build360.py,44,read,76f432db2e12,,
+read,docs/research/short-term-taiwan-flow-2026-12-28/replica/replica360.py,68,read_panel,5ba8891ea731,,
+stats,docs/research/short-term-taiwan-flow-2026-12-28/study360.py,152,summarize,5d8876afde5c,未测,不含回撤
+read,docs/research/short-term-tender-book-2026-12-26/fetch237.py,47,read,461da8e54dae,,
+stats,docs/research/short-term-tender-book-2026-12-26/run237.py,167,summary,746f0cf2be43,未测,不含回撤
+sim_cost,docs/research/short-term-tender-book-2026-12-26/run237.py,196,simulate,93f67e5e44f1,,
+read,docs/research/short-term-tet-2026-12-27/fetch311.py,18,fetch,c9309e915a94,,
+sim_cost,docs/research/short-term-tet-2026-12-27/study311.py,36,trade,52efaae555e7,,
+cagr,docs/research/short-term-tet-2026-12-27/study311.py,90,annual,2e1b34445bdb,未测,"需要 5 个参数 ['k', 'a', 'cal', 'tape', 'cn']"
+stats,docs/research/short-term-tet-2026-12-27/study311.py,147,stats,1eacadb6c26a,未测,不含回撤
+read,docs/research/short-term-theme-2026-12-23/chan/signals_mid.py,138,load,8c354b22e100,,
+bootstrap,docs/research/short-term-theme-2026-12-23/engine.py,123,boot,1f1e674a807d,,
+stats,docs/research/short-term-theme-2026-12-23/engine.py,151,summary,0774cd4e9a17,未测,不含回撤
+read,docs/research/short-term-theme-2026-12-23/holm.py,8,load,434a782278fd,,
+read,docs/research/short-term-theme-2026-12-23/replication/market.py,26,load_data,3d83e892332f,,
+read,docs/research/short-term-theme-2026-12-23/replication/market.py,29,read_prices,965b4a8ec87e,,
+stats,docs/research/short-term-theme-2026-12-23/replication/measure.py,39,summary,2baca8b45dee,未测,不含回撤
+read,docs/research/short-term-theme-2026-12-23/run_mid.py,18,load_mid,2d453c34a593,,
+sim_cost,docs/research/short-term-theme-2026-12-23/run_mid.py,26,simulate,3db10daf930b,,
+read,docs/research/short-term-theme-2026-12-23/signals.py,67,load,c35a1a461e04,,
+read,docs/research/short-term-transfer-2026-12-27/docs325.py,17,load,49f1dda04b59,,
+read,docs/research/short-term-transfer-2026-12-27/docs325.py,29,fetch,cadaea2f24d2,,
+sha256,docs/research/short-term-transfer-2026-12-27/study325.py,13,digest,4a046169c9be,,
+read,docs/research/short-term-transfer-2026-12-27/test_transfer325.py,10,read,cb47e34aa6b5,,
+read,docs/research/short-term-transfer-2026-12-27/test_transfer325.py,144,read_sample,b21b5481c928,,
+sim_cost,docs/research/short-term-treasury-2026-12-26/check270.py,83,cost,2f483f5111dd,,
+sim_cost,docs/research/short-term-treasury-2026-12-26/study270.py,19,fee,cd78e6b65f74,,
+read,docs/research/short-term-treasury-2026-12-26/study270.py,57,load,eeb2b4392af7,,
+stats,docs/research/short-term-treasury-2026-12-26/study270.py,242,summarize,295fb1d03869,未测,不含回撤
+stats,docs/research/short-term-troughs-2026-12-25/attribution217.py,107,stats,e24c391f49a7,未测,不含回撤
+read,docs/research/short-term-troughs-2026-12-25/audit217.py,12,load,03ff29006c15,,
+sim_cost,docs/research/short-term-troughs-2026-12-25/audit217.py,21,match,4d2f1e556d8e,,
+stats,docs/research/short-term-troughs-2026-12-25/replica/verify217.py,78,summarize,e1303c820531,未测,不含回撤
+read,docs/research/short-term-troughs-2026-12-25/test_trough217.py,14,read,4e9a0235cf1e,,
+read,docs/research/short-term-tw-flow-2026-12-26/flow266.py,15,load,a6d85b85599c,,
+sim_cost,docs/research/short-term-tw-flow-2026-12-26/flow266.py,42,trades,a509c2e93f14,,
+sim_cost,docs/research/short-term-tw-flow-2026-12-26/flow266.py,147,match,ebfe764c473a,,
+holm,docs/research/short-term-tw-flow-2026-12-26/flow266.py,196,holm,b9a3c451144b,一致,输入 dict
+stats,docs/research/short-term-tw-flow-2026-12-26/flow266.py,205,summarize,19862f93877c,未测,不含回撤
+read,docs/research/short-term-tw-replica-2026-12-27/run318.py,36,read,6569e270f614,,
+read,docs/research/short-term-twins-2026-12-25/test_l188.py,7,read,3db4ac6ef295,,
+read,docs/research/short-term-twins-2026-12-25/twins188.py,11,load,909c2c2a2d9d,,
+holm,docs/research/short-term-twins-2026-12-25/twins188.py,172,holm,ab6828ee75ac,一致,输入 dict_rows
+sim_cost,docs/research/short-term-uncap-2026-12-27/audit309.py,12,slip,cca1bf83e3eb,,
+read,docs/research/short-term-uncap-2026-12-27/pdf309.py,19,download,a56694b7588d,,
+sha256,docs/research/short-term-uncap-2026-12-27/study309.py,20,digest,691d914b2bd2,,
+read,docs/research/short-term-uncap-2026-12-27/test_l309.py,11,read,c8c0d4c43c6c,,
+holm,docs/research/short-term-us-2026-12-25/run.py,110,holm,95acf337ef28,一致,输入 dict
+stats,docs/research/short-term-us-2026-12-25/run.py,119,summarize,a6b856bd1ec9,未测,不含回撤
+read,docs/research/short-term-visits-2026-12-28/report352.py,9,read,f6b8a70a73db,,
+sha256,docs/research/short-term-visits-2026-12-28/study352.py,20,digest,5a328143deb9,,
+read,docs/research/short-term-visits-2026-12-28/test_352.py,9,read,c8c0d4c43c6c,,
+read,docs/research/short-term-visits-2026-12-28/view352.py,11,read,0e358e4797a1,,
+sim_cost,docs/research/short-term-volume-2026-12-25/holders/holder_direction_l173.py,130,match,f1c885887941,,
+stats,docs/research/short-term-volume-2026-12-25/holders/holder_direction_l173.py,175,summary,61637aaa873e,未测,不含回撤
+stats,docs/research/short-term-volume-2026-12-25/l173.py,119,summarize,ca0a22d49d18,未测,不含回撤
+stats,docs/research/short-term-volume-2026-12-25/replica/verify_l173_600_2022.py,32,summarize,ef2583a6f84f,未测,不含回撤
+sim_cost,docs/research/short-term-volume-2026-12-25/span173.py,22,match,1ed2fcf8012b,,
+holm,docs/research/short-term-volume-delivery-2026-12-28/delivery367.py,180,holm,b3d0a7681e8e,一致,输入 dict_rows
+read,docs/research/short-term-volume-delivery-2026-12-28/download367.py,41,fetch,c48ed3f36fec,,
+read,docs/research/short-term-volume-delivery-2026-12-28/panel367.py,21,load,1106310b83e6,,
+read,docs/research/short-term-volume-events-2026-12-28/events331.py,35,load,9accefa033c2,,
+read,docs/research/short-term-vvix-2026-12-27/audit291.py,17,read,e998dc0feb3c,,
+read,docs/research/short-term-vvix-2026-12-27/run291.py,22,read,d4d43496f0b4,,
+stats,docs/research/short-term-vvix-2026-12-27/run291.py,86,perf,abb57f764595,未测,不含回撤
+holm,docs/research/short-term-vvix-2026-12-27/run291.py,148,holm,aef93f4b5985,一致,输入 list
+sim_cost,docs/research/short-term-vx-curve-2026-12-27/audit307.py,29,match,f7572e33d374,,
+sha256,docs/research/short-term-vx-curve-2026-12-27/fetch307.py,32,digest,25b5c9eaf8c6,,
+read,docs/research/short-term-vx-curve-2026-12-27/run307.py,24,read,e2952275cad0,,
+sha256,docs/research/short-term-weekend-2026-12-27/weekend296.py,24,digest,9f66a2d7070e,,
+stats,docs/research/short-term-weekend-2026-12-27/weekend296.py,218,stats,a06884d2b74e,未测,不含回撤
+stats,docs/research/short-term-weekend-2026-12-27/weekend296.py,239,summarize,86099f70f9fe,未测,不含回撤
+read,docs/research/short-term-world-turn-2026-12-27/fetch280.py,31,download,a64fafe6f7a1,,
+read,docs/research/short-term-world-turn-2026-12-27/world280.py,22,read,791311f33d96,,
+nw_t,docs/research/short-term-world-turn-2026-12-27/world280.py,241,hac,182ebe6b58c6,一致,ndarray lag=6
+holm,docs/research/short-term-world-turn-2026-12-27/world280.py,263,holm,45fd01cecee2,一致,输入 list
+stats,docs/research/sp500-premium-wait-2026-12-26/run.py,49,summary,8bf59a3d5572,未测,不含回撤
+sha256,docs/research/spx-qqq-tilt-2026-11-28/run.py,40,sha,25b5c9eaf8c6,,
+read,docs/research/spx-qqq-tilt-2026-11-28/run.py,44,read_kf_daily,4fd43ccd9703,,
+read,docs/research/spx-qqq-tilt-2026-11-28/run.py,71,read_yahoo,457456e8b1e1,,
+mdd,docs/research/spx-qqq-tilt-2026-11-28/run.py,98,max_dd,35736285660f,一致,nav/ndarray
+read,docs/research/spx-qqq-tilt-2026-11-28/run.py,282,read_shiller,e9cf127dbaa7,,
+sim_cost,docs/research/spx-qqq-tilt-2026-11-28/run.py,329,simulate,59b2957fb1a4,,
+holm,docs/research/spx-qqq-tilt-2026-11-28/run.py,768,holm,b4c3327ff086,一致,输入 list
+bootstrap,docs/research/spx-qqq-tilt-2026-11-28/run.py,781,bootstrap_sharpe_diff,604150019548,,
+sim_cost,docs/research/stale-scoring-2026-12-01/run.py,244,backtest,c7650f47a905,,
+stats,docs/research/stale-scoring-2026-12-01/run.py,262,perf,28cff083254d,口径不同,returns/2d 数值不同（0 vs -0.3），需看定义
+stats,docs/research/strategy-optimize-2026-11-30/diag.py,88,summ,143757a2d69c,未测,不含回撤
+sha256,docs/research/strategy-optimize-2026-11-30/modules.py,75,sha256,fe7b0d31661d,,
+cagr,docs/research/strategy-optimize-2026-11-30/modules.py,94,cagr,276c4e02323c,一致,P=12
+mdd,docs/research/strategy-optimize-2026-11-30/modules.py,101,mdd,0f2bff39db99,一致,returns/ndarray
+stats,docs/research/strategy-optimize-2026-11-30/modules.py,117,stats,321d50fdb99b,未测,不含回撤
+read,docs/research/strategy-optimize-2026-11-30/modules.py,264,read_tsmom,dd59189d1944,,
+read,docs/research/strategy-optimize-2026-11-30/modules.py,369,load,46a367fa8795,,
+sha256,docs/research/strategy-optimize-r2-2026-11-30/r2common.py,45,_sha,fe7b0d31661d,,
+read,docs/research/strategy-optimize-r2-2026-11-30/r2common.py,98,load,dc85d7f1a236,,
+stats,docs/research/strategy-optimize-r2-2026-11-30/replicate.py,107,stats,3f906aa4285c,未测,TypeError: stats() takes 2 positional arguments but 3 were given
+read,docs/research/style-rotation-2026-11-28/confirm/run_confirm.py,21,load,135c2a111228,,
+read,docs/research/style-rotation-2026-11-28/run.py,30,load,2d403c8756ee,,
+sim_cost,docs/research/style-rotation-2026-11-28/run.py,67,simulate,f78c76d0f673,,
+sharpe,docs/research/style-rotation-2026-11-28/run.py,85,sharpe,a0e828ceb36b,一致,超额÷超额标准差 P=12
+mdd,docs/research/style-rotation-2026-11-28/run.py,90,maxdd,b1d63a412653,一致,returns/ndarray
+cagr,docs/research/style-rotation-2026-11-28/run.py,95,cagr,e5c9ed0b76b5,一致,P=12
+holm,docs/research/style-rotation-2026-11-28/run.py,153,holm,ac2af7b11f97,一致,输入 dict
+stats,docs/research/theme-pe-cn-2026-11-28/count_theme_pe.py,477,window_stats,193b23a370db,未测,不含回撤
+read,docs/research/theme-pe-cn-2026-11-28/fetch_etf.py,68,fetch,31d546338b6b,,
+sha256,docs/research/theme-pe-cn-2026-11-28/replication/run.py,68,sha256,90c8d356fee4,,
+stats,docs/research/theme-pe-cn-2026-11-28/replication/run.py,316,perf,8d2bc74153f4,未测,不含回撤
+sim_cost,docs/research/theme-pe-cn-2026-11-28/replication/run.py,206,trade,b1d940a176fa,,
+read,docs/research/theme-pe-cn-2026-11-28/replication/signals.py,73,load,30cae670989b,,
+sha256,docs/research/theme-pe-cn-2026-11-28/run_main.py,69,sha256,90c8d356fee4,,
+stats,docs/research/theme-pe-cn-2026-11-28/run_main.py,129,perf,f197fe19d8f1,真错,returns/ndarray 漏掉起点 1：首期 -30% 的序列给 -0.0300，应为 -0.3000
+holm,docs/research/theme-pe-cn-2026-11-28/run_main.py,143,holm,2596d3451de2,一致,输入 dict
+sim_cost,docs/research/theme-pe-cn-2026-11-28/run_main.py,750,backtest,e65d4736b6ba,,
+sim_cost,docs/research/theme-pe-cn-2026-11-28/run_main.py,765,trade,cb6722ce78ec,,
+sim_cost,docs/research/three-market-sizing-2026-12-01/replicate.py,132,simulate,28f80c9b7438,,
+mdd,docs/research/three-market-sizing-2026-12-01/replicate.py,146,mdd,0f2bff39db99,一致,returns/ndarray
+cagr,docs/research/three-market-sizing-2026-12-01/replicate.py,155,cagr,276c4e02323c,一致,P=12
+sharpe,docs/research/three-market-sizing-2026-12-01/replicate.py,162,sharpe,fd788f276cf6,未测,"第二参数是日期 ['rs', 'ms']，需要同文件现金数据"
+sha256,docs/research/three-market-sizing-2026-12-01/run.py,14,sha,6bec0b2d0240,,
+read,docs/research/three-market-sizing-2026-12-01/run.py,18,load_snap,8514fa2323d1,,
+mdd,docs/research/three-market-sizing-2026-12-01/run.py,203,mdd,1d05a963d0e1,一致,returns/ndarray
+stats,docs/research/three-market-sizing-2026-12-01/run.py,208,stats,e1e2d348b985,未测,TypeError: stats() takes from 1 to 2 positional arguments but 3 were given
+mdd,docs/research/three-market-sizing-2026-12-01/run.py,390,daily_mdd,f918e3a88e33,未测,TypeError: daily_mdd() takes 0 positional arguments but 3 were given
+stats,docs/research/three-strategies-2026-12-16/run.py,20,stats,4bdc64b21c9e,口径不同,returns/series 百分数
+sim_cost,docs/research/three-strategies-2026-12-16/run.py,154,simulate,67e6c0693bd9,,
+sha256,docs/research/tier-buffer-2026-12-01/common.py,53,sha256,fe7b0d31661d,,
+sha256,docs/research/tier-buffer-2026-12-01/common.py,57,check_sha,f6e462a2cdb1,,
+read,docs/research/tier-buffer-2026-12-01/common.py,244,load,f88514d6e8e1,,
+stats,docs/research/tier-buffer-2026-12-01/replicate.py,182,metrics,35ebca1bd970,未测,TypeError: metrics() takes from 1 to 2 positional arguments but 3 were given
+mdd,docs/research/tier-buffer-2026-12-01/replicate.py,246,mdd_of,feee4d048083,一致,returns/ndarray
+stats,docs/research/tier-buffer-2026-12-01/run.py,93,summary,480af7d490bf,未测,不含回撤
+sim_cost,docs/research/tier-switch-tilt-2026-11-28/run.py,119,simulate,d476836a08b9,,
+stats,docs/research/tier-switch-tilt-2026-11-28/run.py,141,stats,f40c19800727,一致,returns/ndarray
+holm,docs/research/tier-switch-tilt-2026-11-28/run.py,148,holm,2ad4aa9fafac,一致,输入 dict
+read,docs/research/trend-14-2026-11-26/run.py,35,load,69addd7623f6,,
+sim_cost,docs/research/trend-frontier-2026-12-06/replicate.py,70,simulate,a572e19be41c,,
+read,docs/research/trend-frontier-2026-12-06/run.py,103,load_btc,7dc673aff582,,
+read,docs/research/trend-frontier-2026-12-06/run.py,108,load_eth,510fbe2cb4c9,,
+read,docs/research/trend-frontier-2026-12-06/run.py,113,load_ethb,7d21cc2ba641,,
+stats,docs/research/trend-frontier-2026-12-06/run.py,186,metrics,e3942d6962be,未测,净值输入或自定义结构
+holm,docs/research/trend-frontier-2026-12-06/run.py,215,holm,96b9b350898b,一致,输入 list
+stats,docs/research/trend-frontier-2026-12-06/run.py,630,summ,2f6228ad907d,未测,不含回撤
+read,docs/research/trend-momentum-2026-11-26/run.py,35,load,a838c7154800,,
+stats,docs/research/trend-momentum-2026-11-26/run.py,112,stats,bf1b71d9a1ef,未测,"IndexError: only integers, slices (`:`), ellipsis (`...`), numpy.newaxis (`None`"
+sharpe,docs/research/trend-momentum-2026-11-26/run.py,123,sharpe,a8ec1aec642f,未测,"TypeError: list indices must be integers or slices, not str"
+holm,docs/research/trend-momentum-2026-11-26/run.py,148,holm,2ad4aa9fafac,一致,输入 dict
+stats,docs/research/trend-offense-cn-2026-11-30/replicate.py,115,summary,072885858c87,未测,需要 3 个参数
+cagr,docs/research/trend-offense-cn-2026-11-30/replicate.py,168,cagr,86b9768cede1,未测,NameError: name 'rets' is not defined
+stats,docs/research/trend-offense-cn-2026-11-30/run.py,132,stats,ce984c209522,未测,需要 3 个参数
+stats,docs/research/trend-offense-cn-2026-11-30/run.py,488,wstats,245e1f870ab3,未测,需要 3 个参数
+cagr,docs/research/trend-offense-cn-2026-11-30/run.py,248,cagr_of,99d138bde201,未测,NameError: name 'A' is not defined
+read,docs/research/turbulence-mf-forward-2026-12-06/overlap.py,35,load_etf,58a8f9f88d3d,,
+sha256,docs/research/vol-defense-frontier-2026-12-06/common.py,35,_sha,fe7b0d31661d,,
+read,docs/research/vol-defense-frontier-2026-12-06/common.py,39,load_modules,c5f7e267875e,,
+sha256,docs/research/vol-defense-frontier-2026-12-06/fetch_inputs.py,28,sha,fe7b0d31661d,,
+stats,docs/research/vol-defense-frontier-2026-12-06/replicate.py,46,stats,37d3ff6d091c,未测,TypeError: stats() takes 2 positional arguments but 3 were given
+mdd,docs/research/vol-defense-frontier-2026-12-06/replicate.py,55,mdd_list,260ae25b4a1a,一致,returns/ndarray
+read,docs/research/zhuli-orderflow-2026-12-08/R16_exit.py,27,load_gdhs,17cd1de19555,,
+sim_cost,docs/research/zhuli-orderflow-2026-12-08/R16_exit.py,37,simulate,7594f4b9b51e,,
+stats,docs/research/zhuli-orderflow-2026-12-08/R16_exit.py,158,stats,6929ce26a5e3,真错,returns/series 漏掉起点 1：首期 -30% 的序列给 -0.0300，应为 -0.3000
+sim_cost,docs/research/zhuli-orderflow-2026-12-08/replicate.py,41,slip,7e2312e3f5d7,,
+bootstrap,research-py/engines/calibrate_b0.py,48,block_bootstrap,05e7e10a2f60,,
+read,research-py/engines/e1.py,46,load_inputs,b5e329a66349,,
+sim_cost,research-py/engines/e1.py,87,simulate,4430c379a05a,,
+sharpe,research-py/engines/e1.py,111,sharpe,30e2101acc82,一致,超额÷超额标准差 P=12 (调用方传超额)
+stats,research-py/engines/e1.py,115,summarize,f04b56e7fbcf,未测,净值输入或自定义结构
+read,research-py/engines/multi_asset.py,56,load_market,22bbf01798e7,,
+sim_cost,research-py/engines/multi_asset.py,131,simulate,8ff975ce1ba8,,
+stats,research-py/engines/multi_asset.py,184,metrics,4f946dadba44,未测,TypeError: metrics() takes 1 positional argument but 3 were given
+stats,research-py/engines/multi_asset.py,229,window_stats,30966f8724f0,未测,需要 3 个参数
+bootstrap,research-py/engines/multi_asset.py,251,boot_dsharpe,2975199daa9c,,
+read,research-py/replications/country_momentum_2026_11_26.py,55,load_all,1064563d7af2,,
+sim_cost,research-py/replications/country_momentum_2026_11_26.py,100,simulate,811bc18d64f3,,
+stats,research-py/replications/country_momentum_2026_11_26.py,109,stats,5fe8c32a6536,未测,需要 3 个参数
+sharpe,research-py/replications/country_momentum_2026_11_26.py,254,sharpe,acdb22ea56cf,一致,超额÷超额标准差 P=12
+holm,research-py/replications/country_momentum_2026_11_26.py,268,holm,2596d3451de2,一致,输入 dict
+read,research-py/replications/daily_recheck_2026_11_28.py,42,read_kf_daily_first_block,e9079905e7bf,,
+read,research-py/replications/daily_recheck_2026_11_28.py,67,load_daily,b4394727a8c3,,
+sharpe,research-py/replications/daily_recheck_2026_11_28.py,115,sharpe,fd183cd085e6,一致,超额÷超额标准差 P=12
+mdd,research-py/replications/daily_recheck_2026_11_28.py,120,max_dd,615ce6c0cd07,一致,returns/ndarray
+read,research-py/replications/defensive_tilt_2026_11_26.py,42,load,e606016af124,,
+sim_cost,research-py/replications/defensive_tilt_2026_11_26.py,61,simulate,08ce09b3aec3,,
+sharpe,research-py/replications/defensive_tilt_2026_11_26.py,106,sharpe,495025e03c27,一致,超额÷超额标准差 P=12
+cagr,research-py/replications/defensive_tilt_2026_11_26.py,111,ann,e5c9ed0b76b5,一致,P=12
+mdd,research-py/replications/defensive_tilt_2026_11_26.py,115,mdd,0afed68cc54f,一致,returns/ndarray
+read,research-py/replications/defensive_trend_2026_11_26.py,52,load,6bc6e1f5ab86,,
+sharpe,research-py/replications/defensive_trend_2026_11_26.py,61,sharpe,2f4533390145,一致,超额÷超额标准差 P=12
+stats,research-py/replications/defensive_trend_2026_11_26.py,255,summary,7ecc005d9ebb,未测,不含回撤
+read,research-py/replications/heat_more_2026_11_26.py,58,read_daily,b604738f6603,,
+read,research-py/replications/heat_more_2026_11_26.py,87,read_spx,4b3c1acf0f0f,,
+read,research-py/replications/heat_more_2026_11_26.py,97,read_kf,123187ccc364,,
+nw_t,research-py/replications/heat_more_2026_11_26.py,185,nw_t,a501fab03f71,未测,TypeError: object of type 'int' has no len()
+holm,research-py/replications/heat_more_2026_11_26.py,195,holm,c9f427e92356,一致,输入 list
+read,research-py/replications/liquidity_defense_2026_11_28.py,42,load,93faad66c037,,
+sharpe,research-py/replications/liquidity_defense_2026_11_28.py,122,sharpe,8090f3aeccf1,一致,超额÷超额标准差 P=252 (调用方传超额)
+mdd,research-py/replications/liquidity_defense_2026_11_28.py,127,maxdd,031c46831c64,真错,returns/ndarray 漏掉起点 1：首期 -30% 的序列给 -0.0300，应为 -0.3000
+read,research-py/replications/nasdaq_semis_heat_2026_11_26.py,65,load_spx,f94f482f19c9,,
+read,research-py/replications/nasdaq_semis_heat_2026_11_26.py,71,load_kf,8c0a8923cba3,,
+read,research-py/replications/nasdaq_semis_heat_2026_11_26.py,77,load_cftc,beff90a9c230,,
+nw_t,research-py/replications/nasdaq_semis_heat_2026_11_26.py,136,nw_t,a501fab03f71,未测,TypeError: object of type 'int' has no len()
+cagr,research-py/replications/option_hedge_2026_11_26.py,125,ann,3ef9c91057d8,一致,P=252
+sharpe,research-py/replications/option_hedge_2026_11_26.py,133,sharpe,94495e67f0ea,未测,TypeError: unsupported operand type(s) for +: 'int' and 'list'
+mdd,research-py/replications/option_hedge_2026_11_26.py,140,max_dd,cf8a4787668f,一致,returns/ndarray
+stats,research-py/replications/option_hedge_2026_11_26.py,217,stats,faf6fa11c4ea,未测,不含回撤
+read,research-py/replications/sector_rotation_2026_11_26.py,72,read_csv_panel,5336a4cc603e,,
+read,research-py/replications/sector_rotation_2026_11_26.py,85,load,d5cf0d401390,,
+sharpe,research-py/replications/sector_rotation_2026_11_26.py,152,sharpe,365ca0168849,一致,超额÷超额标准差 P=12
+cagr,research-py/replications/sector_rotation_2026_11_26.py,157,cagr,5a12dbbf8739,一致,P=12
+mdd,research-py/replications/sector_rotation_2026_11_26.py,161,mdd,4ade2559bfd3,一致,returns/ndarray
+stats,research-py/replications/sector_rotation_2026_11_26.py,166,stats,6b5286ac5430,未测,不含回撤
+holm,research-py/replications/sector_rotation_2026_11_26.py,170,holm,de178d3cecb6,一致,输入 list
+read,research-py/replications/style_rotation_2026_11_28.py,64,load,a886633da337,,
+sim_cost,research-py/replications/style_rotation_2026_11_28.py,138,simulate,ba0dc2a4783d,,
+sharpe,research-py/replications/style_rotation_2026_11_28.py,150,sharpe,8f7c047b76c7,一致,超额÷超额标准差 P=12
+mdd,research-py/replications/style_rotation_2026_11_28.py,155,maxdd,615ce6c0cd07,一致,returns/ndarray
+holm,research-py/replications/style_rotation_2026_11_28.py,161,holm,c79ff1f5e111,一致,输入 dict
+sharpe,research-py/replications/tier_switch_tilt_2026_11_28.py,153,sharpe,bcd1dc3f1d85,一致,超额÷超额标准差 P=12 (调用方传超额)
+mdd,research-py/replications/tier_switch_tilt_2026_11_28.py,157,maxdd,4717c3668027,口径不同,returns/ndarray 取正数
+read,research-py/replications/trend_14_2026_11_26.py,60,load,6b5c6ca0d5aa,,
+stats,research-py/replications/trend_14_2026_11_26.py,274,summarize,b40fcb5d9526,未测,不含回撤
+holm,research-py/replications/trend_14_2026_11_26.py,298,holm,ae9e6070b3ca,一致,输入 dict
+stats,research-py/replications/trend_1871_2026_11_26.py,102,metrics,5b4964ebdc98,未测,不含回撤
+read,research-py/replications/trend_1871_2026_11_26.py,160,load_shiller,3639f5599aaa,,
+read,research-py/replications/trend_momentum_2026_11_26.py,75,load_returns,a7cfb44764e0,,
+sim_cost,research-py/replications/trend_momentum_2026_11_26.py,195,simulate,a12dc576940d,,
+sharpe,research-py/replications/trend_momentum_2026_11_26.py,210,sharpe,a0e828ceb36b,一致,超额÷超额标准差 P=12
+stats,research-py/replications/trend_momentum_2026_11_26.py,215,stats,a2e0a1198c1d,一致,returns/ndarray
+holm,research-py/replications/trend_momentum_2026_11_26.py,227,holm,b9ae5ba622b0,一致,输入 list
+stats,research-py/replications/trend_momentum_2026_11_26.py,270,wstats,357e13e5b612,未测,不含回撤
+sim_cost,research-py/factorlab/backtest.py,333,trade,f8cfc995a20f,,
+read,research-py/factorlab/data.py,150,load_market,1c1b1eaacb62,,
+sha256,research-py/factorlab/datapack.py,93,sha256_file,90c8d356fee4,,
+read,research-py/factorlab/datapack.py,401,read_pack_manifest,6ddb0f1357b1,,
+read,research-py/factorlab/datapack.py,326,read,cc094269da2f,,
+stats,research-py/factorlab/events.py,178,summarize,c33391a8c6ed,未测,不含回撤
+read,research-py/factorlab/forward.py,368,load_forward,bb77fe767e99,,
+read,research-py/factorlab/fq_site.py,255,load_screen_panel,10079a121bca,,
+read,research-py/factorlab/fundamentals_cn.py,88,read_fin,37f8173d7398,,
+read,research-py/factorlab/fundamentals_hk.py,88,read_fin,69bdae65691a,,
+read,research-py/factorlab/fundamentals_us.py,469,read_splits,e9c42878df9b,,
+read,research-py/factorlab/fundamentals_us.py,509,read_events,76dac7a7b264,,
+read,research-py/factorlab/fundamentals_us.py,706,read_surprise,011f70185ff5,,
+holm,research-py/factorlab/guard.py,544,holm,e22a2d548a3a,一致,输入 list
+read,research-py/factorlab/guard.py,197,load_series,ae9f6f12d4f7,,
+read,research-py/factorlab/guard.py,200,read,fd9a10d3c0aa,,
+read,research-py/factorlab/sources/cn.py,616,load_code,b8237519b36c,,
+read,research-py/factorlab/sources/cn_disclose.py,183,fetch,5b49fbadf100,,
+read,research-py/factorlab/sources/cn_fin.py,185,fetch,9ec28d31f197,,
+read,research-py/factorlab/sources/cn_fin.py,461,load_cninfo_raw,3fda3d946f91,,
+read,research-py/factorlab/sources/cn_fin.py,472,load_sina_raw,85c1711a8236,,
+read,research-py/factorlab/sources/cn_fin.py,521,load_fin_pit,5f331a70e4dd,,
+read,research-py/factorlab/sources/cn_pit.py,103,fetch,1533312ae928,,
+read,research-py/factorlab/sources/cn_pit.py,517,load_st_pit,fc212d9e6f47,,
+read,research-py/factorlab/sources/hk.py,238,load_code,488915927783,,
+read,research-py/factorlab/sources/hk_fin.py,226,fetch,d155c7df97aa,,
+read,research-py/factorlab/sources/hk_fin.py,597,load_raw,6e33f498c625,,
+read,research-py/factorlab/sources/hk_fin.py,657,load_fin_pit,5f331a70e4dd,,
+stats,research-py/factorlab/sources/http.py,76,stats,a960e93842e4,未测,不含回撤
+read,research-py/factorlab/sources/http.py,149,fetch,3bd886949b54,,
+read,research-py/factorlab/sources/kf.py,258,read_zip_text,de810f18c21a,,
+read,research-py/factorlab/store.py,95,read_manifest,1b89d1de2e65,,
+read,research-py/factorlab/store.py,99,read_securities,1af1fe8e5834,,
+read,research-py/factorlab/store.py,161,read_prices,f78229501e9d,,
+read,research-py/factorlab/store.py,177,load_panel,ffc0e875d498,,
