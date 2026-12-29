@@ -1,0 +1,115 @@
+{
+  "check": {
+    "doctor": {
+      "面板收盘价": [
+        {
+          "id": "key_dup",
+          "level": "ok",
+          "n": 0,
+          "note": "",
+          "samples": []
+        },
+        {
+          "id": "px_positive",
+          "level": "ok",
+          "n": 0,
+          "note": "",
+          "samples": []
+        },
+        {
+          "id": "ohlc",
+          "level": "skip",
+          "n": 0,
+          "note": "没有开高低收四列",
+          "samples": []
+        },
+        {
+          "id": "missing",
+          "level": "ok",
+          "n": 0,
+          "note": "",
+          "samples": []
+        },
+        {
+          "id": "ret_extreme",
+          "level": "ok",
+          "n": 0,
+          "note": "",
+          "samples": []
+        },
+        {
+          "id": "adj_jump",
+          "level": "skip",
+          "n": 0,
+          "note": "没有同时给不复权价与复权价",
+          "samples": []
+        },
+        {
+          "id": "survivorship",
+          "level": "ok",
+          "n": 0,
+          "note": "等级 不适用",
+          "samples": []
+        },
+        {
+          "id": "return_basis",
+          "level": "ok",
+          "n": 0,
+          "note": "都用 total",
+          "samples": []
+        },
+        {
+          "id": "last_bar",
+          "level": "ok",
+          "n": 0,
+          "note": "",
+          "samples": []
+        }
+      ]
+    },
+    "not_done": [
+      "体检 [面板收盘价] ohlc：没有开高低收四列",
+      "体检 [面板收盘价] adj_jump：没有同时给不复权价与复权价"
+    ]
+  },
+  "commit": "ba17702ba31d48f22ea98a582e4774dbd39dce27",
+  "frozen_at": "2026-12-29T10:09:37+00:00",
+  "id": "L-411",
+  "protected": {
+    "docs/research/yearend-consumption-2026-12-29/PLAN.md": "5568b3f9be683fa113d4b144b5c8ca3e4958023008727373d1cab1aaf8648299",
+    "docs/research/yearend-consumption-2026-12-29/inputs.lock.json": "47f0b3caf654afd90ab964acf2596bc5c9978d09ce9fee2ae519e749cb1d32ef",
+    "docs/research/yearend-consumption-2026-12-29/study.json": "e3cce5db21b0f36b09a7b25aec697315b91cee5834d0d81b4b7a0feb7d27cb2b",
+    "docs/research/yearend-consumption-2026-12-29/study_def.py": "f274e988cbd38bdd50528da39dd714d6ea1c1d7175d7e3bb7f024e7f625cb629"
+  },
+  "recorded": {
+    "research-py/factorlab/__init__.py": "a352ecaca2403a6887d918a63dccecf3bfd88d14d7328306729bdc309bdc2033",
+    "research-py/factorlab/backtest.py": "cea657dd64a675f3e60a59c8bdeda2b229b16bb96d6a066dd875b00c81582310",
+    "research-py/factorlab/calendar.py": "7076d75a0e79e61f97ee3837e58711f773ba411657b98ddb083a2077d7c6c9de",
+    "research-py/factorlab/universe.py": "ba7555ea77bf6454972e564eee5317687d75ca04d441f32703edcacd1fb31417",
+    "research-py/labkit/__init__.py": "c129bd0bae71f3b1afbb141a88d1af7275ad0eeca3e4cf1cde3bffde97a7a705",
+    "research-py/labkit/__main__.py": "e0930aeba5a3e2e2d94ca6c5fac4f72c0c4eb2be9bba283becf98e909091471c",
+    "research-py/labkit/_replay.py": "718243158a9b43f19f7a74230f9cd713aa7817356d5a4384d60884e730410932",
+    "research-py/labkit/align.py": "af43d78dcca5f45a2a86116e463d89a20c45cb30f172210b4f1499a509778e92",
+    "research-py/labkit/cli.py": "cc9e66c437b09103ce44cb3a6e800bf04d4e092306766cf1f9a12d2463d30d6a",
+    "research-py/labkit/costs.py": "5e249221b84b4dece8847ddb79e6761bc4f850f2865c5d58dcc278bc1c95e296",
+    "research-py/labkit/doctor.py": "28e61dd7826cd32f5a272938d77ac5f45b52f8afa1a15eb36fc12c80ed8fd195",
+    "research-py/labkit/engine.py": "ab57b33bc2f6abb5dc6aff33226e6d4234664acffe87145b58118e94dfa2ece6",
+    "research-py/labkit/errors.py": "c75aa043f91f04fd0a85315774090979db78d7a73e20243da6f15588ce4e9623",
+    "research-py/labkit/forward.py": "19f4d4208882c86f61d9cbbd9051d2cf8ca4e0131eae2dff15f26ae1dcdb2075",
+    "research-py/labkit/gates.py": "ef79fb4521a94901d51cf6f95034761291d94d8b26a851cba5dfdda8f9949249",
+    "research-py/labkit/inference.py": "0d2b0625b0b559c25a562e4bfb023b438450774388897bb31787f74a4b680c7a",
+    "research-py/labkit/inputs.py": "8b37dae7d05b3d380e424d12f6e46a20b381c5b8d8e3b49f101c096d162ee773",
+    "research-py/labkit/lookahead.py": "b86f2cea38b69be75db7a7fe89b68bf49c8292fb7956d44440dd240a1820d8e7",
+    "research-py/labkit/metrics.py": "839eeec5bfbf82d46f3c0200f52c51313456cb698d008b1e19098e652ffcce04",
+    "research-py/labkit/prof.py": "f05e68bc4ce00e271b1383bee1a44dd7a02c1d03dce0defb1d8ba88b12f01b8d",
+    "research-py/labkit/registry.py": "ea1470871e39ba05d9fdf87837a041aaa5101879430ff17106b339c813833207",
+    "research-py/labkit/robust.py": "ecfbcd08ea778be6f890315c0dc7baf7ffbf5c67257424769bf12949fff4ca2f",
+    "research-py/labkit/schedule.py": "54a3cf5f418045159ba7a011d597ac28e202f70870a90edaba3a6bc487c93145",
+    "research-py/labkit/study.py": "a014409882082d4ec4156b862f89b7331d84723553199787c4f42c73baf8f0ce",
+    "research-py/labkit/types.py": "85a54aae9ad8221f5fffc3f3be2648138b9850b492150682f6868f0953a82215",
+    "research-py/labkit/view.py": "60c5ea0f62b24a8ded87c34c7cc2c13e93853d89fbae7315a19fc9b44c2fba49",
+    "research-py/uv.lock": "5ed3703fb72b8ba22f50039d6ea20856289e5b5281471be8053b35715eaf8c3b"
+  },
+  "revisions": [],
+  "schema": 1
+}
