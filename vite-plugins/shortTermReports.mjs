@@ -5,7 +5,7 @@ import { join, posix, resolve } from 'node:path'
 import { marked } from 'marked'
 
 const root = resolve(import.meta.dirname, '../docs/research')
-const longDirs = ['long-term-2026-12-29', 'long-term-domestic-2026-12-29', 'long-term-currency-2026-12-29', 'long-term-currency-transfer-2026-12-29', 'long-term-currency-etf-2026-12-29', 'long-term-allocation-2026-12-29', 'long-term-diversification-2026-12-29']
+const longDirs = ['long-term-2026-12-29', 'long-term-domestic-2026-12-29', 'long-term-currency-2026-12-29', 'long-term-currency-transfer-2026-12-29', 'long-term-currency-etf-2026-12-29', 'long-term-allocation-2026-12-29', 'long-term-diversification-2026-12-29', 'long-term-structure-2026-12-29']
 const repo = 'https://github.com/TurboSnails/BusinessWeb/blob/main/docs/research/'
 const days = [29, 28, 27, 26, 25]
 const archive = ['short-term-index.md', 'short-term-groups.csv', 'short-term-studies.csv']
@@ -19,9 +19,32 @@ function files() {
   return new Map([...archive, ...reviews, ...sources].map(file => [file.replace(/\.md$/, '.html'), file]))
 }
 
+// This study keeps all price and trade series private. Only multi-year totals feed the figure.
+function weekendFigure(dir) {
+  const { sun } = JSON.parse(readFileSync(join(root, dir, 'overview.json'), 'utf8'))
+  const data = {}
+  for (const scenario of ['main', 'cost2x', 'late']) {
+    data[scenario] = {}
+    for (const period of ['full', 'early', 'late']) {
+      const row = sun[scenario][period]
+      if (!(row.n > 0 && row.n === row.traded && row.hit >= row.recoveredWin + row.recoveredLoss)) {
+        throw new Error('周末回补汇总笔数不一致')
+      }
+      const fields = ['n', 'traded', 'mean', 'gross', 'hit', 'recoveredLoss', 'recoveredWin', 'wins', 'thin', 'worstLow', 'dd', 'ending', 'already']
+      data[scenario][period] = Object.fromEntries(fields.map(key => {
+        if (!Number.isFinite(row[key])) throw new Error('周末回补汇总字段无效 ' + key)
+        return [key, row[key]]
+      }))
+    }
+  }
+  return readFileSync(join(root, dir, 'viewer.tpl'), 'utf8').replace('__DATA__', JSON.stringify(data))
+}
+
 function render(name, pages, long) {
   const file = pages.get(name)
-  const source = readFileSync(join(root, file), 'utf8')
+  const source = file === 'short-term-weekend-gap-2026-12-29/viewer.html'
+    ? weekendFigure(posix.dirname(file))
+    : readFileSync(join(root, file), 'utf8')
   if (file.endsWith('.csv')) return source
   const dir = posix.dirname(name)
   const link = url => {
@@ -38,7 +61,7 @@ function render(name, pages, long) {
   const body = rewrite(marked.parse(source))
   const main = dir.split('/')[0] + '/RESULTS.html'
   const back = pages.has(main) && main !== name ? `<a href="${posix.relative(dir, main)}">返回本项回测报告</a>` : ''
-  const title = source.split('\n')[0].replace(/^#\s*/, '').replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+  const title = (source.match(/^#\s+(.+)$/m)?.[1] ?? file).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   return `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <style>

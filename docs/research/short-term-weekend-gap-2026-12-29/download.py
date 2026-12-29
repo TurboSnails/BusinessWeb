@@ -1,5 +1,7 @@
 """Read one XBT file only. Reuse the public archive byte-range reader of L-410."""
 
+import hashlib
+import json
 import sys
 import tempfile
 import zipfile
@@ -23,6 +25,9 @@ def download(work):
             f.seek(item.header_offset)
             f.write(fetch(work, item.header_offset, item.compress_size + 256))
             data = z.read(name)
+            lock = json.loads(Path(__file__).with_name("inputs.lock.json").read_text())
+            if hashlib.sha256(data).hexdigest() != lock["inputs"][name]["sha256"]:
+                raise ValueError("归档已变更，需使用与 inputs.lock.json 一致的快照")
             (work / name).write_bytes(data)
             print("bytes", len(data), "zip offset", item.header_offset, flush=True)
 

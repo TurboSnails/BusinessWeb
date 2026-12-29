@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>转债暂卖回撤 · L-412</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f7f3;color:#182e37;font:16px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:780px;margin:auto;padding:26px 18px 45px}
+nav,.options,.buttons,.line{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+nav,small,.note,label{font-size:.88rem;color:#465e67}
+nav{border-bottom:1px solid #c3cdcc;padding-bottom:14px}
+a{color:#0a6563;text-underline-offset:4px}
+h1{font-size:clamp(1.38rem,5.5vw,2rem);line-height:1.32;margin:26px 0 10px}
+h2{font-size:1.04rem;margin:0 0 16px}
+p{margin:8px 0 20px}
+button,select{font:inherit;font-size:.95rem;padding:9px 15px;border:1px solid #bccbce;color:inherit;background:white;border-radius:6px;cursor:pointer}
+button[aria-pressed=true]{background:#1c4d57;color:white;border-color:#1c4d57}
+select{color:#182e37;max-width:100%}
+label{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+section{background:white;border:1px solid #d5dedd;border-radius:12px;padding:clamp(15px,3vw,26px);margin:16px 0}
+.line{margin-bottom:5px}
+.track{background:#eef2f1;height:12px;position:relative}
+.track:after{content:'';position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid #56727a}
+.bar{position:absolute;top:0;bottom:0;background:#007665}
+.bar.neg{background:#b44724}
+.item{margin-bottom:16px}
+#comparison{display:block;font-size:1.25rem;padding:12px 0 4px;border-top:1px solid #d5dedd}
+#detail{margin-bottom:0}
+#method{border-left:3px solid #1c4d57;padding:0 0 0 12px;margin:22px 0}
+@media(max-width:500px){main{padding:18px 12px}.buttons,label{width:100%}.buttons button,select{flex:auto;padding:9px 5px}.item .line{font-size:.9rem}}
+</style>
+<style>
+.track:after{display:none}
+.bar{background:#b44724}
+#risk{font-size:clamp(2.1rem,6vw,2.8rem);font-weight:700;color:#953c1d}
+#miss{display:block;color:#465e67}
+#when{margin-bottom:8px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:12px 24px;padding:16px 0;border-top:1px solid #d5dedd;margin:16px 0 0}
+.facts b{display:block;font-size:1.18rem}
+</style>
+<style>
+.counts{display:flex;height:18px;border-radius:4px;overflow:hidden}
+.counts span:first-child{background:#007665}
+.counts span:nth-child(2){background:#afbfbd}
+.counts span:last-child{background:#b44724}
+#saving{font-size:clamp(1.7rem,6vw,2.35rem);color:#006353}
+#effect{font-size:1.4rem}
+#episode{width:100%}
+.down{color:#a23817}
+.up{color:#006353}
+</style>
+<main>
+<nav><a href="RESULTS.md">← 回测报告</a><span>L-412 · 低溢价转债</span></nav>
+<h1>正股封板后暂卖转债，回撤中能少亏多少？</h1>
+<p>比较同一段行情中，继续持有和次日开盘卖、收盘买回的账户损失。按原持有账户从前高到谷底的日期划段，逐段对齐金额。</p>
+<div class="options">
+<label>范围<select id="part"><option value="all">全部回撤</option><option value="deep">回撤至少 3%</option></select></label>
+<label>成交<select id="price"><option value="original">原成交假设</option><option value="stress">两端各多损失 0.5%</option></select></label>
+</div>
+<section aria-live="polite">
+<h2 id="n"></h2>
+<strong id="saving"></strong>
+<p id="ratio"></p>
+<div class="counts" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="line"><span class="up" id="better"></span><span id="equal"></span><span class="down" id="worse"></span></div>
+</section>
+<section>
+<h2>逐段核对</h2>
+<label>按原回撤深度排列<select id="episode"></select></label>
+<div aria-live="polite">
+<div class="facts"><div><small>原账户损失</small><b id="loss"></b></div><div><small>原账户收复前高</small><b id="recovery"></b></div></div>
+<strong id="effect"></strong>
+<p id="detail"></p>
+</div>
+</section>
+<p class="note">初始 100 万元。各段损失可以反复发生，合计少亏额只计下跌阶段，不能当作期末收益。回撤起止日事后才能知道。最后一段在 2022 年初见顶，样本截至 2023 年 10 月，此后尚无新的独立回撤段验证。</p>
+</main>
+<script>
+const data={"all":{"count":44,"holdLoss":1128632.77,"original":{"reduced":25,"unchanged":16,"worse":3,"saved":109180.49,"fraction":0.09673694836984044,"excludingBest":87073.14},"stress":{"reduced":22,"unchanged":16,"worse":6,"saved":65897.05,"fraction":0.058386617641803897,"excludingBest":49900.16}},"deep":{"count":12,"holdLoss":831485.21,"original":{"reduced":8,"unchanged":3,"worse":1,"saved":69886.71,"fraction":0.08405045472787183,"excludingBest":47779.36},"stress":{"reduced":8,"unchanged":3,"worse":1,"saved":37376.66,"fraction":0.04495168350619249,"excludingBest":21379.77}},"recent":{"count":0,"holdLoss":0.0,"original":{"reduced":0,"unchanged":0,"worse":0,"saved":0.0,"fraction":null,"excludingBest":null},"stress":{"reduced":0,"unchanged":0,"worse":0,"saved":0.0,"fraction":null,"excludingBest":null}},"deepest":[{"entry_date":"2020-10-26","exit_date":"2021-02-08","asset":"CB","net_ret":"0.0060518929675691","recovered":"2021-07-08","peak_cents":149320387,"loss_cents":14163068,"saved_cents":903671,"stress_saved_cents":175357,"stress_ret":"0.0011743674358411"},{"entry_date":"2018-05-15","exit_date":"2018-10-18","asset":"CB","net_ret":"-0.0006141312649912","recovered":"2019-02-18","peak_cents":102979613,"loss_cents":8713567,"saved_cents":-63243,"stress_saved_cents":-341725,"stress_ret":"-0.0033183752593826"},{"entry_date":"2019-04-08","exit_date":"2019-06-06","asset":"CB","net_ret":"0.0090659843900195","recovered":"2019-09-04","peak_cents":117431153,"loss_cents":8696289,"saved_cents":1064629,"stress_saved_cents":360706,"stress_ret":"0.0030716380686477"},{"entry_date":"2022-01-19","exit_date":"2022-04-26","asset":"CB","net_ret":"0.0131248178498021","recovered":"","peak_cents":168439290,"loss_cents":10508537,"saved_cents":2210735,"stress_saved_cents":1599689,"stress_ret":"0.0094971250472499"},{"entry_date":"2020-01-22","exit_date":"2020-02-03","asset":"CB","net_ret":"0.0010222479960796","recovered":"2020-02-12","peak_cents":127391788,"loss_cents":6685671,"saved_cents":130226,"stress_saved_cents":91779,"stress_ret":"0.0007204467528158"}],"last":{"entry_date":"2022-01-19","exit_date":"2022-04-26","asset":"CB","net_ret":"0.0131248178498021","recovered":"","peak_cents":168439290,"loss_cents":10508537,"saved_cents":2210735,"stress_saved_cents":1599689,"stress_ret":"0.0094971250472499"},"rows":[{"entry_date":"2020-10-26","exit_date":"2021-02-08","asset":"CB","net_ret":"0.0060518929675691","recovered":"2021-07-08","peak_cents":149320387,"loss_cents":14163068,"saved_cents":903671,"stress_saved_cents":175357,"stress_ret":"0.0011743674358411"},{"entry_date":"2018-05-15","exit_date":"2018-10-18","asset":"CB","net_ret":"-0.0006141312649912","recovered":"2019-02-18","peak_cents":102979613,"loss_cents":8713567,"saved_cents":-63243,"stress_saved_cents":-341725,"stress_ret":"-0.0033183752593826"},{"entry_date":"2019-04-08","exit_date":"2019-06-06","asset":"CB","net_ret":"0.0090659843900195","recovered":"2019-09-04","peak_cents":117431153,"loss_cents":8696289,"saved_cents":1064629,"stress_saved_cents":360706,"stress_ret":"0.0030716380686477"},{"entry_date":"2022-01-19","exit_date":"2022-04-26","asset":"CB","net_ret":"0.0131248178498021","recovered":"","peak_cents":168439290,"loss_cents":10508537,"saved_cents":2210735,"stress_saved_cents":1599689,"stress_ret":"0.0094971250472499"},{"entry_date":"2020-01-22","exit_date":"2020-02-03","asset":"CB","net_ret":"0.0010222479960796","recovered":"2020-02-12","peak_cents":127391788,"loss_cents":6685671,"saved_cents":130226,"stress_saved_cents":91779,"stress_ret":"0.0007204467528158"},{"entry_date":"2020-02-24","exit_date":"2020-03-23","asset":"CB","net_ret":"0.0073402905338268","recovered":"2020-07-03","peak_cents":134005050,"loss_cents":5801180,"saved_cents":983636,"stress_saved_cents":635991,"stress_ret":"0.0047460226312366"},{"entry_date":"2020-07-14","exit_date":"2020-07-17","asset":"CB","net_ret":"0.0019516416641146","recovered":"2020-09-02","peak_cents":142859217,"loss_cents":5950561,"saved_cents":278810,"stress_saved_cents":241512,"stress_ret":"0.0016905594547672"},{"entry_date":"2020-09-02","exit_date":"2020-09-28","asset":"CB","net_ret":"0.0","recovered":"2020-10-22","peak_cents":143237791,"loss_cents":5221335,"saved_cents":0,"stress_saved_cents":0,"stress_ret":"0.0"},{"entry_date":"2021-09-08","exit_date":"2021-10-28","asset":"CB","net_ret":"0.0062702961331248","recovered":"2021-11-23","peak_cents":162411787,"loss_cents":5916573,"saved_cents":1018370,"stress_saved_cents":689553,"stress_ret":"0.0042457078561668"},{"entry_date":"2018-02-05","exit_date":"2018-02-09","asset":"CB","net_ret":"0.0","recovered":"2018-02-26","peak_cents":100995223,"loss_cents":3361278,"saved_cents":0,"stress_saved_cents":0,"stress_ret":"0.0"},{"entry_date":"2019-03-12","exit_date":"2019-03-14","asset":"CB","net_ret":"0.0040575938528283","recovered":"2019-03-21","peak_cents":113820411,"loss_cents":3472404,"saved_cents":461837,"stress_saved_cents":284804,"stress_ret":"0.0025022225583072"},{"entry_date":"2021-07-22","exit_date":"2021-07-28","asset":"CB","net_ret":"0.0","recovered":"2021-08-04","peak_cents":153991914,"loss_cents":4658058,"saved_cents":0,"stress_saved_cents":0,"stress_ret":"0.0"},{"entry_date":"2019-09-10","exit_date":"2019-09-26","asset":"CB","net_ret":"0.0012635208549916","recovered":"2019-12-12","peak_cents":118882090,"loss_cents":3221004,"saved_cents":150210,"stress_saved_cents":112681,"stress_ret":"0.0009478383160995"},{"entry_date":"2019-03-22","exit_date":"2019-03-28","asset":"CB","net_ret":"0.0023522954599075","recovered":"2019-04-01","peak_cents":114918387,"loss_cents":2867938,"saved_cents":270322,"stress_saved_cents":145301,"stress_ret":"0.0012643842625462"},{"entry_date":"2018-03-12","exit_date":"2018-03-23","asset":"CB","net_ret":"1.0579832483628051e-05","recovered":"2018-04-02","peak_cents":101797453,"loss_cents":2193712,"saved_cents":1077,"stress_saved_cents":-32558,"stress_ret":"-0.0003198311847743"},{"entry_date":"2019-02-25","exit_date":"2019-02-27","asset":"CB","net_ret":"0.0100738174816993","recovered":"2019-03-06","peak_cents":109735659,"loss_cents":2237384,"saved_cents":1105457,"stress_saved_cents":1034211,"stress_ret":"0.0094245663572312"},{"entry_date":"2018-04-03","exit_date":"2018-04-23","asset":"CB","net_ret":"0.0","recovered":"2018-05-07","peak_cents":101982018,"loss_cents":1912251,"saved_cents":0,"stress_saved_cents":0,"stress_ret":"0.0"},{"entry_date":"2021-12-02","exit_date":"2021-12-07","asset":"CB","net_ret":"0.0","recovered":"2021-12-31","peak_cents":164620895,"loss_cents":2837850,"saved_cents":0,"stress_saved_cents":0,"stress_ret":"0.0"},{"entry_date":"2019-03-07","exit_date":"2019-03-08","asset":"CB","net_ret":"-0.0017588295207988","recovered":"2019-03-11","peak_cents":112154133,"loss_cents":1767077,"saved_cents":-197260,"stress_saved_cents":-281107,"stress_ret":"-0.002506434604599"},{"entry_date":"2020-10-22","exit_date":"2020-10-23","asset":"CB","net_ret":"0.0","recovered":"2020-10-26","peak_cents":145367667,"loss_cents":1980697,"saved_cents":0,"stress_saved_cents":0,"stress_ret":"0.0"},{"entry_date":"2022-01-12","exit_date":"2022-01-14","asset":"CB","net_ret":"0.0035562242234516","recovered":"2022-01-19","peak_cents":167797631,"loss_cents":1668977,"saved_cents":596726,"stress_saved_cents":596726,"stress_ret":"0.0035562242234516"},{"entry_date":"2021-08-13","exit_date":"2021-08-17","asset":"CB","net_ret":"0.0","recovered":"2021-08-23","peak_cents":156965904,"loss_cents":1334272,"saved_cents":0,"stress_saved_cents":0,"stress_ret":"0.0"},{"entry_date":"2018-02-26","exit_date":"2018-03-02","asset":"CB","net_ret":"0.0017815251433472","recovered":"2018-03-12","peak_cents":101175670,"loss_cents":857376,"saved_cents":180247,"stress_saved_cents":113035,"stress_ret":"0.0011172152356391"},{"entry_date":"2019-12-20","exit_date":"2019-12-23","asset":"CB","net_ret":"0.0","recovered":"2019-12-24","peak_cents":122261153,"loss_cents":952651,"saved_cents":0,"stress_saved_cents":0,"stress_ret":"0.0"},{"entry_date":"2018-05-10","exit_date":"2018-05-14","asset":"CB","net_ret":"0.0008423402804402","recovered":"2018-05-15","peak_cents":102824241,"loss_cents":693181,"saved_cents":86613,"stress_saved_cents":52085,"stress_ret":"0.0005065439773097"},{"entry_date":"2020-01-13","exit_date":"2020-01-16","asset":"CB","net_ret":"0.0","recovered":"2020-01-20","peak_cents":126836836,"loss_cents":811562,"saved_cents":0,"stress_saved_cents":0,"stress_ret":"0.0"},{"entry_date":"2020-07-09","exit_date":"2020-07-10","asset":"CB","net_ret":"0.0026285633068466","recovered":"2020-07-13","peak_cents":139632551,"loss_cents":743650,"saved_cents":367033,"stress_saved_cents":281626,"stress_ret":"0.0020169079343111"},{"entry_date":"2019-12-26","exit_date":"2019-12-27","asset":"CB","net_ret":"0.0","recovered":"2020-01-02","peak_cents":123427942,"loss_cents":507161,"saved_cents":0,"stress_saved_cents":0,"stress_ret":"0.0"},{"entry_date":"2020-01-20","exit_date":"2020-01-21","asset":"CB","net_ret":"0.0007312780128226","recovered":"2020-01-22","peak_cents":127278543,"loss_cents":462984,"saved_cents":93076,"stress_saved_cents":51425,"stress_ret":"0.0004040351090442"},{"entry_date":"2021-08-30","exit_date":"2021-09-01","asset":"CB","net_ret":"0.0","recovered":"2021-09-02","peak_cents":159751300,"loss_cents":555769,"saved_cents":0,"stress_saved_cents":0,"stress_ret":"0.0"},{"entry_date":"2021-07-15","exit_date":"2021-07-19","asset":"CB","net_ret":"0.002534884236554","recovered":"2021-07-21","peak_cents":152265336,"loss_cents":429431,"saved_cents":385975,"stress_saved_cents":339228,"stress_ret":"0.0022278741104935"},{"entry_date":"2020-01-07","exit_date":"2020-01-08","asset":"CB","net_ret":"0.0","recovered":"2020-01-09","peak_cents":125120829,"loss_cents":341239,"saved_cents":0,"stress_saved_cents":0,"stress_ret":"0.0"},{"entry_date":"2019-02-18","exit_date":"2019-02-19","asset":"CB","net_ret":"0.0","recovered":"2019-02-20","peak_cents":103267695,"loss_cents":268513,"saved_cents":0,"stress_saved_cents":0,"stress_ret":"0.0"},{"entry_date":"2022-01-04","exit_date":"2022-01-05","asset":"CB","net_ret":"-0.0003739496016325","recovered":"2022-01-06","peak_cents":165557069,"loss_cents":252107,"saved_cents":-61910,"stress_saved_cents":-166992,"stress_ret":"-0.0010086672892233"},{"entry_date":"2019-12-24","exit_date":"2019-12-25","asset":"CB","net_ret":"0.0009518539980753","recovered":"2019-12-26","peak_cents":122849723,"loss_cents":142894,"saved_cents":116935,"stress_saved_cents":73386,"stress_ret":"0.0005973639842883"},{"entry_date":"2021-11-25","exit_date":"2021-11-29","asset":"CB","net_ret":"0.0020888739449082","recovered":"2021-11-30","peak_cents":163823672,"loss_cents":167369,"saved_cents":342207,"stress_saved_cents":225003,"stress_ret":"0.0013734462013523"},{"entry_date":"2018-01-31","exit_date":"2018-02-01","asset":"CB","net_ret":"0.0","recovered":"2018-02-02","peak_cents":100000000,"loss_cents":96985,"saved_cents":0,"stress_saved_cents":0,"stress_ret":"0.0"},{"entry_date":"2019-04-01","exit_date":"2019-04-02","asset":"CB","net_ret":"0.0029857706771041","recovered":"2019-04-03","peak_cents":116323736,"loss_cents":106980,"saved_cents":347316,"stress_saved_cents":310658,"stress_ret":"0.0026706329308405"},{"entry_date":"2020-02-12","exit_date":"2020-02-13","asset":"CB","net_ret":"0.0","recovered":"2020-02-14","peak_cents":127498743,"loss_cents":84100,"saved_cents":0,"stress_saved_cents":0,"stress_ret":"0.0"},{"entry_date":"2018-05-08","exit_date":"2018-05-09","asset":"CB","net_ret":"0.0","recovered":"2018-05-10","peak_cents":102695753,"loss_cents":43218,"saved_cents":0,"stress_saved_cents":0,"stress_ret":"0.0"},{"entry_date":"2021-08-25","exit_date":"2021-08-26","asset":"CB","net_ret":"0.0003945962479231","recovered":"2021-08-27","peak_cents":157860092,"loss_cents":63636,"saved_cents":62291,"stress_saved_cents":25113,"stress_ret":"0.0001590839057663"},{"entry_date":"2022-01-06","exit_date":"2022-01-07","asset":"CB","net_ret":"0.0002313385564129","recovered":"2022-01-10","peak_cents":165579835,"loss_cents":46562,"saved_cents":38305,"stress_saved_cents":5104,"stress_ret":"3.082500957921597e-05"},{"entry_date":"2021-08-09","exit_date":"2021-08-10","asset":"CB","net_ret":"6.053816736333483e-05","recovered":"2021-08-11","peak_cents":155802536,"loss_cents":38130,"saved_cents":9432,"stress_saved_cents":-29967,"stress_ret":"-0.0001923396163461"},{"entry_date":"2019-12-18","exit_date":"2019-12-19","asset":"CB","net_ret":"0.000289025040306","recovered":"2019-12-20","peak_cents":122224704,"loss_cents":28096,"saved_cents":35326,"stress_saved_cents":-2919,"stress_ret":"-2.3882242332941135e-05"}]}
+const el=id=>document.getElementById(id)
+const yuan=n=>Math.abs(n).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})+' 元'
+const pct=n=>(Math.abs(n)*100).toFixed(2)+'%'
+const choice=el('episode')
+function detail(){
+ const r=data.rows[choice.value]
+ const saved=el('price').value==='stress'?r.stress_saved_cents:r.saved_cents
+ el('loss').textContent=yuan(r.loss_cents/100)
+ el('recovery').textContent=r.recovered||'截至样本末未收复'
+ el('effect').textContent=saved===0?'两者损失相同':(saved>0?'暂卖少亏 ':'暂卖多亏 ')+yuan(saved/100)
+ el('effect').className=saved>0?'up':saved<0?'down':''
+ el('detail').textContent=saved===0?'这一段损失没有改变。':'差额相当于原损失的 '+pct(saved/r.loss_cents)+'。'
+}
+function show(){
+ const key=el('part').value,d=data[key],a=d[el('price').value]
+ el('n').textContent=d.count+' 段合计少亏'
+ el('saving').textContent=yuan(a.saved)
+ el('ratio').textContent='原账户在这些区间合计损失 '+yuan(d.holdLoss)+'，暂卖抵消了 '+pct(a.fraction)+'。'
+ const counts=[a.reduced,a.unchanged,a.worse]
+ document.querySelectorAll('.counts span').forEach((s,i)=>s.style.width=counts[i]*100/d.count+'%')
+ for(const [i,id] of ['better','equal','worse'].entries())el(id).textContent=['少亏 ','持平 ','多亏 '][i]+counts[i]+' 段'
+ const old=choice.value
+ choice.replaceChildren()
+ data.rows.forEach((r,i)=>{
+  if(key==='deep'&&r.loss_cents*100<r.peak_cents*3)return
+  choice.add(new Option(pct(r.loss_cents/r.peak_cents)+' · '+r.entry_date+' → '+r.exit_date,i))
+ })
+ if([...choice.options].some(o=>o.value===old))choice.value=old
+ detail()
+}
+el('part').onchange=el('price').onchange=show
+choice.onchange=detail
+show()
+</script>
+</html>

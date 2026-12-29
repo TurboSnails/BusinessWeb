@@ -1,0 +1,117 @@
+{
+  "at": "2026-12-29T10:25:07+00:00",
+  "exploratory": true,
+  "grade": "线索",
+  "id": "L-412",
+  "not_done": [
+    "前视检查：未做（自带脚本的研究没有统一的决策入口可供重放）",
+    "体检 [申报信息] key_dup：输入里没有含 date、close 两列的价格表",
+    "体检 [申报信息] px_positive：输入里没有含 date、close 两列的价格表",
+    "体检 [申报信息] ohlc：输入里没有含 date、close 两列的价格表",
+    "体检 [申报信息] missing：输入里没有含 date、close 两列的价格表",
+    "体检 [申报信息] ret_extreme：输入里没有含 date、close 两列的价格表",
+    "体检 [申报信息] adj_jump：输入里没有含 date、close 两列的价格表",
+    "体检 [申报信息] last_bar：输入里没有含 date、close 两列的价格表",
+    "drop_best_year.year@cost2x、e.days@cost2x、e.mean@cost2x、e.median@cost2x 等 9 项：run.py 没有输出 trades-cost2x.csv",
+    "drop_best_year.year@late、e.days@late、e.mean@late、e.median@late 等 9 项：run.py 没有输出 trades-late.csv",
+    "e.mean@from2023、e.mean@gfc：这一段没有交易",
+    "程序查不出：输入的可知时间是否如实申报（要人工对照输入锁里的出处）",
+    "程序查不出：样本是否漏掉已消失的标的（体检只看申报的等级）",
+    "程序查不出：数据商事后有没有改过历史数值",
+    "程序查不出：定规则之前是否已经看过这段数据"
+  ],
+  "notes": [
+    "探索项全部过线也只记为线索，不能据此采用"
+  ],
+  "replicate_max_diff": 3.419486915845482e-14,
+  "results": [
+    {
+      "id": "D1",
+      "label": "至少 30 个回撤区间",
+      "lhs": "e.n",
+      "note": "",
+      "on_fail": "不通过",
+      "op": ">=",
+      "passed": true,
+      "rhs": 30,
+      "threshold": 30.0,
+      "value": 44.0
+    },
+    {
+      "id": "D2",
+      "label": "过半区间实际少亏",
+      "lhs": "e.win_rate",
+      "note": "",
+      "on_fail": "不通过",
+      "op": ">",
+      "passed": true,
+      "rhs": 0.5,
+      "threshold": 0.5,
+      "value": 0.5681818181818182
+    },
+    {
+      "id": "D3",
+      "label": "同区间平均减损率为正",
+      "lhs": "e.mean",
+      "note": "",
+      "on_fail": "不通过",
+      "op": ">",
+      "passed": true,
+      "rhs": 0,
+      "threshold": 0.0,
+      "value": 0.0017935200105586241
+    },
+    {
+      "id": "D4",
+      "label": "减损率均值 t 至少为 3",
+      "lhs": "e.t",
+      "note": "",
+      "on_fail": "不通过",
+      "op": ">=",
+      "passed": true,
+      "rhs": 3,
+      "threshold": 3.0,
+      "value": 3.8453451284991744
+    },
+    {
+      "id": "D5",
+      "label": "前半段平均减损率为正",
+      "lhs": "e.mean@half1",
+      "note": "",
+      "on_fail": "不通过",
+      "op": ">",
+      "passed": true,
+      "rhs": 0,
+      "threshold": 0.0,
+      "value": 0.001422788464791483
+    },
+    {
+      "id": "D6",
+      "label": "后半段平均减损率为正",
+      "lhs": "e.mean@half2",
+      "note": "",
+      "on_fail": "不通过",
+      "op": ">",
+      "passed": true,
+      "rhs": 0,
+      "threshold": 0.0,
+      "value": 0.0021642515563257653
+    },
+    {
+      "id": "D7",
+      "label": "去最好一年仍为正",
+      "lhs": "e.mean@drop_best_year",
+      "note": "",
+      "on_fail": "不通过",
+      "op": ">",
+      "passed": true,
+      "rhs": 0,
+      "threshold": 0.0,
+      "value": 0.0015510577572014584
+    }
+  ],
+  "results_sha256": "b129fc4359699de2c803f09483a6bb192b0d4da3f3c90210207356bad78ad100",
+  "revisions": [],
+  "run": 1,
+  "schema": 1
+}

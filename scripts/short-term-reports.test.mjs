@@ -227,11 +227,12 @@ test('两站的短线报告、交互图与仓库附件都有对应目标', () =>
   assert.match(incidence386, /同一策略，换个建仓日/)
   assert.match(incidence386, /高派息池 · 满月/)
   assert.doesNotMatch(incidence386, /__DATA__/)
-  for (const [id, control] of [[401, /id="reserve"/], [402, /落后股成交较少/], [404, /id="below"/], [406, /信号日异常价差/], [408, /相似股票/], [410, /id="orders"/]]) {
+  for (const [id, control] of [[401, /id="reserve"/], [402, /落后股成交较少/], [404, /id="below"/], [406, /信号日异常价差/], [408, /相似股票/], [410, /id="orders"/], [412, /id="episode"/], [414, /id="case"/]]) {
     const path = catalog[id].dir + '/viewer.html'
     assert.ok(pages.get('research/short-term/short-term-review-2026-12-29.html').includes('href="' + path + '"'))
     const viewer = pages.get('research/short-term/' + path)
     assert.match(viewer, /href="RESULTS.html"/)
+    assert.doesNotMatch(pages.get('research/short-term/' + catalog[id].dir + '/RESULTS.html'), /<title>[^<]*labkit/)
     assert.match(viewer, control)
     assert.doesNotMatch(viewer, /__DATA__/)
   }
@@ -283,7 +284,7 @@ test('中长线的方案和报告各有独立地址，返回中长线页签', ()
   longTermReportsPlugin().generateBundle.call({
     emitFile({ fileName, source }) { pages.set(fileName, source) },
   })
-  for (const dir of ['long-term-2026-12-29', 'long-term-domestic-2026-12-29', 'long-term-currency-2026-12-29', 'long-term-currency-transfer-2026-12-29', 'long-term-currency-etf-2026-12-29', 'long-term-allocation-2026-12-29', 'long-term-diversification-2026-12-29']) {
+  for (const dir of ['long-term-2026-12-29', 'long-term-domestic-2026-12-29', 'long-term-currency-2026-12-29', 'long-term-currency-transfer-2026-12-29', 'long-term-currency-etf-2026-12-29', 'long-term-allocation-2026-12-29', 'long-term-diversification-2026-12-29', 'long-term-structure-2026-12-29']) {
     const folder = 'research/long-term/' + dir + '/'
     const report = pages.get(folder + 'RESULTS.html')
     const plan = pages.get(folder + 'PLAN.html')
