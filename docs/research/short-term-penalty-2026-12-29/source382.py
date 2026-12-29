@@ -61,9 +61,11 @@ def source():
         if k in KINDS:
             rows.append({**r, "date": d, "kind": k})
     assert all(n == len(ids) for n, ids in counts.values())
-    return pd.DataFrame(rows), dict(
-        counts={k: n for k, (n, ids) in counts.items()}, unique=len(docs), tags=tags
-    )
+    return pd.DataFrame(rows), {
+        "counts": {k: n for k, (n, ids) in counts.items()},
+        "unique": len(docs),
+        "tags": tags,
+    }
 
 
 def events(raw, cal):

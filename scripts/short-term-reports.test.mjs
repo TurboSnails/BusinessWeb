@@ -191,6 +191,13 @@ test('两站的短线报告、交互图与仓库附件都有对应目标', () =>
   assert.match(execution381, /href="RESULTS.html"/)
   assert.match(execution381, /收盘前可成交时段/)
   assert.doesNotMatch(execution381, /__DATA__/)
+  const penalty382 = catalog[382].dir + '/viewer.html'
+  assert.ok(pages.get('research/short-term/short-term-review-2026-12-29.html').includes('href="' + penalty382 + '"'))
+  const stages382 = pages.get('research/short-term/' + penalty382)
+  assert.match(stages382, /href="RESULTS.html"/)
+  assert.match(stages382, /一年内未匹配到告知/)
+  assert.match(stages382, /1213974031.PDF/)
+  assert.doesNotMatch(stages382, /__ROWS__/)
   const tracked = new Set(execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8', maxBuffer: 20_000_000 }).split('\0'))
   const repo = /^\/TurboSnails\/BusinessWeb\/(blob|tree)\/main\/(.+)$/
   for (const [name, html] of pages) {
