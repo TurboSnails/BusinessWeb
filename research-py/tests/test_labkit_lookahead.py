@@ -12,6 +12,7 @@ import pytest
 
 import labkit_cases
 from labkit_cases import CLEAN, LEAKY, study_raw, write_study
+from labkit import lookahead
 from labkit.errors import EXIT_REFUSED, LabError, LookaheadError
 from labkit.lookahead import (LookaheadReport, ReplayCrashed, _halt_days, check_strategy_source, check_study, parse_notes,
                               pick_cuts, poison, truncate)
@@ -34,6 +35,16 @@ def test_leaky_study_is_caught_B5(case, tmp_path):
 def test_honest_study_passes_C2(case, tmp_path):
     report = check_study(write_study(tmp_path, case), study_raw(), cuts=2)
     assert report.status == "pass" and report.first_bad_date is None and len(report.cuts) == 4
+
+
+def test_big_tables_run_fewer_replays_at_once_with_the_same_answer(tmp_path, monkeypatch):
+    raw = study_raw()
+    size = sum(int(t.memory_usage().sum()) for t in raw.values())
+    assert [lookahead._fit_in_memory(raw, 10 * size * k) for k in (0.1, 1, 2, 9)] == [1, 1, 2, 9]
+    study = write_study(tmp_path, "momentum")
+    usual = check_study(study, raw, cuts=1)
+    monkeypatch.setattr(lookahead, "_fit_in_memory", lambda _: 1)
+    assert check_study(study, raw, cuts=1) == usual
 
 
 def test_global_random_is_nondeterministic_not_lookahead_C2(tmp_path):

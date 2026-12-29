@@ -65,13 +65,15 @@ def describe(error: BaseException, study: Path) -> str:
 
 
 def main(job_file: str) -> None:
-    job = pickle.loads(Path(job_file).read_bytes())
+    with Path(job_file).open("rb") as f:
+        job = pickle.load(f)
     study = Path(job["study"])
     try:
-        out = replay(study, job["raw"], job["until"])
+        out = replay(study, job.pop("raw"), job["until"])
     except (Exception, SystemExit) as e:                       # 研究代码的任何错误都要单独报，不能当成前视
         out = {"crash": describe(e, study)}
-    Path(job["out"]).write_bytes(pickle.dumps(out))
+    with Path(job["out"]).open("wb") as f:
+        pickle.dump(out, f)
 
 
 if __name__ == "__main__":
