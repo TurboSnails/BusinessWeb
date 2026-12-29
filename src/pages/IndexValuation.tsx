@@ -13,6 +13,7 @@ import type { SpreadSnapshot } from '../features/macro/spread'
 import { UsSpreadView } from '../features/macro/UsSpreadView'
 import type { UsSpreadSnapshot } from '../features/macro/usSpread'
 import BogleView from '../features/bogle-formula/BogleView'
+import LookthroughView from '../features/dividend-lowvol/LookthroughView'
 import '../styles/monitor.css'
 import { loadDataJson } from '../utils/dataJson'
 
@@ -38,7 +39,7 @@ export function resetIndexValuationCaches(): void {
 }
 
 export const INDEX_VALUATION_LEAD =
-  '看各大指数现在贵不贵。三个页签：和自己过去比、和买国债比、估算以后每年大概能赚多少。贵不是卖出信号。'
+  '看各大指数现在贵不贵。四个页签：和自己过去比、和买国债比、估算以后每年大概能赚多少、把红利低波拆到每家公司算。贵不是卖出信号。'
 
 export default function IndexValuation(): JSX.Element {
   const [params, setParams] = useSearchParams()
@@ -165,6 +166,7 @@ export default function IndexValuation(): JSX.Element {
           </>
         )}
         {tab === 'bogle' && <BogleView />}
+        {tab === 'lookthrough' && <LookthroughView />}
       </div>
     </Page>
   )

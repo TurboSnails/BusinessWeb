@@ -193,6 +193,20 @@ PEP最新Q3、官方事件日历、8项ETF费用／规则及纳指QQQ持仓代�
 
 2026-10-23 观察：`company-refresh.yml` 的行情步骤自 2026-10-20 起没有产出可提交的新值（远端四市场报价停滞于 10-19／10-20），而每日分析、DCF 预填、周期复盘仍持续提交。工作流的发布步骤排在 `npx vitest run src/data` 之后，验证失败即不提交；本轮修复的 4 处价格强耦合断言原先会在价格漂移后让该步骤失败。根因需 `gh` 登录后查运行日志；若确认为采集步骤失败，可先给工作流补 `SSL_CERT_FILE=$(uvx --python 3.12 --from yfinance-mcp-server==1.0.4 python -c "import certifi;print(certifi.where())")` 再重跑。
 
+## 红利低波穿透估值（周更）
+
+`dividend-lowvol` 工作流在北京时间每周六 09:30 刷新 `public/data/dividend-lowvol-lookthrough.json`，周日同一时间补跑。中证提供 H30269 收盘、PE、权重及 H20269 全收益点位，东方财富提供 512890 半年报和年报持仓、个股财务、分红、市值和十年期国债收益率。最新调样区间依次采用中证权重、区间内完整持仓、上交所 512890 申购赎回清单。清单有整手取整误差，实际来源及日期见 `checks.weightSource`。
+
+采集失败先检查源站和出错代码，保留上一份产物。恢复后重跑 `node scripts/dividend-lowvol/fetch.mjs`，缺历史数据时加 `--full`。退市股蓝光发展、中南建设的历史市值用腾讯不复权收盘价和当时可用股本还原，分红用新浪，保留两份原始记录及来源。新行业先核对 `scripts/dividend-lowvol/classes.json`。用 `node scripts/dividend-lowvol/build.mjs` 离线重建，再跑 `node scripts/check-workflow-outputs.mjs dividend-lowvol`。有缺周时检查调样日期、持仓和市值覆盖率，缺同区间权重或覆盖不足 95% 的周不出数。PE 偏差中位数超过 5% 时逐周核对权重、财报披露日与 TTM，按[估值规格](requirements/2026-12-29-dividend-lowvol-lookthrough.md)记录原因，保留冻结参数。
+
+5% 验收线适用于 `checks.peVsOfficial`，即总市值合计除以 TTM 利润合计后与官方 PE 对账。首轮核对（2018-12-28 至 2026-12-29）共 411 周，绝对偏差中位数为 2.47%，最大 10.78%（2019-08-30）。`checks.peWeightedVsOfficial` 另列持仓权重 PE 与官方 PE 的差异，中位数为 17.78%，只作参考。例如 2022-12-02 银行占持仓 22.77%、占总市值 71.47%，持仓权重 PE 为 8.17 倍，加总 PE 为 4.85 倍，官方为 4.97 倍。
+
+每年 12 月第二个周五后的首个交易日调样。调样后首周人工核对以下三项。
+
+- 对照中证新名单检查调入、调出股票，确认 `checks.weightSource.date` 不早于生效日。申赎清单不符但官方权重成分吻合时采集会警告并使用官方成分，两份均不符时整批不写，待源站更新后重跑。
+- 检查新股的 `board` 和 `em2016`。采集报未登记行业时按规格补齐 `classes.json`，尤其核对航运与港口、银行与多元金融的区别。
+- 检查 `checks.holdingsCount` 是否为 50，逐只核对 `checks.stale` 的最后市值日和停牌情况，按 `checks.dropped` 的原因补齐缺失数据。官方权重更新后复查来源切换和本调样区间的历史重算。
+
 ## 基本面量化月度刷新
 
 在下个月第一个交易日收盘后，用有完整 A 股因子数据包的本机运行。先看行情计划，再补到目标交易日，确认更新报告的覆盖区间和跳过明细。

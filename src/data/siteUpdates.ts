@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'dividend-lowvol-lookthrough-2026-12-29',
+    date: '2026-12-29',
+    title: '红利低波贵不贵，拆到 50 家公司逐家算',
+    description: '指数估值页多了「红利低波穿透」。它先估每家公司正常年份能赚多少、能分多少，再加总成 0 到 100 的分数，越高越便宜。12 月 29 日中性算法是 64 分，现价约是估出价值的 85%，偏便宜。换个假设，分数会在 25 到 90 之间变，所以别只看一个数。公式是本站定的，不改变买入计划。',
+    href: '/invest/index-valuation?tab=lookthrough',
+  },
+  {
     id: 'desktop-open-2026-12-29',
     date: '2026-12-29',
     title: '电脑上不用一块块点开了，菜单指一下就到',

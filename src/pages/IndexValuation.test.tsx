@@ -16,6 +16,7 @@ vi.mock('../features/macro/UsSpreadView', () => ({
   UsSpreadView: () => <div data-testid="us-spread-view">美股息差</div>,
 }))
 
+import { lookthroughFixture } from '../features/dividend-lowvol/fixture'
 import IndexValuation, { INDEX_VALUATION_LEAD, resetIndexValuationCaches } from './IndexValuation'
 
 afterEach(() => {
@@ -113,6 +114,19 @@ describe('指数估值页', () => {
     expect(screen.getByRole('tab', { name: '股债息差' }).getAttribute('aria-selected')).toBe('true')
     expect(screen.getByRole('button', { name: '美股 · 标普500' }).getAttribute('aria-pressed')).toBe('true')
     expect(await screen.findByTestId('us-spread-view')).toBeTruthy()
+  })
+
+  it('深链 ?tab=lookthrough 打开红利低波穿透，估值位置的卡片有链接过去', async () => {
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => (
+      String(url).includes('dividend-lowvol-lookthrough.json') ? Response.json(lookthroughFixture()) : new Response(null, { status: 404 })
+    )))
+    renderAt('/invest/index-valuation?tab=lookthrough')
+    expect(screen.getByRole('tab', { name: '红利低波穿透' }).getAttribute('aria-selected')).toBe('true')
+    expect((await screen.findByTestId('dlt-plain')).textContent).toContain('不改变买入计划')
+    cleanup()
+    renderAt('/invest/index-valuation')
+    const card = await screen.findByTestId('iv-plain')
+    expect(card.querySelector('a[href="/invest/index-valuation?tab=lookthrough"]')).toBeTruthy()
   })
 
   it('相关链接指向指数全景与市场雷达', async () => {

@@ -230,6 +230,7 @@ export const INVEST_DESKS: InvestDesk[] = [
         links: [
           { path: '/invest/index-valuation', label: '指数估值', short: '宽基分位、股债息差与伯格预期', family: { label: '指数估值', short: '宽基分位、伯格预期与全景' }, desc: '只看美股、A 股、港股的主要宽基指数：离高点多远、价格与市盈率的历史分位、估值热力图、沪深300与标普500的股债息差，以及伯格公式拆解的长期预期收益；要看行业与主题指数用「指数全景」页签' },
           { path: '/invest/index-valuation?tab=bogle', label: '伯格预期收益', tab: '伯格预期', short: '股息+增速+估值变化', tabOf: '/invest/index-valuation', desc: '伯格公式：长期名义预期收益 = 股息率 + 盈利增速 + 估值变化年化；预设标普 / 沪深300 / 恒生，可改终点估值看投机项怎么吃收益；指数估值的页签' },
+          { path: '/invest/index-valuation?tab=lookthrough', label: '红利低波穿透', tab: '红利低波', short: '拆到每家公司算贵不贵', tabOf: '/invest/index-valuation', desc: '把红利低波指数拆成 50 家公司，逐家估正常利润、分红和现金，再加总成一个 0 到 100 的评分；和 PE、股息率、股债利差的历史分位对照，公式是本站定的；指数估值的页签' },
           { path: '/index-panorama/', label: '指数全景', short: 'A 股宽基与行业，附港美对照', tabOf: '/invest/index-valuation', desc: '103 只 A 股宽基、行业与主题指数，另有港股 19 只（恒生系列，均有场内 ETF 跟踪）、美股 3 只宽基作跨境对照；详情看点位与 PE/PB 估值分位、回撤、成交热度、每日择时与指数共振，以及可按天/周/月显示的位置象限；首页可按 PB 分位排序，有相关性矩阵、风格轮动和多指数叠加；80 只附已核实的直接跟踪 ETF。独立页面，整页打开' },
           { path: '/jixing', label: '今天几星', short: '按公开行情对照估值星级', tabOf: '/invest/index-valuation', desc: '参照银行螺丝钉小程序的「星级」口径：本站自算的市场星级与历史星级、A 股指数估值表、港股与全球指数估值、牛熊信号板；估值分位口径与「指数估值」「指数全景」不同' },
         ],
@@ -386,6 +387,7 @@ const PAGE_ALIASES: Record<string, string[]> = {
   '/jixing': ['螺丝钉', '星级'],
   '/invest/index-valuation': ['宽基估值', '股债息差'],
   '/invest/index-valuation?tab=bogle': ['伯格', '预期收益'],
+  '/invest/index-valuation?tab=lookthrough': ['红利低波', '穿透估值', '512890'],
   '/train/': ['ETF 复盘', '旧版复盘'],
   '/daily-analysis': ['每日分析', '历史旧版', '每日复盘'],
   '/notes': ['ETF 笔记', '行业笔记'],
