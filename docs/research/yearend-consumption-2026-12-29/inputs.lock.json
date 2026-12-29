@@ -1,0 +1,38 @@
+{
+  "inputs": {
+    "ff_daily.zip": {
+      "bytes": 178487,
+      "date_range": null,
+      "fetched_at": "2026-12-29T17:34:13+08:00",
+      "license": "Ken French：不允许任何形式的转发",
+      "redistributable": false,
+      "rows": null,
+      "sha256": "22ddbe90cb8a14084074524f6c5c2b7d64f79ae31c7575143cefc0e68e0199fa",
+      "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_daily_CSV.zip",
+      "stored": "snapshot"
+    },
+    "rconnd.xlsx": {
+      "bytes": 238564,
+      "date_range": null,
+      "fetched_at": "2026-12-29T17:34:13+08:00",
+      "license": "研究用途，未写明可转发",
+      "redistributable": false,
+      "rows": null,
+      "sha256": "4ff03cb721d6e87d4cf00d755973d93f355796187cfcd0be30c674e63f570fa9",
+      "source_url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/rconndQvQd.xlsx",
+      "stored": "snapshot"
+    },
+    "rcons.xlsx": {
+      "bytes": 244394,
+      "date_range": null,
+      "fetched_at": "2026-12-29T17:34:13+08:00",
+      "license": "研究用途，未写明可转发",
+      "redistributable": false,
+      "rows": null,
+      "sha256": "dde8e6942e4140dc77132c35da8445a2d13736eea8cfed7daba320a9f3b9af0d",
+      "source_url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/rconsQvQd.xlsx",
+      "stored": "snapshot"
+    }
+  },
+  "schema": 1
+}

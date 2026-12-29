@@ -1,0 +1,28 @@
+{
+  "confirm": 0,
+  "data": {
+    "benchmark_basis": "total",
+    "limit": null,
+    "strategy_basis": "total",
+    "survivorship": "不适用"
+  },
+  "data_note": "费城联储实时数据 RCONND + RCONS 当年二季度版本；Ken French 日度市场与 RF，1967-07 至 2026-10",
+  "date": "2026-12-29",
+  "engine": "labkit",
+  "exception": [],
+  "explore": 1,
+  "id": "L-411",
+  "kind": "explore",
+  "market": "US",
+  "method": "consumption-growth-timing",
+  "not_variant_of": [
+    "L-090"
+  ],
+  "plan": "PLAN.md",
+  "reason": "L-090 检验 Goyal-Welch 14 个旧变量与组合预测，作用在 v2.2 档位微调上；本项是 2024 年新变量清单里的单一消费增速，独立的年度持股或持现金规则，数据与规则都不同",
+  "registered": true,
+  "schema": 1,
+  "seen_data": true,
+  "slug": "yearend-consumption",
+  "title": "美国上年四季度消费增速处于历史高位时，次年 7 月起一年改持现金"
+}
