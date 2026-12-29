@@ -1,6 +1,6 @@
 # 短线策略分类总览
 
-L-159 至 L-386 · 111 组策略 · 228 个研究编号 · 227 份主文档 · 10 份复核明细 · 187 张交互图。L-178 与 L-179 共用一份报告。
+L-159 至 L-387 · 112 组策略 · 229 个研究编号 · 228 份主文档 · 10 份复核明细 · 188 张交互图。L-178 与 L-179 共用一份报告。
 
 [策略组表](short-term-groups.csv) · [逐项研究明细](short-term-studies.csv) · [研究登记簿](LEDGER.md)
 
@@ -8,13 +8,13 @@ L-159 至 L-386 · 111 组策略 · 228 个研究编号 · 227 份主文档 · 1
 
 |市场|观察中|有收益但未过线|亏损或落后|合计|
 |---|---:|---:|---:|---:|
-|[A 股选股](#market-0)|2|19|23|44|
+|[A 股选股](#market-0)|2|20|23|45|
 |[可转债](#market-1)|3|9|8|20|
 |[基金与指数](#market-2)|2|5|5|12|
 |[期货期权](#market-3)|3|2|7|12|
 |[现金管理](#market-4)|1|0|2|3|
 |[海外市场](#market-5)|0|9|11|20|
-|全部|11|44|56|111|
+|全部|11|45|56|112|
 
 ## 观察中的策略
 
@@ -70,37 +70,38 @@ L-159 至 L-386 · 111 组策略 · 228 个研究编号 · 227 份主文档 · 1
 |8|+0.647%|[送转预披露、现金分红与阴缩阳放](short-term-stock-distribution-2026-12-28/RESULTS.md)|有收益但未过线|
 |9|+0.616%|[行政处罚决定、事先告知与阴缩阳放](short-term-penalty-2026-12-29/RESULTS.md)|有收益但未过线|
 |10|+0.523%|[诉讼和解、撤诉、判决与阴缩阳放](short-term-litigation-2026-12-28/RESULTS.md)|有收益但未过线|
-|11|+0.265%|[BTC 高资金费时买现货、卖等量永续合约](short-term-funding-2026-12-27/RESULTS.md)|观察中|
-|12|+0.252%|[药品通过一致性评价后次日买入](short-term-drug-2026-12-27/RESULTS.md)|有收益但未过线|
-|13|+0.216%|[BTC 高资金费时用现货抵押、卖出币本位永续](short-term-inverse-carry-2026-12-28/RESULTS.md)|观察中|
-|14|+0.202%|[股东承诺不减持、自愿锁定与阴缩阳放](short-term-lockup-promise-2026-12-28/RESULTS.md)|有收益但未过线|
-|15|+0.159%|[员工持股计划进展与阴缩阳放](short-term-esop-progress-2026-12-28/RESULTS.md)|有收益但未过线|
-|16|+0.084%|[股权激励授予公告后买入](short-term-grants-2026-12-27/RESULTS.md)|有收益但未过线|
-|17|+0.076%|[H 股领涨、A 股补涨与阴缩阳放](short-term-ah-lead-2026-12-28/RESULTS.md)|有收益但未过线|
-|18|+0.072%|[BTC 季度合约溢价超 36 基点时买现货、卖期货](short-term-quarterly-2026-12-27/RESULTS.md)|有收益但未过线|
-|19|+0.057%|[高管辞职、接任安排与阴缩阳放](short-term-executives-2026-12-28/RESULTS.md)|有收益但未过线|
-|20|+0.031%|[股东补充质押公告后买入](short-term-pledge-2026-12-27/RESULTS.md)|有收益但未过线|
-|21|-0.006%|[收到政府补助后买入](short-term-subsidy-2026-12-27/RESULTS.md)|亏损或落后|
-|22|-0.051%|[BTC 跨平台做空高费率永续、做多低费率永续](short-term-perp-gap-2026-12-27/RESULTS.md)|亏损或落后|
-|23|-0.058%|[BTC、ETH 季度与永续合约的十日价差](short-term-perp-quarter-2026-12-28/RESULTS.md)|亏损或落后|
-|24|-0.102%|[一月业绩预增公告后跟买](short-term-preview-2026-12-27/RESULTS.md)|亏损或落后|
-|25|-0.214%|[投产、试生产、复产与阴缩阳放](short-term-production-2026-12-28/RESULTS.md)|亏损或落后|
-|26|-0.254%|[中标候选公示后次日开盘买入](short-term-award-2026-12-27/RESULTS.md)|亏损或落后|
-|27|-0.414%|[减持结束或卖压缓解后买入](short-term-sale-stop-2026-12-26/RESULTS.md)|亏损或落后|
-|28|-0.419%|[跟随公司回购和股东增持](short-term-first-buy-2026-12-25/RESULTS.md)|亏损或落后|
-|29|-0.433%|[业绩说明会记录披露与阴缩阳放](short-term-visits-2026-12-28/RESULTS.md)|亏损或落后|
-|30|-0.715%|[龙虎榜总榜与机构同时净买后跟单](short-term-seats-2026-12-27/RESULTS.md)|亏损或落后|
-|31|-0.75%|[停牌期间同行上涨，买入复牌两日仍落后的股票](short-term-resume-2026-12-27/RESULTS.md)|亏损或落后|
-|32|-1.254%|[定增终止、获批与阴缩阳放](short-term-seo-stop-2026-12-28/RESULTS.md)|亏损或落后|
-|33|-2.097%|[ST 摘帽后次日买入](short-term-uncap-2026-12-27/RESULTS.md)|亏损或落后|
-|34|-2.274%|[股票异动公告、急跌反弹与急涨延续](short-term-abnormal-2026-12-28/RESULTS.md)|亏损或落后|
-|35|-2.351%|[港股盈喜和盈利预警后买入](short-term-hk-disclosure-2026-12-27/RESULTS.md)|亏损或落后|
-|36|-2.569%|[并购重组过会与未获通过后的复牌交易](short-term-merger-vote-2026-12-28/RESULTS.md)|亏损或落后|
-|37|-3.746%|[控股股东协议转让价高于市价后跟买](short-term-transfer-2026-12-27/RESULTS.md)|亏损或落后|
+|11|+0.327%|[基金公司短期回访与阴缩阳放](short-term-fund-return-2026-12-29/RESULTS.md)|有收益但未过线|
+|12|+0.265%|[BTC 高资金费时买现货、卖等量永续合约](short-term-funding-2026-12-27/RESULTS.md)|观察中|
+|13|+0.252%|[药品通过一致性评价后次日买入](short-term-drug-2026-12-27/RESULTS.md)|有收益但未过线|
+|14|+0.216%|[BTC 高资金费时用现货抵押、卖出币本位永续](short-term-inverse-carry-2026-12-28/RESULTS.md)|观察中|
+|15|+0.202%|[股东承诺不减持、自愿锁定与阴缩阳放](short-term-lockup-promise-2026-12-28/RESULTS.md)|有收益但未过线|
+|16|+0.159%|[员工持股计划进展与阴缩阳放](short-term-esop-progress-2026-12-28/RESULTS.md)|有收益但未过线|
+|17|+0.084%|[股权激励授予公告后买入](short-term-grants-2026-12-27/RESULTS.md)|有收益但未过线|
+|18|+0.076%|[H 股领涨、A 股补涨与阴缩阳放](short-term-ah-lead-2026-12-28/RESULTS.md)|有收益但未过线|
+|19|+0.072%|[BTC 季度合约溢价超 36 基点时买现货、卖期货](short-term-quarterly-2026-12-27/RESULTS.md)|有收益但未过线|
+|20|+0.057%|[高管辞职、接任安排与阴缩阳放](short-term-executives-2026-12-28/RESULTS.md)|有收益但未过线|
+|21|+0.031%|[股东补充质押公告后买入](short-term-pledge-2026-12-27/RESULTS.md)|有收益但未过线|
+|22|-0.006%|[收到政府补助后买入](short-term-subsidy-2026-12-27/RESULTS.md)|亏损或落后|
+|23|-0.051%|[BTC 跨平台做空高费率永续、做多低费率永续](short-term-perp-gap-2026-12-27/RESULTS.md)|亏损或落后|
+|24|-0.058%|[BTC、ETH 季度与永续合约的十日价差](short-term-perp-quarter-2026-12-28/RESULTS.md)|亏损或落后|
+|25|-0.102%|[一月业绩预增公告后跟买](short-term-preview-2026-12-27/RESULTS.md)|亏损或落后|
+|26|-0.214%|[投产、试生产、复产与阴缩阳放](short-term-production-2026-12-28/RESULTS.md)|亏损或落后|
+|27|-0.254%|[中标候选公示后次日开盘买入](short-term-award-2026-12-27/RESULTS.md)|亏损或落后|
+|28|-0.414%|[减持结束或卖压缓解后买入](short-term-sale-stop-2026-12-26/RESULTS.md)|亏损或落后|
+|29|-0.419%|[跟随公司回购和股东增持](short-term-first-buy-2026-12-25/RESULTS.md)|亏损或落后|
+|30|-0.433%|[业绩说明会记录披露与阴缩阳放](short-term-visits-2026-12-28/RESULTS.md)|亏损或落后|
+|31|-0.715%|[龙虎榜总榜与机构同时净买后跟单](short-term-seats-2026-12-27/RESULTS.md)|亏损或落后|
+|32|-0.75%|[停牌期间同行上涨，买入复牌两日仍落后的股票](short-term-resume-2026-12-27/RESULTS.md)|亏损或落后|
+|33|-1.254%|[定增终止、获批与阴缩阳放](short-term-seo-stop-2026-12-28/RESULTS.md)|亏损或落后|
+|34|-2.097%|[ST 摘帽后次日买入](short-term-uncap-2026-12-27/RESULTS.md)|亏损或落后|
+|35|-2.274%|[股票异动公告、急跌反弹与急涨延续](short-term-abnormal-2026-12-28/RESULTS.md)|亏损或落后|
+|36|-2.351%|[港股盈喜和盈利预警后买入](short-term-hk-disclosure-2026-12-27/RESULTS.md)|亏损或落后|
+|37|-2.569%|[并购重组过会与未获通过后的复牌交易](short-term-merger-vote-2026-12-28/RESULTS.md)|亏损或落后|
+|38|-3.746%|[控股股东协议转让价高于市价后跟买](short-term-transfer-2026-12-27/RESULTS.md)|亏损或落后|
 
 <a id="market-0"></a>
 
-## A 股选股（44 组）
+## A 股选股（45 组）
 
 ### 已有持仓申购科创板新股，上市首日开盘卖
 
@@ -118,6 +119,14 @@ L-159 至 L-386 · 111 组策略 · 228 个研究编号 · 227 份主文档 · 1
 
 - [L-385 分红持仓满月后再卖](short-term-dividend-clock-2026-12-29/RESULTS.md) · [方案](short-term-dividend-clock-2026-12-29/PLAN.md) · [交互图](short-term-dividend-clock-2026-12-29/viewer.html)
 - [L-386 固定日程持仓遇到满月节税的频率](short-term-dividend-frequency-2026-12-29/RESULTS.md) · [方案](short-term-dividend-frequency-2026-12-29/PLAN.md) · [交互图](short-term-dividend-frequency-2026-12-29/viewer.html)
+
+### 基金公司短期回访与阴缩阳放
+
+**有收益但未过线** · 10 日净均 +0.327%
+
+同名基金公司在 7 至 90 天内再次调研，披露后开盘买入。1,416 个信号日，剔除 2015 年净均降至 −0.074%。同日回访股内，阴缩阳放组落后 0.417 个百分点。六项均未过线。
+
+- [L-387 基金公司短期回访与阴缩阳放](short-term-fund-return-2026-12-29/RESULTS.md) · [方案](short-term-fund-return-2026-12-29/PLAN.md) · [交互图](short-term-fund-return-2026-12-29/viewer.html)
 
 ### 行政处罚决定、事先告知与阴缩阳放
 
