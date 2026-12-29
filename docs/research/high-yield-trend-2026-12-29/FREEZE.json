@@ -142,12 +142,12 @@
       "原始表 bills 的 date 有 2488 个日期不在交易日历里（如 1970-01-02），像是公告日期。只写列名等于「当天收盘即知」；若只有公告日期，请改写成 KnownAt(\"date\", \"next_session\")"
     ]
   },
-  "commit": "925cbb5eb797265ec3a2b82a3134bc8680671305",
+  "commit": "abf5bebb04124e53002c2d01f72649955f594b04",
   "first_commit": "9a598992d09eaf63411b6e716d0ec983d29f452f",
-  "frozen_at": "2026-12-29T16:56:22+00:00",
+  "frozen_at": "2026-12-29T17:05:02+00:00",
   "id": "L-415",
   "protected": {
-    "docs/research/high-yield-trend-2026-12-29/PLAN.md": "ccb03072bb4063b1274db6b564015c8a7df0fc2a404aaff5a39c8eb1591e935e",
+    "docs/research/high-yield-trend-2026-12-29/PLAN.md": "731eed3b2ac70831f3901a6399c07b96069a2e4b4a3f29a00a44f5541eadb12c",
     "docs/research/high-yield-trend-2026-12-29/SCOUTING.md": "4de5d9c0b87803281ff4ce0d36ceeebfb4ca985b22ca3bf62edc172b2df2db99",
     "docs/research/high-yield-trend-2026-12-29/inputs.lock.json": "c4dff271611b6430610097d4f49803be1e2454e1483215e46a569e577cfdcbb9",
     "docs/research/high-yield-trend-2026-12-29/study.json": "087ce560b8558b79e3dfb38abc3a04d1e4f8b71c21f63ce72985a5c94017bb0e",
@@ -206,6 +206,19 @@
       "results_seen": true,
       "runs_before": [
         2
+      ]
+    },
+    {
+      "at": "2026-12-29T17:04:57+00:00",
+      "changed": [
+        "PLAN.md（内容变了）"
+      ],
+      "n": 3,
+      "reason": "两份计算第二次比对后，PLAN 还有一处歧义：首日决定不持有的标的（HYG、JNK），后面第一次买入收不收 0.10%。按主实现原来的做法写死为照常收，主实现代码没改。改的时候已经看过结果；另一种读法只让 HYG 每年多约 0.006 个百分点，没有门槛会翻转",
+      "results_seen": true,
+      "runs_before": [
+        2,
+        3
       ]
     }
   ],
