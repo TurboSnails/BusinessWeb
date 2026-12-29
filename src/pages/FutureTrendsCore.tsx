@@ -1,3 +1,4 @@
+import { Details } from '../components/ui/Details'
 import React from 'react'
 import { Link } from 'react-router-dom'
 import CompanyComparison from '../components/future-trends/CompanyComparison'
@@ -66,7 +67,7 @@ export default function FutureTrendsCore(): JSX.Element {
     <p className="ft-method">当前情景估值均为待复核草稿；优先跟踪不等于现价买入。2:1 条件价仅说明给定假设下的赔率门槛，本页 {twice} 家旧情景相对新价达到 2:1，仅为条件算术。假设胜率是情景概率（悲观/基准/乐观的主观取值）中价格高出现价 10% 以上的合计，不是历史回测胜率。最近核验行情的日期为 {latestQuoteCheck?.slice(0, 10) ?? '待核实'}，每家公司的报价日见各行；原研究及情景假设仍为 {RESEARCH_ASOF}，刷新价不等于重估。</p>
     <p className="ft-method"><Link to="/future-trends?tab=solid-state#solid-review">固态电池那几家公司排在哪一档，看固态电池页的最新复核 →</Link></p>
     <details className="ft-method"><summary>入围但未进核心的 {waiting.length} 家（共分析 {CORE.length + waiting.length} 家，其中 {modeled + CORE.length} 家已建情景）</summary><ul>{waiting.map(({x,r}) => <li key={x.key}><strong><FutureCompanyLink name={r.name} code={r.code} /></strong>（{x.sector}）：{x.reason} {x.watch}</li>)}</ul></details>
-    <details className="ft-method"><summary>赛道分散之后，还要看哪些共同风险？</summary><p>单一赛道最多 {max} / {rows.length} 家（按公司数量计算，并非持仓权重）。赛道是检索分类，不是互斥的风险因子，下面几组公司仍共享同一风险。</p><p>AI 资本开支：博通与腾讯的 AI 变现都取决于云和平台的投入回报。药价与医保：阿斯利康与礼来共享美国和中国的定价政策。汽车年降：舜宇与恩智浦共享整车需求与降价传导。航空供应链：TransDigm 与候选中的空客、GE 共享发动机与飞机交付节奏。利率：NextEra 与林德的估值同时受利率影响。</p></details>
+    <Details foldId="shared-risk" className="ft-method"><summary>赛道分散之后，还要看哪些共同风险？</summary><p>单一赛道最多 {max} / {rows.length} 家（按公司数量计算，并非持仓权重）。赛道是检索分类，不是互斥的风险因子，下面几组公司仍共享同一风险。</p><p>AI 资本开支：博通与腾讯的 AI 变现都取决于云和平台的投入回报。药价与医保：阿斯利康与礼来共享美国和中国的定价政策。汽车年降：舜宇与恩智浦共享整车需求与降价传导。航空供应链：TransDigm 与候选中的空客、GE 共享发动机与飞机交付节奏。利率：NextEra 与林德的估值同时受利率影响。</p></Details>
     </PlainFold>
   </div>
 }

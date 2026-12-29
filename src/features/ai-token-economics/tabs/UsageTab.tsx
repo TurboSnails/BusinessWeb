@@ -1,3 +1,4 @@
+import { Details } from '../../../components/ui/Details'
 import React, { useMemo } from 'react'
 import TimeSeriesChart from '../TimeSeriesChart'
 import { OPENROUTER } from '../series'
@@ -78,7 +79,7 @@ export default function UsageTab({ history }: { history: Snapshot[] }): JSX.Elem
 
       <section className="ate-section" aria-labelledby="ate-users">
         <h2 id="ate-users">用户：基数已经很大，Token 增长不能只用用户数解释</h2>
-        <details className="ate-sources">
+        <Details foldId="users" className="ate-sources">
           <summary>各产品的用户、席位与客户数（周活、月活、席位、客户分开看）</summary>
         <TableWrap label="付费用户数据" className="ate-table-wrap">
           <table>
@@ -92,7 +93,7 @@ export default function UsageTab({ history }: { history: Snapshot[] }): JSX.Elem
             })}</tbody>
           </table>
         </TableWrap>
-        </details>
+        </Details>
         <p>ChatGPT 周活约 {(gpt.value / 100).toFixed(0)} 亿、Gemini 月活约 {(gem.value / 100).toFixed(0)} 亿，Meta AI 2025 年就超过 10 亿月活。用户数仍在增长，但远慢于 Token 量；人均用量、推理模型和智能体各贡献多少，目前没有同口径数据可以拆。还要注意变现方式不同：消费端大多免费或包月，Google 搜索摘要与豆包含内部调用，OpenRouter 有用户自带密钥的流量，这些 Token 都不直接变成模型公司的按量收入。</p>
         <p className="ate-note">微软 2026 年 10 月起不再更新 Copilot 席位总数，也不再公布季度 Token 总量（最后一次是 2025 财年 Foundry 处理 500 万亿 Token），改为公布 Foundry 客户数（超过 12 万家）与“Foundry 收入同比三倍以上”。Codex 周活、ChatGPT 付费订阅为二手报道。</p>
       </section>

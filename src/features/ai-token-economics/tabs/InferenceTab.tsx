@@ -1,3 +1,4 @@
+import { Details } from '../../../components/ui/Details'
 import React, { useMemo } from 'react'
 import TimeSeriesChart from '../TimeSeriesChart'
 import { TabLink } from '../nav'
@@ -109,7 +110,7 @@ export default function InferenceTab(): JSX.Element {
             <li><b>同质化</b>：同一个开源模型在各家价格几乎一样，差别在速度、稳定性和定制能力；两家都说 95% 左右的 Token 来自客户定制过的模型，这是它们想建立的护城河。</li>
           </ul>
         </div>
-        <details className="ate-sources">
+        <Details foldId="peers" className="ate-sources">
           <summary>可比公司最新公开数字</summary>
           <TableWrap label="可比公司估值" className="ate-table-wrap">
             <table>
@@ -124,7 +125,7 @@ export default function InferenceTab(): JSX.Element {
               </tbody>
             </table>
           </TableWrap>
-        </details>
+        </Details>
         <CommentaryList entities={['Fireworks', 'Baseten']} limit={10} />
         <SourceDetails entities={['Fireworks', 'Baseten', 'Together AI', 'Modal', 'OpenRouter', 'Cerebras', 'Groq']} />
       </section>

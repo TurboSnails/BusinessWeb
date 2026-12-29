@@ -107,7 +107,7 @@ export function Today({ r }: { r: Reading }): JSX.Element {
         历史不够 {r.coverage.fullWindow} 天：站内日线只有 {r.coverage.from} 到 {r.coverage.to} 的 {r.coverage.days} 个交易日。四项分位实际用了 {m.itemDays} 天，冰点线实际用了 {m.scoreDays} 天。这个读数会随数据变长而改变，和回测用的 250 天口径不完全一样。
       </Callout>
 
-      <More title={`前几个龙头、新启动的行业（${r.newThemes.length} 个）、有异动的行业（${r.stirring.total} 个）`}>
+      <More foldId="leaders" title={`前几个龙头、新启动的行业（${r.newThemes.length} 个）、有异动的行业（${r.stirring.total} 个）`}>
       <Card as="section" title="前几个龙头" description="每轮行情只留一个总龙头：连板到过 5 板以上（至少 2 天不是一字板）、那一轮里板数最高的股票。等全市场最高板回到 3 板以内才确认。">
         {r.leaders.length ? (
           <TableWrap label="前几个龙头">

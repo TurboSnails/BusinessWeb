@@ -1,3 +1,4 @@
+import { Details } from '../components/ui/Details'
 import React, { useEffect, useMemo, useState } from 'react'
 import { datasetErrorText, loadDataJson, loadDataset } from '../utils/dataJson'
 import type { DatasetFreshness } from '../utils/datasetEnvelope'
@@ -427,11 +428,11 @@ export default function Radar(): JSX.Element {
             ) : <LaneIntro lane={lane} />}
             {rows.length === 0 ? <p>当前没有符合条件的公司。</p> : (narrow ? <LaneCards key={`${lane}-${market}`} first={FIRST_CARDS} lane={lane} rows={rows} inPool={inPool} reviewOf={reviewOf} toggle={r => cand.toggle(candMarket(r), r.item.c)} /> : <LaneTable lane={lane} rows={rows} inPool={inPool} reviewOf={reviewOf} toggle={r => cand.toggle(candMarket(r), r.item.c)} />)}
             {held.length > 0 && (
-              <details className="radar-side">
+              <Details foldId="held" className="radar-side">
                 <summary>这个估值可能算高了，先不当便宜（{held.length} 家）</summary>
                 <p className="radar-muted">自动算出的合理价比现价高出一倍以上，多半是算偏了，所以不放进上面的名单。</p>
                 {narrow ? <LaneCards lane={lane} rows={held} inPool={inPool} reviewOf={reviewOf} toggle={r => cand.toggle(candMarket(r), r.item.c)} /> : <LaneTable lane={lane} rows={held} inPool={inPool} reviewOf={reviewOf} toggle={r => cand.toggle(candMarket(r), r.item.c)} />}
-              </details>
+              </Details>
             )}
             {excluded.length > 0 && (
               <details className="radar-side">

@@ -65,7 +65,7 @@ export default function EvidencePanel({ data }: { data: CombinedStrategyFile }):
       </p>
 
       {full ? (
-        <details className="cs-research-fold cs-history">
+        <Details foldId="history" className="cs-research-fold cs-history">
           <summary>最惨的几次、可信度和缺点</summary>
           <ul className="cs-evidence__facts" data-testid="cs-evidence-facts">
             <li data-testid="cs-evidence-backtest">
@@ -88,7 +88,7 @@ export default function EvidencePanel({ data }: { data: CombinedStrategyFile }):
               <strong>局限：</strong>优势一部分来自 2000、2008 两次大熊市。2015 年以后，它每年比标普少赚约 {SINCE_2015_GAP_PP} 个百分点（按月口径）。
             </li>
           </ul>
-        </details>
+        </Details>
       ) : null}
 
       <CapPreview />

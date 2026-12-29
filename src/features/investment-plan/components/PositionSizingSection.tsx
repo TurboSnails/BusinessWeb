@@ -1,3 +1,4 @@
+import { Details } from '../../../components/ui/Details'
 import type { OwnerMarks } from '../ownerMarks'
 // 作者持仓区的「仓位控制建议」：一、半凯利 + 仓位硬上限（逐只试算，以档位目标为准）；二、彼得·林奇真实的仓位配置。
 // 只给参考上限，不是买卖指令。事实与引文只用 docs/research/position-sizing-2026-12-02/SOURCES.md 核对过的内容。
@@ -399,7 +400,7 @@ export function PositionSizingSection({
         {weights.costOnly.length ? `，${weights.costOnly.join('、')} 没有价格数据、按成本计` : ''}。
         胜率 50% 时，赔率低于 1 的持仓全凯利为 0；这说明研究页的悲观情景离现价比基准情景更远，不等于必须卖出。
       </p>
-      <details className="ip-details ip-sizing-fold ip-sizing-section" data-testid="ip-sizing-kelly">
+      <Details foldId="sizing-each" className="ip-details ip-sizing-fold ip-sizing-section" data-testid="ip-sizing-kelly">
         <summary>逐只看：半凯利 + 硬上限的建议上限（{overCount} / {sized.rows.length} 只高于上限）</summary>
       <details className="ip-details ip-sizing-fold">
         <summary>计算步骤：赔率、胜率、半凯利与{themeCap == null ? '' : '三道'}硬上限怎么来的</summary>
@@ -466,10 +467,10 @@ export function PositionSizingSection({
             />
             %
           </label>
-          <button type="button" className="ip-btn" onClick={applyBatchP} data-testid="ip-sizing-batch-apply">
+          <button type="button" className="tool-btn ip-btn" onClick={applyBatchP} data-testid="ip-sizing-batch-apply">
             应用
           </button>
-          <button type="button" className="ip-btn" onClick={resetP} data-testid="ip-sizing-reset-p">
+          <button type="button" className="tool-btn ip-btn" onClick={resetP} data-testid="ip-sizing-reset-p">
             恢复默认 50%
           </button>
         </div>
@@ -634,7 +635,7 @@ export function PositionSizingSection({
           </li>
         </ul>
       </details>
-      </details>
+      </Details>
 
       <details className="ip-details ip-sizing-fold ip-sizing-section" data-testid="ip-sizing-lynch">
         <summary>彼得·林奇怎么配仓位：对照表与出处</summary>

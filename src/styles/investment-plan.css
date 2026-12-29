@@ -126,6 +126,8 @@
   line-height: 1.5;
 }
 .investment-plan .ip-check input { margin-top: 4px; flex-shrink: 0; }
+.investment-plan .ip-sizing-toolbar .ip-check { margin: 0; align-items: center; }
+.investment-plan .ip-sizing-toolbar .ip-check input { margin: 0; }
 .investment-plan .ip-check--required { font-weight: 650; }
 
 .investment-plan .ip-details {

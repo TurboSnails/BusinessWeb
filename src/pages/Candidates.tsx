@@ -1,3 +1,4 @@
+import { Details } from '../components/ui/Details'
 import React, { lazy, Suspense, useCallback, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ListChecks, Microscope } from 'lucide-react'
@@ -204,7 +205,7 @@ export default function Candidates(): JSX.Element {
               </div>
             </section>
           ))}
-          <details className="cand-guide">
+          <Details foldId="guide" className="cand-guide">
             <summary>加进来以后怎么用（四步）</summary>
             <ol className="cand-flow ui-tones" aria-label="使用流程">
               <li><strong>查资料</strong>从<Link to="/research-notes">公司研究</Link>或「研究筛出」把公司加进来，看看生意和财报有没有变。</li>
@@ -212,7 +213,7 @@ export default function Candidates(): JSX.Element {
               <li><strong>写理由</strong>写下为什么看好、什么情况说明你错了、哪天再看一次。</li>
               <li><strong>回头看</strong>到日子了对照<Link to="/earnings">财报日历</Link>，写下看法变没变、为什么。</li>
             </ol>
-          </details>
+          </Details>
           {cand.items.length > 0 && pendingLibraries.length > 0 && (
             <p className="cand-buyable" role="status">正在加载公司资料…</p>
           )}

@@ -1,3 +1,4 @@
+import { Details } from '../../components/ui/Details'
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AlertTriangle, ChevronDown, Compass, Layers, ListChecks, Star, TrendingDown } from 'lucide-react'
@@ -28,7 +29,7 @@ const slug = (c: CompanyView): string => `trend-co-${c.ticker.split(/\s*\/\s*/)[
 /** 单家公司：摘要一行，展开看位置、理由、风险、跟踪指标和结论 */
 function CompanyCard({ c, rank, open }: { c: CompanyView; rank: number; open: boolean }): JSX.Element {
   return (
-    <details className="trend-co" id={slug(c)} open={open}>
+    <Details foldId={slug(c)} className="trend-co" id={slug(c)} open={open}>
       <summary className="summary-plain">
         <span className="trend-co__rank">{rank}</span>
         <span className="trend-co__name"><strong>{c.name}</strong><small>{c.ticker} · {c.segment}</small></span>
@@ -57,7 +58,7 @@ function CompanyCard({ c, rank, open }: { c: CompanyView; rank: number; open: bo
         <ul className="trend-chips">{c.watch.map(w => <li key={w}>{w}</li>)}</ul>
         <p className="trend-verdict">{c.verdict}</p>
       </div>
-    </details>
+    </Details>
   )
 }
 
@@ -156,7 +157,7 @@ export default function IndustryTrend(): JSX.Element {
             </tbody>
           </table>
         </div>
-        <p className="trend-label">逐家分析（点开查看）</p>
+        <p className="trend-label">逐家分析</p>
         <div className="trend-cos">
           {companies.map(({ company: c, rank }) => <CompanyCard key={c.ticker} c={c} rank={rank} open={rank <= 2 || companies.length === 1} />)}
         </div>

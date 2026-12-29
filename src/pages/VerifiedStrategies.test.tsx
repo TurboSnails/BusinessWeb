@@ -11,6 +11,7 @@ import { RANKING } from '../features/strategy-lab/data/strategy-ranking'
 import { gradeLabel } from '../features/strategy-lab/data/grade'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { MQ } from '../styles/breakpoints'
 import VerifiedStrategies, { DEFAULT_TAB, VERIFIED, VERIFIED_LEAD, resolveTab } from './VerifiedStrategies'
 
 vi.mock('../features/combined-strategy/load', () => ({
@@ -67,6 +68,17 @@ describe('通过检验页', () => {
     expect(document.getElementById(id)).toBeTruthy()
     expect(screen.getByTestId('verified-glance').hasAttribute('open')).toBe(id === 'verified-glance-title')
     expect(screen.getByTestId('verified-details').hasAttribute('open')).toBe(id === 'lab-three-market-sizing')
+  })
+
+  it('电脑上对照表和详细理由直接铺开，换策略也不收回去', () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q === MQ.lg, media: q, addEventListener: () => {}, removeEventListener: () => {} }))
+    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))))
+    renderAt('/invest/verified')
+    const opened = () => ['verified-glance', 'verified-more', 'verified-details'].map(id => screen.getByTestId(id).hasAttribute('open'))
+    expect(opened()).toEqual([true, true, false])
+    fireEvent.click(within(screen.getByTestId('verified-glance')).getByRole('button', { name: VERIFIED[1].label }))
+    expect(screen.getByTestId(`verified-panel-${VERIFIED[1].id}`)).toBeTruthy()
+    expect(opened()).toEqual([true, true, false])
   })
 
   it('从无 tab 的锚点进入时，打开总表也保留锚点所属策略', () => {
