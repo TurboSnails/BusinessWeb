@@ -357,6 +357,14 @@ def _pack(out: Path, root: Path, include_raw: bool, gzip: bool, log) -> dict:
         raise FileNotFoundError(f"{root} 下没有可打包的文件")
     print(f"[datapack] {len(files)} 个文件，计算 sha256…", file=log, flush=True)
     man = build_manifest(root, files, include_raw)
+    write_archive(out, root, man, gzip, log)
+    man["archive"] = str(out)
+    man["archive_bytes"] = out.stat().st_size
+    return man
+
+
+def write_archive(out: Path, root: Path, man: dict, gzip: bool = False, log=sys.stderr) -> None:
+    """按清单 man["files"]（path、size、sha256）把 root 下的文件写成一个 tar，边写边核对。"""
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = out.with_name(out.name + ".partial")
     body = (json.dumps(man, ensure_ascii=False, indent=1) + "\n").encode()
@@ -373,11 +381,8 @@ def _pack(out: Path, root: Path, include_raw: bool, gzip: bool, log) -> dict:
             if r.h.hexdigest() != e["sha256"]:
                 raise RuntimeError(f"{e['path']} 在打包过程中变了（sha256 不同），请停掉写数据的进程后重打")
             if i % 1000 == 0:
-                print(f"[datapack] 已写 {i}/{len(files)}", file=log, flush=True)
+                print(f"[datapack] 已写 {i}/{len(man['files'])}", file=log, flush=True)
     os.replace(tmp, out)
-    man["archive"] = str(out)
-    man["archive_bytes"] = out.stat().st_size
-    return man
 
 
 # ================================================================ unpack
@@ -398,13 +403,13 @@ def _inside(root: Path, rel: str) -> Path:
     return dest
 
 
-def read_pack_manifest(tar: tarfile.TarFile) -> dict:
+def read_pack_manifest(tar: tarfile.TarFile, fmt: str = FORMAT) -> dict:
     first = tar.next()
     if first is None or first.name != MANIFEST_NAME or not first.isfile():
         raise ValueError(f"不是 factorlab 数据包：第一个成员应为 {MANIFEST_NAME}")
     man = json.loads(tar.extractfile(first).read().decode("utf-8"))
-    if man.get("format") != FORMAT:
-        raise ValueError(f"数据包格式 {man.get('format')!r} 不认识（应为 {FORMAT}）")
+    if man.get("format") != fmt:
+        raise ValueError(f"数据包格式 {man.get('format')!r} 不认识（应为 {fmt}）")
     return man
 
 
@@ -414,9 +419,18 @@ def unpack(archive: Path, root: Path | None = None, force: bool = False, log=sys
 
 
 def _unpack(archive: Path, root: Path, force: bool, log) -> dict:
+    res = extract_archive(archive, root, force, log)
+    rec = {**{k: v for k, v in res["manifest"].items() if k != "files"}, "files": res["files"],
+           "unpacked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "archive": Path(archive).name}
+    (root / MANIFEST_NAME).write_text(json.dumps(rec, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return res
+
+
+def extract_archive(archive: Path, root: Path, force: bool = False, log=sys.stderr, fmt: str = FORMAT) -> dict:
+    """先整体检查、再逐个核对 sha256 后替换。root 下除清单所列文件外什么都不写。"""
     root.mkdir(parents=True, exist_ok=True)
     with tarfile.open(archive, "r:*") as tar:
-        man = read_pack_manifest(tar)
+        man = read_pack_manifest(tar, fmt)
         want = {}
         for e in man["files"]:
             rel = safe_relpath(e["path"])
@@ -486,9 +500,6 @@ def _unpack(archive: Path, root: Path, force: bool, log) -> dict:
             written += 1
             if i % 1000 == 0:
                 print(f"[datapack] 已解 {i}/{len(members)}", file=log, flush=True)
-    rec = {**{k: v for k, v in man.items() if k != "files"}, "files": len(want),
-           "unpacked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "archive": Path(archive).name}
-    (root / MANIFEST_NAME).write_text(json.dumps(rec, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return {"files": len(want), "written": written, "skipped_identical": len(skip),
             "overwritten": len(conflicts) if force else 0, "manifest": man}
 

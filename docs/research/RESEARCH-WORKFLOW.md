@@ -2,6 +2,8 @@
 
 2026-12-29 起，新研究按这里做。旧研究不迁移、不改判。
 
+用 agent 做研究时，入口是 [strategy-mining](../../.agents/skills/strategy-mining/SKILL.md)：什么时候查重、怎么找点子、结果怎么交代。本文讲每条命令。
+
 先看一个走完全程的例子：[L-411 年末消费增速择时](yearend-consumption-2026-12-29/RESULTS.md)（结论：不通过）。
 
 ## 一条命令一步
@@ -10,6 +12,7 @@
 
 | 步骤 | 命令 | 做什么 |
 |---|---|---|
+| 0 开工 | `verify` | 这台电脑算出来的和登记的一不一样，还缺什么。换电脑见 [new-computer](../../.agents/skills/strategy-mining/references/new-computer.md) |
 | 1 查重 | `search 可转债` | 查这个想法有没有试过。网站上也能查：「研究中 → 查研究」 |
 | 2 立项 | `new <目录名> --title … --market US --kind explore --engine labkit --method … --data …` | 给暂定编号，生成目录和要填的文件；90 天内刚否掉的同类想法会被拦下 |
 | 3 锁数据 | `lock <研究> <文件> --name … --source-url … --redistributable no` | 记下来源、时间、许可和哈希；文件变了就不让算 |
@@ -18,7 +21,7 @@
 | 6 登记 | `register <研究>` | 取正式编号，写进登记簿，打印提交命令 |
 | 7 冻结 | 提交后 `freeze <研究>`，再提交冻结记录 | 之后改规则、代码、参数文件或数据，`run` 会拒绝 |
 | 8 计算 | `run <研究>` | 主结果加稳健性：成本翻倍、晚一期、去掉最好一年、分段、随机平移 |
-| 9 复算 | 另一个人只看 PLAN 写 `replicate.py`，再 `replicate <研究>` | 两份计算逐项、逐日比；不一致就停 |
+| 9 复算 | 另一个人只看 PLAN 写 `replicate.py`，再 `replicate <研究>` | 两份计算逐项、逐日比；不一致就停。复算脚本不许导入 `labkit`，只有用行情库的研究可以借 `load_prices` 取数 |
 | 10 判定 | `judge <研究>` | 按冻结时写好的门槛出等级，生成 `RESULTS.md`；人只补「说明」 |
 | 11 前推 | `forward <研究> --data-dir <放最新数据的目录>` | 同一份策略代码接着往后记，只追加，不改旧记录 |
 
@@ -27,6 +30,8 @@
 数据体检没过，但确实是真实涨跌的，在 `PLAN.md` 写一行 `- 豁免 ret_extreme：2008-11-03 是真实大涨，已核对`。要写出每个日期；超过 5 处就写总处数，如「共 12 处」。
 
 冻结之后发现代码写错：`amend <研究> --reason "…"`。旧结果会留着，判定书会列出改了什么、改的时候看没看过结果。
+
+全市场选股怎么写、要多久、哪里会偏乐观：[full-market](../../.agents/skills/strategy-mining/references/full-market.md)。
 
 计算慢或内存大：先装工具 `uv sync --group profile`，再 `profile --tool pyinstrument -- <脚本>` 看耗时、`--tool memray` 看内存，知道花在哪再改。
 

@@ -28,7 +28,7 @@ import numpy as np
 import pandas as pd
 
 from . import doctor, inputs, registry
-from .closure import FLOW_DIRS, FLOW_FILES, KERNEL, changed_files, hashes, import_closure, protected_files
+from .closure import FLOW_DIRS, FLOW_FILES, KERNEL, PRICE_READER, changed_files, hashes, import_closure, protected_files
 from .errors import EXIT_REFUSED, FrozenViolation, LabError, NotFrozen, ReplicationMismatch
 from .hygiene import crowded, hygiene, tracked_names
 from .inputs import sha256_file, to_days, write_atomic, write_json
@@ -50,6 +50,8 @@ BLIND_SPOTS = ("输入的可知时间是否如实申报（要人工对照输入�
                "只在极少数决策日发生的偷看（前视检查只抽约 10 个切点，可能漏掉）")
 MARKET_CLOCK = {"CN": ("Asia/Shanghai", 15), "HK": ("Asia/Hong_Kong", 16), "US": ("America/New_York", 16)}
 BOOTSTRAP_DRAWS = 2000
+BASIS_HINT = "填 price 或 total（含息），没有基准写 不适用"        # 不改就过不了体检
+RECOMPUTE_TOL = 1e-9             # 换电脑重算：不同处理器末位会有差，与 tests/test_labkit_parity.py 同一阈值
 
 
 class Refused(LabError):
@@ -193,6 +195,7 @@ def new(lab: Lab, slug: str, *, title: str, market: str, kind: str, engine: str,
         today: date | None = None) -> tuple[Study, registry.Screening]:
     """查重后生成目录骨架，编号是暂定的；不写登记簿。"""
     today = today or date.today()
+    slug = re.sub(r"-\d{4}-\d{2}-\d{2}$", "", slug)           # 日期由这里统一加
     if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", slug):
         raise LabError(f"目录名 {slug!r} 只能用小写英文、数字和横线，例如 yearend-consumption")
     confirm = (1 if kind == "confirm" else 0) if confirm is None else confirm
@@ -212,7 +215,7 @@ def new(lab: Lab, slug: str, *, title: str, market: str, kind: str, engine: str,
     meta = {"schema": 1, "id": id, "registered": False, "slug": slug, "date": today.isoformat(), "title": title, "market": market,
             "method": method, "kind": kind, "engine": engine, "confirm": confirm, "explore": explore, "plan": plan,
             "data_note": data, "seen_data": True, "not_variant_of": list(not_variant_of), "exception": list(exception),
-            "reason": reason, "data": {"survivorship": "", "strategy_basis": "", "benchmark_basis": "", "limit": None}}
+            "reason": reason, "data": {"survivorship": "", "strategy_basis": BASIS_HINT, "benchmark_basis": BASIS_HINT, "limit": None}}
     if engine == "custom":
         meta["custom"] = {"output": "trades", "gate": "none", "basis": None, "replicate_tol": 1e-9, "checks": []}
     entry = "run.py" if engine == "custom" else "study_def.py"
@@ -375,9 +378,12 @@ def _doctor(study: Study, tables: Mapping[str, pd.DataFrame], panel=None) -> dic
     lock, data = inputs.read_lock(study.dir), study.meta["data"]
     grades = [e["survivorship"] for e in lock.values() if e["stored"] == "factor-data"]
     tz, hour = MARKET_CLOCK.get(study.meta["market"], (None, None))
+    limit = data.get("limit")
+    if limit is not None and (isinstance(limit, bool) or not isinstance(limit, (int, float)) or not 0 < limit < 1):
+        raise LabError(f"study.json 的 data.limit 是单日涨跌幅上限，填小数，例如 0.1；各板不同就填最大的；没有涨跌停写 null。收到 {limit!r}")
     spec = doctor.CheckSpec(
         survivorship=data.get("survivorship") or (max(grades) if grades else ""), strategy_basis=data.get("strategy_basis", ""),
-        benchmark_basis=data.get("benchmark_basis", ""), limit=data.get("limit"), tz=tz,
+        benchmark_basis=data.get("benchmark_basis", ""), limit=limit, tz=tz,
         close_time=None if hour is None else pd.Timedelta(hour, unit="h"))
     try:
         waivers = doctor.parse_waivers(study.plan.read_text(encoding="utf-8"))
@@ -913,6 +919,21 @@ def _latest_run(study: Study) -> tuple[int, dict]:
     return n, ok[-1]
 
 
+def recompute(study: Study, kernel: Kernel) -> tuple[int, list[str]]:
+    """换电脑时用：重算最近一次成功的运行，只比不写。返回（比了几个数，对不上的指标名）。"""
+    with study_lock(study):
+        n, _ = _latest_run(study)
+        old = _read_json(study.dir / f"runs/{n}/results.json")["metrics"]
+        with inputs.linked_inputs(study.dir) as folder:
+            got = _run_custom(study, folder) if study.custom else _run_labkit(study, kernel, folder)
+        mine = _clean(got.metrics, got.missing)
+
+    def same(a, b):
+        return a is b is None or None not in (a, b) and math.isclose(a, b, rel_tol=RECOMPUTE_TOL, abs_tol=1e-12)
+
+    return len(old), sorted(k for k, v in old.items() if not same(mine.get(k), v))
+
+
 def _all_metrics(study: Study, n: int) -> tuple[dict[str, float | None], set[str]]:
     """（全部指标，其中只存本机的名字）。"""
     metrics = _read_json(study.dir / f"runs/{n}/results.json")["metrics"]
@@ -961,12 +982,16 @@ def _hidden_results(study: Study) -> Iterator[None]:
 
 
 def _independent(study: Study, script: Path) -> None:
-    """第二份计算不得碰主实现、内核和主结果，否则同一个错会出现两次。"""
-    closure = import_closure(script, study.lab.root)
+    """第二份计算不得碰主实现、内核和主结果，否则同一个错会出现两次。
+
+    行情库不许直读（锁箱靠 load_prices 挡），所以引用了行情库的研究可以只借这一个函数取数。
+    """
+    market = inputs.uses_factor_data(study.dir)
+    closure = import_closure(script, study.lab.root, ignore=PRICE_READER if market else None)
     main = set(import_closure(study.entry, study.lab.root).files)
     problems = list(closure.problems)
     problems += [f"导入了主实现的 {p.name}" for p in closure.files if p in main]
-    problems += [f"导入了 {m}" for m in KERNEL if m in closure.external]
+    problems += [f"导入了 {m}" + ("；读行情只许写 from labkit.inputs import load_prices" if market else "") for m in KERNEL if m in closure.external]
     allowed = set(sys.stdlib_module_names) - {"subprocess", "runpy"} | {"numpy", "pandas", "scipy", *KERNEL}
     problems += [f"用了 {m}，只许标准库（不含 subprocess、runpy）、numpy、pandas、scipy" for m in sorted(closure.external - allowed)]
     forbidden = (study.entry.name, study.entry.stem if not study.custom else study.entry.name, "results.json", "runs.jsonl", "verdict.json")
@@ -1035,7 +1060,7 @@ def replicate(study: Study) -> dict:
         if bad:
             bad.sort(key=lambda x: x[0], reverse=True)
             raise ReplicationMismatch(f"两份计算对不上（允许差 {tol:g}），不能判定：\n  " + "\n  ".join(t for _, t in bad)
-                                      + "\n先查清哪一份错；主实现有错走 amend，复算有错直接改 replicate.py")
+                                      + "\n先查清哪一份错：主实现有错走 amend；复算有错，把差异和预注册原文交回写它的人改")
         return {"n": n, **result}
 
 

@@ -1,0 +1,161 @@
+{
+  "groups": {
+    "data-raw/bofa-css": {
+      "bytes": 29393701,
+      "files": 43,
+      "sha256": "b1c78c08b61add75da4ea62bf7c96821b331ab92fef6c4f0c7442abf46f5a987"
+    },
+    "data-raw/cboe-putcall": {
+      "bytes": 954750,
+      "files": 8,
+      "sha256": "45ebb12dfb81e8847c2b633c1dec5d962e9dbad3892e30b42090ace655a355dd"
+    },
+    "data-raw/crypto-trend": {
+      "bytes": 16019968,
+      "files": 235,
+      "sha256": "5ebb4de0c3a789c83e579dc1248cc4d948a43696678a5f3041044a5f877d8bce"
+    },
+    "data-raw/erp-timing-cn": {
+      "bytes": 2954440,
+      "files": 29,
+      "sha256": "2d621815be61d9180d2612cb8687f6b641f7afc367e3e7c4ab18cad9f4efa12c"
+    },
+    "data-raw/etf-flow-signal-cn": {
+      "bytes": 102481887,
+      "files": 5714,
+      "sha256": "722fb212c71802238e3335bfc9f4b550b75dd83788ca8c85059bfb426b598e6c"
+    },
+    "data-raw/etf-timing-confirm": {
+      "bytes": 10082187,
+      "files": 74,
+      "sha256": "920e16bbeb616a9e1cb076d3f52b2cc6b8ceb20f1d0872fe8e7ac47b9933da03"
+    },
+    "data-raw/etf-timing-lowvol": {
+      "bytes": 74178,
+      "files": 17,
+      "sha256": "2ffc6964490a07f992002290459fa51ea101334741704d8c6caadd6ddd7a4434"
+    },
+    "data-raw/gsr-vix": {
+      "bytes": 6271913,
+      "files": 11,
+      "sha256": "851e08e4b4930b9d0c17dad7945e43a4d45e52c93479608b4e74e94df40a6fce"
+    },
+    "data-raw/hk-short-south": {
+      "bytes": 249899388,
+      "files": 1256,
+      "sha256": "4ad76d0936767d0541e0e4260e4a285df612105fe8edd52ddd95080898272eac"
+    },
+    "data-raw/insider-buyback-cn": {
+      "bytes": 227276116,
+      "files": 6847,
+      "sha256": "ffa27e98851a4a223d8963b0f6b3cef3f8257b843adbf264b2c4306c994b6077"
+    },
+    "data-raw/lowvol-core-cn": {
+      "bytes": 47974865,
+      "files": 151,
+      "sha256": "0cef27e43f540217d8f9b54e00f3e62e1d7838de85730e0b5c052958ea56910c"
+    },
+    "data-raw/managed-futures": {
+      "bytes": 5789692,
+      "files": 38,
+      "sha256": "2f002e5e60c8260107697be01d1ede72fa8e3fdae9fd321bf4a5cb7d47b82773"
+    },
+    "data-raw/masters-rebalance": {
+      "bytes": 12675417,
+      "files": 1,
+      "sha256": "706fc64efd1335c78656e65c264d31d7752670e024c9f7def764673fee8be99d"
+    },
+    "data-raw/portfolio-explore": {
+      "bytes": 107880155,
+      "files": 411,
+      "sha256": "3d3fa786bcd3bd466a1279e68bd5fadf185f80a52f0f30483fa7294f78525795"
+    },
+    "data-raw/short-term-dispersion": {
+      "bytes": 1095361,
+      "files": 1,
+      "sha256": "821b16a0e931bfc3065899ad3afec076879aafc1ca7e04931d38e3831e8bf5d8"
+    },
+    "data-raw/spx-qqq-tilt": {
+      "bytes": 7655618,
+      "files": 13,
+      "sha256": "03d182f20bbf728e01d855c33a79591664960b0ca572f7030286c175fe500984"
+    },
+    "data-raw/stock5-rebalance": {
+      "bytes": 2482282,
+      "files": 30,
+      "sha256": "7f0a05d227406bf27e1c18246142fd187cc79eccf968e58548f4f36def7f8a75"
+    },
+    "docs/research/crypto-trend-2026-11-27": {
+      "bytes": 27412276,
+      "files": 3,
+      "sha256": "f09e5fdc38e1321056e2ebb9f2231e0f5f870c62c6e3f3b88615e5d5a44330e8"
+    },
+    "docs/research/dead-cat-bounce-2026-11-28": {
+      "bytes": 2540062,
+      "files": 2,
+      "sha256": "c997c450c8ca059c47e9a1fd03b0105100c98caa6bea0f78ad6e62a6ebeb46f2"
+    },
+    "docs/research/full-rebacktest-2026-12-22": {
+      "bytes": 20092959,
+      "files": 92,
+      "sha256": "a2258cd0d367e5a1abfcd9333598fa99474c55cbeeae139c567eeafcb2015d4a"
+    },
+    "docs/research/long-term-structure-2026-12-29": {
+      "bytes": 178824,
+      "files": 6,
+      "sha256": "3ce6a49ad9f657af6c6ebbc141adc03e4480350c7846e0340d4a7cdab3ccf7ce"
+    },
+    "docs/research/market-radar-v2-2026-11-24": {
+      "bytes": 1983344,
+      "files": 1,
+      "sha256": "a62aef46ef8297f69f789ccd8f127374f7efc824c1896fbcc4113d85b5f4fcdd"
+    },
+    "docs/research/short-term-weekend-gap-2026-12-29": {
+      "bytes": 8061,
+      "files": 4,
+      "sha256": "3df90889ce4fe1cc8144c16bfa24fdd197fc8b5bb08110b409a7d1b9810e909d"
+    },
+    "docs/research/spx-qqq-tilt-2026-11-28": {
+      "bytes": 541500,
+      "files": 1,
+      "sha256": "9380b3bbcf382c8b3fec2ed5c0480970ec9e2462760bb0b320ffe0063ec813a7"
+    },
+    "docs/research/theme-pe-cn-2026-11-28": {
+      "bytes": 8553562,
+      "files": 9,
+      "sha256": "4816e458c4e2440c2c86673151ea90f4914db48b965b1908b1d08efcfbff6019"
+    },
+    "docs/research/yearend-consumption-2026-12-29": {
+      "bytes": 2758243,
+      "files": 6,
+      "sha256": "1c2d837474979883b2c44787a803ace8f1832184651c8a18c2aa756fe045448b"
+    },
+    "research-py/data": {
+      "bytes": 3979249,
+      "files": 10,
+      "sha256": "2a0717261e97b549471e6d1be059e8ed64fd2833a838c1de7e58e0d5f6b1741a"
+    },
+    "research-py/factor-data/cn": {
+      "bytes": 946996444,
+      "files": 91,
+      "sha256": "021a4e44228dea7df67dc2a55d21d7941c8369e17f7d2d17fe60eb90095a144b"
+    },
+    "research-py/factor-data/hk": {
+      "bytes": 227314526,
+      "files": 7,
+      "sha256": "c7b5c2e9f3238bb48bdbee89a3d5edc8718fcf93dfa348429ce11f6b875aa6bd"
+    },
+    "research-py/factor-data/us": {
+      "bytes": 594089653,
+      "files": 6,
+      "sha256": "ce0b2bb6cdad291cc75f9e7b7a3c73a9da8bd0567ebf5c1c35bf5d73a18d6578"
+    },
+    "research-py/factor-data/us_kf": {
+      "bytes": 45042255,
+      "files": 97,
+      "sha256": "ff6d13ddcebceda8a1eade257e3cb52cc41515a6a1cb0a8b6ed6621aa0935345"
+    }
+  },
+  "schema": 1,
+  "updated": "2026-12-29"
+}

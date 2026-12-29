@@ -41,7 +41,7 @@ def _parser() -> argparse.ArgumentParser:
     c.add_argument("--limit", type=int, default=SHOW, help=f"最多显示几条，默认 {SHOW}")
 
     c = add("new", "查重并生成研究目录（不写登记簿）", study=False)
-    c.add_argument("slug", help="目录名，小写英文加横线")
+    c.add_argument("slug", help="目录名，小写英文加横线；不写日期，会自动加")
     c.add_argument("--title", required=True, help="中文题目，一句话说清")
     c.add_argument("--market", required=True, choices=list(MARKETS))
     c.add_argument("--kind", required=True, choices=["confirm", "explore"], help="确认占名额；探索不占，但结论最高只到线索")
@@ -74,6 +74,15 @@ def _parser() -> argparse.ArgumentParser:
     c = add("forward", "用新数据继续前推")
     c.add_argument("--data-dir", required=True, type=Path, help="放最新数据的目录，文件名与输入锁相同")
     c.add_argument("--start", help="首次前推的起始日期，默认今天；续写时不用给")
+
+    c = add("verify", "这台电脑算出来的和登记的一不一样，还缺什么；换电脑后、开工前先跑", study=False)
+    c.add_argument("studies", nargs="*", metavar="研究", help="只重算这几份；不写就重算最近判定的几份")
+    c = add("pack", "把不进 git 的研究数据打成一个文件，带到另一台电脑", study=False)
+    c.add_argument("--out", required=True, type=Path, help="仓库外面的目录或 .tar 文件名")
+    c.add_argument("--force", action="store_true", help="有的组比清单少了文件，仍要打包并照现状改清单")
+    c = add("unpack", "把数据包放回原位，逐个核对哈希", study=False)
+    c.add_argument("file", type=Path)
+    c.add_argument("--force", action="store_true", help="覆盖本机内容不同的文件")
 
     c = add("profile", "测一条命令或一个脚本的耗时与内存", study=False)
     c.add_argument("--tool", choices=["pyinstrument", "memray", "viztracer"], default="pyinstrument")
@@ -235,7 +244,7 @@ def _run(args, lab, kernel) -> int:
     _remind(r["unfrozen"])
     if study.private:
         print("输入许可不允许转发：逐日序列在 local/，不进 git")
-    _next(f"照预注册独立写好 replicate.py，再跑 replicate {study.dir.name}")
+    _next(f"另找一个没看过主实现的人（或 agent）照预注册写好 replicate.py，再跑 replicate {study.dir.name}")
     return EXIT_OK
 
 
@@ -285,6 +294,37 @@ def _forward(args, lab, kernel) -> int:
         print(f"规则核对过 {checked.checked} 次决策；另有 {checked.unchecked} 次因旧数据被改过没法核对，规则有没有变只能看代码哈希")
     _next(f"提交前推记录；下次有新数据再跑 forward {study.dir.name} --data-dir …")
     return checked.exit_code
+
+
+def _verify(args, lab, kernel) -> int:
+    from .machine import verify
+
+    report = verify(lab, kernel, refs=args.studies)
+    print(report.text)
+    if report.exit_code == EXIT_OK:
+        _next("search <关键词> 查想法有没有试过")
+    return report.exit_code
+
+
+def _pack(args, lab, kernel) -> int:
+    from .machine import INVENTORY, pack
+
+    got = pack(lab, args.out, force=args.force)
+    print(f"已打包 {got.files} 个文件，{got.bytes / 1e9:.2f} GB：{got.path}")
+    print("里面有不许转发的数据：自己拷过去，不要放到公开的地方，也不要放进仓库")
+    if got.unsaved:
+        print(f"注意：研究目录里有 {len(got.unsaved)} 个改动还没提交，不在包里：{'、'.join(got.unsaved[:5])}")
+    _next(f"提交并推送清单 {INVENTORY}；到另一台电脑 clone 仓库、装好依赖后跑 unpack <数据包>，再跑 verify")
+    return EXIT_OK
+
+
+def _unpack(args, lab, kernel) -> int:
+    from .machine import unpack
+
+    got = unpack(lab, args.file, force=args.force)
+    print(f"放好了：新写 {got['written']} 个，原本就相同 {got['skipped_identical']} 个")
+    _next("verify")
+    return EXIT_OK
 
 
 def _profile(args, lab, kernel) -> int:

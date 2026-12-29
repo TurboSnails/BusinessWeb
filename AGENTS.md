@@ -9,3 +9,7 @@
 - **核对发布**：`git ls-remote origin main deploy`，两个 SHA 相同即已同步；不同时看「Sync deploy branch for Vercel」最近一次运行写的原因。页面内容以线上实际打开为准（Vercel 对缺失文件也返回 200）。
 - **额度**：Vercel Hobby 每天 100 次部署，被跳过的构建也计数。一次会话里的多项改动攒成两三次推送。
 - 规则、间隔参数、两站差距与回退办法：`docs/data-maintenance.md`「部署预算」。
+
+## 策略研究
+
+- **挖策略、回测、给旧策略换参数，或换电脑恢复研究环境**：动手前先读 `.agents/skills/strategy-mining/SKILL.md`。收益数字只在 `python -m labkit` 登记、冻结之后产生；登记簿 `docs/research/LEDGER.md` 的新行只由 `labkit register` 写。

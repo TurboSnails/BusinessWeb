@@ -20,6 +20,7 @@ if TYPE_CHECKING:
     from .study import Study
 
 KERNEL = ("labkit", "factorlab")
+PRICE_READER = ("labkit.inputs", ("load_prices",))      # from labkit.inputs import load_prices
 FLOW_FILES = {"FREEZE.json", "runs.jsonl", "verdict.json", "RESULTS.md", "replicate.py", ".DS_Store"}     # 流程写的，或冻结后可以改的
 FLOW_DIRS = {"runs", "local", "forward", "__pycache__"}
 _SHELL = re.compile(r"(popen|system|exec[lv]\w*|spawn\w*|posix_spawn\w*)")
@@ -87,8 +88,8 @@ def _imports(tree: ast.AST) -> Iterator[tuple[int, int, str, tuple[str, ...]]]:
                 yield node.lineno, 0, f"file:{found[0]}" if found else "", ()
 
 
-def import_closure(entry: Path, root: Path) -> Closure:
-    """从 entry 出发，递归列出会执行到的仓库内文件。解析不出来的导入记为问题，不静默漏掉。"""
+def import_closure(entry: Path, root: Path, *, ignore: tuple[str, tuple[str, ...]] | None = None) -> Closure:
+    """从 entry 出发，递归列出会执行到的仓库内文件。解析不出来的导入记为问题，不静默漏掉。ignore 是（模块，名字）完全相同才略过的一种导入。"""
     out, todo, seen = Closure(), [entry.resolve()], set()
     root, home = root.resolve(), entry.resolve().parent
     package_root = Path(__file__).resolve().parents[1]
@@ -103,6 +104,8 @@ def import_closure(entry: Path, root: Path) -> Closure:
             out.problems.append(f"{path.name} 实际在仓库外面，冻结后没人看得住它；把文件放进仓库（不要用链接），再提交")
         found_imports, out.strings[path], out.shell[path] = _parsed(path, path.stat().st_mtime_ns)
         for line, level, module, names in found_imports:
+            if not level and (module, names) == ignore:
+                continue
             where = f"{path.name}:{line}"
             if module.startswith("file:"):
                 target = next((p for p in (path.parent / module[5:], root / module[5:]) if p.is_file()), None)

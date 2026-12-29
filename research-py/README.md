@@ -85,7 +85,9 @@ uv run python -m factorlab.sources.cn_update --until 2026-12-01         # 补到
 
 ### 在另一台电脑上
 
-clone 仓库、`uv sync` 之后，数据有两条路：
+**先用 `labkit pack` / `unpack` / `verify`**：一个文件带走行情库、输入快照和旧研究的原始数据，到新电脑上再核对算得一不一样。步骤见 [换电脑](../.agents/skills/strategy-mining/references/new-computer.md)。
+
+下面是只处理行情库 `factor-data/` 的办法：
 
 **A. 拷数据包（快，逐字节相同；锁箱确认必须走这条）**
 

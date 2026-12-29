@@ -86,6 +86,18 @@ def test_new_makes_skeleton_without_touching_ledger(lab):
         new(lab)
 
 
+def test_new_adds_the_date_once_and_says_what_basis_to_fill(lab):
+    study, _ = new(lab, slug="ma-demo-2027-02-01")
+    assert study.dir.name == "ma-demo-2027-02-01" and study.meta["slug"] == "ma-demo"
+    assert "total" in study.meta["data"]["strategy_basis"]
+
+
+def test_check_blames_study_json_for_a_bad_limit(study):
+    set_meta(study, data={**study.meta["data"], "limit": "主板 10%，创业板 20%"})
+    got = S.check(S.open_study(study.lab, study.dir), FakeKernel()).problems
+    assert len(got) == 1 and "data.limit" in got[0] and "study.json" in got[0]
+
+
 def test_new_custom_and_factor_data(lab):
     study, _ = new(lab, engine="custom", factor_data=True)
     assert {p.name for p in study.dir.iterdir()} == {"study.json", "PREREG.md", "run.py", "replicate.py"}
@@ -394,6 +406,24 @@ def test_replicate_must_be_independent(done, code, word):
     (study.dir / "replicate.py").write_text(code)
     with pytest.raises(S.Refused, match=word):
         S.replicate(study)
+
+
+@pytest.mark.parametrize("code, market, ok", [
+    ("from labkit.inputs import load_prices\n", True, True),                       # 行情库不许直读，只能走这一个函数
+    ("from labkit.inputs import load_prices\n", False, False),                     # 没引用行情库的，输入目录里什么都有
+    ("from labkit.inputs import load_prices, open_inputs\n", True, False),
+    ("import labkit.inputs\n", True, False),
+    ("from labkit.inputs import load_prices\nfrom labkit import metrics\n", True, False),
+])
+def test_replicate_may_only_borrow_the_price_reader(done, monkeypatch, code, market, ok):
+    monkeypatch.setattr(S.inputs, "uses_factor_data", lambda _: market)
+    script = done.dir / "replicate.py"
+    script.write_text(code)
+    if ok:
+        S._independent(done, script)
+    else:
+        with pytest.raises(S.Refused, match="labkit"):
+            S._independent(done, script)
 
 
 def test_replicate_needs_core_metrics_and_known_names(done):
