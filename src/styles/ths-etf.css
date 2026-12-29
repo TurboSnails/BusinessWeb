@@ -9,7 +9,20 @@
 .te-table th small, .te-adjust small { display: block; font-weight: normal; color: var(--text-tertiary); }
 .te-table td.te-key { font-weight: 600; }
 .te-adjust { min-width: 280px; }
+.te-pair { min-width: 0; }
+section.pf-wrap + .te-pair { border-top: 0; padding-top: 0; }
 .te-details { margin: 8px 0; }
 .te-details summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
 .te-controls { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 12px; }
 .te-callout { border-left: 3px solid var(--border-subtle); padding-left: 12px; }
+/* 电脑上：流入榜、流出榜左右并排；调仓公告并排 */
+@media (min-width: 1024px) {
+  .te-notices { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: start; }
+}
+@media (min-width: 1280px) {
+  .te-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+  :is(.te-duo, .pf-half) .te-table { min-width: 0; }
+  :is(.te-duo, .pf-half) .te-table :is(th, td) { padding-inline: 5px; }
+  .pf-half .te-table th { white-space: normal; text-wrap: balance; }
+  .te-duo .te-table th[scope='row'] { white-space: normal; }
+}

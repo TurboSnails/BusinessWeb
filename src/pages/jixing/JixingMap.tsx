@@ -148,9 +148,9 @@ export default function JixingMap(): JSX.Element {
               </table>
             </TableWrap>
           ) : (
-            <>
+            <div className={group === 'all' && broad.length ? 'jx-map-board' : undefined}>
               {(group === 'all' || group === 'broad') && broad.length ? (
-                <>
+                <div data-group="broad">
                   <h3 className="jx-map-section-title">宽基 · 规模 × 风格</h3>
                   <div className="jx-map-quad-wrap">
                     <BroadQuadrant cells={broad} />
@@ -158,13 +158,13 @@ export default function JixingMap(): JSX.Element {
                   <div className="jx-map-grid jx-map-grid--compact" aria-label="宽基紧凑网格">
                     {broad.map(c => <CellLink key={`g-${c.code}`} c={c} />)}
                   </div>
-                </>
+                </div>
               ) : null}
               {restGroups.filter(g => group === 'all' || group === g.id).map(g => {
                 const list = filtered.filter(c => c.group === g.id)
                 if (!list.length) return null
                 return (
-                  <div key={g.id}>
+                  <div key={g.id} data-group={g.id}>
                     <h3 className="jx-map-section-title">{g.label}</h3>
                     <div className="jx-map-grid">
                       {list.map(c => <CellLink key={`${c.group}-${c.code}`} c={c} />)}
@@ -172,7 +172,7 @@ export default function JixingMap(): JSX.Element {
                   </div>
                 )
               })}
-            </>
+            </div>
           )}
           <HowTo>
             <SampleFootnote>每个指数都和自己的过去比。PE 比的是股价和一年利润。PB 比的是股价和公司家底。百分数表示比过去多少时候贵。</SampleFootnote>

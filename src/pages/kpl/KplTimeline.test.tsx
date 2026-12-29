@@ -66,7 +66,7 @@ describe('开盘啦 · 时间线页', () => {
     const row = within(t).getByText('概念甲').closest('tr')!
     expect(row.textContent).toContain('49.4%')
     expect(row.textContent).toContain('09:25:02股票甲')
-    expect(row.textContent).toContain('快速反弹 383')
+    expect(row.textContent).toContain('快速反弹\u00a0383')
     expect(within(t).getByText('地域乙').closest('tr')!.textContent).toContain('—')
     fireEvent.click(within(screen.getByRole('group', { name: '板块类型' })).getByRole('button', { name: '地域' }))
     const t2 = screen.getByRole('region', { name: '板块异动表' })

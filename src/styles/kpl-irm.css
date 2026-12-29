@@ -66,10 +66,15 @@
 }
 
 .ir-letters td { vertical-align: top; }
-.ir-letters__title { min-width: 16em; white-space: normal; }
-.ir-rules__words { white-space: normal; min-width: 14em; line-height: 1.6; }
+.kd-table .ir-letters__title { min-width: 16em; white-space: normal; }
+.kd-table .ir-rules__words { white-space: normal; min-width: 14em; line-height: 1.6; }
 
 @media (max-width: 640px) {
   .ir-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .ir-bars li { grid-template-columns: 5em minmax(0, 1fr) 4.5em; }
+}
+/* 电脑上：分类条和每天的条数并排；问答两列 */
+@media (min-width: 1024px) {
+  .ir-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: start; }
+  .ir-duo .ir-trend { margin-top: 0; }
 }

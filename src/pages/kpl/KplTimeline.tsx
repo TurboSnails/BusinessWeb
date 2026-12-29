@@ -199,11 +199,11 @@ const BOARD_COLS: Array<Col<BoardRow>> = [
   { key: 'count', label: '异动次数', num: true, render: r => num(r.count), sort: r => r.count },
   { key: 'updown', label: '偏多 / 偏空', num: true, render: r => <><span className="mm-up">{num(r.up)}</span> / <span className="mm-down">{num(r.down)}</span></>, sort: r => r.up - r.down },
   { key: 'share', label: '偏多占比', num: true, render: r => pct(share(r), 1, false), sort: r => share(r) },
-  { key: 'types', label: '主要类型', render: r => (r.types.length ? r.types.slice(0, 3).map(([t, c]) => `${CHANGE_NAME[t]?.[0] ?? t} ${c}`).join(' · ') : '—') },
-  { key: 'ms', label: '最频繁个股', render: r => (r.ms ? <>{r.ms.name}<small>{r.ms.type != null ? CHANGE_NAME[r.ms.type]?.[0] ?? '' : ''}</small></> : '—') },
+  { key: 'types', label: '主要类型', cls: () => 'kt-wrap', render: r => (r.types.length ? r.types.slice(0, 3).map(([t, c]) => `${CHANGE_NAME[t]?.[0] ?? t}\u00a0${c}`).join(' · ') : '—') },
+  { key: 'ms', label: '最频繁个股', cls: () => 'kt-pair', render: r => (r.ms ? <>{r.ms.name}<small>{r.ms.type != null ? CHANGE_NAME[r.ms.type]?.[0] ?? '' : ''}</small></> : '—') },
   { key: 'zt', label: '当日涨停', num: true, render: r => (r.zt == null ? '—' : num(r.zt)), sort: r => r.zt },
-  { key: 'first', label: '首只涨停', render: r => (r.firstZt ? <>{r.firstZt.time}<small>{r.firstZt.name}</small></> : '—'), sort: r => r.firstZt?.time ?? null },
-  { key: 'hint', label: '概念提示', render: r => (r.hint.length ? r.hint.map(h => `${h.name}（${h.zt}）`).join('、') : '—') },
+  { key: 'first', label: '首只涨停', cls: () => 'kt-pair', render: r => (r.firstZt ? <>{r.firstZt.time}<small>{r.firstZt.name}</small></> : '—'), sort: r => r.firstZt?.time ?? null },
+  { key: 'hint', label: '概念提示', cls: () => 'kt-wrap', render: r => (r.hint.length ? r.hint.map(h => `${h.name}（${h.zt}）`).join('、') : '—') },
 ]
 type KindFilter = 'all' | BoardKind
 function Boards({ d }: { d: Data }): JSX.Element {
@@ -221,7 +221,7 @@ function Boards({ d }: { d: Data }): JSX.Element {
   return (
     <MoodFold id="kb-tl-boards" title="板块异动" plain={d.summary.boardTop ? `异动（盘中急涨急跌、大单等提醒）最多的是${d.summary.boardTop.name}。` : '当天没有异动最多的板块。'} description={`${d.date} 截至 ${d.boards.asOf}，东财给出 ${d.boards.total} 个板块，去掉统计类等后 ${d.boards.kept} 个，按异动次数列出前 ${d.boards.rows.length} 个。`}>
       <Segmented items={items} value={kind} onChange={setKind} label="板块类型" />
-      <div className="kd-list">
+      <div className="kd-list kd-roomy">
         <StockTable key={kind} label="板块异动表" rows={rows} cols={BOARD_COLS} initial={{ key: 'count', dir: 'desc' }} empty="该类型没有板块" limit={8} />
       </div>
       <p className="mm-method">{METHOD.bk}</p>

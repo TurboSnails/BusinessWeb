@@ -59,7 +59,7 @@ const topCat = (d: Data, c: HotCompany): string => {
 }
 
 /* ---------- 当日概览 ---------- */
-function Overview({ d, s }: { d: Data; s: DaySummary }): JSX.Element {
+function Overview({ d, s, trend }: { d: Data; s: DaySummary; trend?: React.ReactNode }): JSX.Element {
   const max = Math.max(1, ...Object.values(s.cats).map(v => v ?? 0))
   const warn = (['sz', 'sh'] as Platform[]).filter(p => s.platforms?.[p] && !s.platforms[p]?.ok)
   const capped = (['sz', 'sh'] as Platform[]).filter(p => s.platforms?.[p]?.capped)
@@ -73,6 +73,8 @@ function Overview({ d, s }: { d: Data; s: DaySummary }): JSX.Element {
       </dl>
       {warn.length > 0 && <p className="mm-method">{warn.map(p => PLATFORM[p]).join('、')} 当天抓取失败，只含之前已存的条目。</p>}
       {capped.length > 0 && <p className="mm-method">{capped.map(p => PLATFORM[p]).join('、')} 达到每次抓取的页数上限，当天可能不全。</p>}
+      <div className={trend ? 'ir-duo' : undefined}>
+      <div>
       <h3 className="ir-sub">回复分类（关键词规则）</h3>
       <ul className="ir-bars" aria-label="回复分类">
         {d.rules.cats.map(c => {
@@ -86,6 +88,9 @@ function Overview({ d, s }: { d: Data; s: DaySummary }): JSX.Element {
           )
         })}
       </ul>
+      </div>
+      {trend}
+      </div>
     </>
   )
 }
@@ -290,13 +295,13 @@ function IrmBody({ d }: { d: Data }): JSX.Element {
           plain={`${cnDay(s.date)}共 ${s.total} 条回复，深交所 ${s.sz} 条、上交所 ${s.sh} 条。可以换日期看。`}
           description="每日互动问答：按公司回复日期归档；可切换最近 7 天。">
           <Segmented items={d.days.map(x => ({ id: x.date, label: `${md(x.date)} · ${x.total}` }))} value={s.date} onChange={setDate} label="回复日期" />
-          <Overview d={d} s={s} />
-          {d.history.length > 1 && (
+          <Overview d={d} s={s} trend={d.history.length > 1 && (
             <div className="ir-trend">
+              <h3 className="ir-sub">每天回复了多少条</h3>
               <MoodChart points={d.history.map(h => ({ date: h.date, value: h.total }))} label="每日已回复问答条数" format={v => v.toFixed(0)} kind="bar" zeroBase />
               <p className="mm-method">每日已回复问答条数（两所合计），从本页开始采集之日起累积。</p>
             </div>
-          )}
+          )} />
         </MoodFold>
         <MoodFold id="ir-hot" title="回答问题最多的公司" defaultOpen
           plain={s.hot[0] ? `最多的是${s.hot[0].name}，回了 ${s.hot[0].n} 条。回得多不代表股价会涨。` : '当天没有问答。'}

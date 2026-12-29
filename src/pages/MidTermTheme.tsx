@@ -290,7 +290,7 @@ export function MidTermThemeView({ theme }: { theme: Theme }): JSX.Element {
         />
       </PlainFold>
 
-      <PlainFold id="mt-check" half title="盯哪些数字，什么算看错" plain={`${theme.indicators.length} 个要盯的数字，${theme.invalidation.length} 种要认错的情况。`}>
+      <PlainFold id="mt-check" title="盯哪些数字，什么算看错" plain={`${theme.indicators.length} 个要盯的数字，${theme.invalidation.length} 种要认错的情况。`}>
         <div className="mt-two">
           {[{ title: '跟踪指标', items: theme.indicators }, { title: '失效条件', items: theme.invalidation }].map(({ title, items }) =>
             <section key={title} className="mt-section" aria-label={title}>

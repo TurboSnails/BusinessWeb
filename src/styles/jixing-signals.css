@@ -37,3 +37,11 @@
 .jsg-news time { display: inline-block; min-width: 6.5em; color: var(--text-secondary); margin-right: 0.5em; font-variant-numeric: tabular-nums; }
 .jsg-news__src { display: block; font-size: 0.8rem; color: var(--text-tertiary); margin-top: 0.15em; }
 .jsg-folds .jx-how { margin-top: 0; }
+/* 电脑上：四张卡排成 2×2，不留一张落单；消息分两列 */
+@media (min-width: 1024px) {
+  .jsg-list { gap: 12px; }
+  .jsg-list:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jsg-news { columns: 2; column-gap: 40px; }
+  .jsg-news li { break-inside: avoid; }
+  .jsg-summary { flex-direction: row; flex-wrap: wrap; gap: 6px 40px; }
+}

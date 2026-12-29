@@ -7,7 +7,7 @@
 .jx-map-swatch--empty { background: var(--bg-secondary); }
 
 .jx-map-quad-wrap { margin: var(--space-3) 0; border: 1px solid var(--border-light); border-radius: var(--radius-md); background: var(--bg-card); overflow: hidden; }
-.jx-map-quad-svg { display: block; width: 100%; max-width: 400px; height: auto; }
+.jx-map-quad-svg { display: block; width: 100%; max-width: 560px; height: auto; }
 .jx-map-axis { stroke: var(--border-light); stroke-width: 0.4; }
 .jx-map-axis-label { fill: var(--text-tertiary); font-size: 3px; }
 .jx-map-svg-hit rect { stroke: var(--border-primary); stroke-width: 0.3; }
@@ -49,6 +49,17 @@
 .jx-map-section-title {
   margin: var(--space-4) 0 var(--space-2);
   font-size: 0.95rem;
+}
+
+/* 电脑上：四象限在左，红利和行业在右，专题、港股、海外排成一行，一屏看全 */
+@media (min-width: 1024px) {
+  .jx-map-board { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+  .jx-map-board > * { grid-column: 1 / -1; }
+  .jx-map-board > [data-group='broad'] { grid-area: 1 / 1 / span 2 / span 5; }
+  .jx-map-board > :is([data-group='strategy'], [data-group='industry']) { grid-column: 6 / -1; }
+  .jx-map-board > [data-group='pension'] { grid-column: span 2; }
+  .jx-map-board > [data-group='hk'] { grid-column: span 7; }
+  .jx-map-board > [data-group='overseas'] { grid-column: span 3; }
 }
 
 @media (max-width: 640px) {

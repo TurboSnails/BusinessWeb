@@ -584,7 +584,7 @@
 .pr-comparison-cell__amount {
   grid-row: 2;
   grid-column: 1 / -1;
-  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-size: clamp(1.4rem, 1.7vw, 2rem);
   line-height: 1.25;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;

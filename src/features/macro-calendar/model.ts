@@ -46,6 +46,13 @@ const opt = (v: unknown, p: string): string | null => (v === null || v === undef
 const day = (v: unknown, p: string): string => (DAY.test(str(v, p)) ? v as string : fail(p))
 const iso = (v: unknown, p: string): string => (Number.isFinite(Date.parse(str(v, p))) ? v as string : fail(p))
 
+/** 源站同一天会把同一个数据写两遍，一条有时间、一条没有；有时间的那条在，就不列没时间的 */
+export function dropUntimedTwins(items: MacroItem[]): MacroItem[] {
+  const key = (i: MacroItem): string => [i.day, i.kind, i.country, i.title].join('|')
+  const timed = new Set(items.filter(i => i.timeKnown).map(key))
+  return items.filter(i => i.timeKnown || !timed.has(key(i)))
+}
+
 export function parseMacroCalendar(value: unknown): MacroCalendar {
   const body = obj(value, '根')
   const window = obj(body.window, 'window')
@@ -68,7 +75,7 @@ export function parseMacroCalendar(value: unknown): MacroCalendar {
     fetchedAt: iso(body.fetchedAt, 'fetchedAt'),
     window: { from: day(window.from, 'window.from'), to: day(window.to, 'window.to') },
     status: body.status === 'ok' ? 'ok' : 'partial',
-    items,
+    items: dropUntimedTwins(items),
   }
 }
 

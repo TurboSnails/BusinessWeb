@@ -13,3 +13,14 @@
 .kf-table { min-width: 760px; }
 .kf-table th, .kf-table td { white-space: nowrap; }
 .kf-table th small { display: block; font-weight: normal; color: var(--text-tertiary); }
+/* 电脑上：五个数排成一行；买得最多、卖得最多左右并排 */
+@media (min-width: 1024px) {
+  .kf-summary { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .kf-summary > div { display: block; }
+  .kf-summary .kf-part { padding-inline-start: 0; }
+}
+@media (min-width: 1280px) {
+  .pf-half .kf-table { min-width: 0; }
+  .pf-half .kf-table :is(th, td) { padding-inline: 6px; }
+  .pf-half .kf-table td:last-child:not(.num) { white-space: normal; }
+}

@@ -175,7 +175,7 @@ function Billboard({ d }: { d: Data }): JSX.Element {
     .sort((a, b) => (pick[sort](b) ?? -Infinity) - (pick[sort](a) ?? -Infinity)), [l.stocks, sort, market])
   const toggle = (key: string): void => setOpen(o => (o === key ? null : key))
   return (
-    <MoodFold id="lhb-today" half title="上榜的股票" defaultOpen={opened}
+    <MoodFold id="lhb-today" title="上榜的股票" defaultOpen={opened}
       plain={`${cnDay(l.date)}上榜 ${l.stockCount} 只：买得比卖得多的 ${l.netBuyCount} 只，卖得多的 ${l.netSellCount} 只。`}
       actions={<Segmented items={[{ id: 'stock', label: '按个股' }, { id: 'reason', label: '按上榜原因' }]} value={view} onChange={setView} label="龙虎榜视图" />}>
       {view === 'stock' ? (
@@ -356,7 +356,7 @@ function HistoryCard({ d }: { d: Data }): JSX.Element {
   const prev = d.history.filter(h => h.date < d.latest.date).at(-1)
   const points = d.history.map(h => ({ date: h.date, value: view === 'count' ? h.stockCount : view === 'inst' ? (fin(h.instNet) ? h.instNet / 1e8 : null) : (fin(h.net) ? h.net / 1e8 : null) }))
   return (
-    <MoodFold id="lhb-trend" half title="上榜的股票是多了还是少了"
+    <MoodFold id="lhb-trend" title="上榜的股票是多了还是少了"
       plain={prev ? `上一次记录 ${prev.stockCount} 只，这一次 ${d.latest.stockCount} 只。` : '记录还不够两天，暂时比不了。'}>
       <Segmented items={[{ id: 'count', label: '上榜个股数' }, { id: 'inst', label: '机构净买' }, { id: 'net', label: '龙虎榜净买' }]} value={view} onChange={setView} label="走势指标" />
       <MoodChart points={points} label={view === 'count' ? '每日上榜个股数' : view === 'inst' ? '每日机构专用席位净买额（亿元）' : '每日龙虎榜净买额（亿元）'}
@@ -407,8 +407,8 @@ function LhbBody({ d }: { d: Data }): JSX.Element {
       <div className="kep-stack">
         <Billboard d={d} />
         <InstCard d={d} />
-        <DeptCard d={d} />
         <StockRankCard d={d} />
+        <DeptCard d={d} />
         <HistoryCard d={d} />
         <MoodFold id="lhb-about" note title="总数和数据来源" plain={`数据是 ${cnDay(d.latest.date)}的，这里是各项总数和数据出处。`}>
           <TopPanel d={d} />

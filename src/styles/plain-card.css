@@ -12,6 +12,10 @@
 .plain-card dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
 /* 六行时排成三列两行，免得最后一个单独掉下来 */
 .plain-card dl:has(> :nth-child(6)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 1024px) {
+  .plain-card dl:has(> :nth-child(8):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .plain-card dl:has(> :nth-child(10):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
 .plain-card dl > div { padding: 12px 16px; border-radius: 12px; background: var(--bg-secondary); }
 .plain-card dt { margin-bottom: 4px; color: var(--text-note); font-size: 13px; line-height: 20px; }
 .iv-plain dd { white-space: pre-line; }

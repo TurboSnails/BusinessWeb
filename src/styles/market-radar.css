@@ -995,8 +995,11 @@ button.mr-zoom__key[aria-pressed="false"] i { opacity: 0.35; }
 /* 风格雷达（L-042） */
 .mr-style { margin: 0 0 28px; }
 .mr-style__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 8px 0; }
-.mr-style__table { width: 100%; }
-.mr-style__caption { text-align: left; font-weight: 600; padding: 0 0 6px; color: var(--text-primary, inherit); }
+.mr-style__table { width: 100%; border-collapse: collapse; }
+.mr-style__table :is(th, td) { padding: 5px 12px; }
+.mr-style__table th { text-align: left; }
+.mr-style__table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.mr-style__caption { text-align: left; font-weight: 600; padding: 8px 12px 6px; color: var(--text-primary, inherit); }
 .mr-style__etf { margin-left: 6px; font-size: 0.8rem; color: var(--text-tertiary, var(--text-secondary)); }
 
 /* 市场切换（美股 / A股 / 港股），按钮沿用全站 Segmented（.seg） */
