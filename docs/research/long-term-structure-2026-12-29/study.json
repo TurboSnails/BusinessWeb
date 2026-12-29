@@ -1,0 +1,86 @@
+{
+  "confirm": 0,
+  "custom": {
+    "basis": {
+      "excess_over": "cash",
+      "periods_per_year": 12,
+      "years": "periods"
+    },
+    "checks": [
+      {
+        "id": "Period1@half1",
+        "label": "前半段 · 年化差大于回撤加深",
+        "lhs": "x.cagr_pp@half1",
+        "on_fail": "部分成立",
+        "op": ">",
+        "rhs": "x.dd_worse_pp@half1"
+      },
+      {
+        "id": "Period2@half1",
+        "label": "前半段 · 年化差不低于 -1 个百分点",
+        "lhs": "x.cagr_pp@half1",
+        "on_fail": "部分成立",
+        "op": ">=",
+        "rhs": -1.0
+      },
+      {
+        "id": "Period1@half2",
+        "label": "后半段 · 年化差大于回撤加深",
+        "lhs": "x.cagr_pp@half2",
+        "on_fail": "部分成立",
+        "op": ">",
+        "rhs": "x.dd_worse_pp@half2"
+      },
+      {
+        "id": "Period2@half2",
+        "label": "后半段 · 年化差不低于 -1 个百分点",
+        "lhs": "x.cagr_pp@half2",
+        "on_fail": "部分成立",
+        "op": ">=",
+        "rhs": -1.0
+      },
+      {
+        "id": "Period1@from2015",
+        "label": "2015 年以来 · 年化差大于回撤加深",
+        "lhs": "x.cagr_pp@from2015",
+        "on_fail": "部分成立",
+        "op": ">",
+        "rhs": "x.dd_worse_pp@from2015"
+      },
+      {
+        "id": "Period2@from2015",
+        "label": "2015 年以来 · 年化差不低于 -1 个百分点",
+        "lhs": "x.cagr_pp@from2015",
+        "on_fail": "部分成立",
+        "op": ">=",
+        "rhs": -1.0
+      }
+    ],
+    "gate": "objective",
+    "output": "nav",
+    "replicate_tol": 1e-09
+  },
+  "data": {
+    "benchmark_basis": "total",
+    "limit": null,
+    "strategy_basis": "total",
+    "survivorship": "不适用"
+  },
+  "data_note": "WTI 季均价与美国含息宽基及短债，1951-01 至 2025-12",
+  "date": "2026-12-29",
+  "engine": "custom",
+  "exception": [],
+  "explore": 1,
+  "id": "L-413",
+  "kind": "explore",
+  "market": "US",
+  "method": "net-oil-increase",
+  "not_variant_of": [],
+  "plan": "PLAN.md",
+  "reason": "",
+  "registered": true,
+  "schema": 1,
+  "seen_data": true,
+  "slug": "long-term-structure",
+  "title": "油价突破三年高点后，美股减半持有一年"
+}

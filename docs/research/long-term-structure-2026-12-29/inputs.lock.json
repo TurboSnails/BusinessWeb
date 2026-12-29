@@ -1,0 +1,30 @@
+{
+  "inputs": {
+    "ff-factors.json": {
+      "bytes": 27365,
+      "date_range": null,
+      "fetched_at": "2026-12-29T10:22:35+00:00",
+      "license": "Ken French summary only, no redistribution",
+      "redistributable": false,
+      "rows": null,
+      "sha256": "018909a848fe11e6439f7799e2b4d989783f92b763de06d8191be288a2a629e8",
+      "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip (L-027 202609 monthly archive)",
+      "stored": "snapshot"
+    },
+    "oil.csv": {
+      "bytes": 16998,
+      "date_range": [
+        "1946-01-01",
+        "2025-12-01"
+      ],
+      "fetched_at": "2026-12-29T10:22:35+00:00",
+      "license": "FRED WTISPLC Copyrighted: Citation Required, research only",
+      "redistributable": false,
+      "rows": 960,
+      "sha256": "8e5d1543b2177a028a44d94d42da7cf2c334ff993a75df79962a74b29d31a7dd",
+      "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTISPLC&cosd=1946-01-01&coed=2025-12-01",
+      "stored": "snapshot"
+    }
+  },
+  "schema": 1
+}
