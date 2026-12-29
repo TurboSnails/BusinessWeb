@@ -69,3 +69,12 @@ test('研究目录里没被引用的 json / py / csv：跳过；被 src 引用�
   const s = repo()
   try { assert.equal(s.run(s.commit(['docs/research/bundled/forward.json'])), 1) } finally { rmSync(s.dir, { recursive: true, force: true }) }
 })
+
+test('研究登记簿和短线明细表是页面数据的来源：单独改也要构建，其他 docs 不放宽', () => {
+  for (const file of ['docs/research/LEDGER.md', 'docs/research/short-term-studies.csv']) {
+    const r = repo()
+    try { assert.equal(r.run(r.commit([file])), 1, file) } finally { rmSync(r.dir, { recursive: true, force: true }) }
+  }
+  const s = repo()
+  try { assert.equal(s.run(s.commit(['docs/research/LEDGER-notes.md', 'docs/research/x/LEDGER.md', 'docs/research/short-term-groups.csv'])), 0) } finally { rmSync(s.dir, { recursive: true, force: true }) }
+})

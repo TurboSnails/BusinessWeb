@@ -85,6 +85,7 @@ export const LAB_STUDIES: readonly LabStudy[] = labStudies
 
 // 总览、排名和研究地图只用目录。进入专题或审计时才读完整研究及回测明细。
 const StudyList = React.lazy(() => import('../features/strategy-lab/StudyList'))
+const ResearchRegistry = React.lazy(() => import('../features/research-registry/ResearchRegistry'))
 
 /** 已合并进其他卡片的旧锚点 → 现在所在的卡片（锚点仍落在卡片内对应的那一行） */
 const MERGED: Record<string, string> = {
@@ -299,7 +300,7 @@ export default function StrategyLab(): JSX.Element {
           : TAB_LABEL[id]
 
   return (
-    <Page className="cs-page ss-page lab-page">
+    <Page className={`cs-page ss-page lab-page${tab === 'search' ? ' lab-page--search' : ''}`}>
       <header className="page-head cs-head">
         <h1 className="visually-hidden">研究中</h1>
         <LeadText className="cs-head__lead" data-testid="lab-lead">{STRATEGY_LAB_LEAD}</LeadText>
@@ -360,6 +361,8 @@ export default function StrategyLab(): JSX.Element {
               </div>
             </section>
           </>
+        ) : tab === 'search' ? (
+          <React.Suspense fallback={<p role="status">加载中…</p>}><ResearchRegistry /></React.Suspense>
         ) : tab === 'long' ? (
           <LongTermStudies />
         ) : tab === 'forward' ? (

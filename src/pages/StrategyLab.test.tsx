@@ -97,7 +97,7 @@ describe('研究中页签', () => {
     renderPage()
     const tabs = screen.getAllByRole('tab').map(t => t.textContent)
     const count = (tab: string): number => LAB_STUDIES.filter(x => x.tab === tab).length
-    expect(tabs).toEqual(['总览', '全部研究', '中长线策略', `哪天出结果 · ${MONITOR_RECORDS.length}`, '研究地图', `方法与可信度 · ${count('audit')}`, `按主题 · ${LAB_STUDIES.length - count('audit')}`])
+    expect(tabs).toEqual(['总览', '全部研究', '查研究', '中长线策略', `哪天出结果 · ${MONITOR_RECORDS.length}`, '研究地图', `方法与可信度 · ${count('audit')}`, `按主题 · ${LAB_STUDIES.length - count('audit')}`])
     expect(screen.getByRole('tab', { name: '总览' }).getAttribute('aria-selected')).toBe('true')
     expect(screen.getByTestId('lab-intro')).toBeTruthy()
     expect(screen.queryByTestId('lab-cards')).toBeNull()

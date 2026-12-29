@@ -1,5 +1,5 @@
 /** 研究库页签 */
-export type LabTab = 'overview' | 'all' | 'long' | 'forward' | 'map' | 'method' | 'topic'
+export type LabTab = 'overview' | 'all' | 'search' | 'long' | 'forward' | 'map' | 'method' | 'topic'
 export type Status = 'pass' | 'partial' | 'fail' | 'note'
 
 /** 每项研究所属的分类：audit 在「方法与可信度」，其余五个是「按主题」里的主题。URL 里仍用这些值（?tab=late 等） */
@@ -115,8 +115,8 @@ export const LAB_STUDIES = [
   { id: 'lab-dead-cat-bounce-us', tab: 'vol', group: 'stock', title: '美股暴跌后反弹（死猫跳）回避', date: '2026-11-30', status: 'fail', statusText: '不通过', summary: '美股上无效：反弹股之后 60 日只小幅跑输且不显著（验证段 −0.37%，t −0.33），按事件平均反而多赚 3.1%，回避扣成本每笔少赚 3.4%；剔除后等权池波动 21.57% → 20.51%，市值加权几乎无差别。数据不含退市股，偏向「反弹」，两个写法都不支持。' },
 ] as const satisfies readonly LabStudy[]
 
-export const TAB_LABEL: Record<LabTab, string> = { overview: '总览', all: '全部研究', long: '中长线策略', forward: '哪天出结果', map: '研究地图', method: '方法与可信度', topic: '按主题' }
-export const TAB_ORDER: LabTab[] = ['overview', 'all', 'long', 'forward', 'map', 'method', 'topic']
+export const TAB_LABEL: Record<LabTab, string> = { overview: '总览', all: '全部研究', search: '查研究', long: '中长线策略', forward: '哪天出结果', map: '研究地图', method: '方法与可信度', topic: '按主题' }
+export const TAB_ORDER: LabTab[] = ['overview', 'all', 'search', 'long', 'forward', 'map', 'method', 'topic']
 
 export const TOPIC_LABEL: Record<TopicTab, string> = { late: '牛市后期', trend: '防下跌', vol: '仓位与分散', rotate: '轮动', cn: 'A 股 / 港股' }
 export const TOPIC_ORDER: TopicTab[] = ['late', 'trend', 'vol', 'rotate', 'cn']
@@ -137,6 +137,7 @@ export interface LabRoute {
 export function resolveLabTab(param: string | null): LabRoute {
   switch (param) {
     case 'all': case 'summary': return { tab: 'all', topic: null }
+    case 'search': return { tab: 'search', topic: null }
     case 'long': return { tab: 'long', topic: null }
     case 'rank': return { tab: 'all', topic: null, anchor: 'lab-ranking' }
     case 'forward': case 'monitor': return { tab: 'forward', topic: null }

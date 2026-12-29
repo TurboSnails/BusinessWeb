@@ -24,6 +24,14 @@ test('isDataPath：public/data、data-raw、companyMarketSnapshot、未打包 do
   assert.equal(isDataPath('docs/research/bundled/README.md', { bundledDocs: ['docs/research/bundled/README.md'] }), false)
 })
 
+test('isDataPath：研究登记簿与短线明细表进构建，单独改也立即推；其他 docs 仍算数据', () => {
+  assert.equal(isDataPath('docs/research/LEDGER.md'), false)
+  assert.equal(isDataPath('docs/research/short-term-studies.csv'), false)
+  assert.equal(isDataPath('./docs/research/LEDGER.md'), false)
+  assert.equal(isDataPath('docs/research/x/LEDGER.md'), true)
+  assert.equal(isDataPath('docs/research/short-term-groups.csv'), true)
+})
+
 test('main 不领先 → skip', () => {
   const r = decideDeploySync({
     deploySha: deploy,

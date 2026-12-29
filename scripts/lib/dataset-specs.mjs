@@ -157,6 +157,14 @@ const companyIndexSpec = {
   }),
 }
 
+// ---------------------------------------------------------------- 研究登记检索
+
+const researchRegistrySpec = shape => ({
+  shape, schemaVersion: 1, frequency: 'irregular', calendar: 'days', expectedLagDays: 45, currency: null, indent: 0, units: {},
+  // 数据日 = 最新一条登记的日期（生成时由 build-research-registry.mjs 传入）
+  derive: () => ({ asOf: null, source: [{ id: 'research-ledger', url: null, fetchedAt: null }], status: 'complete' }),
+})
+
 // ---------------------------------------------------------------- 每日分析
 
 const dailyAnalysisSpec = {
@@ -376,6 +384,8 @@ const EXACT = {
   'lynch.json': lynchSpec,
   'kpl-stock.json': kplStockIndexSpec,
   'company-index.json': companyIndexSpec,
+  'research-registry.json': researchRegistrySpec('inline'),
+  'research-registry-text.json': researchRegistrySpec('wrapped'),
   'daily-analysis.json': dailyAnalysisSpec,
   'reach-odds.json': {
     shape: 'inline', schemaVersion: 1, frequency: 'annual', calendar: 'days', expectedLagDays: 380, currency: null,

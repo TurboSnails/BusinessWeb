@@ -6,7 +6,8 @@
 #       只改 public/data/ 或 data-raw/ → 默认构建（VERCEL_SKIP_WINDOW_SECONDS 默认 0）。原先「距上次部署不到 60 分钟就跳过」
 #       只会让 Vercel 上的数据晚到下一次部署、却不省额度，2026-12-01 起默认关闭；需要时可在 Vercel 环境变量里设秒数重新打开；
 #       其余情况（改了代码、配置、被 src/ 引用的 docs 文件，或任何判断失败）→ 构建。
-#       依据：构建只从 src/ 以字面路径 import docs/ 下的文件（.md?raw、.json），vite 插件与构建脚本不读 docs/。
+#       依据：构建从 src/ 以字面路径 import docs/ 下的文件（.md?raw、.json）；另外只有 build-research-registry.mjs 读
+#       docs/research/LEDGER.md 与 short-term-studies.csv，这两个单独列出（与 deploy-branch-sync.mjs 同一份清单）。
 set -u
 WINDOW_SECONDS="${VERCEL_SKIP_WINDOW_SECONDS:-0}"
 prev="${VERCEL_GIT_PREVIOUS_SHA:-}"
@@ -21,6 +22,10 @@ if [ -z "$changed" ]; then echo "没有文件变化，构建"; exit 1; fi
 non_data="$(printf '%s\n' "$changed" | grep -vE '^(public/data/|data-raw/)' | grep -v '^$' || true)"
 # src/ 以字面路径引用的 docs 文件（import '…/docs/….md?raw'、'…/docs/….json'）会进构建产物，改它们必须构建
 bundled="$(grep -rhoE 'docs/[^'"'"'"?]+' src 2>/dev/null | sort -u || true)"
+# 构建脚本直接读的 docs 文件
+bundled="${bundled}
+docs/research/LEDGER.md
+docs/research/short-term-studies.csv"
 rest=""
 while IFS= read -r f; do
   [ -z "$f" ] && continue

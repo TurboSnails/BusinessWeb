@@ -30,6 +30,9 @@ export function listBundledDocs(root = ROOT) {
   return [...out].sort()
 }
 
+/** 构建脚本直接读的 docs 文件（build-research-registry.mjs），与 vercel-ignore-build.sh 同一份清单 */
+const BUILD_INPUT_DOCS = ['docs/research/LEDGER.md', 'docs/research/short-term-studies.csv']
+
 /**
  * 路径是否算「只数据 / 不影响页面」——节流而不是立刻推。
  * bundledDocs：src 直接引用的 docs 文件；改这些会进构建产物，视为非数据。
@@ -39,6 +42,7 @@ export function isDataPath(path, { bundledDocs = [] } = {}) {
   // public/research/：研究页静态 JSON / Markdown，前端运行时 fetch，不进 JS 包（与 public/data 同类）
   if (p.startsWith('public/data/') || p.startsWith('public/research/') || p.startsWith('data-raw/')) return true
   if (p === 'src/data/companyMarketSnapshot.json') return true
+  if (BUILD_INPUT_DOCS.includes(p)) return false
   const bundled = new Set(bundledDocs)
   if (p.startsWith('docs/')) return !bundled.has(p)
   if (/\.md$/i.test(p)) return !bundled.has(p)

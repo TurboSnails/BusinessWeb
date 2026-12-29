@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'research-search-2026-12-29',
+    date: '2026-12-29',
+    title: '四百多项策略研究可以搜了，试新想法前先查有没有做过',
+    description: '「研究中」多了「查研究」。输入编号、题目或结论里的词就能搜，也能按市场、结论和年份筛；右边的数量表点一格就只看那一类。大多数研究没有通过，每条都写着原来的结论，多数能打开报告。新研究从现在起按同一套步骤做：先写好规则、锁住数据再算，最后由另一份独立计算核对。按这套步骤做的第一项「年末消费增速高就改持现金」没有通过。',
+    href: '/invest/strategy-lab?tab=search',
+  },
+  {
     id: 'desktop-open-2026-12-29',
     date: '2026-12-29',
     title: '电脑上不用一块块点开了，菜单指一下就到',
