@@ -220,6 +220,13 @@ test('两站的短线报告、交互图与仓库附件都有对应目标', () =>
   assert.match(dividend385, /去掉节税额/)
   assert.match(dividend385, /2022-08-01/)
   assert.doesNotMatch(dividend385, /__DATA__/)
+  const frequency386 = catalog[386].dir + '/viewer.html'
+  assert.ok(pages.get('research/short-term/short-term-review-2026-12-29.html').includes('href="' + frequency386 + '"'))
+  const incidence386 = pages.get('research/short-term/' + frequency386)
+  assert.match(incidence386, /href="RESULTS.html"/)
+  assert.match(incidence386, /同一策略，换个建仓日/)
+  assert.match(incidence386, /高派息池 · 满月/)
+  assert.doesNotMatch(incidence386, /__DATA__/)
   const tracked = new Set(execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8', maxBuffer: 20_000_000 }).split('\0'))
   const repo = /^\/TurboSnails\/BusinessWeb\/(blob|tree)\/main\/(.+)$/
   for (const [name, html] of pages) {

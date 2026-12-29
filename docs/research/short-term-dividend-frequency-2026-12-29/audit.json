@@ -1,0 +1,42 @@
+{
+  "common": {
+    "20": {
+      "common": 927,
+      "added": 1084
+    },
+    "M": {
+      "common": 7147,
+      "added": 0
+    }
+  },
+  "maxErrorYuan": 6.650680006714538e-12,
+  "pool": 1267363,
+  "U20": {
+    "n": 120,
+    "signalYears": 68,
+    "lossYears": 19,
+    "simulationChanceError": 0.0003058670970429306,
+    "simulationNetError": 0.015792075765626024
+  },
+  "UM": {
+    "n": 120,
+    "signalYears": 116,
+    "lossYears": 28,
+    "simulationChanceError": 7.305867150025902e-05,
+    "simulationNetError": 0.06947272777713565
+  },
+  "D20": {
+    "n": 120,
+    "signalYears": 59,
+    "lossYears": 15,
+    "simulationChanceError": 4.818507956022566e-05,
+    "simulationNetError": 0.05580182467483752
+  },
+  "DM": {
+    "n": 120,
+    "signalYears": 114,
+    "lossYears": 25,
+    "simulationChanceError": 0.00036984454037447545,
+    "simulationNetError": 0.015527496795016305
+  }
+}

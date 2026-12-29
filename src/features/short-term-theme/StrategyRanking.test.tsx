@@ -6,7 +6,7 @@ import { catalog, levels, markets, selectStrategies } from './strategyCatalog'
 describe('短线策略回测分类', () => {
   it('每份报告只归入一组，复核不额外占用名额，分组分级完整', () => {
     const sources = catalog.flatMap(group => group.sources).sort((a, b) => a - b)
-    expect(sources).toEqual(Array.from({ length: 227 }, (_, i) => 159 + i))
+    expect(sources).toEqual(Array.from({ length: 228 }, (_, i) => 159 + i))
     expect(new Set(catalog.map(row => row.market))).toEqual(new Set(markets))
     expect(new Set(catalog.map(row => row.level))).toEqual(new Set(levels))
     const sorted = selectStrategies('', '', 'evidence')
@@ -31,12 +31,14 @@ describe('短线策略回测分类', () => {
     expect(selectStrategies('', '做 T', 'evidence').some(item => item.sources.includes(159))).toBe(true)
     expect(selectStrategies('A 股选股', '阴缩阳放', 'evidence').some(item => item.sources.includes(173))).toBe(true)
     expect(selectStrategies('', '', 'recent').slice(0, 10).map(row => row.sources)).toEqual([
-      [385], [384], [383], [382], [378, 379, 381], [380], [377], [376], [375], [374],
+      [385, 386], [384], [383], [382], [378, 379, 381], [380], [377], [376], [375], [374],
     ])
     expect(selectStrategies('A 股选股', '红利税', 'recent')[0]).toMatchObject({
-      level: '观察中', sources: [385], metric: { label: '高派息组晚卖平均增量', value: '+52.21 基点' },
+      level: '观察中', sources: [385, 386], metric: { label: '高派息组晚卖平均增量', value: '+52.21 基点' },
     })
     for (const days of ['5', '10']) expect(selectStrategies('', 'L-385', days)).toHaveLength(0)
+    expect(selectStrategies('', 'L-386', 'recent')[0].finding).toContain('6.36 至 64.82 元')
+    for (const days of ['5', '10']) expect(selectStrategies('', 'L-386', days)).toHaveLength(0)
     expect(selectStrategies('可转债', 'L-384', 'recent')[0]).toMatchObject({
       level: '亏损或落后', sources: [384], metric: { label: '相对全申购每次期望差', value: '−3.99 元' },
     })
