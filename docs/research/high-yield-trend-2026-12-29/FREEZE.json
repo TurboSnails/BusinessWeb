@@ -142,12 +142,12 @@
       "原始表 bills 的 date 有 2488 个日期不在交易日历里（如 1970-01-02），像是公告日期。只写列名等于「当天收盘即知」；若只有公告日期，请改写成 KnownAt(\"date\", \"next_session\")"
     ]
   },
-  "commit": "de34c73d7c5d6c59b1f5032d3d7e7c5567e95ad7",
+  "commit": "925cbb5eb797265ec3a2b82a3134bc8680671305",
   "first_commit": "9a598992d09eaf63411b6e716d0ec983d29f452f",
-  "frozen_at": "2026-12-29T15:40:18+00:00",
+  "frozen_at": "2026-12-29T16:56:22+00:00",
   "id": "L-415",
   "protected": {
-    "docs/research/high-yield-trend-2026-12-29/PLAN.md": "6f1c139c54e3f308bdf9f2379af0ef8139cfe0a1258ce430623dbd70c13cab98",
+    "docs/research/high-yield-trend-2026-12-29/PLAN.md": "ccb03072bb4063b1274db6b564015c8a7df0fc2a404aaff5a39c8eb1591e935e",
     "docs/research/high-yield-trend-2026-12-29/SCOUTING.md": "4de5d9c0b87803281ff4ce0d36ceeebfb4ca985b22ca3bf62edc172b2df2db99",
     "docs/research/high-yield-trend-2026-12-29/inputs.lock.json": "c4dff271611b6430610097d4f49803be1e2454e1483215e46a569e577cfdcbb9",
     "docs/research/high-yield-trend-2026-12-29/study.json": "087ce560b8558b79e3dfb38abc3a04d1e4f8b71c21f63ce72985a5c94017bb0e",
@@ -195,6 +195,18 @@
       "reason": "主实现写错：lookback=260 让内核少问了 1980 年 10 至 12 月三个月末，与 PLAN 第 3 节写的首次决定 1980-10-31 不符，改成 200（10 个月末最多跨 193 根日线）。规则没变。第一次运行被自查拦下，没有产生任何指标，也没有看过收益",
       "results_seen": false,
       "runs_before": []
+    },
+    {
+      "at": "2026-12-29T16:56:16+00:00",
+      "changed": [
+        "PLAN.md（内容变了）"
+      ],
+      "n": 2,
+      "reason": "两份计算第一次对不上，查到 PLAN 有两处没写死：成本从成交前还是成交后的净值里扣；晚一期的首日是不是仍为 1980-11-03。两处都按主实现原来的做法写清楚，主实现代码没改。改的时候已经看过结果；按另一种读法，全期年化差仍约为 −1.10、晚一期约为 −1.10 个百分点，没有一条门槛会翻转。另把分段的截取办法写得更明白，意思没变",
+      "results_seen": true,
+      "runs_before": [
+        2
+      ]
     }
   ],
   "schema": 1
