@@ -222,5 +222,6 @@
   "379": {"title": "日经 ETF 避损的行情集中度与同指数复测", "dir": "short-term-qdii-concentration-2026-12-29", "chart": "viewer.html"},
   "380": {"title": "高溢价时跳过原油 LOF 买单，或暂卖到信号消失", "dir": "short-term-oil-premium-2026-12-29", "chart": "viewer.html"},
   "381": {"title": "日经 ETF 的尾盘成交量与高溢价底仓择时", "dir": "short-term-nikkei-execution-2026-12-29", "chart": "viewer.html"},
-  "382": {"title": "行政处罚事先告知与正式决定后的十日收益", "dir": "short-term-penalty-2026-12-29", "chart": "viewer.html"}
+  "382": {"title": "行政处罚事先告知与正式决定后的十日收益", "dir": "short-term-penalty-2026-12-29", "chart": "viewer.html"},
+  "383": {"title": "最近十只新债亏损时暂停信用申购", "dir": "short-term-cb-pause-issues-2026-12-29", "chart": "viewer.html"}
 }

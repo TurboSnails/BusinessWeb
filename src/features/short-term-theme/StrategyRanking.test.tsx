@@ -6,7 +6,7 @@ import { catalog, levels, markets, selectStrategies } from './strategyCatalog'
 describe('短线策略回测分类', () => {
   it('每份报告只归入一组，复核不额外占用名额，分组分级完整', () => {
     const sources = catalog.flatMap(group => group.sources).sort((a, b) => a - b)
-    expect(sources).toEqual(Array.from({ length: 224 }, (_, i) => 159 + i))
+    expect(sources).toEqual(Array.from({ length: 225 }, (_, i) => 159 + i))
     expect(new Set(catalog.map(row => row.market))).toEqual(new Set(markets))
     expect(new Set(catalog.map(row => row.level))).toEqual(new Set(levels))
     const sorted = selectStrategies('', '', 'evidence')
@@ -31,8 +31,13 @@ describe('短线策略回测分类', () => {
     expect(selectStrategies('', '做 T', 'evidence').some(item => item.sources.includes(159))).toBe(true)
     expect(selectStrategies('A 股选股', '阴缩阳放', 'evidence').some(item => item.sources.includes(173))).toBe(true)
     expect(selectStrategies('', '', 'recent').slice(0, 10).map(row => row.sources)).toEqual([
-      [382], [378, 379, 381], [380], [377], [376], [375], [374], [373], [369, 370, 371, 372], [368],
+      [383], [382], [378, 379, 381], [380], [377], [376], [375], [374], [373], [369, 370, 371, 372],
     ])
+    expect(selectStrategies('可转债', 'L-383', 'recent')[0]).toMatchObject({
+      level: '有收益但未过线', sources: [383], metric: { label: '比全申购每次多得', value: '+2.21 元' },
+    })
+    expect(selectStrategies('可转债', 'L-354', 'recent')[0].finding).toContain('亏 2,284.85 元')
+    for (const days of ['5', '10']) expect(selectStrategies('', 'L-383', days)).toHaveLength(0)
     expect(selectStrategies('A 股选股', '行政处罚', '10')[0]).toMatchObject({
       level: '有收益但未过线', sources: [382], metric: { days: 10, net: 0.616 },
     })
@@ -390,7 +395,7 @@ describe('短线策略回测分类', () => {
     expect(container.querySelector('.sr-return')).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: '观察中 10' }))
     expect(lit()).toBe(10)
-    fireEvent.click(screen.getByRole('button', { name: '全部 108' }))
+    fireEvent.click(screen.getByRole('button', { name: '全部 109' }))
     fireEvent.change(screen.getByLabelText('排序方式'), { target: { value: '10' } })
     const width = () => screen.getByText('+1.81%').parentElement!.querySelector('.sr-positive')!.getAttribute('width')!
     const globalWidth = width()
