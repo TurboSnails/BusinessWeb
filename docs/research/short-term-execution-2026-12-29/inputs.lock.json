@@ -1,0 +1,16 @@
+{
+  "inputs": {
+    "nav.csv.gz": {
+      "bytes": 306738,
+      "date_range": null,
+      "fetched_at": "2026-12-29T10:22:01+00:00",
+      "license": "项目自有模拟结果，已随 L-297 公开",
+      "redistributable": true,
+      "rows": 16512,
+      "sha256": "6a4796697f8202595088a496b954ea2a3f4c81a6d12b95687bb72151bbf9b2ac",
+      "source_url": "仓库 docs/research/short-term-cb-capital-2026-12-27/nav.csv.gz，由 L-297 公开脚本计算的逐日模拟账户金额",
+      "stored": "inputs"
+    }
+  },
+  "schema": 1
+}

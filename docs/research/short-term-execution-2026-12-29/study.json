@@ -1,0 +1,83 @@
+{
+  "confirm": 0,
+  "custom": {
+    "basis": null,
+    "checks": [
+      {
+        "id": "D1",
+        "label": "至少 30 个回撤区间",
+        "lhs": "e.n",
+        "op": ">=",
+        "rhs": 30
+      },
+      {
+        "id": "D2",
+        "label": "过半区间实际少亏",
+        "lhs": "e.win_rate",
+        "op": ">",
+        "rhs": 0.5
+      },
+      {
+        "id": "D3",
+        "label": "同区间平均减损率为正",
+        "lhs": "e.mean",
+        "op": ">",
+        "rhs": 0
+      },
+      {
+        "id": "D4",
+        "label": "减损率均值 t 至少为 3",
+        "lhs": "e.t",
+        "op": ">=",
+        "rhs": 3
+      },
+      {
+        "id": "D5",
+        "label": "前半段平均减损率为正",
+        "lhs": "e.mean@half1",
+        "op": ">",
+        "rhs": 0
+      },
+      {
+        "id": "D6",
+        "label": "后半段平均减损率为正",
+        "lhs": "e.mean@half2",
+        "op": ">",
+        "rhs": 0
+      },
+      {
+        "id": "D7",
+        "label": "去最好一年仍为正",
+        "lhs": "e.mean@drop_best_year",
+        "op": ">",
+        "rhs": 0
+      }
+    ],
+    "gate": "none",
+    "output": "trades",
+    "replicate_tol": 1e-09
+  },
+  "data": {
+    "benchmark_basis": "total",
+    "limit": null,
+    "strategy_basis": "total",
+    "survivorship": "不适用"
+  },
+  "data_note": "L-297 低溢价转债账户 2018-02 至 2023-10",
+  "date": "2026-12-29",
+  "engine": "custom",
+  "exception": [],
+  "explore": 1,
+  "id": "L-412",
+  "kind": "explore",
+  "market": "CN",
+  "method": "cb-paired-drawdown-audit",
+  "not_variant_of": [],
+  "plan": "PLAN.md",
+  "reason": "",
+  "registered": true,
+  "schema": 1,
+  "seen_data": true,
+  "slug": "short-term-execution",
+  "title": "转债暂卖能减轻原持仓每次从高点跌到谷底的损失吗"
+}
