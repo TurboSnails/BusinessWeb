@@ -1,0 +1,117 @@
+{
+  "check": {
+    "doctor": {
+      "申报信息": [
+        {
+          "id": "key_dup",
+          "level": "skip",
+          "n": 0,
+          "note": "输入里没有含 date、close 两列的价格表",
+          "samples": []
+        },
+        {
+          "id": "px_positive",
+          "level": "skip",
+          "n": 0,
+          "note": "输入里没有含 date、close 两列的价格表",
+          "samples": []
+        },
+        {
+          "id": "ohlc",
+          "level": "skip",
+          "n": 0,
+          "note": "输入里没有含 date、close 两列的价格表",
+          "samples": []
+        },
+        {
+          "id": "missing",
+          "level": "skip",
+          "n": 0,
+          "note": "输入里没有含 date、close 两列的价格表",
+          "samples": []
+        },
+        {
+          "id": "ret_extreme",
+          "level": "skip",
+          "n": 0,
+          "note": "输入里没有含 date、close 两列的价格表",
+          "samples": []
+        },
+        {
+          "id": "adj_jump",
+          "level": "skip",
+          "n": 0,
+          "note": "输入里没有含 date、close 两列的价格表",
+          "samples": []
+        },
+        {
+          "id": "survivorship",
+          "level": "ok",
+          "n": 0,
+          "note": "等级 不适用",
+          "samples": []
+        },
+        {
+          "id": "return_basis",
+          "level": "ok",
+          "n": 0,
+          "note": "都用 total",
+          "samples": []
+        },
+        {
+          "id": "last_bar",
+          "level": "skip",
+          "n": 0,
+          "note": "输入里没有含 date、close 两列的价格表",
+          "samples": []
+        }
+      ]
+    },
+    "not_done": [
+      "前视检查：未做（自带脚本的研究没有统一的决策入口可供重放）",
+      "体检 [申报信息] key_dup：输入里没有含 date、close 两列的价格表",
+      "体检 [申报信息] px_positive：输入里没有含 date、close 两列的价格表",
+      "体检 [申报信息] ohlc：输入里没有含 date、close 两列的价格表",
+      "体检 [申报信息] missing：输入里没有含 date、close 两列的价格表",
+      "体检 [申报信息] ret_extreme：输入里没有含 date、close 两列的价格表",
+      "体检 [申报信息] adj_jump：输入里没有含 date、close 两列的价格表",
+      "体检 [申报信息] last_bar：输入里没有含 date、close 两列的价格表"
+    ]
+  },
+  "commit": "e0447b5520122818c565be2de3951c6247b8e4c7",
+  "frozen_at": "2026-12-29T10:26:09+00:00",
+  "id": "L-413",
+  "protected": {
+    "docs/research/long-term-structure-2026-12-29/PLAN.md": "f3558b869a024d3f05731637b5b00a08da78e38d238c22021d404d16bd50848a",
+    "docs/research/long-term-structure-2026-12-29/inputs.lock.json": "73fff81e7f13da9f3b0cb0db2424b3a99047be797c6142c81ea970b59cc8bad9",
+    "docs/research/long-term-structure-2026-12-29/run.py": "ab9872b0a3b96c10f90f333048cda793c1e56d764b342b6ba67c2d4b2c0a065c",
+    "docs/research/long-term-structure-2026-12-29/study.json": "bf367d79e1c4b99e39a92e8ebff27404b45a1474b03519518a1a5a09beb10d99"
+  },
+  "recorded": {
+    "research-py/labkit/__init__.py": "c129bd0bae71f3b1afbb141a88d1af7275ad0eeca3e4cf1cde3bffde97a7a705",
+    "research-py/labkit/__main__.py": "e0930aeba5a3e2e2d94ca6c5fac4f72c0c4eb2be9bba283becf98e909091471c",
+    "research-py/labkit/_replay.py": "718243158a9b43f19f7a74230f9cd713aa7817356d5a4384d60884e730410932",
+    "research-py/labkit/align.py": "af43d78dcca5f45a2a86116e463d89a20c45cb30f172210b4f1499a509778e92",
+    "research-py/labkit/cli.py": "cc9e66c437b09103ce44cb3a6e800bf04d4e092306766cf1f9a12d2463d30d6a",
+    "research-py/labkit/costs.py": "5e249221b84b4dece8847ddb79e6761bc4f850f2865c5d58dcc278bc1c95e296",
+    "research-py/labkit/doctor.py": "28e61dd7826cd32f5a272938d77ac5f45b52f8afa1a15eb36fc12c80ed8fd195",
+    "research-py/labkit/engine.py": "ab57b33bc2f6abb5dc6aff33226e6d4234664acffe87145b58118e94dfa2ece6",
+    "research-py/labkit/errors.py": "c75aa043f91f04fd0a85315774090979db78d7a73e20243da6f15588ce4e9623",
+    "research-py/labkit/forward.py": "19f4d4208882c86f61d9cbbd9051d2cf8ca4e0131eae2dff15f26ae1dcdb2075",
+    "research-py/labkit/gates.py": "ef79fb4521a94901d51cf6f95034761291d94d8b26a851cba5dfdda8f9949249",
+    "research-py/labkit/inference.py": "0d2b0625b0b559c25a562e4bfb023b438450774388897bb31787f74a4b680c7a",
+    "research-py/labkit/inputs.py": "8b37dae7d05b3d380e424d12f6e46a20b381c5b8d8e3b49f101c096d162ee773",
+    "research-py/labkit/lookahead.py": "b86f2cea38b69be75db7a7fe89b68bf49c8292fb7956d44440dd240a1820d8e7",
+    "research-py/labkit/metrics.py": "839eeec5bfbf82d46f3c0200f52c51313456cb698d008b1e19098e652ffcce04",
+    "research-py/labkit/prof.py": "f05e68bc4ce00e271b1383bee1a44dd7a02c1d03dce0defb1d8ba88b12f01b8d",
+    "research-py/labkit/registry.py": "ea1470871e39ba05d9fdf87837a041aaa5101879430ff17106b339c813833207",
+    "research-py/labkit/robust.py": "ecfbcd08ea778be6f890315c0dc7baf7ffbf5c67257424769bf12949fff4ca2f",
+    "research-py/labkit/schedule.py": "54a3cf5f418045159ba7a011d597ac28e202f70870a90edaba3a6bc487c93145",
+    "research-py/labkit/study.py": "1fc3e3ff7083d97bd6973b2e00719d930dd49e601827abc16b981dd81e7f8971",
+    "research-py/labkit/types.py": "85a54aae9ad8221f5fffc3f3be2648138b9850b492150682f6868f0953a82215",
+    "research-py/labkit/view.py": "60c5ea0f62b24a8ded87c34c7cc2c13e93853d89fbae7315a19fc9b44c2fba49",
+    "research-py/uv.lock": "f9a6dcaf302a5309bf5a2c11b20c3b4d3791f170cd6c40c1c068ad5cd1933d9a"
+  },
+  "revisions": [],
+  "schema": 1
+}
