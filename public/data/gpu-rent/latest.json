@@ -4,11 +4,11 @@
     {
       "id": "gpu-rent",
       "url": "scripts/gpu-rent.mjs",
-      "fetchedAt": "2026-12-29T07:05:31.741Z"
+      "fetchedAt": "2026-12-29T19:57:19.192Z"
     }
   ],
   "asOf": "2026-12-29",
-  "generatedAt": "2026-12-29T07:05:31.741Z",
+  "generatedAt": "2026-12-29T19:57:19.192Z",
   "frequency": "intraday",
   "expectedLagDays": 1,
   "calendar": "days",
@@ -24,7 +24,7 @@
       "label": "vast.ai 现货",
       "kind": "market",
       "url": "https://console.vast.ai/api/v0/bundles/",
-      "fetchedAt": "2026-12-29T07:05:31.741Z",
+      "fetchedAt": "2026-12-29T19:57:19.192Z",
       "sourceAsOf": "2026-12-29",
       "note": null,
       "status": "ok"
@@ -33,7 +33,7 @@
       "label": "RunPod",
       "kind": "neocloud",
       "url": "https://api.runpod.io/graphql",
-      "fetchedAt": "2026-12-29T07:05:31.741Z",
+      "fetchedAt": "2026-12-29T19:57:19.192Z",
       "sourceAsOf": "2026-12-29",
       "note": null,
       "status": "ok"
@@ -42,7 +42,7 @@
       "label": "Shadeform 多云",
       "kind": "neocloud",
       "url": "https://api.shadeform.ai/v1/instances/types",
-      "fetchedAt": "2026-12-29T07:05:31.741Z",
+      "fetchedAt": "2026-12-29T19:57:19.192Z",
       "sourceAsOf": "2026-12-29",
       "note": null,
       "status": "ok"
@@ -115,7 +115,7 @@
       "kind": "index",
       "url": "src/features/ai-token-economics/industry.json",
       "status": "ok",
-      "fetchedAt": "2026-12-29T07:05:31.741Z",
+      "fetchedAt": "2026-12-29T19:57:19.192Z",
       "sourceAsOf": null,
       "note": "SemiAnalysis / Silicon Data / Ornn 手工点"
     }
@@ -919,7 +919,7 @@
       "n": null,
       "label": "RunPod A100 PCIe Community",
       "sourceUrl": "https://api.runpod.io/graphql",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "runpod:A100:PCIe:secure:-",
@@ -939,7 +939,7 @@
       "n": null,
       "label": "RunPod A100 PCIe Secure",
       "sourceUrl": "https://api.runpod.io/graphql",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "runpod:A100:SXM:community:-",
@@ -959,7 +959,7 @@
       "n": null,
       "label": "RunPod A100 SXM Community",
       "sourceUrl": "https://api.runpod.io/graphql",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "runpod:A100:SXM:secure:-",
@@ -979,7 +979,7 @@
       "n": null,
       "label": "RunPod A100 SXM Secure",
       "sourceUrl": "https://api.runpod.io/graphql",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "runpod:B200:-:community:-",
@@ -999,7 +999,7 @@
       "n": null,
       "label": "RunPod B200 Community",
       "sourceUrl": "https://api.runpod.io/graphql",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "runpod:B200:-:secure:-",
@@ -1019,7 +1019,7 @@
       "n": null,
       "label": "RunPod B200 Secure",
       "sourceUrl": "https://api.runpod.io/graphql",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "runpod:B300:SXM:community:-",
@@ -1039,7 +1039,7 @@
       "n": null,
       "label": "RunPod B300 SXM Community",
       "sourceUrl": "https://api.runpod.io/graphql",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "runpod:B300:SXM:secure:-",
@@ -1059,7 +1059,7 @@
       "n": null,
       "label": "RunPod B300 SXM Secure",
       "sourceUrl": "https://api.runpod.io/graphql",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "runpod:H100:NVL:community:-",
@@ -1079,7 +1079,7 @@
       "n": null,
       "label": "RunPod H100 NVL Community",
       "sourceUrl": "https://api.runpod.io/graphql",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "runpod:H100:NVL:secure:-",
@@ -1099,7 +1099,7 @@
       "n": null,
       "label": "RunPod H100 NVL Secure",
       "sourceUrl": "https://api.runpod.io/graphql",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "runpod:H100:PCIe:community:-",
@@ -1119,7 +1119,7 @@
       "n": null,
       "label": "RunPod H100 PCIe Community",
       "sourceUrl": "https://api.runpod.io/graphql",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "runpod:H100:PCIe:secure:-",
@@ -1139,7 +1139,7 @@
       "n": null,
       "label": "RunPod H100 PCIe Secure",
       "sourceUrl": "https://api.runpod.io/graphql",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "runpod:H100:SXM:community:-",
@@ -1159,7 +1159,7 @@
       "n": null,
       "label": "RunPod H100 SXM Community",
       "sourceUrl": "https://api.runpod.io/graphql",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "runpod:H100:SXM:secure:-",
@@ -1179,7 +1179,7 @@
       "n": null,
       "label": "RunPod H100 SXM Secure",
       "sourceUrl": "https://api.runpod.io/graphql",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "runpod:H200:NVL:secure:-",
@@ -1199,7 +1199,7 @@
       "n": null,
       "label": "RunPod H200 NVL Secure",
       "sourceUrl": "https://api.runpod.io/graphql",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "runpod:H200:SXM:community:-",
@@ -1219,7 +1219,7 @@
       "n": null,
       "label": "RunPod H200 SXM Community",
       "sourceUrl": "https://api.runpod.io/graphql",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "runpod:H200:SXM:secure:-",
@@ -1239,7 +1239,7 @@
       "n": null,
       "label": "RunPod H200 SXM Secure",
       "sourceUrl": "https://api.runpod.io/graphql",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "runpod:MI300X:-:secure:-",
@@ -1259,7 +1259,7 @@
       "n": null,
       "label": "RunPod MI300X Secure",
       "sourceUrl": "https://api.runpod.io/graphql",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "semianalysis:A100:-:composite:-",
@@ -1359,7 +1359,7 @@
       "n": 5,
       "label": "Shadeform A100 PCIe 跨云中位",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:A100:PCIe:on_demand:crusoe",
@@ -1379,7 +1379,7 @@
       "n": 1,
       "label": "Shadeform A100 PCIe · crusoe",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:A100:PCIe:on_demand:hyperstack",
@@ -1399,7 +1399,7 @@
       "n": 1,
       "label": "Shadeform A100 PCIe · hyperstack",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:A100:PCIe:on_demand:lambdalabs",
@@ -1419,7 +1419,7 @@
       "n": 1,
       "label": "Shadeform A100 PCIe · lambdalabs",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:A100:PCIe:on_demand:massedcompute",
@@ -1439,7 +1439,7 @@
       "n": 1,
       "label": "Shadeform A100 PCIe · massedcompute",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:A100:PCIe:on_demand:vultr",
@@ -1459,7 +1459,7 @@
       "n": 1,
       "label": "Shadeform A100 PCIe · vultr",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:A100:SXM:on_demand:-",
@@ -1479,7 +1479,7 @@
       "n": 5,
       "label": "Shadeform A100 SXM 跨云中位",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:A100:SXM:on_demand:denvr",
@@ -1499,7 +1499,7 @@
       "n": 1,
       "label": "Shadeform A100 SXM · denvr",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:A100:SXM:on_demand:excesssupply",
@@ -1519,7 +1519,7 @@
       "n": 1,
       "label": "Shadeform A100 SXM · excesssupply",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:A100:SXM:on_demand:lambdalabs",
@@ -1539,7 +1539,7 @@
       "n": 1,
       "label": "Shadeform A100 SXM · lambdalabs",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:A100:SXM:on_demand:massedcompute",
@@ -1559,7 +1559,7 @@
       "n": 1,
       "label": "Shadeform A100 SXM · massedcompute",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:A100:SXM:on_demand:verda",
@@ -1579,7 +1579,7 @@
       "n": 1,
       "label": "Shadeform A100 SXM · verda",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:B200:SXM:on_demand:-",
@@ -1599,7 +1599,7 @@
       "n": 3,
       "label": "Shadeform B200 SXM 跨云中位",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:B200:SXM:on_demand:excesssupply",
@@ -1619,7 +1619,7 @@
       "n": 1,
       "label": "Shadeform B200 SXM · excesssupply",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:B200:SXM:on_demand:lambdalabs",
@@ -1639,7 +1639,7 @@
       "n": 1,
       "label": "Shadeform B200 SXM · lambdalabs",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:B200:SXM:on_demand:verda",
@@ -1659,7 +1659,7 @@
       "n": 1,
       "label": "Shadeform B200 SXM · verda",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:B300:SXM:on_demand:-",
@@ -1679,7 +1679,7 @@
       "n": 2,
       "label": "Shadeform B300 SXM 跨云中位",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:B300:SXM:on_demand:excesssupply",
@@ -1699,7 +1699,7 @@
       "n": 1,
       "label": "Shadeform B300 SXM · excesssupply",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:B300:SXM:on_demand:verda",
@@ -1719,7 +1719,7 @@
       "n": 1,
       "label": "Shadeform B300 SXM · verda",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:H100:NVL:on_demand:-",
@@ -1739,7 +1739,7 @@
       "n": 1,
       "label": "Shadeform H100 NVL 跨云中位",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:H100:NVL:on_demand:massedcompute",
@@ -1759,7 +1759,7 @@
       "n": 1,
       "label": "Shadeform H100 NVL · massedcompute",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:H100:PCIe:on_demand:-",
@@ -1779,7 +1779,7 @@
       "n": 5,
       "label": "Shadeform H100 PCIe 跨云中位",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:H100:PCIe:on_demand:hyperstack",
@@ -1799,7 +1799,7 @@
       "n": 1,
       "label": "Shadeform H100 PCIe · hyperstack",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:H100:PCIe:on_demand:imwt",
@@ -1819,7 +1819,7 @@
       "n": 1,
       "label": "Shadeform H100 PCIe · imwt",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:H100:PCIe:on_demand:lambdalabs",
@@ -1839,7 +1839,7 @@
       "n": 1,
       "label": "Shadeform H100 PCIe · lambdalabs",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:H100:PCIe:on_demand:massedcompute",
@@ -1859,7 +1859,7 @@
       "n": 1,
       "label": "Shadeform H100 PCIe · massedcompute",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:H100:PCIe:on_demand:scaleway",
@@ -1879,7 +1879,7 @@
       "n": 1,
       "label": "Shadeform H100 PCIe · scaleway",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:H100:SXM:on_demand:-",
@@ -1899,7 +1899,7 @@
       "n": 7,
       "label": "Shadeform H100 SXM 跨云中位",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:H100:SXM:on_demand:denvr",
@@ -1919,7 +1919,7 @@
       "n": 1,
       "label": "Shadeform H100 SXM · denvr",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:H100:SXM:on_demand:digitalocean",
@@ -1939,7 +1939,7 @@
       "n": 1,
       "label": "Shadeform H100 SXM · digitalocean",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:H100:SXM:on_demand:excesssupply",
@@ -1959,7 +1959,7 @@
       "n": 1,
       "label": "Shadeform H100 SXM · excesssupply",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:H100:SXM:on_demand:hyperstack",
@@ -1979,7 +1979,7 @@
       "n": 1,
       "label": "Shadeform H100 SXM · hyperstack",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:H100:SXM:on_demand:lambdalabs",
@@ -1999,7 +1999,7 @@
       "n": 1,
       "label": "Shadeform H100 SXM · lambdalabs",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:H100:SXM:on_demand:massedcompute",
@@ -2019,7 +2019,7 @@
       "n": 1,
       "label": "Shadeform H100 SXM · massedcompute",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:H100:SXM:on_demand:verda",
@@ -2039,7 +2039,7 @@
       "n": 1,
       "label": "Shadeform H100 SXM · verda",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:H200:PCIe:on_demand:-",
@@ -2059,7 +2059,7 @@
       "n": 1,
       "label": "Shadeform H200 PCIe 跨云中位",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:H200:PCIe:on_demand:lambdalabs",
@@ -2079,7 +2079,7 @@
       "n": 1,
       "label": "Shadeform H200 PCIe · lambdalabs",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:H200:SXM:on_demand:-",
@@ -2099,7 +2099,7 @@
       "n": 4,
       "label": "Shadeform H200 SXM 跨云中位",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:H200:SXM:on_demand:boostrun",
@@ -2119,7 +2119,7 @@
       "n": 1,
       "label": "Shadeform H200 SXM · boostrun",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:H200:SXM:on_demand:digitalocean",
@@ -2139,7 +2139,7 @@
       "n": 1,
       "label": "Shadeform H200 SXM · digitalocean",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:H200:SXM:on_demand:excesssupply",
@@ -2159,7 +2159,7 @@
       "n": 1,
       "label": "Shadeform H200 SXM · excesssupply",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "shadeform:H200:SXM:on_demand:verda",
@@ -2179,7 +2179,7 @@
       "n": 1,
       "label": "Shadeform H200 SXM · verda",
       "sourceUrl": "https://api.shadeform.ai/v1/instances/types",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "vast:A100:PCIe:spot:-",
@@ -2190,16 +2190,16 @@
       "pricingModel": "spot",
       "region": null,
       "unit": "gpu_hour",
-      "acceleratorCount": 4,
-      "sourcePrice": 3.2136,
+      "acceleratorCount": 1,
+      "sourcePrice": 0.844,
       "sourceUnit": "instance_hour",
-      "value": 0.8034,
-      "p10": 0.6554,
-      "p90": 1.0694,
-      "n": 53,
+      "value": 0.843,
+      "p10": 0.663,
+      "p90": 1.0034,
+      "n": 62,
       "label": "vast.ai A100 PCIe 现货中位",
       "sourceUrl": "https://console.vast.ai/api/v0/bundles/",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "vast:A100:SXM:spot:-",
@@ -2210,16 +2210,16 @@
       "pricingModel": "spot",
       "region": null,
       "unit": "gpu_hour",
-      "acceleratorCount": 1,
-      "sourcePrice": 0.9351,
+      "acceleratorCount": 4,
+      "sourcePrice": 3.7356,
       "sourceUnit": "instance_hour",
-      "value": 0.9348,
-      "p10": 0.5287,
-      "p90": 1.3348,
+      "value": 0.8876,
+      "p10": 0.5346,
+      "p90": 1.1762,
       "n": 56,
       "label": "vast.ai A100 SXM 现货中位",
       "sourceUrl": "https://console.vast.ai/api/v0/bundles/",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "vast:B200:-:spot:-",
@@ -2230,16 +2230,16 @@
       "pricingModel": "spot",
       "region": null,
       "unit": "gpu_hour",
-      "acceleratorCount": 1,
-      "sourcePrice": 7.5104,
+      "acceleratorCount": 4,
+      "sourcePrice": 30.0104,
       "sourceUnit": "instance_hour",
-      "value": 7.5104,
-      "p10": 7.2508,
-      "p90": 8.0868,
-      "n": 37,
+      "value": 7.5026,
+      "p10": 6.2714,
+      "p90": 7.813,
+      "n": 42,
       "label": "vast.ai B200 现货中位",
       "sourceUrl": "https://console.vast.ai/api/v0/bundles/",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "vast:B300:-:spot:-",
@@ -2250,16 +2250,16 @@
       "pricingModel": "spot",
       "region": null,
       "unit": "gpu_hour",
-      "acceleratorCount": 2,
-      "sourcePrice": 18.1271,
+      "acceleratorCount": 8,
+      "sourcePrice": 72.5021,
       "sourceUnit": "instance_hour",
-      "value": 9.0633,
+      "value": 8.9116,
       "p10": 8.7513,
-      "p90": 11.3269,
-      "n": 38,
+      "p90": 10.4194,
+      "n": 34,
       "label": "vast.ai B300 现货中位",
       "sourceUrl": "https://console.vast.ai/api/v0/bundles/",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "vast:GB200:-:spot:-",
@@ -2279,7 +2279,7 @@
       "n": 4,
       "label": "vast.ai GB200 现货中位",
       "sourceUrl": "https://console.vast.ai/api/v0/bundles/",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "vast:H100:NVL:spot:-",
@@ -2291,15 +2291,15 @@
       "region": null,
       "unit": "gpu_hour",
       "acceleratorCount": 1,
-      "sourcePrice": 3.2024,
+      "sourcePrice": 3.3486,
       "sourceUnit": "instance_hour",
-      "value": 3.2893,
-      "p10": 3.0771,
-      "p90": 3.6461,
-      "n": 8,
+      "value": 3.3468,
+      "p10": 2.9557,
+      "p90": 3.3861,
+      "n": 4,
       "label": "vast.ai H100 NVL 现货中位",
       "sourceUrl": "https://console.vast.ai/api/v0/bundles/",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "vast:H100:PCIe:spot:-",
@@ -2311,15 +2311,15 @@
       "region": null,
       "unit": "gpu_hour",
       "acceleratorCount": 1,
-      "sourcePrice": 2.5356,
+      "sourcePrice": 2.6711,
       "sourceUnit": "instance_hour",
-      "value": 2.3936,
-      "p10": 2.2799,
-      "p90": 2.5072,
+      "value": 2.6907,
+      "p10": 2.675,
+      "p90": 2.7064,
       "n": 2,
       "label": "vast.ai H100 PCIe 现货中位",
       "sourceUrl": "https://console.vast.ai/api/v0/bundles/",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "vast:H100:SXM:spot:-",
@@ -2330,16 +2330,16 @@
       "pricingModel": "spot",
       "region": null,
       "unit": "gpu_hour",
-      "acceleratorCount": 1,
-      "sourcePrice": 3.5822,
+      "acceleratorCount": 8,
+      "sourcePrice": 24.5348,
       "sourceUnit": "instance_hour",
-      "value": 3.5822,
-      "p10": 1.9056,
-      "p90": 3.7726,
+      "value": 3.0669,
+      "p10": 3.0225,
+      "p90": 3.7024,
       "n": 5,
       "label": "vast.ai H100 SXM 现货中位",
       "sourceUrl": "https://console.vast.ai/api/v0/bundles/",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "vast:H200:-:spot:-",
@@ -2350,16 +2350,16 @@
       "pricingModel": "spot",
       "region": null,
       "unit": "gpu_hour",
-      "acceleratorCount": 2,
-      "sourcePrice": 7.8969,
+      "acceleratorCount": 1,
+      "sourcePrice": 3.9762,
       "sourceUnit": "instance_hour",
-      "value": 3.9485,
-      "p10": 3.8643,
-      "p90": 4.0795,
-      "n": 11,
+      "value": 3.9953,
+      "p10": 3.857,
+      "p90": 4.4419,
+      "n": 14,
       "label": "vast.ai H200 现货中位",
       "sourceUrl": "https://console.vast.ai/api/v0/bundles/",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     },
     {
       "id": "vast:H200:NVL:spot:-",
@@ -2370,16 +2370,16 @@
       "pricingModel": "spot",
       "region": null,
       "unit": "gpu_hour",
-      "acceleratorCount": 2,
-      "sourcePrice": 7.7921,
+      "acceleratorCount": 4,
+      "sourcePrice": 16.0022,
       "sourceUnit": "instance_hour",
-      "value": 3.8981,
-      "p10": 3.3778,
-      "p90": 4.5942,
-      "n": 46,
+      "value": 4.0006,
+      "p10": 3.2424,
+      "p90": 4.6537,
+      "n": 44,
       "label": "vast.ai H200 NVL 现货中位",
       "sourceUrl": "https://console.vast.ai/api/v0/bundles/",
-      "observedAt": "2026-12-29T07:05:31.741Z"
+      "observedAt": "2026-12-29T19:57:19.192Z"
     }
   ]
 }
