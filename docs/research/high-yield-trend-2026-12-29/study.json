@@ -1,0 +1,26 @@
+{
+  "confirm": 0,
+  "data": {
+    "benchmark_basis": "total",
+    "limit": null,
+    "strategy_basis": "total",
+    "survivorship": "不适用"
+  },
+  "data_note": "Vanguard 高收益债基金 VWEHX 1980-11 至 2026-11；ETF HYG 2008-02 起、JNK 2008-10 起；PRHYX 1985-10 起",
+  "date": "2026-12-29",
+  "engine": "labkit",
+  "exception": [],
+  "explore": 1,
+  "id": "L-415",
+  "kind": "explore",
+  "market": "US",
+  "method": "credit-trend",
+  "not_variant_of": [],
+  "plan": "PLAN.md",
+  "reason": "",
+  "registered": true,
+  "schema": 1,
+  "seen_data": true,
+  "slug": "high-yield-trend",
+  "title": "美国高收益债跌破 10 个月均线时改持短期国库券"
+}

@@ -1,0 +1,60 @@
+{
+  "inputs": {
+    "hyg.json": {
+      "bytes": 536871,
+      "date_range": null,
+      "fetched_at": "2026-12-29T23:25:44+08:00",
+      "license": "Yahoo Finance，未写明可转发",
+      "redistributable": "unknown",
+      "rows": null,
+      "sha256": "8f08418613758abbfc0db154a1f94432f7e328d8c452e28dc60590e30c9a8ec7",
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/HYG?period1=0&period2=1798500000&interval=1d&events=div",
+      "stored": "snapshot"
+    },
+    "irx.json": {
+      "bytes": 1471097,
+      "date_range": null,
+      "fetched_at": "2026-12-29T23:30:23+08:00",
+      "license": "Yahoo Finance，未写明可转发",
+      "redistributable": "unknown",
+      "rows": null,
+      "sha256": "a4fd630b0fb1c4c6072b1dd7d9ce80eee466b19cf07596407fa098f637488388",
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIRX?period1=0&period2=1798500000&interval=1d&events=div",
+      "stored": "snapshot"
+    },
+    "jnk.json": {
+      "bytes": 531995,
+      "date_range": null,
+      "fetched_at": "2026-12-29T23:25:45+08:00",
+      "license": "Yahoo Finance，未写明可转发",
+      "redistributable": "unknown",
+      "rows": null,
+      "sha256": "f9a8ec46d7f6d0e97f4743d7e6af9ceff294c574b11b9f1bc9690e2306d3d4e6",
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/JNK?period1=0&period2=1798500000&interval=1d&events=div",
+      "stored": "snapshot"
+    },
+    "prhyx.json": {
+      "bytes": 1096306,
+      "date_range": null,
+      "fetched_at": "2026-12-29T23:25:47+08:00",
+      "license": "Yahoo Finance，未写明可转发",
+      "redistributable": "unknown",
+      "rows": null,
+      "sha256": "28983680355af9de1e7dc820c0855480f77e526ab72bf03d32d66326f4e4b2b4",
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/PRHYX?period1=0&period2=1798500000&interval=1d&events=div",
+      "stored": "snapshot"
+    },
+    "vwehx.json": {
+      "bytes": 1222202,
+      "date_range": null,
+      "fetched_at": "2026-12-29T23:25:45+08:00",
+      "license": "Yahoo Finance，未写明可转发",
+      "redistributable": "unknown",
+      "rows": null,
+      "sha256": "3a920fe70222043cf18cb41b4a98b26fd2a7623bd9cd893d64e759195240007c",
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/VWEHX?period1=0&period2=1798500000&interval=1d&events=div",
+      "stored": "snapshot"
+    }
+  },
+  "schema": 1
+}
