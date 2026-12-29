@@ -1551,6 +1551,7 @@
 "563060":{"name":"央企50ETF易方达","indexCode":"931823","indexName":"中证国资央企50指数","fetchedAt":"2026-11-18"},
 "563080":{"name":"中证A50ETF易方达","indexCode":"930050","indexName":"中证A50指数","fetchedAt":"2026-11-18"},
 "563090":{"name":"上证50增强ETF易方达","indexCode":"000016","indexName":"上证50指数","fetchedAt":"2026-11-18"},
+"563100":{"name":"N红利增长ETF易方达","indexCode":"932309","indexName":"中证红利增长指数","fetchedAt":"2026-12-29"},
 "563150":{"name":"油气ETF银华","indexCode":"931248","indexName":"中证油气资源指数","fetchedAt":"2026-11-18"},
 "563180":{"name":"高股息ETF银华","indexCode":"H30366","indexName":"中证高股息策略指数","fetchedAt":"2026-11-18"},
 "563200":{"name":"中证2000ETF富国","indexCode":"932000","indexName":"中证2000指数","fetchedAt":"2026-11-18"},
