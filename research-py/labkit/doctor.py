@@ -14,12 +14,16 @@ from typing import Literal
 
 import pandas as pd
 
+from .inputs import to_days
+
 CHECKS = ("key_dup", "px_positive", "ohlc", "missing", "ret_extreme", "adj_jump", "survivorship", "return_basis", "last_bar")
 
 MISSING_FAIL = 0.001                                  # B 报告：缺失 >0 提醒，>0.1% 不过
 LIMIT_SLACK = 0.006                                   # B 报告：超出涨跌幅 0.6 个百分点（四舍五入到分的误差）
 EXTREME_NO_LIMIT = 0.35                               # B 报告：没有涨跌停的市场用 35%
 ADJ_DROP = 0.01                                       # B 报告：复权因子单日下降超过 1%
+SPLITS = (2, 3 / 2, 1.3, 3, 5, 10)                     # 审查 R2 的 B4：常见送转比例；倒数一并算
+SPLIT_TOL = 0.02
 LAST_BAR_LAG = pd.Timedelta(30, unit="min")           # B 报告：收盘后 30 分钟内抓的末行可能还没定稿
 GOOD_SURVIVORSHIP = ("A", "C", "不适用")               # 等级含义见 factorlab/schema.py 的 SURVIVORSHIP
 MAX_SAMPLES = 5
@@ -61,8 +65,23 @@ class Report:
 
     def waive(self, reasons: Mapping[str, str]) -> "Report":
         """预注册里逐条写了理由的不过项降为提醒，理由随报告留下。"""
-        return Report(tuple(dataclasses.replace(i, level="warn", note=f"{i.note}；预注册豁免：{reasons[i.id]}")
-                            if i.level == "fail" and i.id in reasons else i for i in self.items))
+        def one(i: Item) -> Item:
+            if i.level != "fail" or i.id not in reasons:
+                return i
+            if lack := _uncovered(i, reasons[i.id]):
+                return dataclasses.replace(i, note=f"{i.note}；豁免没写全：{lack}")
+            return dataclasses.replace(i, level="warn", note=f"{i.note}；预注册豁免：{reasons[i.id]}")
+        return Report(tuple(map(one, self.items)))
+
+
+def _uncovered(item: Item, reason: str) -> str:
+    """大涨大跌要说清豁免的是哪几处，免得一句话把后来冒出来的断口也放行。返回还缺什么。"""
+    if item.id != "ret_extreme":
+        return ""
+    if item.n > MAX_SAMPLES:
+        return "" if re.search(rf"(?<!\d){item.n} ?处", reason) else f"处数多，写明「共 {item.n} 处」"
+    left = [d for d in dict.fromkeys(s.split()[-1] for s in item.samples) if d not in reason]
+    return f"还差 {'、'.join(left)}" if left else ""
 
 
 def parse_waivers(plan: str) -> dict[str, str]:
@@ -110,6 +129,19 @@ def _survivorship(grade: str) -> Item:
     return Item("survivorship", "fail", 1, note=note)
 
 
+def _extreme(ordered: pd.DataFrame, move: pd.Series, limit: float | None) -> Item:
+    """大涨大跌。幅度正好像送转比例的，多半是没复权，单列为不过；其余只提醒。"""
+    bound = EXTREME_NO_LIMIT if limit is None else limit + LIMIT_SLACK
+    big, ratio = move.abs() > bound, 1 + move
+    split = big & pd.concat([(ratio / r - 1).abs() <= SPLIT_TOL for s in SPLITS for r in (s, 1 / s)], axis=1).any(axis=1)
+    rest = ordered[big & ~split]
+    if not split.any():
+        return _flag("ret_extreme", rest, "warn", f"单日变动超过 {bound:.1%}；逐条核对是否真实")
+    more = f"。另有 {len(rest)} 处超过 {bound:.1%} 的变动也要核对，例如 {'、'.join(_samples(rest))}" if len(rest) else ""
+    return _flag("ret_extreme", ordered[split], "fail", "单日变动接近送转比例（一拆二、十送三等），像是没复权；换成复权价，"
+                 f"确实是真实涨跌就在预注册写「豁免 ret_extreme：逐个日期（超过 {MAX_SAMPLES} 处写总处数），理由」{more}")
+
+
 def _return_basis(spec: CheckSpec) -> Item:
     pair = (spec.strategy_basis, spec.benchmark_basis)
     if pair == ("不适用", "不适用"):
@@ -125,6 +157,9 @@ def _last_bar(last: pd.Timestamp, spec: CheckSpec) -> Item:
     if spec.fetched_at is None or spec.tz is None or spec.close_time is None:
         return Item("last_bar", "skip", note="缺抓取时间、时区或收盘时间，没法判断末行是不是盘中价")
     fetched = pd.Timestamp(spec.fetched_at).tz_convert(spec.tz).tz_localize(None)
+    if last.normalize() > fetched.normalize():
+        return Item("last_bar", "fail", 1, (str(last.date()),),
+                    f"末行日期晚于抓取日 {fetched.date()}；日期列认错了，或输入锁的 fetched_at 写错了")
     if last.normalize() + spec.close_time + LAST_BAR_LAG > fetched:
         return Item("last_bar", "fail", 1, (str(last.date()),), "末行在收盘定稿之前抓取；收盘半小时后重抓，或去掉这一天")
     return Item("last_bar", "ok")
@@ -141,7 +176,7 @@ def diagnose(table: pd.DataFrame | None, spec: CheckSpec) -> Report:
     if table.empty or not {"date", "close"} <= set(table.columns):
         raise ValueError("体检需要非空、含 date 与 close 列的价格表")
     df = table.copy()
-    df["date"] = pd.to_datetime(df["date"])
+    df["date"] = to_days(df["date"], "价格表的 date 列")
     if "code" not in df:
         df["code"] = "单一资产"
     price_cols = [c for c in ("open", "high", "low", "close", "close_adj") if c in df]
@@ -160,8 +195,7 @@ def diagnose(table: pd.DataFrame | None, spec: CheckSpec) -> Report:
 
     ordered = df.dropna(subset=[paid]).drop_duplicates(["date", "code"]).sort_values(["code", "date"])
     move = ordered.groupby("code")[paid].pct_change(fill_method=None)
-    bound = EXTREME_NO_LIMIT if spec.limit is None else spec.limit + LIMIT_SLACK
-    items.append(_flag("ret_extreme", ordered[move.abs() > bound], "warn", f"单日变动超过 {bound:.1%}；逐条核对是否真实"))
+    items.append(_extreme(ordered, move, spec.limit))
     if "close_adj" in df:
         both = ordered.dropna(subset=["close"])
         factor = (both["close_adj"] / both["close"]).groupby(both["code"]).pct_change(fill_method=None)

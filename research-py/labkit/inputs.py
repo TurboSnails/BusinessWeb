@@ -64,6 +64,23 @@ def snapshots_dir(study: Path) -> Path:
     return repo_root(study) / "research-py/.snapshots"
 
 
+def to_days(column: pd.Series, where: str) -> pd.Series:
+    """日期列转时间类型。20261229 这样的整数按年月日读，不当成 1970 年的纳秒数。"""
+    if not pd.api.types.is_datetime64_any_dtype(column):
+        if pd.api.types.is_float_dtype(column) and (column.dropna() % 1 == 0).all():
+            column = column.astype("Int64")
+        try:
+            text = column.astype(str).where(column.notna())
+            whole = text.dropna().str.fullmatch(r"\d+").all()
+            column = pd.to_datetime(text, format="%Y%m%d" if whole else "mixed")
+        except (ValueError, OverflowError) as e:
+            raise LabError(f"{where} 有认不出的日期（{str(e)[:80]}）；写成 2026-12-29 或 20261229") from e
+    first = column.min()
+    if pd.notna(first) and first.year < 1800:          # 能用的最早行情在 19 世纪初（席勒的标普从 1871 年起）
+        raise LabError(f"{where} 最早一天是 {first.date()}，早于 1800 年，多半是格式认错了；写成 2026-12-29 或 20261229")
+    return column
+
+
 # ---------------------------------------------------------------- 输入锁
 def read_lock(study: Path) -> dict[str, dict]:
     path = Path(study) / LOCK_NAME
@@ -268,7 +285,10 @@ def direct_reads(study: Path) -> list[str]:
         where = path.relative_to(study).as_posix()
         if where.startswith("local/"):
             continue
-        tree = ast.parse(path.read_text(encoding="utf-8"), filename=where)
+        try:
+            tree = ast.parse(path.read_text(encoding="utf-8"), filename=where)
+        except SyntaxError as e:
+            raise LabError(f"{where} 第 {e.lineno} 行有语法错误：{e.msg}；改好再跑") from e
         docs = {id(n.value) for n in ast.walk(tree) if isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant)}
         for node in ast.walk(tree):
             what = None

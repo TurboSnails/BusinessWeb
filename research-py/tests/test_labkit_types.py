@@ -74,3 +74,9 @@ def test_basis_and_spec_need_explicit_choices():
         T.Basis()
     with pytest.raises(TypeError):
         T.StudySpec(parse=dict, raw_time={}, build_panel=None)
+
+
+def test_known_at_needs_a_rule():
+    with pytest.raises(TypeError):
+        T.KnownAt("date")
+    assert T.KnownAt("ann_date", "next_session").column == "ann_date"

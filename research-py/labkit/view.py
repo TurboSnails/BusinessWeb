@@ -41,9 +41,10 @@ def digest(value: Any) -> str:
     h = hashlib.sha256()
     if isinstance(value, pd.DataFrame):
         h.update(repr([str(c) for c in value.columns]).encode())
-        if all(d == np.float64 for d in value.dtypes):                              # 常见情形，比逐列哈希快几十倍
+        values = value.to_numpy()
+        if values.dtype == np.float64:                                              # 常见情形，比逐列哈希快几十倍
             h.update(value.index.to_numpy("datetime64[ns]").tobytes())
-            h.update(value.to_numpy().tobytes())
+            h.update(values.tobytes())
         else:
             h.update(pd.util.hash_pandas_object(value, index=True).to_numpy().tobytes())
     else:
@@ -131,12 +132,15 @@ class PanelView(View):
         self.date = source.calendar[pos]
         self.now = self.date + source.close_time
         self.assets = source.table("close").columns[source.listed("close") <= pos]
-        self._rng = np.random.default_rng([seed, int(self.date.strftime("%Y%m%d"))])
+        self._seed = seed
+        self._rng: np.random.Generator | None = None
         self.reads: list[Read] = []
+        self.violation: LookaheadError | None = None
 
     def _late(self, message: str) -> LookaheadError:
         err = LookaheadError(f"{self.date.date()} 的决策{message}")
         err.date = self.date                   # 前视检查据此报告日期
+        self.violation = err                   # 引擎在 decide 之后再抛一次，策略吞不掉
         return err
 
     def _rows(self, name: str, bars: int, pos: int) -> pd.DataFrame:
@@ -174,4 +178,6 @@ class PanelView(View):
         return dict(self._held)
 
     def rng(self) -> np.random.Generator:
+        if self._rng is None:                  # 用到才建：每日决策的策略多半不用随机数
+            self._rng = np.random.default_rng([self._seed, int(self.date.strftime("%Y%m%d"))])
         return self._rng

@@ -21,7 +21,7 @@ from typing import Any
 import pandas as pd
 
 from .engine import Book, Engine, init_state, state_from_json, state_to_json
-from .errors import EXIT_FROZEN, EXIT_OK, FrozenViolation
+from .errors import EXIT_FROZEN, EXIT_OK, CalendarUnknown, FrozenViolation
 from .schedule import day, position
 from .types import DECISION_COLUMNS, DayRow, EngineState, Panel, RunConfig, Strategy
 
@@ -32,7 +32,11 @@ NAV_TOL = 1e-9
 
 @dataclass(frozen=True)
 class ForwardReport:
-    """revisions 是数据修订（退出码 0），rule_changes 是规则改动（退出码 2）；每条含 date 与 what。"""
+    """revisions 是数据修订（退出码 0），rule_changes 是规则改动（退出码 2）；每条含 date 与 what。
+
+    读到的内容一变，就分不清决策是数据还是规则引起的。所以 rule_changes 为空只对 checked 次决策有效；
+    复权价整体变动后，读历史价的策略可能一次都核对不了，这时只能靠源码哈希。
+    """
 
     last_date: str | None                          # 已处理到的交易日
     new_days: tuple[str, ...] = ()
@@ -40,6 +44,8 @@ class ForwardReport:
     late_decisions: tuple[str, ...] = ()           # 本次写入里晚于成交时点的，不计入前推判定
     revisions: tuple[dict[str, str], ...] = ()
     rule_changes: tuple[dict[str, str], ...] = ()
+    checked: int = 0                               # 整段核对时，规则核对过的决策次数
+    unchecked: int = 0                             # 因数据修订没法核对规则的决策次数
 
     @property
     def exit_code(self) -> int:
@@ -91,7 +97,12 @@ class _Log:
             if left:
                 raise FrozenViolation(f"有 {'、'.join(left)} 却没有 {STATE}；请从版本库恢复，不要重新开始")
             return None
-        saved = json.loads(path.read_text(encoding="utf-8"))
+        try:
+            saved = json.loads(path.read_text(encoding="utf-8"))
+            if saved.pop("hash") != _hash(_json(saved)):
+                raise ValueError("内容与写入时的哈希不符")
+        except (ValueError, KeyError, TypeError, AttributeError) as e:
+            raise FrozenViolation(f"{STATE} 损坏或被改过（{type(e).__name__}：{e}）；请从版本库恢复，不要手工修改") from None
         log = cls(folder, saved["frozen"], state_from_json(_json(saved["engine"])), saved["warmed_to"],
                   saved["late_position"], saved["updated_at"])
         for name in (DECISIONS, DAILY):
@@ -119,10 +130,12 @@ class _Log:
             self.lines[name] += new
         # 首次建档时表头也算本次写入
         last_write = {n: self.lines[n] if not (self.folder / n).exists() else new for n, new in self.fresh.items()}
-        _replace_file(self.folder / STATE, json.dumps({
+        content = {
             "frozen": self.frozen, "engine": json.loads(state_to_json(self.state)), "warmed_to": self.warmed_to,
             "late_position": self.late_position, "updated_at": now, "last_write": last_write,
-            "lines": {n: [_hash(x) for x in lines] for n, lines in self.lines.items()}}, ensure_ascii=False, indent=1) + "\n")
+            "lines": {n: [_hash(x) for x in lines] for n, lines in self.lines.items()}}
+        content["hash"] = _hash(_json(content))
+        _replace_file(self.folder / STATE, json.dumps(content, ensure_ascii=False, indent=1) + "\n")
         for name, lines in self.lines.items():
             if last_write[name] or not (self.folder / name).exists():
                 _replace_file(self.folder / name, "".join(x + "\n" for x in lines))
@@ -134,11 +147,13 @@ class _Log:
 
 # ---------------------------------------------------------------- 冻结的设置
 def _frozen(strategy: Strategy, panel: Panel, cfg: RunConfig, start) -> dict[str, Any]:
-    costs = repr(cfg.costs) if is_dataclass(cfg.costs) else type(cfg.costs).__qualname__
+    if not is_dataclass(cfg.costs):
+        raise ValueError(f"成本模型 {type(cfg.costs).__qualname__} 不是 dataclass，记不下费率，中途改了也查不出来；"
+                         "前推请给它加上 @dataclass(frozen=True)")
     return json.loads(_json({
         "name": strategy.name, "version": strategy.version, "fields": strategy.fields, "features": strategy.features,
-        "lookback": strategy.lookback, "schedule": asdict(strategy.schedule), "fill": asdict(cfg.fill), "costs": costs,
-        "hold": cfg.hold, "charge_initial": cfg.charge_initial, "seed": cfg.seed,
+        "lookback": strategy.lookback, "schedule": asdict(strategy.schedule), "fill": asdict(cfg.fill),
+        "costs": repr(cfg.costs), "hold": cfg.hold, "charge_initial": cfg.charge_initial, "seed": cfg.seed,
         "allow_leverage_reason": cfg.allow_leverage_reason, "start": str(day(start).date()), "basis": panel.meta.basis,
         "ccy": panel.meta.ccy, "tz": panel.meta.tz, "close_time": str(panel.meta.close_time)}))
 
@@ -177,6 +192,9 @@ def advance(dir: Path, strategy: Strategy, panel: Panel, cfg: RunConfig, *, star
     def record(decision: dict[str, Any]) -> None:
         name = str(decision["decided_on"].date())
         fill = engine.fill_pos(name)
+        if fill is None and now.normalize() > cal[-1]:
+            raise CalendarUnknown(f"{name} 的决策算不出成交日：交易日历止于 {cal[-1].date()}，现在已是 {now.date()}，"
+                                  "无法判断它算不算补录；请把日历补长到今天以后再跑")
         # start 之前的决策最早在 start 收盘成交
         late = fill is not None and now >= cal[max(fill, first)] + close_time
         new_decisions[name] = bool(late)
@@ -234,8 +252,8 @@ def replay_check(dir: Path, strategy: Strategy, panel: Panel, cfg: RunConfig) ->
     """用现在的数据和代码从头重放，与已写入的记录比。只读，不改任何文件里的历史行。
 
     每次决策都存了「依次请求了什么、读到内容的哈希」。策略是确定的，所以第一处不同就能定性：
-    请求相同、内容不同是数据修订；内容都相同而决策或策略状态不同，或者开始请求别的东西，是规则改动。
-    规则改动会连带影响之后的持仓与状态，所以查到第一处就停。
+    请求相同、内容不同是数据修订，这次决策的规则就核对不了；此前内容都相同而决策或策略状态不同，是规则改动。
+    只是请求的东西变了、决策和状态都没变，不报。规则改动会连带影响之后的持仓与状态，所以查到第一处就停。
     """
     log = _Log.load(Path(dir))
     if log is None:
@@ -252,6 +270,7 @@ def replay_check(dir: Path, strategy: Strategy, panel: Panel, cfg: RunConfig) ->
     old = {d["decided_on"]: d for d in log.decisions()}
 
     revisions: list[dict[str, str]] = []
+    checked = 0
     for date in sorted({*old, *new}):
         if date not in old or date not in new:      # 日程已冻结，决策日增减只能来自日历或历史起点变化
             revisions.append({"date": date, "what": "calendar"})
@@ -263,9 +282,13 @@ def replay_check(dir: Path, strategy: Strategy, panel: Panel, cfg: RunConfig) ->
         if changed and changed[0][0] == changed[1][0]:
             revisions.append({"date": date, "what": changed[0][0]})
         elif not same_answer:
-            return ForwardReport(log.state.date, revisions=tuple(revisions), rule_changes=({"date": date, "what": "decision"},))
+            return ForwardReport(log.state.date, revisions=tuple(revisions), rule_changes=({"date": date, "what": "decision"},),
+                                 checked=checked + 1, unchecked=len(revisions))
+        else:
+            checked += 1
+    unchecked = len(revisions)
     kept = [line for line in csv.DictReader(log.lines[DAILY])]
     moved = next((line["date"] for line, row in zip(kept, rows) if abs(row.nav / float(line["nav"]) - 1) > NAV_TOL), None)
     if moved:
         revisions.append({"date": moved, "what": "nav"})
-    return ForwardReport(log.state.date, revisions=tuple(revisions))
+    return ForwardReport(log.state.date, revisions=tuple(revisions), checked=checked, unchecked=unchecked)

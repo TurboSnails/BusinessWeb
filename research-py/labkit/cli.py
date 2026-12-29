@@ -86,6 +86,13 @@ def _next(text: str) -> None:
     print(f"\n下一步：{text}")
 
 
+def _remind(names: Sequence[str]) -> None:
+    from .study import unfrozen_note
+
+    for x in unfrozen_note(names):
+        print(f"提醒 {x}")
+
+
 def _commit(paths: Sequence[str], message: str) -> str:
     where = shlex.join(paths)
     return f"git add -- {where} && git commit -m {shlex.quote(message)} -- {where}"
@@ -177,7 +184,7 @@ def _check(args, lab, kernel) -> int:
     if report.problems:
         _next(f"逐条改好，再跑 check {study.dir.name}")
         return EXIT_REFUSED
-    _next(f"{'freeze' if study.meta['registered'] else 'register'} {study.dir.name}")
+    _next(S.next_step(study))
     return EXIT_OK
 
 
@@ -222,7 +229,10 @@ def _run(args, lab, kernel) -> int:
     r = S.run(study, kernel)
     print(f"第 {r['n']} 次运行完成，结果在 {study.rel}/runs/{r['n']}/results.json")
     if r["previous"]:
-        print(f"与第 {r['previous']} 次{'逐字节相同' if r['identical'] else '不同：规则没变，差异来自内核或依赖更新，见 run-meta.json 的 kernel_changed'}")
+        why = f"差异来自内核或依赖更新（{'、'.join(Path(x).name for x in r['kernel_changed'][:4])}）" if r["kernel_changed"] else \
+            "内核与冻结的文件都没变；多半是随机数没固定种子，或代码读了研究目录以外的东西。查清之前别往下走"
+        print(f"与第 {r['previous']} 次{'逐字节相同' if r['identical'] else f'不同：{why}'}")
+    _remind(r["unfrozen"])
     if study.private:
         print("输入许可不允许转发：逐日序列在 local/，不进 git")
     _next(f"照预注册独立写好 replicate.py，再跑 replicate {study.dir.name}")
@@ -249,7 +259,7 @@ def _judge(args, lab, kernel) -> int:
         if not r.passed:
             print(f"  未过：{r.check.label}")
     print(f"判定书 {study.rel}/RESULTS.md；把末尾「说明（人写）」补完")
-    commit = S.read_freeze(study)["commit"][:9]
+    commit = S.prereg_commit(study)[:9]
     _next(f"把登记簿 {study.id} 行的「待提交」改成 `{commit}`，「待算」改成下面这句，再提交研究目录和登记簿\n"
           f"  {S.ledger_conclusion(study, verdict)}")
     return EXIT_OK
@@ -271,6 +281,8 @@ def _forward(args, lab, kernel) -> int:
         return checked.exit_code
     if not checked.revisions:
         print("从头重放与已写入的记录一致，没有发现改动")
+    if checked.unchecked:
+        print(f"规则核对过 {checked.checked} 次决策；另有 {checked.unchecked} 次因旧数据被改过没法核对，规则有没有变只能看代码哈希")
     _next(f"提交前推记录；下次有新数据再跑 forward {study.dir.name} --data-dir …")
     return checked.exit_code
 

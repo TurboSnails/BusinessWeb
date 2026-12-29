@@ -40,7 +40,7 @@ def test_missing_share_threshold():
 
 
 def test_extreme_return_and_factor_drop_only_warn():
-    jump = change("close_adj", slice(2, 4), 30.0)
+    jump = change("close_adj", slice(2, 4), 29.0)                           # +45%，不像送转比例
     r = diagnose(jump, SPEC)
     item = {i.id: i for i in r.items}["ret_extreme"]
     assert item.level == "warn" and item.samples == ("a 2024-01-03",) and r.passed

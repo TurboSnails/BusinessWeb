@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-29T10:15:01+00:00",
+  "at": "2026-12-29T10:52:52+00:00",
   "compared": {
     "b.cagr": {
       "diff": 2.220446049250313e-16,
@@ -198,7 +198,9 @@
     "max_diff": 3.581135388230905e-12
   },
   "ok": true,
-  "replicate_sha256": "4f5413b53144f8fac6f80761c212c3da668c780410ac0e980fa9634b2a42d77f",
+  "replicate_files": {
+    "docs/research/yearend-consumption-2026-12-29/replicate.py": "4f5413b53144f8fac6f80761c212c3da668c780410ac0e980fa9634b2a42d77f"
+  },
   "results_sha256": "d53e089671c67efc48e1f8f4e77e0588e437e5b5a6e45cc92d9d19037efcc294",
   "tol": 1e-09
 }

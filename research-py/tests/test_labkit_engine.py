@@ -766,6 +766,117 @@ def test_view_hash_covers_what_was_read():
     assert hashes(changed, True)[0] == hashes(panel, True)[0] and hashes(changed, True)[1] != hashes(panel, True)[1]
 
 
+# ================================================================ 审查 R1
+FULL_WEIGHTS = [(i / 10, j / 10, (10 - i - j) / 10) for i in range(1, 9) for j in range(1, 10 - i)]
+
+
+def test_no_room_means_no_purchase_R1():
+    """满仓且全部停牌：额度的浮点零头（约 1e-16）不能拿去买新资产，否则它停牌后会拖垮整段回测。"""
+    d = bdays("2024-01-01", 8)
+    for w in FULL_WEIGHTS:
+        for up, down in ((110, 90), (101, 99), (103, 100)):
+            a, b, c = ([100, 100, p, NAN, NAN, p, p, p] for p in (up, down, 100))
+            panel = make_panel(flat_close(d, A=a, B=b, C=c, D=100))
+            r = run_targets({d[0]: dict(zip("ABC", w)), d[2]: {"D": 1.0}}, panel, make_cfg(panel, costs=FlatCost(10)),
+                            start=d[1], end=d[6])
+            assert "D" not in r.daily["weights"].iloc[2] and "D" not in r.ledger["asset"].tolist(), w
+
+
+def test_tiny_target_without_room_is_not_an_error_R1():
+    d = bdays("2024-01-01", 6)
+    panel = make_panel(flat_close(d, A=[10, 10, 10, NAN, 10, 10], B=10))
+    r = run_targets({d[0]: {"A": 1.0}, d[2]: {"A": 1.0, "B": 1e-12}}, panel, make_cfg(panel, costs=FlatCost(10)),
+                    start=d[1], end=d[5])
+    assert r.daily["weights"].iloc[2] == {"A": 1.0}
+
+
+def test_leverage_with_everything_halted_says_what_is_wrong_R1():
+    """放开杠杆、满仓停牌还要再买：可动用的资金为 0，付不出成本；报错要说清楚，不能是除零。"""
+    d = bdays("2024-01-01", 6)
+    panel = make_panel(flat_close(d, A=[10, 10, 10, NAN, NAN, 10], B=10))
+    cfg = make_cfg(panel, costs=FlatCost(10), allow_leverage_reason="对照")
+    with pytest.raises(ValueError, match="2024-01-04.*可动用的资金 0"):
+        run_targets({d[0]: {"A": 1.0}, d[2]: {"A": 1.0, "B": 0.5}}, panel, cfg, start=d[1], end=d[5])
+
+
+def test_wiped_out_portfolio_stops_with_the_reason_R1():
+    """持仓全部按 0 终止：当天换仓也好、剩 1e-16 现金也好，都报净值归零，不报成本模型的错。"""
+    d = bdays("2024-01-01", 7)
+    close = flat_close(d, A=[100, 100, 101, NAN, NAN, NAN, NAN], B=[100, 100, 99, NAN, NAN, NAN, NAN],
+                       C=[100, 100, 100, NAN, NAN, NAN, NAN], D=100)
+    panel = make_panel(close, terminations=[(a, d[2], 0.0, d[2]) for a in "ABC"])
+    cfg = make_cfg(panel, costs=FlatCost(10))
+    for w in FULL_WEIGHTS:
+        for later in ({}, {d[2]: {"D": 1.0}}):
+            with pytest.raises(LeverageError, match="2024-01-04.*净值"):
+                run_targets({d[0]: dict(zip("ABC", w)), **later}, panel, cfg, start=d[1], end=d[5])
+
+
+def test_end_after_the_calendar_raises_R1():
+    d = bdays("2024-01-01", 6)
+    panel = make_panel(flat_close(d, A=10))
+    with pytest.raises(CalendarUnknown, match="2024-01-08.*2024-12-31"):
+        run_targets({d[0]: {"A": 1.0}}, panel, make_cfg(panel), start=d[1], end="2024-12-31")
+
+
+@pytest.mark.parametrize("last_bar, known", [(pd.NaT, "2024-01-03"), ("2024-01-03", pd.NaT)])
+def test_termination_dates_must_not_be_empty_R1(last_bar, known):
+    d = bdays("2024-01-01", 6)
+    panel = make_panel(flat_close(d, A=[10, 10, 10, NAN, NAN, NAN]),
+                       terminations=[("A", pd.Timestamp(last_bar), 1.0, pd.Timestamp(known))])
+    with pytest.raises(ValueError, match="terminations 里 A "):
+        run_targets({d[0]: {"A": 1.0}}, panel, make_cfg(panel), start=d[1], end=d[5])
+
+
+@pytest.mark.parametrize("then_crash", [False, True])
+def test_swallowed_lookahead_still_stops_the_run_R1(then_crash):
+    d = bdays("2024-01-01", 6)
+    panel = make_panel(flat_close(d, A=10))
+
+    def decide(view, state):
+        try:
+            view.history("close", 1, end=view.date + pd.offsets.BDay())
+        except LookaheadError:
+            if then_crash:
+                raise KeyError("x") from None
+        return Decision({"A": 1.0})
+    with pytest.raises(LookaheadError, match="2024-01-01"):
+        run(Rule(decide, every="day"), panel, make_cfg(panel), start=d[1], end=d[3])
+
+
+def test_constant_hold_keeps_targets_of_assets_not_in_the_fill_R1():
+    """constant：B 停牌那天没拉回，C 的顺延单成交；A 已漂到 .5 以上，它的拉回目标仍是 .4，B 也仍是 .3。"""
+    d = bdays("2024-01-01", 7)
+    panel = make_panel(flat_close(d, A=[10, 10, 15, 15, 15, 15, 15], B=[10, 10, NAN, NAN, 10, 10, 10],
+                                  C=[10, NAN, 10, 10, 10, 10, 10]))
+    r = run_targets({d[0]: {"A": 0.4, "B": 0.3, "C": 0.3}}, panel, make_cfg(panel, hold="constant"), start=d[1], end=d[5])
+    w = r.daily["weights"]
+    assert w.iloc[1]["A"] == pytest.approx(0.5) and w.iloc[1]["C"] == pytest.approx(0.25)     # C 只剩 1 − .5 − .25 的额度
+    assert w.iloc[3] == pytest.approx({"A": 0.4, "B": 0.3, "C": 0.25})
+    assert r.state.targets == pytest.approx({"A": 0.4, "B": 0.3, "C": 0.25})
+
+
+def test_constant_hold_charges_the_exit_of_a_halted_position_at_its_real_weight():
+    """复核 N1：清仓单遇上 A 停牌，A 停牌时占比漂高；复牌当天直接卖出，不能先免费拉回原目标再按原目标收费。"""
+    d = bdays("2024-01-01", 7)
+    panel = make_panel(flat_close(d, A=[10, 10, NAN, NAN, 10, 10, 10], B=[10, 10, 10, 5, 5, 5, 5]))
+    cfg = make_cfg(panel, hold="constant", costs=FlatCost(100))
+    r = run_targets({d[0]: {"A": 0.1, "B": 0.9}, d[1]: {"B": 1.0}}, panel, cfg, start=d[1], end=d[5])
+    held = r.daily["weights"].iloc[2]["A"]                                     # 复牌前一天收盘时实际占的比例
+    sold = r.ledger[(r.ledger["asset"] == "A") & (r.ledger["filled_on"] == d[4])].iloc[0]
+    assert held == pytest.approx(0.1 / 0.55) and sold["weight_before"] == pytest.approx(held)
+    assert sold["cost"] == pytest.approx(held * 0.01)
+
+
+@pytest.mark.parametrize("dust", [1e-9, 5e-10, 1e-12])
+def test_selling_dust_while_everything_else_is_halted_does_not_stop_the_run(dust):
+    """复核 N3：可动用资金按 0 算时，卖尘埃仓的成本不该中止整段回测。"""
+    d = bdays("2024-01-01", 6)
+    panel = make_panel(flat_close(d, A=[10, 10, NAN, NAN, 10, 10], B=[10] * 6))
+    r = run_targets({d[0]: {"A": 1 - dust, "B": dust}, d[1]: {"A": 1.0}}, panel, make_cfg(panel, costs=FlatCost(100)), start=d[1], end=d[5])
+    assert r.nav.iloc[-1] == pytest.approx(1, abs=1e-8) and not r.daily["weights"].iloc[-1].get("B")
+
+
 # ================================================================ 性能
 def test_performance_budget():
     """9 年 × 500 只、月度调仓。预算 run < 30 秒、run_targets < 1 秒；CI 机器慢，run_targets 上限放宽到 3 秒。"""

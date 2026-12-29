@@ -91,24 +91,40 @@ def _statistic(gate: str, values: Mapping) -> float:
     return values["x.cagr_pp"] - values["x.dd_worse_pp"]
 
 
+def _rotate(targets: list, k: int) -> list:
+    """整列循环后移 k 位，「不动」（None）跟着走；开头若是「不动」，沿用循环里前一个目标。"""
+    out = [targets[(i - k) % len(targets)] for i in range(len(targets))]
+    if out[0] is None:
+        out[0] = next(t for t in reversed(out) if t is not None)
+    return out
+
+
 def _shift_placebo(rep: RobustReport, spec: StudySpec, panel, main, bench, cfg, cash, run_targets, seed) -> None:
-    rows = [(pd.Timestamp(d), t) for d, t in zip(main.decisions["decided_on"], main.decisions["target"])
-            if isinstance(t, Mapping)]
-    n = len(rows)
-    if n < 2:
-        rep.lack(SHIFT_KEYS, f"带目标的决策只有 {n} 次，无法平移")
+    """把决策列在时间上循环平移，看原来的位置是否特别好。从第一个有目标的决策起算。
+
+    只适合资产固定的择时、配置类策略。选股类策略平移后，目标可能落在资产上市之前（缺价报错，整项记为缺失）
+    或终止之后（那部分留作现金，对照偏弱），应改用同池随机。
+    """
+    dates = [pd.Timestamp(d) for d in main.decisions["decided_on"]]
+    column = [t if isinstance(t, Mapping) else None for t in main.decisions["target"]]
+    given = sum(t is not None for t in column)
+    if given < 2:
+        rep.lack(SHIFT_KEYS, f"带目标的决策只有 {given} 次，无法平移")
         return
+    first = next(i for i, t in enumerate(column) if t is not None)
+    dates, column = dates[first:], column[first:]
+    n = len(column)
     shifts = np.arange(1, n)
     if len(shifts) > MAX_SHIFTS:
         shifts = np.sort(np.random.default_rng(seed).choice(shifts, MAX_SHIFTS, replace=False))
         rep.notes.append(f"安慰剂：非零位移共 {n - 1} 个，按种子 {seed} 抽样 {MAX_SHIFTS} 个")
     stats = []
     for k in shifts:
-        targets = {d: rows[(i - k) % n][1] for i, (d, _) in enumerate(rows)}
+        targets = {d: t for d, t in zip(dates, _rotate(column, k)) if t is not None}
         try:
             nav = run_targets(targets, panel, cfg, start=spec.start, end=spec.end).nav
         except LabError as e:
-            rep.lack(SHIFT_KEYS, f"位移 {k} 跑不出来：{e}")
+            rep.lack(SHIFT_KEYS, f"位移 {k} 跑不出来：{e}。选股类策略平移后，目标可能落在资产上市之前或终止之后；这类策略请改用同池随机")
             return
         stats.append(_statistic(spec.gate, M.compare(nav, bench.nav, spec.basis, cash)))
     actual = _statistic(spec.gate, M.compare(main.nav, bench.nav, spec.basis, cash))
@@ -119,7 +135,11 @@ def _shift_placebo(rep: RobustReport, spec: StudySpec, panel, main, bench, cfg, 
 
 def robust_report(spec: StudySpec, panel: Panel, main: Result, bench: Result, cfg: RunConfig, *,
                   run, run_targets, seed: int) -> RobustReport:
-    """主结果之外的全部稳健性指标。只有引擎与数据报的 LabError 记为缺失，其他异常照常抛出。"""
+    """主结果之外的全部稳健性指标。只有引擎与数据报的 LabError 记为缺失，其他异常照常抛出。
+
+    策略自己的 KeyError 也会照常抛出。常见原因：新上市资产当天在 close 里已有、在由它算出的字段里还没有，
+    两张表的列不同，不能拿一张表的代码直接去另一张表取值；先取两边都有的列，或用 reindex。
+    """
     rep = RobustReport()
     cash = cfg.cash if spec.basis.excess_over == "cash" else None
     window = {"start": spec.start, "end": spec.end}

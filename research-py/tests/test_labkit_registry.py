@@ -154,8 +154,8 @@ def test_default_paths_follow_injected_root_and_git_is_read_only(repo):
 def write_registry(lab, rows, texts=None, sha=None):
     lab.registry.parent.mkdir(parents=True, exist_ok=True)
     sha = sha or hashlib.sha256(lab.ledger.read_bytes()).hexdigest()
-    lab.registry.write_text(json.dumps({"ledgerSha256": sha, "rows": rows}))
-    lab.texts.write_text(json.dumps({"schemaVersion": 1, **(texts or {})}))
+    lab.registry.write_text(json.dumps({"ledgerSha256": sha, "studiesSha256": hashlib.sha256(b"").hexdigest(), "rows": rows}))
+    lab.texts.write_text(json.dumps({"schemaVersion": 1, "data": texts or {}}))
 
 
 def row(key, **kw):

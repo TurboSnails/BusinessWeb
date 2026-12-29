@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import pandas as pd
@@ -309,3 +309,112 @@ def test_now_accepts_timezone_and_cannot_go_back(tmp_path):
     assert decisions(tmp_path)[-1]["recorded_at"] == str(evening(day))
     with pytest.raises(ValueError, match="早于"):
         go(tmp_path, day, now=evening(CLOSE.index[39]))
+
+
+# ================================================================ 审查 R1
+def daily_rule(every: str = "day") -> Rule:
+    return Rule(lambda v, s: Decision({"S000": 1.0}), every=every, lookback=1, name="daily")
+
+
+@pytest.mark.parametrize("every, fill, known", [("day", FillRule(), 0), ("month_end", FillRule(lag_bars=None, month_day=3), 1)],
+                         ids=["每日决策次日成交", "月末决策下月第三日成交"])
+def test_unknown_fill_day_after_the_calendar_ended_asks_for_a_longer_one_R1(tmp_path, every, fill, known):
+    """行情和日历一起断更几周后再跑：成交日算不出来，不能当作没迟到。日历只到决策日之后 known 天。"""
+    at = CLOSE.index.get_loc(ts("2024-02-29"))
+    due, short, now = CLOSE.index[at], CLOSE.index[:at + known + 1], evening(CLOSE.index[70])
+    with pytest.raises(CalendarUnknown, match=f"{due.date()}.*日历.*{short[-1].date()}"):
+        go(tmp_path, due, calendar=short, now=now, strategy=daily_rule(every), fill=fill)
+    assert str(due.date()) not in [d["decided_on"] for d in decisions(tmp_path)]
+    assert daily(tmp_path).index[-1] == CLOSE.index[at - 1]                                 # 停在前一天，之前的已存
+    go(tmp_path, due, now=now, strategy=daily_rule(every), fill=fill)                       # 日历补长后如实标补录
+    assert {d["decided_on"]: d["late"] for d in decisions(tmp_path)}[str(due.date())] is True
+
+
+def test_unknown_fill_day_is_fine_while_the_calendar_reaches_now_R1(tmp_path):
+    """当天运行、日历只到当天：成交日还没到，不算迟到，也不报错。"""
+    day = CLOSE.index[40]
+    go(tmp_path, day, calendar=CLOSE.index[:41], strategy=daily_rule())
+    assert decisions(tmp_path)[-1]["decided_on"] == str(day.date()) and decisions(tmp_path)[-1]["late"] is False
+
+
+class PlainCost:
+    def __init__(self, bps):
+        self.bps = bps
+
+    def trade(self, date, asset, delta_w):
+        return self.bps / 1e4 * abs(delta_w)
+
+    def scaled(self, k):
+        return PlainCost(self.bps * k)
+
+
+@dataclass(frozen=True)
+class MyCost(PlainCost):
+    bps: float
+
+
+def test_cost_model_must_be_a_dataclass_R1(tmp_path):
+    """普通类只记得下类名，中途改费率查不出来，所以不让建档。"""
+    day = CLOSE.index[40]
+    panel = panel_until(day)
+
+    def start(costs):
+        return advance(tmp_path, rule(), panel, make_cfg(panel, costs=costs), start=START, now=evening(day))
+    with pytest.raises(ValueError, match="PlainCost.*dataclass"):
+        start(PlainCost(10))
+    assert not any(tmp_path.iterdir())
+    start(MyCost(10))
+    with pytest.raises(FrozenViolation, match="costs"):
+        start(MyCost(200))
+
+
+def set_key(section: str | None, key: str, value):
+    def change(text: str) -> str:
+        whole = json.loads(text)
+        part = whole if section is None else whole[section]
+        if value is None:
+            del part[key]
+        else:
+            part[key] = value
+        return json.dumps(whole, ensure_ascii=False)
+    return change
+
+
+@pytest.mark.parametrize("damage", [
+    lambda text: text[:200], lambda text: "", lambda text: "[]", set_key(None, "lines", None), set_key("engine", "cash", None),
+    set_key("engine", "cash", 1.5), set_key(None, "late_position", False), set_key("last_write", "daily.csv", ["x"]),
+], ids=["截断", "空文件", "不是对象", "缺键", "缺现金", "改现金", "改补录标记", "改待写行"])
+def test_damaged_state_file_is_refused_R1(tmp_path, damage):
+    go(tmp_path, CLOSE.index[40])
+    path = tmp_path / "state.json"
+    path.write_text(damage(path.read_text(encoding="utf-8")), encoding="utf-8")
+    before = {p.name: p.read_bytes() for p in tmp_path.iterdir()}
+    for act in (lambda: go(tmp_path, CLOSE.index[41]), lambda: check(tmp_path, CLOSE.index[41])):
+        with pytest.raises(FrozenViolation, match="state.json.*版本库恢复") as e:
+            act()
+        assert e.value.exit_code == EXIT_FROZEN
+    assert {p.name: p.read_bytes() for p in tmp_path.iterdir()} == before
+
+
+def test_report_counts_decisions_whose_rule_could_not_be_checked_R1(tmp_path):
+    """历史价整体变动后，每次决策读到的内容都变了：规则改没改都看不出来，报告要写明有多少次。"""
+    build(tmp_path, 50)
+    n = len(decisions(tmp_path))
+    clean = check(tmp_path, CLOSE.index[50])
+    assert (clean.checked, clean.unchecked) == (n, 0)
+    scaled = check(tmp_path, CLOSE.index[50], close=CLOSE * 0.99, strategy=rule(top=3))
+    assert scaled.exit_code == EXIT_OK and (scaled.checked, scaled.unchecked) == (0, n)
+
+
+def test_reading_more_without_changing_the_answer_is_not_a_rule_change_R1(tmp_path):
+    def also_reads_more():
+        base = rule()
+
+        def decide(view, state):
+            answer = base._decide(view, state)
+            view.history("close", 3)
+            return answer
+        return Rule(decide, every="week_end", lookback=21, name="fwd")
+    build(tmp_path, 50)
+    report = check(tmp_path, CLOSE.index[50], strategy=also_reads_more())
+    assert report.exit_code == EXIT_OK and report.revisions == () and report.unchecked == 0

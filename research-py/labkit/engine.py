@@ -17,7 +17,7 @@ from typing import Any, NamedTuple
 import numpy as np
 import pandas as pd
 
-from .errors import LeverageError, MissingPrice
+from .errors import CalendarUnknown, LeverageError, MissingPrice
 from .schedule import day, fill_date, is_decision_day, position
 from .types import (CASH, DECISION_COLUMNS, LEDGER_COLUMNS, WEIGHT_TOL, DayRow, Decision, EngineState, Panel, PendingOrder,
                     Result, RunConfig, Strategy)
@@ -71,6 +71,9 @@ class _Market:
         if table["asset"].duplicated().any():
             raise ValueError(f"terminations 里 {table['asset'][table['asset'].duplicated()].iloc[0]} 出现多次")
         if len(table):
+            for asset, *dates in zip(table["asset"], table["last_bar"], table["available_at"]):
+                if pd.isna(dates).any():
+                    raise ValueError(f"terminations 里 {asset} 的 last_bar 或 available_at 为空，这条终止永远不会生效；请补上日期")
             known = visible_from(table["available_at"], cal, panel.meta.close_time)
             after = cal.searchsorted(pd.DatetimeIndex(table["last_bar"]), side="right")
             for asset, start, ratio in zip(table["asset"], np.maximum(known, after), table["ratio"]):
@@ -155,7 +158,11 @@ class _FromStrategy:
                          fields=s.fields, features=s.features, lookback=s.lookback, seed=self.seed)
         where = str(view.date.date())
         state = _json_copy(book.strategy_state, where)
-        got = s.decide(view, _json_copy(state, where))          # 给副本：就地改传入的状态不算数
+        try:
+            got = s.decide(view, _json_copy(state, where))      # 给副本：就地改传入的状态不算数
+        finally:
+            if view.violation is not None:                      # 策略自己接住了也不算数
+                raise view.violation
         if got is None:
             got = Decision(None, state)
         return _Answer(got.target, _json_copy(got.state, where), got.note, (("state", digest(state)), *view.reads))
@@ -255,6 +262,8 @@ class Engine:
         if book.pos is not None:
             self._mark(book, pos, today)
         self._terminate(book, pos, today)
+        if not (nav := book.nav()) > WEIGHT_TOL * before:         # 归零后剩下的 1e-16 是浮点零头，不是钱
+            raise LeverageError(f"{date.date()} 净值从 {before:.6f} 降到 {nav:.6f}，无法继续")
         if self.cfg.hold == "constant":
             self._pull_back(book, pos, today)
         self._fill_due(book, pos, today)
@@ -342,10 +351,12 @@ class Engine:
         # 不动的部分：不在本单范围内的持仓，和卖不掉的旧仓。它先占额度，其余目标超出时按比例缩小
         fixed = (book.value != 0) & ~tradable
         room = 1 - math.fsum(old[fixed].tolist())
+        if room < WEIGHT_TOL:                                 # 满仓停牌时剩约 1e-16，买进去会成为卖不掉的尘埃仓
+            room = 0.0
         demand = math.fsum(want[scope & ~fixed].tolist())
         scale = 1.0
-        if not self.leverage and demand > room + WEIGHT_TOL:
-            scale = max(room, 0.0) / demand
+        if not self.leverage and demand > room + (WEIGHT_TOL if room else 0.0):
+            scale = room / demand
             today.flag("scaled_buys")
         new = np.where(tradable, want * scale, old)
         moved = np.flatnonzero(new != old).tolist()
@@ -356,14 +367,16 @@ class Engine:
             raise ValueError(f"{date.date()} 的成本模型给出负数或空值")
         cost = math.fsum(costs)
         # 成本由能动的部分承担（停牌的仓位动不了）；没有不动的部分时，就是净值乘（1 − 成本）再按目标分
-        shrink = 1 - cost / room if cost else 1.0
-        if shrink <= 0:
-            raise ValueError(f"{date.date()} 的成本 {cost:.6f} 超过可动用的资金")
+        if cost > WEIGHT_TOL and cost >= room:
+            raise ValueError(f"{date.date()} 的成本 {cost:.6f} 超过可动用的资金 {room:.6g}（其余是停牌或不在本单里的持仓）")
+        shrink = 1 - cost / room if cost and room else 1.0        # room 为 0 时只可能在卖尘埃仓，没有要分配的钱
         book.value[tradable] = new[tradable] * nav * shrink
         book.cash = nav * (1 - cost) - math.fsum(book.value[book.value != 0].tolist())
         book.priced[tradable] = pos
         after = np.where(tradable, new * (shrink / (1 - cost)), old / (1 - cost))
-        book.target = np.where(book.value != 0, after, 0.0)
+        # 不在本单范围内的资产保留原目标：constant 要拉回到原来定的权重，不是停牌期间漂移出来的权重。
+        # 在范围内却停牌的，原目标已被本单取代，记实际权重；否则复牌当天会先免费拉回，再按错的权重收费
+        book.target = np.where(book.value != 0, np.where(scope, after, book.target), 0.0)
         book.funded = True
 
         today.cost += cost
@@ -382,6 +395,13 @@ class Engine:
 
 
 # ---------------------------------------------------------------- 对外入口
+def _last_pos(end, cal: pd.DatetimeIndex) -> int:
+    """end 当天或之前最近一个交易日的位置。"""
+    if day(end) > cal[-1]:
+        raise CalendarUnknown(f"交易日历止于 {cal[-1].date()}，够不到 end={day(end).date()}；请把日历补长或改 end")
+    return int(cal.searchsorted(day(end), side="right")) - 1
+
+
 def step(state: EngineState, t, panel: Panel, strategy: Strategy, cfg: RunConfig) -> tuple[EngineState, DayRow]:
     """处理一个交易日。状态不改原对象；日期必须紧接在 state.date 之后。"""
     engine = Engine(panel, cfg, strategy=strategy)
@@ -413,7 +433,7 @@ def decisions_until(strategy: Strategy, panel: Panel, cfg: RunConfig, *, start, 
     """到 until 为止的全部决策，含 start 之前的预备决策。前视重放用。"""
     engine = Engine(panel, cfg, strategy=strategy)
     book = Book(init_state(), engine.m)
-    first, last = position(day(start), panel.calendar), panel.calendar.searchsorted(day(until), side="right") - 1
+    first, last = position(day(start), panel.calendar), _last_pos(until, panel.calendar)
     out = [engine.decide(book, p) for p in engine.warmup(first) if p <= last and engine.source.is_due(p)]
     out += [engine.advance(book, p).decision for p in range(first, last + 1)]
     return [d for d in out if d is not None]
@@ -421,7 +441,7 @@ def decisions_until(strategy: Strategy, panel: Panel, cfg: RunConfig, *, start, 
 
 def _run(engine: Engine, panel: Panel, start, end, state: EngineState | None, meta: dict[str, Any]) -> Result:
     cal = panel.calendar
-    first, last = position(day(start), cal), int(cal.searchsorted(day(end), side="right")) - 1
+    first, last = position(day(start), cal), _last_pos(end, cal)
     fresh = state is None or state.date is None
     book = Book(state or init_state(), engine.m)
     decisions = []

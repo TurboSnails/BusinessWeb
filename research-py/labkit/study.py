@@ -6,10 +6,7 @@
 
 from __future__ import annotations
 
-import ast
 import dataclasses
-import functools
-import gzip
 import hashlib
 import importlib.util
 import json
@@ -27,25 +24,30 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import pandas as pd
 
 from . import doctor, inputs, registry
+from .closure import FLOW_DIRS, FLOW_FILES, KERNEL, changed_files, hashes, import_closure, protected_files
 from .errors import EXIT_REFUSED, FrozenViolation, LabError, NotFrozen, ReplicationMismatch
-from .inputs import sha256_file, write_atomic, write_json
+from .hygiene import crowded, hygiene, tracked_names
+from .inputs import sha256_file, to_days, write_atomic, write_json
 from .registry import Lab, git
 from .types import Basis, Check, CheckResult, Result, StudySpec, Verdict
 
 TEMPLATES = Path(__file__).parent / "templates"
 PLACEHOLDER = re.compile(r"【待填[^】]*】")
-KERNEL = ("labkit", "factorlab")
 RESULT_FILES = ("runs", "runs.jsonl", "local", "verdict.json", "RESULTS.md")          # 复算期间要藏起来的
 RESULT_GLOBS = ("runs", "runs.jsonl", "results*.json", "verdict.json", "RESULTS.md", "nav*.csv", "trades*.csv", "local/*")
+RESULT_WORDS = {"result", "results", "equity", "nav", "trades", "summary"}        # 冻结前，任何子目录里叫这些名字的 json / csv 都算结果
 CORE_METRICS = {"nav": ("s.cagr", "s.maxdd", "b.cagr", "b.maxdd"), "trades": ("e.n", "e.mean")}
 HIDDEN_WHEN_PRIVATE = "@drop_best_year"        # 与全期一减就是最好那年的收益，接近原数据的年度文件
 VARIANTS = {"cost2x": "成本翻倍", "late": "晚一期", "drop_best_year": "去掉最好一年", "half1": "前半段", "half2": "后半段",
             "from2015": "2015 年起", "from2020": "2020 年起", "from2023": "2023 年起", "gfc": "2008 年危机（2007-10 至 2009-03）"}
 BLIND_SPOTS = ("输入的可知时间是否如实申报（要人工对照输入锁里的出处）", "样本是否漏掉已消失的标的（体检只看申报的等级）",
-               "数据商事后有没有改过历史数值", "定规则之前是否已经看过这段数据")
+               "数据商事后有没有改过历史数值", "定规则之前是否已经看过这段数据",
+               "parse 里的跨行计算有没有用到未来（检查时只提醒，不能证明）",
+               "只在极少数决策日发生的偷看（前视检查只抽约 10 个切点，可能漏掉）")
 MARKET_CLOCK = {"CN": ("Asia/Shanghai", 15), "HK": ("Asia/Hong_Kong", 16), "US": ("America/New_York", 16)}
 BOOTSTRAP_DRAWS = 2000
 
@@ -95,6 +97,14 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+def _read_json(path: Path, where: str = "") -> Any:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        raise LabError(f"{where or path.name} 第 {e.lineno} 行不是合法 JSON；多半是少了逗号、引号或括号，也可能没写完。"
+                       "照上一版改好，或用 git 找回") from e
+
+
 # ---------------------------------------------------------------- 研究目录
 @dataclass(frozen=True)
 class Study:
@@ -127,34 +137,53 @@ class Study:
         return inputs.is_private(self.dir)
 
 
+def _find(lab: Lab, id: str) -> Path:
+    """按登记编号找研究目录。别人的 study.json 写坏了不该连累这一项：跳过并提醒。"""
+    same, broken = [], []
+    for path in sorted(lab.research.glob("*/study.json")):
+        try:
+            if _read_json(path).get("id") == id:
+                same.append(path.parent)
+        except (LabError, AttributeError):
+            broken.append(path.parent.name)
+    if broken:
+        print(f"提醒：跳过了 study.json 读不出来的研究 {'、'.join(broken)}；要用它们先改好那份文件", file=sys.stderr)
+    if len(same) != 1:
+        raise LabError(f"找不到研究 {Path(id).name!r}；给出 docs/research 下的目录名，或先用 new 立项" if not same else
+                       f"{id} 对应 {len(same)} 个目录：{'、'.join(p.name for p in same)}；改用目录名")
+    return same[0]
+
+
+def _check_kind(kind: Any, engine: Any, confirm: Any, explore: Any, where: str = "") -> None:
+    """性质与候选数要相符：探索的等级上限、确认的名额都靠这几个字段。"""
+    if kind not in ("confirm", "explore") or engine not in ("labkit", "custom"):
+        raise LabError(f"{where}kind 只能是 confirm / explore，engine 只能是 labkit / custom（小写）；收到 {kind!r}、{engine!r}")
+    if type(confirm) is not int or type(explore) is not int or explore < 0 or (
+            confirm != 0 or explore < 1 if kind == "explore" else not 1 <= confirm <= registry.MAX_CONFIRM):
+        raise LabError(f"{where}候选数不对（confirm {confirm!r}，explore {explore!r}）：探索研究须 0 个确认、至少 1 个探索；"
+                       f"确认研究须 1 到 {registry.MAX_CONFIRM} 个确认")
+
+
 def open_study(lab: Lab, ref: str | Path) -> Study:
     """ref：目录、目录名或登记编号。"""
     folder = next((p for p in (Path(ref), lab.research / str(ref)) if (p / "study.json").is_file()), None)
-    if folder is None:
-        same = [p.parent for p in lab.research.glob("*/study.json") if json.loads(p.read_text(encoding="utf-8")).get("id") == str(ref)]
-        if len(same) != 1:
-            raise LabError(f"找不到研究 {Path(ref).name!r}；给出 docs/research 下的目录名，或先用 new 立项")
-        folder = same[0]
-    folder = folder.resolve()
-    try:
-        meta = json.loads((folder / "study.json").read_text(encoding="utf-8"))
-        missing = {"id", "slug", "title", "market", "method", "kind", "engine", "confirm", "explore", "plan", "data", "registered"} - set(meta)
-    except json.JSONDecodeError as e:
-        raise LabError(f"study.json 第 {e.lineno} 行不是合法 JSON；多半是少了逗号或引号") from e
+    folder = (folder or _find(lab, str(ref))).resolve()
+    meta = _read_json(folder / "study.json")
+    missing = {"id", "slug", "title", "market", "method", "kind", "engine", "confirm", "explore", "plan", "data", "registered"} - set(meta)
     if missing:
         raise LabError(f"study.json 缺字段 {sorted(missing)}；照 new 生成的样子补上")
+    _check_kind(meta["kind"], meta["engine"], meta["confirm"], meta["explore"], "study.json 的 ")
     if not folder.is_relative_to(lab.root.resolve()):
         raise LabError("研究目录不在这个仓库里；在研究所在的仓库运行")
     return Study(Lab(lab.root.resolve()), folder, meta)
 
 
 @contextmanager
-def study_lock(study: Study) -> Iterator[None]:
-    """同一研究同时只跑一条命令；拿到锁后先把上次复算被强行中断时藏起来的结果搬回来。"""
+def study_lock(study: Study) -> Iterator[bool]:
+    """同一研究同时只跑一条命令；拿到锁后先把上次复算被强行中断时藏起来的结果搬回来，给出有没有搬过。"""
     with registry.file_lock(registry.lock_path(study.lab, f"study-{study.dir.name}"),
                             busy=f"另一条命令正在处理 {study.dir.name}；等它结束再跑"):
-        _unhide(study)
-        yield
+        yield _unhide(study)
 
 
 # ---------------------------------------------------------------- 立项
@@ -166,12 +195,9 @@ def new(lab: Lab, slug: str, *, title: str, market: str, kind: str, engine: str,
     today = today or date.today()
     if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", slug):
         raise LabError(f"目录名 {slug!r} 只能用小写英文、数字和横线，例如 yearend-consumption")
-    if kind not in ("confirm", "explore") or engine not in ("labkit", "custom"):
-        raise LabError("kind 只能是 confirm / explore，engine 只能是 labkit / custom")
     confirm = (1 if kind == "confirm" else 0) if confirm is None else confirm
     explore = (0 if kind == "confirm" else 1) if explore is None else explore
-    if kind == "explore" and (confirm or explore < 1) or kind == "confirm" and not 1 <= confirm <= registry.MAX_CONFIRM or explore < 0:
-        raise LabError(f"候选数不对：探索研究须 0 个确认、至少 1 个探索；确认研究须 1 到 {registry.MAX_CONFIRM} 个确认")
+    _check_kind(kind, engine, confirm, explore)
     folder = lab.research / f"{slug}-{today.isoformat()}"
     plan = "PREREG.md" if factor_data else "PLAN.md"          # factorlab 的护栏只认文件名含 PREREG 的预注册
     registry.Entry(folder.name, plan, today.isoformat(), title, market, method, data, confirm, explore).check()
@@ -292,6 +318,9 @@ def _gate_checks(study: Study, gate: str, extra: Sequence[Check]) -> tuple[Check
     checks = (*main, *extra)
     if not checks:
         raise LabError("没有任何门槛；选一个 gate，或至少写一条 checks，否则判不出等级")
+    for c in checks:
+        if re.search(r"[|\n\r]", f"{c.id}{c.label}"):
+            raise LabError(f"门槛 {c.label!r}（编号 {c.id!r}）不能含竖线或换行：会弄乱判定书和登记簿的表格；换个写法")
     ids = [c.id for c in checks]
     if len(ids) != len(set(ids)):
         raise LabError(f"门槛编号重复：{sorted({i for i in ids if ids.count(i) > 1})}；改名")
@@ -312,248 +341,18 @@ def required_metrics(study: Study) -> tuple[str, ...]:
     return CORE_METRICS[_custom_settings(study)["output"] if study.custom else "nav"]
 
 
-# ---------------------------------------------------------------- 导入闭包与受保护哈希
-@dataclass
-class Closure:
-    files: list[Path] = field(default_factory=list)      # 仓库内、内核以外
-    kernel: list[Path] = field(default_factory=list)     # labkit / factorlab
-    external: set[str] = field(default_factory=set)      # 其余顶层模块名（含标准库）
-    strings: dict[Path, set[str]] = field(default_factory=dict)      # 代码里的字符串字面量，不含文档字符串
-    problems: list[str] = field(default_factory=list)
-
-
-def _resolve(base: Path, parts: Sequence[str]) -> list[Path] | None:
-    """模块名 → 沿途要执行的文件；找不到返回 None。"""
-    files, here = [], base
-    for part in parts:
-        if (here / f"{part}.py").is_file():
-            return [*files, here / f"{part}.py"]
-        here = here / part
-        if not here.is_dir():
-            return None
-        if (here / "__init__.py").is_file():
-            files.append(here / "__init__.py")
-    return files if files or any(here.glob("*.py")) else None
-
-
-@functools.lru_cache(maxsize=512)
-def _parsed(path: Path, mtime_ns: int) -> tuple[list, set[str]]:
-    """（导入清单，代码里的字符串）。内核文件每条命令要走好几遍，所以按修改时间缓存。"""
-    tree = ast.parse(path.read_text(encoding="utf-8"), filename=path.name)
-    docs = {id(n.value) for n in ast.walk(tree) if isinstance(n, ast.Expr)}
-    return list(_imports(tree)), {n.value for n in ast.walk(tree)
-                                  if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in docs}
-
-
-def _imports(tree: ast.AST) -> Iterator[tuple[int, int, str, tuple[str, ...]]]:
-    """（行号，相对层级，模块名，from 导入的名字）。模块名为空串且层级 0 表示动态导入、读不出名字。"""
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Import):
-            for a in node.names:
-                yield node.lineno, 0, a.name, ()
-        elif isinstance(node, ast.ImportFrom):
-            yield node.lineno, node.level, node.module or "", tuple(a.name for a in node.names)
-        elif isinstance(node, ast.Call):
-            name = node.func.attr if isinstance(node.func, ast.Attribute) else getattr(node.func, "id", "")
-            if name in ("import_module", "__import__"):
-                arg = node.args[0] if node.args else None
-                literal = arg.value if isinstance(arg, ast.Constant) and isinstance(arg.value, str) else ""
-                yield node.lineno, len(literal) - len(literal.lstrip(".")), literal.lstrip("."), ()
-            elif name in ("exec", "run_path", "run_module", "spec_from_file_location"):
-                found = [c.value for c in ast.walk(node) if isinstance(c, ast.Constant) and isinstance(c.value, str) and c.value.endswith(".py")]
-                yield node.lineno, 0, f"file:{found[0]}" if found else "", ()
-
-
-def import_closure(entry: Path, root: Path) -> Closure:
-    """从 entry 出发，递归列出会执行到的仓库内文件。解析不出来的导入记为问题，不静默漏掉。"""
-    out, todo, seen = Closure(), [entry.resolve()], set()
-    root, home = root.resolve(), entry.resolve().parent
-    package_root = Path(__file__).resolve().parents[1]
-    while todo:
-        path = todo.pop()
-        if path in seen:
-            continue
-        seen.add(path)
-        in_kernel = any(path.is_relative_to(package_root / k) for k in KERNEL)
-        (out.kernel if in_kernel else out.files).append(path)
-        found_imports, out.strings[path] = _parsed(path, path.stat().st_mtime_ns)
-        for line, level, module, names in found_imports:
-            where = f"{path.name}:{line}"
-            if module.startswith("file:"):
-                target = next((p for p in (path.parent / module[5:], root / module[5:]) if p.is_file()), None)
-                if target:
-                    todo.append(target.resolve())
-                elif not in_kernel:
-                    out.problems.append(f"{where} 按路径加载的 {module[5:]} 找不到，没法算进冻结哈希；写成相对本文件或仓库根的路径")
-                continue
-            if not module and not level:
-                if not in_kernel:
-                    out.problems.append(f"{where} 动态导入的名字不是写死的，没法算进冻结哈希；改成普通 import")
-                continue
-            parts = module.split(".") if module else []
-            if level:
-                bases = [path.parents[level - 1]]
-            elif parts[0] in KERNEL:
-                bases = [package_root]
-            else:
-                bases = [home, path.parent, root / "research-py", root]
-            top_is_std = not level and parts and parts[0] in sys.stdlib_module_names
-            found = None
-            for base in bases[:1] if top_is_std else bases:          # 标准库只会被入口同目录的同名文件盖住
-                found = _resolve(base, parts) if parts else [p for p in [base / "__init__.py"] if p.is_file()]
-                if found is None:
-                    continue
-                for name in names:
-                    found += _resolve(base, [*parts, name]) or []
-                break
-            if not level:
-                if found is None or parts[0] in KERNEL:
-                    out.external.add(parts[0])
-                if found is None and not top_is_std and importlib.util.find_spec(parts[0]) is None:
-                    out.problems.append(f"{where} 导入的 {module} 找不到，没法算进冻结哈希；把文件放进研究目录，或装好这个库")
-            todo += [p.resolve() for p in found or []]
-    out.files.sort(), out.kernel.sort()
-    return out
-
-
-def _protected(study: Study) -> tuple[dict[str, str], dict[str, str], list[str]]:
-    """（受保护：变了就拒绝运行，只记录，问题）。键是相对仓库根的路径。"""
-    closure = import_closure(study.entry, study.lab.root)
-    files = {study.plan, study.dir / "study.json", study.dir / inputs.LOCK_NAME, *closure.files}
-    protected = {p.relative_to(study.lab.root).as_posix(): sha256_file(p) for p in sorted(files)}
-    package_root = Path(__file__).resolve().parents[1]
-    used = {*Path(__file__).parent.glob("*.py"), *closure.kernel}
-    recorded = {f"research-py/{p.relative_to(package_root).as_posix()}": sha256_file(p) for p in sorted(used)}
-    recorded["research-py/uv.lock"] = sha256_file(package_root / "uv.lock")
-    return protected, recorded, closure.problems
-
-
-# ---------------------------------------------------------------- 许可与个人信息
-_SERIES_SUFFIX = {".csv", ".tsv", ".parquet", ".feather", ".pkl", ".npy", ".npz", ".xlsx", ".xls", ".gz", ".zip", ".html", ".svg",
-                  ".png", ".jpg", ".pdf"}
-_SERIES_KEYS = re.compile(r"(^|_)(nav|ret|return|pnl|price|close)s?($|_)|净值|收益", re.I)
-MAX_PUBLIC_POINTS = 12                         # 许可受限时，入库 JSON 里一串数字最多这么长：再长就是序列
-_PERSONAL = (
-    ("本机主目录路径", re.compile(r"(?<![\w.:/-])/(?:Users|home)/[\w.-]+|file:///(?:Users|home)/|[A-Z]:\\+Users\\")),
-    ("邮箱", re.compile(r"\b[\w.+-]+@(?!example\.)[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b")),
-    ("密钥", re.compile(r"\bAKIA[0-9A-Z]{16}\b|\bgh[pousr]_[A-Za-z0-9]{30,}|\bgithub_pat_\w{30,}|\bsk-[\w-]{20,}|\bxox[abprs]-[\w-]{10,}"
-                      r"|-----BEGIN [A-Z ]*PRIVATE KEY-----"
-                      r"|(?i:api[_-]?key|secret|token|password|passwd)[\"']?\s*[:=]\s*[\"']?[A-Za-z0-9_\-]{16,}")),
-)
-
-
-def _index_blobs(root: Path, names: Sequence[str]) -> dict[str, bytes]:
-    """暂存区里这些文件的内容；一次进程读完。"""
-    done = subprocess.run(["git", "cat-file", "--batch"], cwd=root, capture_output=True, check=True,
-                          input="".join(f":{n}\n" for n in names).encode())
-    out, at = {}, 0
-    for name in names:
-        end = done.stdout.index(b"\n", at)
-        head, at = done.stdout[at:end].split(), end + 1
-        if head[-1] == b"missing":
-            continue
-        size = int(head[2])
-        out[name] = done.stdout[at:at + size]
-        at += size + 1
-    return out
-
-
-def _names(study: Study, *args: str) -> set[str]:
-    return {x for x in git(study.lab.root, *args).split("\0") if x}
-
-
-def _json_fields(value: Any, path: str = "") -> Iterator[tuple[str, Any]]:
-    yield path, value
-    items = value.items() if isinstance(value, dict) else enumerate(value) if isinstance(value, list) else ()
-    for k, v in items:
-        yield from _json_fields(v, f"{path}[{k}]" if isinstance(value, list) else f"{path}.{k}".lstrip("."))
-
-
-def _looks_like_series(value: Any) -> bool:
-    def number(x):
-        return isinstance(x, (int, float)) and not isinstance(x, bool)
-
-    if isinstance(value, list) and len(value) > MAX_PUBLIC_POINTS:
-        return sum(map(number, value)) > MAX_PUBLIC_POINTS or any(
-            isinstance(x, dict) and any(_SERIES_KEYS.search(str(k)) and number(v) for k, v in x.items()) for x in value)
-    return isinstance(value, dict) and sum(number(v) and bool(re.match(r"\d{4}", str(k))) for k, v in value.items()) > MAX_PUBLIC_POINTS
-
-
-def hygiene(study: Study) -> list[str]:
-    """将要入库或已经入库的文件里，有没有受限数据、个人路径、邮箱、密钥。
-
-    工作区、暂存区、已跟踪三处都看：只查暂存区的话，提交之后就再也发现不了。
-    """
-    root, home = study.lab.root, str(Path.home())
-    lock = inputs.read_lock(study.dir)
-    private = study.private
-    staged = _names(study, "diff", "--cached", "--name-only", "--diff-filter=d", "-z")
-    tracked = _names(study, "ls-files", "-z", "--", study.rel)
-    untracked = _names(study, "ls-files", "-o", "--exclude-standard", "-z", "--", study.rel)
-    ok_inputs = {f"{study.rel}/inputs/{n}" for n, e in lock.items() if e["stored"] == "inputs" and e["redistributable"] is True}
-    secret_shas = {e["sha256"]: n for n, e in lock.items() if e["redistributable"] is not True}
-    out = []
-    blobs = _index_blobs(root, sorted(staged | tracked))
-    for name in sorted(staged | tracked | untracked):
-        mine = name.startswith(f"{study.rel}/")
-        short = name.removeprefix(f"{study.rel}/")
-        versions = [blobs[name]] if name in blobs else []
-        if mine and (root / name).is_file():
-            versions.append((root / name).read_bytes())
-        contents = set(versions)
-        for data in contents:
-            hit = secret_shas.get(hashlib.sha256(data).hexdigest())
-            if hit:
-                out.append(f"{short} 就是不可转发的输入 {hit}；取消暂存并移出仓库")
-        if not mine:
-            continue
-        if short.startswith("local/"):
-            out.append(f"{short} 在 local/ 里却进了 git；用 git rm --cached 取消跟踪")
-            continue
-        if private and name not in ok_inputs and Path(short).suffix.lower() in _SERIES_SUFFIX:
-            out.append(f"{short} 可能含受限数据的序列或图；输入许可不允许转发，移到 local/ 并取消跟踪")
-        for data in contents:
-            out += _scan_text(short, data, home, private)
-    return list(dict.fromkeys(out))
-
-
-def _scan_text(short: str, data: bytes, home: str, private: bool) -> list[str]:
-    if short.endswith(".gz"):
-        try:
-            data = gzip.decompress(data)
-        except (OSError, EOFError):
-            pass
-    text = data.decode("utf-8", errors="ignore")
-    try:
-        fields = list(_json_fields(json.loads(text))) if short.endswith(".json") else None
-    except ValueError:
-        fields = None
-    out = []
-
-    def places(match):
-        if fields is not None:
-            return [f"字段 {p or '最外层'}" for p, v in fields if isinstance(v, str) and match(v)] or (["某个字段名"] if match(text) else [])
-        return [f"第 {i} 行" for i, line in enumerate(text.splitlines(), 1) if match(line)]
-
-    for label, pattern in _PERSONAL:
-        spots = places(lambda s: bool(pattern.search(s)) or (label == "本机主目录路径" and home in s))
-        if spots:
-            out.append(f"{short} {spots[0]}有{label}；改成相对路径或删掉")
-    if private and fields is not None:
-        out += [f"{short} 字段 {p or '最外层'}是一串逐期数值；输入许可不允许转发，只留汇总数" for p, v in fields if _looks_like_series(v)][:1]
-    return out
-
-
 # ---------------------------------------------------------------- 检查
 @dataclass
 class CheckReport:
     problems: list[str] = field(default_factory=list)
     not_done: list[str] = field(default_factory=list)
+    reminders: list[str] = field(default_factory=list)               # 不挡流程，但要让人看见
     doctor: dict[str, list[dict]] = field(default_factory=dict)      # 表名 → 体检项
 
     def text(self) -> str:
         """只有通过与否、第一个不一致的日期和要改的地方；不含任何收益、净值或信号次数。"""
         lines = [f"✗ {p}" for p in self.problems] or ["通过：没有发现必须先改的问题"]
+        lines += [f"提醒 {x}" for x in self.reminders]
         lines += [f"提醒 [{table}] {i['id']}：{i['note']}（{i['n']} 处" + (f"，例如 {'、'.join(i['samples'])}" if i["samples"] else "") + "）"
                   for table, items in self.doctor.items() for i in items if i["level"] == "warn"]
         return "\n".join(lines + [f"没查 {x}" for x in self.not_done])
@@ -604,6 +403,22 @@ def _doctor(study: Study, tables: Mapping[str, pd.DataFrame], panel=None) -> dic
 
 def check(study: Study, kernel: Kernel) -> CheckReport:
     """冻结前后都能跑。不输出、不落盘任何收益。"""
+    with study_lock(study) as restored:
+        out = _check(study, kernel)
+        if restored:
+            out.reminders.insert(0, "上次复算中途被终止，已把当时藏起来的结果搬回研究目录；要继续就重跑 replicate")
+        if (study.dir / "FREEZE.json").exists():
+            out.reminders += unfrozen_note(changed_files(study, read_freeze(study)["protected"])[1])
+        return out
+
+
+def unfrozen_note(names: Sequence[str]) -> list[str]:
+    if not names:
+        return []
+    return [f"这些文件不在冻结记录里，改了也不会被发现：{'、'.join(Path(n).name for n in names)}。计算要用到就提交它们再跑 amend --reason；用不到可以不管"]
+
+
+def _check(study: Study, kernel: Kernel) -> CheckReport:
     out = CheckReport()
     if not study.plan.is_file() or not study.entry.is_file():
         out.problems.append(f"缺 {study.plan.name} 或 {study.entry.name}；照 new 生成的样子补上")
@@ -659,6 +474,7 @@ def _check_labkit(study: Study, kernel: Kernel, folder: Path, out: CheckReport) 
     for path in import_closure(study.entry, study.lab.root).files:
         out.problems += [f"{path.name}：{p}" for p in kernel.check_strategy_source(path)]
     report = kernel.check_study(study.entry, raw)
+    out.reminders += getattr(report, "notes", ())
     if report.status == "lookahead":
         out.problems.append(f"前视：改动某天之后的数据，之前的结果跟着变；第一个不一致的日期 {report.first_bad_date}（{report.what} {report.name}）。"
                             "检查可知时间、标准化和滚动窗口有没有用到未来")
@@ -672,7 +488,8 @@ def register(study: Study) -> str:
     m = study.meta
     with study_lock(study):
         frozen = (study.dir / "FREEZE.json").exists()
-        if m["confirm"] and not m["registered"]:                # 立项之后别人可能用掉了名额
+        own = registry.own_row(study.lab, study.dir.name)       # 上次登记到一半被中断：名额已经占着，不能再算一遍
+        if m["confirm"] and not m["registered"] and own is None:         # 立项之后别人可能用掉了名额
             rows, _ = registry.load(study.lab)
             s = registry.screen(rows, title=m["title"], market=m["market"], method=m["method"], confirm=m["confirm"], today=date.today())
             if s.quota_full and "quota" not in m["exception"]:
@@ -695,10 +512,12 @@ def foreign_ledger_lines(study: Study) -> int:
 # ---------------------------------------------------------------- 冻结
 def _uncommitted(study: Study, names: Sequence[str]) -> list[str]:
     root = study.lab.root
-    changed = _names(study, "status", "--porcelain", "-uall", "-z", "--", *names)
+    changed = tracked_names(study, "status", "--porcelain", "-uall", "-z", "--", *names)
     out = []
     for name in names:
-        if git(root, "cat-file", "-e", f"HEAD:{name}", check=False) is None:
+        if (root / name).is_symlink():
+            out.append(f"{Path(name).name} 是链接，git 只存了它指向哪里，没有存正文；换成真文件")
+        elif git(root, "cat-file", "-e", f"HEAD:{name}", check=False) is None:
             out.append(f"{Path(name).name} 没有提交")
         elif any(x[3:] == name for x in changed):
             out.append(f"{Path(name).name} 提交后又改过")
@@ -709,29 +528,52 @@ def read_freeze(study: Study) -> dict:
     path = study.dir / "FREEZE.json"
     if not path.exists():
         raise NotFrozen("还没冻结；先跑 freeze，再提交 FREEZE.json")
-    return json.loads(path.read_text(encoding="utf-8"))
+    return _read_json(path)
 
 
-def _changed(study: Study, frozen: Mapping[str, str]) -> list[str]:
-    now, _, problems = _protected(study)
-    return problems + [f"{Path(n).name}（{'新增' if n not in frozen else '删除' if n not in now else '内容变了'}）"
-                       for n in sorted(set(now) | set(frozen)) if now.get(n) != frozen.get(n)]
+def _match_ledger(study: Study) -> None:
+    """市场、方法、候选数要与登记那一行相同：登记成探索的，不能冻结前改成确认。"""
+    row, m = registry.own_row(study.lab, study.dir.name), study.meta
+    if row is None:
+        raise NotFrozen("登记簿里没有这项研究的行；先跑 register")
+    mine = {"编号": m["id"], "市场": m["market"], "方法": m["method"], "确认": str(m["confirm"]), "探索": str(m["explore"])}
+    differ = [f"{k} 登记的是 {row.get(k, '（没写）')}，study.json 是 {v}" for k, v in mine.items() if row.get(k) != v]
+    if differ:
+        raise Refused("study.json 与登记簿对不上：" + "；".join(differ) + "。把 study.json 改回登记时的样子；要改成别的性质或方法，就另立一项研究")
 
 
-def _seal(study: Study, kernel: Kernel, revisions: list[dict]) -> dict:
-    """公共部分：要求已提交、检查通过，再写 FREEZE.json。"""
-    protected, recorded, _ = _protected(study)
-    dirty = _uncommitted(study, list(protected))
+def _inspect(study: Study, kernel: Kernel, revisions: list[dict], first_commit: str | None = None) -> dict:
+    """要求与登记相符、已提交、检查通过，返回待写入的冻结记录。"""
+    _match_ledger(study)
+    protected, recorded, _ = protected_files(study)
+    public = [f"{study.rel}/inputs/{n}" for n, e in inputs.read_lock(study.dir).items() if e["stored"] == "inputs"]
+    dirty = _uncommitted(study, [*protected, *public])
     if dirty:
         raise NotFrozen("；".join(dirty) + f"。先提交：git add {study.rel} && git commit，再冻结")
-    report = check(study, kernel)
+    report = _check(study, kernel)
     if report.problems:
         raise Refused("检查没过，不能冻结：\n" + report.text())
-    record = {"schema": 1, "id": study.id, "frozen_at": _now(), "commit": git(study.lab.root, "rev-parse", "HEAD").strip(),
-              "protected": protected, "recorded": recorded, "revisions": revisions,
-              "check": {"not_done": report.not_done, "doctor": report.doctor}}
-    write_json(study.dir / "FREEZE.json", record)
-    return record
+    head = git(study.lab.root, "rev-parse", "HEAD").strip()
+    return {"schema": 1, "id": study.id, "frozen_at": _now(), "commit": head, "first_commit": first_commit or head,
+            "protected": protected, "recorded": recorded, "revisions": revisions,
+            "check": {"not_done": report.not_done, "doctor": report.doctor, "reminders": report.reminders}}
+
+
+def prereg_commit(study: Study) -> str:
+    """最初那次冻结时的提交，也就是预注册所在的提交；修订不改变它。"""
+    record = read_freeze(study)
+    return record.get("first_commit", record["commit"])
+
+
+def _results_in(study: Study) -> list[str]:
+    """目录里看着像结果的文件。"""
+    found = {p.relative_to(study.dir).as_posix() for g in RESULT_GLOBS for p in study.dir.glob(g)}
+    for path in study.dir.rglob("*"):
+        at = path.relative_to(study.dir)
+        if at.parts[0] != "inputs" and re.search(r"\.(json|csv)(\.gz)?$", at.name.lower()) and \
+                RESULT_WORDS & set(re.split(r"[^a-z]+", at.name.lower())):
+            found.add(at.as_posix())
+    return sorted(found)
 
 
 def freeze(study: Study, kernel: Kernel) -> dict:
@@ -740,10 +582,13 @@ def freeze(study: Study, kernel: Kernel) -> dict:
             raise FrozenViolation("已经冻结过；要改动请用 amend 并写明理由")
         if not study.meta["registered"]:
             raise NotFrozen("还没有正式编号；先跑 register")
-        results = sorted({p.relative_to(study.dir).as_posix() for g in RESULT_GLOBS for p in study.dir.glob(g)})
+        results = _results_in(study)
         if results:
-            raise NotFrozen(f"目录里已有结果 {results}，看过结果再冻结等于没冻结；移走它们，并在 {study.plan.name} 第 6 节写明算过什么")
-        return _seal(study, kernel, [])
+            raise NotFrozen(f"目录里已有结果 {results}，看过结果再冻结等于没冻结；移走它们，并在 {study.plan.name} 第 6 节写明算过什么。"
+                            "其实是输入数据的，用 lock 锁定，它会放到 inputs/")
+        record = _inspect(study, kernel, [])
+        write_json(study.dir / "FREEZE.json", record)
+        return record
 
 
 def _require_frozen(study: Study) -> dict:
@@ -751,7 +596,7 @@ def _require_frozen(study: Study) -> dict:
     name = f"{study.rel}/FREEZE.json"
     if _uncommitted(study, [name]):
         raise NotFrozen(f"FREEZE.json 还没提交，或提交后又改过；先提交：git add {name} && git commit")
-    changed = _changed(study, record["protected"])
+    changed, record["unfrozen"] = changed_files(study, record["protected"])
     if changed:
         raise NotFrozen("冻结之后这些文件变了：\n  " + "\n  ".join(changed) + "\n改回去；确实要改就提交改动，再跑 amend --reason")
     return record
@@ -763,24 +608,54 @@ def amend(study: Study, kernel: Kernel, *, reason: str) -> Path:
         raise Refused("修订要写理由：--reason \"哪里错了、怎么改的\"")
     with study_lock(study):
         record = read_freeze(study)
-        changed = _changed(study, record["protected"])
+        changed, new = changed_files(study, record["protected"])
+        changed += [f"{Path(x).name}（新增）" for x in new]
         if not changed:
             raise LabError("受保护的文件没有变化，不用修订；先改代码并提交，再跑 amend")
-        n = 1 + max((int(m.group(1)) for p in study.dir.glob("CLARIFY-*.md") if (m := re.fullmatch(r"CLARIFY-(\d+)\.md", p.name))), default=0)
-        done = [r["n"] for r in _runs(study) if r["status"] == "ok"]
+        used = [int(m.group(1)) for p in study.dir.glob("CLARIFY-*.md") if (m := re.fullmatch(r"CLARIFY-(\d+)\.md", p.name))]
+        n = 1 + max([*used, *(r["n"] for r in record["revisions"])], default=0)
+        done, cut = _seen_runs(study)
         revision = {"n": n, "at": _now(), "reason": reason.strip(), "changed": changed, "results_seen": bool(done), "runs_before": done}
-        _seal(study, kernel, [*record["revisions"], revision])
+        sealed = _inspect(study, kernel, [*record["revisions"], revision], prereg_commit(study))
         path = study.dir / f"CLARIFY-{n}.md"
         seen = f"已经有结果（第 {'、'.join(map(str, done))} 次运行），这次改动可能受结果影响" if done else "还没有算过结果"
+        seen += f"；第 {'、'.join(map(str, cut))} 次运行中途被终止，没有留下结果" if cut else ""
+        # 先写说明再写冻结记录：反过来的话，中断后说明再也补不上
         write_atomic(path, f"# 第 {n} 次修订（{study.id}）\n\n- 时间：{revision['at']}\n- 理由：{revision['reason']}\n"
                            f"- 当时：{seen}\n- 变动的文件：\n" + "".join(f"  - {c}\n" for c in changed))
+        write_json(study.dir / "FREEZE.json", sealed)
         return path
 
 
 # ---------------------------------------------------------------- 运行
 def _runs(study: Study) -> list[dict]:
-    path = study.dir / "runs.jsonl"
-    return [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x] if path.exists() else []
+    """运行流水。每次运行先记一行 started，结束再记一行 ok 或 failed。"""
+    path, out = study.dir / "runs.jsonl", []
+    for i, line in enumerate(path.read_text(encoding="utf-8").splitlines() if path.exists() else [], 1):
+        try:
+            out += [json.loads(line)] if line.strip() else []
+        except json.JSONDecodeError as e:
+            raise LabError(f"runs.jsonl 第 {i} 行读不出来，多半是上次写到一半被中断；打开它删掉这一行再跑（用 git diff 可以看出是哪次留下的）") from e
+    return out
+
+
+def _log(study: Study, entry: Mapping[str, Any]) -> None:
+    with open(study.dir / "runs.jsonl", "a", encoding="utf-8") as f:
+        f.write(json.dumps(entry, sort_keys=True) + "\n")
+
+
+def _written(study: Study) -> set[int]:
+    """runs/ 下已经写出结果的次数，不管流水里记没记上。"""
+    return {int(p.parent.name) for p in study.dir.glob("runs/*/results.json") if p.parent.name.isdigit()}
+
+
+def _seen_runs(study: Study) -> tuple[list[int], list[int]]:
+    """（有结果的运行，开始了却没有下文的运行）。"""
+    by_status: dict[str, set[int]] = {}
+    for r in _runs(study):
+        by_status.setdefault(r["status"], set()).add(r["n"])
+    done = by_status.get("ok", set()) | _written(study)
+    return sorted(done), sorted(by_status.get("started", set()) - done - by_status.get("failed", set()))
 
 
 def _series_dir(study: Study, n: int) -> Path:
@@ -822,7 +697,9 @@ def _run_labkit(study: Study, kernel: Kernel, folder: Path) -> Outcome:
     metrics, missing = dict(rep.metrics), dict(rep.missing)
     if spec.extra:
         got = spec.extra(_Context(panel, cfg, main, bench, dict(metrics), spec, kernel))
-        bad = [k for k in got if not k.startswith("e.")]
+        if not isinstance(got, Mapping):
+            raise LabError(f"extra 要返回 {{指标名: 数值}}，收到 {type(got).__name__}")
+        bad = [k for k in got if not str(k).startswith("e.")]
         if bad:
             raise LabError(f"extra 返回的名字要以 e. 开头：{bad}")
         metrics |= got
@@ -851,7 +728,7 @@ def _read_output(path: Path, columns: tuple[str, ...], dates: tuple[str, ...]) -
     if missing or table.empty:
         raise LabError(f"{path.name} 是空的或缺列 {missing}；要含 {'、'.join(columns)}")
     for c in dates:
-        table[c] = pd.to_datetime(table[c])
+        table[c] = to_days(table[c], f"{path.name} 的 {c} 列")
     if table[list(columns)].isna().any().any():
         raise LabError(f"{path.name} 有空值；补上，或去掉这些行并在预注册写明")
     return table
@@ -915,8 +792,6 @@ def _nav_metrics(table: pd.DataFrame, basis: Basis, *, segments: bool) -> tuple[
 
 def _trade_metrics(table: pd.DataFrame, *, segments: bool) -> tuple[dict, dict]:
     """逐笔净收益的统一口径：先按进场日平均，再检验，免得同一天的几十笔被当成独立样本。"""
-    import numpy as np
-
     from . import inference
     from .robust import GFC
 
@@ -956,6 +831,8 @@ def _trade_metrics(table: pd.DataFrame, *, segments: bool) -> tuple[dict, dict]:
 def _clean(metrics: Mapping[str, Any], missing: dict[str, str]) -> dict[str, float | None]:
     out = {}
     for name, value in metrics.items():
+        if value is not None and not isinstance(value, (int, float, np.number, np.bool_)):
+            raise LabError(f"指标 {name} 是 {type(value).__name__}，不是一个数；一个名字只放一个数，要存一串就拆开取汇总")
         if value is not None and not math.isfinite(value):
             value, missing[name] = None, missing.get(name, "算出来不是有限的数")
         out[name] = None if value is None else int(value) if isinstance(value, int) or type(value).__name__.startswith("int") else float(value)
@@ -973,10 +850,11 @@ def run(study: Study, kernel: Kernel) -> dict:
     with study_lock(study):
         frozen = _require_frozen(study)
         history = _runs(study)
-        n = 1 + max((r["n"] for r in history), default=0)
+        n = 1 + max([*(r["n"] for r in history), *_written(study)], default=0)
         started, clock = _now(), datetime.now()
         log = {"n": n, "at": started, "commit": git(study.lab.root, "rev-parse", "HEAD").strip(),
                "freeze": sha256_file(study.dir / "FREEZE.json"), "status": "failed"}
+        _log(study, {**log, "status": "started"})        # 先记再算：结果写好、记账之前被杀也看得出来
         try:
             with inputs.linked_inputs(study.dir) as folder:
                 got = _run_custom(study, folder) if study.custom else _run_labkit(study, kernel, folder)
@@ -985,6 +863,10 @@ def run(study: Study, kernel: Kernel) -> dict:
             if study.private:
                 private_metrics = {k: v for k, v in metrics.items() if HIDDEN_WHEN_PRIVATE in k}
                 metrics = {k: v for k, v in metrics.items() if k not in private_metrics}
+                many = crowded(metrics)
+                if many:
+                    raise Refused(f"指标 {many}，看着是逐期数值；输入许可不允许转发，结果没有写出。"
+                                  "extra 只返回多年汇总数；若本来就是汇总数，名字别用连续编号。改完提交再跑 amend")
             target, series = study.dir / "runs" / str(n), _series_dir(study, n)
             write_json(target / "results.json", {"metrics": metrics})
             series.mkdir(parents=True, exist_ok=True)
@@ -992,21 +874,24 @@ def run(study: Study, kernel: Kernel) -> dict:
                 table.to_csv(series / name, index=False)
             if private_metrics:
                 write_json(series / "private-metrics.json", {"metrics": private_metrics})
-            _, recorded, _ = _protected(study)
+            _, recorded, _ = protected_files(study)
             log |= {"status": "ok", "results_sha256": sha256_file(target / "results.json")}
             write_json(target / "run-meta.json", {
                 **log, "started_at": started, "seconds": round((datetime.now() - clock).total_seconds(), 1), "versions": _versions(),
                 "seed": got.seed, "flags": list(got.flags), "notes": list(got.notes), "missing": got.missing,
                 "private_metrics": sorted(private_metrics), "inputs": {k: e["sha256"] for k, e in inputs.read_lock(study.dir).items()},
                 "protected": frozen["protected"], "recorded": recorded,
+                "unfrozen": frozen["unfrozen"],
                 "kernel_changed": sorted(k for k in recorded if recorded[k] != frozen["recorded"].get(k))})
         finally:
-            with open(study.dir / "runs.jsonl", "a", encoding="utf-8") as f:
-                f.write(json.dumps(log, sort_keys=True) + "\n")
+            _log(study, log)
         _require_clean(study)
         same = [r for r in history if r["status"] == "ok" and r["freeze"] == log["freeze"]]
-        return {**log, "previous": same[-1]["n"] if same else None,
-                "identical": bool(same) and same[-1]["results_sha256"] == log["results_sha256"]}
+        last = same[-1] if same else None
+        old = study.dir / f"runs/{last['n']}/run-meta.json" if last else None
+        before = _read_json(old)["recorded"] if old and old.exists() else frozen["recorded"]
+        return {**log, "previous": last and last["n"], "identical": bool(last) and last["results_sha256"] == log["results_sha256"],
+                "kernel_changed": sorted(k for k in recorded if recorded[k] != before.get(k)), "unfrozen": frozen["unfrozen"]}
 
 
 def _require_clean(study: Study) -> None:
@@ -1030,32 +915,35 @@ def _latest_run(study: Study) -> tuple[int, dict]:
 
 def _all_metrics(study: Study, n: int) -> tuple[dict[str, float | None], set[str]]:
     """（全部指标，其中只存本机的名字）。"""
-    metrics = json.loads((study.dir / f"runs/{n}/results.json").read_text(encoding="utf-8"))["metrics"]
-    meta = json.loads((study.dir / f"runs/{n}/run-meta.json").read_text(encoding="utf-8"))
+    metrics = _read_json(study.dir / f"runs/{n}/results.json")["metrics"]
+    meta = _read_json(study.dir / f"runs/{n}/run-meta.json")
     hidden = set(meta["private_metrics"])
     if hidden:
         path = _series_dir(study, n) / "private-metrics.json"
         if not path.exists():
             raise LabError(f"本机没有 {path.relative_to(study.dir)}（受许可限制不入库）；在这台机器上重新 run 一次")
-        metrics |= json.loads(path.read_text(encoding="utf-8"))["metrics"]
+        metrics |= _read_json(path)["metrics"]
     return metrics, hidden
 
 
 # ---------------------------------------------------------------- 复算
 def _stash(study: Study) -> Path:
-    return registry.lock_path(study.lab, f"study-{study.dir.name}").with_suffix(".hidden")
+    """藏结果的目录放在各 worktree 共用的 git 目录里，名字带上本目录路径的哈希：别的 worktree 的结果不能搬到这里来。"""
+    here = hashlib.sha256(str(study.dir).encode()).hexdigest()[:12]
+    return registry.lock_path(study.lab, f"study-{study.dir.name}-{here}").with_suffix(".hidden")
 
 
-def _unhide(study: Study) -> None:
+def _unhide(study: Study) -> bool:
     stash = _stash(study)
     if not stash.exists():
-        return
+        return False
     for item in sorted(stash.iterdir()):
         target = study.dir / item.name
         if target.exists():
             raise LabError(f"复算期间研究目录里多出了 {item.name}，原来的结果还在 {stash.name}（git 公共目录下）；先移走多出的那份再重跑")
         shutil.move(item, target)
     stash.rmdir()
+    return True
 
 
 @contextmanager
@@ -1084,6 +972,9 @@ def _independent(study: Study, script: Path) -> None:
     forbidden = (study.entry.name, study.entry.stem if not study.custom else study.entry.name, "results.json", "runs.jsonl", "verdict.json")
     for path in closure.files:
         problems += [f"{path.name} 里提到了 {w}" for w in dict.fromkeys(forbidden) if any(w in s for s in closure.strings[path])]
+        if any(re.search(r"\.git(?!\w)", s) for s in closure.strings[path]):
+            problems.append(f"{path.name} 里提到了 .git，主结果可能从那里读到")
+        problems += [f"{path.name} 用了 {x}，不许运行别的程序" for x in sorted(closure.shell[path])]
     if problems:
         raise Refused("replicate.py 不够独立：\n  " + "\n  ".join(problems) + "\n照预注册重新写一遍，不要借用主实现")
 
@@ -1101,7 +992,7 @@ def replicate(study: Study) -> dict:
         main, hidden = _all_metrics(study, n)
         nav_path = _series_dir(study, n) / "nav.csv"
         main_nav = pd.read_csv(nav_path, parse_dates=["date"]).set_index("date")["nav"] if nav_path.exists() else None
-        script_sha = sha256_file(script)
+        used = hashes(_replica_files(study), study.lab.root)
         with inputs.linked_inputs(study.dir) as folder, tempfile.TemporaryDirectory(prefix="labkit-replica-") as tmp:
             out = Path(tmp) / "replica.json"
             with _hidden_results(study):
@@ -1139,7 +1030,7 @@ def replicate(study: Study) -> dict:
                     bad.append((float(gap.max()), f"逐日净值最大差 {gap.max():.6g}，在 {gap.idxmax().date()}"))
         numbers = [c["diff"] for c in compared.values() if c["diff"] is not None] + ([nav["max_diff"]] if nav else [])
         result = {"ok": not bad, "at": _now(), "tol": tol, "max_diff": max(numbers, default=None), "compared": compared, "nav": nav,
-                  "replicate_sha256": script_sha, "results_sha256": record["results_sha256"]}
+                  "replicate_files": used, "results_sha256": record["results_sha256"]}
         write_json(study.dir / f"runs/{n}/replicate.json", result)
         if bad:
             bad.sort(key=lambda x: x[0], reverse=True)
@@ -1148,10 +1039,29 @@ def replicate(study: Study) -> dict:
         return {"n": n, **result}
 
 
+def _replica_files(study: Study) -> set[Path]:
+    """复算用到的文件：replicate.py、它导入的，以及代码里提到名字的研究目录内文件。"""
+    closure = import_closure(study.dir / "replicate.py", study.lab.root)
+    said = [s for texts in closure.strings.values() for s in texts]
+    others = [p for p in study.dir.rglob("*") if p.is_file() and p.name not in FLOW_FILES
+              and p.relative_to(study.dir).parts[0] not in {*FLOW_DIRS, "inputs"}]
+    return {*closure.files, *(p for p in others if any(p.name in s for s in said))}
+
+
+def _replica_changed(study: Study, replica: Mapping[str, Any]) -> list[str]:
+    """复算之后又改过的文件。"""
+    script = study.dir / "replicate.py"
+    if not script.is_file():
+        return [script.name]
+    now = hashes(_replica_files(study), study.lab.root)
+    then = replica.get("replicate_files") or {f"{study.rel}/replicate.py": replica["replicate_sha256"]}      # 旧记录只有脚本自己
+    return [Path(n).name for n in sorted(now.keys() | then.keys()) if now.get(n) != then.get(n)]
+
+
 def _read_replica(path: Path) -> dict[str, float | None]:
     if not path.exists():
         raise LabError("replicate.py 没有写出结果；它要把一个 {指标名: 数值} 写到第二个参数给的路径")
-    data = json.loads(path.read_text(encoding="utf-8"))
+    data = _read_json(path, "replicate.py 的输出")
     if not isinstance(data, dict) or any(isinstance(v, bool) or not isinstance(v, (int, float, type(None))) for v in data.values()):
         raise LabError("replicate.py 的输出要是平铺的 {指标名: 数值}")
     return data
@@ -1194,16 +1104,18 @@ def judge(study: Study, kernel: Kernel) -> Verdict:
         frozen = _require_frozen(study)
         n, record = _latest_run(study)
         path = study.dir / f"runs/{n}/replicate.json"
-        replica = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-        if not replica or replica["results_sha256"] != record["results_sha256"] or \
-                replica["replicate_sha256"] != sha256_file(study.dir / "replicate.py"):
-            raise Refused("最近一次运行还没有复算，或复算之后 replicate.py 又改过；先跑 replicate")
+        replica = _read_json(path) if path.exists() else None
+        if not replica or replica["results_sha256"] != record["results_sha256"]:
+            raise Refused("最近一次运行还没有复算；先跑 replicate")
+        changed = _replica_changed(study, replica)
+        if changed:
+            raise Refused(f"复算之后 {'、'.join(changed)} 又改过；重新跑 replicate")
         if not replica["ok"]:
             raise Refused("第二份计算与主结果对不上，复算没过就不能判定；先查清差异，再跑 replicate")
         checks, _ = _definition(study)
         metrics, hidden = _all_metrics(study, n)
         verdict = kernel.judge(metrics, checks, exploratory=study.meta["kind"] == "explore", seen_data=study.meta.get("seen_data", True))
-        meta = json.loads((study.dir / f"runs/{n}/run-meta.json").read_text(encoding="utf-8"))
+        meta = _read_json(study.dir / f"runs/{n}/run-meta.json")
         not_done = _not_done(study, frozen, meta, replica, verdict.results)
         rows = []
         for r in verdict.results:
@@ -1262,9 +1174,12 @@ def _write_results(study, verdict, rows, metrics, hidden, meta, replica, frozen,
               + f"，最大差 {replica['max_diff']:.3g}，允许 {replica['tol']:g}。", "", "## 修订记录", ""]
     lines += [f"- 第 {r['n']} 次（{r['at'][:10]}）：{r['reason']}。{'当时已经有结果' if r['results_seen'] else '当时还没有结果'}；变动：{'、'.join(r['changed'])}"
               for r in frozen["revisions"]] or ["冻结后没有改过。"]
+    if meta.get("unfrozen"):
+        lines.append(f"- 运行时目录里有冻结记录之外的文件：{'、'.join(Path(x).name for x in meta['unfrozen'])}")
     if meta["kernel_changed"]:
         lines.append(f"- 冻结之后内核或依赖更新过：{'、'.join(meta['kernel_changed'])}")
     waived = [f"- 体检 [{t}] {i['id']}：{i['note']}" for t, items in frozen["check"]["doctor"].items() for i in items if i["level"] == "warn"]
+    waived += [f"- {x}" for x in frozen["check"].get("reminders", ())]
     lines += ["", "## 体检提醒", "", *(waived or ["没有。"]), "", "## 没做的检查", "", *(f"- {x}" for x in not_done)]
     lines += [f"- 说明：{x}" for x in (*meta["notes"], *(f"运行标记 {f}" for f in meta["flags"]))]
     block = "\n".join([*lines, "", END])
@@ -1284,6 +1199,32 @@ def ledger_conclusion(study: Study, verdict: Verdict) -> str:
     failed = [r.check.label for r in verdict.results if not r.passed]
     return f"{head}：" + (f"未过 {'、'.join(failed[:3])}" + (f"等 {len(failed)} 项" if len(failed) > 3 else "") if failed else "门槛全部过线") \
         + f"，见 [报告]({study.dir.name}/RESULTS.md)"
+
+
+def next_step(study: Study) -> str:
+    """检查通过之后该做什么，由目录里的文件推出。"""
+    name = study.dir.name
+    if not (study.dir / "FREEZE.json").exists():
+        return f"{'freeze' if study.meta['registered'] else 'register'} {name}"
+    record = read_freeze(study)
+    if changed_files(study, record["protected"])[0]:
+        return f"冻结之后改过文件：改回去，或提交改动再跑 amend {name} --reason …"
+    if _uncommitted(study, [f"{study.rel}/FREEZE.json"]):
+        return f"先提交 {study.rel}/FREEZE.json，再跑 run {name}"
+    try:
+        n, run_record = _latest_run(study)
+    except Refused:
+        return f"run {name}"
+    except FrozenViolation as e:
+        return str(e)
+    path = study.dir / f"runs/{n}/replicate.json"
+    replica = _read_json(path) if path.exists() else None
+    if not replica or not replica["ok"] or replica["results_sha256"] != run_record["results_sha256"] or _replica_changed(study, replica):
+        return f"replicate {name}"
+    verdict = study.dir / "verdict.json"
+    if not verdict.exists() or _read_json(verdict)["results_sha256"] != run_record["results_sha256"]:
+        return f"judge {name}"
+    return f"已经判定，看 {study.rel}/RESULTS.md；有新数据时跑 forward {name} --data-dir …"
 
 
 # ---------------------------------------------------------------- 前推
@@ -1306,7 +1247,7 @@ def forward(study: Study, kernel: Kernel, *, data_dir: Path, start: str | None) 
         begin = str(pd.Timestamp(start or now).date())
         saved = folder / "state.json"
         if saved.exists():                               # 建档时的起始日已冻结在前推目录里，续写沿用它
-            first = json.loads(saved.read_text(encoding="utf-8"))["frozen"]["start"]
+            first = _read_json(saved)["frozen"]["start"]
             if start and begin != first:
                 raise FrozenViolation(f"这项前推从 {first} 开始，建档后不能改成 {begin}；去掉 --start 就会接着往下写")
             begin = first

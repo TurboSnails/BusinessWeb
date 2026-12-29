@@ -231,3 +231,54 @@ def test_series_are_kept_for_local_only(full):
     _, rep = full
     assert {"s@cost2x", "b@cost2x", "s@late", "k"} <= set(rep.series)
     assert all(isinstance(v, pd.Series) for v in rep.series.values())
+
+
+# ---------------------------------------------------------------- 审查 R1
+def without_repeats(parts):
+    """同一策略的另一种写法：目标没变就返回「不动」。"""
+    spec, panel, main, bench, cfg = parts
+    rows, last = [], None
+    for t in main.decisions["target"]:
+        rows.append(None if t == last else t)
+        last = t
+    quiet = main.decisions.assign(target=pd.Series(rows, index=main.decisions.index, dtype=object))
+    assert 5 < sum(t is None for t in rows) < len(rows) - 5
+    return spec, panel, dataclasses.replace(main, decisions=quiet), bench, cfg
+
+
+def test_shift_placebo_is_the_same_when_unchanged_targets_are_left_out_R1():
+    parts = make("2015-01-01", "2019-12-31")
+    full_, quiet = report(parts), report(without_repeats(parts))
+    assert {k: quiet.metrics[k] for k in R.SHIFT_KEYS} == {k: full_.metrics[k] for k in R.SHIFT_KEYS}
+
+
+def test_shift_placebo_starts_at_the_first_target_R1():
+    """第一次给目标之前的「不动」不参与平移。"""
+    spec, panel, main, bench, cfg = make("2015-01-01", "2019-12-31")
+    targets = [None, None, *main.decisions["target"].iloc[2:]]
+    quiet = dataclasses.replace(main, decisions=main.decisions.assign(target=pd.Series(targets, dtype=object)))
+    calls = []
+
+    def spy(targets, *a, **k):
+        calls.append(targets)
+        return fake_run_targets(targets, *a, **k)
+    rep = report((spec, panel, quiet, bench, cfg), run_targets=spy)
+    assert rep.metrics["p.shift.total"] == len(targets) - 3
+    first = pd.Timestamp(main.decisions["decided_on"].iloc[2])
+    placebo = calls[-rep.metrics["p.shift.n"]:]
+    assert all(min(c) == first and None not in c.values() for c in placebo)
+
+
+def test_failed_shift_says_what_to_use_instead_R1():
+    parts = make("2015-01-01", "2019-12-31")
+    normal = 2                                                     # 恒定持有、2 倍成本的基准
+
+    def fails(targets, panel, cfg, *, start, end):
+        nonlocal normal
+        normal -= 1
+        if normal < 0:
+            raise MissingPrice("A 在 2016-01-04 无价")
+        return fake_run_targets(targets, panel, cfg, start=start, end=end)
+    rep = report(parts, run_targets=fails)
+    assert rep.metrics["p.shift"] is None
+    assert "无价" in rep.missing["p.shift"] and "上市" in rep.missing["p.shift"] and "同池随机" in rep.missing["p.shift"]

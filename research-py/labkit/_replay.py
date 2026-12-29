@@ -35,16 +35,22 @@ def replay(path: Path, raw: dict[str, pd.DataFrame], until: pd.Timestamp | None)
     try:
         panel = spec.build_panel(raw)
         strategy = spec.strategy()
-        last = pd.Timestamp(spec.end) if until is None else until
-        decisions = decisions_until(strategy, panel, spec.config(panel), start=spec.start, until=last)
+        cfg, last = spec.config(panel), pd.Timestamp(spec.end) if until is None else until
+        decisions = decisions_until(strategy, panel, cfg, start=spec.start, until=last)
+
+        def seen(table: pd.DataFrame):
+            return table, visible_from(table["available_at"], panel.calendar, panel.meta.close_time)
         tables = {"close": panel.close, **panel.extra}
         features = {n: panel.features[n].table.reset_index(drop=True) for n in strategy.features}
         return {
             "raw_time": dict(spec.raw_time), "close_time": panel.meta.close_time, "calendar": panel.calendar,
             "decisions": {d["decided_on"]: d["target"] for d in decisions},
-            "fields": {n: tables[n].loc[:last] for n in strategy.fields},
-            "features": {n: (t, visible_from(t["available_at"], panel.calendar, panel.meta.close_time))
-                         for n, t in features.items()}}
+            # close 用来估值和成交，现金、基准、终止表也直接进净值：策略没声明也要比
+            "fields": {n: tables[n].loc[:last] for n in dict.fromkeys(("close", *strategy.fields))},
+            "features": {n: seen(t) for n, t in features.items()},
+            "cash": cfg.cash.loc[:last].to_frame("cash"),
+            "benchmark": {pd.Timestamp(d): w for d, w in spec.benchmark(panel).items() if pd.Timestamp(d) <= last},
+            "terminations": seen(panel.terminations.reset_index(drop=True))}
     except LookaheadError as e:
         return {"lookahead": getattr(e, "date", pd.Timestamp(spec.start))}
 

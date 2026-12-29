@@ -311,7 +311,7 @@ def test_rerun_is_byte_identical_and_logged(done):
     meta = json.loads((study.dir / "runs/1/run-meta.json").read_text())
     assert {"commit", "started_at", "versions", "seed", "inputs", "protected", "recorded", "results_sha256"} <= set(meta)
     log = [json.loads(x) for x in (study.dir / "runs.jsonl").read_text().splitlines()]
-    assert [(x["n"], x["status"]) for x in log] == [(1, "ok"), (2, "ok")]
+    assert [(x["n"], x["status"]) for x in log] == [(1, "started"), (1, "ok"), (2, "started"), (2, "ok")]
     assert (study.dir / "runs/1/nav.csv").exists() and not (study.dir / "local").exists()
 
 
@@ -325,7 +325,7 @@ def test_failed_run_is_logged_too(frozen):
         S.run(study, Broken())
     S.run(study, FakeKernel())
     log = [json.loads(x) for x in (study.dir / "runs.jsonl").read_text().splitlines()]
-    assert [(x["n"], x["status"]) for x in log] == [(1, "failed"), (2, "ok")]
+    assert [(x["n"], x["status"]) for x in log] == [(1, "started"), (1, "failed"), (2, "started"), (2, "ok")]
 
 
 def test_private_series_stay_local(lab, tmp_path):
@@ -495,7 +495,8 @@ def test_judge_writes_everything(frozen):
 
 def test_failed_gate_is_not_upgraded(frozen):
     _, verdict, text = judged(frozen, FakeKernel(edge=-0.001))
-    assert "x.cagr_pp@cost2x" in verdict["not_done"][-6] and "x.cagr_pp、" not in verdict["not_done"][-6]
+    alone = next(x for x in verdict["not_done"] if x.startswith("第二份计算没有覆盖"))
+    assert "x.cagr_pp@cost2x" in alone and "x.cagr_pp、" not in alone
     assert verdict["grade"] == "不通过" and "未过" in text
 
 

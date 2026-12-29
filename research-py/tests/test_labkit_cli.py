@@ -200,6 +200,7 @@ def test_real_forward_continues_and_reports_revisions(lab, tmp_path, capsys, mon
     assert code == EXIT_OK and "推进到 2008-12-31" in out and "没有发现改动" in out, out
     code, out = forward(px.assign(close=px["close"].where(px["date"] != "2008-06-30", px["close"] * 1.01)))
     assert code == EXIT_OK and "数据修订" in out, out                       # 数据商改旧价：报告，但不算违规
+    assert "次因旧数据被改过没法核对" in out, out                             # 没核对到的次数要说出来
     p = study.dir / "study_def.py"
     p.write_text(p.read_text().replace("> close.mean() else {}", "<= close.mean() else {}"))
     code, out = forward(px)
@@ -216,7 +217,7 @@ def test_real_forward_continues_and_reports_revisions(lab, tmp_path, capsys, mon
 def test_forward_returns_the_check_exit_code(lab, capsys, monkeypatch, code):
     """退出码只听核对结果的，不由命令行自己推断。"""
     advanced = SimpleNamespace(last_date="2027-01-04", new_days=(), new_decisions=(), late_decisions=())
-    checked = SimpleNamespace(revisions=(), rule_changes=(), exit_code=code)
+    checked = SimpleNamespace(checked=0, unchecked=0, revisions=(), rule_changes=(), exit_code=code)
     monkeypatch.setattr(S, "open_study", lambda *_: SimpleNamespace(dir=Path("demo")))
     monkeypatch.setattr(S, "forward", lambda *a, **k: (advanced, checked))
     assert call(lab, capsys, FakeKernel(), "forward", "demo", "--data-dir", ".")[0] == code

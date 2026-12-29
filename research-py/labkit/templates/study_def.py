@@ -3,7 +3,7 @@
 import pandas as pd
 
 from labkit.costs import FlatCost, zero_cash
-from labkit.types import Basis, Decision, FillRule, Panel, PanelMeta, RunConfig, Schedule, StudySpec
+from labkit.types import Basis, Decision, FillRule, KnownAt, Panel, PanelMeta, RunConfig, Schedule, StudySpec
 
 
 def parse(paths):
@@ -31,6 +31,7 @@ class Rule:
     schedule = Schedule("month_end")
 
     def decide(self, view, state):
+        # 新上市的资产当天可能不在由价格算出的字段里，取值前先判断，例如 if "SPY" in 那一行.index
         close = view.history("close", 200)["SPY"]                            # 【待填：自己的规则】
         return Decision(target={"SPY": 1.0} if close.iloc[-1] > close.mean() else {})
 
@@ -51,7 +52,7 @@ def benchmark(panel):
 
 SPEC = StudySpec(
     parse=parse,
-    raw_time={"prices": "date"},           # 每张原始表哪一列是可知日期；calendar 不用写
+    raw_time={"prices": KnownAt("date", "close")},     # 每张原始表何时可知；只有公告日期的表写 "next_session"；calendar 不用写
     build_panel=build_panel,
     strategy=Rule,
     config=config,

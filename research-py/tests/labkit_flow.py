@@ -48,8 +48,9 @@ def make_repo(tmp_path) -> R.Lab:
 
 def sync_registry(lab, rows=()):
     lab.registry.parent.mkdir(parents=True, exist_ok=True)
-    lab.registry.write_text(json.dumps({"ledgerSha256": hashlib.sha256(lab.ledger.read_bytes()).hexdigest(), "rows": list(rows)}))
-    lab.texts.write_text("{}")
+    lab.registry.write_text(json.dumps({"ledgerSha256": hashlib.sha256(lab.ledger.read_bytes()).hexdigest(),
+                                        "studiesSha256": hashlib.sha256(b"").hexdigest(), "rows": list(rows)}))
+    lab.texts.write_text(json.dumps({"data": {}}))                       # 与生成脚本一样带外壳
 
 
 def prices() -> pd.DataFrame:

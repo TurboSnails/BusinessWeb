@@ -138,6 +138,17 @@ class Panel:
             raise ValueError(f"terminations 缺列 {sorted(missing)}")
 
 
+@dataclass(frozen=True)
+class KnownAt:
+    """原始表里哪一列说明「何时可知」，以及只有日期时怎么算。
+
+    close = 当天收盘即知（行情）；next_session = 只有公告日期，下一交易日才可见。带时刻的值按时刻算，与 rule 无关。
+    """
+
+    column: str
+    rule: Literal["close", "next_session"]
+
+
 BuildPanel = Callable[[Mapping[str, pd.DataFrame]], Panel]
 """每项研究提供：原始表 → 面板。前视重放会截断 / 打乱原始表后重新调用它。"""
 
@@ -302,7 +313,7 @@ class StudySpec:
     """每项研究的 study_def.py 里定义一个 SPEC。engine = "labkit" 的研究必填。"""
 
     parse: Callable[[Mapping[str, Any]], Mapping[str, pd.DataFrame]]   # 输入锁里的名字 → 路径；只转格式
-    raw_time: Mapping[str, str]            # 原始表名 → 可知日期列；"calendar" 表不用写
+    raw_time: Mapping[str, KnownAt | str]  # 原始表名 → 可知时间；只写列名等于 rule="close"；"calendar" 表不用写
     build_panel: BuildPanel
     strategy: Callable[[], Strategy]       # 工厂：每次重放都用新实例
     config: Callable[[Panel], RunConfig]

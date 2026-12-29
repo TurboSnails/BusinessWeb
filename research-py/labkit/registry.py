@@ -50,6 +50,10 @@ class Lab:
         return self.root / LEDGER
 
     @property
+    def studies(self) -> Path:
+        return self.root / "docs/research/short-term-studies.csv"
+
+    @property
     def registry(self) -> Path:
         return self.root / "public/data/research-registry.json"
 
@@ -79,7 +83,7 @@ def lock_path(lab: Lab, name: str) -> Path:
 @contextmanager
 def file_lock(path: Path, *, busy: str | None = None) -> Iterator[None]:
     """busy 给出时不等待，拿不到就以它报错。"""
-    with open(path, "a") as f:
+    with open(path, "a", encoding="utf-8") as f:
         try:
             fcntl.flock(f, fcntl.LOCK_EX | (fcntl.LOCK_NB if busy else 0))
         except BlockingIOError as e:
@@ -88,11 +92,23 @@ def file_lock(path: Path, *, busy: str | None = None) -> Iterator[None]:
 
 
 # ---------------------------------------------------------------- 读产物
-def _fresh(lab: Lab) -> dict | None:
-    if not (lab.registry.exists() and lab.texts.exists()):
+def _sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes() if path.exists() else b"").hexdigest()
+
+
+def _fresh(lab: Lab, *, just_built: bool = False) -> tuple[list[dict], dict[str, str]] | None:
+    """（登记行，全文）；与登记簿或短线明细表对不上就是过期。
+
+    明细表的哈希没写进产物时说不清新旧，按过期处理；刚生成完的那次除外，否则永远读不出来。
+    """
+    try:
+        data, texts = (json.loads(p.read_text(encoding="utf-8")) for p in (lab.registry, lab.texts))
+        rows, full = data["rows"], texts["data"]
+    except (OSError, ValueError, KeyError, TypeError):
         return None
-    data = json.loads(lab.registry.read_text(encoding="utf-8"))
-    return data if data.get("ledgerSha256") == hashlib.sha256(lab.ledger.read_bytes()).hexdigest() else None
+    studies = data.get("studiesSha256")
+    known = studies == _sha(lab.studies) or studies is None and just_built
+    return (rows, full) if known and data.get("ledgerSha256") == _sha(lab.ledger) else None
 
 
 def load(lab: Lab) -> tuple[list[dict], dict[str, str]]:
@@ -110,10 +126,10 @@ def load(lab: Lab) -> tuple[list[dict], dict[str, str]]:
         if done.returncode:
             raise LabError("登记数据生成失败；在仓库根目录跑 node scripts/build-research-registry.mjs 看原因："
                            + (done.stderr.strip().splitlines() or ["没有输出"])[-1][:200])
-        data = _fresh(lab)
+        data = _fresh(lab, just_built=True)
     if data is None:
         raise LabError("登记簿一直在变，生成的数据总是对不上；等别的会话写完再试")
-    return data["rows"], json.loads(lab.texts.read_text(encoding="utf-8"))
+    return data
 
 
 def search(rows: Sequence[Mapping], texts: Mapping[str, str], query: str) -> list[Mapping]:
@@ -203,6 +219,8 @@ class Entry:
         for label, text in (("题目", self.title), ("方法", self.method), ("数据说明", self.data)):
             if not text.strip() or re.search(r"[|\n\r〔〕]", text):
                 raise LabError(f"{label} {text!r} 不能为空，也不能含竖线、换行或〔〕：会弄乱登记表")
+        if re.search(r"[\[\]]", self.title):
+            raise LabError(f"题目 {self.title!r} 不能含方括号：登记簿里题目是链接，会被截断；改用圆括号")
         if re.search(r"[；;=]", self.method):
             raise LabError(f"方法 {self.method!r} 不能含分号或等号；写成 macro-timing 这样的短名")
         if self.market not in MARKETS:
@@ -222,12 +240,29 @@ def _origin_ledger(lab: Lab) -> str:
     return git(lab.root, "show", f"origin/main:{LEDGER}", check=False) or ""
 
 
+def _issued(lab: Lab) -> int:
+    """本机发出过的最大编号，记在各 worktree 共用的锁文件里：别的 worktree 的登记簿这里看不到。"""
+    path = lock_path(lab, "ledger")
+    text = path.read_text(encoding="utf-8").strip() if path.exists() else ""
+    return int(text) if text.isdigit() else 0
+
+
 def next_number(lab: Lab, text: str) -> int:
-    """工作区与 origin/main 两份登记簿的最大编号加一。不联网，origin/main 是上次 fetch 时的样子。"""
+    """工作区、origin/main 两份登记簿与本机发出过的最大编号加一。不联网，origin/main 是上次 fetch 时的样子。"""
     numbers = _numbers(text) + _numbers(_origin_ledger(lab))
     if not numbers:
         raise LabError(f"{LEDGER} 里没有任何登记行，取不了编号；先用 git 找回它")
-    return max(numbers) + 1
+    return max(*numbers, _issued(lab)) + 1
+
+
+def own_row(lab: Lab, folder: str) -> dict[str, str] | None:
+    """登记簿里链接指向这个研究目录的那一行：编号与机读标记的四项。没登记过返回 None。"""
+    for line in lab.ledger.read_text(encoding="utf-8").splitlines():
+        if (m := _ROW.match(line)) and f"]({folder}/" in line:
+            mark = re.search(r"〔(市场=[^〕]*)〕", line)
+            pairs = (x.split("=", 1) for x in mark.group(1).split("；") if "=" in x) if mark else ()
+            return {"编号": f"L-{m.group(1)}", **dict(pairs)}
+    return None
 
 
 def _plan_insert(lab: Lab, entry: Entry, text: str, frozen: bool) -> tuple[str, str]:
@@ -266,6 +301,7 @@ def register(lab: Lab, entry: Entry, *, frozen: bool = False) -> str:
                 return id
             if lab.ledger.read_bytes() != before:     # 别的会话不拿这把锁，写前再看一眼
                 continue
+            lock_path(lab, "ledger").write_text(str(max(_issued(lab), int(id[2:]))), encoding="utf-8")
             write_atomic(lab.ledger, after)
             return id
     raise LabError("登记簿一直在被别人改，没写进去；等别的会话写完再跑一次 register")

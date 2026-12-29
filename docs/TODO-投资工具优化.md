@@ -61,6 +61,14 @@
 - [x] 部署预算（2026-12-01，细节与逐工作流表见 `docs/data-maintenance.md`「部署预算」）：核实被 Ignored Build Step 取消的部署也计入 Vercel 每天 100 次额度，原「60 分钟内只改数据就跳过」从没省过额度、只让数据晚到，已默认关闭；11 个高频数据工作流提交前过时间戳闸门 `scripts/data-commit-gate.mjs`（只改时间戳且 20 小时内不提交）；页签/情绪工作流不再被每日分析迟到 10–13 小时的兜底排程连带；今天几星、同花顺晚间兜底 4 → 2 次。按 11-27、11-30 两个工作日回放，机器人提交 67 → 43、74 → 56（剩余主要是开发中的 push 重跑）。遗留：
   - [ ] 约 12-08 核对：按 Production 部署数看机器人每天 ≤ 50、不再有只改时间戳的 `data(...)` 提交、页签产物检查结论没变差；另核对 2026-12-02 起的 `deploy` 分支机制（Vercel 生产跟 `deploy`，`deploy-branch.yml` 快进、数据 60 分钟节流）：Vercel 部署应只来自 `deploy`、每天远低于 100；仍超则调大 `DATA_MIN_INTERVAL_MINUTES` 或收窄 `market-cycle` push 路径。
 
+### 研究内核 labkit（2026-12-29 起，用法见 [RESEARCH-WORKFLOW](research/RESEARCH-WORKFLOW.md)）
+
+- [ ] `factorlab/backtest.py:168` 的 `perf_stats` 算最大回撤漏了起点 1：首段就亏时回撤偏浅。它是预注册冻结的引擎文件，没有改；下次解冻时修，并核对引用它的结论。新研究用 `labkit.metrics`，没有这个问题。
+- [ ] 旧研究的回撤函数有 14 份漏了起点。7 份已复算，判定都不变（L-076 一处对照数字已更正）；剩下的没复算，不能说「结论不变」。清单和补跑办法见 `openspec/changes/archive/` 里 add-research-kernel 的 `research/D-local-audit.md` 3.2 节，先补死猫跳（约 24 分钟）。
+- [ ] 可转债双低前推：登记日已过、还没摘牌的转债，只靠清单里改写后的到期日剔除；清单没及时改写就会漏进名单。每月冻结名单时看一眼强赎公告。历史预期比原数字低约 0.1 个百分点，规则不改。
+- [ ] 核对两处 Ken French 原始文件（`docs/research/daily-recheck-2026-11-28/inputs/raw/`、`docs/research/defensive-tilt-2026-11-26/inputs/industry.json`）是否该留在仓库里，等用户定。新研究的这类文件只留本机。
+- L-411（年末消费增速）不通过，同类想法冷却到 2027-03-29。
+
 ### 牛熊周期面板（2026-10-17 起）
 
 - [ ] 完整策略验证与扩展数据接入：见[完整需求及交付范围](requirements/2026-10-17-cn-hk-market-cycle.md)。
