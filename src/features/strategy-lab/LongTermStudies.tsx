@@ -4,11 +4,12 @@ import world from '../../../docs/research/long-term-2026-12-29/summary.json'
 import currency from '../../../docs/research/long-term-currency-2026-12-29/summary.json'
 import transfer from '../../../docs/research/long-term-currency-transfer-2026-12-29/summary.json'
 import etf from '../../../docs/research/long-term-currency-etf-2026-12-29/summary.json'
+import allocation from '../../../docs/research/long-term-allocation-2026-12-29/summary.json'
 import domestic from '../../../docs/research/long-term-domestic-2026-12-29/results.json'
 import './long-term-studies.css'
 
 type Reading = { cagr: number; mdd: number }
-type Rules<T> = { B: T; E1: T; E2?: T }
+type Rules<T> = { B: T; E1: T; E2?: T; S?: T }
 type Window = Rules<Reading>
 type Study = {
   id: string
@@ -97,6 +98,20 @@ const studies: Study[] = [
       '延后一天 · 三倍成本 · 全期': etfPair(etf.stress['1996-07:2019-12'], true),
     },
   },
+  {
+    id: 'L-405', path: 'long-term-allocation-2026-12-29', title: '美股六成、美债四成，国债该选一年还是五年？',
+    rules: { E1: '按期限利差选债', E2: '计入滚降后选债', B: '固定五年债', S: '固定一年债' },
+    description: '每年 11 月末观察利率，12 月末换仓。五年期收益率高于一年时，利差规则选五年债，否则选一年债。另一条规则还估算利率曲线不变时，五年债变成四年债带来的价格变化。债券价格由收益率曲线估算。',
+    note: '63 年中两条规则只有三次选了不同期限。年化分别领先固定五年债 0.13 和 0.10 个百分点，最大回撤均加深 0.64 个百分点。两项年化差的区间都跨零，1994 年起均略落后。',
+    frequency: '月末',
+    periods: {
+      '1963 至 2025 年': allocation.main['1963-01:2025-12'],
+      '1963 至 1993 年': allocation.main['1963-01:1993-12'],
+      '1994 至 2025 年': allocation.main['1994-01:2025-12'],
+      '2019 至 2025 年': allocation.main['2019-01:2025-12'],
+      '三倍交易成本 · 全期': allocation.stress['1963-01:2025-12'],
+    },
+  },
 ]
 
 function percent(n: number) {
@@ -112,7 +127,7 @@ function Comparison({ study }: { study: Study }) {
   const [period, setPeriod] = useState(Object.keys(study.periods)[0])
   const [sort, setSort] = useState('return')
   const rows = study.periods[period]
-  const ordered = (['E1', 'E2', 'B'] as const)
+  const ordered = (['E1', 'E2', 'B', 'S'] as const)
     .flatMap(key => {
       const row = rows[key]
       return row ? [{ key, row }] : []

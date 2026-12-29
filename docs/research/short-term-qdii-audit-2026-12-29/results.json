@@ -1,0 +1,276 @@
+{
+  "requested": 1085,
+  "invalid": [],
+  "plans": 1082,
+  "supported": 1082,
+  "equal": 1082,
+  "conflicts": 0,
+  "changed": [],
+  "mismatched": [],
+  "basketMismatch": [
+    "2023-05-05"
+  ],
+  "boundary": [],
+  "preciseChanges": [],
+  "daysBefore": {
+    "2": 1082
+  },
+  "original": {
+    "n": 368,
+    "missed": 146,
+    "avoided": 221,
+    "cash": 1,
+    "gain": 0.625677838652147,
+    "free": 0.4272742690206893,
+    "strict": 0.651779097502634,
+    "stress": 0.7413066652078999
+  },
+  "verified": {
+    "n": 368,
+    "missed": 146,
+    "avoided": 221,
+    "cash": 1,
+    "gain": 0.625677838652147,
+    "free": 0.4272742690206893,
+    "strict": 0.651779097502634,
+    "stress": 0.7413066652078999
+  },
+  "originalSupported": {
+    "n": 368,
+    "missed": 146,
+    "avoided": 221,
+    "cash": 1,
+    "gain": 0.625677838652147,
+    "free": 0.4272742690206893,
+    "strict": 0.651779097502634,
+    "stress": 0.7413066652078999
+  },
+  "unsupported": {
+    "n": 0,
+    "missed": 0,
+    "avoided": 0,
+    "cash": 0,
+    "gain": null,
+    "free": null,
+    "strict": null,
+    "stress": null
+  },
+  "earlier": {
+    "n": 368,
+    "missed": 146,
+    "avoided": 221,
+    "cash": 1,
+    "gain": 0.625677838652147,
+    "free": 0.4272742690206893,
+    "strict": 0.651779097502634,
+    "stress": 0.7413066652078999
+  },
+  "fresh": {
+    "high": {
+      "n": 326,
+      "missed": 123,
+      "avoided": 202,
+      "cash": 1,
+      "gain": 0.820252754472004,
+      "free": 0.6223088129719633,
+      "strict": 0.8497167521927991,
+      "stress": 0.9345224744449647
+    },
+    "low": {
+      "n": 42,
+      "missed": 23,
+      "avoided": 19,
+      "cash": 0,
+      "gain": -0.8845941269972193,
+      "free": -1.0865652864106277,
+      "strict": -0.8845941269972193,
+      "stress": -0.7584160445845552
+    },
+    "missing": {
+      "n": 0,
+      "missed": 0,
+      "avoided": 0,
+      "cash": 0,
+      "gain": null,
+      "free": null,
+      "strict": null,
+      "stress": null
+    }
+  },
+  "phases": [
+    {
+      "first": "2022-06-07",
+      "full": {
+        "endCNY": 125553.85,
+        "fractionalPct": 27.27791541456641,
+        "n": 180,
+        "bought": 180,
+        "skipped": 0,
+        "unfilled": 0
+      },
+      "old": {
+        "endCNY": 167466.81,
+        "fractionalPct": 75.56258450242159,
+        "n": 180,
+        "bought": 120,
+        "skipped": 60,
+        "unfilled": 0
+      },
+      "pcf": {
+        "endCNY": 167466.81,
+        "fractionalPct": 75.56258450242159,
+        "n": 180,
+        "bought": 120,
+        "skipped": 60,
+        "unfilled": 0
+      },
+      "differenceCNY": 41912.96
+    },
+    {
+      "first": "2022-06-08",
+      "full": {
+        "endCNY": 117089.88,
+        "fractionalPct": 18.87651661775802,
+        "n": 180,
+        "bought": 180,
+        "skipped": 0,
+        "unfilled": 0
+      },
+      "old": {
+        "endCNY": 158051.47,
+        "fractionalPct": 65.03312728801905,
+        "n": 180,
+        "bought": 120,
+        "skipped": 60,
+        "unfilled": 0
+      },
+      "pcf": {
+        "endCNY": 158051.47,
+        "fractionalPct": 65.03312728801905,
+        "n": 180,
+        "bought": 120,
+        "skipped": 60,
+        "unfilled": 0
+      },
+      "differenceCNY": 40961.59
+    },
+    {
+      "first": "2022-06-09",
+      "full": {
+        "endCNY": 98880.66,
+        "fractionalPct": 0.8156633368584076,
+        "n": 180,
+        "bought": 180,
+        "skipped": 0,
+        "unfilled": 0
+      },
+      "old": {
+        "endCNY": 180328.75,
+        "fractionalPct": 93.96606988089735,
+        "n": 180,
+        "bought": 121,
+        "skipped": 59,
+        "unfilled": 0
+      },
+      "pcf": {
+        "endCNY": 180328.75,
+        "fractionalPct": 93.96606988089735,
+        "n": 180,
+        "bought": 121,
+        "skipped": 59,
+        "unfilled": 0
+      },
+      "differenceCNY": 81448.09
+    },
+    {
+      "first": "2022-06-10",
+      "full": {
+        "endCNY": 103921.44,
+        "fractionalPct": 5.152198187313406,
+        "n": 180,
+        "bought": 180,
+        "skipped": 0,
+        "unfilled": 0
+      },
+      "old": {
+        "endCNY": 172005.49,
+        "fractionalPct": 82.15658651143602,
+        "n": 180,
+        "bought": 117,
+        "skipped": 63,
+        "unfilled": 0
+      },
+      "pcf": {
+        "endCNY": 172005.49,
+        "fractionalPct": 82.15658651143602,
+        "n": 180,
+        "bought": 117,
+        "skipped": 63,
+        "unfilled": 0
+      },
+      "differenceCNY": 68084.05
+    },
+    {
+      "first": "2022-06-13",
+      "full": {
+        "endCNY": 152295.5,
+        "fractionalPct": 54.53203041262016,
+        "n": 180,
+        "bought": 180,
+        "skipped": 0,
+        "unfilled": 0
+      },
+      "old": {
+        "endCNY": 199098.44,
+        "fractionalPct": 109.25074895192304,
+        "n": 180,
+        "bought": 118,
+        "skipped": 62,
+        "unfilled": 0
+      },
+      "pcf": {
+        "endCNY": 199098.44,
+        "fractionalPct": 109.25074895192304,
+        "n": 180,
+        "bought": 118,
+        "skipped": 62,
+        "unfilled": 0
+      },
+      "differenceCNY": 46802.94
+    },
+    {
+      "first": "2022-06-14",
+      "full": {
+        "endCNY": 125247.01,
+        "fractionalPct": 27.25283541939143,
+        "n": 180,
+        "bought": 180,
+        "skipped": 0,
+        "unfilled": 0
+      },
+      "old": {
+        "endCNY": 178290.77,
+        "fractionalPct": 87.83865657189128,
+        "n": 180,
+        "bought": 118,
+        "skipped": 62,
+        "unfilled": 0
+      },
+      "pcf": {
+        "endCNY": 178290.77,
+        "fractionalPct": 87.83865657189128,
+        "n": 180,
+        "bought": 118,
+        "skipped": 62,
+        "unfilled": 0
+      },
+      "differenceCNY": 53043.76
+    }
+  ],
+  "inputs": {
+    "pcf.json.gz": "5c479bd245e84034fdb7d2aa18696d3b4604b06e3be9631e95a3c9b6bb1dc73d",
+    "events.json.gz": "b3960a56059e212563e3cdfbda23f9603fd9bf44f1e6ad75e90498d44a61bc15",
+    "prices.json.gz": "bdadf70a6354d06d4fd0f43333228be894879c610a63847934863b41001a8531",
+    "results.json": "f8eae555d5883f1e8016a704997fb3be9cd7a4950ae45ead50107f6431551b04"
+  }
+}

@@ -32,7 +32,7 @@ describe('短线策略回测分类', () => {
     expect(selectStrategies('', '做 T', 'evidence').some(item => item.sources.includes(159))).toBe(true)
     expect(selectStrategies('A 股选股', '阴缩阳放', 'evidence').some(item => item.sources.includes(173))).toBe(true)
     expect(selectStrategies('', '', 'recent').slice(0, 10).map(row => row.sources)).toEqual([
-      [402], [354, 356, 357, 361, 401], [400], [398], [397], [396], [394], [385, 386, 393], [391], [390],
+      [406], [362, 404], [378, 379, 381, 403], [402], [354, 356, 357, 361, 401], [400], [398], [397], [396], [394],
     ])
     expect(selectStrategies('海外市场', 'L-390', '5')[0]).toMatchObject({
       level: '有收益但未过线', sources: [390], metric: { days: 5, net: 0.281 },
@@ -49,7 +49,10 @@ describe('短线策略回测分类', () => {
     expect(selectStrategies('海外市场', 'L-400', 'recent')[0].metric).toMatchObject({ value: '−13.31 基点' })
     expect(selectStrategies('可转债', 'L-401', 'recent')[0].finding).toContain('3.78%')
     expect(selectStrategies('海外市场', 'L-402', 'recent')[0].metric).toMatchObject({ value: '−47.46 基点' })
-    for (const id of [396, 398, 400, 402]) expect(selectStrategies('', 'L-' + id, '5')).toHaveLength(0)
+    expect(selectStrategies('基金与指数', 'L-403', 'recent')[0].finding).toContain('1,082 个旧净值')
+    expect(selectStrategies('A 股选股', 'L-404', 'recent')[0].finding).toContain('28.26%')
+    expect(selectStrategies('海外市场', 'L-406', 'recent')[0].metric).toMatchObject({ value: '−21.97 基点' })
+    for (const id of [396, 398, 400, 402, 403, 404, 406]) expect(selectStrategies('', 'L-' + id, '5')).toHaveLength(0)
     for (const id of [388, 389, 392, 395]) expect(selectStrategies('', 'L-' + id, 'recent')).toHaveLength(0)
     expect(selectStrategies('A 股选股', 'L-387', '10')[0]).toMatchObject({
       level: '有收益但未过线', sources: [387], metric: { days: 10, net: 0.327 },
@@ -81,9 +84,9 @@ describe('短线策略回测分类', () => {
     })
     for (const days of ['5', '10']) expect(selectStrategies('', 'L-380', days)).toHaveLength(0)
     expect(selectStrategies('基金与指数', 'L-378', 'recent')[0]).toMatchObject({
-      level: '观察中', sources: [378, 379, 381], metric: { label: '513520 每次平均避损', value: '+0.626 个百分点' },
+      level: '观察中', sources: [378, 379, 381, 403], metric: { label: '513520 每次平均避损', value: '+0.626 个百分点' },
     })
-    expect(selectStrategies('基金与指数', 'L-379', 'recent').map(item => item.sources)).toEqual([[378, 379, 381]])
+    expect(selectStrategies('基金与指数', 'L-379', 'recent').map(item => item.sources)).toEqual([[378, 379, 381, 403]])
     expect(selectStrategies('', 'L-379', '5')).toHaveLength(0)
     expect(selectStrategies('', 'L-378', '5')).toHaveLength(0)
     expect(selectStrategies('', 'L-378', '10')).toHaveLength(0)
@@ -148,7 +151,7 @@ describe('短线策略回测分类', () => {
       level: '亏损或落后', sources: [363], metric: { label: '全期相对现金均值', value: '−332.39 元' },
     })
     expect(selectStrategies('A 股选股', '打新', 'evidence')[0]).toMatchObject({
-      level: '观察中', sources: [362], metric: { label: '每次申购期望净额', value: '+78.49 元' },
+      level: '观察中', sources: [362, 404], metric: { label: '每次申购期望净额', value: '+78.49 元' },
     })
     expect(selectStrategies('', 'L-362', '5')).toHaveLength(0)
     expect(selectStrategies('海外市场', 'L-360', '5')[0]).toMatchObject({
@@ -427,7 +430,7 @@ describe('短线策略回测分类', () => {
     expect(container.querySelector('.sr-return')).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: '观察中 11' }))
     expect(lit()).toBe(11)
-    fireEvent.click(screen.getByRole('button', { name: '全部 120' }))
+    fireEvent.click(screen.getByRole('button', { name: '全部 121' }))
     fireEvent.change(screen.getByLabelText('排序方式'), { target: { value: '10' } })
     const width = () => screen.getByText('+1.81%').parentElement!.querySelector('.sr-positive')!.getAttribute('width')!
     const globalWidth = width()
