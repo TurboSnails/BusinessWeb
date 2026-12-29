@@ -128,3 +128,16 @@
   .rules-plan-mobile summary b { margin-left:auto; }
   .rules-plan-mobile details p { margin:4px 0 8px; text-wrap:pretty; }
 }
+
+/* 电脑上：买入表把宽度让给「说明」，每一笔少折几行；四条规则两两并排，不用一路往下翻 */
+@media (min-width:1024px) {
+  .investment-plan .ip-buy-table { table-layout:fixed; }
+  .investment-plan .ip-buy-table th:nth-child(1) { width:17%; }
+  .investment-plan .ip-buy-table th:nth-child(2) { width:17%; }
+  .investment-plan .ip-buy-table th:nth-child(3) { width:14%; }
+  .investment-plan .ip-buy-table th:nth-child(5) { width:14%; }
+  .investment-plan .ip-buy-table .ip-num { white-space:normal; }
+}
+@media (min-width:1280px) {
+  .investment-plan.ip-rules-page .ip-rules { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
+}

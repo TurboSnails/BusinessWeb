@@ -14,3 +14,9 @@
 .tm-boards { margin: 0; padding: 0; list-style: none; line-height: 1.6; }
 .tm-boards small { margin-left: 6px; font-size: 0.78rem; }
 .tm-page .mm-table td.tm-reason { white-space: normal; min-width: 180px; color: var(--text-secondary); font-size: 0.85rem; }
+/* 电脑上：走势图和它的明细表并排，两张利率图并排 */
+@media (min-width: 1024px) {
+  .tm-duo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px; align-items: start; }
+  .tm-duo--even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tm-duo > * { margin-top: 0; min-width: 0; }
+}

@@ -254,7 +254,7 @@ export default function EtfListTable({ label, views, premiums, sort, onSort, asO
       <table className="ui-table etf-table">
         <colgroup>
           <col className="etf-col-name" /><col className="etf-col-trend" /><col className="etf-col-num" /><col className="etf-col-num" />
-          <col className="etf-col-num" /><col className="etf-col-profile" /><col /><col className="etf-col-links" />
+          <col className="etf-col-num" /><col className="etf-col-profile" /><col className="etf-col-note" /><col className="etf-col-links" />
         </colgroup>
         <thead>
           <tr>

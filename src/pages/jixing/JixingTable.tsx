@@ -19,6 +19,8 @@ import '../../styles/jixing-table.css'
 
 const fixed = (v: number | null): string => v === null ? '—' : v.toFixed(2)
 const percent = (v: number | null): string => v === null ? '—' : `${(v * 100).toFixed(1)}%`
+/** 表里放不下时只在斜杠后折行，日期不断开 */
+const historyCell = ({ since, count }: ValuationRow['peHistory']): JSX.Element => <><span className="jt-date">{since ?? '—'} /</span> {since ? count : 0}</>
 const historyLabel = ({ since, count }: ValuationRow['peHistory']): string => since ? `${since} / ${count}` : '— / 0'
 
 type Column = {
@@ -47,8 +49,8 @@ const COLUMNS: Column[] = [
   { key: 'status', label: '估值状态', value: r => r.status === null ? null : VALUATION_STATUS[r.status].order,
     render: r => <StatusBadge status={r.status} /> },
   { key: 'date', label: '数据日', value: r => r.date },
-  { key: 'peHistory', label: 'PE 起点 / 样本数', value: r => r.peHistory.count, render: r => historyLabel(r.peHistory) },
-  { key: 'pbHistory', label: 'PB 起点 / 样本数', value: r => r.pbHistory.count, render: r => historyLabel(r.pbHistory) },
+  { key: 'peHistory', label: 'PE 起点 / 样本数', value: r => r.peHistory.count, render: r => historyCell(r.peHistory) },
+  { key: 'pbHistory', label: 'PB 起点 / 样本数', value: r => r.pbHistory.count, render: r => historyCell(r.pbHistory) },
 ]
 
 function IndexDetail({ row, close }: { row: ValuationRow; close: () => void }): JSX.Element {

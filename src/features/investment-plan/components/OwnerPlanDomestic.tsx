@@ -117,7 +117,7 @@ export function OwnerPlanDomestic({ readings, fetcher }: { readings: Pick<Return
       {saved === null && <p>成交后再勾，只记在这台设备上。</p>}
       {held.length > 0 && <p>A 股基金卖掉以后，把「拿着」的勾去掉。</p>}
       <TableWrap label="境内逐笔金额">
-        <table className="ip-table ip-stack-table" data-testid="ip-owner-plan-domestic-table">
+        <table className="ip-table ip-stack-table ip-buy-table" data-testid="ip-owner-plan-domestic-table">
           <thead><tr><th scope="col">买什么</th><th scope="col">什么时候</th><th scope="col" className="ip-num">金额</th><th scope="col">说明</th><th scope="col">成交记录</th></tr></thead>
           <tbody>{rows.map(r => (
             <tr key={r.id}>

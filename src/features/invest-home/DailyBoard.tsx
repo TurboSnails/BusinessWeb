@@ -116,6 +116,7 @@ export function DailyBoard({ tasks, checking, nextReview, rules, dates, candidat
   const count = rows - hero.rest.filter(optional).length
   return <>
     <Hero hero={hero} rules={rules}/>
+    <div className="dr-pair">
     {dates !== undefined && <NextDates dates={dates} starting={hero.starting}/>}
     <section className="rf-section rf-panel" aria-label="今日投资事项">
       <div className="rf-panel__bar"><h2>另外留意</h2><p className="rf-sub">{count > 0 && `${count} 件 · `}模拟组合与本机记录 · 本机金额不显示</p></div>
@@ -125,6 +126,7 @@ export function DailyBoard({ tasks, checking, nextReview, rules, dates, candidat
       </ul> : <p className="rf-row">{checking ? '正在核对今天的事项…' : '没有其他事项。'}</p>}
       {onRetry && <button type="button" className="rf-btn dr-retry" onClick={onRetry}>重试穿透数据</button>}
     </section>
+    </div>
     {children}
     <nav className="dr-links" aria-label="相关工具">
       <Link className="rf-link" to={links.check}>组合智能体检</Link>

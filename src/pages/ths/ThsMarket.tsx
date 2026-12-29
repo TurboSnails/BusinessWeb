@@ -116,13 +116,13 @@ function SupplyCard({ data }: { data: ThsMarketData }): JSX.Element {
 
     <PlainFold id="ths-market-holder" half title="大股东买卖" plain={h.net === null ? `${monthSpan(h.month, data.asOf)}的金额暂时算不出来。` : `${monthSpan(h.month, data.asOf)}（增持是买、减持是卖）：${h.net < 0 ? '卖的比买的多' : '买的比卖的多'} ${yi(Math.abs(h.net))}元。和近 30 天的数不一样。`}>
     <h3 className="tm-sub">重要股东增减持（月度净额）</h3>
-    <MoodChart label="重要股东增减持月度净额" kind="bar" colorBy="sign" points={holder.map(m => ({ date: `${m.month}-01`, value: m.net }))} format={v => `${v.toFixed(2)} 亿`} tick={ym} />
+    <div className="tm-duo"><MoodChart label="重要股东增减持月度净额" kind="bar" colorBy="sign" points={holder.map(m => ({ date: `${m.month}-01`, value: m.net }))} format={v => `${v.toFixed(2)} 亿`} tick={ym} />
     <MoreRows total={holder.length} unit="个月"><TableWrap label="重要股东增减持月度汇总">
       <table className="mm-table">
         <thead><tr>{['月份', '增持', '减持', '净额', '记录', '估算', '无价'].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
         <tbody>{holder.map(m => <tr key={m.month}><td>{mmd(m.month)}</td><td className="num">{yi(m.increase)}</td><td className="num">{yi(m.decrease)}</td><td className={`num ${tone(m.net)}`}>{signedYi(m.net)}</td><td className="num">{m.records}</td><td className="num">{m.estimated}</td><td className="num">{m.unpriced}</td></tr>)}</tbody>
       </table>
-    </TableWrap></MoreRows>
+    </TableWrap></MoreRows></div>
     <p className="mm-method">{METHOD.holder}</p>
     </PlainFold>
 
@@ -143,13 +143,13 @@ function SupplyCard({ data }: { data: ThsMarketData }): JSX.Element {
 
     <PlainFold id="ths-market-funds" half title="新发基金" plain={n.shares === null ? `${mmd(n.month)}的份额还没统计全。` : `${mmd(n.month)}，新成立的基金募了 ${fix(n.shares)} 亿份。`}>
     <h3 className="tm-sub">新发基金规模</h3>
-    <MoodChart label="新成立基金月度募集份额" kind="bar" colorBy="sign" zeroBase points={funds.map(m => ({ date: `${m.month}-01`, value: m.shares }))} format={v => `${v.toFixed(2)} 亿份`} tick={ym} />
+    <div className="tm-duo"><MoodChart label="新成立基金月度募集份额" kind="bar" colorBy="sign" zeroBase points={funds.map(m => ({ date: `${m.month}-01`, value: m.shares }))} format={v => `${v.toFixed(2)} 亿份`} tick={ym} />
     <MoreRows total={funds.length} unit="个月"><TableWrap label="新发基金月度汇总">
       <table className="mm-table">
         <thead><tr>{['月份', '募集份额', '其中偏股', '基金数'].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
         <tbody>{funds.map(m => <tr key={m.month}><td>{mmd(m.month)}{m.complete === false ? <small>不完整</small> : null}</td><td className="num">{m.shares === null ? '—' : `${fix(m.shares)} 亿份`}</td><td className="num">{m.equityShares === null ? '—' : `${fix(m.equityShares)} 亿份`}</td><td className="num">{m.funds}</td></tr>)}</tbody>
       </table>
-    </TableWrap></MoreRows>
+    </TableWrap></MoreRows></div>
     <p className="mm-method">{METHOD.funds}</p>
     </PlainFold>
   </>
@@ -168,8 +168,8 @@ function RatesCard({ data }: { data: ThsMarketData }): JSX.Element {
       <div><dt>Shibor 隔夜</dt><dd>{ls ? fix(ls[1], 4) : '—'}</dd><small>{ls?.[0]}</small></div>
       <div><dt>Shibor 1 周</dt><dd>{ls ? fix(ls[2], 4) : '—'}</dd><small>{ls?.[0]}</small></div>
     </dl>
-    <MoodChart label="10 年期国债收益率" points={t.map(([date, v]) => ({ date, value: v }))} format={v => `${v.toFixed(3)}%`} tick={ym} />
-    <MoodChart label="Shibor 隔夜利率" points={s.map(([date, v]) => ({ date, value: v }))} format={v => `${v.toFixed(3)}%`} tick={ym} />
+    <div className="tm-duo tm-duo--even"><MoodChart label="10 年期国债收益率" points={t.map(([date, v]) => ({ date, value: v }))} format={v => `${v.toFixed(3)}%`} tick={ym} />
+    <MoodChart label="Shibor 隔夜利率" points={s.map(([date, v]) => ({ date, value: v }))} format={v => `${v.toFixed(3)}%`} tick={ym} /></div>
     <p className="mm-method">{METHOD.rates} 宏观 M2、社融与 LPR 见 <Link to="/monitor">宏观温度</Link>。</p>
   </PlainFold>
 }

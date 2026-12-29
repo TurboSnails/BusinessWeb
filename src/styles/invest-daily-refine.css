@@ -35,6 +35,14 @@
 :is(.dr-item, .dr-market) b { font-size: 15px; font-weight: 600; }
 .dr-retry { margin: 0 22px 16px; }
 
+/* 电脑上「接下来几件事」和「另外留意」并排，一屏看完；窄屏照旧上下排 */
+@media (min-width: 1280px) {
+  .dr-pair:has(> .nd) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px; margin-top: 20px; }
+  .dr-pair:has(> .nd) > * { margin: 0; }
+  .dr-pair .nd__list a { grid-template-columns: 9em minmax(0, 1fr); }
+  .dr-pair .dr-item { grid-template-columns: 56px minmax(0, 1fr) 16px; }
+}
+
 /* 模拟组合与本月规则 */
 .dr-two { margin-top: 16px; }
 .dr-two .rf-panel__head { min-height: 36px; }

@@ -6,6 +6,7 @@ import Earnings from './Earnings'
 import { calendar, item } from '../features/earnings/fixtures'
 import { OWNER_LINES } from '../features/investment-plan/ownerPortfolio'
 import { CANDIDATES_KEY } from '../features/candidates/store'
+import { MQ } from '../styles/breakpoints'
 
 // 2026-11-16（周一）美东上午：本周 = 11/16–11/20（条目日期按交易所当地日，不再用北京凌晨误判成周日）
 const NOW = new Date('2026-11-16T15:00:00Z')
@@ -75,6 +76,31 @@ describe('财报日历页', () => {
     expect(screen.getByTestId('earnings-plain').textContent).toContain('接下来是甲公司、乙公司，日期待确认，预计 12 月 8 日公布。')
     expect(line.textContent).toBe('最近的一批是 12/8（周二）：甲公司、乙公司。')
     expect(screen.queryByRole('region', { name: '本周最受关注' })).toBeNull()
+  })
+
+  it('这周没有要发的、下周有：直接打开下周；读者自己点过就听读者的', async () => {
+    vi.stubGlobal('fetch', okFetch(calendar()))
+    // 2026-11-09 起的这一周没有条目，条目都在下一周（11/16–11/20）
+    renderPage(new Date('2026-11-10T15:00:00Z'))
+    const next = await screen.findByRole('button', { name: '下周 11/16–11/20' })
+    expect(next.getAttribute('aria-pressed')).toBe('true')
+    expect(screen.getByRole('article', { name: '英伟达 财报' })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: '本周 11/9–11/13' }))
+    expect(next.getAttribute('aria-pressed')).toBe('false')
+    expect(screen.queryByRole('article', { name: '英伟达 财报' })).toBeNull()
+  })
+
+  it('电脑上家数不多时，卡片里的历史和待验证直接铺开；手机上收着', async () => {
+    const more = () => screen.getByRole('article', { name: '英伟达 财报' }).querySelector('details')!.open
+    vi.stubGlobal('fetch', okFetch(calendar()))
+    renderPage()
+    await screen.findByRole('article', { name: '英伟达 财报' })
+    expect(more()).toBe(false)
+    cleanup()
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q === MQ.lg, addEventListener: () => {}, removeEventListener: () => {} }))
+    renderPage()
+    await screen.findByRole('article', { name: '英伟达 财报' })
+    expect(more()).toBe(true)
   })
 
   it('A 股淡季：本周没有 A 股条目时说明下一个披露窗口', async () => {
@@ -159,7 +185,11 @@ describe('财报日历页', () => {
     renderPage(new Date('2026-11-18T02:00:00Z'))
     await screen.findByRole('article', { name: '英伟达 财报' })
     expect(screen.getByText('部分来源本次没有取到')).toBeTruthy()
-    expect(screen.getByText(/港交所披露易·董事会会议通告：HTTP 503；沿用 2026-11-12 的数据/)).toBeTruthy()
+    // 正文只说大白话；错误原文和日期收在页底「数据来源」里
+    expect(screen.getByText(/港交所披露易·董事会会议通告没更新，先用上次取到的/)).toBeTruthy()
+    const sources = screen.getByRole('heading', { name: '数据来源' }).closest('details')!
+    expect(sources.open).toBe(false)
+    expect(sources.textContent).toContain('最近成功 2026-11-12；HTTP 503')
     expect(screen.getByText('数据已 3 天未更新')).toBeTruthy()
     expect(screen.getByRole('note', { name: '数据更新时间' }).textContent).toContain('核验日期 2026-11-14')
   })

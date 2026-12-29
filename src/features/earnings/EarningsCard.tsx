@@ -110,8 +110,10 @@ function Details({ item, sources, localToday }: { item: EarningsItem; sources: R
 }
 
 /** 一家公司一次财报：日历格子里的紧凑卡片，展开看历史、情景与待验证项 */
-export function EarningsCard({ item, inPool, sources, showDate = false, localToday }: {
+export function EarningsCard({ item, inPool, sources, showDate = false, showMore = false, localToday }: {
   item: EarningsItem; inPool: boolean; sources: Record<string, SourceStatus>; showDate?: boolean
+  /** 历史、情景与待验证项直接铺开（电脑上、这周家数不多时） */
+  showMore?: boolean
   /** 该条交易所当地「今天」；传入后，过日无结果会标「日期已过，结果待核」 */
   localToday?: string
 }): JSX.Element {
@@ -145,7 +147,7 @@ export function EarningsCard({ item, inPool, sources, showDate = false, localTod
         </p>
       )}
       {isInLibrary(item) && <Link className="ec-sub" to={companyHref(item) + '#cd-earnings-track'}>查看事前预期存档</Link>}
-      <details className="ec-more">
+      <details className="ec-more" open={showMore}>
         <summary className="summary-plain">历史、情景与待验证</summary>
         <Details item={item} sources={sources} localToday={localToday} />
       </details>

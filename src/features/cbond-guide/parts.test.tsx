@@ -1,7 +1,8 @@
 import { cleanup, render } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Checklist, RiskAlert } from './parts'
 import type { BondAlert } from './types'
+import { MQ } from '../../styles/breakpoints'
 
 afterEach(cleanup)
 
@@ -83,6 +84,14 @@ describe('清单先露几只', () => {
     expect(container.querySelector('details > summary')?.textContent).toBe('还有 2 只，点开看')
     expect(container.querySelectorAll('li')).toHaveLength(5)
     expect(container.querySelectorAll('details li')).toHaveLength(2)
+  })
+
+  it('电脑上一次列全，没有要点开的', () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q === MQ.lg, addEventListener: () => {}, removeEventListener: () => {} }))
+    const { container } = render(<Checklist title="预览" rows={rows} limit={3} />)
+    expect(container.querySelector('details')).toBeNull()
+    expect(container.querySelectorAll('li')).toHaveLength(5)
+    vi.unstubAllGlobals()
   })
 
   it('上限为 0 时整组收起', () => {

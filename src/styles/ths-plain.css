@@ -1,6 +1,8 @@
 /* 同花顺七个长页面收短后共用：长表格只露前几条、收起块里的小间距（features/ths-plain） */
 .tp-more.is-clipped tbody tr:nth-child(n + 21),
 .tp-more.is-clipped > ul > li:nth-child(n + 21) { display: none; }
+/* 只露前 20 行时整块铺开，不再套一个小滚动框 */
+@media (min-width: 1024px) { .tp-more.is-clipped .ui-table-wrap--scroll { max-height: none; } }
 @media (max-width: 1023px) {
   .tp-more.is-clipped tbody tr:nth-child(n + 7),
   .tp-more.is-clipped > ul > li:nth-child(n + 7) { display: none; }

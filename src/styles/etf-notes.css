@@ -685,6 +685,17 @@ th[aria-sort='descending'] .etf-sort__icon { color: var(--accent-ink); }
   .etf-table-wrap.ui-table-wrap { overflow: visible; background: var(--bg-card); }
   .etf-table { min-width: 0; }
   .etf-table > thead th { top: var(--header-offset); }
+  /* 宽度让给权重：几项横着排，每只基金少占两三行；链接也横着排，长名字不再被切掉 */
+  .etf-table .etf-col-name { width: 140px; }
+  .etf-table .etf-col-trend { width: 122px; }
+  .etf-table .etf-col-num { width: 72px; }
+  .etf-table .etf-col-profile { width: auto; }
+  .etf-table .etf-col-note { width: 150px; }
+  .etf-table .etf-col-links { width: 136px; }
+  .etf-holdings { flex-flow: row wrap; gap: 1px 14px; }
+  .etf-holdings li { max-width: 100%; }
+  .etf-links { flex-flow: row wrap; gap: 0 12px; }
+  .etf-ref-link { min-height: 24px; white-space: normal; }
   .etf-table-wrap.ui-table-wrap--sticky .etf-table tbody th:first-child { position: static; box-shadow: none; }
   .etf-table-wrap.ui-table-wrap--sticky .etf-table > thead th:first-child { left: auto; box-shadow: none; }
 }
