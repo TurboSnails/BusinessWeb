@@ -146,7 +146,7 @@ describe('短线策略回测分类', () => {
     expect(selectStrategies('', 'L-364', '5')).toHaveLength(0)
     expect(selectStrategies('基金与指数', 'L-365', 'recent')[0].sources).toEqual([364, 365])
     expect(selectStrategies('', 'L-365', '5')).toHaveLength(0)
-    expect(selectStrategies('A 股选股', '打新', 'recent')[0].sources).toEqual([377])
+    expect(selectStrategies('A 股选股', '打新', 'recent').slice(0, 2).map(row => row.sources)).toEqual([[362, 404], [377]])
     expect(selectStrategies('A 股选股', 'L-363', 'recent')[0]).toMatchObject({
       level: '亏损或落后', sources: [363], metric: { label: '全期相对现金均值', value: '−332.39 元' },
     })
