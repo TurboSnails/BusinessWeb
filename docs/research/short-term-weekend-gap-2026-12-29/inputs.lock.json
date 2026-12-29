@@ -1,0 +1,16 @@
+{
+  "inputs": {
+    "XBTUSD_5.csv": {
+      "bytes": 68287750,
+      "date_range": null,
+      "fetched_at": "2026-12-29T10:22:20Z",
+      "license": "Kraken 公共历史行情，未核实再分发权限",
+      "redistributable": "unknown",
+      "rows": 1108598,
+      "sha256": "f97bed90bb2361fb2199abf3697304979489e49ae07c7aeccd4f48dc0a7bfdc6",
+      "source_url": "https://support.kraken.com/ca/articles/360047124832-downloadable-historical-ohlcvt-open-high-low-close-volume-trades-data",
+      "stored": "snapshot"
+    }
+  },
+  "schema": 1
+}
