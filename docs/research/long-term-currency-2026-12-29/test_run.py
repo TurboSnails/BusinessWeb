@@ -100,7 +100,9 @@ class FrozenPanel(unittest.TestCase):
             with (run.HERE / (name+".csv")).open() as f:
                 saved = list(csv.DictReader(f))
             self.assertEqual(len(saved), len(rows))
-            for a, b in zip(saved, rows):
+            self.assertFalse({"rf", "U", "U_nav", "U_usd", "U_local", "local12"} & saved[0].keys())
+            for a, b in zip(saved, run.core.public_rows(rows)):
+                self.assertEqual(a.keys(), b.keys())
                 for k, v in b.items():
                     if isinstance(v, str):
                         self.assertEqual(a[k], v)

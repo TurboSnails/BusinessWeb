@@ -203,7 +203,8 @@ describe('Home', () => {
     stubFetch(() => new Promise(() => {}))
     render(<MemoryRouter><Home /></MemoryRouter>)
     const box = screen.getByRole('region', { name: '这个月，规则这样说' })
-    const rules = await within(box).findAllByRole('listitem')
+    // MonthRuleRows 按需加载，首次编译和渲染可能跨过默认的一秒等待。
+    const rules = await within(box).findAllByRole('listitem', {}, { timeout: 10000 })
     expect(rules.map(item => within(item).getByRole('link').getAttribute('href'))).toEqual([
       '/invest/my-rules#rule-posture', '/invest/my-rules#rule-cbond',
       '/invest/my-rules#rule-refill', '/invest/my-rules#rule-broad',
@@ -211,7 +212,7 @@ describe('Home', () => {
     expect(within(box).getByRole('link', { name: /每条规则的读数和代价/ }).getAttribute('href')).toBe('/invest/my-rules')
     // 仍在验证的③④标「验证中」，①②不标
     expect(rules.map(item => within(item).queryByText('验证中') !== null)).toEqual([false, false, true, true])
-  })
+  }, 15000)
 
   it('「我最近在研究」列最近做完的 3 件事，用外行话，每件盖结论印章', () => {
     const sealText = { pass: '通过', partial: '部分成立', fail: '不通过', note: '记录' } as const

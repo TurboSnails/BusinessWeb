@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>巴西股市的阴缩阳放 · L-398</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f7f3;color:#182e37;font:16px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:780px;margin:auto;padding:26px 18px 45px}
+nav,.options,.buttons,.line{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+nav,small,.note,label{font-size:.88rem;color:#465e67}
+nav{border-bottom:1px solid #c3cdcc;padding-bottom:14px}
+a{color:#0a6563;text-underline-offset:4px}
+h1{font-size:clamp(1.38rem,5.5vw,2rem);line-height:1.32;margin:26px 0 10px}
+h2{font-size:1.04rem;margin:0 0 16px}
+p{margin:8px 0 20px}
+button,select{font:inherit;font-size:.95rem;padding:9px 15px;border:1px solid #bccbce;color:inherit;background:white;border-radius:6px;cursor:pointer}
+button[aria-pressed=true]{background:#1c4d57;color:white;border-color:#1c4d57}
+select{color:#182e37;max-width:100%}
+label{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+section{background:white;border:1px solid #d5dedd;border-radius:12px;padding:clamp(15px,3vw,26px);margin:16px 0}
+.line{margin-bottom:5px}
+.track{background:#eef2f1;height:12px;position:relative}
+.track:after{content:'';position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid #56727a}
+.bar{position:absolute;top:0;bottom:0;background:#007665}
+.bar.neg{background:#b44724}
+.item{margin-bottom:16px}
+#comparison{display:block;font-size:1.25rem;padding:12px 0 4px;border-top:1px solid #d5dedd}
+#detail{margin-bottom:0}
+#method{border-left:3px solid #1c4d57;padding:0 0 0 12px;margin:22px 0}
+@media(max-width:500px){main{padding:18px 12px}.buttons,label{width:100%}.buttons button,select{flex:auto;padding:9px 5px}.item .line{font-size:.9rem}}
+</style>
+<main>
+<nav><a href="RESULTS.md">← 回测报告</a><span>L-398　巴西 B3</span></nav>
+<h1>阴线缩量、阳线放量后，次日还能涨吗？</h1>
+<p>2016 年 1 月至 2023 年 10 月。收盘后看信号，下一交易日开盘买、末笔卖。每个信号日等权，图中单位均为基点，100 基点等于 1%。</p>
+<div class="options">
+<div class="buttons"><button data-rule="P0" aria-pressed="true">昨阴缩量今阳放量</button><button data-rule="P2" aria-pressed="false">十日反复出现</button></div>
+<label>样本<select id="part">
+<option value="main">全部配对</option><option value="ON">普通股</option><option value="PN">优先股</option><option value="pre">2020 年前</option><option value="post">2020 年起</option>
+</select></label></div>
+<div id="method"></div>
+<section aria-live="polite">
+<h2 id="count"></h2>
+<div id="chart"></div>
+<strong id="comparison"></strong>
+<div id="detail" class="note"></div>
+</section>
+<section>
+<h2>执行条件变化后，还能领先吗？</h2>
+<div id="stress"></div>
+<small>各项为信号净均减匹配股票毛均。延迟及开盘极值检查同时调整信号和对照。柱形中心为零，向左表示负值。不同样本的交易日期可能重合。</small>
+</section>
+<p class="note">同日、同股别、相近的日内涨幅与相同阴阳线条件下，比较有无量能配合的股票。日线不提供交易人身份。没有证据可据此判断谁在买入或卖出。</p>
+</main>
+<script>
+const data={"P0":{"ON":{"gross":-0.0008316560714272673,"net":-0.0038238934044903887,"bench":-0.0005783896023274044,"diff":-0.0032455038021629843,"grossDiff":-0.0002532664690998629,"double":-0.006228791272814044,"delay":-0.0030052775874106707,"edge":-0.002520286797077666,"days":1775,"signals":16751,"fills":16748,"win":0.39323943661971833},"PN":{"gross":0.00022418635004625018,"net":-0.002771991941566473,"bench":-0.00018498723197169303,"diff":-0.0025870047095947796,"grossDiff":0.00040917358201794337,"double":-0.00557422135128233,"delay":-0.0030598460706596445,"edge":-0.002603116866959911,"days":850,"signals":2372,"fills":2372,"win":0.4152941176470588},"all":{"gross":-0.0006347789723639876,"net":-0.003627663111414675,"days":1863,"signals":21839,"fills":21835,"win":0.3907675791733763},"main":{"gross":-0.000754051808006687,"net":-0.0037465386622641495,"bench":-0.0006154215258050749,"diff":-0.003131117136459075,"grossDiff":-0.00013863028220161203,"double":-0.006114653381979866,"delay":-0.0030054557160075954,"edge":-0.0024638821892250177,"days":1779,"signals":19123,"fills":19120,"win":0.3912310286677909},"t":-9.452760503819443,"p":1.0,"trim":-0.0034910974727337942,"pre":{"gross":-0.00021256383745765198,"net":-0.0032071403939631887,"bench":-2.397553002443656e-05,"diff":-0.0031831648639387517,"grossDiff":-0.0001885883074332155,"double":-0.006168784561351941,"delay":-0.0031888367397874327,"edge":-0.0023992872036663867,"days":928,"signals":9522,"fills":9521,"win":0.3900862068965517},"post":{"gross":-0.001344534577301052,"net":-0.004334742649318548,"bench":-0.0012603826116857242,"diff":-0.0030743600376328234,"grossDiff":-8.415196561532773e-05,"double":-0.00605562431681267,"delay":-0.0028054820496530852,"edge":-0.0025343218444522906,"days":851,"signals":9601,"fills":9599,"win":0.39247943595769685},"cumulative":-0.9990473463886489,"drawdown":-0.9991760248162656,"holm":1,"observe":false},"P2":{"ON":{"gross":-0.0010148255834331393,"net":-0.004006743297795276,"bench":-0.0007571037734631933,"diff":-0.0032496395243320833,"grossDiff":-0.00025772180996994586,"double":-0.006232608332270297,"delay":-0.003442418607335192,"edge":-0.002799816294532827,"days":1912,"signals":14852,"fills":14849,"win":0.3807531380753138},"PN":{"gross":-0.001356885811638136,"net":-0.004348327990934281,"bench":-0.0005673503541188761,"diff":-0.0037809776368154043,"grossDiff":-0.0007895354575192597,"double":-0.006763472332025807,"delay":-0.003271253192528853,"edge":-0.0030219665706592925,"days":1527,"signals":3410,"fills":3410,"win":0.3948919449901768},"all":{"gross":-0.0011301347340844444,"net":-0.004121772485446819,"days":1917,"signals":18341,"fills":18338,"win":0.37715179968701096},"main":{"gross":-0.0010883452916908294,"net":-0.004080107971176192,"bench":-0.0007231934108922307,"diff":-0.00335691456028396,"grossDiff":-0.00036515188079859853,"double":-0.00633972879705889,"delay":-0.003388033957857746,"edge":-0.0028631091540548236,"days":1916,"signals":18262,"fills":18259,"win":0.3768267223382046},"t":-13.122235268664415,"p":1.0,"trim":-0.003643536429546019,"pre":{"gross":-0.00085703080326598,"net":-0.0038495282256435152,"bench":-0.00024233650361568174,"diff":-0.003607191722027834,"grossDiff":-0.0006146942996502982,"double":-0.006590738504059167,"delay":-0.003177365786768541,"edge":-0.0028300952185573314,"days":968,"signals":9720,"fills":9719,"win":0.3574380165289256},"post":{"gross":-0.001324539832614093,"net":-0.004315552268302384,"bench":-0.001214194978659846,"diff":-0.0031013572896425377,"grossDiff":-0.00011034485395424701,"double":-0.006083423526619787,"delay":-0.0036031466051302677,"edge":-0.002896819586081799,"days":948,"signals":8542,"fills":8540,"win":0.39662447257383965},"cumulative":-0.9997014456723259,"drawdown":-0.9997512189731683,"holm":1,"observe":false}}
+const el=id=>document.getElementById(id)
+let rule='P0'
+const signed=x=>(x<0?'−':x>0?'+':'')+Math.abs(x*10000).toFixed(2)
+function chart(entries){
+ return entries.map(([name,x])=>{
+ const width=Math.abs(x)*10000/160*100
+ return '<div class="item"><div class="line"><span>'+name+'</span><b>'+signed(x)+'</b></div><div class="track"><div class="bar '+(x<0?'neg':'')+'" style="width:'+width+'%;left:'+(x<0?50-width:50)+'%"></div></div></div>'
+ }).join('')
+}
+function show(){
+ const r=data[rule][el('part').value]
+ el('method').textContent=rule==='P0'?'昨天收低于开，成交股数减少。今天收高于开，成交股数增加。':'十根日 K 中至少三阴三阳。阴线缩量、阳线放量各占同类至少三分之二，阳线均量达到阴线的 1.3 倍。'
+ el('count').textContent=r.days.toLocaleString('zh-CN')+' 个信号日，'+r.signals.toLocaleString('zh-CN')+' 笔配对信号'
+ el('chart').innerHTML=chart([['信号股毛均',r.gross],['对照股毛均',r.bench],['信号股净均',r.net]])
+ el('comparison').textContent='信号净均减对照毛均 '+signed(r.diff)+' 基点'
+ el('detail').textContent='不计成本时相差 '+signed(r.grossDiff)+' 基点。按单边 15 基点计费，信号组合盈利的日期占 '+(r.win*100).toFixed(2)+'%。'
+ el('stress').innerHTML=chart([['交易成本翻倍',r.double],['双方延迟一个交易日',r.delay],['开盘为最高或最低时不成交',r.edge]])
+}
+const buttons=document.querySelectorAll('[data-rule]')
+buttons.forEach(btn=>btn.onclick=()=>{rule=btn.dataset.rule;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));show()})
+el('part').onchange=show
+show()
+</script>
+</html>

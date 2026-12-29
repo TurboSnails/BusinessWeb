@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import world from '../../../docs/research/long-term-2026-12-29/summary.json'
 import currency from '../../../docs/research/long-term-currency-2026-12-29/summary.json'
+import transfer from '../../../docs/research/long-term-currency-transfer-2026-12-29/summary.json'
 import domestic from '../../../docs/research/long-term-domestic-2026-12-29/results.json'
 import './long-term-studies.css'
 
@@ -56,6 +57,20 @@ const studies: Study[] = [
     periods: {
       ...currency.main,
       '三倍交易成本 · 全期': currency.stress['1981-2025'],
+    },
+  },
+  {
+    id: 'L-395', path: 'long-term-currency-transfer-2026-12-29', title: '换到另外七个市场，汇率规则还有效吗？',
+    rules: { E1: '实际汇率最弱五地', E2: '本币股市最强五地', B: '七地等权' },
+    description: '每半年从奥地利、丹麦、芬兰、中国香港、爱尔兰、新西兰、新加坡选出过去一年实际有效汇率变化率最低的五地。原先先选七地再选股市的规则，在这里相当于只看本币股市涨幅。',
+    note: '共同期内按汇率选股市，年化领先 1.00 个百分点，95% 区间为 −0.42 至 +2.45。若从 1991 年起算，领先缩至 0.60 个百分点。2022 年起略落后。两组市场仍受同一时期的全球行情影响。',
+    frequency: '月末',
+    periods: {
+      '1992 年 7 月至 2025 年底': transfer.main['1992-07:2025-12'],
+      '1992 年 7 月至 2008 年底': transfer.main['1992-07:2008-12'],
+      '2009 至 2025 年': transfer.main['2009-01:2025-12'],
+      '2022 至 2025 年': transfer.main['2022-01:2025-12'],
+      '三倍交易成本 · 全期': transfer.stress['1992-07:2025-12'],
     },
   },
 ]

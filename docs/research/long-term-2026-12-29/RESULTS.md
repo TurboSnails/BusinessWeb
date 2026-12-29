@@ -58,4 +58,6 @@ python3 -B run.py
 python3 -B -m unittest -v test_run.py
 ```
 
-[summary.json](summary.json) 含输入 SHA-256、常规和三倍成本各阶段指标、稳健性结果；[signals.csv](signals.csv) 含每年 14 国信号与目标权重；[monthly.csv](monthly.csv) 含月度净收益、净值、买卖金额比例和 RF；[annual.csv](annual.csv) 给出各年净收益。收益、回撤等按小数保存。测试覆盖信号滞后、费用、漂移、峰值、回归及输出一致性，并用逐国全年复利独立复核逐月持有计算。
+[summary.json](summary.json) 含输入 SHA-256、常规和三倍成本各阶段指标、稳健性结果；[signals.csv](signals.csv) 含每年信号窗口与目标权重；[monthly.csv](monthly.csv) 含月度净收益、净值和买卖金额比例；[annual.csv](annual.csv) 给出各年净收益。收益、回撤等按小数保存。测试覆盖信号滞后、费用、漂移、峰值、回归及输出一致性，并用逐国全年复利独立复核逐月持有计算。
+
+依据 [Ken French 数据库的使用说明](https://mba.tuck.dartmouth.edu/pages/faculty/Ken.French/data_library.html)，研究附件保留组合结果与目标权重，省略单国股票收益、美国单国对照路径和短债逐月利率。美国对照仍列汇总统计。

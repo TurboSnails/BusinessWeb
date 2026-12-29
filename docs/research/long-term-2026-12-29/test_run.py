@@ -82,7 +82,9 @@ class TestFrozenFiles(unittest.TestCase):
             with (run.HERE / filename).open() as f:
                 saved = list(csv.DictReader(f))
             self.assertEqual(len(saved), len(data))
-            for row, record in zip(saved, data):
+            self.assertFalse({"rf", "U", "U_nav", "return36", "beta36"} & saved[0].keys())
+            for row, record in zip(saved, run.public_rows(data)):
+                self.assertEqual(row.keys(), record.keys())
                 for k, v in record.items():
                     if isinstance(v, str):
                         self.assertEqual(row[k], v)

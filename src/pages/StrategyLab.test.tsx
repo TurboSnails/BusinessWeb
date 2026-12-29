@@ -48,9 +48,9 @@ const topic = (name: RegExp): HTMLElement => within(screen.getByRole('navigation
 // 以下用例同步核对各主题的大量研究表格，先走一次真实的专题加载。
 beforeAll(async () => {
   renderPage(at('trend'))
-  await screen.findByTestId('lab-events', {}, { timeout: 10000 })
+  await screen.findByTestId('lab-events', {}, { timeout: 25000 })
   cleanup()
-})
+}, 30000)
 
 describe('研究中页签', () => {
   it('页头说明不影响仓位，导航里「研究中」为当前页', () => {
@@ -818,7 +818,12 @@ it('中长线按同组同窗口排名，修改样本不会改变另一市场的�
   const currency = screen.getByRole('table', { name: 'L-392 1981-2025' })
   expect(first(currency)).toContain('实际汇率最弱五国')
   expect(currency.textContent).toContain('12.26%')
+  const transfer = screen.getByRole('table', { name: /L-395/ })
+  expect(first(transfer)).toContain('本币股市最强五地')
+  expect(transfer.textContent).toContain('差 +1.00')
   const windows = screen.getAllByLabelText('样本与压力测试')
+  fireEvent.change(windows[3], { target: { value: '2022 至 2025 年' } })
+  expect(transfer.textContent).toContain('差 −0.08')
   fireEvent.change(windows[2], { target: { value: '2022-2025' } })
   expect(currency.textContent).toContain('差 −0.13')
   expect(first(currency)).toContain('弱汇率加本币股市筛选')

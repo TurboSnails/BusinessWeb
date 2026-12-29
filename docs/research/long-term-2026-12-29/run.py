@@ -174,7 +174,15 @@ def summary(rows):
     return result
 
 
+def public_rows(rows):
+    # Keep portfolio results and selection weights. Individual inputs stay in memory.
+    return [{k: v for k, v in row.items()
+             if k not in {"rf", "U", "return36", "beta36", "local12"} and not k.startswith("U_")}
+            for row in rows]
+
+
 def write_csv(name, rows):
+    rows = public_rows(rows)
     with (HERE / name).open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()

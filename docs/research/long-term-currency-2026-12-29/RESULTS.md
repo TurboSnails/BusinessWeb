@@ -71,4 +71,6 @@ python3 -B run.py
 python3 -B -m unittest -v test_run.py
 ```
 
-[冻结汇率](bis-reer.csv) · [逐期排名依据及目标权重](signals.csv) · [半年收益拆分](attribution.csv) · [逐月路径](monthly.csv) · [逐年净收益](annual.csv) · [统计及输入校验](summary.json)。数值用小数表示，汇率原始指数为点位。[抽取工具](extract_bis.py) 仅用于持有预登记同版原包时重建子集，数据更新后仍以冻结 CSV 复跑。
+[冻结汇率](bis-reer.csv) · [逐期汇率变化及目标权重](signals.csv) · [半年收益拆分](attribution.csv) · [逐月路径](monthly.csv) · [逐年净收益](annual.csv) · [统计及输入校验](summary.json)。数值用小数表示，汇率原始指数为点位。[抽取工具](extract_bis.py) 仅用于持有预登记同版原包时重建子集，数据更新后仍以冻结 CSV 复跑。
+
+依据 [Ken French 数据库的使用说明](https://mba.tuck.dartmouth.edu/pages/faculty/Ken.French/data_library.html)，研究附件保留组合结果与目标权重，省略单国股票收益、美国单国对照路径和短债逐月利率。美国对照仍列汇总统计。

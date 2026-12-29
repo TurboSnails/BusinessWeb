@@ -1,6 +1,6 @@
 # 短线策略分类总览
 
-短线研究最新编号 L-394 · 115 组策略 · 233 个研究编号 · 232 份主文档 · 10 份复核明细 · 190 张交互图。L-178 与 L-179 共用一份报告。
+短线研究最新编号 L-398 · 118 组策略 · 236 个研究编号 · 235 份主文档 · 10 份复核明细 · 191 张交互图。L-178 与 L-179 共用一份报告。
 
 [策略组表](short-term-groups.csv) · [逐项研究明细](short-term-studies.csv) · [研究登记簿](LEDGER.md)
 
@@ -10,11 +10,11 @@
 |---|---:|---:|---:|---:|
 |[A 股选股](#market-0)|2|20|23|45|
 |[可转债](#market-1)|3|9|8|20|
-|[基金与指数](#market-2)|2|5|5|12|
+|[基金与指数](#market-2)|2|6|5|13|
 |[期货期权](#market-3)|3|2|7|12|
 |[现金管理](#market-4)|1|0|3|4|
-|[海外市场](#market-5)|0|10|12|22|
-|全部|11|46|58|115|
+|[海外市场](#market-5)|0|10|14|24|
+|全部|11|47|60|118|
 
 ## 观察中的策略
 
@@ -46,17 +46,18 @@
 |6|+1.148%|[台股阴缩阳放后买入](short-term-tw-flow-2026-12-26/RESULTS.md)|有收益但未过线|
 |7|+0.75%|[美股行业分化时买弱势行业](short-term-dispersion-2026-12-25/RESULTS.md)|有收益但未过线|
 |8|+0.281%|[美联储两次议息之间，偶数周买宽基 ETF](short-term-etf-2026-12-29/RESULTS.md)|有收益但未过线|
-|9|+0.12%|[美债一级交易商获配偏高，交割后买国债 ETF](short-term-auction-us-2026-12-29/RESULTS.md)|亏损或落后|
-|10|+0.03%|[VIX 上升、VVIX 下降后买标普 500 ETF](short-term-vvix-2026-12-27/RESULTS.md)|亏损或落后|
-|11|-0.05%|[VIX 期货升水时买反向波动率 ETF](short-term-vx-curve-2026-12-27/RESULTS.md)|亏损或落后|
-|12|-0.06%|[分红期间暂停转股首日买入深市可转债](short-term-cb-pause-2026-12-27/RESULTS.md)|亏损或落后|
-|13|-0.188%|[跟随大宗交易和北向资金](short-term-absorption-2026-12-26/RESULTS.md)|亏损或落后|
-|14|-0.264%|[回售申报首日买可转债](short-term-cb-put-2026-12-27/RESULTS.md)|亏损或落后|
-|15|-0.278%|[现金分红除息后次日买入](short-term-ex-cash-2026-12-27/RESULTS.md)|亏损或落后|
-|16|-0.288%|[转债减持、评级与付息事件](short-term-cb-holder-2026-12-26/RESULTS.md)|亏损或落后|
-|17|-0.604%|[阴线缩量、阳线放量后买入](short-term-volume-2026-12-25/RESULTS.md)|亏损或落后|
-|18|-0.811%|[缩量二次探底与放量后回踩](short-term-troughs-2026-12-25/RESULTS.md)|亏损或落后|
-|19|-1.233%|[台股投信净买入金额前五名](short-term-taiwan-flow-2026-12-28/RESULTS.md)|亏损或落后|
+|9|+0.137%|[公募 REITs 战略配售份额解禁后买入五日](short-term-reit-supply-2026-12-29/RESULTS.md)|有收益但未过线|
+|10|+0.12%|[美债一级交易商获配偏高，交割后买国债 ETF](short-term-auction-us-2026-12-29/RESULTS.md)|亏损或落后|
+|11|+0.03%|[VIX 上升、VVIX 下降后买标普 500 ETF](short-term-vvix-2026-12-27/RESULTS.md)|亏损或落后|
+|12|-0.05%|[VIX 期货升水时买反向波动率 ETF](short-term-vx-curve-2026-12-27/RESULTS.md)|亏损或落后|
+|13|-0.06%|[分红期间暂停转股首日买入深市可转债](short-term-cb-pause-2026-12-27/RESULTS.md)|亏损或落后|
+|14|-0.188%|[跟随大宗交易和北向资金](short-term-absorption-2026-12-26/RESULTS.md)|亏损或落后|
+|15|-0.264%|[回售申报首日买可转债](short-term-cb-put-2026-12-27/RESULTS.md)|亏损或落后|
+|16|-0.278%|[现金分红除息后次日买入](short-term-ex-cash-2026-12-27/RESULTS.md)|亏损或落后|
+|17|-0.288%|[转债减持、评级与付息事件](short-term-cb-holder-2026-12-26/RESULTS.md)|亏损或落后|
+|18|-0.604%|[阴线缩量、阳线放量后买入](short-term-volume-2026-12-25/RESULTS.md)|亏损或落后|
+|19|-0.811%|[缩量二次探底与放量后回踩](short-term-troughs-2026-12-25/RESULTS.md)|亏损或落后|
+|20|-1.233%|[台股投信净买入金额前五名](short-term-taiwan-flow-2026-12-28/RESULTS.md)|亏损或落后|
 
 ### 持有 10 日
 
@@ -690,7 +691,7 @@
 
 <a id="market-2"></a>
 
-## 基金与指数（12 组）
+## 基金与指数（13 组）
 
 ### 跨境 ETF 提示溢价后，跳过五日交易
 
@@ -710,6 +711,14 @@
 - [L-378 跨境 ETF 旧溢价与风险公告](short-term-qdii-stale-2026-12-29/RESULTS.md) · [方案](short-term-qdii-stale-2026-12-29/PLAN.md) · [交互图](short-term-qdii-stale-2026-12-29/viewer.html)
 - [L-379 日经 ETF 避损的行情集中度与同指数复测](short-term-qdii-concentration-2026-12-29/RESULTS.md) · [方案](short-term-qdii-concentration-2026-12-29/PLAN.md) · [交互图](short-term-qdii-concentration-2026-12-29/viewer.html)
 - [L-381 日经 ETF 的尾盘成交量与高溢价底仓择时](short-term-nikkei-execution-2026-12-29/RESULTS.md) · [方案](short-term-nikkei-execution-2026-12-29/PLAN.md) · [交互图](short-term-nikkei-execution-2026-12-29/viewer.html)
+
+### 公募 REITs 战略配售份额解禁后买入五日
+
+**有收益但未过线** · 5 日净均 +0.137%
+
+79 笔、50 个解禁日，次日开盘买入。双倍费用净均 −6.27 基点，去最佳五日后 −84.23 基点。大额组净均 +7.38 基点。两组均落后同一基金提前二十个交易日持有的毛收益。
+
+- [L-397 公募 REITs 战略配售份额解禁后买入五日](short-term-reit-supply-2026-12-29/RESULTS.md) · [方案](short-term-reit-supply-2026-12-29/PLAN.md)
 
 ### 原油 LOF 高溢价时跳过买单或暂卖底仓
 
@@ -974,7 +983,7 @@ Binance 与 Bybit 日费差超过 2.7 基点后配对，BTC 192 个起点，ETH 
 
 <a id="market-5"></a>
 
-## 海外市场（22 组）
+## 海外市场（24 组）
 
 ### 美联储两次议息之间，偶数周买宽基 ETF
 
@@ -1063,6 +1072,22 @@ TLT 共 291 个月。2019 年起优势减弱，沪市两只国债 ETF 净均均�
 美国 EIA 周报后次日买 XLE，174 笔中 101 笔盈利。去掉最佳五笔只剩 5.64 基点，2012–2018 年跑输标普 500。四种库存组合均未过线。
 
 - [L-313 美国石油库存周报后买能源股](short-term-oil-2026-12-27/RESULTS.md) · [方案](short-term-oil-2026-12-27/PLAN.md) · [交互图](short-term-oil-2026-12-27/viewer.html)
+
+### 巴西普通股和优先股的阴缩阳放
+
+**亏损或落后** · 两日形态次日盘中净均 −0.375%
+
+昨阴缩量今阳放量 1,779 个配对日，十日反复出现 1,916 日。次日开盘买、末笔卖，两种形态不扣费也落后相近股票 1.39 和 3.65 基点。日线不能识别庄家建仓。
+
+- [L-398 巴西普通股和优先股的阴缩阳放](short-term-brazil-2026-12-29/RESULTS.md) · [方案](short-term-brazil-2026-12-29/PLAN.md) · [交互图](short-term-brazil-2026-12-29/viewer.html)
+
+### 美国国债 ETF 派息后，次日再投资能否推高价格
+
+**亏损或落后** · TLT 派息次日净均 −16.74 基点
+
+派息日收盘买入、次日收盘卖出，三只 ETF 各 290 笔，毛均都为负。TLT 落后同月同星期对照 22.56 基点。IEF 和 SHY 的净均分别为 −12.39 和 −10.07 基点。
+
+- [L-396 美国国债 ETF 派息后，次日再投资能否推高价格](short-term-etf-pay-2026-12-29/RESULTS.md) · [方案](short-term-etf-pay-2026-12-29/PLAN.md)
 
 ### 美债一级交易商获配偏高，交割后买国债 ETF
 

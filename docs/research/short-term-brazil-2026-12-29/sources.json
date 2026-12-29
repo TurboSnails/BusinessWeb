@@ -1,0 +1,66 @@
+{
+  "2016": {
+    "url": "https://bvmf.bmfbovespa.com.br/InstDados/SerHist/COTAHIST_A2016.ZIP",
+    "sha256": "ffc82a9b973cb5901e68dc11bea1bbc9bf0a2c46749e0efe5a7a89229bc0d81f",
+    "records": 63889,
+    "sessions": 249,
+    "first": "20160104",
+    "last": "20161229"
+  },
+  "2017": {
+    "url": "https://bvmf.bmfbovespa.com.br/InstDados/SerHist/COTAHIST_A2017.ZIP",
+    "sha256": "af6aaa85187c1d58ec6565522644066da573a7dc5b579c1d4c906ae95a2dea86",
+    "records": 67911,
+    "sessions": 246,
+    "first": "20170102",
+    "last": "20171228"
+  },
+  "2018": {
+    "url": "https://bvmf.bmfbovespa.com.br/InstDados/SerHist/COTAHIST_A2018.ZIP",
+    "sha256": "9d66136179d9822476c6035000167aecf2665f4396619e4d74c0011745a0c507",
+    "records": 69170,
+    "sessions": 245,
+    "first": "20180102",
+    "last": "20181228"
+  },
+  "2019": {
+    "url": "https://bvmf.bmfbovespa.com.br/InstDados/SerHist/COTAHIST_A2019.ZIP",
+    "sha256": "5170d3f8f079c3306424b36c2fae9b467391f8fa37d16d389f487b4c5c28edb9",
+    "records": 71656,
+    "sessions": 248,
+    "first": "20190102",
+    "last": "20191230"
+  },
+  "2020": {
+    "url": "https://bvmf.bmfbovespa.com.br/InstDados/SerHist/COTAHIST_A2020.ZIP",
+    "sha256": "86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f",
+    "records": 77627,
+    "sessions": 249,
+    "first": "20200102",
+    "last": "20201230"
+  },
+  "2021": {
+    "url": "https://bvmf.bmfbovespa.com.br/InstDados/SerHist/COTAHIST_A2021.ZIP",
+    "sha256": "b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705",
+    "records": 89224,
+    "sessions": 247,
+    "first": "20210104",
+    "last": "20211230"
+  },
+  "2022": {
+    "url": "https://bvmf.bmfbovespa.com.br/InstDados/SerHist/COTAHIST_A2022.ZIP",
+    "sha256": "a4f9015b755f797d9c08b0d13f19dbfab18a6c75f379c0271a1cf1b5f6323cd8",
+    "records": 88909,
+    "sessions": 250,
+    "first": "20220103",
+    "last": "20221229"
+  },
+  "2023": {
+    "url": "https://bvmf.bmfbovespa.com.br/InstDados/SerHist/COTAHIST_A2023.ZIP",
+    "sha256": "ad1603788d78aaa1de806498572277f1d9443f88ae116452751b5800cb23523e",
+    "records": 71552,
+    "sessions": 209,
+    "first": "20230102",
+    "last": "20231031"
+  }
+}

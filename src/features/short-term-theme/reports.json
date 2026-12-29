@@ -231,5 +231,8 @@
   "390": {"title": "美联储两次议息之间，偶数周买宽基 ETF", "dir": "short-term-etf-2026-12-29", "chart": "viewer.html"},
   "391": {"title": "美债一级交易商获配偏高，交割后买国债 ETF", "dir": "short-term-auction-us-2026-12-29"},
   "393": {"title": "高派息股满月延卖，分批持仓实际能省多少税", "dir": "short-term-dividend-fifo-2026-12-29"},
-  "394": {"title": "逆回购按午间利率挂单，没成交再补做", "dir": "short-term-repo-limit-2026-12-29", "chart": "viewer.html"}
+  "394": {"title": "逆回购按午间利率挂单，没成交再补做", "dir": "short-term-repo-limit-2026-12-29", "chart": "viewer.html"},
+  "396": {"title": "美国国债 ETF 派息后，次日再投资能否推高价格", "dir": "short-term-etf-pay-2026-12-29"},
+  "397": {"title": "公募 REITs 战略配售份额解禁后买入五日", "dir": "short-term-reit-supply-2026-12-29"},
+  "398": {"title": "巴西普通股和优先股的阴缩阳放", "dir": "short-term-brazil-2026-12-29", "chart": "viewer.html"}
 }
