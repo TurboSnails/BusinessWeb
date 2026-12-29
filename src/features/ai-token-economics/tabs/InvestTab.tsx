@@ -1,3 +1,4 @@
+import { Details } from '../../../components/ui/Details'
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { impliedPriceChange, type Snapshot } from '../data'
@@ -79,7 +80,7 @@ function Companies({ rows }: { rows: Row[] }): JSX.Element {
 
 function Layer({ l }: { l: LayerView }): JSX.Element {
   return (
-    <details className="ate-lay" id={`ate-lay-${l.id}`}>
+    <Details foldId={`lay-${l.id}`} className="ate-lay" id={`ate-lay-${l.id}`}>
       <summary className="summary-plain">
         <strong>{l.name}</strong>
         <span className={`ate-dir ate-dir--${STANCE_TONE[l.stance]}`}>{STANCE_WORD[l.stance]}</span>
@@ -94,7 +95,7 @@ function Layer({ l }: { l: LayerView }): JSX.Element {
         <p><b>上次的条件到了没有</b>{l.checked}</p>
         {l.stance !== l.was && <p>12 月 5 日那次是「{STANCE_WORD[l.was]}」。</p>}
       </div>
-    </details>
+    </Details>
   )
 }
 

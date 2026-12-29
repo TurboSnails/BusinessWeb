@@ -19,6 +19,6 @@ export default function ValuationPlainCard(): JSX.Element {
   return (
     <PlainCard className="iv-plain" testId="iv-plain" title={title} rows={rows}
       action="什么都不用做。便宜不等于马上会涨，贵也不等于马上会跌，它不决定买卖。"
-      note={<>{note}更多指数看<Link to="/jixing/table">估值表</Link>。</>} />
+      note={<>{note}红利低波那一行是跟自己过去比；拆到每家公司再算贵不贵，看<Link to="/invest/index-valuation?tab=lookthrough">红利低波穿透</Link>。更多指数看<Link to="/jixing/table">估值表</Link>。</>} />
   )
 }

@@ -1,5 +1,6 @@
 // 作者持仓按 2026-12-06 目标的评估：先给现组合的结论（过没过线、差多少、最坏大概亏多少），算法对照与危机回放折叠；
 // 旧组合（2026-12-04）的结果单独折叠保留。数字都来自复算数据文件；只报告，不给买卖建议。
+import { Details } from '../../../components/ui/Details'
 import React from 'react'
 import { OBJECTIVE, OBJ_STATUS_LABEL, type ObjectiveData } from '../../strategy-lab/data/objective-rescore'
 import { OWNER_CAPITAL_USD, OWNER_LINES } from '../ownerPortfolio'
@@ -196,8 +197,8 @@ export function OwnerObjectiveCard({ owner = OWNER_RESCORE, legacy = OBJECTIVE.o
         目标（2026-12-06 定）：比一直持有标普 500（SPY），年化多出的要大于回撤加深的，年化最多少 1 个百分点。按 {owner.pricesAsOf} 收盘的持仓快照计算，现金约占 {share0(owner.cashWeight)}。
       </p>
       {!current && <p className="ip-muted" data-testid="ip-objective-stale">这次计算之后持仓又调整过，以上数字待重算。</p>}
-      <details className="ip-note" data-testid="ip-objective-more">
-        <summary>展开：两种算法对比、危机回放、仓位与回撤读数</summary>
+      <Details foldId="objective-more" className="ip-note" data-testid="ip-objective-more">
+        <summary>两种算法对比、危机回放、仓位与回撤读数</summary>
         <ObjectiveDetail
           id="ip-objective"
           owner={owner}
@@ -205,7 +206,7 @@ export function OwnerObjectiveCard({ owner = OWNER_RESCORE, legacy = OBJECTIVE.o
           risky="股票和白银"
           proxyNote="当时还没上市的，用相近指数乘以它自己的波动倍数代替：芯片股用芯片指数，Natera 和 Rocket Lab 用小盘股指数，谷歌用纳指 100，白银用白银期货。2000 年 8 月前没有白银期货数据，按不涨不跌算。这里从 2007 年高点算起、用每天的价格；「风险检查」里的压力测试只看 2008 年内、按周算，用建仓时的金额，代替办法也不同，所以两处数字不会一样。"
         />
-      </details>
+      </Details>
       <details className="ip-note" data-testid="ip-objective-legacy">
         <summary>旧组合回顾（{legacy.pricesAsOf}，已换掉）</summary>
         <p data-testid="ip-objective-legacy-verdict">

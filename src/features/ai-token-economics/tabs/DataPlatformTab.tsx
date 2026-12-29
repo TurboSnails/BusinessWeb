@@ -1,3 +1,4 @@
+import { Details } from '../../../components/ui/Details'
 import React, { useMemo } from 'react'
 import TimeSeriesChart from '../TimeSeriesChart'
 import { FUNDING, INDUSTRY_POINTS, industrySeries, latestOf, pointsOf, yoyOf } from '../industry'
@@ -80,7 +81,7 @@ export default function DataPlatformTab(): JSX.Element {
           <p>非 GAAP 产品毛利率过去两年稳定在 76% 左右，{gmNow.date.slice(0, 7)} 一季降到 {pct1(gmNow.value)}；公司把全年指引从 76% 下调到 73.5%，财务长直接说 AI 工作负载的贡献利润率更低。Snowflake 在平台里替客户调用 Anthropic、OpenAI 的模型，需要向模型公司支付 Token 成本；这与毛利率下滑一致，但公开披露不足以量化成本转嫁比例。</p>
           <p>对 Snowflake 可以作出一个限定推断：AI 相关收入里可能包含较多过手的模型调用成本，所以收入增长不一定同步转化为毛利。这个推断只针对 Snowflake，不能推广到所有数据平台或推理平台。</p>
         </TimeSeriesChart>
-        <details className="ate-sources">
+        <Details foldId="guidance" className="ate-sources">
           <summary>Snowflake 2027 财年产品收入指引上调记录（{guides.length} 个时点）</summary>
           <TableWrap label="数据平台收入指引" className="ate-table-wrap">
             <table>
@@ -90,13 +91,13 @@ export default function DataPlatformTab(): JSX.Element {
             </table>
           </TableWrap>
           {g0 && gLast && <p>年初指引 {yi(g0.value)}美元，三次上调到 {yi(gLast.value)}美元，累计多出约 {yi(gLast.value - g0.value)}；剩余履约义务 {yi(rpo.value)}美元，同比 {pctSigned(rpo.yoy)}（一季度为 +38%，增速放缓的原因公司没有解释）。</p>}
-        </details>
+        </Details>
       </section>
 
       <section className="ate-section" aria-labelledby="ate-data-ai">
         <h2 id="ate-data-ai">AI 采用与补充指标</h2>
         <p>Snowflake 的 AI 功能使用账户继续增加，Databricks 也披露了 Lakebase 与数据仓库等产品的年化收入；这些指标的定义并不完全一致，明细保留原始口径。</p>
-        <details className="ate-sources">
+        <Details foldId="adoption" className="ate-sources">
           <summary>AI 收入与采用、模型合作及大客户明细</summary>
           <TableWrap label="AI 采用补充指标" className="ate-table-wrap">
             <table>
@@ -110,7 +111,7 @@ export default function DataPlatformTab(): JSX.Element {
             </table>
           </TableWrap>
           <p className="ate-note">Snowflake 的 AI 账户数在不同季度换过叫法（Snowflake Intelligence 改名 CoWork 等），不是同一口径的连续序列。Databricks 的毛利率与自由现金流金额从未公布。</p>
-        </details>
+        </Details>
         <CommentaryList entities={['Snowflake', 'Databricks']} limit={9} />
         <SourceDetails entities={['Snowflake', 'Databricks']} />
       </section>

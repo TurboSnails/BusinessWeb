@@ -1,3 +1,4 @@
+import { Details } from '../../../components/ui/Details'
 import React, { useState } from 'react'
 import { SIGNALS, computeStage, signalTone } from '../../macro/stages'
 import { ageInDays } from '../../macro/indicators'
@@ -74,11 +75,11 @@ export const Dashboard: React.FC<{
         </ul>
         {!groups[filter].length && <p role="status">本次读数没有{filter}项。</p>}
         <p className="plan-muted plan-small">有数据 {entered} / {SIGNALS.length} 项。预警计 1 分，危险计 2 分。阶段用于检查风险预算，不能单独决定买卖。</p>
-        <details className="annual-readout">
+        <Details foldId="readout" className="annual-readout">
           <summary>自动解读</summary>
           <p>{stale ? '以下是历史快照的解读。' : ''}{readout.headline}</p>
           <Bullets items={readout.lines} />
-        </details>
+        </Details>
       </Card>
 
       <div id="plan-drawdown" className={grid(520)}>

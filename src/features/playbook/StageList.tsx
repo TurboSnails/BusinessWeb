@@ -1,4 +1,5 @@
 // 九个阶段，一段一个折叠块；第 1 阶段带现行规则的当前读数。
+import { Details } from '../../components/ui/Details'
 import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 import type { TodoRow } from '../investment-plan/components/OwnerRulesCard'
@@ -32,7 +33,7 @@ export function StageList({ rows }: { rows: TodoRow[] }): JSX.Element {
   return (
     <div className="pb-stages">
       {STAGES.map(s => (
-        <details key={s.id} id={`pb-stage-${s.id}`} className="rf-panel rf-fold pb-stage" open={s.id === 0}>
+        <Details foldId={`stage-${s.id}`} key={s.id} id={`pb-stage-${s.id}`} className="rf-panel rf-fold pb-stage" open={s.id === 0}>
           <summary className="summary-plain">
             <span className="rf-mono pb-num" aria-hidden="true">{s.id}</span>
             <span className="pb-stage__head"><h3>{s.name}</h3><span>{s.question}</span><small className="rf-sub">{s.when}</small></span>
@@ -58,7 +59,7 @@ export function StageList({ rows }: { rows: TodoRow[] }): JSX.Element {
             <nav className="pb-tools" aria-label={`${s.name}用到的页面`}>{s.tools.map(t => <Link key={t.to} className="rf-link" to={t.to}>{t.label}<ChevronRight size={14} aria-hidden="true" /></Link>)}</nav>
             <Sources stage={s} />
           </div>
-        </details>
+        </Details>
       ))}
     </div>
   )

@@ -1,3 +1,5 @@
+import { useWide } from '../hooks/useWide'
+import { Details } from '../components/ui/Details'
 import React, { useLayoutEffect, useRef } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { LeadText, Page, TableWrap } from '../components/ui'
@@ -137,17 +139,19 @@ export default function VerifiedStrategies(): JSX.Element {
   if (!isTab(paramTab) && tab !== DEFAULT_TAB) comparisonParams.set('tab', tab)
   const panel = useRef<HTMLDivElement>(null)
   const glance = useRef<HTMLDetailsElement>(null)
+  const wide = useWide()
   useStickyTabOffset(panel)
   // 在全站 ScrollToHash 定位前打开目标所在折叠区，避免旧书签展开无关的研究正文。
   useLayoutEffect(() => {
     const target = document.getElementById(anchorId(location.hash))
     const details = panel.current?.querySelector<HTMLDetailsElement>('.vf-details')
     if (details) details.open = details.contains(target)
-    if (glance.current) glance.current.open = glance.current.contains(target)
+    // 电脑上对照表本来就铺开，不收回去
+    if (glance.current && (!wide || glance.current.contains(target))) glance.current.open = glance.current.contains(target)
     for (let fold = target?.closest('details'); fold; fold = fold.parentElement?.closest('details')) {
       fold.open = true
     }
-  }, [tab, location.hash, location.key])
+  }, [tab, location.hash, location.key, wide])
 
   // 切页签新增历史条目（返回键回到上一个页签），并回到页首；挂载与返回时的滚动交给 ScrollManager
   const selectTab = (next: VerifiedTab): void => {
@@ -196,7 +200,7 @@ export default function VerifiedStrategies(): JSX.Element {
 
         <Overview item={item} />
 
-        <details className="vf-more" data-testid="verified-more">
+        <Details foldId="reasons" className="vf-more" data-testid="verified-more">
         <summary>详细理由：优点、局限和检验标准（比较专业）</summary>
         <VerifiedObjectiveCard o={item.obj} />
         <section className="ss-section vf-step" aria-labelledby="verified-advice-title" data-testid="verified-conclusion">
@@ -229,7 +233,7 @@ export default function VerifiedStrategies(): JSX.Element {
           </div>
         </section>
 
-        </details>
+        </Details>
 
         <details className="vf-details" data-testid="verified-details">
           <summary>
@@ -243,7 +247,7 @@ export default function VerifiedStrategies(): JSX.Element {
         </details>
       </div>
 
-      <details ref={glance} id="verified-glance-title" className="vf-glance" data-testid="verified-glance">
+      <Details foldId="glance" ref={glance} id="verified-glance-title" className="vf-glance" data-testid="verified-glance">
         <summary>
           <span className="vf-glance__title">完整对照表（{VERIFIED.length} 项）</span>
           <span className="vf-muted">用途、按新目标的读数、综合排名、原来的建议，逐项并排</span>
@@ -272,7 +276,7 @@ export default function VerifiedStrategies(): JSX.Element {
             </tbody>
           </table>
         </TableWrap>
-      </details>
+      </Details>
 
       <footer className="cs-footer" role="note">
         <p>

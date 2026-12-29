@@ -1,6 +1,7 @@
 import { MemoryRouter } from 'react-router-dom'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { MQ } from '../../styles/breakpoints'
 import report from '../../../docs/research/analysis-system-2026-12-23/reports/A-strategies.json'
 import { INVEST_GROUPS } from '../../data/siteMap'
 import { OWNER_PLAN } from '../investment-plan/ownerPlan'
@@ -119,6 +120,14 @@ describe('投资分析流程页', () => {
     expect(document.querySelector<HTMLDetailsElement>('#pb-stages > details')!.open).toBe(true)
     expect((document.getElementById('pb-stage-4') as HTMLDetailsElement).open).toBe(true)
     expect(document.querySelector<HTMLDetailsElement>('#pb-gates > details')!.open).toBe(false)
+  })
+
+  it('电脑上九个阶段直接铺开，论文依据还收着', () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q === MQ.lg, media: q, addEventListener: () => {}, removeEventListener: () => {} }))
+    render(<MemoryRouter><Playbook /></MemoryRouter>)
+    expect([...document.querySelectorAll<HTMLDetailsElement>('.pb-stage')].map(d => d.open)).toEqual(STAGES.map(() => true))
+    expect([...document.querySelectorAll<HTMLDetailsElement>('.pb-sources')].some(d => d.open)).toBe(false)
+    vi.unstubAllGlobals()
   })
 
   it('每条策略都显示有用、失效、数字和可靠度', () => {

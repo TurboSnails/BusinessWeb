@@ -1,3 +1,4 @@
+import { Details } from '../../../components/ui/Details'
 import React, { useMemo } from 'react'
 import TimeSeriesChart, { RANGES_LONG } from '../TimeSeriesChart'
 import { OPENROUTER, OPENROUTER_META, openRouterMarkers, openRouterShareSeries, openRouterTotalSeries } from '../series'
@@ -76,7 +77,7 @@ export default function OpenRouterTab(): JSX.Element {
           <p className="ate-note">不在当周前 9 名的画成缺口（不是 0）。2025-11-30 之前按周日起算，之后按周一起算。</p>
         </TimeSeriesChart>
 
-        <details className="ate-sources">
+        <Details foldId="leaders" className="ate-sources">
           <summary>每周第一名的轮换（{recent.length} 段）</summary>
           <TableWrap label="每周第一名轮换" className="ate-table-wrap">
             <table>
@@ -87,7 +88,7 @@ export default function OpenRouterTab(): JSX.Element {
               ))}</tbody>
             </table>
           </TableWrap>
-        </details>
+        </Details>
       </section>
 
       <section className="ate-section" aria-labelledby="ate-or-abs">

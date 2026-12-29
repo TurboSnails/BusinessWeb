@@ -11,7 +11,7 @@
 // 最后一次（GitHub 排程常迟到到次日凌晨，迟到不影响判定）要求当天数据。
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { addDays, isTradingDay, latestReadySession, marketDate, tradingDaysBetween } from './trading-calendar.mjs'
+import { addDays, isTradingDay, latestReadySession, localParts, marketDate, previousTradingDay, tradingDaysBetween } from './trading-calendar.mjs'
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
 const asOf = j => j?.asOf
@@ -25,6 +25,12 @@ const seriesLast = key => j => lastRow(j?.series?.[key]?.history)
  *   如两融 T+1 发布 = 1）, market?（产物跟着另一个市场走时写上，如港股页签；那边休市的日子不催）, degraded?(json) → 已知降级原因字符串（只提示不判失败）}
  */
 export const WORKFLOW_OUTPUTS = {
+  'dividend-lowvol': {
+    label: '红利低波穿透估值', market: 'cn', frequency: 'weekly', readyAfter: '09:30',
+    files: [
+      { file: 'public/data/dividend-lowvol-lookthrough.json', script: 'scripts/dividend-lowvol/build.mjs', date: asOf },
+    ],
+  },
   'kpl-tabs': {
     label: '开盘啦页签', market: 'cn', readyAfter: '18:30',
     files: [
@@ -124,7 +130,14 @@ export function parseFailedScripts(text) {
 
 /** 某个产物此刻应到的日期：先按工作流的市场推算，产物另有 market 时退到两边都开市的最近一天（2026-12-25 港股圣诞休市、A 股照常） */
 export function expectedFor(entry, spec, now) {
-  let day = latestReadySession(spec.market, now, spec.readyAfter)
+  let day
+  if (spec.frequency === 'weekly') {
+    // 周六排程前沿用上周，节假日回退到最近一次开市。
+    const { date, time } = localParts(now, 'Asia/Shanghai')
+    const sinceSaturday = (new Date(date).getUTCDay() + 1) % 7
+    const offset = sinceSaturday === 0 && time < spec.readyAfter ? 7 : sinceSaturday
+    day = previousTradingDay(spec.market, addDays(date, -offset))
+  } else day = latestReadySession(spec.market, now, spec.readyAfter)
   if (entry.market) while (!isTradingDay(entry.market, day) || !isTradingDay(spec.market, day)) day = addDays(day, -1)
   return day
 }
@@ -158,7 +171,7 @@ export function judgeOutput(entry, { json, error, expected, market, today = expe
 export function checkWorkflowOutputs(name, { root, now = new Date(), failedScripts = new Map(), read } = {}) {
   const spec = WORKFLOW_OUTPUTS[name]
   if (!spec) throw new Error(`未知工作流 ${name}；可选：${Object.keys(WORKFLOW_OUTPUTS).join('、')}`)
-  const expected = latestReadySession(spec.market, now, spec.readyAfter)
+  const expected = expectedFor({}, spec, now)
   const load = read ?? (file => JSON.parse(readFileSync(join(root, file), 'utf8')))
   const cache = new Map()
   const items = spec.files.map(entry => {
@@ -181,10 +194,12 @@ export function checkWorkflowOutputs(name, { root, now = new Date(), failedScrip
 /** 渲染成 Markdown（Job summary 用） */
 export function renderMarkdown(report, now = new Date()) {
   const icon = { ok: '✅', warn: '⚠️', stale: '❌', partial: '❌', error: '❌' }
+  const deadline = WORKFLOW_OUTPUTS[report.name]?.frequency === 'weekly'
+    ? `北京周六 ${report.readyAfter} 后要求本周最后交易日` : `北京 ${report.readyAfter} 后才要求当天`
   const lines = [
     `### ${report.label}产物检查（${report.name}）`,
     '',
-    `运行时刻 ${now.toISOString().slice(0, 16)}Z；应已落地的 A 股交易日 **${report.expected}**（北京 ${report.readyAfter} 后才要求当天）。`,
+    `运行时刻 ${now.toISOString().slice(0, 16)}Z；应已落地的 A 股交易日 **${report.expected}**（${deadline}）。`,
     '',
     '| 状态 | 产物 | 观测日 | 允许落后 | 说明 |',
     '| --- | --- | --- | --- | --- |',

@@ -1,3 +1,4 @@
+import { Details } from '../../components/ui/Details'
 import threshold from '../../../docs/research/semiannual-2026-12-16/overview.json'
 import balance from '../../../docs/research/annual-rebalance-2026-12-16/overview.json'
 import React, { useState } from 'react'
@@ -127,7 +128,7 @@ export default function LibraryOverview({ onOpen, onAll, onForward }: {
         {shown.map(entry => <StrategyCard key={entry.rank.id} entry={entry} cn={slot === 'cn'} onOpen={onOpen} />)}
       </ul>
       {shown.length === 0 && <p role="status">这里没有符合的策略。 <button type="button" className="lab-textbtn" onClick={() => setFilter('all')}>看这个市场的全部策略</button></p>}
-      <details className="lab-decisions__extra">
+      <Details foldId="market-best" className="lab-decisions__extra">
         <summary>每个市场成绩最好的是哪个</summary>
         <section className="lab-overview lab-picks" aria-labelledby="lab-picks-title" data-testid="lab-picks">
           <h2 id="lab-picks-title" className="lab-basket__title">各市场历史回测排名第一</h2>
@@ -151,7 +152,7 @@ export default function LibraryOverview({ onOpen, onAll, onForward }: {
             ))}
           </ol>
         </section>
-      </details>
+      </Details>
       <footer>
         <button type="button" className="lab-textbtn" onClick={onAll}>全部研究 →</button>
         <button type="button" className="lab-textbtn" onClick={onForward}>哪天出结果 →</button>

@@ -141,7 +141,7 @@ export default function BearMarketOptions(): JSX.Element {
 
       <PlainFold id="bo-cheat" title="原图的一键对照表" plain="按市场阶段和账户大小，原图各写了怎么做。">
         <p className="bo-p">「先问你两个问题」就是照这张表答的，这里放原样，方便对照。</p>
-        <details className="bo-details" data-testid="bo-phases">
+        <Details foldId="bo-phases" className="bo-details" data-testid="bo-phases">
           <summary>第一步：看市场处于哪个阶段，决定出哪张牌</summary>
           <ol className="bo-phases">
             {PHASES.map(p => (
@@ -151,7 +151,7 @@ export default function BearMarketOptions(): JSX.Element {
               </li>
             ))}
           </ol>
-        </details>
+        </Details>
         <Details foldId="bo-c" className="bo-details">
           <summary>第二步：看账户体量，选最顺手的标的</summary>
           <div className="bo-sizes">

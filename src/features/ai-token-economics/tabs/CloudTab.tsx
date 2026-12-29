@@ -1,3 +1,4 @@
+import { Details } from '../../../components/ui/Details'
 import React, { useMemo } from 'react'
 import TimeSeriesChart from '../TimeSeriesChart'
 import { CAPEX_COMPANIES as CAPEX, INDUSTRY_POINTS, capexSum, industrySeries, latestOf, pointNear, pointsOf, yoyOf, type IndustryPoint } from '../industry'
@@ -148,9 +149,9 @@ export default function CloudTab(): JSX.Element {
       <section className="ate-section" aria-labelledby="ate-cloud-talk">
         <h2 id="ate-cloud-talk">管理层怎么说</h2>
         <p>几家管理层的共同说法：需求超过供给，2026 年产能仍不够；2027 年资本开支继续大幅增加。逐条原话见下。</p>
-        <details className="ate-sources"><summary>管理层与媒体表述（按日期）</summary>
+        <Details foldId="talk" className="ate-sources"><summary>管理层与媒体表述（按日期）</summary>
         <CommentaryList entities={['AWS', 'Amazon', 'Microsoft', 'Google', 'Alphabet', 'Oracle', 'CoreWeave', 'Nebius', 'Meta', 'Alibaba']} limit={12} />
-        </details>
+        </Details>
         <SourceDetails entities={['AWS', 'Azure', 'Microsoft', 'Google Cloud', 'Alphabet', 'Amazon', 'Meta', 'Oracle', 'Oracle OCI', 'CoreWeave', 'Nebius', '阿里云']} />
       </section>
     </>

@@ -461,6 +461,10 @@
   overflow-y: auto;
   overscroll-behavior: contain;
 }
+/* 电脑上 30 行以内的表整张铺开，不用在小框里再滚一次；更长的才限高、留住表头 */
+@media (min-width: 1024px) {
+  .ui-table-wrap--scroll:not(:has(tbody tr:nth-child(31))) { max-height: none; overscroll-behavior: auto; }
+}
 
 /* 长表内任意表头吸顶（覆盖 .radar-table 等非 .ui-table 的表） */
 .ui-table-wrap--scroll thead th {
