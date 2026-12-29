@@ -102,6 +102,10 @@
 .cg-details summary { cursor: pointer; min-height: 44px; padding-top: 10px; font-weight: 650; }
 .cg-backtest { min-width: 0; }
 .cg-backtest > * + * { margin-top: 8px; }
+/* 电脑上名单分两列，20 只一屏看完 */
+@media (min-width: 1024px) {
+  .cg-list ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+}
 @media (max-width: 640px) {
   .cg-list li { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cg-identity { grid-column: 1 / -1; }
@@ -237,13 +241,10 @@
   min-height: 48px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   font-weight: 650;
 }
 .cg-qa summary::-webkit-details-marker { display: none; }
-.cg-qa summary::after { content: '+'; flex: none; color: var(--accent-ink); font-size: 1.2rem; }
-.cg-qa[open] summary::after { content: '−'; }
 .cg-qa p { padding-bottom: 14px; line-height: 1.8; color: var(--text-secondary); }
 
 .cg-yearly { margin: 4px 0 0; }

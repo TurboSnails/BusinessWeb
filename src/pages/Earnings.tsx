@@ -13,6 +13,7 @@ import EarningsPlain from '../features/earnings/EarningsPlain'
 import { exchangeDay, exchangeDays, hasReported } from '../features/earnings/nextCompanyEvent'
 import { venueOf } from '../features/candidates/markets'
 import { useUrlTab } from '../hooks/useUrlTab'
+import { useWide } from '../hooks/useWide'
 import { loadDataJson } from '../utils/dataJson'
 import '../styles/earnings.css'
 
@@ -21,6 +22,8 @@ type Load = { state: 'loading' } | { state: 'error'; message: string } | { state
 
 /** 周列与「今天」：按当前市场筛选用交易所时区；「全部」默认美东（条目日期是交易所当地日，本页美股为主）。 */
 const weekAnchorVenue = (venue: VenueFilter) => (venue === 'all' ? 'us' : venue)
+/** 一周不超过这么多家时，电脑上每张卡片的细节直接铺开；财报季一天几十家，铺开就找不到公司了 */
+const SPREAD_MAX = 12
 const SLOTS: Slot[] = ['bmo', 'amc', 'other']
 const VENUE_FILTERS: readonly VenueFilter[] = ['all', 'us', 'hk', 'cn']
 
@@ -97,6 +100,7 @@ function WeekView({ data, days, filters, pool, title, localByVenue }: {
   // 已核实披露的进「近两周已公布」，周历只留尚未披露的日程，避免「预估日期」标签盖住实际结果
   const inWeek = data.items.filter(i => days.includes(i.date) && !hasReported(i))
   const shown = inWeek.filter(i => matches(i, filters, pool))
+  const wide = useWide()
   const watched = mostWatched(inWeek.filter(i => matches(i, { ...filters, onlyCandidates: false, onlyRated: false }, pool)), pool)
   const byDay = groupByDay(shown, days)
   return (
@@ -136,6 +140,7 @@ function WeekView({ data, days, filters, pool, title, localByVenue }: {
                         item={i}
                         inPool={pool.has(venueKey(i.market, i.code))}
                         sources={data.sources}
+                        showMore={wide && shown.length <= SPREAD_MAX}
                         localToday={localByVenue[venueOf(i.market)]}
                       />
                     ))}
@@ -241,14 +246,14 @@ function SourceList({ data }: { data: EarningsCalendar }): JSX.Element {
   const failed = Object.values(data.sources).filter(s => s.ok === false).length
   return (
     <section className="ec-sources" aria-labelledby="ec-sources-title">
-      <details className="ec-fold" open={failed > 0}>
+      <details className="ec-fold">
       <summary><h2 id="ec-sources-title" className="ec-h2">数据来源</h2><span className="ec-muted">{failed ? `${failed} 个本次没取到` : '本次都正常'}</span></summary>
       <ul>
         {Object.entries(data.sources).map(([id, s]) => (
           <li key={id}>
             <a href={s.url} target="_blank" rel="noreferrer">{s.label}</a>
             <span className={`ec-status is-${s.ok === true ? 'ok' : s.ok === false ? 'error' : 'idle'}`}>{s.ok === true ? '本次正常' : s.ok === false ? '本次失败' : '本次未运行'}</span>
-            <span className="ec-muted">最近成功 {s.fetchedAt?.slice(0, 10) ?? '无'}</span>
+            <span className="ec-muted">最近成功 {s.fetchedAt?.slice(0, 10) ?? '无'}{s.ok === false && s.error && `；${s.error}`}</span>
           </li>
         ))}
       </ul>
@@ -276,7 +281,7 @@ export default function Earnings({ now }: { now?: Date } = {}): JSX.Element {
     else if (f.onlyCandidates !== filters.onlyCandidates) setMine(f.onlyCandidates ? '1' : '0')
     else setLocal({ onlyRated: f.onlyRated, onlyLibrary: !!f.onlyLibrary, query: f.query })
   }
-  const [view, setView] = useState<View>('week0')
+  const [picked, setPicked] = useState<View | null>(null)
   const clock = useMemo(() => now ?? new Date(), [now])
   // 周列锚点随市场筛选；已公布窗口按每条自己的交易所当地日判断，避免北京日把美股周五盘后提前切到「下周」
   const today = exchangeDay(weekAnchorVenue(venue), clock)
@@ -285,6 +290,9 @@ export default function Earnings({ now }: { now?: Date } = {}): JSX.Element {
   const week1 = useMemo(() => weekDays(today, 1), [today])
 
   const data = load.state === 'ok' ? load.data : null
+  // 读者没选过时：这一周已经没有待公布的、下一周有，就直接打开下一周，不用再点一次
+  const upcoming = (days: string[]): boolean => !!data?.items.some(i => days.includes(i.date) && !hasReported(i))
+  const view = picked ?? (!upcoming(week0) && upcoming(week1) ? 'week1' : 'week0')
   const viewDays = view === 'week1' ? week1 : week0
   // 三地当地日各算一次，周历标签 / 已公布窗 / 筛选计数共用
   const localByVenue = useMemo(() => exchangeDays(clock), [clock])
@@ -337,16 +345,14 @@ export default function Earnings({ now }: { now?: Date } = {}): JSX.Element {
           {stale !== null && <Callout tone="warn" title={`数据已 ${stale} 天未更新`}>生成于 {data.generatedAt.slice(0, 10)}；日期可能已变更，以公司公告为准。</Callout>}
           {failed.length > 0 && (
             <Callout tone="warn" title="部分来源本次没有取到">
-              <ul className="ec-errors">
-                {failed.map(s => <li key={s.label}>{s.label}：{s.error ?? '未知错误'}；沿用 {s.fetchedAt?.slice(0, 10) ?? '无'} 的数据</li>)}
-              </ul>
+              {failed.map(s => s.label).join('、')}没更新，先用上次取到的，日期可能有变动。上次取到的日子写在页底「数据来源」。
             </Callout>
           )}
 
           <Segmented<View>
             label="视图"
             value={view}
-            onChange={setView}
+            onChange={setPicked}
             items={[
               { id: 'week0', label: label(0, week0) },
               { id: 'week1', label: label(1, week1) },

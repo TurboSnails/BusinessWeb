@@ -311,7 +311,6 @@
 /* 九个环节：手机上一行一个、点开看理由；电脑上理由直接铺开，和公司名单一样排两栏 */
 .ate-lays { display: grid; }
 @media (min-width: 1280px) {
-  .page--reading.ate-page > .ate-tabpanel:has(.ate-lays) { max-width: none; }
   .ate-lays, .ate-co__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
 }
 .ate-page .ate-lay { border-bottom: 1px solid var(--border-subtle); }
@@ -345,3 +344,9 @@ a.ate-co__name { color: var(--accent-ink); text-decoration: underline; text-deco
 
 /* 夜里底色深，原来的系列色看不清，换亮一档 */
 :where(:root[data-theme='dark']) .ate-ts { --ts-1: #f07070; --ts-4: #6aa8f0; }
+
+/* 电脑上：表格和图用满整页宽，表格不用再横着拖；成段的文字仍限在一行约 50 个字，好读 */
+@media (min-width: 1024px) {
+  .ate-signal-table td:nth-child(3) { white-space: normal; }
+  .ate-page :is(.ate-lead, .ate-note, .ate-section > p, .pf-body > p, .ate-callout > p, .ate-tabpanel > p) { max-width: 50em; }
+}

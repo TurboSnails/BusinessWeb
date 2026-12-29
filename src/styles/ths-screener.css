@@ -4,6 +4,12 @@
 .ts-h3 { font-size: 0.95rem; margin: 14px 0 8px; }
 .ts-group:first-child .ts-h3 { margin-top: 0; }
 .ts-presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+/* 电脑上每组一行：左边组名，右边几张卡片铺满 */
+@media (min-width: 1024px) {
+  .ts-group { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 12px; align-items: center; margin: 0 0 10px; }
+  .ts-group .ts-h3 { margin: 0; }
+  .ts-group .ts-presets { grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); }
+}
 .ts-preset { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; padding: 10px 12px; text-align: left; cursor: pointer;
   background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-light); border-radius: var(--radius-md); font: inherit; }
 .ts-preset:hover { border-color: var(--border-subtle); }

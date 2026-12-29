@@ -3,6 +3,7 @@ import { Details } from '../../components/ui/Details'
 import { Link } from 'react-router-dom'
 import PlainFold from '../../components/PlainFold'
 import { TableWrap } from '../../components/ui'
+import { useWide } from '../../hooks/useWide'
 import { monthDay } from '../../utils/monthDay'
 import { FEES } from './allocation'
 import { beijingDate, beijingTime, covered, GUIDE_CLOSE, urgentName, type guideState } from './model'
@@ -139,16 +140,17 @@ function CopyCode({ code }: { code: string }) {
   )
 }
 
-/** limit：先露出几只，其余点开看（名单名次不变） */
+/** limit：手机上先露出几只，其余点开看（名单名次不变）；电脑上一次列全 */
 export function Checklist({ title, rows, limit = rows.length }: { title: string; rows: ChecklistRow[]; limit?: number }) {
+  const first = useWide() ? rows.length : limit
   if (!rows.length) return null
-  const rest = rows.slice(limit)
+  const rest = rows.slice(first)
   return (
     <section className="cg-list">
       <h3>{title} <small>{rows.length} 只</small></h3>
-      {limit > 0 && <ChecklistItems rows={rows.slice(0, limit)} />}
+      {first > 0 && <ChecklistItems rows={rows.slice(0, first)} />}
       {rest.length > 0 && <Details foldId="parts-a" className="cg-details">
-        <summary>{limit > 0 ? `还有 ${rest.length} 只，点开看` : `${rest.length} 只都在这里，点开看`}</summary>
+        <summary>{first > 0 ? `还有 ${rest.length} 只，点开看` : `${rest.length} 只都在这里，点开看`}</summary>
         <ChecklistItems rows={rest} />
       </Details>}
     </section>

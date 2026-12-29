@@ -17,6 +17,8 @@
 .jt-legend { margin: 0 0 var(--space-3); }
 .jt-table { white-space: nowrap; }
 .jt-table th, .jt-table td { padding: 5px 11px; }
+/* 电脑上十二列一次看全：收紧列距，不用横着拖 */
+@media (min-width: 1024px) { .jt-table th, .jt-table td { padding-inline: 5px; } .jt-table :is(th, td):nth-last-child(-n + 2) { white-space: normal; } .jt-date { white-space: nowrap; } }
 .jt-table .jt-sort, .jt-table .jt-index {
   min-height: var(--tap);
   padding: 0;

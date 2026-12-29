@@ -217,7 +217,7 @@ export function MidTermThemeView({ theme }: { theme: Theme }): JSX.Element {
   const overdue = theme.catalysts.filter(c => outcomeOf(theme.id, c.what)?.waiting).length
   const stance = (s: string) => theme.layers?.filter(l => l.stance === s).map(l => l.name).join('、')
   return (
-    <Page className="mt-page" variant="reading">
+    <Page className="mt-page">
       <header className="mt-head">
         <h1>{theme.title}</h1>
         <p className="mt-meta">原研究 {theme.asOf} <span>观察期 {theme.window}</span></p>

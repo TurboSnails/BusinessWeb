@@ -48,6 +48,7 @@
   margin: 0;
   font-size: 15px;
   line-height: 1.9;
+  max-width: 48em;
 }
 .mt-links {
   display: grid;

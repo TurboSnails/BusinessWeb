@@ -107,7 +107,7 @@ export default function AiTokenEconomics(): JSX.Element {
   }, [tab, location.search, location.hash])
 
   return (
-    <Page className="ate-page" variant="reading">
+    <Page className="ate-page">
       <header className="ate-header">
         <h1>AI Token：价格、需求与产业链增速</h1>
       </header>

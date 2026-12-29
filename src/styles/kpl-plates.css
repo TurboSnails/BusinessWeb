@@ -146,6 +146,10 @@ rect.kp-heat--n { fill: var(--heat-n); } rect.kp-heat--na { fill: var(--heat-na)
 
 /* 板块关联 ETF */
 .kp-etf { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+/* 电脑上分列排，不用一个板块占一整行 */
+@media (min-width: 1024px) {
+  .kp-etf { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); align-items: start; }
+}
 .kp-etf__board { background: var(--bg-secondary); border-radius: var(--radius-sm); padding: 8px 12px; min-width: 0; }
 .kp-etf__head { margin: 0 0 4px; display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; font-size: 0.88rem; color: var(--text-secondary); }
 .kp-etf__head > b { color: var(--text-primary); font-size: 0.95rem; }

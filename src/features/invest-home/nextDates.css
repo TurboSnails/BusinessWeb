@@ -6,7 +6,7 @@
 /* 一条时间线：越往下越晚 */
 .nd__list li { position: relative; padding-left: 24px; }
 .nd__list li::before { content: ''; position: absolute; left: 4px; top: 16px; box-sizing: border-box; width: 13px; height: 13px; border: 2px solid var(--accent); border-radius: 50%; background: var(--bg-card); z-index: 1; }
-.nd__list li + li::after { content: ''; position: absolute; left: 10px; bottom: calc(100% - 17px); height: 100%; width: 1px; background: var(--border-subtle); }
+.nd__list li:not(:last-child)::after { content: ''; position: absolute; left: 10px; top: 28px; bottom: -17px; width: 1px; background: var(--border-subtle); }
 .nd__list a { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 12px; padding: 10px 0 6px; color: var(--text-primary); text-decoration: none; font-size: 15px; }
 /* 日期列宽按上面的 15px 算，文字本身 16px */
 .nd__list a > :is(b, span) { font-size: 16px; line-height: 24px; }
