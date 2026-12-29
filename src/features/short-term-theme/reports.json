@@ -234,5 +234,8 @@
   "394": {"title": "逆回购按午间利率挂单，没成交再补做", "dir": "short-term-repo-limit-2026-12-29", "chart": "viewer.html"},
   "396": {"title": "美国国债 ETF 派息后，次日再投资能否推高价格", "dir": "short-term-etf-pay-2026-12-29"},
   "397": {"title": "公募 REITs 战略配售份额解禁后买入五日", "dir": "short-term-reit-supply-2026-12-29"},
-  "398": {"title": "巴西普通股和优先股的阴缩阳放", "dir": "short-term-brazil-2026-12-29", "chart": "viewer.html"}
+  "398": {"title": "巴西普通股和优先股的阴缩阳放", "dir": "short-term-brazil-2026-12-29", "chart": "viewer.html"},
+  "400": {"title": "三倍 ETF 估算卖压偏高，次日盘中买美股宽基", "dir": "short-term-leverage-flow-2026-12-29"},
+  "401": {"title": "转债信用申购，卖款留在同一账户还会缺钱吗？", "dir": "short-term-cb-reserve-2026-12-29", "chart": "viewer.html"},
+  "402": {"title": "巴西同公司两类股票涨幅分化后买落后股", "dir": "short-term-brazil-pairs-2026-12-29", "chart": "viewer.html"}
 }

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同公司两类股票涨幅分化 · L-402</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f7f3;color:#182e37;font:16px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:780px;margin:auto;padding:26px 18px 45px}
+nav,.options,.buttons,.line{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+nav,small,.note,label{font-size:.88rem;color:#465e67}
+nav{border-bottom:1px solid #c3cdcc;padding-bottom:14px}
+a{color:#0a6563;text-underline-offset:4px}
+h1{font-size:clamp(1.38rem,5.5vw,2rem);line-height:1.32;margin:26px 0 10px}
+h2{font-size:1.04rem;margin:0 0 16px}
+p{margin:8px 0 20px}
+button,select{font:inherit;font-size:.95rem;padding:9px 15px;border:1px solid #bccbce;color:inherit;background:white;border-radius:6px;cursor:pointer}
+button[aria-pressed=true]{background:#1c4d57;color:white;border-color:#1c4d57}
+select{color:#182e37;max-width:100%}
+label{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+section{background:white;border:1px solid #d5dedd;border-radius:12px;padding:clamp(15px,3vw,26px);margin:16px 0}
+.line{margin-bottom:5px}
+.track{background:#eef2f1;height:12px;position:relative}
+.track:after{content:'';position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid #56727a}
+.bar{position:absolute;top:0;bottom:0;background:#007665}
+.bar.neg{background:#b44724}
+.item{margin-bottom:16px}
+#comparison{display:block;font-size:1.25rem;padding:12px 0 4px;border-top:1px solid #d5dedd}
+#detail{margin-bottom:0}
+#method{border-left:3px solid #1c4d57;padding:0 0 0 12px;margin:22px 0}
+@media(max-width:500px){main{padding:18px 12px}.buttons,label{width:100%}.buttons button,select{flex:auto;padding:9px 5px}.item .line{font-size:.9rem}}
+</style>
+<main>
+<nav><a href="RESULTS.md">← 回测报告</a><span>L-402 · 巴西 B3 / 2016.01 – 2023.10</span></nav>
+<h1>等到开盘再买，落后股还会追上吗？</h1>
+<p>同一公司的普通股与优先股，日内涨幅相差至少 1 个百分点。按此前 20 日成交金额中位数区分哪一类更活跃。</p>
+<div class="options">
+<div class="buttons" role="group" aria-label="落后股成交金额">
+<button data-rule="E1" aria-pressed="true">落后股成交较少</button>
+<button data-rule="E2" aria-pressed="false">落后股成交较多</button>
+</div>
+<label>样本 <select id="part"><option value="main">全样本</option><option value="ON">落后股是普通股</option><option value="PN">落后股是优先股</option><option value="pre">截至 2019 年</option><option value="post">2020 年起</option><option value="recent">2022 年起</option><option value="exclude">剔除 CMIG</option></select></label>
+</div>
+<section aria-live="polite">
+<h2><span id="count"></span> 个信号 · <span id="days"></span> 个交易日</h2>
+<div id="bars"></div>
+<strong id="comparison"></strong>
+<p id="detail"></p>
+</section>
+<p id="method">以基点计，中央为零，左右各 160 基点。同日等额，再按信号日平均。主差用落后股净收益减领先股毛收益，按未舍入值计算。双倍成本只加在落后股一侧。</p>
+<p class="note">隔夜差只看两边都有价格、各自跳空绝对值低于 20% 的配对，可能受除权影响。开盘才进场，赚不到这段差值。所有分组用于解释本次回测，未单独验证。</p>
+</main>
+<script>
+const data={"E1":{"main":{"n":2875,"days":1438,"fills":2873,"benchFills":2872,"win":0.41168289290681503,"gap":0.002131063084034969,"gapDays":1434,"gapN":2865,"cumulative":-0.9993241361140298,"drawdown":-0.9994054196298724,"net":-0.004746424064498539,"gross":-0.0017593120149320097,"bench":-0.0022187870348491416,"diff":-0.002527637029649397,"same":0.0004560155531812663,"raw":0.0004594750199171319,"delay":-0.002722241978416935,"double":-0.005505814546664879,"edge":-0.002671818691715286,"separation":0.020891428449548062},"top":"CMIG","t":-4.994644605057528,"p":0.9999997052789402,"trim":-0.002999444080042571,"counts":{"AZEV":32,"BBDC":159,"BIDI":225,"BLUT":4,"BRAP":125,"CMIG":317,"FJTA":29,"GETT":3,"GGBR":198,"GOAU":34,"GUAR":28,"ITSA":171,"ITUB":216,"JBDU":16,"KLBN":145,"LAME":309,"OIBR":50,"PETR":183,"PNVL":1,"POMO":29,"RCSL":153,"SANB":111,"SAPR":139,"TAEE":22,"TASA":71,"TELB":3,"TIET":15,"VIVT":87},"ON":{"n":2676,"days":1392,"fills":2675,"benchFills":2674,"win":0.4109195402298851,"gap":0.0021142086211887296,"gapDays":1388,"gapN":2667,"cumulative":-0.9990089389767687,"drawdown":-0.9990774171083074,"net":-0.004659602448345129,"gross":-0.0016712539052893731,"bench":-0.0022881544767819188,"diff":-0.0023714479715632097,"same":0.0006129006971757493,"raw":0.000616900571492546,"delay":-0.0026142214060785526,"double":-0.005350858283682607,"edge":-0.002465936152969428,"separation":0.019314742189910177},"PN":{"n":199,"days":197,"fills":198,"benchFills":198,"win":0.3553299492385787,"gap":0.0013475439145014042,"gapDays":196,"gapN":198,"cumulative":-0.8337503115579065,"drawdown":-0.8846798647145332,"net":-0.007676033427273497,"gross":-0.004709840664807558,"bench":-0.006493776141146907,"diff":-0.001182257286126589,"same":0.0017785916855964448,"raw":0.00178393547633935,"delay":-0.0040087943601804675,"double":-0.00413957808619233,"edge":-0.0002338463247897786,"separation":0.04131247787390571},"pre":{"n":965,"days":634,"fills":964,"benchFills":964,"win":0.42586750788643535,"gap":0.0017572253265741209,"gapDays":632,"gapN":961,"cumulative":-0.9280934322745135,"drawdown":-0.9397417347990428,"net":-0.0037499871983623493,"gross":-0.0007591167849366655,"bench":-0.00018513634459658886,"diff":-0.0035648508537657613,"same":-0.00057226107806248,"raw":-0.0005739804403400767,"delay":-0.0028281021757561612,"double":-0.006546775493272921,"edge":-0.0037956397105507614,"separation":0.01954277456399532},"post":{"n":1910,"days":804,"fills":1909,"benchFills":1908,"win":0.40049751243781095,"gap":0.0024256584240789293,"gapDays":802,"gapN":1904,"cumulative":-0.9906008045252502,"drawdown":-0.9909365085046865,"net":-0.00553217154351638,"gross":-0.0025480231788835624,"bench":-0.003822436957262224,"diff":-0.0017097345862541553,"same":0.0012668705086645192,"raw":0.001274413778378662,"delay":-0.0026387651561369982,"double":-0.004684957282797344,"edge":-0.001785621520146018,"separation":0.02195491920009587},"recent":{"n":655,"days":345,"fills":654,"benchFills":654,"win":0.4115942028985507,"gap":0.0017553282495327241,"gapDays":344,"gapN":653,"cumulative":-0.7864923431499634,"drawdown":-0.7864923431499634,"net":-0.004246959963096937,"gross":-0.001263921938122682,"bench":-0.002678489934051542,"diff":-0.0015684700290453956,"same":0.00141033064796302,"raw":0.0014145679959288598,"delay":-0.002744089580759656,"double":-0.004542585706985833,"edge":-0.0017545715704745059,"separation":0.0192299258724107},"exclude":{"n":2558,"days":1342,"fills":2556,"benchFills":2555,"win":0.4090909090909091,"gap":0.002156897862059484,"gapDays":1338,"gapN":2549,"cumulative":-0.9992626000655903,"drawdown":-0.999389986710776,"net":-0.005025116939145997,"gross":-0.002039066418355125,"bench":-0.0024731338069432346,"diff":-0.002551983132202762,"same":0.00043053501553334426,"raw":0.00043406738858810966,"delay":-0.0025191102425436173,"double":-0.005529102295503731,"edge":-0.0027126759989933437,"separation":0.02132937446586831},"holm":1,"observe":false},"E2":{"main":{"n":2933,"days":1457,"fills":2930,"benchFills":2930,"win":0.42141386410432397,"gap":0.0022155598488226734,"gapDays":1453,"gapN":2925,"cumulative":-0.9979365113142621,"drawdown":-0.9979911559716468,"net":-0.003907403520545891,"gross":-0.0009190554062102717,"bench":-0.0006329008489064485,"diff":-0.0032745026716394436,"same":-0.00028529737939876615,"raw":-0.00028615455730382326,"delay":-0.002417452164577046,"double":-0.0062539125563210235,"edge":-0.00381557324043184,"separation":0.020707379642600932},"top":"CMIG","t":-7.66637912351826,"p":0.9999999999999911,"trim":-0.0037490502497149938,"counts":{"AZEV":17,"BBDC":174,"BIDI":196,"BLUT":2,"BRAP":152,"CMIG":360,"FJTA":16,"GETT":2,"GGBR":266,"GOAU":41,"GUAR":27,"ITSA":145,"ITUB":216,"JBDU":15,"KLBN":133,"LAME":313,"OIBR":41,"PETR":199,"PNVL":2,"POMO":28,"RCSL":147,"SANB":132,"SAPR":116,"TAEE":25,"TASA":68,"TELB":1,"TIET":4,"VIVT":95},"ON":{"n":183,"days":182,"fills":181,"benchFills":181,"win":0.4010989010989011,"gap":0.0012154169172495354,"gapDays":179,"gapN":180,"cumulative":-0.8788270623762836,"drawdown":-0.8788270623762836,"net":-0.01023949833257501,"gross":-0.007298772772199212,"bench":-0.00546894646814977,"diff":-0.00477055186442524,"same":-0.0018243450470228322,"raw":-0.0018298263040494415,"delay":0.0010470849612694163,"double":-0.00770248163548786,"edge":-0.0038828872124708857,"separation":0.04608064614590014},"PN":{"n":2750,"days":1417,"fills":2749,"benchFills":2749,"win":0.4206069160197601,"gap":0.002235127698466861,"gapDays":1416,"gapN":2745,"cumulative":-0.9942039513158888,"drawdown":-0.9944065438342184,"net":-0.003361837351529401,"gross":-0.000367784642671729,"bench":-0.0003395587117141438,"diff":-0.003022278639815257,"same":-2.8141379991158446e-05,"raw":-2.8225930957585206e-05,"delay":-0.0026436282734298615,"double":-0.006007376056423109,"edge":-0.003732160708528126,"separation":0.0190355444272308},"pre":{"n":1061,"days":651,"fills":1061,"benchFills":1061,"win":0.43010752688172044,"gap":0.0030181253888978236,"gapDays":650,"gapN":1060,"cumulative":-0.902181678919754,"drawdown":-0.9155055526818018,"net":-0.0031938156605642192,"gross":-0.00019890474116681907,"bench":0.0001332704827288908,"diff":-0.0033270861432931104,"same":-0.0003311801907737021,"raw":-0.0003321752238957099,"delay":-0.0029150857470566865,"double":-0.006313039203509866,"edge":-0.0032884904030210135,"separation":0.018605812793381034},"post":{"n":1872,"days":806,"fills":1869,"benchFills":1869,"win":0.4143920595533499,"gap":0.0015659115287120287,"gapDays":803,"gapN":1865,"cumulative":-0.9789048854759516,"drawdown":-0.9793417923382419,"net":-0.004483762945915705,"gross":-0.0015007155587453682,"bench":-0.001251731539842684,"diff":-0.0032320314060730205,"same":-0.00024823818559593333,"raw":-0.00024898401890268405,"delay":-0.002015517347958875,"double":-0.006206156418206958,"edge":-0.0042412939937251995,"separation":0.022404799020817004},"recent":{"n":648,"days":353,"fills":647,"benchFills":647,"win":0.41076487252124644,"gap":0.001502724560851096,"gapDays":351,"gapN":646,"cumulative":-0.8265975270462103,"drawdown":-0.8392568947513028,"net":-0.004681566177889751,"gross":-0.0016996365655743563,"bench":-0.0013627177370963755,"diff":-0.003318848440793376,"same":-0.00033590958585647446,"raw":-0.0003369188284779806,"delay":-0.001685737952313692,"double":-0.006291859021367056,"edge":-0.003952435003495206,"separation":0.01988128338989482},"exclude":{"n":2573,"days":1362,"fills":2570,"benchFills":2570,"win":0.42290748898678415,"gap":0.002198518185733762,"gapDays":1358,"gapN":2565,"cumulative":-0.9980659849174137,"drawdown":-0.9981172008956234,"net":-0.004185824234530343,"gross":-0.0011986733744827791,"bench":-0.0010504605761314867,"diff":-0.003135363658398856,"same":-0.00014776882591489051,"raw":-0.00014821279835129246,"delay":-0.00252593312155192,"double":-0.006113579869812183,"edge":-0.0036906965942568445,"separation":0.021148372312072408},"holm":1,"observe":false}}
+const el=id=>document.getElementById(id)
+const signed=n=>(n<0?'−':'+')+Math.abs(n*10000).toFixed(2)
+let rule='E1'
+function render(){
+ const r=data[rule][el('part').value]
+ el('count').textContent=r.n.toLocaleString('zh-CN')
+ el('days').textContent=r.days.toLocaleString('zh-CN')
+ el('bars').innerHTML=[['gap','隔夜差 · 进场前'],['gross','落后股盘中毛收益'],['bench','领先股盘中毛收益'],['net','落后股盘中净收益'],['diff','主差'],['double','双倍成本主差']].map(([key,label])=>{
+  const v=r[key],w=Math.abs(v)*10000/3.2
+  return '<div class="item"><div class="line"><span>'+label+'</span><b id="'+key+'">'+signed(v)+'</b></div><div class="track"><i class="bar '+(v<0?'neg':'')+'" style="left:'+(v<0?50-w:50)+'%;width:'+w+'%"></i></div></div>'
+ }).join('')
+ el('comparison').textContent='主差 '+signed(r.diff)+' 基点'
+ el('detail').textContent='盘中两股都不扣费，相差 '+signed(r.raw)+' 基点。隔夜差覆盖 '+r.gapN.toLocaleString('zh-CN')+' 对。'
+}
+const buttons=document.querySelectorAll('[data-rule]')
+buttons.forEach(b=>b.onclick=()=>{
+ rule=b.dataset.rule
+ buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
+ render()
+})
+el('part').onchange=render
+render()
+</script>
+</html>

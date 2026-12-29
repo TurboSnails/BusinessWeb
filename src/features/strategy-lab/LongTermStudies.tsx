@@ -3,20 +3,27 @@ import { Link } from 'react-router-dom'
 import world from '../../../docs/research/long-term-2026-12-29/summary.json'
 import currency from '../../../docs/research/long-term-currency-2026-12-29/summary.json'
 import transfer from '../../../docs/research/long-term-currency-transfer-2026-12-29/summary.json'
+import etf from '../../../docs/research/long-term-currency-etf-2026-12-29/summary.json'
 import domestic from '../../../docs/research/long-term-domestic-2026-12-29/results.json'
 import './long-term-studies.css'
 
 type Reading = { cagr: number; mdd: number }
-type Window = Record<'B' | 'E1' | 'E2', Reading>
+type Rules<T> = { B: T; E1: T; E2?: T }
+type Window = Rules<Reading>
 type Study = {
   id: string
   path: string
   title: string
-  rules: Record<keyof Window, string>
+  rules: Rules<string>
   description: string
   note: string
   frequency: string
   periods: Record<string, Window>
+}
+
+// 延迟换仓时，基准也推迟一个交易日。
+function etfPair(sample: typeof etf.main['1996-07:2019-12'], delayed = false): Window {
+  return delayed ? { E1: sample.E2, B: sample.B2 } : { E1: sample.E1, B: sample.B }
 }
 
 const cn = domestic.windows
@@ -73,6 +80,23 @@ const studies: Study[] = [
       '三倍交易成本 · 全期': transfer.stress['1992-07:2025-12'],
     },
   },
+  {
+    id: 'L-399', path: 'long-term-currency-etf-2026-12-29', title: '换成美国挂牌的国家 ETF，还能跑赢等权吗？',
+    rules: { E1: '实际汇率最弱五国', B: '同日换仓的全池等权' },
+    description: '每半年从 13 至 14 只国家 ETF 中等额买入五只，按美元含息价格计算。期末按 6 月或 12 月最后一个交易日收盘换仓。选择延后时，策略和基准都在下一交易日收盘换仓。',
+    note: '期末换仓年化领先 0.14 个百分点，三倍成本后落后 0.17 个百分点。首半年基准因流动性限制空仓，事后剔除该段，优势也消失了。延后换仓领先 0.42 个百分点。两种时点的差值区间均跨零，数据仅覆盖至 2019 年底。',
+    frequency: '月末',
+    periods: {
+      '期末 · 1996 年 7 月至 2019 年底': etfPair(etf.main['1996-07:2019-12']),
+      '延后一天 · 全期': etfPair(etf.main['1996-07:2019-12'], true),
+      '期末 · 1996 年 7 月至 2012 年 6 月': etfPair(etf.main['1996-07:2012-06']),
+      '延后一天 · 1996 年 7 月至 2012 年 6 月': etfPair(etf.main['1996-07:2012-06'], true),
+      '期末 · 2012 年 7 月至 2019 年底': etfPair(etf.main['2012-07:2019-12']),
+      '延后一天 · 2012 年 7 月至 2019 年底': etfPair(etf.main['2012-07:2019-12'], true),
+      '期末 · 三倍成本 · 全期': etfPair(etf.stress['1996-07:2019-12']),
+      '延后一天 · 三倍成本 · 全期': etfPair(etf.stress['1996-07:2019-12'], true),
+    },
+  },
 ]
 
 function percent(n: number) {
@@ -88,8 +112,13 @@ function Comparison({ study }: { study: Study }) {
   const [period, setPeriod] = useState(Object.keys(study.periods)[0])
   const [sort, setSort] = useState('return')
   const rows = study.periods[period]
-  const ordered = (['E1', 'E2', 'B'] as const).slice().sort((a, b) => sort === 'return'
-    ? rows[b].cagr - rows[a].cagr : Math.abs(rows[a].mdd) - Math.abs(rows[b].mdd))
+  const ordered = (['E1', 'E2', 'B'] as const)
+    .flatMap(key => {
+      const row = rows[key]
+      return row ? [{ key, row }] : []
+    })
+    .sort(({ row: a }, { row: b }) => sort === 'return'
+      ? b.cagr - a.cagr : Math.abs(a.mdd) - Math.abs(b.mdd))
   const path = import.meta.env.BASE_URL + 'research/long-term/' + study.path + '/'
   return (
     <section className="lh-study" aria-labelledby={study.id}>
@@ -118,8 +147,7 @@ function Comparison({ study }: { study: Study }) {
         <table aria-label={study.id + ' ' + period}>
           <thead><tr><th scope="col">配置规则</th><th scope="col">年化收益</th><th scope="col">最大回撤</th></tr></thead>
           <tbody>
-            {ordered.map(key => {
-              const row = rows[key]
+            {ordered.map(({ key, row }) => {
               const drop = Math.abs(row.mdd)
               const base = key === 'B'
               return (

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>转债申购备用金 · L-401</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f7f3;color:#182e37;font:16px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:780px;margin:auto;padding:26px 18px 45px}
+nav,.options,.buttons,.line{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+nav,small,.note,label{font-size:.88rem;color:#465e67}
+nav{border-bottom:1px solid #c3cdcc;padding-bottom:14px}
+a{color:#0a6563;text-underline-offset:4px}
+h1{font-size:clamp(1.38rem,5.5vw,2rem);line-height:1.32;margin:26px 0 10px}
+h2{font-size:1.04rem;margin:0 0 16px}
+p{margin:8px 0 20px}
+button,select{font:inherit;font-size:.95rem;padding:9px 15px;border:1px solid #bccbce;color:inherit;background:white;border-radius:6px;cursor:pointer}
+button[aria-pressed=true]{background:#1c4d57;color:white;border-color:#1c4d57}
+select{color:#182e37;max-width:100%}
+label{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+section{background:white;border:1px solid #d5dedd;border-radius:12px;padding:clamp(15px,3vw,26px);margin:16px 0}
+.line{margin-bottom:5px}
+.track{background:#eef2f1;height:12px;position:relative}
+.track:after{content:'';position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid #56727a}
+.bar{position:absolute;top:0;bottom:0;background:#007665}
+.bar.neg{background:#b44724}
+.item{margin-bottom:16px}
+#comparison{display:block;font-size:1.25rem;padding:12px 0 4px;border-top:1px solid #d5dedd}
+#detail{margin-bottom:0}
+#method{border-left:3px solid #1c4d57;padding:0 0 0 12px;margin:22px 0}
+@media(max-width:500px){main{padding:18px 12px}.buttons,label{width:100%}.buttons button,select{flex:auto;padding:9px 5px}.item .line{font-size:.9rem}}
+</style>
+<style>
+.track:after{display:none}
+.bar{background:#b44724}
+#risk{font-size:clamp(2.1rem,6vw,2.8rem);font-weight:700;color:#953c1d}
+#miss{display:block;color:#465e67}
+#when{margin-bottom:8px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:12px 24px;padding:16px 0;border-top:1px solid #d5dedd;margin:16px 0 0}
+.facts b{display:block;font-size:1.18rem}
+</style>
+<main>
+<nav><a href="RESULTS.md">← 回测报告</a><span>L-401　可转债</span></nav>
+<h1>中签卖款留在账户，能避免补款吗？</h1>
+<p>按每只获准申购 1,000 个单位、同日先缴款再收卖款，模拟 50 万条中签路径。每个区间从空仓开始。</p>
+<div class="options">
+<label>申购区间<select id="period">
+<option value="full">2022.08 至 2026.11</option><option value="2022">2022 年 8 月起</option><option value="2023">2023 年</option><option value="2024">2024 年</option><option value="2025">2025 年</option><option value="2026">2026 年至 11 月</option>
+</select></label>
+<label>初始现金<select id="reserve">
+<option value="0">1,000 元</option><option value="1">2,000 元</option><option value="2" selected>3,000 元</option><option value="3">4,000 元</option><option value="4">5,000 元</option>
+</select></label></div>
+<section aria-live="polite">
+<h2 id="when"></h2>
+<small>按上市首日开盘价卖出，期间至少补一次款的模拟比例</small>
+<div id="risk"></div>
+<span id="miss"></span>
+<div class="facts">
+<div><small>出现短缺时，平均最大缺口</small><b id="peak"></b></div>
+<div><small>比只回本金少了缺口的路径</small><b id="avoided"></b></div>
+<div><small>比只回本金新增缺口的路径</small><b id="new"></b></div>
+</div>
+</section>
+<section>
+<h2>不同回款方式的缺口概率</h2>
+<div id="chart"></div>
+<small>条形长度按 0 至 100% 统一绘制。只回本金假设盈亏另结。压力情景采用首日和次日最低价中较差的净额，实际无法预先选定。</small>
+</section>
+<p class="note">短缺时仅记录需额外投入的金额。未出现缺口也无法保证未来安全。模型假设各券独立起号，没有实际账户流水，未验证申购资格、竞价成交和到账时间。</p>
+</main>
+<script>
+const data={"full":{"issues":359,"payDays":264,"principal":[{"limit":1000,"breaches":440037,"risk":0.880074,"mcSE":0.00045944260691407364,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":1368.3144826457774,"exact357":0.8797490652978337,"differenceSE":0.7064110109561175},{"limit":2000,"breaches":138440,"risk":0.27688,"mcSE":0.0006327992819212108,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":1170.7021092169894,"exact357":0.27527597968799095,"differenceSE":2.5393606140056346},{"limit":3000,"breaches":20962,"risk":0.041924,"mcSE":0.0002834303379103938,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":1127.3733422383361,"exact357":0.04184385623010235,"differenceSE":0.2830223773388446},{"limit":4000,"breaches":2412,"risk":0.004824,"mcSE":9.79870299988728e-05,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":1106.9651741293533,"exact357":0.004816334503615582,"differenceSE":0.07829163177140976},{"limit":5000,"breaches":242,"risk":0.000484,"mcSE":3.110516818793944e-05,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":1066.1157024793388,"exact357":0.0004530589578510001,"differenceSE":1.0281133099157462}],"open":[{"limit":1000,"breaches":415947,"risk":0.831894,"mcSE":0.000528859854335721,"avoided":0.061708,"new":0.013528,"meanPeakGapIfShort":1055.4655695881568},{"limit":2000,"breaches":118235,"risk":0.23647,"mcSE":0.0006009191944013772,"avoided":0.051078,"new":0.010668,"meanPeakGapIfShort":861.3914331215799},{"limit":3000,"breaches":18919,"risk":0.037838,"mcSE":0.0002698380468206809,"avoided":0.006088,"new":0.002002,"meanPeakGapIfShort":846.0956136632485},{"limit":4000,"breaches":2327,"risk":0.004654,"mcSE":9.625321068930636e-05,"avoided":0.000452,"new":0.000282,"meanPeakGapIfShort":852.3336092286205},{"limit":5000,"breaches":239,"risk":0.000478,"mcSE":3.091185908352974e-05,"avoided":3e-05,"new":2.4e-05,"meanPeakGapIfShort":854.2512308995815}],"stress":[{"limit":1000,"breaches":424224,"risk":0.848448,"mcSE":0.000507117326258924,"avoided":0.04645,"new":0.014824,"meanPeakGapIfShort":1074.1771358659812},{"limit":2000,"breaches":123781,"risk":0.247562,"mcSE":0.0006103688330116471,"avoided":0.043064,"new":0.013746,"meanPeakGapIfShort":867.6450557287872},{"limit":3000,"breaches":19824,"risk":0.039648,"mcSE":0.0002759566491172119,"avoided":0.005108,"new":0.002832,"meanPeakGapIfShort":849.86451729318},{"limit":4000,"breaches":2421,"risk":0.004842,"mcSE":9.816878359234162e-05,"avoided":0.000386,"new":0.000404,"meanPeakGapIfShort":857.620079000413},{"limit":5000,"breaches":247,"risk":0.000494,"mcSE":3.142470251251394e-05,"avoided":2.2e-05,"new":3.2e-05,"meanPeakGapIfShort":856.0802893724697}]},"2022":{"issues":73,"payDays":47,"principal":[{"limit":1000,"breaches":245830,"risk":0.49166,"mcSE":0.0007070084078707975,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":1327.2179961762192},{"limit":2000,"breaches":66620,"risk":0.13324,"mcSE":0.0004805977577975162,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":1207.4452116481539},{"limit":3000,"breaches":12000,"risk":0.024,"mcSE":0.00021644398813549894,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":1151.6666666666667},{"limit":4000,"breaches":1624,"risk":0.003248,"mcSE":8.046676948902572e-05,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":1120.6896551724137},{"limit":5000,"breaches":181,"risk":0.000362,"mcSE":2.6902377441408407e-05,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":1082.8729281767955}],"open":[{"limit":1000,"breaches":247832,"risk":0.495664,"mcSE":0.0007070801922045334,"avoided":2e-06,"new":0.004006,"meanPeakGapIfShort":1229.752319880302},{"limit":2000,"breaches":66912,"risk":0.133824,"mcSE":0.00048148756375217006,"avoided":9e-05,"new":0.000674,"meanPeakGapIfShort":1092.2197989413708},{"limit":3000,"breaches":11992,"risk":0.023984,"mcSE":0.000216373601643084,"avoided":5.4e-05,"new":3.8e-05,"meanPeakGapIfShort":1044.808760225984},{"limit":4000,"breaches":1623,"risk":0.003246,"mcSE":8.044207212646875e-05,"avoided":4e-06,"new":2e-06,"meanPeakGapIfShort":1024.7799043037585},{"limit":5000,"breaches":181,"risk":0.000362,"mcSE":2.6902377441408407e-05,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":1002.1680704696133}],"stress":[{"limit":1000,"breaches":248514,"risk":0.497028,"mcSE":0.000707094289633285,"avoided":0.0,"new":0.005368,"meanPeakGapIfShort":1241.032652679507},{"limit":2000,"breaches":67472,"risk":0.134944,"mcSE":0.00048318550653760306,"avoided":3.2e-05,"new":0.001736,"meanPeakGapIfShort":1102.7944815485682},{"limit":3000,"breaches":12130,"risk":0.02426,"mcSE":0.00021758424759159382,"avoided":2e-05,"new":0.00028,"meanPeakGapIfShort":1053.1707469225062},{"limit":4000,"breaches":1645,"risk":0.00329,"mcSE":8.098365143657082e-05,"avoided":4e-06,"new":4.6e-05,"meanPeakGapIfShort":1031.906023525836},{"limit":5000,"breaches":183,"risk":0.000366,"mcSE":2.7050546907595048e-05,"avoided":0.0,"new":4e-06,"meanPeakGapIfShort":1006.7218530601093}]},"2023":{"issues":133,"payDays":89,"principal":[{"limit":1000,"breaches":243406,"risk":0.486812,"mcSE":0.0007068607736407503,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":1240.630880093342},{"limit":2000,"breaches":51093,"risk":0.102186,"mcSE":0.0004283550429351801,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":1146.360558197796},{"limit":3000,"breaches":6747,"risk":0.013494,"mcSE":0.0001631680848940748,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":1108.3444493849117},{"limit":4000,"breaches":676,"risk":0.001352,"mcSE":5.196483611058539e-05,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":1081.3609467455622},{"limit":5000,"breaches":54,"risk":0.000108,"mcSE":1.4696144800593112e-05,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":1018.5185185185186}],"open":[{"limit":1000,"breaches":242926,"risk":0.485852,"mcSE":0.00070682364716526,"avoided":0.00096,"new":0.0,"meanPeakGapIfShort":1081.5100336574305},{"limit":2000,"breaches":50596,"risk":0.101192,"mcSE":0.000426502471589556,"avoided":0.000994,"new":0.0,"meanPeakGapIfShort":946.3370299047356},{"limit":3000,"breaches":6669,"risk":0.013338,"mcSE":0.00016223500088451937,"avoided":0.000156,"new":0.0,"meanPeakGapIfShort":898.0189919988004},{"limit":4000,"breaches":667,"risk":0.001334,"mcSE":5.1618222441304586e-05,"avoided":1.8e-05,"new":0.0,"meanPeakGapIfShort":878.2674450674663},{"limit":5000,"breaches":54,"risk":0.000108,"mcSE":1.4696144800593112e-05,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":844.8056398148148}],"stress":[{"limit":1000,"breaches":245116,"risk":0.490232,"mcSE":0.0007069718327854371,"avoided":0.000456,"new":0.003876,"meanPeakGapIfShort":1098.3037353957516},{"limit":2000,"breaches":52051,"risk":0.104102,"mcSE":0.0004318906657847562,"avoided":0.000566,"new":0.002482,"meanPeakGapIfShort":961.4777623024534},{"limit":3000,"breaches":6986,"risk":0.013972,"mcSE":0.00016599266981406137,"avoided":9.6e-05,"new":0.000574,"meanPeakGapIfShort":911.6796590810192},{"limit":4000,"breaches":706,"risk":0.001412,"mcSE":5.310378999657181e-05,"avoided":1.4e-05,"new":7.4e-05,"meanPeakGapIfShort":894.1991360552407},{"limit":5000,"breaches":57,"risk":0.000114,"mcSE":1.5098808164885069e-05,"avoided":0.0,"new":6e-06,"meanPeakGapIfShort":858.0037170175439}]},"2024":{"issues":41,"payDays":36,"principal":[{"limit":1000,"breaches":75770,"risk":0.15154,"mcSE":0.0005071008349431108,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":1057.001451761911},{"limit":2000,"breaches":4158,"risk":0.008316,"mcSE":0.00012842775513104634,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":1038.7205387205388},{"limit":3000,"breaches":159,"risk":0.000318,"mcSE":2.5215030279577296e-05,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":1012.5786163522013},{"limit":4000,"breaches":2,"risk":4e-06,"mcSE":2.828421467886284e-06,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":1000.0},{"limit":5000,"breaches":0,"risk":0.0,"mcSE":0.0,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":null}],"open":[{"limit":1000,"breaches":98901,"risk":0.197802,"mcSE":0.0005633406940670982,"avoided":2e-06,"new":0.046264,"meanPeakGapIfShort":761.9635761333051},{"limit":2000,"breaches":7418,"risk":0.014836,"mcSE":0.00017097305696512537,"avoided":0.0,"new":0.00652,"meanPeakGapIfShort":545.3489121373685},{"limit":3000,"breaches":390,"risk":0.00078,"mcSE":3.94814285455833e-05,"avoided":0.0,"new":0.000462,"meanPeakGapIfShort":399.1632048974359},{"limit":4000,"breaches":14,"risk":2.8e-05,"mcSE":7.483210006407678e-06,"avoided":0.0,"new":2.4e-05,"meanPeakGapIfShort":186.116},{"limit":5000,"breaches":1,"risk":2e-06,"mcSE":1.999997999999e-06,"avoided":0.0,"new":2e-06,"meanPeakGapIfShort":51.425}],"stress":[{"limit":1000,"breaches":102414,"risk":0.204828,"mcSE":0.000570742482063496,"avoided":2e-06,"new":0.05329,"meanPeakGapIfShort":761.176167710811},{"limit":2000,"breaches":8480,"risk":0.01696,"mcSE":0.00018260535808130055,"avoided":0.0,"new":0.008644,"meanPeakGapIfShort":508.9787051533019},{"limit":3000,"breaches":469,"risk":0.000938,"mcSE":4.32924971790725e-05,"avoided":0.0,"new":0.00062,"meanPeakGapIfShort":363.135931663113},{"limit":4000,"breaches":18,"risk":3.6e-05,"mcSE":8.485128637799193e-06,"avoided":0.0,"new":3.2e-05,"meanPeakGapIfShort":174.27601777777778},{"limit":5000,"breaches":1,"risk":2e-06,"mcSE":1.999997999999e-06,"avoided":0.0,"new":2e-06,"meanPeakGapIfShort":81.14036}]},"2025":{"issues":41,"payDays":37,"principal":[{"limit":1000,"breaches":116758,"risk":0.233516,"mcSE":0.0005983080774049437,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":1114.3133661076758},{"limit":2000,"breaches":12552,"risk":0.025104,"mcSE":0.00022124099612865606,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":1063.3365200764817},{"limit":3000,"breaches":771,"risk":0.001542,"mcSE":5.549094044977072e-05,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":1031.1284046692608},{"limit":4000,"breaches":24,"risk":4.8e-05,"mcSE":9.797723817295525e-06,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":1000.0},{"limit":5000,"breaches":0,"risk":0.0,"mcSE":0.0,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":null}],"open":[{"limit":1000,"breaches":116719,"risk":0.233438,"mcSE":0.0005982385814305193,"avoided":7.8e-05,"new":0.0,"meanPeakGapIfShort":1045.3049249707417},{"limit":2000,"breaches":12543,"risk":0.025086,"mcSE":0.0002211637068056149,"avoided":1.8e-05,"new":0.0,"meanPeakGapIfShort":994.3178066794227},{"limit":3000,"breaches":771,"risk":0.001542,"mcSE":5.549094044977072e-05,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":968.7313749870298},{"limit":4000,"breaches":24,"risk":4.8e-05,"mcSE":9.797723817295525e-06,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":849.3570666666666},{"limit":5000,"breaches":0,"risk":0.0,"mcSE":0.0,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":null}],"stress":[{"limit":1000,"breaches":116988,"risk":0.233976,"mcSE":0.0005987173480432983,"avoided":4.6e-05,"new":0.000506,"meanPeakGapIfShort":1051.495589802373},{"limit":2000,"breaches":12765,"risk":0.02553,"mcSE":0.00022306151214407204,"avoided":1.4e-05,"new":0.00044,"meanPeakGapIfShort":1001.6318294931453},{"limit":3000,"breaches":810,"risk":0.00162,"mcSE":5.687487318667181e-05,"avoided":0.0,"new":7.8e-05,"meanPeakGapIfShort":974.8010205679012},{"limit":4000,"breaches":26,"risk":5.2e-05,"mcSE":1.0197773874723835e-05,"avoided":0.0,"new":4e-06,"meanPeakGapIfShort":868.7643917307693},{"limit":5000,"breaches":0,"risk":0.0,"mcSE":0.0,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":null}]},"2026":{"issues":71,"payDays":55,"principal":[{"limit":1000,"breaches":133053,"risk":0.266106,"mcSE":0.000624969754090548,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":1137.2159966329207},{"limit":2000,"breaches":16837,"risk":0.033674,"mcSE":0.0002551080622951772,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":1084.338064975946},{"limit":3000,"breaches":1336,"risk":0.002672,"mcSE":7.300493703853184e-05,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":1062.8742514970058},{"limit":4000,"breaches":79,"risk":0.000158,"mcSE":1.7774984444437636e-05,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":1063.2911392405063},{"limit":5000,"breaches":5,"risk":1e-05,"mcSE":4.472113594263902e-06,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":1000.0}],"open":[{"limit":1000,"breaches":132937,"risk":0.265874,"mcSE":0.000624795992503153,"avoided":0.000232,"new":0.0,"meanPeakGapIfShort":1000.0463087778421},{"limit":2000,"breaches":16778,"risk":0.033556,"mcSE":0.0002546762449228432,"avoided":0.000118,"new":0.0,"meanPeakGapIfShort":937.0244784837287},{"limit":3000,"breaches":1332,"risk":0.002664,"mcSE":7.289585864779974e-05,"avoided":8e-06,"new":0.0,"meanPeakGapIfShort":936.6379504504504},{"limit":4000,"breaches":79,"risk":0.000158,"mcSE":1.7774984444437636e-05,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":935.0164556962026},{"limit":5000,"breaches":5,"risk":1e-05,"mcSE":4.472113594263902e-06,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":880.78}],"stress":[{"limit":1000,"breaches":133027,"risk":0.266054,"mcSE":0.0006249308267064444,"avoided":0.000232,"new":0.00018,"meanPeakGapIfShort":1001.1656153173416},{"limit":2000,"breaches":16783,"risk":0.033566,"mcSE":0.0002547128722463786,"avoided":0.000118,"new":1e-05,"meanPeakGapIfShort":938.407850981648},{"limit":3000,"breaches":1333,"risk":0.002666,"mcSE":7.292314370623362e-05,"avoided":8e-06,"new":2e-06,"meanPeakGapIfShort":937.4974707426857},{"limit":4000,"breaches":79,"risk":0.000158,"mcSE":1.7774984444437636e-05,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":936.285435443038},{"limit":5000,"breaches":5,"risk":1e-05,"mcSE":4.472113594263902e-06,"avoided":0.0,"new":0.0,"meanPeakGapIfShort":880.78}]}}
+const el=id=>document.getElementById(id)
+const percent=v=>(v*100).toFixed(4)+'%'
+function show(){
+ const period=data[el('period').value], idx=Number(el('reserve').value)
+ const r=period.open[idx]
+ el('when').textContent=period.issues+' 只转债，'+period.payDays+' 个缴款日'
+ el('risk').textContent=percent(r.risk)
+ el('miss').textContent='50 万条路径中有 '+r.breaches.toLocaleString('zh-CN')+' 条出现缺口'
+ el('peak').textContent=r.meanPeakGapIfShort==null?'本次未出现':r.meanPeakGapIfShort.toFixed(2)+' 元'
+ for(const k of ['avoided','new'])el(k).textContent=percent(r[k])
+ el('chart').innerHTML=[['只回本金','principal'],['开盘卖出并留存卖款','open'],['两日较差低价卖出','stress']].map(([title,k])=>{
+ const p=period[k][idx].risk
+ return '<div class="item"><div class="line"><span>'+title+'</span><b>'+percent(p)+'</b></div><div class="track"><div class="bar" style="width:'+p*100+'%"></div></div></div>'
+ }).join('')
+}
+el('period').onchange=el('reserve').onchange=show
+show()
+</script>
+</html>
