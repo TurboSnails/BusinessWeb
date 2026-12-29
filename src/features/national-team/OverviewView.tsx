@@ -52,6 +52,7 @@ export default function OverviewView({ meta, industries, changes, onStock, onInd
       </div>
       </PlainFold>
 
+      <div className="nt-duo">
       <section aria-labelledby="nt-groups">
         <h2 id="nt-groups" className="nt-h2">按机构 <span className="nt-muted">每家只计自己的持仓，合计约等于总市值</span></h2>
         <HoldingsBars label="机构">
@@ -81,6 +82,7 @@ export default function OverviewView({ meta, industries, changes, onStock, onInd
           ))}
         </HoldingsBars>
       </section>
+      </div>
 
       <section aria-labelledby="nt-changes">
         <h2 id="nt-changes" className="nt-h2">本期变动 <span className="nt-muted">增减持榜只列持股数变动超过 1% 的股票</span></h2>

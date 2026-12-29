@@ -204,6 +204,7 @@
   vertical-align: top;
 }
 
+.sector-table td.sector-empty { text-align: center; }
 .sector-empty {
   color: var(--text-tertiary);
 }

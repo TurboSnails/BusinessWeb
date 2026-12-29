@@ -22,4 +22,11 @@
 .kt-ev--index .kt-ev__title, .kt-ev--board .kt-ev__title { font-weight: 600; }
 .kt-ev__detail { color: var(--text-secondary); }
 .kt-hint { color: var(--text-tertiary); font-size: 0.8rem; flex-basis: 100%; }
-.kt-stocks { white-space: normal; min-width: 12em; }
+.kd-table .kt-stocks { white-space: normal; min-width: 12em; }
+/* 电脑上板块异动表要整张放下：长文字折行，个股名下面写它的说明 */
+@media (min-width: 1024px) {
+  .kd-table .kt-wrap { white-space: normal; word-break: keep-all; min-width: 9em; }
+  .kd-table .kt-pair small { display: block; margin-left: 0; }
+  /* 只露前 20 件事时整段铺开，不套小滚动框 */
+  .kt-timeline:not(:has(> :nth-child(21))) { max-height: none; }
+}

@@ -3,6 +3,8 @@
 .kep-short[data-short] tbody > tr:nth-child(n + 21):not(.lhb-detail-row),
 .kep-short[data-short] tbody > tr:nth-child(n + 21):not(.lhb-detail-row) + tr.lhb-detail-row,
 .kep-short[data-short] :is(ul, ol) > li:nth-child(n + 21) { display: none; }
+/* 只露前 20 行时整块铺开，不再套一个小滚动框 */
+@media (min-width: 1024px) { .kep-short[data-short] .ui-table-wrap--scroll { max-height: none; } }
 @media (max-width: 1023px) {
   .kep-short[data-short] tbody > tr:nth-child(n + 7):not(.lhb-detail-row),
   .kep-short[data-short] tbody > tr:nth-child(n + 7):not(.lhb-detail-row) + tr.lhb-detail-row,

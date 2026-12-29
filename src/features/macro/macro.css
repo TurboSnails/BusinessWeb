@@ -359,3 +359,9 @@ rect.uvh--n { fill: var(--uvh-n); } rect.uvh--na { fill: var(--uvh-na); }
 .macro-cape__dot.is-near { fill: var(--system-red); opacity: 0.85; }
 .macro-cape__now { stroke: var(--accent); stroke-width: 2; }
 .macro-cape__now-label { fill: var(--accent); font-size: 12px; font-weight: 600; }
+/* 电脑上每组最后一行也排满：四张排成 2×2，五张 3＋2 */
+@media (min-width: 1024px) {
+  .macro-grid--modules { display: flex; flex-wrap: wrap; }
+  .macro-grid--modules > * { flex: 1 1 320px; min-width: 0; }
+  .macro-grid--modules:has(> :nth-child(4):last-child) > * { flex-basis: 40%; }
+}

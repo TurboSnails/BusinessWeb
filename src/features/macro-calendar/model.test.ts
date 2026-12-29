@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { aheadLine, filterFromSearch, filterToSearch, groupDays, parseMacroCalendar, splitNear, surprise, topAhead, withUnit, type MacroItem } from './model'
+import { aheadLine, dropUntimedTwins, filterFromSearch, filterToSearch, groupDays, parseMacroCalendar, splitNear, surprise, topAhead, withUnit, type MacroItem } from './model'
 
 const item = (over: Partial<MacroItem>): MacroItem => ({
   id: 'x', kind: 'data', at: '2026-12-18T13:30:00Z', day: '2026-12-18', timeKnown: true, country: '美国', region: 'us',
@@ -11,6 +11,16 @@ describe('宏观数据日历', () => {
     const body = { fetchedAt: '2026-12-18T00:00:00Z', window: { from: '2026-12-11', to: '2027-01-22' }, status: 'ok', items: [{ ...item({}), region: 'mars' }] }
     expect(parseMacroCalendar(body).items[0].region).toBe('other')
     expect(() => parseMacroCalendar({ ...body, items: [{ ...item({}), title: '' }] })).toThrow(/items\[0\]\.title/)
+  })
+
+  it('同一天同一个数据写了两遍时，只留有时间的那条', () => {
+    const items = [
+      item({ id: 'timed', title: '四季度GDP同比' }),
+      item({ id: 'untimed', title: '四季度GDP同比', timeKnown: false }),
+      item({ id: 'other-day', title: '四季度GDP同比', timeKnown: false, day: '2026-12-20', at: '2026-12-20T04:00:00Z' }),
+      item({ id: 'other-country', title: '四季度GDP同比', timeKnown: false, country: '英国', region: 'uk' }),
+    ]
+    expect(dropUntimedTwins(items).map(i => i.id)).toEqual(['timed', 'other-day', 'other-country'])
   })
 
   it('接下来含今天、按时间正序，时间待定排在当天最后；已公布按天倒序', () => {

@@ -1073,6 +1073,13 @@
 }
 .cs-change__rules { margin: 0 0 8px; padding-left: 1.2em; max-width: 48rem; font-size: 0.93rem; line-height: 1.7; }
 .cs-change__rules li { margin: 0 0 6px; }
+/* 电脑上：出结果的时间、换规则的情况、最惨的几次都分两栏，按先上后下读 */
+@media (min-width: 1024px) {
+  ol.cs-timeline, .cs-change__rules, .cs-evidence__facts { max-width: none; columns: 2; column-gap: 40px; }
+  :is(.cs-change__rules, .cs-evidence__facts) li { break-inside: avoid; }
+  ol.cs-timeline { border-left: 0; }
+  .cs-timeline__item { break-inside: avoid; border-left: 2px solid var(--border-subtle); }
+}
 
 /* 我的看法 */
 .cs-view__later { margin: 0 0 12px; color: var(--text-secondary); }

@@ -52,6 +52,13 @@
 .nt-rank__a, .nt-rank__b { font-size: 0.86rem; font-variant-numeric: tabular-nums; }
 .nt-rank__b { text-align: right; }
 .nt-rank__ind { font-size: 0.82rem; }
+/* 电脑上：按机构、按行业并排；变动榜两列 */
+.nt-duo { display: flex; flex-direction: column; gap: 28px; }
+@media (min-width: 1280px) {
+  .nt-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; align-items: start; }
+  .nt-rank { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+  .nt-rank button { grid-template-columns: minmax(0, 1.5fr) minmax(0, .8fr) minmax(0, 1.1fr) max-content; }
+}
 
 /* 可点文字 */
 .nt-linkish { padding: 0; border: 0; background: transparent; color: var(--accent-ink); font: inherit; text-align: left; text-decoration: underline; text-decoration-color: var(--border-subtle); text-underline-offset: 3px; cursor: pointer; }

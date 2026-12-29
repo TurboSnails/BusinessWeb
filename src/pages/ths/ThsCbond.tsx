@@ -67,7 +67,7 @@ function Summary({ d }: { d: Data }): JSX.Element {
     title={`${monthDay(d.asOf)} ${s.count} 只可转债：${s.up} 只涨，${s.down} 只跌`}
     action={called.length ? `以下转债已公告提前收回：${called.map(r => r.name).join('、')}。如果你持有其中的转债，请看公司公告。分别确认最后卖出日和最后转股日。` : '只用来看行情和避坑，不是买入信号。'}
     rows={rows}
-    note="可转债是可以换成股票的债券。名单和日期点开下面「套利与条款」看。" />
+    note="可转债是可以换成股票的债券。名单和日期在下面「套利与条款」里。" />
 }
 
 /* ---------- 全景 ---------- */
@@ -184,7 +184,7 @@ function Screener({ d }: { d: Data }): JSX.Element {
     <PlainFold id="ths-cbond-screener" title="选债" plain={`${d.rows.length} 只转债，可以按价格低、溢价低这些条件挑。`}>
       <p className="mm-method">全部 {d.rows.length} 只存续转债，点表头排序。转股溢价率是转债价格比换成股票值的钱贵多少；「双低」是价格和溢价率加起来低。</p>
       <Segmented items={FILTERS.map(x => ({ ...x }))} value={f} onChange={setF} label="选债筛选" />
-      <div className="kd-list">
+      <div className="kd-list kd-roomy">
         <MoreRows key={f} total={rows.length} unit="只"><StockTable label="选债表" rows={rows} cols={BOND_COLS} initial={f === 'dual' || f === 'all' ? { key: 'dual', dir: 'asc' } : { key: 'premium', dir: 'asc' }} empty="没有符合条件的转债" /></MoreRows>
       </div>
       <p className="mm-method">共 {rows.length} 只。{METHOD.dualLow}</p>

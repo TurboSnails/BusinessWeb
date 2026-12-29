@@ -103,7 +103,7 @@ function SupplyCard({ data }: { data: ThsMarketData }): JSX.Element {
   const h = holder[holder.length - 1], f = financing[financing.length - 1], n = funds[funds.length - 1]
   const raised = [f.ipo, f.seo, f.cb].every(v => v === null) ? null : (f.ipo ?? 0) + (f.seo ?? 0) + (f.cb ?? 0)
   return <>
-    <PlainFold id="ths-market-lift" half title="限售解禁" plain={glueNumbers(`未来 ${daysBetween(data.asOf, lift.to)} 天，原本限售的股票将陆续可以出售。${lift.total === null ? '金额暂时算不出来。' : `按最新收盘价估算，价值${aboutYi(lift.total)}元。`}`)}>
+    <PlainFold id="ths-market-lift" title="限售解禁" plain={glueNumbers(`未来 ${daysBetween(data.asOf, lift.to)} 天，原本限售的股票将陆续可以出售。${lift.total === null ? '金额暂时算不出来。' : `按最新收盘价估算，价值${aboutYi(lift.total)}元。`}`)}>
     <h3 className="tm-sub">未来 30 日限售解禁（{lift.from} 至 {lift.to}）合计{aboutYi(lift.total)}元</h3>
     {lift.weeks.length ? <TableWrap label="限售解禁按周汇总">
       <table className="mm-table">
@@ -114,7 +114,7 @@ function SupplyCard({ data }: { data: ThsMarketData }): JSX.Element {
     <p className="mm-method">{METHOD.lift}</p>
     </PlainFold>
 
-    <PlainFold id="ths-market-holder" half title="大股东买卖" plain={h.net === null ? `${monthSpan(h.month, data.asOf)}的金额暂时算不出来。` : `${monthSpan(h.month, data.asOf)}（增持是买、减持是卖）：${h.net < 0 ? '卖的比买的多' : '买的比卖的多'} ${yi(Math.abs(h.net))}元。和近 30 天的数不一样。`}>
+    <PlainFold id="ths-market-holder" title="大股东买卖" plain={h.net === null ? `${monthSpan(h.month, data.asOf)}的金额暂时算不出来。` : `${monthSpan(h.month, data.asOf)}（增持是买、减持是卖）：${h.net < 0 ? '卖的比买的多' : '买的比卖的多'} ${yi(Math.abs(h.net))}元。和近 30 天的数不一样。`}>
     <h3 className="tm-sub">重要股东增减持（月度净额）</h3>
     <div className="tm-duo"><MoodChart label="重要股东增减持月度净额" kind="bar" colorBy="sign" points={holder.map(m => ({ date: `${m.month}-01`, value: m.net }))} format={v => `${v.toFixed(2)} 亿`} tick={ym} />
     <MoreRows total={holder.length} unit="个月"><TableWrap label="重要股东增减持月度汇总">
@@ -141,7 +141,7 @@ function SupplyCard({ data }: { data: ThsMarketData }): JSX.Element {
     <p className="mm-method">{METHOD.financing}</p>
     </PlainFold>
 
-    <PlainFold id="ths-market-funds" half title="新发基金" plain={n.shares === null ? `${mmd(n.month)}的份额还没统计全。` : `${mmd(n.month)}，新成立的基金募了 ${fix(n.shares)} 亿份。`}>
+    <PlainFold id="ths-market-funds" title="新发基金" plain={n.shares === null ? `${mmd(n.month)}的份额还没统计全。` : `${mmd(n.month)}，新成立的基金募了 ${fix(n.shares)} 亿份。`}>
     <h3 className="tm-sub">新发基金规模</h3>
     <div className="tm-duo"><MoodChart label="新成立基金月度募集份额" kind="bar" colorBy="sign" zeroBase points={funds.map(m => ({ date: `${m.month}-01`, value: m.shares }))} format={v => `${v.toFixed(2)} 亿份`} tick={ym} />
     <MoreRows total={funds.length} unit="个月"><TableWrap label="新发基金月度汇总">
@@ -160,7 +160,7 @@ function RatesCard({ data }: { data: ThsMarketData }): JSX.Element {
   const lt = t.at(-1), ls = s.at(-1)
   const first = t[0]
   const moved = lt?.[1] == null || first?.[1] == null || lt[1] === first[1] ? '' : `，比 ${first[0]} ${lt[1] > first[1] ? '高' : '低'}`
-  return <PlainFold id="ths-market-rates" half title="货币与债市风向" plain={lt?.[1] == null ? '借钱的利息这次没拿到。' : `政府借 10 年的钱，年利息 ${fix(lt[1])}%${moved}。`}>
+  return <PlainFold id="ths-market-rates" title="货币与债市风向" plain={lt?.[1] == null ? '借钱的利息这次没拿到。' : `政府借 10 年的钱，年利息 ${fix(lt[1])}%${moved}。`}>
     <p className="mm-method">单位 %，近一年日度。10 年国债 / 2 年国债是政府借 10 年 / 2 年的利息，Shibor 是银行之间短期借钱的利息。</p>
     <dl className="tm-summary">
       <div><dt>10 年国债</dt><dd>{lt ? fix(lt[1], 4) : '—'}</dd><small>{lt?.[0]}</small></div>

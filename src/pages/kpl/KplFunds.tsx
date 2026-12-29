@@ -32,7 +32,7 @@ function RankingTable({ id, rows, title, label, asOf, industry = false }: { id: 
   // 新浪口径不分超大单、大单：整列为空时不显示这两列
   const split = rows.some(r => r.superLarge !== null || r.large !== null)
   const first = rows[0]
-  return <MoodFold id={id} title={title} plain={first ? `第一名是${first.name}${first.main === null ? '' : `，${first.main < 0 ? '净卖出' : '净买入'} ${yuan(first.main)}`}（${cnDay(asOf)}的排行）。` : '这次没有排行。'}
+  return <MoodFold id={id} half={!split} title={title} plain={first ? `第一名是${first.name}${first.main === null ? '' : `，${first.main < 0 ? '净卖出' : '净买入'} ${yuan(first.main)}`}（${cnDay(asOf)}的排行）。` : '这次没有排行。'}
     description={`归档 ${asOf}`}>
     <Short total={rows.length} unit={industry ? '个行业' : '只'}><TableWrap label={`${label} · 归档 ${asOf}`} stickyFirst>
       <table className="mm-table kf-table">

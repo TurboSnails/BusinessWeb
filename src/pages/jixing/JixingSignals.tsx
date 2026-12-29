@@ -50,13 +50,13 @@ function Row({ i }: { i: Indicator }): JSX.Element {
       </summary>
       <div className="jsg-item__body">
         {hint ? <p className="jsg-item__hint">这项在看：{hint}。</p> : null}
+        {open ? <MoodChart label={`${i.name} 历史`} points={i.history.map(([date, value]) => ({ date, value }))} format={v => fmt(v, Math.min(i.digits, 2))} tipFormat={v => unitText(i, v)} tick={ym} /> : null}
         <p className="jsg-item__pct">{win}{i.start ? `（${i.start} 起，${i.n} 个样本）` : ''}{i.pct === null ? '' : '。分位就是比百分之几的时候高。'}</p>
         {i.extra.length ? <dl className="jsg-item__extra">{i.extra.map(e => <div key={e.label}><dt>{e.label}</dt><dd>{e.value}</dd></div>)}</dl> : null}
         <SampleFootnote><b>规则：</b>{i.rule}</SampleFootnote>
         {i.note ? <SampleFootnote>{i.note}</SampleFootnote> : null}
         {i.id === 'erp' ? <SampleFootnote>{erpVariantNote('csi-all-share')}</SampleFootnote> : null}
         {(i.id === 'erp' || i.id === 'pb') ? <p className="jx-links"><Link to="/jixing">今日星级中的同口径输入</Link></p> : null}
-        {open ? <MoodChart label={`${i.name} 历史`} points={i.history.map(([date, value]) => ({ date, value }))} format={v => fmt(v, Math.min(i.digits, 2))} tipFormat={v => unitText(i, v)} tick={ym} /> : null}
       </div>
     </Details>
   </li>
@@ -103,7 +103,7 @@ function SummaryLine({ data }: { data: JixingSignalsData }): JSX.Element {
     }),
     ...missing.map(id => INDICATOR_NAMES[id] ?? id),
   ]
-  return <PlainFold id="jsg-summary" half title="信号计数" plain={updateNotes.length ? `有 ${updateNotes.length} 项这次没更新，点开看是哪几项。` : '各项都按时更新了；点开看估值、情绪各几项。'}>
+  return <PlainFold id="jsg-summary" title="信号计数" plain={updateNotes.length ? `有 ${updateNotes.length} 项这次没更新，点开看是哪几项。` : '各项都按时更新了；点开看估值、情绪各几项。'}>
     <p className="mm-method">数据日 {data.asOf}（收盘后更新）</p>
     <ul className="jsg-summary">
       <li><span>估值类</span> 低估 <b>{s.低估}</b> · 正常 <b>{s.正常}</b> · 高估 <b>{s.高估}</b></li>
@@ -121,7 +121,7 @@ function SummaryLine({ data }: { data: JixingSignalsData }): JSX.Element {
 function News({ news }: { news: NonNullable<JixingSignalsData['news']> }): JSX.Element {
   const { shown, button } = useMore(news, 3)
   const latest = news[0]
-  return <PlainFold id="jsg-news" half title="市场消息" plain={latest ? `共 ${news.length} 条政策消息，最新一条是 ${Number(latest.date.slice(0, 4))} 年 ${monthDay(latest.date)}的。` : '暂无整理的市场消息。'}>
+  return <PlainFold id="jsg-news" title="市场消息" plain={latest ? `共 ${news.length} 条政策消息，最新一条是 ${Number(latest.date.slice(0, 4))} 年 ${monthDay(latest.date)}的。` : '暂无整理的市场消息。'}>
     {latest ? (
       <ol className="jsg-news">
         {shown.map(n => (

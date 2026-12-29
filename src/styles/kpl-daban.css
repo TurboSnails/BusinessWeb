@@ -1,6 +1,7 @@
 /* 开盘啦 · 打板页（/market-mood/daban）。沿用 market-mood.css 的 mm-* 类；A 股红涨绿跌用 --up / --down，颜色全部取站点变量。 */
 .kd-summary { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
 .kd-summary__cell { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pf-half .kd-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .kd-summary__label, .kd-summary__sub { color: var(--text-secondary); font-size: 0.8rem; }
 .kd-summary__sub { overflow-wrap: anywhere; }
 .kd-summary__value { font-size: 1.45rem; font-variant-numeric: tabular-nums; line-height: 1.25; }
@@ -54,6 +55,25 @@
   .kd-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
-  .kd-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .kd-summary, .pf-half .kd-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .kd-summary__value { font-size: 1.25rem; }
+}
+
+/* 电脑上列多放不下时，表头先折成两行；放得下时样子不变 */
+@media (min-width: 1024px) {
+  .ui-table.kd-table thead th { min-width: 4.8em; white-space: normal; text-wrap: balance; }
+  .kd-table th, .kd-table td { padding-inline: 8px; }
+  .kd-table thead .kd-sortbtn { white-space: normal; line-height: 1.4; text-wrap: balance; }
+  .kd-table thead .num .kd-sortbtn { text-align: right; }
+}
+/* 列特别多的表（选债、行业景气、板块异动）：左边菜单开着、内容区不够宽时，代码写到名字下面，不用横着拖 */
+@media (min-width: 1024px) {
+  .kd-roomy { container: kd-roomy / inline-size; }
+}
+@container kd-roomy (max-width: 1080px) {
+  .kd-table small { display: block; margin-left: 0; }
+  .kd-table th, .kd-table td { padding-inline: 6px; }
+}
+@container kd-roomy (max-width: 1000px) {
+  .kd-table th, .kd-table td { padding-inline: 4px; }
 }

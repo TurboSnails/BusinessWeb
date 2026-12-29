@@ -67,7 +67,7 @@ function IndustryCard({ data }: { data: ThsIndustryData }): JSX.Element {
   return <PlainFold id="ths-industry-table" title="行业景气表" defaultOpen plain={best ? `${ind.rows.length} 个行业里，${best.name}分数最高（${fix(best.score, 1)}）。` : '分数这次算不出来。'}>
     <p className="mm-method">中证行业二级 {ind.rows.length} 个行业 · 财务 {ind.periodLabel} · 点表头排序。同比是跟去年同期比，ROE 是股东的钱一年赚了百分之几，PE / PB 是股价相当于利润 / 家底的几倍。</p>
     <Segmented items={[{ id: 'all', label: '全部' }, ...groups.map(([id, label]) => ({ id, label }))]} value={l1} onChange={setL1} label="一级行业筛选" />
-    <MoreRows total={rows.length} unit="个行业"><StockTable label="行业景气表" rows={rows} cols={IND_COLS} initial={{ key: 'score', dir: 'desc' }} /></MoreRows>
+    <div className="kd-roomy"><MoreRows total={rows.length} unit="个行业"><StockTable label="行业景气表" rows={rows} cols={IND_COLS} initial={{ key: 'score', dir: 'desc' }} /></MoreRows></div>
     <p className="mm-method">想看哪个行业这几天涨得多，去 <Link to="/sector-rotation">板块轮动</Link>；想看行业里有哪些公司，去 <Link to="/industry-landscape">产业格局</Link>。</p>
   </PlainFold>
 }

@@ -441,6 +441,19 @@
   white-space: nowrap;
 }
 
+/* 列里是右对齐的数字（.num），表头跟着靠右；有合并格的表自己写 */
+table:not(:has([colspan], [rowspan])):has(> tbody > tr:first-child > .num:nth-child(2)) > thead > tr > th:nth-child(2),
+table:not(:has([colspan], [rowspan])):has(> tbody > tr:first-child > .num:nth-child(3)) > thead > tr > th:nth-child(3),
+table:not(:has([colspan], [rowspan])):has(> tbody > tr:first-child > .num:nth-child(4)) > thead > tr > th:nth-child(4),
+table:not(:has([colspan], [rowspan])):has(> tbody > tr:first-child > .num:nth-child(5)) > thead > tr > th:nth-child(5),
+table:not(:has([colspan], [rowspan])):has(> tbody > tr:first-child > .num:nth-child(6)) > thead > tr > th:nth-child(6),
+table:not(:has([colspan], [rowspan])):has(> tbody > tr:first-child > .num:nth-child(7)) > thead > tr > th:nth-child(7),
+table:not(:has([colspan], [rowspan])):has(> tbody > tr:first-child > .num:nth-child(8)) > thead > tr > th:nth-child(8),
+table:not(:has([colspan], [rowspan])):has(> tbody > tr:first-child > .num:nth-child(9)) > thead > tr > th:nth-child(9),
+table:not(:has([colspan], [rowspan])):has(> tbody > tr:first-child > .num:nth-child(10)) > thead > tr > th:nth-child(10),
+table:not(:has([colspan], [rowspan])):has(> tbody > tr:first-child > .num:nth-child(11)) > thead > tr > th:nth-child(11),
+table:not(:has([colspan], [rowspan])):has(> tbody > tr:first-child > .num:nth-child(12)) > thead > tr > th:nth-child(12) { text-align: right; }
+
 .ui-table-wrap--sticky .ui-table th:first-child,
 .ui-table-wrap--sticky .ui-table td:first-child {
   position: sticky;

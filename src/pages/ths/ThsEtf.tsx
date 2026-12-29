@@ -48,7 +48,7 @@ function Summary({ data }: { data: ThsEtfData }): JSX.Element {
 }
 
 function RankTable({ title, rows, win }: { title: string; rows: EtfRow[]; win: Window }): JSX.Element {
-  return <>
+  return <div>
     <h3 className="tm-sub te-rank">{title}</h3>
     {rows.length === 0 ? <p className="mm-method">该类别在这个区间没有{title.includes('流出') ? '净流出' : '净流入'}的 ETF（或数据不足）。</p> : <MoreRows key={title} total={rows.length} unit="只"><TableWrap label={title} stickyFirst>
       <table className="mm-table te-table">
@@ -61,7 +61,7 @@ function RankTable({ title, rows, win }: { title: string; rows: EtfRow[]; win: W
         </tr>)}</tbody>
       </table>
     </TableWrap></MoreRows>}
-  </>
+  </div>
 }
 
 function RebalanceCard({ r, asOf }: { r: Rebalance; asOf: string }): JSX.Element {
@@ -150,7 +150,8 @@ export default function ThsEtf(): JSX.Element {
           <p className="mm-method">每天的净额，不是累计值；红柱为净申购、绿柱为净赎回；缺失日期不补零。{METHOD.broad}</p>
         </PlainFold>
 
-        <PlainFold id="ths-etf-index" title="按指数汇总" plain={indexPlain}>
+        <div className="te-pair">
+        <PlainFold id="ths-etf-index" half title="按指数汇总" plain={indexPlain}>
           <MoreRows total={data.broad.byIndex.length} unit="个指数"><TableWrap label="宽基按指数汇总" stickyFirst>
             <table className="mm-table te-table">
               <thead><tr>{['指数', '只数', '当日', '近 5 日', '近 20 日', '规模'].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
@@ -162,6 +163,22 @@ export default function ThsEtf(): JSX.Element {
             </table>
           </TableWrap></MoreRows>
         </PlainFold>
+
+        <PlainFold id="ths-etf-category" half title="按类别汇总" plain={glueNumbers(categorySummary(data.market.categories))}>
+          <p className="mm-method">{szseMissing ? '仅沪市（深交所份额暂缺）' : '沪深两市'} {data.market.n} 只非货币 ETF；类别合计只加总有数据的产品，「有数据」列给出覆盖只数。</p>
+          <TableWrap label="ETF 按类别汇总" stickyFirst>
+            <table className="mm-table te-table">
+              <thead><tr>{['类别', '只数', '当日', '近 5 日', '近 20 日', '有数据（当日/5日/20日）'].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
+              <tbody>{data.market.categories.map(c => <tr key={c.cat}>
+                <th scope="row">{c.cat}</th><td className="num">{c.n}</td>
+                <td className={`num ${tone(c.flow1)}`}>{yi(c.flow1)}</td><td className={`num ${tone(c.flow5)}`}>{yi(c.flow5)}</td><td className={`num ${tone(c.flow20)}`}>{yi(c.flow20)}</td>
+                <td className="num">{c.covered.d1} / {c.covered.d5} / {c.covered.d20}</td>
+              </tr>)}</tbody>
+            </table>
+          </TableWrap>
+          <p className="mm-method">{METHOD.category}</p>
+        </PlainFold>
+        </div>
 
         <PlainFold id="ths-etf-list" title="宽基 ETF 逐只" plain={`${data.broad.list.length} 只大盘指数基金，每只钱进钱出多少。`}>
           <MoreRows total={data.broad.list.length} unit="只"><TableWrap label="宽基 ETF 逐只" stickyFirst>
@@ -179,35 +196,20 @@ export default function ThsEtf(): JSX.Element {
           <p className="mm-method">{METHOD.window}</p>
         </PlainFold>
 
-        <PlainFold id="ths-etf-category" title="按类别汇总" plain={glueNumbers(categorySummary(data.market.categories))}>
-          <p className="mm-method">{szseMissing ? '仅沪市（深交所份额暂缺）' : '沪深两市'} {data.market.n} 只非货币 ETF；类别合计只加总有数据的产品，「有数据」列给出覆盖只数。</p>
-          <TableWrap label="ETF 按类别汇总" stickyFirst>
-            <table className="mm-table te-table">
-              <thead><tr>{['类别', '只数', '当日', '近 5 日', '近 20 日', '有数据（当日/5日/20日）'].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
-              <tbody>{data.market.categories.map(c => <tr key={c.cat}>
-                <th scope="row">{c.cat}</th><td className="num">{c.n}</td>
-                <td className={`num ${tone(c.flow1)}`}>{yi(c.flow1)}</td><td className={`num ${tone(c.flow5)}`}>{yi(c.flow5)}</td><td className={`num ${tone(c.flow20)}`}>{yi(c.flow20)}</td>
-                <td className="num">{c.covered.d1} / {c.covered.d5} / {c.covered.d20}</td>
-              </tr>)}</tbody>
-            </table>
-          </TableWrap>
-          <p className="mm-method">{METHOD.category}</p>
-        </PlainFold>
-
         <PlainFold id="ths-etf-rank" title="全市场 ETF 资金排行" plain={rankPlain}>
         <div className="te-controls">
           <Segmented items={CATEGORIES.map(c => ({ id: c, label: c }))} value={cat} onChange={setCat} label="ETF 类别" />
           <Segmented items={WINDOWS.map(w => ({ id: w.id, label: w.label }))} value={win} onChange={setWin} label="统计区间" />
         </div>
-        {category && <>
+        {category && <div className="te-duo">
           <RankTable title={`${cat} · ${winLabel}净流入前 20`} rows={category.rank[win].inflow} win={win} />
           <RankTable title={`${cat} · ${winLabel}净流出前 20`} rows={category.rank[win].outflow} win={win} />
-        </>}
+        </div>}
         </PlainFold>
 
         <PlainFold id="ths-etf-rebalance" title="指数调仓" plain={data.rebalance.length ? `指数定期换股票。这里有 ${data.rebalance.length} 份换股公告。` : '这次没拿到换股公告。'}>
         <p className="mm-method">{METHOD.rebalance}{METHOD.noEstimate}</p>
-        {data.rebalance.length === 0 ? <EmptyState title="暂无调仓公告">中证指数公告列表暂不可用。</EmptyState> : data.rebalance.map(r => <RebalanceCard key={r.id} r={r} asOf={data.asOf} />)}
+        {data.rebalance.length === 0 ? <EmptyState title="暂无调仓公告">中证指数公告列表暂不可用。</EmptyState> : <div className="te-notices">{data.rebalance.map(r => <RebalanceCard key={r.id} r={r} asOf={data.asOf} />)}</div>}
         </PlainFold>
 
 

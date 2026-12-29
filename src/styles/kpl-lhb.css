@@ -50,3 +50,6 @@
   .lhb-seats { grid-template-columns: 1fr; }
   .lhb-rank { grid-template-columns: 1fr; }
 }
+@media (min-width: 1024px) {
+  .lhb-table td { vertical-align: middle; }
+}

@@ -15,7 +15,8 @@ section.pf-wrap + :not(.pf-wrap) { border-top: 1px solid var(--border-subtle); p
 .pf-stop::after { content: '。'; }
 /* 宽屏：半宽的块两两并排，其余占满整行。落单的半宽块自己占一行 */
 @media (min-width: 1280px) {
-  :has(> .pf-half) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+  /* 写成两个类名，盖过页面外壳自己的 display（.container、.mm-page） */
+  :has(> .pf-wrap.pf-half) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
   :has(> .pf-half) > :not(.pf-half) { grid-column: 1 / -1; }
   .pf-half:not(.pf-half + .pf-half):not(:has(+ .pf-half)) { grid-column: 1 / -1; }
 }
