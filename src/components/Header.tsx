@@ -4,6 +4,7 @@ import { BookOpen, Bot, ChartLine, Compass, House, Info, Menu, LayoutGrid, Searc
 import { NAV_ITEMS, isNavActive } from '../data/siteMap'
 import { useCommandPalette } from './CommandPalette'
 import { OPEN_INVEST_MENU, resolveInvestPlace } from './invest-menu/InvestShell'
+import { useHoverPeek } from './invest-menu/useHoverPeek'
 import PinButton from '../features/pins/PinButton'
 import SkyButton from '../features/sky/SkyButton'
 import { SkyFace } from '../features/sky/SkyFace'
@@ -11,6 +12,7 @@ import { useThemeName } from '../features/sky/useSky'
 import { paletteShortcut } from '../utils/shortcut'
 
 const PinsSheet = lazy(() => import('../features/pins/PinsSheet'))
+const InvestMega = lazy(() => import('./invest-menu/InvestMega'))
 
 const NAV_ICONS: Record<string, LucideIcon> = {
   '/': House,
@@ -42,6 +44,8 @@ export default function Header(): JSX.Element {
       : false,
   )
   const palette = useCommandPalette()
+  const mega = useHoverPeek<true>()
+  const { close: closeMega } = mega
   const toggleRef = useRef<HTMLButtonElement>(null)
   const drawerRef = useRef<HTMLElement>(null)
   const wasOpen = useRef(false)
@@ -50,7 +54,8 @@ export default function Header(): JSX.Element {
   useEffect(() => {
     setOpen(false)
     setPinsOpen(false)
-  }, [pathname, search])
+    closeMega()
+  }, [pathname, search, closeMega])
 
   // 窄屏：搜索按钮 aria-label 不带快捷键
   useEffect(() => {
@@ -159,6 +164,7 @@ export default function Header(): JSX.Element {
                 to={item.path}
                 className={active ? 'site-nav__link is-active' : 'site-nav__link'}
                 aria-current={active ? 'page' : undefined}
+                {...(item.path === '/invest' ? { onPointerEnter: (e: React.PointerEvent) => mega.peek(true, e), onPointerLeave: mega.leave, onClick: closeMega } : {})}
               >
                 {item.label}
               </Link>
@@ -182,6 +188,8 @@ export default function Header(): JSX.Element {
           <SkyButton />
         </div>
       </div>
+
+      {mega.value && <Suspense fallback={null}><InvestMega onEnter={mega.keep} onLeave={mega.leave} onPick={closeMega} /></Suspense>}
 
       {open && (
         <nav ref={drawerRef} className="site-drawer" aria-label="移动导航">

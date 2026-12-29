@@ -173,7 +173,7 @@ function Groups({ m }: { m: KplPlates }): JSX.Element {
   const { shown, button, reset } = useMore(list, GROUPS_SHOWN)
   const top = topBy(m.groups.concept, g => g.count)
   return (
-    <MoodFold id="kb-plates-groups" title="题材涨停分布" plain={top ? `涨停最多的题材是${top.name}，有 ${top.count} 家。` : '当天没有扎堆涨停的题材。'} description="几板就是连着涨停几天。" actions={<Segmented items={KINDS.map(k => ({ ...k }))} value={kind} onChange={k => { setKind(k); reset() }} label="分组方式" />}>
+    <MoodFold id="kb-plates-groups" half title="题材涨停分布" plain={top ? `涨停最多的题材是${top.name}，有 ${top.count} 家。` : '当天没有扎堆涨停的题材。'} description="几板就是连着涨停几天。" actions={<Segmented items={KINDS.map(k => ({ ...k }))} value={kind} onChange={k => { setKind(k); reset() }} label="分组方式" />}>
       {shown.length ? <div className="kp-groups">{shown.map(g => <GroupCard key={g.name} g={g} />)}</div> : <p className="mm-empty">今日暂无{kind === 'concept' ? '涨停 ≥ 2 家的概念' : '涨停股'}</p>}
       {button}
       {m.unmatched.length > 0 && <p className="mm-method">另有 {m.unmatched.length} 只涨停股查不到所属行业板块：{m.unmatched.map(s => s.name).join('、')}。</p>}
@@ -243,7 +243,7 @@ function StrongCard({ m }: { m: KplPlates }): JSX.Element {
   const days = m.strong[kind]
   const latest = [...m.strong.industry].sort((a, b) => b.date.localeCompare(a.date))[0]
   return (
-    <MoodFold id="kb-plates-strong" title="近几日强势板块" plain={latest?.boards.length ? `${dayLabel(latest.date)}最强的行业：${latest.boards.slice(0, 3).map(b => b.name).join('、')}。` : '还没有记录。'} actions={<Segmented items={KINDS.map(k => ({ ...k }))} value={kind} onChange={setKind} label="强势板块类型" />}>
+    <MoodFold id="kb-plates-strong" half title="近几日强势板块" plain={latest?.boards.length ? `${dayLabel(latest.date)}最强的行业：${latest.boards.slice(0, 3).map(b => b.name).join('、')}。` : '还没有记录。'} actions={<Segmented items={KINDS.map(k => ({ ...k }))} value={kind} onChange={setKind} label="强势板块类型" />}>
       {days.length ? (
         <ul className="kp-strong">
           {days.map(d => (
@@ -272,7 +272,7 @@ function DistCard({ m }: { m: KplPlates }): JSX.Element | null {
   if (!d) return null
   const cnt = (k: string): string => (d.counts[k] == null ? '—' : String(d.counts[k]))
   return (
-    <MoodFold id="kb-plates-dist" title="板块涨停 / 炸板 / 跌停分布" plain={`全市场涨停 ${cnt('zt')} 家，炸板 ${cnt('zb')} 家，跌停 ${cnt('dt')} 家。`} description="炸板就是涨停后又打开、没封住。" actions={<Segmented items={KINDS.map(k => ({ ...k }))} value={kind} onChange={k => { setKind(k); reset() }} label="分布板块类型" />}>
+    <MoodFold id="kb-plates-dist" half title="板块涨停 / 炸板 / 跌停分布" plain={`全市场涨停 ${cnt('zt')} 家，炸板 ${cnt('zb')} 家，跌停 ${cnt('dt')} 家。`} description="炸板就是涨停后又打开、没封住。" actions={<Segmented items={KINDS.map(k => ({ ...k }))} value={kind} onChange={k => { setKind(k); reset() }} label="分布板块类型" />}>
       <p className="kp-dist__total">全市场：涨停 {cnt('zt')} · 炸板 {cnt('zb')} · 跌停 {cnt('dt')} · 自然涨停 {cnt('natural')} · 曾跌停 {cnt('touched')}</p>
       {rows.length ? (
         <TableWrap label={`${kindLabel(kind)}涨停 / 炸板 / 跌停分布`}>
@@ -331,7 +331,7 @@ function MembersCard({ m }: { m: KplPlates }): JSX.Element | null {
   const t = mb.today
   const names = (xs: ConceptChange['added'], n: number): string => xs.map(x => x.name).join('、') + (n > xs.length ? ` 等 ${n} 只` : '')
   return (
-    <MoodFold id="kb-plates-members" title="概念成分变动" plain={!t ? '这次比不了上一天。' : t.concepts.length || t.newConcepts.length || t.droppedConcepts.length ? `${t.concepts.length} 个概念换了股票，新上线 ${t.newConcepts.length} 个，下线 ${t.droppedConcepts.length} 个。` : '和上一天比，各概念里的股票没有变。'} description={t ? `${mb.date} 与 ${t.base} 相比` : `${mb.date} 已存快照（${mb.stocks} 只股票）`}>
+    <MoodFold id="kb-plates-members" half title="概念成分变动" plain={!t ? '这次比不了上一天。' : t.concepts.length || t.newConcepts.length || t.droppedConcepts.length ? `${t.concepts.length} 个概念换了股票，新上线 ${t.newConcepts.length} 个，下线 ${t.droppedConcepts.length} 个。` : '和上一天比，各概念里的股票没有变。'} description={t ? `${mb.date} 与 ${t.base} 相比` : `${mb.date} 已存快照（${mb.stocks} 只股票）`}>
       {!t && <p className="mm-empty">{mb.base === null ? `上一交易日（${mb.prevDay}）没有成分快照（首次采集或上一交易日未采集成功），暂无比较对象；下一个交易日起显示变动。` : '暂无比较结果'}</p>}
       {t && (t.concepts.length || t.newConcepts.length || t.droppedConcepts.length ? (
         <>
@@ -424,7 +424,7 @@ function PlatesBody({ m }: { m: KplPlates }): JSX.Element {
       <TrendCard m={m} />
       <StrongCard m={m} />
       <MembersCard m={m} />
-      <MoodFold id="kb-plates-method" title="口径与来源" plain="盘后数据；有三项内容拿不到，里面写明了。">
+      <MoodFold id="kb-plates-method" note title="口径与来源" plain="盘后数据；有三项内容拿不到，里面写明了。">
         <h3 className="rv-sub">暂未提供</h3>
         <p className="mm-method">开盘啦「题材挖掘」「互动精灵」「股权拍卖」依赖它自有的编辑内容、问答抓取与拍卖数据，没有可靠的公开来源，本页不提供；板块叠加只用收盘后预存的当日分时，盘中实时分时、区间强度等盘中数据不提供；板块关联 ETF 不含 ETF 份额变化与关联港股板块（港股 / 跨境 ETF 不与 A 股板块匹配）。</p>
         <p className="mm-method">{m.note} {METHOD.scope}{m.region ? ` ${METHOD.region}` : ''}{m.seededDays.length ? ` ${METHOD.seeded}` : ''}</p>

@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react'
+import { Details } from '../components/ui/Details'
 import { Link } from 'react-router-dom'
 import { ArrowRight, RefreshCw } from 'lucide-react'
 import { LoadError, Page } from '../components/ui'
@@ -126,7 +127,7 @@ function MarketsBlock({ groups, loading, data }: {
         <small>{priced.length} 个指数中 · {mover.quoteTime?.slice(5)}</small>
       </p>}
       {data && <Breadth data={data} />}
-      {markets.some(m => m.others.length) && <details className="watch-others">
+      {markets.some(m => m.others.length) && <Details foldId="others" className="watch-others">
         <summary>更多指数</summary>
         {markets.flatMap(({ id, others, redUp, state }) => others.map(q => (
           <div className="watch-quote-row" key={q.symbol || q.name}>
@@ -135,7 +136,7 @@ function MarketsBlock({ groups, loading, data }: {
             <b className={`watch-q__chg ${toneClass(q.changePercent, redUp)}`}>{change(id, state, q)}</b>
           </div>
         )))}
-      </details>}
+      </Details>}
     </section>
   )
 }
@@ -286,16 +287,16 @@ export default function WatchBoard(): JSX.Element {
         </div>
         <div className="watch-column">
           <AShareBlock data={daily[0]} loading={dailyLoading} error={dailyError} onRetry={() => setTick(n => n + 1)} />
-          <details className="watch-block watch-more-data" onToggle={e => setSentimentOpen(e.currentTarget.open)}>
+          <Details foldId="options" className="watch-block watch-more-data" onToggle={e => setSentimentOpen(e.currentTarget.open)}>
             <summary>期权情绪</summary>
             {sentimentOpen && <OptionSentiment tick={tick} />}
-          </details>
+          </Details>
         </div>
       </div>
-      <details className="watch-block watch-more-data" onToggle={e => setPersonalOpen(e.currentTarget.open)}>
+      <Details foldId="personal" className="watch-block watch-more-data" onToggle={e => setPersonalOpen(e.currentTarget.open)}>
         <summary>个人风险读数 <small>压力测试、可用现金与股票占比</small></summary>
         {personalOpen && <RiskBudgetBlock macro={macro} />}
-      </details>
+      </Details>
       <div className="watch-actions">
         <Link to="/invest/dashboard">查看决策建议 →</Link>
         <Link to="/invest/strategy">核对仓位规则 →</Link>

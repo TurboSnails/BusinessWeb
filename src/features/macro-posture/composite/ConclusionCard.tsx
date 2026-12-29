@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { Details } from '../../../components/ui/Details'
 import { Link } from 'react-router-dom'
 import { useCombinedStrategy } from '../../combined-strategy/load'
 import { awaitingOfficial, confirmedOfficialMonth } from '../../combined-strategy/freshness'
@@ -59,11 +60,11 @@ function OfficialPosition({ cap, strategy, official }: {
             {officialLabel(official.tier)}
           </div>
           <p>{official.month} 月末定档 · {position.kind === 'adjust' ? '本月换档' : '本月维持正式档'}</p>
-          <details className="mp-expand">
+          <Details foldId="how-to" className="mp-expand">
             <summary>执行说明与风险预算</summary>
             <p data-testid="verdict-bar-equity">{position.text}</p>
             <p>主动额度与备用金按<Link to="/monitor?tab=method">风险预算阶段</Link>执行。</p>
-          </details>
+          </Details>
         </>
       ) : (
         <p role="status">{strategy.status === 'loading' ? '正在读取正式档…' :
@@ -157,7 +158,7 @@ function EquityCapInput({ input }: { input: ReturnType<typeof useEquityCapInput>
           {error || correction}
         </p>
       )}
-      <details className="mp-expand mp-cap-details">
+      <Details foldId="cap" className="mp-expand mp-cap-details">
         <summary>上限说明与回测对照</summary>
         <p className="mp-equity-cap__def">「上限」就是你计划里的股票目标权重。</p>
         <p className="mp-equity-cap__def" data-testid="mp-equity-cap-recommend">
@@ -165,7 +166,7 @@ function EquityCapInput({ input }: { input: ReturnType<typeof useEquityCapInput>
           {' '}<Link to="/invest/strategy/spec">依据</Link>
         </p>
         <CapComparisonTable />
-      </details>
+      </Details>
     </div>
   )
 }
@@ -302,11 +303,11 @@ export default function ConclusionCard({ data }: { data: CompositeFile }): JSX.E
           </p>
           <p data-testid="mp-estimate-trend-note">这个数没算月底均线那一条。</p>
           {tierMeta?.actions?.length ? (
-            <details className="mp-expand" data-testid="mp-tier-actions">
+            <Details foldId="tier-plan" className="mp-expand" data-testid="mp-tier-actions">
               <summary>这一档怎么配</summary>
               <ul>{tierMeta.actions.map(action => <li key={action}>{action}</li>)}</ul>
               <p>仅表示组合结构倾向，不是个股建议。</p>
-            </details>
+            </Details>
           ) : null}
         </article>
       </div>
@@ -321,7 +322,7 @@ export default function ConclusionCard({ data }: { data: CompositeFile }): JSX.E
           </ul>
         </div>
       )}
-      <details className="mp-expand mp-rationale" id="mp-rationale" ref={explanation}>
+      <Details foldId="rationale" className="mp-expand mp-rationale" id="mp-rationale" ref={explanation}>
         <summary>判断依据、置信度与数据日期</summary>
         <p className="mp-conclusion__headline">{current.headline}</p>
         {current.confidence.notes.length > 0 && (
@@ -331,7 +332,7 @@ export default function ConclusionCard({ data }: { data: CompositeFile }): JSX.E
           {current.reasons.map(reason => <li key={reason}>{reason}</li>)}
         </ul>
         <DataDates dates={current.dates} asOf={current.asOf} generatedAt={generatedAt} />
-      </details>
+      </Details>
       <EquityCapInput input={capInput} />
       <TierStrip tiers={tiers} current={tier} cap={capInput.cap} />
       <aside className="mp-distance" aria-labelledby="mp-distance-title">

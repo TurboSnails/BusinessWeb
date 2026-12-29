@@ -9,10 +9,10 @@ import './nextDates.css'
 export function NextDates({ dates: all, starting }: { dates: NextDate[] | null; starting: boolean }) {
   const dates = all && (starting ? all.filter(d => d.kind !== 'start') : all)
   if (dates && !dates.length) return null
-  return <section className={dates ? 'nd' : 'nd hold-height'} style={dates ? undefined : hold(364, 240)} aria-label="接下来几件事">
+  return <section className={dates ? 'nd' : 'nd hold-height'} style={dates ? undefined : hold(417, 292)} aria-label="接下来几件事">
     <h2 className="nd__title"><CalendarClock size={18} aria-hidden="true"/>接下来几件事</h2>
-    {dates && <ol className="nd__list">{dates.map(({ when, what, to }) => <li key={when + what}>
-      <Link to={to}><b>{when}</b><span>{glueNumbers(what)}</span></Link>
+    {dates && <ol className="nd__list">{dates.map(({ when, what, to, kind }) => <li key={when + what}>
+      <Link to={to} data-kind={kind}><b>{when}</b><span>{glueNumbers(what)}</span></Link>
     </li>)}</ol>}
   </section>
 }

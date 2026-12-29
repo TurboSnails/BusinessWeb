@@ -1,4 +1,5 @@
 import { hold } from '../utils/hold'
+import { useWide } from '../hooks/useWide'
 import { glueNumbers } from '../utils/plainWrap'
 import InvestmentOutline from '../components/InvestmentOutline'
 import React, { useMemo, useRef, useState } from 'react'
@@ -71,7 +72,7 @@ function TodayCard({ summary, status, premium }: { summary: EtfSummary; status: 
     note={`数据到 ${summary.asOf}。走势不代表贵不贵。`} />
 }
 
-/** open：默认收起，只看标题和走势汇总（电脑上宽基那组开着）；筛选、排序过就全部打开。换状态靠外层 key 重建，中间手动开合不受影响 */
+/** open：默认收起，只看标题和走势汇总（平板上宽基那组开着，电脑上全部开着）；筛选、排序过就全部打开。换状态靠外层 key 重建，中间手动开合不受影响 */
 function ListSection({ def, views, premiums, sort, onSort, asOf, open }: {
   def: SectionDef; views: EtfView[]; premiums: ReadonlyMap<string, number>; sort: SortState; onSort(key: SortKey): void; asOf: string | null; open: boolean
 }): JSX.Element {
@@ -107,8 +108,9 @@ export default function IndustryEtf(): JSX.Element {
   const [sort, setSort] = useState<SortState>(null)
   const listRef = useRef<HTMLDivElement>(null)
   const phone = useMediaQuery('(max-width: 767px)')
+  const wide = useWide()
   const touched = sort !== null || filters.q !== '' || filters.section !== 'all' || filters.trend !== 'all'
-  const openOf = (id: string): boolean => touched || (!phone && id === TOP_SECTIONS[0].id)
+  const openOf = (id: string): boolean => touched || wide || (!phone && id === TOP_SECTIONS[0].id)
 
   const views = useMemo(() => joinTech(ROWS, tech), [tech])
   const summary = useMemo(() => summarize(views), [views])

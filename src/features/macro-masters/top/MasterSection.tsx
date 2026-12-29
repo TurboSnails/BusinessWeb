@@ -1,5 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { Details } from '../../../components/ui'
 import PlainFold from '../../../components/PlainFold'
 import { LEAN_LABELS, LeanChip, MODE_HINTS, ModeChip, PostureChip, TEMPERATURE_LABELS } from '../chips'
 import { masterBySlug } from '../masters'
@@ -110,35 +111,99 @@ export default function MasterSection({
         </div>
       </header>
 
-      <div className="tm-master__block">
-        <h3>TA 怎么看周期</h3>
-        <p>{master.cycleView}</p>
-      </div>
+      <div className="tm-master__split">
+        <div>
+          <div className="tm-master__block">
+            <h3>TA 怎么看周期</h3>
+            <p>{master.cycleView}</p>
+          </div>
 
-      <div className="tm-master__block tm-master__take">
-        <h3>按 TA 方法的判断</h3>
-        {readings.state === 'loading' && <p className="tm-status" role="status">读数加载中</p>}
-        {readings.state === 'error' && <p className="tm-muted">读数暂时无法加载，无法对照</p>}
-        {readings.state === 'ok' && take && (
-          <>
-            <div className="tm-glance__chips">
-              <ModeChip mode={take.mode} />
-              {take.mode === 'rule' && take.posture && (
-                <PostureChip posture={take.posture} prefix="按 TA 的规则：" />
+          <div className="tm-master__block tm-master__take">
+            <h3>按 TA 方法的判断</h3>
+            {readings.state === 'loading' && <p className="tm-status" role="status">读数加载中</p>}
+            {readings.state === 'error' && <p className="tm-muted">读数暂时无法加载，无法对照</p>}
+            {readings.state === 'ok' && take && (
+              <>
+                <div className="tm-glance__chips">
+                  <ModeChip mode={take.mode} />
+                  {take.mode === 'rule' && take.posture && (
+                    <PostureChip posture={take.posture} prefix="按 TA 的规则：" />
+                  )}
+                </div>
+                <p className="tm-glance__headline">{take.headline}</p>
+                <p className="tm-muted">{MODE_HINTS[take.mode]}这是本站读数对照 TA 公开方法的结果，不是 TA 本人现在的观点。</p>
+                <TakeItems take={take} temperature={temperature} />
+                {take.missing && (
+                  <p className="tm-muted">
+                    <strong>还缺什么：</strong>
+                    {take.missing}
+                  </p>
+                )}
+              </>
+            )}
+            {readings.state === 'ok' && !take && <p className="tm-muted">暂无对照结果</p>}
+          </div>
+        </div>
+        <div>
+          <Details foldId={`record-${master.slug}`} className="tm-master__fold">
+            <summary>业绩、看对和看错的</summary>
+            <div className="tm-master__block">
+              <h3>业绩</h3>
+              <p>{master.record.summary}</p>
+              <p className="tm-muted">{master.record.caveat}</p>
+              {master.record.sources.length > 0 && (
+                <ul className="tm-sources">
+                  {master.record.sources.map(source => (
+                    <li key={source.url}>
+                      <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a>
+                    </li>
+                  ))}
+                </ul>
               )}
             </div>
-            <p className="tm-glance__headline">{take.headline}</p>
-            <p className="tm-muted">{MODE_HINTS[take.mode]}这是本站读数对照 TA 公开方法的结果，不是 TA 本人现在的观点。</p>
-            <TakeItems take={take} temperature={temperature} />
-            {take.missing && (
-              <p className="tm-muted">
-                <strong>还缺什么：</strong>
-                {take.missing}
-              </p>
-            )}
-          </>
-        )}
-        {readings.state === 'ok' && !take && <p className="tm-muted">暂无对照结果</p>}
+
+            <div className="tm-master__cols">
+              <div className="tm-master__block">
+                <h3>成功判断</h3>
+                <ul>{master.wins.map(item => <li key={item}>{item}</li>)}</ul>
+              </div>
+              <div className="tm-master__block">
+                <h3>公开失误</h3>
+                <p>{misses ?? '暂无整理'}</p>
+              </div>
+            </div>
+          </Details>
+
+          <Details foldId={`learn-${master.slug}`} className="tm-master__fold">
+            <summary>能学什么、不要学什么、看什么书</summary>
+            <div className="tm-master__cols">
+              <div className="tm-master__block">
+                <h3>你能学的</h3>
+                <ul>{master.learn.map(item => <li key={item}>{item}</li>)}</ul>
+              </div>
+              <div className="tm-master__block">
+                <h3>不要模仿的</h3>
+                <ul>{master.avoid.map(item => <li key={item}>{item}</li>)}</ul>
+              </div>
+            </div>
+
+            <div className="tm-master__block">
+              <h3>推荐材料</h3>
+              <ul className="tm-resources">
+                {master.resources.map(item => (
+                  <li key={item.title}>
+                    {item.url ? (
+                      <a href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a>
+                    ) : (
+                      <strong>{item.title}</strong>
+                    )}
+                    <span className="tm-muted"> — {item.note}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Details>
+        </div>
       </div>
 
       <details className="tm-master__fold">
@@ -146,65 +211,6 @@ export default function MasterSection({
         <div className="tm-master__block">
           <h3>现在 TA 会看的指标</h3>
           <IndicatorReadings masterSlug={master.slug} readings={readings} />
-        </div>
-      </details>
-
-      <details className="tm-master__fold">
-        <summary>业绩、看对和看错的</summary>
-        <div className="tm-master__block">
-          <h3>业绩</h3>
-          <p>{master.record.summary}</p>
-          <p className="tm-muted">{master.record.caveat}</p>
-          {master.record.sources.length > 0 && (
-            <ul className="tm-sources">
-              {master.record.sources.map(source => (
-                <li key={source.url}>
-                  <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-
-        <div className="tm-master__cols">
-          <div className="tm-master__block">
-            <h3>成功判断</h3>
-            <ul>{master.wins.map(item => <li key={item}>{item}</li>)}</ul>
-          </div>
-          <div className="tm-master__block">
-            <h3>公开失误</h3>
-            <p>{misses ?? '暂无整理'}</p>
-          </div>
-        </div>
-      </details>
-
-      <details className="tm-master__fold">
-        <summary>能学什么、不要学什么、看什么书</summary>
-        <div className="tm-master__cols">
-          <div className="tm-master__block">
-            <h3>你能学的</h3>
-            <ul>{master.learn.map(item => <li key={item}>{item}</li>)}</ul>
-          </div>
-          <div className="tm-master__block">
-            <h3>不要模仿的</h3>
-            <ul>{master.avoid.map(item => <li key={item}>{item}</li>)}</ul>
-          </div>
-        </div>
-
-        <div className="tm-master__block">
-          <h3>推荐材料</h3>
-          <ul className="tm-resources">
-            {master.resources.map(item => (
-              <li key={item.title}>
-                {item.url ? (
-                  <a href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a>
-                ) : (
-                  <strong>{item.title}</strong>
-                )}
-                <span className="tm-muted"> — {item.note}</span>
-              </li>
-            ))}
-          </ul>
         </div>
       </details>
 

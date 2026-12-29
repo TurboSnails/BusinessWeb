@@ -1,4 +1,5 @@
 import React, { useLayoutEffect, useRef } from 'react'
+import { Details } from '../ui/Details'
 import { Link } from 'react-router-dom'
 import { NDX_CODES } from '../../data/ndx100'
 import { SPX_MEMBERS } from '../../../server/sp500Members.mjs'
@@ -493,7 +494,7 @@ export function CompanyValuationBasis(props: CompanyDetailHeaderProps): JSX.Elem
   return (
     <section id="cd-valuation-roles" className="cd-basis" data-cd-title="几套估值怎么看" aria-label="估值依据与日期">
       <ValuationRolesPanel roles={valuationRoles} footer={other} />
-      <details className="cd-more">
+      <Details foldId="head-more" className="cd-more">
         <summary className="summary-plain">价格是哪天的、怎么算的<ChevronRight className="rf-chevron" size={14} aria-hidden="true" /></summary>
         <p className="cd-scenarios__title">
           {bundle.title}
@@ -512,7 +513,7 @@ export function CompanyValuationBasis(props: CompanyDetailHeaderProps): JSX.Elem
         {bundle.noteLines?.filter(line => !(noteEmpty && line === note?.scope)).map(line => (
           <p key={line} className="cd-meta-line cd-scenarios__note" data-note-source={bundle.source === 'note' ? 'note' : 'model'}>{line}</p>
         ))}
-      </details>
+      </Details>
       {valuationRoles.length === 0 && other}
     </section>
   )

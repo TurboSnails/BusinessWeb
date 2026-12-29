@@ -18,6 +18,7 @@ import {
   type BlockStock, type DisclosureItem, type FinBlock, type FinRow, type HolderRow, type KplDisclosure as Data, type StreakRow, type SurveyRank,
 } from '../../features/kpl-disclosure/model'
 import { loadDataJson } from '../../utils/dataJson'
+import { isWide } from '../../hooks/useWide'
 import '../../styles/market-mood.css'
 import '../../styles/kpl-daban.css'
 import '../../styles/kpl-disclosure.css'
@@ -110,7 +111,7 @@ function TopPanel({ d }: { d: Data }): JSX.Element {
 const kindItems = [{ id: 'all', label: '全部' }, { id: 'forecast', label: '预告' }, { id: 'express', label: '快报' }, { id: 'report', label: '定期报告' }] as const
 type KindKey = (typeof kindItems)[number]['id']
 const PAGE = 40
-const FIRST = 6
+const first = (): number => (isWide() ? 20 : 6)
 
 function ConsTag({ x }: { x: DisclosureItem }): JSX.Element {
   const c = x.consensus
@@ -124,7 +125,7 @@ function DisclosureCard({ d }: { d: Data }): JSX.Element {
   const ds = d.disclosure
   const [view, setView] = useUrlTab('disclosure', ['latest', 'calendar'] as const, 'latest')
   const [kind, setKind] = useState<KindKey>('all')
-  const [limit, setLimit] = useState(FIRST)
+  const [limit, setLimit] = useState(first)
   const [params] = useSearchParams()
   const [opened] = useState(() => params.has('disclosure'))
   const rows = useMemo(() => (ds ? ds.items.filter(x => kind === 'all' || x.kind === kind) : []), [ds, kind])
@@ -136,7 +137,7 @@ function DisclosureCard({ d }: { d: Data }): JSX.Element {
       {!ds ? <p className="mm-empty">业绩披露数据暂缺</p> : view === 'latest' ? (
         <>
           <div className="dc-bar">
-            <Segmented items={[...kindItems]} value={kind} onChange={k => { setKind(k); setLimit(FIRST) }} label="公告类型" />
+            <Segmented items={[...kindItems]} value={kind} onChange={k => { setKind(k); setLimit(first) }} label="公告类型" />
           </div>
           <RowsTable label="最新业绩披露" rows={rows.slice(0, limit)} rowKey={x => `${x.kind}-${x.code}-${x.period}-${x.notice}`} empty="近期没有这类公告"
             head={[{ label: '名称' }, { label: '类型' }, { label: '报告期' }, { label: '公告日' }, { label: '净利润', num: true }, { label: '同比', num: true }, { label: '与一致预期' }, { label: '后1日', num: true }, { label: '后3日', num: true }, { label: '后5日', num: true }]}
@@ -300,7 +301,7 @@ const blockStockCols: Array<Col<BlockStock>> = [
 function BlockCard({ d }: { d: Data }): JSX.Element {
   const b = d.block
   const [view, setView] = useUrlTab('block', ['today', 'top', 'inst'] as const, 'today')
-  const [limit, setLimit] = useState(FIRST)
+  const [limit, setLimit] = useState(first)
   const [params] = useSearchParams()
   const [opened] = useState(() => params.has('block'))
   return (
@@ -410,7 +411,7 @@ function Body({ d }: { d: Data }): JSX.Element {
         <HoldersCard d={d} />
         <BlockCard d={d} />
         <SurveyCard d={d} />
-        <MoodFold id="dc-about" title="总数和数据来源" plain={`数据截至 ${cnDay(d.asOf)}，这里是各项总数和数据出处。`}>
+        <MoodFold id="dc-about" note title="总数和数据来源" plain={`数据截至 ${cnDay(d.asOf)}，这里是各项总数和数据出处。`}>
           <TopPanel d={d} />
           <Callout title="口径与来源">
             <p>{d.note} {METHOD.skip}</p>

@@ -80,7 +80,7 @@ export default function SolidStateCompany(): JSX.Element {
     <PlainFold id="company-peers" title="同环节比较与研究入口" plain={`和它做同一段生意的 ${report.peers.length} 家公司。`}><p>选择同一赚钱机制对照，不代表完全相同产品或技术路线。跨币种不能直接比较金额；集团现金不代表固态利润。</p>
       <div className="solid-table"><table><thead><tr>{['公司', '财报币种', 'H1 收入', 'H1 净利润', 'H1 经营现金', 'H1 简化 FCF'].map(t => <th scope="col" key={t}>{t}</th>)}</tr></thead><tbody>{report.peers.map(p => <tr key={p.id}><td><Link to={solidCompanyPath(p)}>{p.name}</Link></td><td>{p.financials?.currency ?? '[MISSING]'}</td><td>{amount(p.financials?.revenue)}</td><td>{amount(p.financials?.netIncome)}</td><td>{amount(p.financials?.cfo)}</td><td>{amount(p.financials?.fcf)}</td></tr>)}</tbody></table></div>
     </PlainFold>
-    <PlainFold id="company-sources" title="来源、日期与证据范围" plain={`${report.sources.length} 条来源。`}>
+    <PlainFold id="company-sources" note title="来源、日期与证据范围" plain={`${report.sources.length} 条来源。`}>
       <ul className="solid-sources">{report.sources.map((s, i) => <li key={i}><a href={/^https?:/.test(s.url) ? s.url : rawUrl(s.url)} target="_blank" rel="noreferrer">{s.title}</a><div>{s.status}</div></li>)}</ul>
       <p>截至 {report.asOf} 的研究快照。超过 90 天的历史原件标 [STALE]，报告期与披露期分开；无日期的产品网页只支持公司自述，不认证商业收入。缺失不等于经营恶化。</p>
       <button className="solid-download" onClick={exportReport}>下载本公司研究 JSON</button>

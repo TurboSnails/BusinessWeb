@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react'
+import { Details } from '../../components/ui/Details'
 import { Link } from 'react-router-dom'
 import {
   DIMENSION_ORDER,
@@ -184,7 +185,7 @@ export default function ConclusionPanel({
                 </button>
               ) : null)}
             </div>
-            <details className="mr-explain">
+            <Details foldId="explain" className="mr-explain">
               <summary>冷热分怎么算{current.caveats.length ? ' · 查看计算局限' : ''}</summary>
               <p className="mr-conclusion__headline" data-testid="mr-headline">{visibleText(current.headline)}</p>
               {current.caveats.length > 0 && (
@@ -192,7 +193,7 @@ export default function ConclusionPanel({
                   {current.caveats.map(text => <li key={text}>{visibleText(text)}</li>)}
                 </ul>
               )}
-            </details>
+            </Details>
           </div>
           {heatTrend}
         </div>

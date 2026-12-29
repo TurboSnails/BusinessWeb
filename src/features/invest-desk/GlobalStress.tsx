@@ -1,4 +1,5 @@
 import React from 'react'
+import { Details } from '../../components/ui/Details'
 import { Link } from 'react-router-dom'
 import { Activity, ArrowUpRight } from 'lucide-react'
 import { Signal } from './DecisionBrief'
@@ -51,7 +52,7 @@ export function GlobalStress({ signal, archived = false }: { signal?: StressSnap
         latest.on ? '当日未达触发线，仍在 10 个交易日观察期内' : '有效项数不变时，再有 '+needed+' 项急升即触线'}</p>
       <small>{lastHit ? '最近触线 '+lastHit : '暂无触线记录'} · 仅作风险提示</small>
     </div>
-    <details>
+    <Details foldId="stress">
       <summary>主要压力来源与判断依据</summary>
       {latest.hitNames.length > 0 && <p>急升分项　{latest.hitNames.join('、')}</p>}
       {latest.missingNames.length > 0 && <p>未计入　{latest.missingNames.join('、')}</p>}
@@ -69,6 +70,6 @@ export function GlobalStress({ signal, archived = false }: { signal?: StressSnap
       <p>本站用公开数据复刻。23 项中，过去 10 个交易日升幅超过 0.5 个标准差的分项占有效项的 40% 及以上时触发。至少需要 8 项有效读数，触线日及之后 9 个交易日内信号持续有效。再次触线会重新计时。</p>
       <p>这个比例衡量全球压力扩散范围，不能据此推断见底概率。本站研究未发现按信号调整仓位有稳定优势，因此它不参与仓位评分。</p>
       <div className="idk-group"><Link to={monitor}>查看最新分项与历史走势 ↗</Link><Link to={STRESS_SIGNAL.studyLink}>查看研究与检验 ↗</Link></div>
-    </details>
+    </Details>
   </section>
 }

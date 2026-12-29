@@ -1,5 +1,6 @@
 import React from 'react'
 import { Download } from 'lucide-react'
+import { Details } from '../ui'
 
 const FLOW = `① 需求 ─ ② 澄清(Matt) ─ ③ 规范(OpenSpec) ─ ④ 架构审查 ─ ⑤ 实现(Superpowers+Agents) ─ ⑥ 门禁(CI) ─ ⑦ 合并·归档`
 
@@ -15,10 +16,10 @@ export default function FullstackWorkflowSkillCard(): JSX.Element {
       <p>多 Agent 分工明确：Orchestrator、Architect、Implementer、Reviewer、Verifier 各有边界，共享 Spec 但隔离 worktree，同一文件串行，Reviewer 不能是实现者。缺少某个工具时给出替代做法，不会卡住。</p>
       <p><strong>产出：</strong>模式判定、需求澄清记录、OpenSpec change（proposal / specs / design / tasks）、架构审查结论、派工任务卡与回执、验证报告、发布与归档清单。</p>
       <p><strong>运行要求：</strong>支持 Skills 的助手。OpenSpec、Matt Skills、Superpowers 均可选装；多 Agent 并行需 git worktree 与子代理，跨执行器派工可配合 dev-team。CI 由项目自行配置。</p>
-      <details className="skill-example">
+      <Details foldId="try-FullstackWorkflow" className="skill-example">
         <summary>试一句提示词</summary>
         <p><code>/fullstack-workflow 订单列表支持按状态筛选并导出 CSV</code>，skill 会判为标准模式，先澄清再 <code>/opsx:propose</code>。</p>
-      </details>
+      </Details>
       <details className="skill-example skill-install">
         <summary>安装与使用</summary>
         <ol>

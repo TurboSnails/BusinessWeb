@@ -252,11 +252,11 @@ export default function StartHere(): JSX.Element {
         />
       </PlainFold>
 
-      <PlainFold id="start-emergency" title="应急金临时算式" plain="填上每月要花多少，就能算出应急金要存多少。填的数不保存。">
+      <PlainFold id="start-emergency" half title="应急金临时算式" plain="填上每月要花多少，就能算出应急金要存多少。填的数不保存。">
         <EmergencyCalc />
       </PlainFold>
 
-      <PlainFold id="start-review" title="检查日" plain={reviewPlain}>
+      <PlainFold id="start-review" half title="检查日" plain={reviewPlain}>
         <p className="is-muted">
           每季度或每半年核对一次资金用途、产品与比例，达到事先定的调整条件才调整（<Link to={chapterHref(REF.openingFourSteps)}>开篇四步③</Link>）。
           书里有两种触发方式：到期就调回目标，或偏离超过带宽（事先定的偏离范围，按目标的相对比例算）才调，由你事先选一种（<Link to={chapterHref(REF.s8_2)}>8.2</Link>）。
@@ -300,12 +300,12 @@ export default function StartHere(): JSX.Element {
         <PlanSummaryCard snapshot={planSnap} today={today} />
       </section>
 
-      <PlainFold id="is-notyet" title="这些先别开" plain="刚开始用不到的页面，看多了容易乱动。">
+      <PlainFold id="is-notyet" half title="这些先别开" plain="刚开始用不到的页面，看多了容易乱动。">
         <p className="is-muted">先打底和省心路线用不到下面这些页面；它们没有错，只是和检查日规则无关。</p>
         <NotYet />
       </PlainFold>
 
-      <PlainFold id="is-legend" title="站内数字怎么看" plain="分清哪些是规则，哪些只是看看。">
+      <PlainFold id="is-legend" half title="站内数字怎么看" plain="分清哪些是规则，哪些只是看看。">
         <Legend />
       </PlainFold>
 
@@ -313,7 +313,7 @@ export default function StartHere(): JSX.Element {
         <Glossary />
       </PlainFold>
 
-      <PlainFold id="is-privacy" className="is-privacy" title="本机记录" plain="答过的题和勾过的步骤只存在这台设备上，不上传。想清掉点开这里。">
+      <PlainFold id="is-privacy" note className="is-privacy" title="本机记录" plain="答过的题和勾过的步骤只存在这台设备上，不上传。想清掉点开这里。">
         <p>{PRIVACY_NOTE}</p>
         <p className="is-muted">自测进度与「我的计划」是两份本机记录；清除本页只清自测，不会清除我的计划。</p>
         {deleteFailed && (

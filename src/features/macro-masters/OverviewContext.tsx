@@ -18,7 +18,7 @@ function Method({ title = '口径与局限', children }: { title?: string; child
 
 export function OverviewRegime({ regime, recession }: { regime: RegimeView; recession: RecessionView }): JSX.Element {
   return (
-    <PlainFold id="mm-macro" className="mm-ctx" title="经济和物价" plain={regimePlain(regime, recession)}>
+    <PlainFold id="mm-macro" half className="mm-ctx" title="经济和物价" plain={regimePlain(regime, recession)}>
       <p className="mm-overview__section-lead">{DIAGNOSTIC_NOTE}</p>
 
       <div className="mm-ctx__headline">
@@ -78,7 +78,7 @@ const SIGNAL_TONE: Record<CrossAssetView['rows'][number]['signal'], 'accent' | '
 
 export function OverviewCrossAsset({ cross }: { cross: CrossAssetView }): JSX.Element {
   return (
-    <PlainFold id="mm-cross" className="mm-ctx" title="其他市场怎么看" plain={crossPlain(cross)}>
+    <PlainFold id="mm-cross" half className="mm-ctx" title="其他市场怎么看" plain={crossPlain(cross)}>
       <p className="mm-overview__section-lead">
         {cross.cutoff ? `同一截止日 ${cross.cutoff}，对比一个月前（${cross.from}）。` : ''}{cross.summary}
       </p>

@@ -1,6 +1,7 @@
 // Polymarket 预测市场：市场在押什么、概率怎么变过来的、原盘链接。
 // 数据：public/data/polymarket-sentiment.json（scripts/polymarket-sentiment.mjs，含每个合约的周度概率历史）
 import React, { useEffect, useState } from 'react'
+import { Details } from '../components/ui/Details'
 import { ArrowUpRight, ChevronDown } from 'lucide-react'
 import PlainCard from '../components/PlainCard'
 import { LoadError, Page, PageDataFreshness, type DatasetFreshnessItem } from '../components/ui'
@@ -100,7 +101,7 @@ function Question({ ev, asOf }: { ev: PolyEvent; asOf: string }) {
   const trend = trendText(answer.market, asOf)
   return (
     <article className="pm-q">
-      <details>
+      <Details foldId={`q-${ev.url}`}>
       <summary className="summary-plain pm-q__head">
         <h3>{ev.labelZh ?? ev.title}</h3>
         <span className="pm-q__answer">{answer.text}</span>
@@ -121,7 +122,7 @@ function Question({ ev, asOf }: { ev: PolyEvent; asOf: string }) {
       {ev.shape !== 'binary' && <Rows ev={ev} asOf={asOf} />}
       {ev.endDate && <p className="pm-q__end">结算日 {ev.endDate}</p>}
       </div>
-      </details>
+      </Details>
     </article>
   )
 }
@@ -136,7 +137,7 @@ function Summary({ data }: { data: PolymarketSentiment }) {
       title={!first ? '眼下没有还没定的问题' : shortAnswer(first).includes('几乎没人押') ? `${first.labelZh ?? first.title}：${shortAnswer(first)}` : `${first.labelZh ?? first.title}：市场押「${shortAnswer(first)}」`}
       action="不用做什么。这是别人下注的看法，会变，也会错，不能照着买卖。"
       rows={rest.map(ev => ({ id: ev.slug, label: ev.labelZh ?? ev.title, word: shortAnswer(ev), tone: 'mid' as const }))}
-      note={total ? `还没定的问题一共 ${total} 个，下面点开看。` : undefined} />
+      note={total ? `还没定的问题一共 ${total} 个，都在下面。` : undefined} />
   )
 }
 
@@ -168,7 +169,7 @@ export default function PolymarketSentimentPage(): JSX.Element {
         <h2>预测市场在押什么</h2>
         <p>
           Polymarket 上有人用真钱押注这些问题，价格就是市场认为的概率。
-          点开一个问题，看它怎么变过来的，也能去 Polymarket 看原盘。
+          每个问题都画了它怎么变过来的，也能去 Polymarket 看原盘。
         </p>
       </header>
 

@@ -1,4 +1,5 @@
 import { hold } from '../utils/hold'
+import { Details } from '../components/ui/Details'
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PlainCard from '../components/PlainCard'
@@ -140,14 +141,14 @@ function ShadowSection({ latest }: { latest: ShadowLatest }): JSX.Element {
         {recent.length ? <EtfList items={recent} asOf={latest.asOf} /> : <p className="et-lead">近 7 天没有新的进场或离场。</p>}
       </div>
       {/* 上面的方块已经列出全部名字，长名单点开再看 */}
-      <details className="et-group et-group--fold" role="region" aria-label="规则持有中">
+      <Details foldId="holding" className="et-group et-group--fold" role="region" aria-label="规则持有中">
         <summary className="summary-plain"><h3>规则持有中（较早进场） <span className="et-count">{holding.length}</span></h3><span className="et-fold-hint">展开</span></summary>
         {holding.length ? <EtfList items={holding} asOf={latest.asOf} /> : <p className="et-lead">没有。</p>}
-      </details>
-      <details className="et-group et-group--fold">
+      </Details>
+      <Details foldId="flat" className="et-group et-group--fold">
         <summary className="summary-plain"><h3>空仓（近 7 天无信号） <span className="et-count">{flat.length}</span></h3><span className="et-fold-hint">展开</span></summary>
         <EtfList items={flat} asOf={latest.asOf} />
-      </details>
+      </Details>
     </div>
     </PlainFold>
   )
@@ -216,7 +217,7 @@ function ResearchSection({ r }: { r: Research }): JSX.Element {
           <div><span>长期年化不吃亏</span><strong>{v.annual} / {v.total}</strong></div>
         </div>
         <p>控回撤稳定，规则没见过的 2011—2018 年同样成立。代价集中在沪深300、上证50、红利、医药、金融地产、通信这类大盘/防御品种，每年少赚 1.5～5 个百分点；中证500/1000、材料、工业、信息等中小盘与周期成长类，收益和回撤都占优。</p>
-        <details><summary className="summary-plain">事先写定的标准</summary><p>{CRITERIA}</p></details>
+        <Details foldId="criteria"><summary className="summary-plain">事先写定的标准</summary><p>{CRITERIA}</p></Details>
       </div>
       <div className="et-toolbar">
         <div className="et-seg-scroll"><Segmented<string> label="区间" value={win} onChange={setWin} items={labels.map(l => ({ id: l, label: l.replace(/ \d{4}-\d{2}-\d{2}～\d{4}-\d{2}-\d{2}/, '') }))} /></div>
@@ -261,7 +262,7 @@ function OosSection(): JSX.Element {
       <div className="et-verdicts">
         {OOS_VERDICTS.map(x => <Card key={x.title} title={x.title} className={`et-verdict et-verdict--${x.tone}`}><p>{x.text}</p></Card>)}
       </div>
-      <details className="et-group et-group--fold">
+      <Details foldId="splits" className="et-group et-group--fold">
         <summary className="summary-plain"><h3>三个切分点的数字</h3><span className="et-fold-hint">展开</span></summary>
         <TableWrap label="样本外检验结果" stickyFirst>
           <table className="ui-table et-rtable">
@@ -269,7 +270,7 @@ function OosSection(): JSX.Element {
             <tbody>{OOS_ROWS.map(r => <tr key={r.label}><th scope="row">{r.label}</th>{r.values.map((v, i) => <td key={i}>{v}</td>)}</tr>)}</tbody>
           </table>
         </TableWrap>
-      </details>
+      </Details>
       <p className="et-lead">局限：34 只用新浪日线（拆分已复权、分红未复权）；样本外仅 2～4 年且 ETF 间高度相关。<a href={OOS_DOC} target="_blank" rel="noreferrer">完整报告与方法</a></p>
     </div>
     </PlainFold>

@@ -1,6 +1,7 @@
 // 通过检验页 · 按新目标（2026-12-06）：每项的复算读数与综合排名档位。
 // 读数来自「按新目标复算」（L-142）与综合排名，不手抄数字；只是描述，各项原来的检验结论不变。
 import React from 'react'
+import { Details } from '../components/ui/Details'
 import { Link } from 'react-router-dom'
 import {
   OBJECTIVE,
@@ -133,7 +134,7 @@ export function VerifiedObjectiveCard({ o }: { o: VfObjective }): JSX.Element {
         <span className="vf-objcard__group">{VF_GROUP_LABEL[o.group]}</span>
       </p>
       {gapText(o.rank) ? <p className="vf-objcard__gap" data-testid="verified-objcard-gap">证据不足：{gapText(o.rank)}</p> : null}
-      <details>
+      <Details foldId="objective">
         <summary>看具体数字和理由</summary>
         <p className="vf-objcard__reason" data-testid="verified-objcard-reason">{o.reason}</p>
       {c ? (
@@ -145,7 +146,7 @@ export function VerifiedObjectiveCard({ o }: { o: VfObjective }): JSX.Element {
         <p className="vf-objcard__nums" data-testid="verified-objcard-nums">原研究只报夏普或月超额，没有年化与回撤对持有的读数，没法按新目标打分。</p>
       )}
       <p className="vf-muted">档位说明：{TIER_INFO[o.tier].text} 当初的检验结论不变。</p>
-      </details>
+      </Details>
     </section>
   )
 }

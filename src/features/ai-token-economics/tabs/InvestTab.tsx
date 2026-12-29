@@ -176,7 +176,7 @@ export default function InvestTab({ snapshot }: { snapshot: Snapshot }): JSX.Ele
         <p>其中 {chipLines.map(l => l.name).join('、')} 都是做芯片的，加起来 {Number(chipSum.toFixed(2))}%，常常一起跌。要是一起跌 40%，整个组合会少约 {(chipSum * 0.4).toFixed(1)}%。所以先不再加，也不用因此卖。<Link to="/invest/my-plan">看模拟组合</Link></p>
       </PlainFold>
 
-      <PlainFold id="ate-inv-method" title="这些看法怎么来的" plain="先看财报和新闻，再两边各算一遍，不保证对。">
+      <PlainFold id="ate-inv-method" note title="这些看法怎么来的" plain="先看财报和新闻，再两边各算一遍，不保证对。">
         <ul>
           <li>每家公司先找最新财报，再由两个 AI 各自估值，互相看不到对方的数，最后取中间附近。没查到的就写没查到。</li>
           <li>「生意看好」和「现在能买」是两回事。生意再好，价格太高也会亏钱。</li>

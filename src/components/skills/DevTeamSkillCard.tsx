@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { Download } from 'lucide-react'
+import { Details } from '../ui'
 
 export default function DevTeamSkillCard(): JSX.Element {
   return (
@@ -14,10 +15,10 @@ export default function DevTeamSkillCard(): JSX.Element {
       <p>技能可独立安装到其他项目，按检查点保存进度，用于恢复、交接与执行器替补。完整 ZIP 包含 dev-team 文件夹和独立 README，运行记录与账号凭据不随包迁移。</p>
       <p><strong>产出：</strong>任务计划、设计与接口契约、代码改动、审查与测试记录、交接检查点。</p>
       <p><strong>运行要求：</strong>Node 20+、支持 orchestration 的 Orca，以及至少一个已安装、已登录且有可用额度的执行器。打包另需 Python 3；Android 构建与设备验证需目标项目的 SDK 和设备环境。</p>
-      <details className="skill-example">
+      <Details foldId="try-DevTeam" className="skill-example">
         <summary>试一句提示词</summary>
         <p><code>$dev-team 只读审查最近一次提交，重点看接口与授权，不要修改任何文件。</code></p>
-      </details>
+      </Details>
       <details className="skill-example skill-install">
         <summary>安装与使用</summary>
         <ol>

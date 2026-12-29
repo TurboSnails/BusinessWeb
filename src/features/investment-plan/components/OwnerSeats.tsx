@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
+import { isWide, useWide } from '../../../hooks/useWide'
 import { CompanyIcon } from '../../../components/CompanyIcon'
 import { useListReturn } from '../../../hooks/useListReturn'
 import { sumProfit, type Profit, type ProfitRow } from '../ownerProfit'
@@ -205,6 +206,30 @@ function SecurityRow({ line, row, marks, linkFor }: {
   )
 }
 
+/** 电脑上直接列在仓位下面，不用点开：股数、成本、现价、市值、占比；一仓多只时再给每只的盈亏 */
+function SeatLines({ lines, holdings, marks, linkFor }: {
+  lines: (typeof OWNER_LINES)[number][]; holdings: ProfitRow[]; marks?: OwnerMarks; linkFor: Lookup
+}) {
+  return (
+    <ul className="hf-lines">{lines.map(line => {
+      const row = holdings.find(r => r.code === line.code)
+      const price = row?.price ?? marks?.prices[line.code] ?? null
+      return <li key={line.code}>
+        <b>{asset(linkFor, line.code, line.code)}</b>
+        <span>{line.shares} {line.kind === 'silver' ? '份' : '股'}</span>
+        <span>成本 ${line.price}</span>
+        <span>现价 {price === null ? '—' : usd(price, 2)}</span>
+        <span>市值 {row?.value == null ? '—' : usd(row.value)}</span>
+        {lines.length > 1 && <>
+          <span>占 {row?.weight == null ? '—' : (row.weight * 100).toFixed(1) + '%'}，目标 {line.target}%</span>
+          <span className="hf-lines__gain">当天 <i className={rfTone(row?.daily?.amount)}><ProfitValue profit={row?.daily ?? null} /></i></span>
+          <span className="hf-lines__gain">累计 <i className={rfTone(row?.cumulative?.amount)}><ProfitValue profit={row?.cumulative ?? null} /></i></span>
+        </>}
+      </li>
+    })}</ul>
+  )
+}
+
 const CN = ['零', '一', '两', '三', '四', '五', '六', '七', '八', '九', '十']
 const cn = (n: number) => CN[n] ?? n + ' '
 
@@ -230,7 +255,8 @@ export function OwnerSeats({ linkFor, marks, holdings, tools }: { linkFor: Looku
   const [open, setOpen] = useState<string[]>(list.view?.open ?? [])
   const [full, setFull] = useState(list.view?.full ?? false)
   const [more, setMore] = useState(false)
-  const [all, setAll] = useState(list.view?.all ?? false)
+  const [all, setAll] = useState(list.view?.all ?? isWide())
+  const wide = useWide()
   const { hash, key: visit } = useLocation()
   const theme = tools?.theme ?? null
   // 直接链到筛选栏时把它展开；从风险标签带着主题过来时只看结果，不用再展开
@@ -318,6 +344,7 @@ export function OwnerSeats({ linkFor, marks, holdings, tools }: { linkFor: Looku
           {s.label === '白银' && <p>观察金银比反转，提前布局降息周期。</p>}
         </div>
       </details>
+      {wide && !open.includes(s.label) && <SeatLines lines={s.lines} holdings={holdings} marks={marks} linkFor={linkFor} />}
     </li>
   ) }))
   if (reserveVisible) items.push({ tier: CHINA_RESERVE.tier, node: (
@@ -348,7 +375,7 @@ export function OwnerSeats({ linkFor, marks, holdings, tools }: { linkFor: Looku
   ) })
 
   const narrowed = filter !== '全部' || key !== ''
-  const clipped = !narrowed && !theme && tier === null && items.length > SHOWN_SEATS
+  const clipped = !wide && !narrowed && !theme && tier === null && items.length > SHOWN_SEATS
   const shown = clipped && !all ? items.slice(0, SHOWN_SEATS) : items
   return (
     <section className="rf-section hf-holdings" aria-labelledby="ip-holdings-title">
@@ -435,7 +462,7 @@ export function OwnerSeats({ linkFor, marks, holdings, tools }: { linkFor: Looku
         <button type="button" onClick={reset}>重置筛选</button>
       </p>}
       {!full && <p className="rf-sub hf-guide">
-        点开任一仓位看股数、成本、市值和贡献。竖线是目标占比，偏离单位为百分点。
+        {wide ? '点开任一仓位，还能看贡献和预算。' : '点开任一仓位看股数、成本、市值和贡献。'}竖线是目标占比，偏离单位为百分点。
         {marks?.hasMark && <>报价日 <time>{marks.asOf.slice(0, 10)}</time>。</>}
         {marks && '美元报价可能延迟，页面打开时每分钟检查更新。'}主题筛选、搜索和完整表格在「筛选与更多」里。
       </p>}

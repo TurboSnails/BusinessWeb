@@ -152,7 +152,7 @@ function Trend({ d }: { d: Data }): JSX.Element {
   const first = d.indexHistory[0]
   const moved = last?.close == null || first?.close == null || first === last ? '' : `，比 ${first.date} ${last.close >= first.close ? '高' : '低'}`
   return (
-    <PlainFold id="ths-cbond-trend" title="全景走势" plain={`转债整体指数 ${num(d.index.close, 2)} 点${moved}。`}>
+    <PlainFold id="ths-cbond-trend" half title="全景走势" plain={`转债整体指数 ${num(d.index.close, 2)} 点${moved}。`}>
       <Segmented items={METRICS.map(x => ({ id: x.id, label: x.label }))} value={id} onChange={setId} label="走势指标" />
       <MoodChart points={m.points(d)} label={`${m.label}走势`} format={m.format} />
       <p className="mm-method">{m.note} {METHOD.history}</p>
@@ -323,7 +323,7 @@ function CbondBody({ d }: { d: Data }): JSX.Element {
     <>
       <PageDataFreshness checkedAt={d.generatedAt} dataDates={[d.asOf]} note={d.source === 'snapshot' ? '收盘后更新（当日逐日估值表未出，使用收盘行情快照）' : '收盘后更新'} />
       <Summary d={d} />
-      <PlainFold id="ths-cbond-overview" title="全景数字和分布" plain={`价格在 100 元以下的有 ${d.summary.priceBins[0]?.n ?? '—'} 只，可以马上换股套价差的（折价）有 ${d.discount.length} 只。`}>
+      <PlainFold id="ths-cbond-overview" half title="全景数字和分布" plain={`价格在 100 元以下的有 ${d.summary.priceBins[0]?.n ?? '—'} 只，可以马上换股套价差的（折价）有 ${d.discount.length} 只。`}>
         <Overview d={d} />
         <Distribution d={d} />
       </PlainFold>
@@ -331,7 +331,7 @@ function CbondBody({ d }: { d: Data }): JSX.Element {
       <Screener d={d} />
       <Arbitrage d={d} />
       <Issues d={d} />
-      <PlainFold id="ths-cbond-notes" title="口径与来源" plain="数据从哪里来、怎么算的。">
+      <PlainFold id="ths-cbond-notes" note title="口径与来源" plain="数据从哪里来、怎么算的。">
       <Callout title="口径与来源">
         <p>{d.note}</p>
         <p>{METHOD.clause}</p>

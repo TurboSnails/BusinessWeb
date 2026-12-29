@@ -1,4 +1,5 @@
 import React from 'react'
+import { Details } from '../../components/ui/Details'
 import { useCompositePosture, tierDef } from '../macro-posture/composite/load'
 import { formatSharePct, tierLabel, visibleText } from './labels'
 
@@ -59,10 +60,10 @@ export default function TriggersPanel({ embedded = false }: { embedded?: boolean
           </div>
 
           {embedded ? (
-            <details className="cs-research-fold" data-testid="cs-triggers-nearest">
+            <Details foldId="nearest" className="cs-research-fold" data-testid="cs-triggers-nearest">
               <summary>离翻档最近的指标 · {distance.nearest.length} 个</summary>
               {nearest}
-            </details>
+            </Details>
           ) : (
             <div className="cs-triggers__block cs-triggers__block--nearest" data-testid="cs-triggers-nearest">
               <h3 className="cs-triggers__heading">离翻档最近的指标</h3>

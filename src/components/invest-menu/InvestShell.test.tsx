@@ -1,5 +1,5 @@
 import React from 'react'
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { INVEST_DESKS, INVEST_GROUPS, entryLabel, topLevelLinks } from '../../data/siteMap'
@@ -94,5 +94,27 @@ describe('InvestShell', () => {
     renderAt('/blog')
     expect(screen.getByText('正文')).toBeTruthy()
     expect(screen.queryByRole('navigation', { name: '投资菜单' })).toBeNull()
+  })
+  it('鼠标指到收着的分类，旁边列出它的功能；点一个就收回', () => {
+    vi.useFakeTimers()
+    try {
+      renderAt('/candidates')
+      const market = INVEST_DESKS.find(d => d.id === 'market')!
+      const row = within(menu()).getByRole('link', { name: market.title }).closest('li')!
+      const flyout = () => screen.queryByRole('group', { name: '市场观察的功能' })
+      const point = (el: Element, type = 'mouse') => {
+        fireEvent(el, Object.assign(new MouseEvent('pointerover', { bubbles: true }), { pointerType: type }))
+        act(() => { vi.advanceTimersByTime(400) })
+      }
+      point(row, 'touch')
+      expect(flyout()).toBeNull()
+      point(row)
+      for (const l of market.groups.filter(g => !g.collapsed).flatMap(topLevelLinks)) expect(within(flyout()!).getByText(entryLabel(l))).toBeTruthy()
+      fireEvent.click(within(flyout()!).getAllByRole('link')[1])
+      expect(flyout()).toBeNull()
+      // 换到市场观察以后，这一类已经就地展开，不用再弹
+      point(within(menu()).getByRole('link', { name: market.title }).closest('li')!)
+      expect(flyout()).toBeNull()
+    } finally { vi.useRealTimers() }
   })
 })

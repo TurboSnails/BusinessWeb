@@ -32,7 +32,7 @@ export default function LimitUpLadder({ tiers, onPickConcept }: { tiers: LadderT
       </div>
       <div className="limitup-ladder__tiers">
         {tiers.map(tier => (
-          <PlainFold key={`${tier.boards}-${tier.spanDays}`} id={`limitup-tier-${tier.boards}-${tier.spanDays ?? 'x'}`} title={`${streakLabel(tier)} · ${tier.stocks.length} 只`} plain={tierPlain(tier)}>
+          <PlainFold key={`${tier.boards}-${tier.spanDays}`} id={`limitup-tier-${tier.boards}-${tier.spanDays ?? 'x'}`} half={tier.stocks.length <= 2} title={`${streakLabel(tier)} · ${tier.stocks.length} 只`} plain={tierPlain(tier)}>
             <ul className="limitup-tier__stocks">
               {tier.stocks.map(s => (
                 <li key={s.code} className="limitup-tier__stock" title={s.description || undefined}>

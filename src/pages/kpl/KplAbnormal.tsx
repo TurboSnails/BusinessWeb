@@ -391,7 +391,7 @@ function RegulatoryCard({ d }: { d: Data }): JSX.Element {
 /* ---------- 规则 ---------- */
 function Rules(): JSX.Element {
   return (
-    <MoodFold id="ab-rules" title="超线的规则是什么" plain="三天累计比大盘多涨或多跌 20%（主板）或 30%（创业板、科创板），交易所就要公开提示。"
+    <MoodFold id="ab-rules" note title="超线的规则是什么" plain="三天累计比大盘多涨或多跌 20%（主板）或 30%（创业板、科创板），交易所就要公开提示。"
       description="规则（沪深交易所，2026-11 查证）">
       <TableWrap label="异常波动与龙虎榜规则" stickyFirst>
         <table className="ui-table kd-table">
@@ -507,7 +507,7 @@ function Body({ d }: { d: Data }): JSX.Element {
         <RegulatoryCard d={d} />
         <Rules />
         <Trend d={d} />
-        <MoodFold id="ab-about" title="总数和数据来源" plain={`这次一共查了 ${d.summary.universe} 只股票，这里是各项总数和数据出处。`}>
+        <MoodFold id="ab-about" note title="总数和数据来源" plain={`这次一共查了 ${d.summary.universe} 只股票，这里是各项总数和数据出处。`}>
           <Summary d={d} />
           <Callout title="口径与来源">
             <p>{d.note}</p>

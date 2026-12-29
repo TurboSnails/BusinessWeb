@@ -1,4 +1,5 @@
 import React, { lazy, Suspense, useId, useMemo, useState } from 'react'
+import { isWide } from '../../hooks/useWide'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, ChartNoAxesCombined, ChevronDown } from 'lucide-react'
 import ErrorBoundary from '../../components/ErrorBoundary'
@@ -27,7 +28,7 @@ type Props = { live: ReturnType<typeof useDeskPosture> } | { saved: PostureSnaps
 
 export function MacroPostureCard(props: Props) {
   const id = useId()
-  const [open,setOpen] = useState(false)
+  const [open,setOpen] = useState(isWide)
   const live = 'live' in props ? props.live : null
   const summary = 'saved' in props ? props.saved : props.live.data?.summary
   const file = live?.data?.file

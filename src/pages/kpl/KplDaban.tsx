@@ -221,7 +221,7 @@ function Trend({ d }: { d: Data }): JSX.Element {
   const [id, setId] = useState('zt')
   const m = METRICS.find(x => x.id === id) ?? METRICS[0]
   return (
-    <MoodFold id="kb-daban-trend" title="每日走势" plain={`当天涨停 ${d.summary.zt} 家，点开和前些天比。`}>
+    <MoodFold id="kb-daban-trend" half title="每日走势" plain={`当天涨停 ${d.summary.zt} 家，点开和前些天比。`}>
       <Segmented items={METRICS.map(x => ({ id: x.id, label: x.label }))} value={id} onChange={setId} label="走势指标" />
       <MoodChart points={d.history.map(h => ({ date: h.date, value: m.pick(h), muted: !!h.seeded }))} label={`${m.label}走势`} format={m.format} zeroBase />
       <p className="mm-method">{m.method}</p>
@@ -272,11 +272,11 @@ function DabanBody({ d }: { d: Data }): JSX.Element {
         <Summary d={d} />
       </MoodFold>
       <Genes d={d} />
-      <MoodFold id="kb-daban-history" title="涨停历史检索" plain="输入名字、代码或日期，查它以前哪天涨停过。">
+      <MoodFold id="kb-daban-history" half title="涨停历史检索" plain="输入名字、代码或日期，查它以前哪天涨停过。">
         <HistorySearch asOf={d.asOf} />
       </MoodFold>
       <Trend d={d} />
-      <MoodFold id="kb-daban-method" title="口径与来源" plain="收盘后的公开股池，部分名单的规则是本站自己定的。">
+      <MoodFold id="kb-daban-method" note title="口径与来源" plain="收盘后的公开股池，部分名单的规则是本站自己定的。">
         <p className="mm-method">{d.note} {METHOD.topics}{d.f10 ? `当日 ${d.zt.length} 只涨停股中 ${d.f10.cached} 只有题材要点。` : ''}</p>
         <p className="mm-method">来源：{d.sources.map((s, i) => <React.Fragment key={s.id}>{i ? '、' : ''}<a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></React.Fragment>)}。另见 <Link to="/market-mood">市场情绪</Link>、<Link to="/limit-up-analysis">涨停板块</Link>。</p>
       </MoodFold>

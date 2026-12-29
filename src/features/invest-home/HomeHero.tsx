@@ -1,5 +1,6 @@
-// 投资首页首屏：左边今天最重要的一件事，右边作者模拟持仓；其余事项折叠在下面一行。取舍全部来自 dailyHero。
+// 投资首页首屏：左边今天最重要的一件事，右边作者模拟持仓；下面并排是接下来几件事和另外留意。取舍全部来自 dailyHero。
 import { useEffect } from 'react'
+import { Details } from '../../components/ui/Details'
 import { Link } from 'react-router-dom'
 import { ChevronRight, ClipboardCheck } from 'lucide-react'
 import { OWNER_LINES } from '../investment-plan/ownerPortfolio'
@@ -55,15 +56,15 @@ export function TodayFocus({ hero, settled = true }: { hero: DailyHero; settled?
     {hero.official && <p className="rf-sub hh-official">{hero.official}</p>}
     {hero.notes.length > 0 && <p className="rf-sub">{hero.notes.join('')}</p>}
   </>
-  return <section className={settled ? 'hh-today' : 'hh-today hold-height'} style={hold(308, 247)} data-state={hero.state} aria-label="今天最重要的事">
+  return <section className={settled ? 'hh-today' : 'hh-today hold-height'} style={hold(308, 335)} data-state={hero.state} aria-label="今天最重要的事">
     <div role="status">
       {hero.lead && <p className="rf-tag">{hero.lead}</p>}
       <h2 className="rf-hero__title">{glueNumbers(hero.title)}</h2>
     </div>
     {hero.body.map(text => <p key={text} className="rf-hero__text">{here(text)}</p>)}
-    {quiet && hero.official ? <details className="rf-why"><summary>为什么这么说</summary>{basis}</details> : basis}
+    {quiet && hero.official ? <Details foldId="why" className="rf-why"><summary>为什么这么说</summary>{basis}</Details> : basis}
     <p className="hh-links">
-      {hero.link && <Link className="rf-link" to={hero.link.to}>{hero.link.label}<ChevronRight size={15} aria-hidden="true"/></Link>}
+      {hero.link && <Link className="rf-link hh-go" to={hero.link.to}>{hero.link.label}<ChevronRight size={15} aria-hidden="true"/></Link>}
       <Link className="rf-link" to="/invest/daily">打开每日决策<ChevronRight size={15} aria-hidden="true"/></Link>
     </p>
   </section>
@@ -82,26 +83,28 @@ function Today({ day, onDecisionReady }: { day: string; onDecisionReady?: () => 
       <TodayFocus hero={hero} settled={rulesReady && !checking}/>
       <HoldingsSummary book={book} value={value}/>
     </div></div>
-    <NextDates dates={dates} starting={hero.starting}/>
-    <details className="rf-panel rf-fold hh-rest">
-      <summary>
-        <span className="rf-mono"><ClipboardCheck className="rf-icon" aria-hidden="true"/></span>
-        <span><strong>另外留意</strong>
-          <small className="rf-sub">{rest.length ? rest.map(t => t.title).join('；') : checking ? '正在核对今天的事项…' : '没有其他事项'}</small></span>
-        <ChevronRight className="rf-chevron" size={16} aria-hidden="true"/>
-      </summary>
-      {rest.length > 0 && <ul>{rest.map(task => <li key={task.title}><Link className="rf-row hh-item" to={task.to}>
-        <span><b>{task.title}</b><small className="rf-sub">{task.note}</small></span>
-        <span className="hh-state"><i className={DOT[task.tone]} aria-hidden="true"/>{TASK_LABEL[task.tone]}</span>
-        <ChevronRight className="inv-go" size={16} aria-hidden="true"/>
-      </Link></li>)}</ul>}
-      <p className="rf-row hh-links">
-        <Link className="rf-link" to={riskUrl(primary, 'check')}>组合智能体检</Link>
-        <Link className="rf-link" to={riskUrl(primary, 'simulate')}>模拟调仓</Link>
-        <Link className="rf-link" to="/invest/daily">完整清单看每日决策</Link>
-        {result?.problem && <button type="button" className="rf-link" onClick={retry}>重试穿透数据</button>}
-      </p>
-    </details>
+    <div className="hh-next">
+      <NextDates dates={dates} starting={hero.starting}/>
+      <Details foldId="rest" className="rf-panel rf-fold hh-rest">
+        <summary>
+          <span className="rf-mono"><ClipboardCheck className="rf-icon" aria-hidden="true"/></span>
+          <span><strong>另外留意</strong>
+            <small className="rf-sub">{rest.length ? rest.map(t => t.title).join('；') : checking ? '正在核对今天的事项…' : '没有其他事项'}</small></span>
+          <ChevronRight className="rf-chevron" size={16} aria-hidden="true"/>
+        </summary>
+        {rest.length > 0 && <ul>{rest.map(task => <li key={task.title}><Link className="rf-row hh-item" to={task.to}>
+          <span><b>{task.title}</b><small className="rf-sub">{task.note}</small></span>
+          <span className="hh-state"><i className={DOT[task.tone]} aria-hidden="true"/>{TASK_LABEL[task.tone]}</span>
+          <ChevronRight className="inv-go" size={16} aria-hidden="true"/>
+        </Link></li>)}</ul>}
+        <p className="rf-row hh-links">
+          <Link className="rf-link" to={riskUrl(primary, 'check')}>组合智能体检</Link>
+          <Link className="rf-link" to={riskUrl(primary, 'simulate')}>模拟调仓</Link>
+          <Link className="rf-link" to="/invest/daily">完整清单看每日决策</Link>
+          {result?.problem && <button type="button" className="rf-link" onClick={retry}>重试穿透数据</button>}
+        </p>
+      </Details>
+    </div>
   </>
 }
 

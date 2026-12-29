@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import { Details } from '../../components/ui/Details'
 import { Link } from 'react-router-dom'
 import PlainFold from '../../components/PlainFold'
 import { TableWrap } from '../../components/ui'
@@ -146,10 +147,10 @@ export function Checklist({ title, rows, limit = rows.length }: { title: string;
     <section className="cg-list">
       <h3>{title} <small>{rows.length} 只</small></h3>
       {limit > 0 && <ChecklistItems rows={rows.slice(0, limit)} />}
-      {rest.length > 0 && <details className="cg-details">
+      {rest.length > 0 && <Details foldId="parts-a" className="cg-details">
         <summary>{limit > 0 ? `还有 ${rest.length} 只，点开看` : `${rest.length} 只都在这里，点开看`}</summary>
         <ChecklistItems rows={rest} />
-      </details>}
+      </Details>}
     </section>
   )
 }
@@ -202,7 +203,7 @@ export function ResearchNotes({ summary, backtest, chart }: { summary: Forward['
       {chart}
       <p>研究的结论是「部分成立」：多数年份赚得比指数多，但 2020 年秋到 2021 年初那段双低一度跌了约 21%，指数跌得很少；单看回测前半段，两边各自的最大跌幅差了约 8.4 个百分点，超过了事先定的 6 个。所以从 2026 年 11 月底开始，用新行情记一本模拟账（不是真下单），预计 2029 年 12 月第一次检验，结果不确定就再记两年；漏记太多时只公布记录、不下结论。</p>
       {summary && <p>模拟账{summary.from ? `从 ${dateLabel(summary.from)}收盘算起` : ''}记到 {dateLabel(summary.through)}{summary.days ? `，已走过 ${summary.days} 个交易日` : ''}：双低 {pct(summary.strategy.total)}，中证转债 {pct(summary.hold.total)}。{(summary.months ?? 0) < 12 ? '时间还太短，说明不了什么。' : ''}</p>}
-      {backtest && <details className="cg-details"><summary>小资金照着做，能拿到多少</summary><BacktestResults data={backtest} /></details>}
+      {backtest && <Details foldId="parts-b" className="cg-details"><summary>小资金照着做，能拿到多少</summary><BacktestResults data={backtest} /></Details>}
       <p><Link to={RESEARCH}>查看完整研究</Link> · <Link to={FORWARD}>看每月名单和模拟账</Link></p>
     </div>
     </PlainFold>

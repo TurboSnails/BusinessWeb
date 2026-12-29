@@ -9,4 +9,22 @@ section.pf-wrap + :not(.pf-wrap) { border-top: 1px solid var(--border-subtle); p
 .pf-icon { grid-column: 2; grid-row: 1 / span 2; color: var(--text-tertiary); transition: transform 0.2s ease; }
 .pf-fold[open] > .pf-summary .pf-icon { transform: rotate(180deg); }
 .pf-body { padding: 4px 0 24px; }
+/* 铺开以后不再提示「点开看…」；提示前面原来是逗号的，补上句号 */
+.pf-stop, .pf-fold[open] > .pf-summary .pf-cue { display: none; }
+.pf-fold[open] > .pf-summary .pf-stop { display: inline; }
+.pf-stop::after { content: '。'; }
+/* 宽屏：半宽的块两两并排，其余占满整行。落单的半宽块自己占一行 */
+@media (min-width: 1280px) {
+  :has(> .pf-half) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+  :has(> .pf-half) > :not(.pf-half) { grid-column: 1 / -1; }
+  .pf-half:not(.pf-half + .pf-half):not(:has(+ .pf-half)) { grid-column: 1 / -1; }
+}
+/* 电脑上内容是铺开的，标题和一句话收紧一档，数字加重 */
+@media (min-width: 1024px) {
+  .pf-summary { padding: 12px 0; }
+  .pf-wrap .pf-summary h2 { font-weight: 600; }
+  .pf-plain { font-size: 14px; line-height: 24px; }
+  .pf-plain .nowrap-unit { color: var(--text-primary); font-weight: 600; }
+  .pf-body { padding-bottom: 16px; }
+}
 @media (prefers-reduced-motion: reduce) { .pf-icon { transition: none; } }

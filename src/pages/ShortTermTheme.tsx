@@ -57,7 +57,7 @@ const tried = (d: UiData | null): string => (!d?.strategies.length ? '还没有�
 
 export function Conclusions({ ui }: { ui: UiData | null }): JSX.Element {
   return (
-    <PlainFold id="st-results" className="st-section" title="结论：七条打法" plain={tried(ui)}>
+    <PlainFold id="st-results" half className="st-section" title="结论：七条打法" plain={tried(ui)}>
       <p className="st-lead">{ui?.summary ?? '七条打法的回测还在算。下面先写明每条的做法，数字出来后填在同一张卡里。'}</p>
       {ui?.asOf && <p className="st-note">结果生成于 {ui.asOf}</p>}
       {!!ui?.answers.length && <dl className="st-answers">
@@ -76,7 +76,7 @@ export function Conclusions({ ui }: { ui: UiData | null }): JSX.Element {
 export function Scan({ ui }: { ui: UiData | null }): JSX.Element {
   const openingTrial = SCANS.find(s => s.id === 'B')
   return (
-    <PlainFold id="st-scan" className="st-section" title="第二批：又测了三条" plain={tried(ui)}>
+    <PlainFold id="st-scan" half className="st-section" title="第二批：又测了三条" plain={tried(ui)}>
       {openingTrial && ui?.strategies.some(s => s.id === openingTrial.id) && <p>哪类股票比较过第二天的开盘价？{glueNumbers(openingTrial.signal)}</p>}
       <p className="st-lead">{ui?.summary ?? '三条都还在算，数字出来后填在卡里。'}</p>
       {!!ui?.answers.length && <dl className="st-answers">
@@ -239,7 +239,7 @@ export default function ShortTermTheme(): JSX.Element {
         {error ? <LoadError detail={error} onRetry={retry} /> : result ? <Today r={result.data} /> : <p className="st-pending" role="status">读取中…</p>}
       </PlainFold>
 
-      <PlainFold id="st-method" className="st-section" title="早期打法的回测说明" plain="先确定规则再看收益。日线无法验证当天追涨停的成交。">
+      <PlainFold id="st-method" note className="st-section" title="早期打法的回测说明" plain="先确定规则再看收益。日线无法验证当天追涨停的成交。">
         <h3>规则是怎么定的</h3>
         <ul className="st-list">
           <li>先把每条打法写成电脑能照做的规则，定稿之后才看买了会赚多少。定稿前只数过信号出现了几次，避免看着收益改规则。</li>

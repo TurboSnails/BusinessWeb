@@ -1,5 +1,6 @@
 // 通过检验页 · 两道关：「检验通过」与「纳入综合策略」分开写；页签按新目标的证据分三组。
 import React from 'react'
+import { Details } from '../components/ui/Details'
 import { Link } from 'react-router-dom'
 import { planUse } from '../features/strategy-lab/data/plan-use'
 import { OBJECTIVE } from '../features/strategy-lab/data/objective-rescore'
@@ -27,7 +28,7 @@ export function VerifiedRules({ items }: { items: readonly (VerifiedItem & { obj
         <span>采用：{used.length ? `${used.map(x => x.label).join('、')}已放进我的分钱方案，其余 ${items.length - used.length} 项没用` : '都没用'}</span>
         <span>按证据分组 · {OBJECTIVE.asOf}</span>
       </p>
-      <details className="vf-rules__more" data-testid="verified-objective-more">
+      <Details foldId="standard" className="vf-rules__more" data-testid="verified-objective-more">
         <summary>检验标准与采用条件</summary>
         <div className="vf-rules__grid">
           <div className="vf-rules__col" data-testid="verified-objective-discipline">
@@ -44,7 +45,7 @@ export function VerifiedRules({ items }: { items: readonly (VerifiedItem & { obj
             </p>
           </div>
         </div>
-      </details>
+      </Details>
     </section>
   )
 }

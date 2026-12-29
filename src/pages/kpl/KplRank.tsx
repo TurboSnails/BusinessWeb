@@ -15,6 +15,7 @@ import PlainCard from '../../components/PlainCard'
 import MoodFold from '../../features/market-mood/MoodFold'
 import { dayLabel, Method, NoDataCard } from '../../features/kpl-board/plain'
 import { isMissingDataError, loadDataJson } from '../../utils/dataJson'
+import { isWide } from '../../hooks/useWide'
 import '../../styles/market-mood.css'
 import '../../styles/kpl-rank.css'
 
@@ -53,7 +54,8 @@ const pct = (x: number | null | undefined): string => (fin(x) ? `${x > 0 ? '+' :
 const signed = (x: number | null | undefined): string => (fin(x) ? `${x > 0 ? '+' : ''}${String(x).replace('-', '−')}` : '—')
 const tone = (x: number | null | undefined): string => (!fin(x) || x === 0 ? '' : x > 0 ? 'mm-up' : 'mm-down')
 const md = (d: string): string => `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}`
-const PAGE = 8
+/** 手机上先露 8 条，电脑上先露 20 条 */
+const page = (): number => (isWide() ? 20 : 8)
 
 function More({ shown, total, onMore }: { shown: number; total: number; onMore(): void }): JSX.Element | null {
   return shown < total ? <button type="button" className="kr-more" onClick={onMore}>再看 {total - shown} 条</button> : null
@@ -74,7 +76,7 @@ function PopularityCard({ d }: { d: Data }): JSX.Element {
     )
   }
   const rows: Array<PopRow | PopTopRow> = view === 'top' ? p.top : p.surge
-  const shown = all ? rows : rows.slice(0, PAGE)
+  const shown = all ? rows : rows.slice(0, page())
   return (
     <MoodFold id="kb-rank-pop" title="人气榜" defaultOpen plain={p.top.length ? `${dayLabel(p.date)}，股吧人气前三名：${p.top.slice(0, 3).map(r => r.name ?? r.code).join('、')}。` : '这次榜单是空的。'}
       description={<>东方财富股吧人气口径，不是开盘啦人气值 · 快照 {p.takenAt} · 对比 {p.prevDate || '上一交易日'}</>}
@@ -142,7 +144,7 @@ function StockRangeCard({ d }: { d: Data }): JSX.Element {
       </MoodFold>
     )
   }
-  const shown = all ? rows : rows.slice(0, PAGE)
+  const shown = all ? rows : rows.slice(0, page())
   const best = s.windows.find(x => x.days === 5)?.gain[0]
   return (
     <MoodFold id="kb-rank-range" title="个股区间排行" plain={best ? `到 ${dayLabel(s.date)}的 5 天里，涨最多的是${best.name ?? best.code}（${pct(best.value)}）。` : '这次没有 5 天涨幅榜。'} description="主力净额是按大单估算的资金进出。">
@@ -219,7 +221,7 @@ function BoardsCard({ d }: { d: Data }): JSX.Element {
       </MoodFold>
     )
   }
-  const shown = all ? rows : rows.slice(0, PAGE)
+  const shown = all ? rows : rows.slice(0, page())
   const leaders = b[kind].leaders ?? []
   const hot = topOf(b.industry.rows, r => r.r5)
   return (
@@ -285,7 +287,7 @@ function InstCard({ d }: { d: Data }): JSX.Element {
   }
   const w = inst.windows.find(x => String(x.days) === days) ?? inst.windows[0]
   const rows = side === 'buy' ? w.buy : w.sell
-  const shown = all ? rows : rows.slice(0, PAGE)
+  const shown = all ? rows : rows.slice(0, page())
   return (
     <MoodFold id="kb-rank-inst" title="机构多日榜" plain={w.complete && w.buy[0] ? `到 ${dayLabel(inst.date)}的 ${w.days} 天里，大机构净买最多的是${w.buy[0].name ?? w.buy[0].code}。` : w.complete ? `近 ${w.days} 天没有机构净买入的股票。` : `近 ${w.days} 天的数据不全，不统计。`}
       description={w.complete
@@ -377,7 +379,7 @@ function RankBody({ d }: { d: Data }): JSX.Element {
       <StockRangeCard d={d} />
       <BoardsCard d={d} />
       <InstCard d={d} />
-      <MoodFold id="kb-rank-method" title="口径与来源" plain="四个榜各有各的更新时间和算法。">
+      <MoodFold id="kb-rank-method" note title="口径与来源" plain="四个榜各有各的更新时间和算法。">
         <p className="mm-method">{d.note} {METHOD.skip}</p>
         <p className="mm-method">来源：{d.sources.map((s, i) => <React.Fragment key={s.id}>{i ? '、' : ''}<a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></React.Fragment>)}。另见 <Link to="/market-mood/funds">资金</Link>、<Link to="/market-mood/plates">板块题材</Link>。</p>
       </MoodFold>

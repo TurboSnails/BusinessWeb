@@ -165,7 +165,7 @@ export function StrategiesTab(): JSX.Element {
         </>}
       </PlainFold>
 
-      <PlainFold id="fq-st-method" className="fq-st-method" title="这些数字怎么算的" plain="扣掉了买卖费用，但真买未必能按这个价成交。">
+      <PlainFold id="fq-st-method" note className="fq-st-method" title="这些数字怎么算的" plain="扣掉了买卖费用，但真买未必能按这个价成交。">
         <p>以下是探索区（{load.data.zone.explore}）的历史回测，不是确认结果。</p>
         <ul>{load.data.method.map(line => <li key={line}>{line}</li>)}</ul>
         <p className="fq-st-method-warning">探索区结果有挑选偏差，成分事后挑选的规则尤其如此。扣成本也不代表实际可成交收益。</p>

@@ -120,7 +120,7 @@ export default function FutureTrendCompany(): JSX.Element {
           <p>{plain(d.secondMethod)}</p></Part>
         <Part n={9} title="买之前记住"><List items={d.discipline} /></Part>
       </PlainFold>
-      <PlainFold id="ft-sources" title="资料从哪来、还缺什么" plain={`还缺 ${d.missing.length} 样东西没查到。`}>
+      <PlainFold id="ft-sources" note title="资料从哪来、还缺什么" plain={`还缺 ${d.missing.length} 样东西没查到。`}>
         <Part n={12} title="还缺什么"><List items={d.missing} /><h4>容易看错的地方</h4><List items={d.pitfalls.filter(x => !x.startsWith('[MISSING]'))} /></Part>
         <Part n={14} title="资料来源"><p>来源只证明它写明的事实；判断和估价是研究的人自己做的，不保证赚钱。</p><ResearchSources sources={d.sources} /><a href={`${import.meta.env.BASE_URL}research/future-trends-2026-10-09/companies/${id}.json`} download>下载完整公司研究 JSON</a></Part>
         <Part n={0} title="研究信息"><p>{plain(d.period)}</p><p>{summary.depth}；{plain(d.valuationStatus)}。</p><p>相关主题：{d.trends.join('、')}。</p></Part>

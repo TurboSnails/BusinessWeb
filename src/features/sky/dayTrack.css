@@ -3,7 +3,7 @@
 .daytrack { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 24px; align-items: center; color: var(--sky-ink); font-variant-numeric: tabular-nums; }
 .daytrack p { margin: 0; }
 .daytrack__say { align-self: end; padding-bottom: 6px; }
-.daytrack__say b { display: block; font: 700 1.75rem/1.15 var(--font-num); font-feature-settings: 'tnum'; }
+.daytrack__say b { display: block; font: 700 1.75rem/1.15 var(--font-num); font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; color: var(--sun); }
 .daytrack__say span { font-size: 13px; color: var(--sky-sub); }
 
 .daytrack__arc { position: relative; height: 92px; }
@@ -22,8 +22,8 @@
 .daytrack__rail[data-open] i { background: var(--sun); }
 .daytrack__name { display: flex; align-items: baseline; gap: 8px; font-size: 14px; line-height: 22px; color: var(--sky-sub); white-space: nowrap; }
 .daytrack__name b { min-width: 2.4em; color: var(--sky-ink); font-weight: 600; }
-.daytrack__name small { font-size: 13px; }
-.daytrack__name[data-open] { color: var(--sky-now); }
+.daytrack__name small { color: var(--sky-sub); font-size: 13px; font-weight: 400; }
+.daytrack__name[data-open] { color: var(--sun); font-weight: 600; }
 
 @media (max-width: 639px) {
   .daytrack { grid-template-columns: minmax(0, 1fr); gap: 0; }

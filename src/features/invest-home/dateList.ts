@@ -10,8 +10,8 @@ import { daysUntil } from '../investment-plan/ownerValuation'
 import type { MonthEnd } from '../invest-desk/decisionMonthEnd'
 import { startDay, type Report } from './ownerModel'
 
-/** date 为 null：没有定日子，等条件到了再说 */
-export type NextDate = { date: string | null; when: string; what: string; to: string; kind?: 'start' }
+/** date 为 null：没有定日子，等条件到了再说。kind：start 可以开始买；change 股票比例可能要变（加粗显示） */
+export type NextDate = { date: string | null; when: string; what: string; to: string; kind?: 'start' | 'change' }
 
 /** 再远的先不列，免得把一张小表撑长 */
 const HORIZON_DAYS = 35
@@ -39,7 +39,7 @@ export function nextDates({ now, officialMonth, monthEnd, bought, capital, premi
     const pct = (tier: keyof typeof TIER_EQUITY_SHARE) => Math.round(TIER_EQUITY_SHARE[tier] * 100) + '%'
     const move = monthEnd?.status === 'change'
       ? `，${monthEnd.likely ? '很可能' : '可能'}从 ${pct(monthEnd.from)} ${monthEnd.direction === 'down' ? '降' : '升'}到 ${pct(monthEnd.to)}` : '变没变'
-    rows.push({ date: iso, when: text, what: `看股票比例${move}`, to: '/invest/strategy' })
+    rows.push({ kind: monthEnd?.status === 'change' ? 'change' : undefined, date: iso, when: text, what: `看股票比例${move}`, to: '/invest/strategy' })
     if (bought.includes('refill')) {
       const day = sharesReadyDay(lastDay(officialMonth))
       rows.push({ date: day, when: monthDay(day), what: '看按月那份标普要不要调', to: DOMESTIC_TABLE })

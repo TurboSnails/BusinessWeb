@@ -131,7 +131,7 @@ export default function MoodChart({ points, label, format, tipFormat, refs = [],
         )}
       </svg>
       <figcaption className="mm-chart__caption" aria-live="polite">
-        {hp ? <><b>{hp.date}</b> {hp.value === null ? '—' : (tipFormat ?? format)(hp.value)}{hp.muted ? '（补算）' : ''}</> : '点一下图，看当天数值'}
+        {hp ? <><b>{hp.date}</b> {hp.value === null ? '—' : (tipFormat ?? format)(hp.value)}{hp.muted ? '（补算）' : ''}</> : '指到图上，看当天数值'}
       </figcaption>
     </figure>
   )

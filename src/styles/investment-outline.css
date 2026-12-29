@@ -2,7 +2,7 @@
   position: sticky;
   top: var(--header-offset);
   z-index: 5;
-  margin: 12px 0 20px;
+  margin: 12px 0 16px;
   background: var(--bg-primary);
   border-bottom: 1px solid var(--border-subtle);
   min-width: 0;
@@ -18,17 +18,18 @@
   padding: 0;
   color: var(--text-secondary);
   font-weight: 550;
-  font-size: .9rem;
+  font-size: 14px;
+  line-height: 24px;
   text-decoration: none;
 }
 .invest-outline__link:hover { color: var(--accent-ink); }
-.invest-outline__link.is-active { color: var(--text-primary); font-weight: 700; }
+.invest-outline__link.is-active { color: var(--text-primary); font-weight: 600; }
 .invest-outline__link.is-active::after { content: ''; position: absolute; inset: auto 0 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--sun); }
 .invest-outline ~ :is(section, div, details)[id],
 .invest-outline ~ * :is(h2, section)[id] { scroll-margin-top: calc(var(--header-offset) + 68px); }
 
 /* 分组目录：第一行分组，第二行当前分组的小节；窄屏两行都横向滚动，当前项自动滚入可视 */
-.invest-outline__group { font-weight: 650; }
+.invest-outline__group { font-weight: 500; }
 /* 下面还有一行小节时，这一行只点一个小黄点，黄线留给小节 */
 .invest-outline--grouped:has(.invest-outline__children) .invest-outline__group.is-active::after { inset: 10px -8px auto auto; width: 6px; height: 6px; border-radius: 50%; }
 .invest-outline__children .invest-outline__link { min-height: 36px; font-size: .84rem; }

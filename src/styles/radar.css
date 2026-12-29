@@ -23,7 +23,7 @@
 .radar-col-index { width: 40px; }
 .radar-col-company { width: 200px; }
 .radar-col-metric { width: 112px; }
-.radar-col-verdict { width: 280px; }
+.radar-col-verdict { width: 232px; }
 .radar-col-metric-small { width: 64px; }
 .radar-col-score { width: 52px; }
 .radar-col-action { width: 104px; }
@@ -40,6 +40,7 @@
 .radar-signals { display: flex; flex-wrap: wrap; gap: 4px; min-width: 220px; }
 .radar-signal { padding: 1px 7px; border-radius: 4px; font-size: 0.75rem; color: var(--text-secondary); background: var(--bg-secondary); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--text-secondary) 40%, transparent); }
 .radar-signal.is-on { color: var(--text-primary); background: var(--accent-soft); text-decoration: none; }
+.radar-rough { margin-top: 6px; color: var(--text-secondary); }
 .radar-more { width: 100%; min-height: 44px; margin: 10px 0 0; }
 .radar-foot { margin-top: 24px; line-height: 1.7; }
 

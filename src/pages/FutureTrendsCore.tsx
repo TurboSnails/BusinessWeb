@@ -60,7 +60,7 @@ export default function FutureTrendsCore(): JSX.Element {
     <header className="ft-heading"><div><div className="ft-eyebrow">精选 {rows.length} 家 · 覆盖 {groups.length} 个赛道 · 单一赛道最多 {max} 家</div><h2>优先跟踪</h2></div><button className="ft-export" type="button" onClick={() => downloadJson(exportName,rows)}>导出核心 JSON</button></header>
     <div className="ft-section-head"><h3>优先候选</h3><p>业务质量优先，价格条件逐家比较</p></div><CompanyComparison rows={first} note={note} fold />
     <div className="ft-section-head"><h3>备选</h3><p>保留跟踪，等待更好的价格或经营证据</p></div><CompanyComparison rows={second} note={note} fold />
-    <PlainFold id="ft-core-why" title="名单怎么来的，数字怎么算的" plain={`按旧研究挑了 ${rows.length} 家；另有 ${waiting.length} 家没进名单。`}>
+    <PlainFold id="ft-core-why" note title="名单怎么来的，数字怎么算的" plain={`按旧研究挑了 ${rows.length} 家；另有 ${waiting.length} 家没进名单。`}>
     <p className="ft-method">{first.map(r => r.name).join('、')}优先跟踪；其余 {second.length} 家作为备选。此名单沿用{RESEARCH_ASOF}研究的经营壁垒、现金质量与赛道分散判断；本轮更新行情及条件算术，未重新认证核心排序或估值。</p>
     <div className="ft-distribution" aria-label="核心赛道分布">{groups.map(([name,count]) => <span key={name}><strong>{name}</strong>{count} 家</span>)}</div>
     <p className="ft-method">当前情景估值均为待复核草稿；优先跟踪不等于现价买入。2:1 条件价仅说明给定假设下的赔率门槛，本页 {twice} 家旧情景相对新价达到 2:1，仅为条件算术。假设胜率是情景概率（悲观/基准/乐观的主观取值）中价格高出现价 10% 以上的合计，不是历史回测胜率。最近核验行情的日期为 {latestQuoteCheck?.slice(0, 10) ?? '待核实'}，每家公司的报价日见各行；原研究及情景假设仍为 {RESEARCH_ASOF}，刷新价不等于重估。</p>

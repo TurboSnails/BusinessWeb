@@ -472,7 +472,7 @@ export default function EtfUptrendLab(): JSX.Element {
         </details>
       </section>
 
-      <PlainFold id="up-limit" title="口径与限制" plain="名单由同花顺选出，事后可能会改。" className="up-notes">
+      <PlainFold id="up-limit" note title="口径与限制" plain="名单由同花顺选出，事后可能会改。" className="up-notes">
         <ul>
           <li>本站定时保存名单。刷新页面也不会实时补取。</li>
           <li>「来源截止日」取在池 ETF 当前上涨区间截止日的最大值；快照按它命名（行情日）。周末再采只覆盖同一行情日。</li>

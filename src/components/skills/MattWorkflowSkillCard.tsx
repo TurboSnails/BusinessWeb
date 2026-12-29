@@ -1,5 +1,6 @@
 import React from 'react'
 import { Download } from 'lucide-react'
+import { Details } from '../ui'
 
 const FLOW = `grill-me ─ to-spec ─ to-tickets ─┬─ implement ──────┬─ code-review ─ pr ─ retro
                                  └─ implement-spec ─┘`
@@ -16,10 +17,10 @@ export default function MattWorkflowSkillCard(): JSX.Element {
       <p>完整 ZIP 含 9 个流程 Skill 与 grilling、tdd、setup-matt-pocock-skills 三个依赖，可独立安装。</p>
       <p><strong>产出：</strong>spec（PRD）、tickets、测试先行的代码提交、双轴审查报告、PR 描述、复盘建议。</p>
       <p><strong>运行要求：</strong>Claude Code 或其他支持 Skills 的助手；先用 setup-matt-pocock-skills 配置 issue tracker（GitHub、GitLab 或本地文件）。implement-spec 另需子代理与 git worktree。</p>
-      <details className="skill-example">
+      <Details foldId="try-MattWorkflow" className="skill-example">
         <summary>试一句提示词</summary>
         <p><code>/grill-me 我想给 DCF 页面加一个“对比两家公司”的功能</code>，聊清楚后接着 <code>/to-spec</code>、<code>/to-tickets</code>。</p>
-      </details>
+      </Details>
       <details className="skill-example skill-install">
         <summary>安装与使用</summary>
         <ol>

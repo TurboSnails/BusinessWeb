@@ -1,4 +1,5 @@
 import React from 'react'
+import { Details } from '../../components/ui/Details'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ChevronDown } from 'lucide-react'
 import type { MacroSnapshot } from './indicators'
@@ -43,7 +44,7 @@ export function RiskSummary({ snap, compact = false, assessment = riskAssessment
   const evidence = ({ signal, name, tone, quality, series }: typeof rows[number]) => {
     const unit = signal.unit === 'pp' ? '个百分点' : signal.unit
     const date = series?.latest?.date
-    return <details key={signal.id}>
+    return <Details foldId={`risk-${signal.id}`} key={signal.id}>
       <summary>
         <span>{name}<small>{date || '无观测日期'}{series && snap.fetchedAt && !series.live ? ' · 沿用旧值' : ''}</small></span>
         <strong>{values[signal.id] == null ? '—' : amount(signal.id, values[signal.id], unit)}</strong>
@@ -53,7 +54,7 @@ export function RiskSummary({ snap, compact = false, assessment = riskAssessment
       {quality.reason && <p>{quality.reason}</p>}
       <p>{signal.name} · {signal.hint}</p>
       <p>到 {amount(signal.id, signal.yellow, unit)} 要留意，到 {amount(signal.id, signal.red, unit)} 算危险。来源 {signal.source}</p>
-    </details>
+    </Details>
   }
   const date = (snap.fetchedAt ?? snap.checkedAt ?? snap.generatedAt).slice(0, 10)
   return <div className={compact ? 'risk-brief' : 'risk-overview'}>
@@ -67,11 +68,11 @@ export function RiskSummary({ snap, compact = false, assessment = riskAssessment
       {valid && <p className="risk-do"><b>要做什么：</b>{STAGE_PLAIN[stage.level].action}</p>}
       {!compact && <p>它只管要不要新买个股。股票总共放多少，看<Link to="/invest/strategy">综合策略</Link>。</p>}
       {!compact && valid && <div className="risk-actions">
-        <details><summary>这个阶段的完整规则</summary>
+        <Details foldId="stage"><summary>这个阶段的完整规则</summary>
           <p>{stage.summary}</p>
           <h3>这个阶段做什么</h3><ul>{stage.does.map(t => <li key={t}>{t}</li>)}</ul>
           <h3>这个阶段不做什么</h3><ul>{stage.doesNot.map(t => <li key={t}>{t}</li>)}</ul>
-        </details>
+        </Details>
       </div>}
       <div className="risk-line risk-bottom">
         <small>{snap.fetchedAt ? '拉取' : snap.checkedAt ? '核验' : '快照'} {date}</small>
@@ -81,12 +82,12 @@ export function RiskSummary({ snap, compact = false, assessment = riskAssessment
       </div>
     </section>
     {!compact && <section className="risk-evidence" aria-label="六项风险信号">
-      <div className="risk-line"><h2>六个信号</h2><small>点开看多少算危险</small></div>
+      <div className="risk-line"><h2>六个信号</h2><small>每项写明多少算危险</small></div>
       {rows.filter(r => r.tone !== 'green').map(evidence)}
-      {normal.length > 0 && <details className="risk-normal">
-        <summary>{normal.length === rows.length ? `${normal.length} 个信号都正常` : `另外 ${normal.length} 个信号正常`}，点开看</summary>
+      {normal.length > 0 && <Details foldId="normal" className="risk-normal">
+        <summary>{normal.length === rows.length ? `${normal.length} 个信号都正常` : `另外 ${normal.length} 个信号正常`}</summary>
         {normal.map(evidence)}
-      </details>}
+      </Details>}
     </section>}
   </div>
 }

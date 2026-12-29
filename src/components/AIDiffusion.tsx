@@ -70,7 +70,7 @@ export default function AIDiffusion(): JSX.Element {
       </PlainFold>
 
       {/* 一、AI基础设施 */}
-      <PlainFold id="ml-infra" title="📊 一、AI基础设施延伸：电力与液冷" plain="数据中心耗电越来越大，原文列了 5 只做散热和电力设备的公司。">
+      <PlainFold id="ml-infra" half title="📊 一、AI基础设施延伸：电力与液冷" plain="数据中心耗电越来越大，原文列了 5 只做散热和电力设备的公司。">
       <p style={{ marginBottom: '16px', color: 'var(--text-secondary)' }}>
         <strong>投资逻辑</strong>：GB300等高功耗服务器使单机柜功率向100kW迈进，液冷和电力已成数据中心刚需
       </p>
@@ -113,7 +113,7 @@ export default function AIDiffusion(): JSX.Element {
       </PlainFold>
 
       {/* 二、AI终端 */}
-      <PlainFold id="ml-device" title="📱 二、AI终端爆发：AI眼镜 + AI手机" plain="原文列了眼镜 5 只、手机 4 只，看好新产品上市。">
+      <PlainFold id="ml-device" half title="📱 二、AI终端爆发：AI眼镜 + AI手机" plain="原文列了眼镜 5 只、手机 4 只，看好新产品上市。">
 
       <h4 style={{ fontSize: '1.2rem', marginTop: '24px', marginBottom: '12px', color: 'var(--text-secondary)' }}>
         （1）AI眼镜赛道（5只）
@@ -193,7 +193,7 @@ export default function AIDiffusion(): JSX.Element {
       </PlainFold>
 
       {/* 三、垂直应用 */}
-      <PlainFold id="ml-app" title="🏥 三、AI+垂直行业应用：医疗与金融" plain="原文列了 5 只已经在医院、金融里收费的公司。">
+      <PlainFold id="ml-app" half title="🏥 三、AI+垂直行业应用：医疗与金融" plain="原文列了 5 只已经在医院、金融里收费的公司。">
       <p style={{ marginBottom: '16px', color: 'var(--text-secondary)' }}>
         <strong>投资逻辑</strong>：AI从"能说话"转向"能解决问题"，医疗影像与金融风控变现最清晰
       </p>
@@ -236,7 +236,7 @@ export default function AIDiffusion(): JSX.Element {
       </PlainFold>
 
       {/* 四、硬科技 */}
-      <PlainFold id="ml-hard" title="🔬 四、硬科技补涨：半导体国产替代 + 智能驾驶" plain="原文列了芯片 5 只、智能驾驶 4 只。">
+      <PlainFold id="ml-hard" half title="🔬 四、硬科技补涨：半导体国产替代 + 智能驾驶" plain="原文列了芯片 5 只、智能驾驶 4 只。">
 
       <h4 style={{ fontSize: '1.2rem', marginTop: '24px', marginBottom: '12px', color: 'var(--text-secondary)' }}>
         （1）半导体国产替代（5只）
@@ -316,7 +316,7 @@ export default function AIDiffusion(): JSX.Element {
       </PlainFold>
 
       {/* 投资策略 */}
-      <PlainFold id="ml-plan" title="💡 投资策略建议" plain="原文的分配：电力液冷 30%、应用 25%、终端 25%、芯片和智驾 20%。">
+      <PlainFold id="ml-plan" half title="💡 投资策略建议" plain="原文的分配：电力液冷 30%、应用 25%、终端 25%、芯片和智驾 20%。">
       <h4 style={{ fontSize: '1.2rem', marginTop: '24px', marginBottom: '12px', color: 'var(--text-secondary)' }}>
         配置权重（参考）
       </h4>
@@ -360,7 +360,7 @@ export default function AIDiffusion(): JSX.Element {
       </PlainFold>
 
       {/* 风险提示 */}
-      <PlainFold id="ml-risk" title="⚠️ 风险提示" plain="价格偏高、中美摩擦、生意不及预期。">
+      <PlainFold id="ml-risk" half title="⚠️ 风险提示" plain="价格偏高、中美摩擦、生意不及预期。">
       <TableWrap label="风险提示">
         <table style={tableStyle}>
           <thead>

@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { isWide } from '../../../hooks/useWide'
 import { EmptyState } from '../../../components/ui'
 import { dayHeading } from '../format'
 import { groupByDay } from '../filters'
@@ -8,7 +9,7 @@ import { EventCard } from './EventCard'
 const PREVIEW = 5
 
 function DayGroup({ view, day, events, defaultOpen }: { view: FinanceNewsView; day: string; events: NewsEvent[]; defaultOpen: boolean }): JSX.Element {
-  const [open, setOpen] = useState(defaultOpen)
+  const [open, setOpen] = useState(() => defaultOpen || isWide())
   const [showAll, setShowAll] = useState(false)
   return <details className="fn-day" open={open} onToggle={event => setOpen(event.currentTarget.open)}>
     <summary>
@@ -36,7 +37,7 @@ export function DayTimeline({ view, events, total, hasFilter, onClear, toolbar }
   return <section className="fn-section fn-stream" aria-labelledby="fn-timeline-title">
     <div className="fn-section__head">
       <h2 id="fn-timeline-title">按天回看</h2>
-      <p>{hasFilter ? `筛出 ${events.length} 个事件（共 ${total} 个）` : `全部 ${total} 个事件，点日期展开`}</p>
+      <p>{hasFilter ? `筛出 ${events.length} 个事件（共 ${total} 个）` : `全部 ${total} 个事件`}</p>
     </div>
     {toolbar}
     {!groups.length ? <EmptyState title="没有符合条件的事件" action={hasFilter ? <button type="button" className="tool-btn tool-btn--primary" onClick={onClear}>清除筛选</button> : undefined}>

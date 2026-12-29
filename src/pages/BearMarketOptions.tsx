@@ -1,6 +1,7 @@
 // 熊市期权策略对比（2026-12-07）：用户 Notion 笔记里 16 张幻灯片的综合整理，加本站核对与提醒。
 // 第二版：先问两个问题给出建议，行情可切换，术语点开有白话，口吻改成说话。
 import { glueNumbers } from '../utils/plainWrap'
+import { Details } from '../components/ui/Details'
 import React from 'react'
 import PlainCard from '../components/PlainCard'
 import PlainFold from '../components/PlainFold'
@@ -50,7 +51,7 @@ export default function BearMarketOptions(): JSX.Element {
         note="名次主要取决于实际拿了多少股票，不是哪种工具更聪明；这些数字全是模型推演，不是实盘。本页的做法不进综合策略。"
       />
 
-      <PlainFold id="bo-summary" title="三句话总结" plain="先看市场在哪一段，再看手里有多少钱，然后才选做法。">
+      <PlainFold id="bo-summary" half title="三句话总结" plain="先看市场在哪一段，再看手里有多少钱，然后才选做法。">
         <p className="bo-lead">
           笔记的作者拿 QQQ（纳指 100 ETF）和 10 万美元，把四种做法放进三种行情里各跑了一遍。数字都是 Black-Scholes 模型推出来的，不是实盘。
           我们把每一笔账都复算了一遍，觉得不对劲的地方写在最后。
@@ -61,11 +62,11 @@ export default function BearMarketOptions(): JSX.Element {
         </div>
       </PlainFold>
 
-      <PlainFold id="bo-picker" testId="bo-picker" title="先问你两个问题" plain="选市场处在哪一段、打算拿多少钱，就能看到原作者会怎么做。">
+      <PlainFold id="bo-picker" half testId="bo-picker" title="先问你两个问题" plain="选市场处在哪一段、打算拿多少钱，就能看到原作者会怎么做。">
         <Picker />
       </PlainFold>
 
-      <PlainFold id="bo-plans" title="四种做法，用大白话说" plain="分批买股票、卖“跌到价就买”的承诺、长期看涨权加现金、在它上面再每月收租。">
+      <PlainFold id="bo-plans" half title="四种做法，用大白话说" plain="分批买股票、卖“跌到价就买”的承诺、长期看涨权加现金、在它上面再每月收租。">
         <p className="bo-p">带下划虚线的词点一下，会冒出一句解释。</p>
         <ol className="bo-plans">
           {PLANS.map((p, i) => (
@@ -79,10 +80,10 @@ export default function BearMarketOptions(): JSX.Element {
         </ol>
       </PlainFold>
 
-      <PlainFold id="bo-score" title="如果接下来是……谁笑到最后？" plain="三种行情，三种做法分别胜出。">
+      <PlainFold id="bo-score" half title="如果接下来是……谁笑到最后？" plain="三种行情，三种做法分别胜出。">
         <p className="bo-p">点一种行情，看四种做法各自的结果。</p>
         <ScenarioSwitch />
-        <details className="bo-details">
+        <Details foldId="bo-a" className="bo-details">
           <summary>一张表看全部三种行情</summary>
           <TableWrap label="三种行情下各方案的结果" stickyFirst>
             <table className="bo-table" data-testid="bo-scoreboard">
@@ -110,17 +111,17 @@ export default function BearMarketOptions(): JSX.Element {
             </table>
           </TableWrap>
           <p className="bo-note">剧本一、二是总回报，剧本三是最大回撤（越浅越好）。数字照原图抄录。</p>
-        </details>
-        <details className="bo-details">
+        </Details>
+        <Details foldId="bo-b" className="bo-details">
           <summary>剧本一的账是怎么算的</summary>
           <dl className="bo-dl">
             {S1_DETAIL.leaps.map(([k, v]) => <React.Fragment key={k}><dt>LEAPS · {k}</dt><dd>{v}</dd></React.Fragment>)}
             {S1_DETAIL.csp.map(([k, v]) => <React.Fragment key={k}><dt>卖 Put · {k}</dt><dd>{v}</dd></React.Fragment>)}
           </dl>
-        </details>
+        </Details>
       </PlainFold>
 
-      <PlainFold id="bo-exp" title="最容易被忽略的一点：你到底拿了多少股票" plain={`开仓时实际拿的股票，从约 ${Math.min(...EXPOSURE.filter(e => e.id !== 'stock').map(e => e.pct))}% 到约 ${Math.max(...EXPOSURE.filter(e => e.id !== 'stock').map(e => e.pct))}%，差别很大。`}>
+      <PlainFold id="bo-exp" half title="最容易被忽略的一点：你到底拿了多少股票" plain={`开仓时实际拿的股票，从约 ${Math.min(...EXPOSURE.filter(e => e.id !== 'stock').map(e => e.pct))}% 到约 ${Math.max(...EXPOSURE.filter(e => e.id !== 'stock').map(e => e.pct))}%，差别很大。`}>
         <p className="bo-p">
           四种做法看起来花样很多，但换算成「开仓时相当于买了多少 QQQ」，差别一下就清楚了。
           LEAPS 杠铃几乎等于满仓，所以涨的时候赢；卖 1 张 Put 只相当于 14% 的仓位，所以跌的时候扛得住、涨的时候踏空。
@@ -129,7 +130,7 @@ export default function BearMarketOptions(): JSX.Element {
         <p className="bo-note">按开仓时的 Delta 折算，是我们估的，原图没有这一项。</p>
       </PlainFold>
 
-      <PlainFold id="bo-rules" title="原作者反复强调的三条铁律" plain="买长期看涨权要选哪种、不能全押、卖期权的期限和价位怎么定。">
+      <PlainFold id="bo-rules" half title="原作者反复强调的三条铁律" plain="买长期看涨权要选哪种、不能全押、卖期权的期限和价位怎么定。">
         {RULES.map(r => (
           <article key={r.id} className="bo-rule" data-testid={`bo-rule-${r.id}`}>
             <h3 className="bo-h3">{r.title}</h3>
@@ -151,7 +152,7 @@ export default function BearMarketOptions(): JSX.Element {
             ))}
           </ol>
         </details>
-        <details className="bo-details">
+        <Details foldId="bo-c" className="bo-details">
           <summary>第二步：看账户体量，选最顺手的标的</summary>
           <div className="bo-sizes">
             {ACCOUNT_SIZE.map(a => (
@@ -161,7 +162,7 @@ export default function BearMarketOptions(): JSX.Element {
               </div>
             ))}
           </div>
-        </details>
+        </Details>
       </PlainFold>
 
       <PlainFold id="bo-review" testId="bo-review" title="我们复算之后，想跟你说的几句话" plain="抽查的算账都对得上；但只有三条假想路线，没有长期历史检验。">

@@ -1,4 +1,5 @@
 import React from 'react'
+import { Details } from '../components/ui/Details'
 import { Link } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import '../styles/hub-pages.css'
@@ -124,12 +125,12 @@ export default function OnePersonCompany(): JSX.Element {
           <span>好内容</span><span>对的人</span><span>真需求</span><span>交付</span><span>沉淀成产品</span><span>回到内容</span>
         </p>
         <p className="opc-fine">这个循环只是设想，还没跑通过。优先验证付费客户，避免把开发完成误认为商业成功。网站和生产能力可以共用，账号不必共用。</p>
-        <details className="opc-fold">
+        <Details foldId="opc-a" className="opc-fold">
           <summary>写给自己的经营原则（战略 {STRATEGY_VERSION}）</summary>
           <dl className="opc-strategy">
             {STRATEGY_V1.map(s => <div key={s.key}><dt>{s.key}</dt><dd>{s.value}</dd></div>)}
           </dl>
-        </details>
+        </Details>
 </Chapter>
 
       <Chapter id="opc-radar" no={3} title="建立个人商机雷达" plain="像研究股票一样，持续找赚钱机会" lead={<>把商业机会当作可持续研究的对象，而不是等待灵感。围绕需求缺口、体验提升、技术进步、成本优势、信息差与结构性变化开展研究。</>}>
@@ -182,7 +183,7 @@ export default function OnePersonCompany(): JSX.Element {
             const range = `第 ${s.weeks[0].week}–${s.weeks[s.weeks.length - 1].week} 周`
             return (
               <li key={s.no} className={`opc-stage${isNow ? ' is-current' : ''}`} aria-current={isNow ? 'step' : undefined}>
-                <details open={isNow}>
+                <Details foldId={`stage-${s.no}`} open={isNow}>
                   <summary>
                     <span className="opc-stage__range">{range}</span>
                     <span className="opc-stage__title">{s.title}</span>
@@ -204,7 +205,7 @@ export default function OnePersonCompany(): JSX.Element {
                       )
                     })}
                   </ol>
-                </details>
+                </Details>
               </li>
             )
           })}
@@ -241,12 +242,12 @@ export default function OnePersonCompany(): JSX.Element {
         </dl>
         <p className="opc-fine">标签说的是证据的类型，不是可靠程度的排名；过了样本外检验（E4）也不保证以后还灵。</p>
 
-        <details className="opc-fold">
+        <Details foldId="opc-b" className="opc-fold">
           <summary>量化策略发出去之前，逐条打勾</summary>
           <ul className="opc-checklist">
             {QUANT_CHECKLIST.map(c => <li key={c}>{c}</li>)}
           </ul>
-        </details>
+        </Details>
         <p className="opc-fine">
           量化这部分，站里已经在照这套规矩做：预注册、样本外和前推记录在 <Link to="/invest/strategy-lab">研究中</Link>，过了门槛的在 <Link to="/invest/verified">通过检验</Link>。
           还缺的是研究稿编号、一本「我说过的话后来对不对」的账，以及内容和发布两道关（G5、G6）。

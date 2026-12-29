@@ -284,7 +284,7 @@ function AuctionBody({ d }: { d: Data }): JSX.Element {
       <Boards d={d} />
       {d.stocks.length > 0 && <Closing d={d} />}
       <Trend d={d} />
-      <MoodFold id="kb-auc-method" title="口径与来源" plain="只用收盘后的分钟数据，看不到挂单和大单明细。">
+      <MoodFold id="kb-auc-method" note title="口径与来源" plain="只用收盘后的分钟数据，看不到挂单和大单明细。">
         <p className="mm-method">{d.note}</p>
         <p className="mm-method">{METHOD.source}</p>
         <p className="mm-method">本次个股样本 {u.used} 只（候选 {u.candidates}，成交额前 {u.topN}{u.pools ? `、当日涨停 ${u.zt}、昨日涨停 ${u.yzt}` : '；涨停池未取到'}）{u.failed || u.stale ? `，${u.failed + u.stale} 只因分时缺失或停牌未计入` : ''}。</p>

@@ -25,9 +25,9 @@ const SECTIONS = [
 
 const CN_NUM = ['一', '二', '三', '四', '五', '六', '七', '八']
 
-function Chapter({ id, no, title, plain, lead, children }: { id: string; no: number; title: string; plain: string; lead?: React.ReactNode; children: React.ReactNode }): JSX.Element {
+function Chapter({ id, no, title, plain, lead, note, children }: { id: string; no: number; note?: boolean; title: string; plain: string; lead?: React.ReactNode; children: React.ReactNode }): JSX.Element {
   return (
-    <PlainFold id={id} title={`${CN_NUM[no - 1]}、${title}`} plain={plain}>
+    <PlainFold id={id} note={note} title={`${CN_NUM[no - 1]}、${title}`} plain={plain}>
       {lead && <div className="opc-head"><p>{lead}</p></div>}
       {children}
     </PlainFold>
@@ -154,7 +154,7 @@ export default function AiShortDrama(): JSX.Element {
         <p className="avs-p">{ALT_NOTE}</p>
 </Chapter>
 
-      <Chapter id="asd-refs" no={8} title="参考资料" plain={`共 ${REFERENCES.length} 条出处，可点开核对`} lead={<>检索于 {ASD_CHECKED}。第 5、6 条是第三方文章，不是官方说明。</>}>
+      <Chapter id="asd-refs" note no={8} title="参考资料" plain={`共 ${REFERENCES.length} 条出处，可点开核对`} lead={<>检索于 {ASD_CHECKED}。第 5、6 条是第三方文章，不是官方说明。</>}>
         <ol className="avs-reflist" data-testid="asd-refs">
           {REFERENCES.map(r => (
             <li key={r.no} id={`asd-ref-${r.no}`}>

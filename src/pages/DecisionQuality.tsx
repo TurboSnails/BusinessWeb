@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { Details } from '../components/ui/Details'
 import { Link } from 'react-router-dom'
 import { ClipboardCheck, History, ListChecks } from 'lucide-react'
 import { Dialog, Page } from '../components/ui'
@@ -119,14 +120,14 @@ export default function DecisionQuality() {
       demo={!!demo} onGoal={(row,t)=>open(row,t?'drop':'target',undefined,t)} onEdit={(row,text)=>open(row,'edit',text)} onRemove={row=>open(row,'remove')}/> :
       !local?.unreadable && <><PlainCard testId="dq-summary" title="还没有记录，不用做事" rows={[]}
         action="以后买卖时写下理由，再回这里对答案。想先看看长什么样，点「查看示例」。" />
-      <details className="dq-box dq-empty">
+      <Details foldId="start" className="dq-box dq-empty">
         <summary>怎么开始（三步）</summary>
         <div className="dq-steps">
           <div><ListChecks aria-hidden/><h3>写下原判断</h3><p>在候选池的「什么情况说明我错了」里单独写一行，例如「2027年报营收同比低于10%」。</p></div>
           <div><ClipboardCheck aria-hidden/><h3>对照证据</h3><p>回到这里自动核对年报。已有决策也可另设财报目标，缺少证据就约定再查。</p></div>
           <div><History aria-hidden/><h3>回看重复错误</h3><p>标记忽略的反面证据，写下下次要先查的指标。</p></div>
         </div>
-      </details></>)}
+      </Details></>)}
     {!demo && local && <Backup key={local.book.reviews.length} book={local.book} today={today} onImport={b=>commit(b,'评估备份已合并。')}/>}
     {panel && source && <Dialog open onClose={close} fallbackFocusRef={start} size="lg"
       title={(demo?'示例 · ':'')+panel.row.subject.code+' · '+DECISION_ACTIONS[panel.row.subject.decision.action]+(panel.mode==='edit'?'评估':panel.mode==='target'?' · 设定财报目标':'记录')}>

@@ -107,7 +107,7 @@ function InputsCard({ data }: { data: JixingStarData }): JSX.Element {
     { key: 'erp', name: <>股债性价比 <Link to="/jixing/signals">信号板</Link></>, i: erp, value: erp.value === null ? '—' : `${fix(erp.value)} 个百分点`, median: erp.median === null ? '—' : `${fix(erp.median)} 个百分点`, hint: '越高越便宜' },
   ]
   const plain = pe.pct === null ? '市盈率的历史位置暂时没有数据。' : `整个市场的市盈率，比近 ${data.params.windowYears} 年里 ${Math.round(pe.pct)}% 的日子高。`
-  return <PlainFold id="js-inputs" title="中证全指口径的三项输入" plain={plain}>
+  return <PlainFold id="js-inputs" note title="中证全指口径的三项输入" plain={plain}>
     <p className="mm-method">{`同一交易日 ${data.asOf} 的数据；分位窗口为滚动近 ${data.params.windowYears} 年（不足时为已有全部历史）。`}</p>
     <ul className="jx-links">
       <li><Link to="/jixing/table?code=000985">估值表 · 中证全指</Link></li>
@@ -255,7 +255,7 @@ export default function JixingStar(): JSX.Element {
         <InputsCard data={data} />
         <HistoryCard data={data} />
         <ChecksCard data={data} />
-        <PlainFold id="js-method" title="计算方法" plain="两种算法：一种不让银行地产拉偏，一种看整个市场。每天收盘后算一次。">
+        <PlainFold id="js-method" note title="计算方法" plain="两种算法：一种不让银行地产拉偏，一种看整个市场。每天收盘后算一次。">
           <p>按范围和小数位调整前，星级是 {fix((data.neutral ?? data).raw, 4)}。</p>
           <HowTo title="点开看两种算法和数据来源">
           <h3 className="js-sub">行业中性口径</h3>

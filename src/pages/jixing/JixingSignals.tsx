@@ -1,5 +1,6 @@
 // 今天几星 · 牛熊信号板（/jixing/signals）：定量估值与市场情绪指标，各给当前值、历史分位与本站自定信号，公开数据收盘后更新。
 import React, { useEffect, useState } from 'react'
+import { Details } from '../../components/ui/Details'
 import { Link } from 'react-router-dom'
 import { ChevronDown } from 'lucide-react'
 import { Badge, EmptyState, LoadError, Page } from '../../components/ui'
@@ -34,7 +35,7 @@ function Row({ i }: { i: Indicator }): JSX.Element {
   const rank = i.pct === null ? win : `比${/^\d/.test(i.window ?? '') ? ' ' : ''}${i.window} ${pct(i.pct)} 的时候高`
   const hint = HINTS[i.id]
   return <li className="jsg-item">
-    <details onToggle={e => setOpen(e.currentTarget.open)}>
+    <Details foldId={`signal-${i.id}`} onToggle={e => setOpen(e.currentTarget.open)}>
       <summary className="summary-plain jsg-item__summary">
         <span className="jsg-item__head">
           <h3 className="jsg-item__name">{i.name}</h3>
@@ -57,7 +58,7 @@ function Row({ i }: { i: Indicator }): JSX.Element {
         {(i.id === 'erp' || i.id === 'pb') ? <p className="jx-links"><Link to="/jixing">今日星级中的同口径输入</Link></p> : null}
         {open ? <MoodChart label={`${i.name} 历史`} points={i.history.map(([date, value]) => ({ date, value }))} format={v => fmt(v, Math.min(i.digits, 2))} tipFormat={v => unitText(i, v)} tick={ym} /> : null}
       </div>
-    </details>
+    </Details>
   </li>
 }
 
@@ -72,7 +73,7 @@ const MOOD_WORDS: Array<[Signal, string]> = [['偏牛', '偏热'], ['中性', '�
 
 function Group({ id, title, description, words, items }: { id: string; title: string; description: string; words: Array<[Signal, string]>; items: Indicator[] }): JSX.Element {
   return <PlainFold id={id} title={title} plain={`${tally(items, words)}。`} defaultOpen>
-    <p className="mm-method jsg-desc">{description}点一项看规则和历史图。</p>
+    <p className="mm-method jsg-desc">{description}每项附规则和历史图。</p>
     {items.length ? <ul className="jsg-list">{items.map(i => <Row key={i.id} i={i} />)}</ul> : <p className="mm-empty">本组暂无数据</p>}
   </PlainFold>
 }
@@ -102,7 +103,7 @@ function SummaryLine({ data }: { data: JixingSignalsData }): JSX.Element {
     }),
     ...missing.map(id => INDICATOR_NAMES[id] ?? id),
   ]
-  return <PlainFold id="jsg-summary" title="信号计数" plain={updateNotes.length ? `有 ${updateNotes.length} 项这次没更新，点开看是哪几项。` : '各项都按时更新了；点开看估值、情绪各几项。'}>
+  return <PlainFold id="jsg-summary" half title="信号计数" plain={updateNotes.length ? `有 ${updateNotes.length} 项这次没更新，点开看是哪几项。` : '各项都按时更新了；点开看估值、情绪各几项。'}>
     <p className="mm-method">数据日 {data.asOf}（收盘后更新）</p>
     <ul className="jsg-summary">
       <li><span>估值类</span> 低估 <b>{s.低估}</b> · 正常 <b>{s.正常}</b> · 高估 <b>{s.高估}</b></li>
@@ -120,7 +121,7 @@ function SummaryLine({ data }: { data: JixingSignalsData }): JSX.Element {
 function News({ news }: { news: NonNullable<JixingSignalsData['news']> }): JSX.Element {
   const { shown, button } = useMore(news, 3)
   const latest = news[0]
-  return <PlainFold id="jsg-news" title="市场消息" plain={latest ? `共 ${news.length} 条政策消息，最新一条是 ${Number(latest.date.slice(0, 4))} 年 ${monthDay(latest.date)}的。` : '暂无整理的市场消息。'}>
+  return <PlainFold id="jsg-news" half title="市场消息" plain={latest ? `共 ${news.length} 条政策消息，最新一条是 ${Number(latest.date.slice(0, 4))} 年 ${monthDay(latest.date)}的。` : '暂无整理的市场消息。'}>
     {latest ? (
       <ol className="jsg-news">
         {shown.map(n => (
@@ -175,7 +176,7 @@ export default function JixingSignals(): JSX.Element {
           <Group id="jsg-mood" title="情绪：资金与参与度" description="越热越接近牛市特征；信号为偏牛 / 中性 / 偏熊。" words={MOOD_WORDS} items={data.indicators.filter(i => i.group === 'mood')} />
           <News news={data.news ?? []} />
           <SummaryLine data={data} />
-          <PlainFold id="jsg-method" title="口径与未纳入项" plain={`有 ${METHOD.skipped.length} 类想看的指标拿不到公开数据，这里写了原因和算法。`}>
+          <PlainFold id="jsg-method" note title="口径与未纳入项" plain={`有 ${METHOD.skipped.length} 类想看的指标拿不到公开数据，这里写了原因和算法。`}>
             <HowTo title="点开看算法、数据来源和没收进来的指标">
               <ul className="jsg-notes">
                 <li>{METHOD.update}</li>

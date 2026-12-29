@@ -152,7 +152,7 @@ export default function AiStudio(): JSX.Element {
       </PlainFold>
 
       {/* 3. 候选方向：作者个人选择 */}
-      <PlainFold id="lab-directions" title="候选方向" className="alh-fold" plain={`${candidates.length} 个方向还没开始做，${avoided.length} 个我不做。`}>
+      <PlainFold id="lab-directions" half title="候选方向" className="alh-fold" plain={`${candidates.length} 个方向还没开始做，${avoided.length} 个我不做。`}>
         <p className="ss-note">还没开始的方向，按我的技能和时间排序，点开可看每个方向的假设与日志。</p>
         <ul className="alh-rows">
           {candidates.map(d => <LabDirectionTile key={d.slug} direction={d} />)}
@@ -166,7 +166,7 @@ export default function AiStudio(): JSX.Element {
       </PlainFold>
 
       {/* 4. 商业原理 + 实验规则 */}
-      <PlainFold id="lab-principle" title="商业原理" className="alh-fold" plain="一次只开一个新实验，到期看数据，决定继续还是停。">
+      <PlainFold id="lab-principle" half title="商业原理" className="alh-fold" plain="一次只开一个新实验，到期看数据，决定继续还是停。">
         <p className="ss-note">我为什么这样做，以及每个实验怎样开始和停止。</p>
         <div className="alh-method">
           <div className="alh-method__main">

@@ -352,6 +352,11 @@
   }
 }
 
-/* 每位投资人只先露出「怎么看」和「按他方法的判断」，其余点开再看 */
+/* 手机上每位投资人只先露出「怎么看」和「按他方法的判断」；电脑上业绩和能学什么也铺开，放在右栏 */
+@media (min-width: 1280px) {
+  .tm-master__split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+  .tm-master__split > :last-child > .tm-master__fold:first-child { margin-top: 0; border-top: 0; }
+  .tm-master__split > :last-child > .tm-master__fold:first-child > summary { padding-top: 0; }
+}
 .tm-master__fold { margin-top: 12px; border-top: 1px solid var(--border-subtle); }
 .tm-master__fold > summary { padding: 12px 0; font-weight: 600; cursor: pointer; }

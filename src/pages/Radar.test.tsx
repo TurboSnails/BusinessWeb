@@ -2,6 +2,7 @@ import React from 'react'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter, useLocation } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { MQ } from '../styles/breakpoints'
 import Radar from './Radar'
 
 const YI = 1e8
@@ -147,6 +148,21 @@ describe('机会雷达页：最上面的结论与手机先露几家', () => {
     expect(details.open).toBe(false)
     expect(details.textContent).toContain('可信度')
     expect(screen.getByTestId('radar-plain').textContent).toContain('其中按最新财报仔细看过、还不够便宜的1 家')
+  })
+
+  it('电脑上直接列出电脑当初为什么挑它，只有粗算价格收着', async () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q === MQ.lg, media: q, addEventListener: () => {}, removeEventListener: () => {} }))
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      const refs = { items: { 'cn:000001': { n: '稳价', r: '观察', w: { d: '2026-12-25', g: 18 }, q: { price: 30, priceDate: '2026-12-23', currency: 'CNY' } } } }
+      const body = url.includes('dcf-prefill') ? lib : url.includes('lynch.json') ? lynch : url.includes('company-refs') ? refs : null
+      return new Response(body ? JSON.stringify(body) : '', { status: body ? 200 : 404 })
+    }))
+    render(<MemoryRouter><Radar /></MemoryRouter>)
+    const fold = (await screen.findByText('看电脑粗算的价格')).closest('details')!
+    expect(fold.open).toBe(false)
+    expect(fold.textContent).toContain('粗算合理价')
+    expect(fold.querySelector('.radar-signal')).toBeNull()
+    expect(fold.closest('td')!.querySelectorAll('.radar-signal').length).toBeGreaterThan(0)
   })
 
   it('手机卡片：看过、还不便宜的只摆便宜价和还要再跌多少，电脑粗算的数收进折叠；回避的不写便宜价', async () => {

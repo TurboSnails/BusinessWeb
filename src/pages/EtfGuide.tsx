@@ -1,10 +1,14 @@
 import React from 'react'
+import { Details } from '../components/ui/Details'
 import { Link } from 'react-router-dom'
 import { ETF_DISCLAIMER, ETF_SCHOOLS, type EtfItem, type EtfSchool } from '../data/etfGuide'
 import PlainCard, { type PlainRow } from '../components/PlainCard'
 import PlainFold, { openFold } from '../components/PlainFold'
 import { Page } from '../components/ui'
 import '../styles/etf-guide.css'
+
+/** 条目少的品类在宽屏上两两并排 */
+const HALF = new Set(['broad', 'factor', 'global', 'cn', 'bond', 'commodity', 'income', 'leverage'])
 
 /** 品类分层：沿用原有章节顺序与编号，只在上面加一层，章节锚点不变 */
 const LAYERS: { id: string; label: string; hint: string; schools: string[]; links?: { to: string; text: string }[] }[] = [
@@ -80,7 +84,7 @@ function EtfCard({ etf }: { etf: EtfItem }): JSX.Element {
         <div><dt>适合</dt><dd>{etf.fit}</dd></div>
         <div className="etf-item__risk"><dt>风险</dt><dd>{etf.risk}</dd></div>
       </dl>
-      <details className="etf-item__more">
+      <Details foldId={`etf-${etf.ticker}`} className="etf-item__more">
       <summary>它跟着什么走、收费和出处</summary>
       <p className="etf-item__intro"><b>跟踪</b> {etf.tracks}</p>
       <p className="etf-item__intro">{etf.intro}</p>
@@ -111,7 +115,7 @@ function EtfCard({ etf }: { etf: EtfItem }): JSX.Element {
           </ul>
         </footer>
       )}
-      </details>
+      </Details>
     </article>
   )
 }
@@ -164,7 +168,7 @@ export default function EtfGuide(): JSX.Element {
             {layer.links?.map(l => <Link key={l.to} to={l.to}>{l.text}</Link>)}
           </p>
           {layer.list.map(school => (
-            <PlainFold key={school.id} id={school.id} className="etf-school" title={school.title} plain={school.idea}>
+            <PlainFold key={school.id} id={school.id} className="etf-school" half={HALF.has(school.id)} title={school.title} plain={school.idea}>
               <div className="etf-school__list">
                 {school.etfs.map(etf => <EtfCard key={etf.ticker} etf={etf} />)}
               </div>

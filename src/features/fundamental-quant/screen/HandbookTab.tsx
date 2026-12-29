@@ -49,7 +49,7 @@ export function HandbookTab(): JSX.Element {
   return (
     <div className="fq-handbook">
       <p className="fq-intro">这里是给想动手研究的人看的说明。只想知道能不能用，看「选股器」最上面那句话就够了。</p>
-      <PlainFold id="fq-methods" title="从书籍到研究方法" plain="方法从哪几本书来，本站怎么用。">
+      <PlainFold id="fq-methods" note title="从书籍到研究方法" plain="方法从哪几本书来，本站怎么用。">
         <p className="fq-intro">先把方法变成可核对的定义，再决定是否应用。以下导读依据公开书目、简介、目录及机构研究整理，正文尚未逐章核对；项目规则与原书结论分别标注。</p>
         <div className="fq-books">
           {BOOKS.map(book => (
@@ -225,7 +225,7 @@ export function HandbookTab(): JSX.Element {
         <p className="fq-note">实际的数据、回测引擎与每一轮验证结果在 <Link to="/invest/factor-lab">因子实验室</Link>（A 股、港股、美股）。</p>
       </PlainFold>
 
-      <PlainFold id="fq-sources" className="fq-sources" title="来源与核实范围" plain="用到的书和论文，哪些核对过。">
+      <PlainFold id="fq-sources" note className="fq-sources" title="来源与核实范围" plain="用到的书和论文，哪些核对过。">
         <p>“方法导读”说明可核材料的研究方向；“项目改编”是本站统一的研究定义；“待验证假设”尚无本地实证。机构公开研究与原书正文分别对待。</p>
         <ul>
           {Object.entries(SOURCES).map(([id, source]) => (

@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Details } from '../components/ui/Details'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import {
   AlertTriangle, ArrowLeft, ArrowRight, BarChart3, BookOpen, BookOpenCheck, Building2, Calculator, CalendarClock, CandlestickChart, CheckCircle2, ChevronRight,
@@ -532,15 +533,15 @@ export default function CompanyDetail(): JSX.Element {
         </div>
         <p className="rf-lead">{displayMissing(company.plainLead ?? company.headline)}</p>
         {company.plainLead && (
-          <details className="cd-more">
+          <Details foldId="more-a" className="cd-more">
             <summary className="summary-plain">原来的研究写法<ChevronRight className="rf-chevron" size={14} aria-hidden="true" /></summary>
             <p className="rf-sub">{displayMissing(company.headline)}</p>
             {rating.includes('（') && <p className="rf-sub">原来的评级：{displayMissing(rating)}</p>}
             {outlook}
-          </details>
+          </Details>
         )}
         {!company.plainLead && outlook}
-        <details className="cd-more">
+        <Details foldId="more-b" className="cd-more">
           <summary className="summary-plain">{company.ratioNote ? '空间怎么比、研究做全了没有' : '研究做全了没有'} {done}/{completeness.length}<ChevronRight className="rf-chevron" size={14} aria-hidden="true" /></summary>
           {company.ratioNote && <p className="rf-sub"><strong>盈亏比：</strong>{displayMissing(company.ratioNote)}</p>}
           <div className="rn-badges" aria-label={`最终返回标准完整度 ${done}/${completeness.length}`}>
@@ -549,7 +550,7 @@ export default function CompanyDetail(): JSX.Element {
               <span key={n} className={ok ? 'rn-pill is-done' : 'rn-pill'}>{ok ? '✓' : '○'} {n}</span>
             ))}
           </div>
-        </details>
+        </Details>
       </section>
 
       <SignalStrip reviewedWait={reviewedWait} signals={signals.signals} dcf={dcfSummary} outdated={outdated} caution={caution} conflicts={conflictCount} />
@@ -591,13 +592,13 @@ export default function CompanyDetail(): JSX.Element {
               {points('要担心的', bears, <ShieldCheck className="rf-icon" aria-hidden="true" />)}
             </div>
           )}
-          <CompanyFold title="几种算法比一比" icon={Gauge} summary={conflictCount ? `有 ${conflictCount} 处说法不一样` : brief(signals.notes[0]) ?? '每种算法的结果和来历'}>
+          <CompanyFold foldId="compare" title="几种算法比一比" icon={Gauge} summary={conflictCount ? `有 ${conflictCount} 处说法不一样` : brief(signals.notes[0]) ?? '每种算法的结果和来历'}>
             <div id="cd-signals" data-cd-title="几种算法比一比">
               <SignalSummary summary={signals} sources={{ rating: `评级依据：${note?.rating ? noteSourceLabel(note) : researchLabel}${outdated.rating ? ` · ${STALE_LABEL}` : ''}`, scenario: `${pageScen.label}${outdated.scenario ? ` · ${STALE_LABEL}` : ''}` }} disclosures={signalDisclosures} extraConflicts={extraConflicts} stage={researchStage(company)} own={ownStage(!!lastDecision, !!(progress.dcf || progress.valuation))} />
             </div>
           </CompanyFold>
           {hasReport && (
-            <CompanyFold title={company.researchReport ? '这次查了什么' : '这次核对了哪些公告'} icon={FileSearch} summary={brief([company.evidenceReview?.question, company.evidenceReview?.finding].join('')) ?? '核对了哪些原件、还缺什么，附完整报告'}>
+            <CompanyFold foldId="checked" title={company.researchReport ? '这次查了什么' : '这次核对了哪些公告'} icon={FileSearch} summary={brief([company.evidenceReview?.question, company.evidenceReview?.finding].join('')) ?? '核对了哪些原件、还缺什么，附完整报告'}>
             <Card id="cd-research-report" title={company.researchReport ? '公司研究 · 本轮事实复核与估值初稿' : '腾讯自选股投研专家团 · 本轮公告复核'}>
               {company.evidenceReview ? <>
                 <p className="rn-text"><strong>{company.evidenceReview.question}</strong></p>
@@ -635,7 +636,7 @@ export default function CompanyDetail(): JSX.Element {
           </>)}
 
           {group(COMPANY_TABS[1].id, '业务与财务', <>
-          <CompanyFold title="公司简介与业务分布" icon={Building2} defaultOpen summary={brief(company.segments?.slice(0, 2).filter(r => r.share && r.share !== '—').map(r => `${r.name} ${r.share}`).join('，')) ?? brief(company.profile) ?? '待补充'}>
+          <CompanyFold foldId="business" title="公司简介与业务分布" icon={Building2} defaultOpen summary={brief(company.segments?.slice(0, 2).filter(r => r.share && r.share !== '—').map(r => `${r.name} ${r.share}`).join('，')) ?? brief(company.profile) ?? '待补充'}>
           <Card id="cd-profile" title="公司简介与业务分布">
             {company.profile ? <p className="rn-text">{displayMissing(company.profile)}</p> : <p className="rn-text">{pending('公司简介')}</p>}
             {company.segments
@@ -646,7 +647,7 @@ export default function CompanyDetail(): JSX.Element {
           </Card>
           </CompanyFold>
 
-          <CompanyFold title="优势与缺点" icon={Scale} summary={brief(company.pros?.[0], company.cons?.[0]) ?? '待补充'}>
+          <CompanyFold foldId="proscons" title="优势与缺点" icon={Scale} summary={brief(company.pros?.[0], company.cons?.[0]) ?? '待补充'}>
           <Card id="cd-proscons" title="优势与缺点">
             {company.pros || company.cons ? (
               <>
@@ -659,13 +660,13 @@ export default function CompanyDetail(): JSX.Element {
           </Card>
           </CompanyFold>
 
-          <CompanyFold title="行业趋势" icon={Sprout} summary={brief(company.industry?.[0]) ?? '待补充'}>
+          <CompanyFold foldId="industry" title="行业趋势" icon={Sprout} summary={brief(company.industry?.[0]) ?? '待补充'}>
           <Card id="cd-industry" title="行业趋势">
             {company.industry ? company.industry.map((t, i) => row(t, i)) : pending('行业趋势')}
             {company.industry && <p className="rn-footnote">行业趋势含研究者判断，需随最新数据更新。</p>}
           </Card>
           </CompanyFold>
-          {!lynchHidden && <CompanyFold title="公司类型" icon={Layers} summary={lynchLine}>{(() => {
+          {!lynchHidden && <CompanyFold foldId="type" title="公司类型" icon={Layers} summary={lynchLine}>{(() => {
             const ly = lynchInfo
             if (!ly) {
               const detail = lynchStatus === 'loading' ? '分类数据加载中…'
@@ -702,15 +703,15 @@ export default function CompanyDetail(): JSX.Element {
               </Card>
             )
           })()}</CompanyFold>}
-          <CompanyFold title="财报和预期" icon={CalendarClock} summary={earningsText}>
+          <CompanyFold foldId="earnings" title="财报和预期" icon={CalendarClock} summary={earningsText}>
             <EarningsTrack market={company.market} code={company.code} onSummary={onEarningsSummary} />
           </CompanyFold>
-          <CompanyFold title="财务历史" icon={History} defaultOpen summary={historyText}>
+          <CompanyFold foldId="history" title="财务历史" icon={History} defaultOpen summary={historyText}>
             <FinancialHistory market={company.market} code={company.code} onSummary={onHistorySummary} />
           </CompanyFold>
           <CompanySources market={company.market} code={company.code} valuation={company.valuation} />
           {company.metrics.length > 0 && (
-            <CompanyFold title="关键指标" icon={Table2} summary={figures.length ? figures.slice(0, 2).map(f => `${f.label} ${f.value}${f.change ? `（${f.change}）` : ''}`).join('，') : `${company.metrics.length} 项指标、口径与旧研究存档`}>
+            <CompanyFold foldId="metrics" title="关键指标" icon={Table2} summary={figures.length ? figures.slice(0, 2).map(f => `${f.label} ${f.value}${f.change ? `（${f.change}）` : ''}`).join('，') : `${company.metrics.length} 项指标、口径与旧研究存档`}>
             <section id="cd-metrics" className="rn-card" aria-label="关键指标" data-cd-title="关键指标">
               <SecurityUnit market={company.market} code={company.code} />
               <KeyMetricsTable metrics={company.metrics} market={company.market} />
@@ -718,7 +719,7 @@ export default function CompanyDetail(): JSX.Element {
             </CompanyFold>
           )}
 
-          <CompanyFold title="靠什么赚钱，能不能守住" icon={BookOpenCheck} summary={brief(company.thesis[0]) ?? '待补充'}>
+          <CompanyFold foldId="moat" title="靠什么赚钱，能不能守住" icon={BookOpenCheck} summary={brief(company.thesis[0]) ?? '待补充'}>
           <Card id="cd-thesis" title="靠什么赚钱，能不能守住">
             {company.thesis.length > 0 ? company.thesis.map((t, i) => row(t, i)) : pending('')}
             {company.thesisSource && (
@@ -745,10 +746,10 @@ export default function CompanyDetail(): JSX.Element {
           </>)}
 
           {group(COMPANY_TABS[2].id, '估值与情景', <>
-          <CompanyFold title="几套估值怎么看" icon={Scale} defaultOpen summary={rolesLine}>
+          <CompanyFold foldId="models" title="几套估值怎么看" icon={Scale} defaultOpen summary={rolesLine}>
             <CompanyValuationBasis {...headerProps} />
           </CompanyFold>
-          <CompanyFold title="好、中、坏三种情况值多少" icon={LineChart} defaultOpen summary={scenarioLine}>
+          <CompanyFold foldId="scenarios" title="好、中、坏三种情况值多少" icon={LineChart} defaultOpen summary={scenarioLine}>
           <Card title="好、中、坏三种情况值多少" id="company-scenarios">
             {pageScen.source === 'research' && company.scenarios?.some(s => isPausedScenarioChange(s.change)) && (
               <p className="rn-footnote">这是以前算的旧价，已经停用，只留着给你查，页面别处都没有用它。</p>
@@ -787,20 +788,20 @@ export default function CompanyDetail(): JSX.Element {
           </Card>
           </CompanyFold>
           {valuationReconcile.sources.length > 0 && (
-            <CompanyFold title="几种算法对不对得上" icon={ListChecks} defaultOpen={!!reconcileConflict} summary={brief(GRADE_LABEL[valuationReconcile.grade], valuationReconcile.sources.length > 1 ? `一共 ${valuationReconcile.sources.length} 种，${valuationReconcile.sources.filter(x => x.weight > 0).length} 种能用` : undefined)}>
+            <CompanyFold foldId="reconcile" title="几种算法对不对得上" icon={ListChecks} defaultOpen={!!reconcileConflict} summary={brief(GRADE_LABEL[valuationReconcile.grade], valuationReconcile.sources.length > 1 ? `一共 ${valuationReconcile.sources.length} 种，${valuationReconcile.sources.filter(x => x.weight > 0).length} 种能用` : undefined)}>
               <ReconcileCard rec={valuationReconcile} />
             </CompanyFold>
           )}
 
-          <CompanyFold title={sameSet ? '这套估价怎么算的' : `综合估值 · ${v ? STATUS_LABEL[v.status] : '等待数据'}`} icon={Landmark} summary={valuationLine}>
+          <CompanyFold foldId="formula" title={sameSet ? '这套估价怎么算的' : `综合估值 · ${v ? STATUS_LABEL[v.status] : '等待数据'}`} icon={Landmark} summary={valuationLine}>
             <CompanyValuationDetail company={company} note={note} oneSet={sameSet} />
           </CompanyFold>
-          <CompanyFold title="自己按现金流算一算" icon={Calculator} summary={dcfLine}>
+          <CompanyFold foldId="dcf" title="自己按现金流算一算" icon={Calculator} summary={dcfLine}>
           <div id="cd-quick-dcf" data-cd-title="快速 DCF（简版）">
             <QuickDcf market={company.market} code={company.code} name={company.name} price={dcfPrice} priceDate={priceAge?.date} />
           </div>
           </CompanyFold>
-          <CompanyFold title="股价走势" icon={CandlestickChart} summary={price ? `现价 ${price.toLocaleString('en-US', { maximumFractionDigits: 2 })}（${priceAge?.date ?? '日期待核'}），日线、周线与研究价位` : '日线、周线与研究价位'}>
+          <CompanyFold foldId="price" title="股价走势" icon={CandlestickChart} summary={price ? `现价 ${price.toLocaleString('en-US', { maximumFractionDigits: 2 })}（${priceAge?.date ?? '日期待核'}），日线、周线与研究价位` : '日线、周线与研究价位'}>
           <CompanyChartSection
             market={company.market}
             code={company.code}
@@ -817,20 +818,20 @@ export default function CompanyDetail(): JSX.Element {
           />
           </CompanyFold>
           {hasCompanyRatings(company.market) && (
-            <CompanyFold title="近期机构评级" icon={Users} summary="外部券商的评级和目标价变动，不参与本站计算" onOpen={open => { if (open) setRatingsOpen(companyKey) }}>
+            <CompanyFold foldId="ratings" title="近期机构评级" icon={Users} summary="外部券商的评级和目标价变动，不参与本站计算" onOpen={open => { if (open) setRatingsOpen(companyKey) }}>
               <CompanyRatings market={company.market} code={company.code} expanded={ratingsOpen === companyKey} />
             </CompanyFold>
           )}
           </>)}
 
           {group(COMPANY_TABS[3].id, '风险与反证', <>
-          <CompanyFold title="最可能看错在哪" icon={ShieldAlert} defaultOpen summary={company.risk.length ? `${company.risk.length} 条，先看第一条` : '待补充'}>
+          <CompanyFold foldId="risk" title="最可能看错在哪" icon={ShieldAlert} defaultOpen summary={company.risk.length ? `${company.risk.length} 条，先看第一条` : '待补充'}>
           <Card id="cd-risk" title="最可能看错在哪">
             {company.risk.length > 0 ? company.risk.map((t, i) => row(t, i, true)) : pending('')}
           </Card>
           </CompanyFold>
 
-          <CompanyFold title="正反两面" icon={MessagesSquare} defaultOpen summary={brief(company.bullBear?.verdict) ?? '本页未做多空对抗检验'}>
+          <CompanyFold foldId="bullbear" title="正反两面" icon={MessagesSquare} defaultOpen summary={brief(company.bullBear?.verdict) ?? '本页未做多空对抗检验'}>
           <Card id="cd-bullbear" title="正反两面">
             {company.bullBear ? (
               <>
@@ -848,14 +849,14 @@ export default function CompanyDetail(): JSX.Element {
           </>)}
 
           {group(COMPANY_TABS[4].id, '决策与跟踪', <>
-          <CompanyFold title="多少钱才考虑" icon={Target} defaultOpen summary={(discipline[0][1]?.startsWith('约 ') ? discipline[0][1].split('：')[0] : brief(discipline[0][1])) ?? '还没有算出来'}>
+          <CompanyFold foldId="buy" title="多少钱才考虑" icon={Target} defaultOpen summary={(discipline[0][1]?.startsWith('约 ') ? discipline[0][1].split('：')[0] : brief(discipline[0][1])) ?? '还没有算出来'}>
           <Card id="cd-discipline" title="多少钱才考虑">
             <DataTable stack="pair" label="多少钱才考虑" rows={discipline.filter(d => d[1] || !paused).map(([label, text]) => [<span className="rn-nowrap">{label}</span>, text || pending('')])} />
             <p className="rn-footnote">这些价位是研究用的假设，不是叫你买卖。</p>
           </Card>
           </CompanyFold>
 
-          <CompanyFold title="接下来看什么" icon={ClipboardCheck} defaultOpen summary={brief(company.calendar?.[0]) ?? brief(company.next[0]) ?? '待补充'}>
+          <CompanyFold foldId="next" title="接下来看什么" icon={ClipboardCheck} defaultOpen summary={brief(company.calendar?.[0]) ?? brief(company.next[0]) ?? '待补充'}>
           <Card id="cd-next" title="接下来看什么">
             {(company.next.length > 0 || company.calendar) ? [...company.next, ...(company.calendar || [])].filter(t => !paused || !/买入区|买入观察|(加仓|减仓).*[$¥]/.test(t)).map((t, i) => (
               <div key={i} className="rn-check">
@@ -867,7 +868,7 @@ export default function CompanyDetail(): JSX.Element {
           </CompanyFold>
 
           {(company.pitfalls || company.aiNote) && (
-            <CompanyFold title="容易看错的地方" icon={AlertTriangle} summary={brief(company.pitfalls?.[0]) ?? brief(company.aiNote)}>
+            <CompanyFold foldId="pitfalls" title="容易看错的地方" icon={AlertTriangle} summary={brief(company.pitfalls?.[0]) ?? brief(company.aiNote)}>
             <Card id="cd-pitfalls" title="容易看错的地方">
               {(company.pitfalls || []).map((t, i) => row(t, i, true))}
               {company.aiNote && row(`AI 的位置：${company.aiNote}`, 99)}
@@ -875,7 +876,7 @@ export default function CompanyDetail(): JSX.Element {
             </CompanyFold>
           )}
 
-          <CompanyFold title="数据是哪天的" icon={Info} summary={`行情 ${priceAge?.date ?? '日期待核'}，研究 ${researchDate?.date ?? '日期未知'}`}>
+          <CompanyFold foldId="dates" title="数据是哪天的" icon={Info} summary={`行情 ${priceAge?.date ?? '日期待核'}，研究 ${researchDate?.date ?? '日期未知'}`}>
           <Card id="cd-asof" title="数据是哪天的">
             <p className="rn-text">{displayMissing(oneSet ? company.asOf.replace('。原研究：', '。研究：') : company.asOf)}</p>
             <p className="rn-text">收录批次：{company.batch}</p>

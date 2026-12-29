@@ -72,7 +72,7 @@ export default function CrossBorderPremium({ state }: { state: PremiumState }): 
   const plain = list.length === 0 ? '暂时看不出有没有加价。'
     : worst ? `${list.length} 只里 ${pricey.length} 只在加价卖，这些先别买。`
       : `${list.length} 只都没有明显加价。`
-  return <PlainFold id="etf-pricey" title="买海外基金，先看有没有加价" plain={plain} className="etf-pricey">
+  return <PlainFold id="etf-pricey" half title="买海外基金，先看有没有加价" plain={plain} className="etf-pricey">
     <div className="etf-overview__head">
       {asOf && <span className="etf-overview__asof">按 <strong>{asOf}</strong> 收盘价算</span>}
     </div>

@@ -211,7 +211,7 @@ export default function ThsEtf(): JSX.Element {
         </PlainFold>
 
 
-        <PlainFold id="ths-etf-notes" title="数据怎么来的、怎么算的" plain="份额是交易所公布的，钱的进出是推算出来的。">
+        <PlainFold id="ths-etf-notes" note title="数据怎么来的、怎么算的" plain="份额是交易所公布的，钱的进出是推算出来的。">
           <p className="mm-method">份额是交易所公布的当日数 · 采集时间：{new Date(data.generatedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false })}（北京）。
             {data.backfill && ` ${data.backfill.from} ~ ${data.backfill.to} 的历史为一次性回补（同样取交易所带日期的每日份额与日 K 收盘价），之后每日收盘后追加。`}
             深交所 T 日晚间公布的份额为参考值，次日早间修订，脚本每次会重抓最近 6 个交易日覆盖。</p>

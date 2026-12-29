@@ -115,7 +115,7 @@ export default function Playbook(): JSX.Element {
         <StrategyMap />
       </PlainFold>
 
-      <PlainFold id="pb-regimes" title="什么行情靠谁" plain={`${REGIMES.filter(r => r.who === null).length} 种行情没有办法，其中就有一两个月的急跌。`}>
+      <PlainFold id="pb-regimes" half title="什么行情靠谁" plain={`${REGIMES.filter(r => r.who === null).length} 种行情没有办法，其中就有一两个月的急跌。`}>
         <TableWrap label="行情与策略对照">
           <table className="ui-table pb-table">
             <thead><tr><th scope="col">行情</th><th scope="col">靠谁</th><th scope="col">历史上</th><th scope="col">靠不住的</th></tr></thead>
@@ -124,7 +124,7 @@ export default function Playbook(): JSX.Element {
         </TableWrap>
       </PlainFold>
 
-      <PlainFold id="pb-lessons" title="别再试的，和从中学到的" plain="想少跌，最直接的办法是少放点股票。">
+      <PlainFold id="pb-lessons" half title="别再试的，和从中学到的" plain="想少跌，最直接的办法是少放点股票。">
         <ul className="rf-panel pb-lessons">{LESSONS.map(l => <li key={l.text} className="rf-row"><strong>{l.text}</strong><p>{l.why}</p><small className="rf-sub">{l.studies.join('、')}</small></li>)}</ul>
         <details className="rf-panel pb-more">
           <summary>试过、没用的 {AVOID.length} 类做法</summary>
@@ -132,7 +132,7 @@ export default function Playbook(): JSX.Element {
         </details>
       </PlainFold>
 
-      <PlainFold id="pb-papers" title="论文依据" plain={`${PAPERS.length} 篇论文，想深究再看。`}>
+      <PlainFold id="pb-papers" note title="论文依据" plain={`${PAPERS.length} 篇论文，想深究再看。`}>
         <p className="pb-lead">论文结论不等于本站检验过。多数研究用的是美国数据，A 股和港股的证据少得多。研究页面在<Link to="/invest/strategy-lab">策略研究</Link>。</p>
         <Papers />
       </PlainFold>

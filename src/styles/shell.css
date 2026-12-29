@@ -32,7 +32,7 @@
 .sky-btn:hover { background: var(--accent-soft); color: var(--text-primary); }
 .sky-btn__arc path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; opacity: .5; }
 .sky-btn__arc circle { fill: var(--sun); stroke: var(--bg-primary); stroke-width: 1.5; }
-.sky-btn[data-open] .sky-btn__text { color: var(--text-primary); font-weight: 600; }
+.sky-btn[data-open] .sky-btn__text { color: var(--text-primary); font-weight: 500; }
 
 /* 手机：底部导航和从底部升起的菜单 */
 .tabbar { position: fixed; inset: auto 0 0; z-index: 1000; display: grid; grid-template-columns: repeat(5, 1fr); height: calc(var(--tabbar) + var(--safe-bottom)); padding-bottom: var(--safe-bottom); border-top: 1px solid var(--border-subtle); background: var(--bg-card); }
@@ -269,8 +269,9 @@
   min-height: 42px;
   border-bottom: 3px solid transparent;
   color: var(--text-note);
-  font-size: .94rem;
+  font-size: 14px;
   font-weight: 500;
+  line-height: 24px;
   text-decoration: none;
   transition: color var(--dur-1), border-color var(--dur-1);
 }
@@ -279,7 +280,7 @@
 .section-tabs__link.is-active {
   color: var(--text-primary);
   border-bottom-color: var(--sun);
-  font-weight: 700;
+  font-weight: 600;
 }
 @media (pointer: coarse) { .section-tabs__link { min-height: 46px; } }
 
@@ -524,6 +525,8 @@
 .skill-download:hover { background: var(--bg-card); }
 .skill-example summary { cursor: pointer; min-height: 44px; color: var(--text-primary); }
 .skill-example p { padding-bottom: 12px; }
+.skill-card { min-width: 0; }
+.skill-card pre { max-width: 100%; overflow-x: auto; }
 .skill-install { margin-top: 24px; }
 .skill-install h2 { margin-top: 0; font-size: 1.15rem; }
 .skill-install ol { padding-left: 24px; color: var(--text-secondary); }
@@ -1099,27 +1102,20 @@ a.chapter-nav__item:hover {
   font-size: 0.85rem;
 }
 
+/* 数据日期是一行注脚，不画成卡片 */
 .page-data-freshness {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 16px;
   margin: 0 0 14px;
-  padding: 10px 24px;
-  border: 1px solid var(--border-soft);
-  border-radius: 16px;
-  background: var(--bg-card);
-  color: var(--text-note);
+  color: var(--text-secondary);
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
   line-height: 20px;
 }
 
-@media (max-width: 639px) {
-  .page-data-freshness { padding-inline: 12px; }
-}
-
-.page-data-freshness strong { color: var(--text-note); font-weight: 600; }
-.page-data-freshness__note { flex-basis: 100%; font-variant-numeric: normal; }
+.page-data-freshness strong { color: var(--text-secondary); font-weight: 500; }
+.page-data-freshness__note { font-variant-numeric: normal; }
 .page-data-freshness__dataset.is-stale { color: var(--warn, var(--tone-warn)); }
 .page-data-freshness__badge {
   margin-left: 6px;
@@ -1503,7 +1499,7 @@ a.chapter-nav__item:hover {
   border-radius: 0 22px 22px 0;
   background: var(--bg-card);
   color: var(--accent-ink);
-  box-shadow: var(--shadow-lg, 0 8px 24px rgb(var(--shade) / 14%));
+  box-shadow: 0 2px 8px rgb(var(--shade) / 8%);
   cursor: pointer;
   opacity: 0.9;
   transition: opacity 0.2s, background-color 0.2s;

@@ -87,3 +87,8 @@
 @media (min-width: 900px) {
   .etf-item__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 }
+/* 电脑上每行放两只，内容都铺开也不会太长 */
+@media (min-width: 1280px) {
+  .etf-school:not(.pf-half) .etf-school__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+  .etf-item__facts { grid-template-columns: 1fr; gap: 6px; }
+}

@@ -221,7 +221,7 @@ function CombinedResult({ data, combined, testId }: { data: CandidatesFile; comb
 export default function CandidatesPanel(): JSX.Element {
   const state = useCandidates()
   return (
-    <PlainFold className="mp-candidate-research" id="mp-candidates" title="候选指标检验" plain={candidatesPlain(state.status === 'ready' ? state.data : null)}>
+    <PlainFold className="mp-candidate-research" id="mp-candidates" note half title="候选指标检验" plain={candidatesPlain(state.status === 'ready' ? state.data : null)}>
       {state.status === 'loading' ? <p className="mp-status" role="status">候选指标检验加载中…</p> : null}
       {state.status === 'error' ? (
         <p className="mp-muted" role="status" data-testid="mp-candidates-error">候选指标检验暂时无法读取，不影响本页其他结论。</p>

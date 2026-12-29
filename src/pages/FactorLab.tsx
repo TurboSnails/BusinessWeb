@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { Details } from '../components/ui/Details'
 import { Link } from 'react-router-dom'
 import PlainFold from '../components/PlainFold'
 import { LeadText, Page, TableWrap } from '../components/ui'
@@ -251,7 +252,7 @@ function Rounds({ rounds }: { rounds: Round[] }): JSX.Element {
           const hits = roundHits(r)
           return (
             <li key={r.id} className="fl-round">
-              <details>
+              <Details foldId={`round-${r.id}`}>
                 <summary className="fl-round__summary">
                   <span className="fl-round__no">{roundNo(r.id)}<span className="fl-round__id">（{r.id}）</span></span>
                   <span className="fl-round__main">
@@ -271,7 +272,7 @@ function Rounds({ rounds }: { rounds: Round[] }): JSX.Element {
                   {r.summary ? <p>{roundSummary(r)}</p> : <p>还没有结果。</p>}
                   {hits.length ? <p>候选：{hits.join('、')}</p> : null}
                 </div>
-              </details>
+              </Details>
             </li>
           )
         })}

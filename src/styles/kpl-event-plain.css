@@ -1,9 +1,13 @@
 /* 开盘啦 龙虎榜 / 异动监管 / 资金 / 财报避雷 / 持仓两融 / 互动问答：收短用的样式 */
 .kep-short { min-width: 0; }
-.kep-short[data-short] tbody > tr:nth-child(n + 7):not(.lhb-detail-row),
-.kep-short[data-short] tbody > tr:nth-child(n + 7):not(.lhb-detail-row) + tr.lhb-detail-row,
-.kep-short[data-short] ul > li:nth-child(n + 7),
-.kep-short[data-short] ol > li:nth-child(n + 7) { display: none; }
+.kep-short[data-short] tbody > tr:nth-child(n + 21):not(.lhb-detail-row),
+.kep-short[data-short] tbody > tr:nth-child(n + 21):not(.lhb-detail-row) + tr.lhb-detail-row,
+.kep-short[data-short] :is(ul, ol) > li:nth-child(n + 21) { display: none; }
+@media (max-width: 1023px) {
+  .kep-short[data-short] tbody > tr:nth-child(n + 7):not(.lhb-detail-row),
+  .kep-short[data-short] tbody > tr:nth-child(n + 7):not(.lhb-detail-row) + tr.lhb-detail-row,
+  .kep-short[data-short] :is(ul, ol) > li:nth-child(n + 7) { display: none; }
+}
 /* 展开行里的小表（席位、营业部明细）不受上面限制 */
 .kep-short[data-short] tr.lhb-detail-row tbody > tr { display: table-row; }
 .kep-more {

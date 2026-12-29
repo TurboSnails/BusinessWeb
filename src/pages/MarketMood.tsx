@@ -87,7 +87,7 @@ function TopPanel({ l, hs, hsPrev }: { l: MoodLatest; hs: number; hsPrev: number
 function Composite({ l }: { l: MoodLatest }): JSX.Element {
   const v = l.composite ?? 0
   return (
-    <MoodFold id="mm-composite" title="综合强度" plain={heatOf(l) ? `热度分 ${num(l.composite)}（满分 100），${heatOf(l)}。这是本页自己的算法，和同花顺情绪页不是一个分。` : '热度分当天算不出来。'}>
+    <MoodFold id="mm-composite" half title="综合强度" plain={heatOf(l) ? `热度分 ${num(l.composite)}（满分 100），${heatOf(l)}。这是本页自己的算法，和同花顺情绪页不是一个分。` : '热度分当天算不出来。'}>
       <div className="mm-thermo">
         <svg className="mm-thermo__bar" viewBox="0 0 100 8" preserveAspectRatio="none" role="img" aria-label={`综合强度 ${num(l.composite)}，${l.zone}`}>
           <rect className="mm-thermo__track" x="0" y="0" width="100" height="8" rx="4" />
@@ -95,7 +95,7 @@ function Composite({ l }: { l: MoodLatest }): JSX.Element {
           <line className="mm-thermo__mark" x1="30" x2="30" y1="0" y2="8" />
           <line className="mm-thermo__mark" x1="70" x2="70" y1="0" y2="8" />
         </svg>
-        <div className="mm-thermo__scale" aria-hidden="true"><span>0 偏冷</span><span>30</span><span>中性</span><span>70</span><span>偏热 100</span></div>
+        <div className="mm-thermo__scale" aria-hidden="true"><span data-at="cold">0 偏冷</span><span data-at="low">30</span><span data-at="mid">中性</span><span data-at="high">70</span><span data-at="hot">偏热 100</span></div>
         <p className="mm-thermo__value"><strong>{num(l.composite)}</strong> <span>{l.zone}</span></p>
       </div>
       <p className="mm-comment"><b>盘面点评：</b>{l.comment}</p>
@@ -115,7 +115,7 @@ function Breadth({ l }: { l: MoodLatest }): JSX.Element {
   const max = Math.max(...BUCKETS.map(b => l.buckets[b.key]), 1)
   const up = l.up ?? 0, down = l.down ?? 0, flat = l.flat ?? 0, all = up + down + flat || 1
   return (
-    <MoodFold id="mm-breadth" title="涨跌统计" plain={`${riseFall(l.up, l.down)}${l.up === null || l.down === null || l.up === l.down ? '' : `，${l.up > l.down ? '涨' : '跌'}的多`}。`} description={<>实际涨跌停 <b className="mm-up">{l.ztReal}</b> : <b className="mm-down">{l.dtReal ?? '—'}</b>（过滤 ST 股）</>}>
+    <MoodFold id="mm-breadth" half title="涨跌统计" plain={`${riseFall(l.up, l.down)}${l.up === null || l.down === null || l.up === l.down ? '' : `，${l.up > l.down ? '涨' : '跌'}的多`}。`} description={<>实际涨跌停 <b className="mm-up">{l.ztReal}</b> : <b className="mm-down">{l.dtReal ?? '—'}</b>（过滤 ST 股）</>}>
       <svg className="mm-split" viewBox="0 0 100 4" preserveAspectRatio="none" role="img" aria-label={`上涨 ${up}，平盘 ${flat}，下跌 ${down}`}>
         <rect className="is-up" x="0" width={(up / all) * 100} height="4" />
         <rect className="is-flat" x={(up / all) * 100} width={(flat / all) * 100} height="4" />
@@ -146,7 +146,7 @@ function LimitUpPerf({ l }: { l: MoodLatest }): JSX.Element {
     ['一板', l.boards.b1, null], ['二板', l.boards.b2, l.rates.r12], ['三板', l.boards.b3, l.rates.r23], ['四板', l.boards.b4, l.rates.r34], ['高度板', l.boards.high, l.rates.rHigh],
   ]
   return (
-    <MoodFold id="mm-perf" title="涨停表现" plain={l.perf.zt === null ? `连着涨停最久的是 ${l.boards.max} 天。` : `前一天涨停的股票，当天平均 ${pct(l.perf.zt)}。`} description={`最高 ${l.boards.max} 板；连板率 = 今日 n 板家数 ÷ 昨日 n−1 板家数`}>
+    <MoodFold id="mm-perf" half title="涨停表现" plain={l.perf.zt === null ? `连着涨停最久的是 ${l.boards.max} 天。` : `前一天涨停的股票，当天平均 ${pct(l.perf.zt)}。`} description={`最高 ${l.boards.max} 板；连板率 = 今日 n 板家数 ÷ 昨日 n−1 板家数`}>
       <div className="mm-boards">
         {rows.map(([name, n, r]) => (
           <div key={name} className="mm-boards__cell">
@@ -174,7 +174,7 @@ function TodayVsYesterday({ l, prev }: { l: MoodLatest; prev: MoodDay | null }):
     ['跌停板', String(l.dt), prev ? String(prev.dt) : '—'],
   ]
   return (
-    <PlainFold id="mm-vs" title="和上一天比" plain={`涨停 ${l.zt} 家${prev ? `（上一天 ${prev.zt} 家）` : ''}，跌停 ${l.dt} 家${prev ? `（上一天 ${prev.dt} 家）` : ''}。`}>
+    <PlainFold id="mm-vs" half title="和上一天比" plain={`涨停 ${l.zt} 家${prev ? `（上一天 ${prev.zt} 家）` : ''}，跌停 ${l.dt} 家${prev ? `（上一天 ${prev.dt} 家）` : ''}。`}>
     <section className="mm-vs" aria-label="今日与昨日对比">
       {cells.map(([k, t, y]) => (
         <div key={k} className="mm-vs__cell"><span>{k}</span><strong>{t}</strong><small>今 / 昨 {y}</small></div>
@@ -235,7 +235,7 @@ function Volume({ m }: { m: MarketMood }): JSX.Element {
   }, [m, market])
   const label = MARKETS.find(x => x.key === market)!.label
   return (
-    <MoodFold id="mm-volume" title="最近每天成交了多少钱" defaultOpen={view === 'today'} plain="展开看每日成交额，也可以切换到当天走势。" actions={<Segmented items={[{ id: 'history', label: '历史量能' }, { id: 'today', label: '当日' }]} value={view} onChange={setView} label="量能视图" />}>
+    <MoodFold id="mm-volume" half title="最近每天成交了多少钱" defaultOpen={view === 'today'} plain="展开看每日成交额，也可以切换到当天走势。" actions={<Segmented items={[{ id: 'history', label: '历史量能' }, { id: 'today', label: '当日' }]} value={view} onChange={setView} label="量能视图" />}>
       {view === 'today' ? <IntradayView l={m.latest} /> : (
         <>
           <div className="mm-volume__controls">
@@ -251,14 +251,14 @@ function Volume({ m }: { m: MarketMood }): JSX.Element {
 }
 
 /* ---------- 活跃股走势 / 连板强度 / 情绪统计 ---------- */
-function HistoryChart({ m, id, title, plain, pick, format, refs, method, extra }: {
-  m: MarketMood; id: string; title: string; plain: string; pick: (d: MoodDay) => number | null; format: (v: number) => string
+function HistoryChart({ m, id, title, plain, pick, format, refs, method, extra, half }: {
+  m: MarketMood; id: string; half?: boolean; title: string; plain: string; pick: (d: MoodDay) => number | null; format: (v: number) => string
   refs?: Array<{ value: number; label: string }>; method: string; extra?: React.ReactNode
 }): JSX.Element {
   const [range, setRange] = useState<Range>('60')
   const points = sliceRange(m.history, range).map(d => ({ date: d.date, value: pick(d), muted: !!d.seeded }))
   return (
-    <MoodFold id={id} title={title} plain={plain} actions={<Segmented items={rangeItems.map(r => ({ ...r }))} value={range} onChange={setRange} label={`${title}时间范围`} />}>
+    <MoodFold id={id} half={half} title={title} plain={plain} actions={<Segmented items={rangeItems.map(r => ({ ...r }))} value={range} onChange={setRange} label={`${title}时间范围`} />}>
       {extra}
       <MoodChart points={points} label={`${title}走势`} format={format} refs={refs} />
       <p className="mm-method">{method}</p>
@@ -334,7 +334,7 @@ function VaneCard({ l }: { l: MoodLatest }): JSX.Element {
 function WeightCard({ l }: { l: MoodLatest }): JSX.Element {
   const w = l.weight
   return (
-    <MoodFold id="mm-weight" title="权重表现" plain={w?.avg != null ? `大公司股票平均 ${pct(w.avg)}，全部股票正中间那只 ${pct(l.medianPct)}。` : '当天没有数据。'} description={w?.avg != null ? <>权重股平均 <b className={tone(w.avg)}>{pct(w.avg)}</b>，全市场中位数 <b className={tone(l.medianPct)}>{pct(l.medianPct)}</b></> : undefined}>
+    <MoodFold id="mm-weight" half title="权重表现" plain={w?.avg != null ? `大公司股票平均 ${pct(w.avg)}，全部股票正中间那只 ${pct(l.medianPct)}。` : '当天没有数据。'} description={w?.avg != null ? <>权重股平均 <b className={tone(w.avg)}>{pct(w.avg)}</b>，全市场中位数 <b className={tone(l.medianPct)}>{pct(l.medianPct)}</b></> : undefined}>
       {w ? (
         <>
           <ul className="mm-indices">{w.indices.map(i => <li key={i.symbol}><span>{i.name}</span><b className={tone(i.pct)}>{pct(i.pct)}</b></li>)}</ul>
@@ -387,7 +387,7 @@ function Margin({ m }: { m: MarketMood }): JSX.Element {
   const [view, setView] = useState<'balance' | 'ratio' | 'hs300'>('balance')
   const hist = useMarginHistory(needsHistory(range))
   const last = m.margin.at(-1)
-  if (!last) return <MoodFold id="mm-margin" title="融资余额" plain="还没有数据。"><p className="mm-empty">暂无融资余额数据</p></MoodFold>
+  if (!last) return <MoodFold id="mm-margin" half title="融资余额" plain="还没有数据。"><p className="mm-empty">暂无融资余额数据</p></MoodFold>
   const pick = { balance: (d: MarginRow) => d.balance, ratio: (d: MarginRow) => d.ratio, hs300: (d: MarginRow) => d.hs300 }[view]
   const fmt = { balance: (v: number) => `${(v / 10000).toFixed(2)}万亿`, ratio: (v: number) => `${v.toFixed(2)}%`, hs300: (v: number) => v.toFixed(0) }[view]
   // 全历史文件可能比主文件晚一天：用主文件补上更新的日子
@@ -401,7 +401,7 @@ function Margin({ m }: { m: MarketMood }): JSX.Element {
   const longRange = range !== '20' && range !== '60'
   const pending = needsHistory(range) && hist.state !== 'ok'
   return (
-    <MoodFold id="mm-margin" title="融资余额" plain={`借钱买股票的钱一共 ${yi(last.balance)}（${last.date}）。`} description={`${last.date}：融资余额 ${yi(last.balance)}，占流通市值 ${last.ratio == null ? '—' : `${num(last.ratio, 2)}%`}，沪深300 ${num(last.hs300)}`}
+    <MoodFold id="mm-margin" half title="融资余额" plain={`借钱买股票的钱一共 ${yi(last.balance)}（${last.date}）。`} description={`${last.date}：融资余额 ${yi(last.balance)}，占流通市值 ${last.ratio == null ? '—' : `${num(last.ratio, 2)}%`}，沪深300 ${num(last.hs300)}`}
       actions={<Segmented items={marginRanges.map(r => ({ ...r }))} value={range} onChange={setRange} label="融资余额时间范围" />}>
       <Segmented items={[{ id: 'balance', label: '融资余额' }, { id: 'ratio', label: '占流通市值比' }, { id: 'hs300', label: '对照：沪深300' }]} value={view} onChange={setView} label="融资指标" />
       {pending && <p className="mm-empty">{hist.state === 'error' ? '长期历史暂时加载不了，先显示近一年。' : '正在加载长期历史…'}</p>}
@@ -440,7 +440,7 @@ function MoodBody({ m }: { m: MarketMood }): JSX.Element {
   return (
     <>
       <PageDataFreshness checkedAt={m.generatedAt} dataDates={[l.date]} note="收盘后更新" />
-      <PlainCard testId="kpl-plain" title={heat ? `短线情绪${heat}` : '短线情绪这次算不出来'} action={SHORT_TERM_ACTION}
+      <PlainCard testId="kpl-plain" className="mm-figures" title={heat ? `短线情绪${heat}` : '短线情绪这次算不出来'} action={SHORT_TERM_ACTION}
         rows={moodRows({ up: l.up, down: l.down, zt: l.zt, dt: l.dt, amount: l.amount.total, scope: '沪深京股票', change: amountChange(hs, hsPrev) })}
         note={`${l.date} 收盘后的数字。${heat ? `热度分 ${num(l.composite)}，满分 100，越高越热。这是本页自己的算法，和同花顺情绪页不是一个分。` : ''}`} />
       <div className="mm-folds">
@@ -450,16 +450,16 @@ function MoodBody({ m }: { m: MarketMood }): JSX.Element {
       <LimitUpPerf l={l} />
       <TodayVsYesterday l={l} prev={prev} />
       <Volume m={m} />
-      <HistoryChart m={m} id="mm-mood" title="活跃股走势" plain={l.mood === null ? '当天算不出来。' : `前一天冲过涨停的股票，当天平均 ${pct(l.mood)}（${l.moodStatus}）。`} pick={d => d.mood} format={v => `${v.toFixed(1)}%`} refs={[{ value: 2, label: '活跃 2%' }, { value: -1, label: '冰点 −1%' }]} method={METHOD.mood} />
+      <HistoryChart m={m} id="mm-mood" half title="活跃股走势" plain={l.mood === null ? '当天算不出来。' : `前一天冲过涨停的股票，当天平均 ${pct(l.mood)}（${l.moodStatus}）。`} pick={d => d.mood} format={v => `${v.toFixed(1)}%`} refs={[{ value: 2, label: '活跃 2%' }, { value: -1, label: '冰点 −1%' }]} method={METHOD.mood} />
       <HistoryChart m={m} id="mm-lb" title="连板强度" plain={l.lbStrength === null ? '当天算不出来。' : `连着涨停的股票强弱分 ${num(l.lbStrength)}（满分 100）。`} pick={d => d.lbStrength} format={v => v.toFixed(0)} refs={[{ value: 75, label: '偏热 75' }, { value: 25, label: '偏冷 25' }]} method={METHOD.lb} extra={<LbExtra l={l} />} />
-      <HistoryChart m={m} id="mm-zt" title="涨停家数" plain={`当天 ${l.zt} 只涨停，点开看最近每天的数。`} pick={d => d.zt} format={v => v.toFixed(0)} method="每日涨停家数（含 ST）。" />
-      <HistoryChart m={m} id="mm-height" title="连板高度" plain={`连着涨停最久的股票是 ${l.boards.max} 天。`} pick={d => d.boards.max} format={v => `${v.toFixed(0)}板`} method="每日最高连板数（市场高标）。" />
+      <HistoryChart m={m} id="mm-zt" half title="涨停家数" plain={`当天 ${l.zt} 只涨停，点开看最近每天的数。`} pick={d => d.zt} format={v => v.toFixed(0)} method="每日涨停家数（含 ST）。" />
+      <HistoryChart m={m} id="mm-height" half title="连板高度" plain={`连着涨停最久的股票是 ${l.boards.max} 天。`} pick={d => d.boards.max} format={v => `${v.toFixed(0)}板`} method="每日最高连板数（市场高标）。" />
       <Retreat l={l} />
       <VaneCard l={l} />
       <WeightCard l={l} />
       <Margin m={m} />
-      <MoodFold id="mm-north" title="北向资金" plain="交易所 2024 年 8 月起不再公布，这里没有数字。"><p className="mm-empty">2024 年 8 月起交易所不再披露北向资金每日买卖数据，本页不展示。</p></MoodFold>
-      <PlainFold id="mm-source" title="口径与来源" plain="数字从哪里来、怎么算的。">
+      <MoodFold id="mm-north" note half title="北向资金" plain="交易所 2024 年 8 月起不再公布，这里没有数字。"><p className="mm-empty">2024 年 8 月起交易所不再披露北向资金每日买卖数据，本页不展示。</p></MoodFold>
+      <PlainFold id="mm-source" note half title="口径与来源" plain="数字从哪里来、怎么算的。">
       <Callout title="口径与来源">
         <p>{m.note}{hasSeeded ? ` ${METHOD.seeded}` : ''}</p>
         <p>来源：{m.sources.map((s, i) => <React.Fragment key={s.id}>{i ? '、' : ''}<a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></React.Fragment>)}。另见 <Link to="/daily-analysis">A股每日复盘</Link>、<Link to="/limit-up-analysis">涨停板块</Link>。</p>

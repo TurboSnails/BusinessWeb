@@ -1,17 +1,24 @@
 /* 首页卷首：一整块天。左边问好，右边一扇窗，底下是今天的日轨 */
-.ss-hero--sky { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 41%); column-gap: 32px; align-content: center; padding: 26px 26px 26px 40px; border-radius: 28px; transition: background .4s; }
+.ss-hero--sky { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 41%); column-gap: 48px; align-content: center; margin-top: 0; padding: 16px 24px; border-radius: 16px; transition: background .4s; }
 .ss-hero--sky > * { grid-column: 1; }
-.ss-hero--sky > .ss-hero__art { position: relative; grid-column: 2; grid-row: 1 / 7; align-self: stretch; min-height: 262px; border-radius: 20px; }
+.ss-hero--sky > .ss-hero__art { position: relative; grid-column: 2; grid-row: 1 / 7; align-self: stretch; min-height: 208px; border-radius: 12px; }
 .ss-hero--sky > .ss-hero__art img { position: absolute; inset: 0; transform: scale(1.24); transform-origin: 100% 62%; }
-.ss-hero--sky :is(.ss-hero__title, .ss-hero__line) { color: var(--sky-ink); }
-.ss-hero--sky .ss-hero__title { margin: 4px 0; }
-.ss-hero--sky .ss-hero__intro { color: var(--sky-sub); }
-.ss-hero--sky .ss-hero__date { align-self: end; padding-top: 6px; color: var(--sky-now); }
-.ss-hero--sky .ss-btn--primary { background: #fff; color: #1B3F7D; font-weight: 650; }
+.ss-hero--sky .ss-hero__line { color: var(--sky-ink); }
+.ss-hero--sky :is(.ss-hero__date, .ss-hero__title, .ss-hero__intro) { color: var(--sky-sub); }
+.ss-hero--sky .ss-hero__title { margin: 4px 0; font-weight: 500; }
+.ss-hero--sky .ss-hero__date { align-self: end; padding-top: 6px; font-weight: 500; }
+.ss-hero--sky > .ss-hero__acts { margin-top: 16px; }
+.ss-hero--sky :is(.ss-btn--primary, .ss-search) { gap: 8px; font-size: 14px; }
+.ss-hero--sky .ss-btn--primary { background: #fff; color: #21437F; font-weight: 600; }
 .ss-hero--sky .ss-btn--primary:hover { background: var(--sky-now); }
-.ss-hero--sky .ss-search { border-color: rgb(255 255 255 / 42%); background: rgb(255 255 255 / 10%); color: #fff; }
+.ss-hero--sky .ss-search { border-color: rgb(255 255 255 / 42%); background: rgb(255 255 255 / 10%); color: #fff; font-weight: 500; }
 .ss-hero--sky .ss-search:hover { border-color: #fff; background: rgb(255 255 255 / 18%); }
-.ss-hero--sky > .daytrack { grid-column: 1 / -1; margin-top: 18px; padding: 6px 14px 0 0; }
+.ss-hero--sky > .daytrack { grid-column: 1 / -1; margin-top: 0; padding: 6px 14px 0 0; }
+@media (min-width: 768px) {
+  .ss-hero--sky .ss-hero__title { font-size: 28px; line-height: 36px; }
+  .ss-hero--sky .ss-hero__line { font-size: 16px; line-height: 28px; }
+  .ss-hero--sky :is(.ss-hero__date, .ss-hero__intro) { font-size: 14px; line-height: 24px; }
+}
 
 /* 我的常用：自己收藏的页面 */
 .home-pins { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
@@ -23,7 +30,7 @@
   .ss-hero--sky { grid-template-columns: minmax(0, 1fr); padding: 20px; border-radius: 24px; }
   .ss-hero--sky > .ss-hero__art { grid-column: 1; grid-row: auto; height: clamp(104px, 28vw, 230px); min-height: 0; margin-bottom: 14px; border-radius: 16px; }
   .ss-hero--sky > .ss-hero__art img { transform: none; --art-position: 80% 70%; }
-  .ss-hero--sky > .daytrack { padding: 0; }
+  .ss-hero--sky > .daytrack { margin-top: 18px; padding: 0; }
 }
 @media (max-width: 639px) {
   .ss-hero--sky { margin-inline: -4px; padding: 14px 16px 18px; }

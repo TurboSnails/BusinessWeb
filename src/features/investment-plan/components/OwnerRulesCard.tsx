@@ -1,4 +1,5 @@
 import { CBOND_COUNT, CBOND_SCHEDULE, OWNER_PLAN } from '../ownerPlan'
+import { Details } from '../../../components/ui/Details'
 import { useRuleFile, quality, type RefillReading, type RefillFile, lastReading } from './refillReading'
 import { broadAction, broadExecution, broadLine, broadReading, broadWhen, NOT_HELD_SELL, shouldHold, type BroadFile, type BroadItem } from '../broadSignals'
 import { useDomesticProgress } from '../domesticProgress'
@@ -372,14 +373,14 @@ export function RuleDetails({ title, readings }: { title: string; readings: Read
       {ready?.failedSources?.length ? <p className="rules-caution">缺失来源：{ready.failedSources.join('、')}</p> : null}
       {ready?.current.confidence?.notes?.map(note => <p key={note} className="rules-caution">{note.replace(/置信度/g, '宏观打分的把握')}</p>)}
       <p>用<Link to="/invest/macro-posture">宏观攻守 v2.2</Link>定这 40% 里放多少股票，选股单独判断。{crypto > 0 && '比特币另计。'}</p>
-      <details><summary>回测与局限</summary><p><strong>{SINGLE_RULE_NOTE}</strong></p><p>1973 年以来按日净值，规则年化 10.1%、最大回撤 −33%（2020 年），一直满仓 11.0%、−55%（2008 年）。2008 年那次规则约跌 21%。每年少赚约 0.9 个百分点，刚好压在「最多少 1 个百分点」的线上，所以新分法里不单独用它，只用来定③的股票比例。</p></details>
+      <Details foldId="rule-1"><summary>回测与局限</summary><p><strong>{SINGLE_RULE_NOTE}</strong></p><p>1973 年以来按日净值，规则年化 10.1%、最大回撤 −33%（2020 年），一直满仓 11.0%、−55%（2008 年）。2008 年那次规则约跌 21%。每年少赚约 0.9 个百分点，刚好压在「最多少 1 个百分点」的线上，所以新分法里不单独用它，只用来定③的股票比例。</p></Details>
     </>,
     'rule-cbond': <>
       {premium?.medPremium != null && premium.pctPremium != null && Number.isFinite(premium.medPremium) && Number.isFinite(premium.pctPremium) &&
         <p data-testid="ip-rule-cbond">{premium.date} 收盘，可转债一般比它能换成的股票贵 <strong>{fmt1(premium.medPremium)}%</strong>，比 2018 年以来 {fmt1(premium.pctPremium)}% 的日子都贵。</p>}
       <p>{unbought('rule-cbond') && '还没买。'}计划里它占 10%，用人民币闲钱。</p>
       <p>{CBOND_SCHEDULE}<Link to="/invest/cbond-double-low-guide">看名单</Link>。看到「强制赎回」公告要马上卖掉或换成股票，拖过期限会亏很多。</p>
-      <details><summary>回测与局限</summary><p>2018 年以来年化 12.2%、最大回撤 −22.6%，中证转债 4.8%、−21.9%。分几天成交后，实际预期约 10.8%–11.2%。2022 年以来每年只有约 3%，前推 2029 年 12 月第一次判。</p></details>
+      <Details foldId="rule-2"><summary>回测与局限</summary><p>2018 年以来年化 12.2%、最大回撤 −22.6%，中证转债 4.8%、−21.9%。分几天成交后，实际预期约 10.8%–11.2%。2022 年以来每年只有约 3%，前推 2029 年 12 月第一次判。</p></Details>
     </>,
     'rule-refill': <>
       {refill && <>
@@ -389,15 +390,15 @@ export function RuleDetails({ title, readings }: { title: string; readings: Read
       </>}
       <p>模拟组合没买管理期货，中概股预留 {CHINA_RESERVE.target}%，可用现金占建仓时本金的 {freePct.toFixed(2)}%。</p>
       <p>这条规则<Link to="/invest/strategy-lab?tab=forward">还在验证</Link>。补仓信号出现后管六个月，中间哪个月底价格又跌回十个月平均价以下，下个月就不补。计划里它只管一半美股，另一半一直拿着标普。</p>
-      <details><summary>回测与局限</summary><p>1987 年以来按日净值，组合年化 12.3%、最大回撤 −32.8%（2020 年），持有标普 11.4%、−55.3%，单用规则①年化 10.2%。以前写的 −20.6% 只看月末，写浅了。2010 年以后每年比持有标普少约 2.2 个百分点。均线续持条件在看到 2002 年假底后补入，去掉后年化 11.7%，只比标普多 0.3。管理期货部分计划 2029 年 11 月评估，谷底回补要等三次大跌。</p></details>
+      <Details foldId="rule-3"><summary>回测与局限</summary><p>1987 年以来按日净值，组合年化 12.3%、最大回撤 −32.8%（2020 年），持有标普 11.4%、−55.3%，单用规则①年化 10.2%。以前写的 −20.6% 只看月末，写浅了。2010 年以后每年比持有标普少约 2.2 个百分点。均线续持条件在看到 2002 年假底后补入，去掉后年化 11.7%，只比标普多 0.3。管理期货部分计划 2029 年 11 月评估，谷底回补要等三次大跌。</p></Details>
     </>,
     'rule-broad': <>
       {broad && <BroadTable file={broad} stale={quality(broad) === '待更新'} held={held} />}
       <p>{unbought('rule-broad') ? '还没买。' : <>拿着哪几只，在<Link to="#ip-owner-plan-domestic-title">金额表</Link>里勾。</>}四只分到一样多的钱，没买的部分放货币基金。计划里它占 5%，另有 5% 一直拿着红利低波 ETF（512890）。<Link to="/lab/etf-timing">看每只的信号记录</Link></p>
-      <details><summary>买卖条件与历史局限</summary>
+      <Details foldId="rule-4"><summary>买卖条件与历史局限</summary>
         <p>沪深 300 ETF 与红利 ETF 的比值高于 20 日均线时判为牛市。牛市里出现 MACD 金叉就是买入信号，下一个交易日开盘买；熊市不买新的。出现死叉就是卖出信号，下一个交易日开盘卖。</p>
         <p>2015 年以来，15 个指数的回撤中位数为 −30.9%，一直持有为 −60.0%，年化分别为 4.7% 和 3.5%；但逐个指数比，年化差的中位数是 −0.15 个百分点，好处是少跌，不是多赚。四只 ETF 合用的成绩随牛熊比值的分母变化很大，2018 年以来年化 4.8% 或 7.9%。同等平均仓位下波动没有降低。510300 自 2012 年起年化 3.0%，一直持有为 5.4%。只选中证 500 和 1000 是事后筛选，影子运行仍在验证，资金规模也会影响表现。</p>
-      </details>
+      </Details>
     </>,
   }
   return <PlainFold id="ip-owner-rules" title={title} plain={`${signals.length} 条规则各看什么、什么时候动、有什么毛病。`} className="ip-owner-rules" testId="ip-owner-rules">
