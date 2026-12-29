@@ -27,7 +27,7 @@ class Rule:
     version = 1
     fields = ("close",)                    # 用到的价格字段
     features = ()                          # 用到的特征表
-    lookback = 200                         # 最多回看多少个交易日
+    lookback = 200                         # 最多回看多少个交易日；攒够这么多根内核才开始问，写长了首次决定会推迟
     schedule = Schedule("month_end")
 
     def decide(self, view, state):
