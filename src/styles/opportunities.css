@@ -1,0 +1,165 @@
+/* 找生意（/life/opportunities）和自由之路首页的「找生意」一块。颜色只用站内变量，不用红绿表示好坏。 */
+.opc-page.opp-page { max-width: var(--page-max); }
+
+.opp-tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+.opp-lead { max-width: 52em; margin: 0 0 16px; line-height: 1.8; color: var(--text-secondary); }
+.opp-sub { margin: 28px 0 12px; font-size: 1.0625rem; font-weight: 600; color: var(--text-primary); }
+.pf-body > .opp-sub:first-child,
+.opp-split .opp-sub { margin-top: 0; }
+
+/* 两三句「标题 + 说明」并排 */
+.opp-next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 32px; margin: 0 0 20px; }
+.opp-next dt { font-weight: 600; color: var(--text-primary); }
+.opp-next dd { margin: 2px 0 0; line-height: 1.75; color: var(--text-secondary); }
+
+/* 来源 */
+.opp-src { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 0.8125rem; line-height: 1.6; }
+.opp-src a { color: var(--hub-link); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.opp-src__kind { margin-right: 6px; color: var(--text-tertiary); }
+.opp-src--none { color: var(--text-tertiary); }
+
+/* 在看的几条：电脑上一张表横着比，窄屏每条一张卡 */
+.opp-active { width: 100%; border-collapse: collapse; font-size: 0.875rem; line-height: 1.7; }
+.opp-active th,
+.opp-active td { text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.opp-active tbody th { font-size: 1rem; font-weight: 600; line-height: 1.5; color: var(--text-primary); }
+.opp-active tbody td { color: var(--text-secondary); }
+.opp-active tbody .is-key { background: var(--tone-warn-soft); color: var(--text-primary); }
+.opp-active__no { display: block; font-size: 1.375rem; line-height: 1.3; color: var(--warm-ink); }
+.opp-active strong { display: block; color: var(--text-primary); }
+.opp-active__need { display: block; color: var(--text-primary); }
+.opp-active small { display: block; margin-top: 4px; font-size: 0.8125rem; color: var(--text-tertiary); }
+
+@media (min-width: 1024px) {
+  .opp-active { table-layout: fixed; }
+  .opp-active th,
+  .opp-active td { padding: 14px 10px; border-bottom: 1px solid var(--border-subtle); }
+  .opp-active thead th { padding-block: 8px; font-size: 0.8125rem; font-weight: 600; color: var(--text-note); }
+  .opp-active th:nth-child(1) { width: 13%; padding-left: 0; }
+  .opp-active th:nth-child(2) { width: 14%; }
+  .opp-active th:nth-child(3) { width: 20%; }
+  .opp-active th:nth-child(4) { width: 16%; }
+  .opp-active th:nth-child(5) { width: 14%; }
+  .opp-active tbody .opp-tag { display: block; width: fit-content; margin: 6px 0 0; }
+  .opp-active .opp-src { display: grid; }
+}
+
+@media (max-width: 1023px) {
+  .opp-active,
+  .opp-active tbody,
+  .opp-active tr,
+  .opp-active th,
+  .opp-active td { display: block; }
+  /* 列头只藏起来不删掉，读屏还能报出每格是哪一列 */
+  .opp-active thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .opp-active tr { margin-bottom: 16px; padding: 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); background: var(--bg-card); }
+  .opp-active tbody th { font-size: 1.0625rem; }
+  .opp-active__no { display: inline; margin-right: 8px; }
+  .opp-active td { margin-top: 10px; font-size: 0.9375rem; }
+  .opp-active td::before { content: attr(data-label); display: block; font-size: 0.8125rem; color: var(--text-note); }
+  .opp-active tbody .is-key { padding: 8px 12px; border-radius: var(--radius-md); }
+}
+
+/* 走得最远的两条 */
+.opp-cards,
+.opp-rulers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.opp-card,
+.opp-ruler { padding: 20px 22px; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); background: var(--bg-card); }
+.opp-card h3 { margin: 0 0 8px; font-size: 1.125rem; line-height: 1.5; }
+.opp-card dl { margin: 0; }
+.opp-card dl > div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 12px; padding: 8px 0; border-top: 1px solid var(--border-subtle); font-size: 0.9375rem; line-height: 1.7; }
+.opp-card dt { color: var(--text-note); }
+.opp-card dd { margin: 0; color: var(--text-secondary); }
+.opp-card dd ul { margin: 0; padding-left: 1.1em; }
+
+/* 放下的原因：单色横条，数字紧跟在后面 */
+.opp-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 24px 40px; }
+.opp-bars { margin: 0; padding: 0; list-style: none; }
+.opp-bars li { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) 3.5em; align-items: center; gap: 2px 12px; padding: 9px 0; }
+.opp-bars strong { font-size: 0.9375rem; font-weight: 600; color: var(--text-primary); }
+.opp-bars__bar { display: block; width: 100%; height: 16px; }
+.opp-bars__bar rect { fill: var(--accent); }
+.opp-bars__n { font-variant-numeric: tabular-nums; text-align: right; color: var(--text-primary); }
+.opp-bars p { grid-column: 2 / -1; margin: 0; font-size: 0.875rem; line-height: 1.6; color: var(--text-secondary); }
+.opp-picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin: 0; padding: 0; list-style: none; }
+.opp-picks > li { padding: 10px 0 12px; border-top: 1px solid var(--border-subtle); }
+.opp-picks strong { font-size: 0.9375rem; color: var(--text-primary); }
+.opp-picks p { margin: 2px 0 0; font-size: 0.875rem; line-height: 1.65; color: var(--text-secondary); }
+.opp-picks .opp-src { margin-top: 4px; font-size: 0.8125rem; }
+.opp-picks .opp-src--none { color: var(--text-tertiary); }
+
+/* 并排的「名字 + 一句话」 */
+.opp-named,
+.opp-gates,
+.opp-dates { display: grid; gap: 16px 28px; margin: 0 0 20px; padding: 0; list-style: none; }
+.opp-named--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.opp-named--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.opp-named--5,
+.opp-gates { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.opp-dates { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.opp-named li,
+.opp-gates li,
+.opp-dates li { padding-top: 10px; border-top: 2px solid var(--border-subtle); }
+.opp-named p,
+.opp-gates p,
+.opp-dates p { margin: 4px 0 0; font-size: 0.9375rem; line-height: 1.7; color: var(--text-secondary); }
+.opp-gates b,
+.opp-dates b { font-weight: 500; color: var(--text-note); }
+
+/* 两把尺子 */
+.opp-ruler h4 { margin: 0 0 8px; font-size: 1rem; }
+.opp-ruler ol { margin: 0; padding: 0; list-style: none; }
+.opp-ruler li { padding: 10px 12px; border-left: 3px solid var(--border-subtle); }
+.opp-ruler li.is-here { border-left-color: var(--accent); background: var(--accent-soft); }
+.opp-ruler strong span { margin-left: 8px; font-weight: 400; color: var(--text-tertiary); }
+.opp-ruler p { margin: 2px 0 0; font-size: 0.9375rem; line-height: 1.7; color: var(--text-secondary); }
+.opp-ruler .opp-ruler__here { color: var(--accent-ink); }
+
+/* 期限 */
+.opp-dates li.is-next { border-top-color: var(--accent-warm); }
+.opp-dates .opp-dates__day { margin: 0; color: var(--text-primary); }
+.opp-dates time { font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+
+/* 自由之路首页的一块 */
+.opp-home { margin: 0 0 20px; padding: 0; list-style: none; }
+.opp-home li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 2px 24px; padding: 9px 0; border-top: 1px solid var(--border-subtle); line-height: 1.7; }
+.opp-home strong { font-weight: 600; color: var(--text-primary); }
+.opp-home span { color: var(--text-secondary); }
+.opp-home__next { margin: 0 0 14px; line-height: 1.8; }
+
+@media (max-width: 900px) {
+  .opp-cards,
+  .opp-rulers,
+  .opp-split,
+  .opp-named--3 { grid-template-columns: minmax(0, 1fr); }
+  .opp-named--5,
+  .opp-gates,
+  .opp-dates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .opp-next,
+  .opp-picks,
+  .opp-named,
+  .opp-gates,
+  .opp-dates,
+  .opp-home li { grid-template-columns: minmax(0, 1fr); }
+  .opp-card,
+  .opp-ruler { padding: 16px; }
+  .opp-card dl > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .opp-bars li { grid-template-columns: minmax(0, 1fr) 3.5em; }
+  .opp-bars strong { grid-column: 1 / -1; }
+  .opp-bars p { grid-column: 1 / -1; }
+}

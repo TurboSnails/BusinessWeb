@@ -151,77 +151,42 @@ export interface BusinessLine {
   name: string
   role: string
   detail: string
-  match: number
+  /** 查到现在的结论，跟着「找生意」页更新 */
+  found: string
 }
 
-/**
- * 六个值得探索的商业方向。
- * match 为主观战略匹配分（能力、启动成本、变现路径、积累价值），不是盈利概率。
- */
+/** 六个值得探索的商业方向 */
 export const BUSINESS_LINES: readonly BusinessLine[] = [
   {
-    name: 'AI 垂直行业软件 / SaaS', role: '重点发展', match: 95,
+    name: 'AI 垂直行业软件 / SaaS', role: '重点发展',
     detail: '找细分行业反复出现的痛点：小型跨境电商利润分析、教育评估、研发自动化测试与发布、小企业经营分析。独立研发，争取持续订阅。',
+    found: '农资店、宠物诊所、点餐平板都查过，要么有免费的，要么已经有成套软件，还没找到空位。',
   },
   {
-    name: 'AI 企业自动化服务', role: '优先验证现金流', match: 92,
+    name: 'AI 企业自动化服务', role: '优先验证现金流',
     detail: '给小企业做经营日报、订单处理、销售分析、客户资料整理、营销内容生成。先服务，多个付费客户出现相同需求再产品化。',
+    found: '只看到一篇报道里的几位做成过，第一单多半靠熟人，有的还要上门。先把不出错的录单做成作品。',
   },
   {
-    name: '投资数据与研究工具', role: '长期积累', match: 90,
+    name: '投资数据与研究工具', role: '长期积累',
     detail: '继续发展 BusinessWeb：财报与估值、产业链、策略回测与仓位、研究报告与图表、投资内容生产。没有外部收入，也先服务自己的投资研究。',
+    found: '给具体买卖建议再收钱，要证券投资咨询资格，个人拿不到，这条不碰。讲方法的内容能做，有没有人付钱还不知道。',
   },
   {
-    name: 'AI 教育与技术自媒体', role: '建立获客渠道', match: 82,
+    name: 'AI 教育与技术自媒体', role: '建立获客渠道',
     detail: '记录真实用 AI 开发软件、研究行业、经营个人事业的过程。内容可独立变现，也可为软件、咨询和其他业务带客户。',
+    found: '看到两份收费的，页面写着几百到一千多人加入；作者现在都有不少读者，开卖前有多少不知道。我还没有，先免费写。',
   },
   {
-    name: '小众电商与供需挖掘', role: '训练商业嗅觉', match: 78,
+    name: '小众电商与供需挖掘', role: '训练商业嗅觉',
     detail: '看搜索量、差评、竞争数量、售价、供应链成本与未满足需求，找需求大于供给的小市场。初期不大量囤货，先验证付费需求。',
+    found: '只查过拼豆：有报道说店开多了，一家店从 49 元降到 19.9 元。要压货、要到场的都不做。',
   },
   {
-    name: 'AI 音乐、MV 与短剧', role: '长期创意实验', match: 70,
+    name: 'AI 音乐、MV 与短剧', role: '长期创意实验',
     detail: '积累原创歌曲、音乐视频和短剧，探索个人内容 IP。收入确定性低，不必过早施加盈利压力。',
+    found: '只查过几个比赛，都不报。靠作品能收多少钱，还没查。',
   },
-]
-
-export interface ScoreCriterion {
-  name: string
-  weight: number
-  question: string
-}
-
-/** 商机评分模型：权重随真实经营经验调整 */
-export const OPPORTUNITY_SCORE: readonly ScoreCriterion[] = [
-  { name: '真实需求与付费意愿', weight: 25, question: '客户是否真的愿意付款？' },
-  { name: '供需不平衡程度', weight: 20, question: '现有供给是否不足或体验欠佳？' },
-  { name: '自身相对竞争优势', weight: 20, question: '为什么客户会选择我？' },
-  { name: '利润空间', weight: 10, question: '扣除全部成本后能否盈利？' },
-  { name: '获客难度', weight: 10, question: '能否以合理成本接触客户？' },
-  { name: '启动成本', weight: 5, question: '是否能够低成本试错？' },
-  { name: '优势可持续性', weight: 10, question: '竞争出现后还能维持优势吗？' },
-]
-
-export const OPPORTUNITY_FLOW: readonly string[] = [
-  '数据采集', '需求与竞争分析', '评分排序', '人工决策', 'MVP 与市场验证', '加大投入或淘汰',
-]
-
-export const OPPORTUNITY_NOTE =
-  '数据来源：搜索趋势、用户差评、行业论坛、招聘需求、电商数据与行业新闻。AI 负责收集、整理和初步分析；人负责判断、战略、资源分配与风险控制。竞争少也可能意味着需求不足；AI 的判断不能替代客户行为和付款。'
-
-export interface ProjectLayer {
-  stage: string
-  count: string
-  rule: string
-}
-
-/** 像管理投资组合一样分层 */
-export const PROJECT_LAYERS: readonly ProjectLayer[] = [
-  { stage: '商机观察池', count: '20–50 个', rule: '持续收集信息' },
-  { stage: '商机研究池', count: '5–10 个', rule: '分析商业可行性' },
-  { stage: 'MVP 验证池', count: '2–3 个', rule: '小成本试错' },
-  { stage: '重点经营池', count: '1–2 个', rule: '集中资源实现盈利' },
-  { stage: '成熟项目', count: '按维护能力', rule: '尽量自动化运营' },
 ]
 
 export interface TimeShare {
@@ -349,69 +314,29 @@ export const MINDSET_SHIFT: readonly { engineer: string; owner: string }[] = [
 
 export const WEEKLY_REVIEW: readonly string[] = [
   '这周发布了什么作品或产品？',
-  '接触了哪些用户？发现了什么需求？',
-  '拿到哪些真实反馈或付费信号？',
-  '投入了多少时间和钱？',
-  '沉淀了哪些可复用的资产？',
-  '下周继续、调整还是暂停哪些项目？',
+  '和几个真人说上话了？他们现在怎么解决，花了多少时间和钱？',
+  '有没有人付钱，或者交来真实的文件？',
+  '上周哪个判断被现实推翻了？',
+  '花了多少时间和钱？',
+  '下周继续、搁置还是放弃哪一个？',
 ]
 
-/**
- * 需求挖掘实验 #1：从投资工具的差评、投诉和求助里找没被满足的需求。
- * 计划，还没开始。预算和通过线写在开始之前，到上限就复盘，不事后改线。
- */
+/** 需求挖掘实验 #1：从投资工具的抱怨里找需求。还没开始，要不要重启由本人定。 */
 export const DEMAND_TRIAL = {
   title: '需求挖掘实验 #1：投资工具',
-  status: '计划，还没开始',
+  status: '还没开始；按新办法重看，建议先放着',
   question: '个人投资者用现有的投资工具时，反复抱怨、却一直没人好好解决的是什么？有没有人愿意为解决它付钱？',
 }
+
+export const DEMAND_TRIAL_DOUBTS: readonly string[] = [
+  '原来打算看的应用商店评论、投诉平台和社区，条款没核实清楚，或者不许程序批量看。',
+  '做成给出买卖建议的工具再收钱，要证券投资咨询资格。',
+]
 
 export const DEMAND_TRIAL_BUDGET: readonly { item: string; limit: string }[] = [
   { item: '时间盒', limit: '6 周' },
   { item: '人工上限', limit: '20 小时' },
   { item: '花钱上限', limit: '500 元' },
-]
-
-export const DEMAND_TRIAL_SOURCES: readonly { source: string; what: string }[] = [
-  { source: '应用商店评论', what: '股票、基金、量化类 App 的 1–3 星公开评论' },
-  { source: '投诉平台', what: '和投资 App、投顾服务有关的公开投诉' },
-  { source: '投资社区求助帖', what: '雪球、集思录、知乎上「有没有工具能……」这类提问' },
-  { source: '开源工具的 issue', what: 'AKShare、vn.py 这类项目里反复出现的功能请求' },
-]
-
-export const DEMAND_TRIAL_STEPS: readonly { name: string; detail: string; gate: string }[] = [
-  {
-    name: '圈定样本',
-    detail: '选 8–10 个工具，覆盖行情选股、基金组合、量化回测、数据查询四类。',
-    gate: '每个来源记下日期、条数和怎么抽的，说不清来路的不用。',
-  },
-  {
-    name: 'AI 归类',
-    detail: '让 AI 按「想做成什么事却做不成」归类，不按情绪归类；每类留 3 条原话。',
-    gate: '我随机抽 50 条复核，归类对得上的不到八成，就改提示词重来。',
-  },
-  {
-    name: '筛需求',
-    detail: '把类别按出现次数和抱怨程度排好，先去找反证。',
-    gate: '同一个需求至少在 3 个工具或 2 类来源里出现；已有免费工具解决得不错的划掉；碰到荐股、代客理财、保证收益的直接划掉。',
-  },
-  {
-    name: '算账',
-    detail: '谁付钱、同类产品卖多少、做出第一版要多少小时、要不要买授权数据。',
-    gate: '能收钱的第一版 40 小时内做得出来，用到的数据能合法使用和展示。',
-  },
-  {
-    name: '找人验证',
-    detail: '挑最好的 1 个，做原型或落地页，找 10 个目标用户聊。',
-    gate: '10 人里至少 3 人愿意预付、留下付费意向或约好下次试用；不到就算不通过。',
-  },
-]
-
-/** 开始前先写下的猜想，免得事后改口。猜中不算通过，以第 3、5 关为准。 */
-export const DEMAND_TRIAL_GUESSES: readonly string[] = [
-  '钱分散在几个券商和基金平台，没法合起来看总收益、总仓位和真实风险。',
-  '回测工具要么门槛高，要么不扣手续费和滑点，结果好看却误导人。',
-  '基金买多了，说不清自己到底重仓了哪些行业、哪些股票。',
 ]
 
 /** 当前所在的阶段（按已上完的周数推算） */
