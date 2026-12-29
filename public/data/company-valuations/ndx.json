@@ -28,12 +28,12 @@
     },
     {
       "id": "quote",
-      "url": "research/data-refresh-2026-12-28/tencent-quotes.json",
+      "url": "research/data-refresh-2026-12-29/tencent-quotes.json",
       "fetchedAt": null
     },
     {
       "id": "yahoo-batch",
-      "url": "public/research/data-refresh-2026-12-28/yahoo-quote-batch.json",
+      "url": "public/research/data-refresh-2026-12-29/yahoo-quote-batch.json",
       "fetchedAt": null
     },
     {
@@ -52,8 +52,8 @@
       "fetchedAt": null
     }
   ],
-  "asOf": "2026-12-28",
-  "generatedAt": "2026-12-28T22:30:08.855Z",
+  "asOf": "2026-12-29",
+  "generatedAt": "2026-12-29T22:30:03.670Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -72,18 +72,18 @@
       "market": "ndx",
       "code": "ALNY",
       "name": "Alnylam（罕见病药）",
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "currency": "USD",
       "status": "conditional",
       "price": {
-        "value": 174,
+        "value": 172.14,
         "currency": "USD",
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "source": "quote"
       },
       "priceRef": {
         "key": "ndx:ALNY",
-        "closeDate": "2026-12-28"
+        "closeDate": "2026-12-29"
       },
       "value": {
         "low": 100,
@@ -148,7 +148,7 @@
       ],
       "quality": "药好，价格不便宜。约 132 美元以下才值得重新算。",
       "pricing": "最近十二个月去掉那笔税约 5.13 美元（推算），那时几乎没交税。三档相当于 −3% / +52% / +105%。市场预测 2027 年 10.55 美元，那是没扣员工股票的算法，所以我们的数更低。",
-      "expectations": "若期末股价与报价相同，按基准 25 倍 PE 反推，每股盈利需达到 6.960 USD。基准假设为 7.8，均非市场一致预期。",
+      "expectations": "若期末股价与报价相同，按基准 25 倍 PE 反推，每股盈利需达到 6.886 USD。基准假设为 7.8，均非市场一致预期。",
       "risk": "最大反证：新病人越来越多选对手的药，销售停在一季 11 亿美元上下。 保险公司都要求先用便宜的药。 新药试验失败，又回到只靠一款药。",
       "assumptions": [
         "2027 年账面每股盈利，按正常交税算（约 1.38 亿股）",
@@ -194,8 +194,8 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-28/tencent-quotes.json",
-          "asOf": "2026-12-28"
+          "url": "research/data-refresh-2026-12-29/tencent-quotes.json",
+          "asOf": "2026-12-29"
         }
       ],
       "review": {
@@ -209,18 +209,18 @@
       "market": "ndx",
       "code": "ALAB",
       "name": "Astera Labs（芯片）",
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "currency": "USD",
       "status": "conditional",
       "price": {
-        "value": 208.85,
+        "value": 197.75,
         "currency": "USD",
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "source": "quote"
       },
       "priceRef": {
         "key": "ndx:ALAB",
-        "closeDate": "2026-12-28"
+        "closeDate": "2026-12-29"
       },
       "value": {
         "low": 54.4,
@@ -284,7 +284,7 @@
       ],
       "quality": "便宜价约 88.18 美元，先不买。",
       "pricing": "基准假设收入约 32 亿美元，净利约 8.5 亿，每股约 4.45 美元。悲观假设收入约 20 亿美元，净利约 3.3 亿。按 1.94 亿股约 1.7 美元。乐观假设收入约 42 亿美元，净利约 12.8 亿，约 6.7 美元。都是推算。基准收入比最近四季约 15.6 亿多一倍，要靠指引站得住。",
-      "expectations": "若期末股价与报价相同，按基准 35 倍 PE 反推，每股盈利需达到 5.967 USD。基准假设为 4.45，均非市场一致预期。",
+      "expectations": "若期末股价与报价相同，按基准 35 倍 PE 反推，每股盈利需达到 5.650 USD。基准假设为 4.45，均非市场一致预期。",
       "risk": "最大客户暂停采购或换供应商，收入会掉一大块。 毛利率继续下降，收入多了利润未必同样多。 同行称专用交换路线没有市场。 应收款和存货今年前三季分别多了 2.0 亿和 1.46 亿美元。",
       "assumptions": [
         "普通年份扣掉员工股票费用后的每股盈利（美元）。按 20% 税率、约 1.91 亿股",
@@ -324,8 +324,8 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-28/tencent-quotes.json",
-          "asOf": "2026-12-28"
+          "url": "research/data-refresh-2026-12-29/tencent-quotes.json",
+          "asOf": "2026-12-29"
         }
       ],
       "review": {
@@ -341,16 +341,16 @@
       "name": "可口可乐欧洲太平洋",
       "sector": "日常消费",
       "currency": "USD",
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "price": {
-        "value": 116.6,
-        "date": "2026-12-28",
+        "value": 116.91,
+        "date": "2026-12-29",
         "currency": "USD",
         "source": "yahoo-batch"
       },
       "priceRef": {
         "key": "ndx:CCEP",
-        "closeDate": "2026-12-28"
+        "closeDate": "2026-12-29"
       },
       "status": "conditional",
       "value": {
@@ -363,8 +363,8 @@
       },
       "comparison": {
         "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
-        "priceValue": 116.6,
-        "priceDate": "2026-12-28",
+        "priceValue": 116.91,
+        "priceDate": "2026-12-29",
         "low": -0.19,
         "base": -0.05,
         "high": 0.05
@@ -392,12 +392,12 @@
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
-            "yahooTrailingPE": 22.509653,
-            "yahooForwardPE": 20.971745,
-            "priceUsed": 116.6,
+            "yahooTrailingPE": 22.5695,
+            "yahooForwardPE": 21.027502,
+            "priceUsed": 116.91,
             "researchBase": "原研究假设（未重估）：2026 指引兑现，2027 可比 EPS €4.76（+7%）× 20×",
             "researchMultiple": "20× PE",
-            "quoteAsOf": "2026-12-28",
+            "quoteAsOf": "2026-12-29",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -418,8 +418,8 @@
           "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
           "inputs": {
             "growthPercent": null,
-            "yahooForwardPE": 20.971745,
-            "currentForwardPEComputed": 20.97
+            "yahooForwardPE": 21.027502,
+            "currentForwardPEComputed": 21.03
           },
           "values": null,
           "sourceIds": []
@@ -450,15 +450,15 @@
         }
       ],
       "quality": "原研究口径（未重核）：高（业务）/ 中（价格）：软饮需求稳定、现金流可预期，但历史倍数分位未取到 [MISSING]，且受汇率影响；业务稳：H1 日调整销量 +2.2%，FX 中性营收 +6.1%，可比营业利润 FX 中性 +8.1%；授权与规模：可口可乐系统的区域独家装瓶与分销权，规模优势使单位成本与渠道谈判占优",
-      "pricing": "2026-12-28 快照的前瞻每股收益为 5.5598617 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 94.52 / 111.2 / 122.32 USD，不计算年化回报。",
+      "pricing": "2026-12-29 快照的前瞻每股收益为 5.5598617 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 94.52 / 111.2 / 122.32 USD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 一致预期 5.56（供应商口径）；验证节点：2026Q3 交易更新：待公告（按往年节奏约 10 月底至 11 月初）；验证销量、全年指引；持续期：现金流与回购可见度到 2027 年底；增速以中个位数为主，不是高增长",
-      "risk": "H2 日调整销量转负（验证：2026Q3 交易更新，约 10 月底至 11 月初，待公告）；全年营业利润增速指引由 ~7% 下调（验证：Q3 更新）；杠杆偏高：2026-07-03 净债务 €102.84 亿；2025 年底净债务/可比 EBITDA 为 2.7×（公司口径，年报日期）；半年 EBITDA 不能直接年化出杠杆；压力：悲观价 94.52 相对现价 -18.9%，倍数压缩情景而非下限，另需检融资与股权稀释",
+      "risk": "H2 日调整销量转负（验证：2026Q3 交易更新，约 10 月底至 11 月初，待公告）；全年营业利润增速指引由 ~7% 下调（验证：Q3 更新）；杠杆偏高：2026-07-03 净债务 €102.84 亿；2025 年底净债务/可比 EBITDA 为 2.7×（公司口径，年报日期）；半年 EBITDA 不能直接年化出杠杆；压力：悲观价 94.52 相对现价 -19.2%，倍数压缩情景而非下限，另需检融资与股权稀释",
       "assumptions": [
         "PE 倍数取原研究情景（17×/20×/22×，未重估，研究假设）",
         "分母为 Yahoo 前瞻 EPS（5.56，一致预期口径，待与公司披露核对），非价格÷PE 倒推",
         "悲观/乐观仅改变倍数，EPS 不变（不等于原研究的 EPS 与倍数同时下修/上修情景）",
         "方法分歧：原研究 EPS 假设为欧元口径，未换算，不与前瞻 EPS 比较",
-        "价格 116.6（2026-12-28，供应商最后报价）",
+        "价格 116.91（2026-12-29，供应商最后报价）",
         "原研究资料日期：2026-10-06（原文：价格锚定 2026-10-06 收盘。名单采用2026-10-09 Invesco官方QQQ持仓代理，2026-10-1）"
       ],
       "missing": [
@@ -470,8 +470,8 @@
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-28/yahoo-quote-batch.json",
-          "asOf": "2026-12-28"
+          "url": "public/research/data-refresh-2026-12-29/yahoo-quote-batch.json",
+          "asOf": "2026-12-29"
         },
         {
           "id": "research-ndx",
@@ -499,18 +499,18 @@
       "market": "ndx",
       "code": "CRWV",
       "name": "CoreWeave（出租 AI 机房）",
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "currency": "USD",
       "status": "conditional",
       "price": {
-        "value": 57.79,
+        "value": 56.46,
         "currency": "USD",
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "source": "quote"
       },
       "priceRef": {
         "key": "ndx:CRWV",
-        "closeDate": "2026-12-28"
+        "closeDate": "2026-12-29"
       },
       "value": {
         "low": 4.05,
@@ -584,7 +584,7 @@
       ],
       "quality": "便宜价约 13.3 美元，现价高很多，先不碰。",
       "pricing": "基准假设 2027 年收入 265 亿美元，分给 7.35 亿股，每股 36.05 美元。整家公司按收入 3.2 倍值约 848 亿美元。扣掉约 615 亿欠款，股东剩约 233 亿。233 亿除以 265 亿约是 0.88 倍。2027 年底的欠款和股数是我们的假设。",
-      "expectations": "若期末股价与报价相同，按基准 0.88 倍 PS 反推，每股收入需达到 65.670 USD。基准假设为 36.05，均非市场一致预期。",
+      "expectations": "若期末股价与报价相同，按基准 0.88 倍 PS 反推，每股收入需达到 64.159 USD。基准假设为 36.05，均非市场一致预期。",
       "risk": "到期的借款还不上，或只能用更高利息借新钱。 大客户推迟、缩减或付不起合同。 再发很多新股，老股东手里的份额变小。 机房晚交付，收入来得晚，利息照付。",
       "assumptions": [
         "2027 年每股收入（美元）；倍数指扣掉欠款后股东那一份是收入的几倍",
@@ -630,8 +630,8 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-28/tencent-quotes.json",
-          "asOf": "2026-12-28"
+          "url": "research/data-refresh-2026-12-29/tencent-quotes.json",
+          "asOf": "2026-12-29"
         }
       ],
       "review": {
@@ -645,18 +645,18 @@
       "market": "ndx",
       "code": "FER",
       "name": "Ferrovial（高速公路和机场）",
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "currency": "USD",
       "status": "conditional",
       "price": {
-        "value": 62.53,
+        "value": 61.87,
         "currency": "USD",
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "source": "quote"
       },
       "priceRef": {
         "key": "ndx:FER",
-        "closeDate": "2026-12-28"
+        "closeDate": "2026-12-29"
       },
       "value": {
         "low": 35,
@@ -723,7 +723,7 @@
       ],
       "quality": "便宜价约 41.53 美元，先不买。",
       "pricing": "项目分红是各条路和机场一年分给公司的现金，除以股数。股数按 12 月发股票股息后约 7.26 亿算。1 欧元按 1.0695 美元折算。基准推算项目分红约 12.4 亿欧元，每股约 1.82 美元。建筑业务没单独算。",
-      "expectations": "若期末股价与报价相同，按基准 30 倍 反推，每股项目分红需达到 2.084 USD。基准假设为 1.82，均非市场一致预期。",
+      "expectations": "若期末股价与报价相同，按基准 30 倍 反推，每股项目分红需达到 2.062 USD。基准假设为 1.82，均非市场一致预期。",
       "risk": "多伦多经济变差，开车上收费路的人会更少。 涨价太快，可能引来政府改规则。这是判断，四季度没查到相关消息。 纽约机场航站楼客流预测已经下调，以后可能还要减值。 新项目要投钱，能分给股东的现金会变少。",
       "assumptions": [
         "2027 年全年每股项目分红（美元）。不是股东拿到的股息，也没扣总部开支和税",
@@ -781,8 +781,8 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-28/tencent-quotes.json",
-          "asOf": "2026-12-28"
+          "url": "research/data-refresh-2026-12-29/tencent-quotes.json",
+          "asOf": "2026-12-29"
         }
       ],
       "review": {
@@ -796,18 +796,18 @@
       "market": "ndx",
       "code": "MSTR",
       "name": "Strategy（买比特币的公司）",
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "currency": "USD",
       "status": "conditional",
       "price": {
-        "value": 63.6,
+        "value": 62.61,
         "currency": "USD",
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "source": "quote"
       },
       "priceRef": {
         "key": "ndx:MSTR",
-        "closeDate": "2026-12-28"
+        "closeDate": "2026-12-29"
       },
       "value": {
         "low": 20,
@@ -872,7 +872,7 @@
       ],
       "quality": "便宜价约 37 美元，先不碰。",
       "pricing": "每股净币值，指币和现金减掉债和优先股后每股剩多少。前面的 63.8 美元没扣股息利息。三档先扣一年股息利息约 12.6 亿美元，再算进 2027 年增发。软件业务和可能的税收好处不算。三档比特币价约 3.1 万、5.5 万、9.5 万美元。这些是假设，不是预测。悲观按打折增发算，取每股 25 美元。",
-      "expectations": "若期末股价与报价相同，按基准 1 倍 反推，每股净币值需达到 63.600 USD。基准假设为 71，均非市场一致预期。",
+      "expectations": "若期末股价与报价相同，按基准 1 倍 反推，每股净币值需达到 62.610 USD。基准假设为 71，均非市场一致预期。",
       "risk": "比特币继续跌。把一年股息利息也扣掉来算。币价约 1.7 万美元时，普通股就不剩钱了（推算）。 继续增发普通股，老股东手里的份额变少。 优先股股息很高，有一种年息 12%。 公司董事会授权可以继续卖币。",
       "assumptions": [
         "扣过一年股息利息的每股净币值（美元）。含 2027 年增发的影响",
@@ -918,8 +918,8 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-28/tencent-quotes.json",
-          "asOf": "2026-12-28"
+          "url": "research/data-refresh-2026-12-29/tencent-quotes.json",
+          "asOf": "2026-12-29"
         }
       ],
       "review": {
@@ -933,18 +933,18 @@
       "market": "ndx",
       "code": "NBIS",
       "name": "Nebius（出租 AI 机房）",
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "currency": "USD",
       "status": "conditional",
       "price": {
-        "value": 93.86,
+        "value": 91.11,
         "currency": "USD",
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "source": "quote"
       },
       "priceRef": {
         "key": "ndx:NBIS",
-        "closeDate": "2026-12-28"
+        "closeDate": "2026-12-29"
       },
       "value": {
         "low": 5.76,
@@ -1018,7 +1018,7 @@
       ],
       "quality": "便宜价约 25.87 美元，现在证据不够，先不买。",
       "pricing": "基准假设 2027 年收入 120 亿美元，分给 3.7 亿股，每股 32.4 美元。整家公司按收入 4.5 倍值 540 亿美元。扣掉约 320 亿欠款，加 ClickHouse 股份约 25 亿，股东剩约 245 亿。245 亿除以 120 亿约是 2.04 倍。欠款和股数是我们的假设。",
-      "expectations": "若期末股价与报价相同，按基准 2.04 倍 PS 反推，每股收入需达到 46.010 USD。基准假设为 32.4，均非市场一致预期。",
+      "expectations": "若期末股价与报价相同，按基准 2.04 倍 PS 反推，每股收入需达到 44.662 USD。基准假设为 32.4，均非市场一致预期。",
       "risk": "机房再延期，收入晚到，钱照花。 借钱或发新股不顺利，建设被迫停下。 几个大客户中有一个缩减合同。 大量发新股或可转债换股，老股东份额变小。",
       "assumptions": [
         "2027 年每股收入（美元）；倍数指扣掉欠款、加上持股后股东那一份是收入的几倍",
@@ -1064,8 +1064,8 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-28/tencent-quotes.json",
-          "asOf": "2026-12-28"
+          "url": "research/data-refresh-2026-12-29/tencent-quotes.json",
+          "asOf": "2026-12-29"
         }
       ],
       "review": {
@@ -1079,18 +1079,18 @@
       "market": "ndx",
       "code": "RKLB",
       "name": "Rocket Lab（火箭）",
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "currency": "USD",
       "status": "conditional",
       "price": {
-        "value": 54.21,
+        "value": 53.67,
         "currency": "USD",
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "source": "quote"
       },
       "priceRef": {
         "key": "ndx:RKLB",
-        "closeDate": "2026-12-28"
+        "closeDate": "2026-12-29"
       },
       "value": {
         "low": 18.06,
@@ -1163,7 +1163,7 @@
       ],
       "quality": "经营好于旧假设，股本和负债差于旧假设。两边相抵后，基准价仍低于现价。",
       "pricing": "2027 年合并收入假设 19.6 / 22.5 / 25.8 亿美元，其中铱星 8.6 / 9.0 / 9.3 亿。合并后净现金按接近零处理。",
-      "expectations": "若期末股价与报价相同，按基准 15 倍 PS 反推，每股收入需达到 3.614 USD。基准假设为 3.06，均非市场一致预期。",
+      "expectations": "若期末股价与报价相同，按基准 15 倍 PS 反推，每股收入需达到 3.578 USD。基准假设为 3.06，均非市场一致预期。",
       "risk": "最大反证：Neutron 首飞或复用再推迟一年以上。 发射业务毛利率继续下滑。三季度约 35%，是今年最低。 铱星整合、利息和摊销拖累盈利。 继续增发。前三季股权融资毛额已达 39.12 亿美元。",
       "assumptions": [
         "2027 年合并收入 ÷ 摊薄股数（7.30–7.60 亿股）",
@@ -1203,8 +1203,8 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-28/tencent-quotes.json",
-          "asOf": "2026-12-28"
+          "url": "research/data-refresh-2026-12-29/tencent-quotes.json",
+          "asOf": "2026-12-29"
         }
       ],
       "review": {
@@ -1218,18 +1218,18 @@
       "market": "ndx",
       "code": "TRI",
       "name": "汤森路透",
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "currency": "USD",
       "status": "conditional",
       "price": {
-        "value": 102.2,
+        "value": 102.17,
         "currency": "USD",
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "source": "quote"
       },
       "priceRef": {
         "key": "ndx:TRI",
-        "closeDate": "2026-12-28"
+        "closeDate": "2026-12-29"
       },
       "value": {
         "low": 66,
@@ -1295,7 +1295,7 @@
       ],
       "quality": "便宜价约 82.27 美元，先不买。",
       "pricing": "2026 年收入约 76 亿美元，2027 年按增约 7% 到 81.5 亿（推算）。每 100 美元收入约留 21.5 美元调整后利润。分给约 4.28 亿股，每股约 4.1 美元。省下的钱大多再投进人工智能。",
-      "expectations": "若期末股价与报价相同，按基准 28 倍 PE 反推，每股盈利需达到 3.650 USD。基准假设为 4.1，均非市场一致预期。",
+      "expectations": "若期末股价与报价相同，按基准 28 倍 PE 反推，每股盈利需达到 3.649 USD。基准假设为 4.1，均非市场一致预期。",
       "risk": "通用人工智能工具压低法律资料库价格。 遣散费、收购和模型花费让法律利润率下降。 2027 年加大投入，利润可能增长更慢。 卖掉印刷业务时给了最低回报支持，以后可能要付钱。",
       "assumptions": [
         "2027 年全年主业调整后每股盈利（美元，不含已卖印刷业务，员工股票已扣，推算）",
@@ -1347,8 +1347,8 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-28/tencent-quotes.json",
-          "asOf": "2026-12-28"
+          "url": "research/data-refresh-2026-12-29/tencent-quotes.json",
+          "asOf": "2026-12-29"
         }
       ],
       "review": {
