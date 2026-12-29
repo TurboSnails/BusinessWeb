@@ -9,11 +9,11 @@ import PlainCard from '../components/PlainCard'
 import PlainFold from '../components/PlainFold'
 import '../styles/guide-plain.css'
 import { localDay } from '../utils/date'
+import { THREE_QUESTIONS } from '../data/opportunityMethod'
 import {
   ADVANTAGES, BUSINESS_LINES, CAPABILITY_GAP, COURSE_STAGES, DAILY_HOURS, DEMAND_TRIAL, DEMAND_TRIAL_BUDGET,
-  DEMAND_TRIAL_GUESSES, DEMAND_TRIAL_SOURCES, DEMAND_TRIAL_STEPS, DESK_NOTES, EVIDENCE_TAGS, FOUR_WEEK_PLAN,
-  HALF_YEAR_TARGETS, MINDSET_SHIFT, OPPORTUNITY_FLOW, OPPORTUNITY_NOTE,
-  OPPORTUNITY_SCORE, PIPELINE_STEPS, PRINCIPLES, PROJECT_LAYERS, QUALITY_GATES, QUANT_CHECKLIST, RISKS,
+  DEMAND_TRIAL_DOUBTS, DESK_NOTES, EVIDENCE_TAGS, FOUR_WEEK_PLAN, HALF_YEAR_TARGETS, MINDSET_SHIFT,
+  PIPELINE_STEPS, PRINCIPLES, QUALITY_GATES, QUANT_CHECKLIST, RISKS,
   STRATEGY_CREED, STRATEGY_V1, STRATEGY_VERSION, THREE_ROLES, TIME_SHARES, WEEKLY_REVIEW, YEAR_GOALS,
   YEAR_GOALS_NOTE, courseStatus, currentStage, weekState,
 } from '../data/onePersonCompany'
@@ -110,14 +110,15 @@ export default function OnePersonCompany(): JSX.Element {
         <p className="opc-fine">{CAPABILITY_GAP}</p>
 </Chapter>
 
-      <Chapter id="opc-what" no={2} title="六个值得探索的方向" plain={`${BUSINESS_LINES.length} 个方向先小试，哪个有人付钱做哪个`} lead={<>匹配分是主观战略评估：能力、启动成本、变现路径和积累价值，不是盈利概率。不同时重投入，先小规模试，哪件有人付钱，时间和钱就往哪边挪。</>}>
+      <Chapter id="opc-what" no={2} title="六个值得探索的方向" plain={`${BUSINESS_LINES.length} 个方向先小试，哪个有人付钱做哪个`} lead={<>每个方向后面写着「查到现在」的结论，会跟着「找生意」更新。不同时重投入，先小规模试，哪件有人付钱，时间和钱就往哪边挪。</>}>
         <div className="opc-lines">
           {BUSINESS_LINES.map((b, i) => (
             <article key={b.name} className="opc-line">
               <span className="opc-line__no" aria-hidden="true">0{i + 1}</span>
               <h3>{b.name}</h3>
-              <p className="opc-line__role">{b.role} · 匹配 {b.match}</p>
+              <p className="opc-line__role">{b.role}</p>
               <p className="opc-line__detail">{b.detail}</p>
+              <p className="opc-line__found"><b>查到现在：</b>{b.found}</p>
             </article>
           ))}
         </div>
@@ -133,30 +134,9 @@ export default function OnePersonCompany(): JSX.Element {
         </Details>
 </Chapter>
 
-      <Chapter id="opc-radar" no={3} title="建立个人商机雷达" plain="像研究股票一样，持续找赚钱机会" lead={<>把商业机会当作可持续研究的对象，而不是等待灵感。围绕需求缺口、体验提升、技术进步、成本优势、信息差与结构性变化开展研究。</>}>
-        <p className="opc-flywheel" aria-label="商机流程">
-          {OPPORTUNITY_FLOW.map(s => <span key={s}>{s}</span>)}
-        </p>
-        <p className="opc-fine">{OPPORTUNITY_NOTE}</p>
-
-        <h3 className="opc-sub">商机评分模型</h3>
-        <dl className="opc-score">
-          {OPPORTUNITY_SCORE.map(c => (
-            <div key={c.name}>
-              <dt>{c.name}<span className="opc-score__w">{c.weight}%</span></dt>
-              <dd>{c.question}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="opc-fine">权重是初始建议，应随真实经营经验调整。商业复利：把一次经营沉淀成技术基础设施、用户、品牌、数据、渠道和自动化，让下一次验证更快、成本更低。</p>
-
-        <h3 className="opc-sub">像管理投资组合一样分层</h3>
-        <ul className="opc-layers">
-          {PROJECT_LAYERS.map(p => (
-            <li key={p.stage}><strong>{p.stage}</strong><span>{p.count}</span><span>{p.rule}</span></li>
-          ))}
-        </ul>
-        <p className="opc-fine">发现需求 ≈ 寻找低估资产；MVP ≈ 试探仓位；付费模式验证后再扩大投入；逻辑失效及时退出。</p>
+      <Chapter id="opc-radar" no={3} title="商机雷达" plain="先问三件事，有一件不行就放下">
+        <p className="opc-radar__text">看到一条路，先问线上三问：{THREE_QUESTIONS.map(q => q.name).join('、')}。过了再拿两把尺子量：真有人为这件事付出代价吗，有人要我的办法吗。从约人聊到做产品，手上同时最多两个。</p>
+        <p><Link className="tool-btn" to="/life/opportunities">看「找生意」：查过哪些、现在在看什么 →</Link></p>
 </Chapter>
 
       <Chapter id="opc-course" no={4} title="24 周怎么走" plain={`已上完 ${course.done} 课，还剩 ${course.total - course.done} 课`} lead={<>每周至少交一样能拿给别人看的东西。先发出去，再看要不要改，不囤工具，也不囤资料。</>}>
@@ -259,38 +239,17 @@ export default function OnePersonCompany(): JSX.Element {
         </ol>
 </Chapter>
 
-      <Chapter id="opc-trial" no={6} title={DEMAND_TRIAL.title} plain={`${DEMAND_TRIAL.status}：看别人抱怨什么，找需求`} lead={<>听人说有人靠 AI 翻亚马逊评论找到了没人做的细分需求。我不卖货，就把这个办法用在离我最近的地方：投资工具的差评、投诉和求助帖。这是商机雷达的第一次实操。</>}>
-        <p className="opc-trial__status"><span>{DEMAND_TRIAL.status}</span>{DEMAND_TRIAL.question}</p>
+      <Chapter id="opc-trial" no={6} title={DEMAND_TRIAL.title} plain={DEMAND_TRIAL.status} lead={<>原来想从投资工具的差评、投诉和求助帖里，找没人好好解决的需求。</>}>
+        <p className="opc-trial__status"><b>想弄清的问题：</b>{DEMAND_TRIAL.question}</p>
+        <h3 className="opc-sub">为什么建议先放着</h3>
+        <ul className="opc-trial__doubts">
+          {DEMAND_TRIAL_DOUBTS.map(d => <li key={d}>{d}</li>)}
+        </ul>
+        <h3 className="opc-sub">真要做，三个上限</h3>
         <ul className="opc-targets opc-trial__budget" aria-label="实验上限">
           {DEMAND_TRIAL_BUDGET.map(b => <li key={b.item}><strong>{b.limit}</strong><span>{b.item}</span></li>)}
         </ul>
-        <p className="opc-fine">三个上限先到哪个算哪个，到了就停下复盘：继续、调整还是退出。时间从「商机挖掘与市场验证」那份里出，一周约 3 小时。</p>
-
-        <h3 className="opc-sub">去哪儿听抱怨</h3>
-        <ul className="opc-risks">
-          {DEMAND_TRIAL_SOURCES.map(s => <li key={s.source}><strong>{s.source}</strong><span>{s.what}</span></li>)}
-        </ul>
-        <p className="opc-fine">只看公开内容，守各平台的条款；能手工抽样就不批量抓；不存用户名，引用的原话改写成匿名。</p>
-
-        <h3 className="opc-sub">五步，每步一道关</h3>
-        <ol className="opc-flow opc-trial__steps">
-          {DEMAND_TRIAL_STEPS.map((s, i) => (
-            <li key={s.name}>
-              <span className="opc-flow__no">{i + 1}</span>
-              <div><strong>{s.name}</strong><p>{s.detail}</p><p className="opc-trial__gate">关：{s.gate}</p></div>
-            </li>
-          ))}
-        </ol>
-
-        <h3 className="opc-sub">开始前先写下的猜想</h3>
-        <ul className="opc-checklist opc-trial__guesses">
-          {DEMAND_TRIAL_GUESSES.map(g => <li key={g}>{g}</li>)}
-        </ul>
-        <p className="opc-fine">先写下来，免得事后改口。猜中了不算通过，以第 3、5 关为准。</p>
-
-        <p className="opc-fine">
-          为什么先挑投资工具、不做亚马逊：我每天在用，<Link to="/invest">投资</Link>栏目里本来就有一堆工具；不压货，也不垫钱；挖出来的需求能直接接到「投资数据与研究工具」和「AI 垂直行业软件」两条线上。不管结果怎样，都算 2027 年「至少 10 次真实市场验证」的第 1 个，不通过就照实写不通过。这也是第 11–12 周「需求挖掘」「商业机会验证」的提前练习。
-        </p>
+        <p className="opc-fine">先到哪个算哪个，到了就停下复盘。要重启，先用新办法过一遍<Link to="/life/opportunities#opp-method">线上三问</Link>。</p>
 </Chapter>
 
       <Chapter id="opc-days" no={7} title="经营节奏与三年目标" plain="工资还是主业，目标分三年走" lead={<>工资还是主业，这些都在下班和周末里。下面时间分配是「将来每天有 {DAILY_HOURS} 小时经营时间」的示例；现在每周约 8–10 小时，比例先照这个练。</>}>

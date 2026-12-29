@@ -1,8 +1,9 @@
 import React, { useMemo, useState } from 'react'
-import { ArrowRight, Map, Footprints, Sunrise, Video, NotebookPen, BriefcaseBusiness } from 'lucide-react'
+import { ArrowRight, Map, Footprints, Sunrise, Video, NotebookPen, BriefcaseBusiness, Search } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import '../styles/hub-pages.css'
 import '../styles/lab-paths.css'
+import '../styles/opportunities.css'
 import { Fold, InkHero, Note, Page } from '../components/ui'
 import { buildRisk } from '../features/invest-desk/riskModel'
 import { selectPlanStatus } from '../features/investment-plan/selectors'
@@ -11,6 +12,7 @@ import { freedomProgress } from '../features/life/freedomProgress'
 import { WeeklyReview } from '../features/life/WeeklyReview'
 import { localDay } from '../utils/date'
 import { COURSE_STAGES, DESK_NOTES, OPC_TOTAL_WEEKS, OPC_WEEKS_DONE, THREE_ROLES, courseStatus, currentStage } from '../data/onePersonCompany'
+import { OPPORTUNITIES, stoppedWord, totalLeads } from '../data/opportunities'
 
 /** 整条路：只有「现在」一站在进行，工作和一人公司是同一阶段里的两条并行线 */
 const ROUTE: readonly { name: string; note: string; now?: boolean; goal?: boolean }[] = [
@@ -65,6 +67,25 @@ function CompanyCard(): JSX.Element {
         </ol>
       </Fold>
       <p className="life-actions"><Link className="tool-btn tool-btn--primary" to="/life/one-person-company">翻开我的一人公司笔记 →</Link></p>
+    </section>
+  )
+}
+
+/** 找生意：只放结论和每条什么时候停，细节在新页 */
+function OpportunityCard(): JSX.Element {
+  const { active, counts, next, talks } = OPPORTUNITIES
+  const stopped = stoppedWord()
+  return (
+    <section className="life-section" aria-labelledby="life-opportunity-title">
+      <div className="life-section__head">
+        <h2 id="life-opportunity-title"><Search aria-hidden="true" />找生意</h2>
+        <p className="life-section__desc">查了 {totalLeads()} 条路，放下 {counts.dropped} 条，{stopped && `细查后停下 ${stopped}，`}{talks === 0 ? '还没和一个客户聊过' : `和真人聊过 ${talks} 次`}。</p>
+      </div>
+      <p className="opp-home__next"><strong>建议先做：</strong>{next.title}。{next.how}</p>
+      <ul className="opp-home" aria-label="现在在看的">
+        {active.map(a => <li key={a.id}><strong>{a.name}</strong><span>什么时候停：{a.stop}</span></li>)}
+      </ul>
+      <p className="life-actions"><Link className="tool-btn" to="/life/opportunities">看全部 →</Link></p>
     </section>
   )
 }
@@ -130,6 +151,8 @@ export default function LifeLab(): JSX.Element {
       </ol>
 
       <CompanyCard />
+
+      <OpportunityCard />
 
       <WeeklyReview today={localDay()} />
 

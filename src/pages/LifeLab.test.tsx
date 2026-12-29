@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { RiskView } from '../features/invest-desk/riskModel'
 import LifeLab from './LifeLab'
+import { OPPORTUNITIES, totalLeads } from '../data/opportunities'
 
 const risk = vi.hoisted(() => ({ view: { status: 'empty' } as RiskView }))
 vi.mock('../features/invest-desk/riskModel', () => ({ buildRisk: () => risk.view }))
@@ -25,7 +26,8 @@ describe('LifeLab', () => {
   it('不展示 ***，不出现起始金额；400 万标明是个人目标', () => {
     const { container } = wrap()
     expect(container.textContent).not.toContain('***')
-    expect(container.textContent).not.toMatch(/300/)
+    // 找生意一块里的条数、价格会变，不算起始金额
+    expect((container.textContent ?? '').replace(container.querySelector('#life-opportunity-title')!.closest('section')!.textContent ?? '', '')).not.toMatch(/300/)
     expect(screen.getByText(/这是我个人的目标/)).toBeTruthy()
   })
 
@@ -39,17 +41,28 @@ describe('LifeLab', () => {
     const fold = container.querySelector('#life-company-title')?.closest('section')?.querySelector('details.ss-fold') as HTMLDetailsElement
     expect(fold.open).toBe(false)
     expect(fold.querySelector('ol[aria-label="六个阶段"]')).toBeTruthy()
-    expect(container.textContent).not.toMatch(/作业|分数|82|76/)
+    expect(container.querySelector('#life-company-title')!.closest('section')!.textContent).not.toMatch(/作业|分数|82|76/)
   })
 
-  it('路线入口顺序：一人公司 → 双线职业 → 人生规划 → 工具蓝图', () => {
+  it('路线入口顺序：一人公司 → 找生意 → 双线职业 → 人生规划 → 工具蓝图', () => {
     const { container } = wrap()
-    const ids = ['life-company-title', 'life-dual-track-title', 'life-planning-title', 'life-tools-title']
+    const ids = ['life-company-title', 'life-opportunity-title', 'life-dual-track-title', 'life-planning-title', 'life-tools-title']
     const heads = ids.map(id => container.querySelector(`#${id}`) as Node)
     heads.forEach(h => expect(h).toBeTruthy())
     for (let i = 1; i < heads.length; i++) {
       expect(heads[i - 1].compareDocumentPosition(heads[i]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     }
+  })
+
+  it('找生意：结论、先做什么、每条停的条件、看全部；不放级别代号', () => {
+    const { container } = wrap()
+    const block = container.querySelector('#life-opportunity-title')!.closest('section')!
+    expect(block.textContent).toContain(`查了 ${totalLeads()} 条路`)
+    expect(block.textContent).toContain(OPPORTUNITIES.next.title)
+    const rows = [...block.querySelectorAll('.opp-home li')].map(li => li.textContent)
+    expect(rows).toEqual(OPPORTUNITIES.active.map(a => `${a.name}什么时候停：${a.stop}`))
+    expect(screen.getByRole('link', { name: /看全部/ }).getAttribute('href')).toBe('/life/opportunities')
+    expect(block.textContent).not.toMatch(/\b[MSL]-?\d/)
   })
 
   it('五条详情链接齐全，蓝图标明未实测，人生解析标明需密码', () => {

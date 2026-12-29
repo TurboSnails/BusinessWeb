@@ -1,0 +1,444 @@
+{
+ "asOf": "2026-12-29",
+ "round": 69,
+ "startedOn": "2026-12-28",
+ "talks": 0,
+ "counts": {
+  "digging": 4,
+  "watching": 18,
+  "carded": 2,
+  "dropped": 105
+ },
+ "next": {
+  "title": "先找一个用 AI 写软件、写到一半卡住的人，问清楚卡在哪",
+  "how": "只请教，不报价。",
+  "why": "查过的路里，这条最快碰到真要花钱的人：客户说中文，全程能在线上做，用的也是我会的安卓和 AI。",
+  "noReply": "没人回，只说明这个找法不行，换个地方再找，不当成没有需求。"
+ },
+ "active": [
+  {
+   "id": "L-043",
+   "status": "digging",
+   "name": "接安卓小活，帮人收尾 AI 写到一半的软件",
+   "who": "自己用 AI 把软件做到一半的小老板，不是专职开发，卡在调试和上架。想直接买个小工具的，是我的推测，还没见到买家自己说。",
+   "seen": "闲鱼上「AI 编程与建站」的订单，2026 年上半年同比涨了 1732%，具体多少单没公布。公开说愿意花钱找人的，我只见到两位，情况也只是相近。",
+   "doubt": "活可能多，钱不一定多。闲鱼的 AI 卖家平均每月成交 897 元，已经有公司用 AI 做安卓定制，999 元起。",
+   "go": "有人说得出卡在哪、愿意花钱；闲鱼上同类前十家近期有成交",
+   "stop": "来问的都是我不做的活，或者同类前十家都没有成交",
+   "price": {
+    "min": 999,
+    "max": 1999,
+    "per": "单",
+    "note": "一家公司的公开标价，起步价"
+   },
+   "sources": [
+    {
+     "kind": "report",
+     "label": "IT之家：闲鱼 2026 上半年数据",
+     "url": "https://www.ithome.com/0/983/021.htm"
+    },
+    {
+     "kind": "price",
+     "label": "一家公司的安卓定制标价",
+     "url": "https://moges.cn/news-view-673.html"
+    }
+   ]
+  },
+  {
+   "id": "L-068",
+   "status": "digging",
+   "name": "帮 uni-app 应用过谷歌的代码门槛",
+   "who": "用 uni-app 做应用、上架 Google Play 的中文开发者。",
+   "seen": "谷歌要求，2027 年 2 月 15 日起，代码（DEX）超过 10 MB 的应用，优化、缩减、混淆三项都要到 25%，不达标可能影响曝光和发布。我拿空白的原生安卓应用试打过几个包：正常打开混淆，三项都在 86% 以上；把第三方库全部保留，就掉到 3%。uni-app 的应用还没试。",
+   "doubt": "只有几个月的窗口，框架官方也可能自己给出办法。我想用的办法是换成离线打包，用了付费原生插件的应用做不了。还没有人说愿意为这件事付钱。",
+   "go": "有人说还没过，没用付费原生插件，也愿意给我看后台截图",
+   "stop": "官方出了办法；拿 uni-app 应用试打，达不了标；来问的都用了付费原生插件；或者到 2027 年 1 月 25 日，还没有一个人说试过什么、卡在哪",
+   "price": {
+    "min": 1000,
+    "max": 1500,
+    "per": "单",
+    "note": "1000 元是框架官方付费支持的起价，1500 元是论坛里另一种活的报价，只能参照"
+   },
+   "sources": [
+    {
+     "kind": "official",
+     "label": "谷歌的应用质量要求",
+     "url": "https://support.google.com/googleplay/android-developer/answer/19029379?hl=en"
+    },
+    {
+     "kind": "price",
+     "label": "DCloud 付费技术支持",
+     "url": "https://ask.dcloud.net.cn/article/13015"
+    }
+   ]
+  },
+  {
+   "id": "L-095",
+   "status": "watching",
+   "name": "在小红书里卖付费小工具",
+   "who": "刷小红书的普通人，想马上做出一张图、一段祝福视频。这是推测，还没见到买家自己说。",
+   "seen": "12 月有报道说，小红书小工具的收费功能已经全量开放。买和用都在小红书里，我不用自己养服务器。",
+   "doubt": "只见到一个标价，2.9 元一份。没找到谁公开说过卖了多少，平台抽多少也没查到。",
+   "go": "我的账号能开收费，也有买家说得清为什么付钱",
+   "stop": "到 2027 年 1 月 28 日还找不到一款有人付钱的，或者半年内够不着开收费的条件。账号只是暂时用不了，先放着",
+   "price": {
+    "min": 2.9,
+    "max": 2.9,
+    "per": "份",
+    "note": "只见到这一个标价"
+   },
+   "sources": [
+    {
+     "kind": "report",
+     "label": "品玩：小工具收费功能全量开放",
+     "url": "https://www.pingwest.com/a/320714"
+    }
+   ]
+  },
+  {
+   "id": "L-047",
+   "status": "digging",
+   "name": "帮子女远程管长辈的安卓手机",
+   "who": "长辈误点弹窗，装进一堆软件。子女在外地，只能回家时清理。",
+   "seen": "四个互不相干的人写过自己为这件事花的时间，没有人说花过钱。",
+   "doubt": "手机自带的「纯净模式」免费，可能已经够用。给普通家庭用的正规技术办法，我还没找到。",
+   "go": "身边长辈真有这个麻烦，也为它花过钱；打开纯净模式还是挡不住",
+   "stop": "打开纯净模式就好了",
+   "price": {
+    "min": 158,
+    "max": 158,
+    "per": "人",
+    "note": "参照远程控制软件的专业版，158 元一年"
+   },
+   "sources": [
+    {
+     "kind": "price",
+     "label": "ToDesk 价格页",
+     "url": "https://www.todesk.com/pricing.html?product=remote&type=individual"
+    }
+   ]
+  },
+  {
+   "id": "L-059",
+   "status": "digging",
+   "name": "给小米手环做小程序",
+   "who": "想在手环上看书、玩小游戏的用户，学生多。",
+   "seen": "见到一款一两块钱的小程序，头两周卖出几十份。这是作者自己说的。",
+   "doubt": "单价太低，要做很多款才凑得出收入。安装还要靠第三方工具，厂家一收紧就卖不了。",
+   "go": "今年新开的店也有几百人付钱",
+   "stop": "新店都没几个人买",
+   "price": {
+    "min": 1.5,
+    "max": 3.99,
+    "per": "份",
+    "note": "看到的几款标价，没有逐个核实"
+   },
+   "sources": []
+  }
+ ],
+ "cards": [
+  {
+   "id": "OP-001",
+   "name": "把 LaTeX 讲义改成无障碍文件",
+   "status": "parked",
+   "market": "M2",
+   "solution": "S0",
+   "who": "美国公立高校的理工科老师。新规要求网上的课件能被读屏软件读出来，学校所属的公共机构，人口 5 万以上的 2027 年 4 月 26 日前要做到；人口不到 5 万，或者属于特别区的，晚一年。",
+   "found": "四位老师各自花时间改过，麻烦是真的。",
+   "why": [
+    "学校已经有人公开了免费的转换脚本",
+    "院校走签约供应商，有份联合合同每页 2.75 美元起",
+    "拿单和交付都要靠英文沟通"
+   ],
+   "restart": "有老师或院系主动说免费脚本处理不了，并愿意按份付钱。",
+   "sources": [
+    {
+     "kind": "official",
+     "label": "美国联邦公报：合规日期",
+     "url": "https://www.federalregister.gov/documents/2026/04/20/2026-07663/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web"
+    },
+    {
+     "kind": "official",
+     "label": "伯克利的教学指南",
+     "url": "https://rtl.berkeley.edu/accessible-stem-content"
+    },
+    {
+     "kind": "price",
+     "label": "弗吉尼亚高校联合合同价",
+     "url": "https://vheap.org/continual-engine/"
+    }
+   ]
+  },
+  {
+   "id": "OP-002",
+   "name": "帮小公司改好因隐私问题被驳回的安卓应用",
+   "status": "parked",
+   "market": "M2",
+   "solution": "S0",
+   "who": "应用被商店驳回、又没有专职安卓开发的国内小公司。",
+   "found": "五位开发者自己花时间改过，麻烦是真的。但他们都会写代码，不是我想找的那种小公司。",
+   "why": [
+    "没找到任何人花钱请个人来改",
+    "不少只要补一段说明、改一项配置就能过",
+    "小米在上架和更新时免费给检测报告"
+   ],
+   "restart": "看到有人真的付钱请个人改过，或者有被驳回的开发者主动说愿意付钱。",
+   "sources": [
+    {
+     "kind": "official",
+     "label": "小米的隐私合规检测",
+     "url": "https://dev.mi.com/xiaomihyperos/app-distribute/app-privacy-service"
+    }
+   ]
+  }
+ ],
+ "practice": {
+  "status": "建议，还没开始",
+  "what": "学做能替人干活、出了错会停下来的 AI Agent，边学边写",
+  "why": "有篇报道说，有人替一家公司做自动录单，做出来了，项目却没成：对方追问稳不稳定、出了问题谁负责、以后谁来维护。人物没核实。会做演示的人多，能让它长期不出错的少，这句是我的推测。",
+  "steps": [
+   {
+    "name": "自动录单",
+    "pass": "让程序往网页后台录 100 张单，中途故意断网，最后正好 100 张，一张不多，一张不少。"
+   },
+   {
+    "name": "做进安卓应用",
+    "pass": "手机应用里的 Agent 能调用工具，再反过来让手机里的 AI 助手能用我应用的功能。"
+   },
+   {
+    "name": "接上飞书",
+    "pass": "在飞书里发一句话就开始录单，结果写回表格。"
+   }
+  ],
+  "writing": "每做完一个，写一篇免费的中文文章，只写自己真踩过的坑。有陌生人追着问，再谈付费教程或接单。",
+  "review": "三个练习和文章都发出去三个月，还没有一个陌生人来问，就停下来重想。",
+  "sources": [
+   {
+    "kind": "report",
+    "label": "定焦One：替企业做 AI 落地的人",
+    "url": "https://www.woshipm.com/?p=6442702"
+   },
+   {
+    "kind": "official",
+    "label": "安卓 AppFunctions 文档",
+    "url": "https://developer.android.com/ai/appfunctions?hl=zh-cn"
+   },
+   {
+    "kind": "price",
+    "label": "同类小册：129 元，570 人加入",
+    "url": "https://juejin.cn/book/7626976407423303731"
+   }
+  ]
+ },
+ "droppedPicks": [
+  {
+   "id": "L-121",
+   "name": "把运动记录搬到别的手表",
+   "why": "2023 年就有人做了，一次收 19.9 或 29.9 元，到现在还在更新。",
+   "sources": [
+    {
+     "kind": "price",
+     "label": "同类工具价格",
+     "url": "https://www.fitconverter.com/pay.html"
+    }
+   ]
+  },
+  {
+   "id": "L-053",
+   "name": "农资店的农药台账",
+   "why": "店里必须留台账，但已经有免费的官方系统。",
+   "sources": [
+    {
+     "kind": "report",
+     "label": "澎湃：农药进销存软件",
+     "url": "https://m.thepaper.cn/newsDetail_forward_26221489"
+    }
+   ]
+  },
+  {
+   "id": "L-082",
+   "name": "把平板锁成点餐机、展示屏",
+   "why": "老牌软件一台 8.90 欧元买断，还有免费开源的替代品。",
+   "sources": [
+    {
+     "kind": "price",
+     "label": "Fully Kiosk 价格",
+     "url": "https://www.fully-kiosk.com/en/"
+    }
+   ]
+  },
+  {
+   "id": "L-055",
+   "name": "宠物诊所的病历系统",
+   "why": "已经有成套软件，一款标价每台 1900 元。功能多，我猜一个人追不上。",
+   "sources": [
+    {
+     "kind": "price",
+     "label": "同类软件价格",
+     "url": "https://www.xunde.org/4"
+    }
+   ]
+  },
+  {
+   "id": "L-108",
+   "name": "把本站当股票软件卖",
+   "why": "给出具体买卖建议再收钱，要证券投资咨询资格，个人拿不到。",
+   "sources": [
+    {
+     "kind": "official",
+     "label": "证监会公告〔2012〕40 号",
+     "url": "https://www.gov.cn/gongbao/content/2013/content_2371606.htm"
+    }
+   ]
+  },
+  {
+   "id": "L-006",
+   "name": "拼豆门店和材料",
+   "why": "店已经开多了，一家店的单价从 49 元掉到 19.9 元。",
+   "sources": [
+    {
+     "kind": "report",
+     "label": "央广网：拼豆店降价",
+     "url": "https://www.cnr.cn/mspd/sywzl/20261026/t20261026_527853058.shtml"
+    }
+   ]
+  },
+  {
+   "id": "L-048",
+   "name": "在平台上卖 AI Skill",
+   "why": "免费的很多。见到三位卖出去过的：两位靠自己带来的买家，一位头一天有人买，后来平台不再推荐，只能等人来搜。",
+   "sources": []
+  },
+  {
+   "id": "L-020",
+   "name": "给美国小地方政府改无障碍文件",
+   "why": "全程英文沟通，供应商已经很多。",
+   "sources": []
+  }
+ ],
+ "lessons": [
+  {
+   "name": "先查有没有免费的",
+   "text": "放下的里面，「已经有人做了」最多。先搜五分钟，比先写一周代码省事。"
+  },
+  {
+   "name": "有标价，不等于有人买",
+   "text": "市场里能看到很多标价，真正查得到销量的很少。查不到就写查不到。"
+  },
+  {
+   "name": "帖子要看到最后一条",
+   "text": "有一次只看到「计划支持」就以为有空位，其实对手早就上线了。"
+  },
+  {
+   "name": "写完让另一个 AI 对原文",
+   "text": "第一批 17 条证据，对照原网页后有 11 条要改。"
+  }
+ ],
+ "dropped": {
+  "L-001": "unfit",
+  "L-002": "taken",
+  "L-003": "unfit",
+  "L-004": "unfit",
+  "L-005": "unfit",
+  "L-006": "small",
+  "L-007": "unfit",
+  "L-008": "late",
+  "L-009": "nobuyer",
+  "L-010": "taken",
+  "L-011": "late",
+  "L-012": "taken",
+  "L-013": "taken",
+  "L-014": "small",
+  "L-015": "taken",
+  "L-016": "late",
+  "L-017": "unfit",
+  "L-018": "small",
+  "L-020": "unfit",
+  "L-021": "taken",
+  "L-022": "taken",
+  "L-023": "taken",
+  "L-025": "taken",
+  "L-026": "taken",
+  "L-027": "late",
+  "L-028": "unfit",
+  "L-029": "taken",
+  "L-030": "taken",
+  "L-031": "taken",
+  "L-032": "taken",
+  "L-033": "unfit",
+  "L-034": "nobuyer",
+  "L-035": "taken",
+  "L-036": "unfit",
+  "L-037": "unfit",
+  "L-038": "taken",
+  "L-041": "small",
+  "L-042": "taken",
+  "L-045": "taken",
+  "L-046": "taken",
+  "L-048": "small",
+  "L-049": "unfit",
+  "L-050": "taken",
+  "L-052": "nobuyer",
+  "L-053": "taken",
+  "L-054": "nobuyer",
+  "L-055": "taken",
+  "L-056": "taken",
+  "L-057": "rule",
+  "L-058": "unfit",
+  "L-060": "taken",
+  "L-061": "taken",
+  "L-063": "contest",
+  "L-064": "contest",
+  "L-066": "taken",
+  "L-067": "taken",
+  "L-070": "late",
+  "L-071": "taken",
+  "L-072": "late",
+  "L-073": "nobuyer",
+  "L-074": "taken",
+  "L-075": "small",
+  "L-076": "late",
+  "L-077": "rule",
+  "L-078": "nobuyer",
+  "L-080": "taken",
+  "L-082": "taken",
+  "L-084": "taken",
+  "L-085": "contest",
+  "L-087": "small",
+  "L-088": "nobuyer",
+  "L-089": "nobuyer",
+  "L-090": "small",
+  "L-091": "nobuyer",
+  "L-092": "unfit",
+  "L-093": "nobuyer",
+  "L-094": "nobuyer",
+  "L-096": "contest",
+  "L-097": "small",
+  "L-098": "contest",
+  "L-099": "contest",
+  "L-100": "contest",
+  "L-101": "contest",
+  "L-102": "contest",
+  "L-103": "contest",
+  "L-104": "contest",
+  "L-105": "contest",
+  "L-106": "unfit",
+  "L-107": "small",
+  "L-108": "rule",
+  "L-113": "taken",
+  "L-114": "taken",
+  "L-115": "taken",
+  "L-116": "taken",
+  "L-117": "taken",
+  "L-118": "taken",
+  "L-119": "taken",
+  "L-120": "taken",
+  "L-121": "taken",
+  "L-122": "taken",
+  "L-125": "taken",
+  "L-126": "rule",
+  "L-127": "small",
+  "L-128": "taken",
+  "L-129": "taken"
+ }
+}

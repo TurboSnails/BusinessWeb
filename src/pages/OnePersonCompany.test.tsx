@@ -52,23 +52,29 @@ describe('OnePersonCompany 页面', () => {
       'AI 垂直行业软件 / SaaS', 'AI 企业自动化服务', '投资数据与研究工具',
       'AI 教育与技术自媒体', '小众电商与供需挖掘', 'AI 音乐、MV 与短剧',
     ]) expect(screen.getByRole('heading', { level: 3, name: b })).toBeTruthy()
-    expect(screen.getByRole('heading', { level: 2, name: /建立个人商机雷达/ })).toBeTruthy()
+    expect(screen.getByRole('heading', { level: 2, name: /三、商机雷达/ })).toBeTruthy()
     expect(screen.getByRole('heading', { level: 3, name: '2027—2029' })).toBeTruthy()
     expect(document.querySelectorAll('.opc-gates li')).toHaveLength(6)
     expect(document.querySelectorAll('.opc-evidence > div')).toHaveLength(5)
-    expect(document.querySelectorAll('.opc-score > div')).toHaveLength(7)
+    expect(document.querySelectorAll('.opc-line__found')).toHaveLength(6)
     expect(document.querySelectorAll('.opc-years li')).toHaveLength(3)
   })
 
-  it('需求挖掘实验：标为计划，写明三个上限、五道关和事先写下的猜想', () => {
+  it('需求挖掘实验：建议先放着，写明两条理由和三个上限；雷达和实验都指到新页', () => {
     wrap()
     const trial = document.getElementById('opc-trial')!
-    expect(trial.textContent).toMatch('计划，还没开始')
-    for (const b of ['6 周', '20 小时', '500 元']) expect(trial.textContent).toMatch(b)
-    expect(trial.querySelectorAll('.opc-trial__steps li')).toHaveLength(5)
-    expect(trial.querySelectorAll('.opc-trial__gate')).toHaveLength(5)
-    expect(trial.querySelectorAll('.opc-trial__guesses li')).toHaveLength(3)
+    expect(trial.textContent).toMatch('还没开始；按新办法重看，建议先放着')
+    for (const b of ['6 周', '20 小时', '500 元', '证券投资咨询资格', '条款没核实清楚']) expect(trial.textContent).toMatch(b)
+    expect(trial.querySelectorAll('.opc-trial__doubts li')).toHaveLength(2)
+    expect(trial.querySelector('a[href^="/life/opportunities"]')).toBeTruthy()
+    expect(document.querySelector('#opc-radar a[href="/life/opportunities"]')).toBeTruthy()
     expect(screen.getByRole('link', { name: '需求实验' }).getAttribute('href')).toBe('#opc-trial')
+  })
+
+  it('没有凭感觉打的分，章节号连续', () => {
+    const { container } = wrap()
+    expect(container.textContent).not.toMatch(/匹配|评分模型|观察池/)
+    expect([...container.querySelectorAll('.pf-summary h2')].map(h => h.textContent!.match(/^([一二三四五六七])、/)?.[1]).filter(Boolean).join('')).toBe('一二三四五六七')
   })
 
   it('当前阶段默认展开、标为 step，其余收起', () => {

@@ -368,68 +368,13 @@
   color: var(--text-secondary);
 }
 
-/* 商机评分 */
-.opc-score {
-  max-width: 720px;
-  margin: 0;
-}
-
-.opc-score > div {
-  display: grid;
-  grid-template-columns: minmax(10em, 14em) 1fr;
-  gap: 12px 20px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--hub-rule);
+.opc-line__found {
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--hub-rule);
   font-size: 0.9375rem;
-  line-height: 1.7;
-}
-
-.opc-score dt {
+  line-height: 1.75;
   color: var(--text-primary);
-  font-weight: 600;
-}
-
-.opc-score__w {
-  margin-left: 8px;
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
-  color: var(--warm-ink);
-}
-
-.opc-score dd {
-  margin: 0;
-  color: var(--text-secondary);
-}
-
-/* 项目分层 */
-.opc-layers {
-  max-width: 640px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.opc-layers li {
-  display: grid;
-  grid-template-columns: 7em 5.5em 1fr;
-  gap: 12px;
-  padding: 10px 0;
-  border-bottom: 1px dashed var(--hub-rule);
-  font-size: 0.9375rem;
-  line-height: 1.6;
-}
-
-.opc-layers strong {
-  font-weight: 600;
-}
-
-.opc-layers span:first-of-type {
-  font-family: var(--font-hand);
-  color: var(--warm-ink);
-}
-
-.opc-layers span:last-of-type {
-  color: var(--text-secondary);
 }
 
 /* 三年目标 */
@@ -850,43 +795,22 @@
   color: var(--text-tertiary);
 }
 
-/* 需求挖掘实验：状态印、上限、每步的关、开始前的猜想 */
-.opc-trial__status {
-  max-width: 720px;
-  margin: 0 0 20px;
+/* 商机雷达、需求挖掘实验 */
+.opc-radar__text,
+.opc-trial__status,
+.opc-trial__doubts {
+  max-width: 46em;
+  margin: 0 0 16px;
   line-height: 1.8;
 }
 
-.opc-trial__status span {
-  display: inline-block;
-  margin-right: 10px;
-  padding: 0 8px;
-  border: 1px solid var(--accent-warm);
-  border-radius: var(--radius-sm);
-  font-size: 0.8125rem;
-  color: var(--warm-ink);
-  transform: rotate(-2deg);
+.opc-trial__doubts {
+  padding-left: 1.2em;
 }
 
 .opc-trial__budget {
   max-width: 480px;
   margin-bottom: 8px;
-}
-
-.opc-flow p.opc-trial__gate {
-  color: var(--text-primary);
-}
-
-.opc-trial__guesses {
-  grid-template-columns: 1fr;
-  max-width: 720px;
-  font-family: var(--font-hand);
-  font-size: 1.0625rem;
-  line-height: 1.8;
-}
-
-.opc-trial__guesses li::before {
-  content: '？';
 }
 
 .opc-plan {
@@ -1033,8 +957,6 @@
     margin-top: 8px;
   }
 
-  .opc-score > div,
-  .opc-layers li,
   .opc-principles li {
     grid-template-columns: 1fr;
     gap: 2px;

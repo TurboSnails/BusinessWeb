@@ -1,5 +1,11 @@
 # BusinessWeb 协作约定
 
+## 商机研究
+
+- **挖商机、判断一个生意想法、更新自由之路「找生意」，或换电脑后接着做**：动手前先读 `.agents/skills/opportunity-mining/SKILL.md`。研究记录在私有仓库 BizLode，新机会先进 BizLode，再上网站。
+- **改 `src/data/opportunities.json` 之前**，先读 `.agents/skills/opportunity-mining/references/publish.md`：哪些能公开，哪些不能。本仓库是公开的，推上去就收不回来。
+- **提交之前**跑 `node .agents/skills/opportunity-mining/scripts/opportunity.mjs check`，**推送之前**跑同一条加 `--push`，返回 0 才继续。提交说明同样不写人和地点。
+
 ## 发布
 
 - **只推 `main`。** 推送后两站自动更新：
