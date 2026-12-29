@@ -651,3 +651,17 @@ def test_nothing_in_the_flow_writes_to_git(study, monkeypatch):
     study, _, _ = judged(study, k)
     mine = [c for c in seen if c[0] == "git" and "user.name=t" not in c]
     assert mine and {c[1] for c in mine} <= R._READ_ONLY_GIT
+
+
+@pytest.mark.parametrize("name, value, text", [
+    ("x.dd_worse_pp", -2.2e-14, "+0.00 个百分点"),
+    ("e.dd_worse_pp.from2001", 2.2e-14, "+0.00 个百分点"),
+    ("e.cagr_pp.from2010h2", 0.6502355, "+0.65 个百分点"),
+    ("e.level.cagr", 0.1025, "10.25%"),
+    ("e.s_maxdd.2020", -0.342, "-34.20%"),
+    ("s.maxdd", -1e-9, "0.00%"),
+    ("p.shift", 1 / 6, "0.1667"),
+    ("e.exits", 6.0, "6"),
+])
+def test_numbers_in_the_report_are_readable(name, value, text):
+    assert S._fmt(name, value) == text

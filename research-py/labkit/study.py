@@ -1161,11 +1161,11 @@ def _read_replica(path: Path) -> dict[str, float | None]:
 def _fmt(name: str, value: float | None) -> str:
     if value is None:
         return "缺"
-    base = name.split("@")[0]
-    if base.endswith("_pp"):
-        return f"{value:+.2f} 个百分点"
-    if base.split(".")[-1] in ("cagr", "maxdd", "vol", "mean", "median", "win_rate", "worst"):
-        return f"{100 * value:.2f}%"
+    parts = name.split("@")[0].split(".")                  # 研究自带的指标可以在后面再写一段，例如 e.cagr_pp.from2001
+    if any(p.endswith("_pp") for p in parts):
+        return f"{round(value, 2) + 0.0:+.2f} 个百分点"     # + 0.0 去掉负零
+    if any(p.endswith(("cagr", "maxdd")) or p in ("vol", "mean", "median", "win_rate", "worst") for p in parts):
+        return f"{round(100 * value, 2) + 0.0:.2f}%"
     return f"{value:.4g}"
 
 
