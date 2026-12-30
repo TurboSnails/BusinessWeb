@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useRef, useState } from 'react'
+import React, { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { BookOpen, Bot, ChartLine, Compass, House, Info, Menu, LayoutGrid, Search, Star, X, type LucideIcon } from 'lucide-react'
 import { NAV_ITEMS, isNavActive } from '../data/siteMap'
@@ -34,7 +34,7 @@ function setInert(el: Element | null, on: boolean): void {
 }
 
 export default function Header(): JSX.Element {
-  const { pathname, search, hash } = useLocation()
+  const { pathname, search, hash, key } = useLocation()
   const theme = useThemeName()
   const [open, setOpen] = useState(false)
   const [pinsOpen, setPinsOpen] = useState(false)
@@ -44,18 +44,38 @@ export default function Header(): JSX.Element {
       : false,
   )
   const palette = useCommandPalette()
-  const mega = useHoverPeek<true>()
+  // 顶栏链接也可直接点击，给点击留出时间，侧栏仍然快速展开。
+  const mega = useHoverPeek<true>(320)
   const { close: closeMega } = mega
   const toggleRef = useRef<HTMLButtonElement>(null)
   const drawerRef = useRef<HTMLElement>(null)
   const wasOpen = useRef(false)
+  const marker = useRef<HTMLSpanElement>(null)
+  const lastLink = useRef<HTMLElement | null>(null)
+
+  // 只移动选中底色。用当前布局下两个链接的位置，避免窗口缩放后从旧坐标滑入。
+  useLayoutEffect(() => {
+    const chip = marker.current
+    const previous = lastLink.current
+    lastLink.current = chip?.parentElement ?? null
+    if (!chip?.animate || !previous || previous === lastLink.current || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+    const from = previous.getBoundingClientRect()
+    const to = chip.getBoundingClientRect()
+    if (!from.width || !to.width || from.top !== to.top) return
+    chip.animate([
+      { transform: `translateX(${from.left - to.left}px) scaleX(${from.width / to.width})` },
+      { transform: 'none' },
+    ], { duration: 240, easing: 'cubic-bezier(.22, 1, .36, 1)' })
+  }, [pathname])
+
+  // 懒加载期间保留已展开的菜单，等目标页就绪再一起切换。
+  useLayoutEffect(() => { closeMega() }, [key, closeMega])
 
   // 路由变化时关闭抽屉
   useEffect(() => {
     setOpen(false)
     setPinsOpen(false)
-    closeMega()
-  }, [pathname, search, closeMega])
+  }, [pathname, search])
 
   // 窄屏：搜索按钮 aria-label 不带快捷键
   useEffect(() => {
@@ -163,8 +183,14 @@ export default function Header(): JSX.Element {
                 to={item.path}
                 className={active ? 'site-nav__link is-active' : 'site-nav__link'}
                 aria-current={active ? 'page' : undefined}
-                {...(item.path === '/invest' ? { onPointerEnter: (e: React.PointerEvent) => mega.peek(true, e), onPointerLeave: mega.leave, onClick: closeMega } : {})}
+                {...(item.path === '/invest' ? {
+                  onPointerEnter: (e: React.PointerEvent) => mega.peek(true, e),
+                  onPointerDown: mega.keep,
+                  onPointerLeave: mega.leave,
+                  onClick: mega.keep,
+                } : {})}
               >
+                {active && <span className="site-nav__marker" aria-hidden="true" ref={marker} />}
                 {item.label}
               </Link>
             )
@@ -172,6 +198,7 @@ export default function Header(): JSX.Element {
         </nav>
 
         <div className="site-header__tools">
+          <PinButton />
           {!narrow && <button
             type="button"
             className="site-search-btn"
@@ -184,7 +211,6 @@ export default function Header(): JSX.Element {
             <span className="site-search-btn__text">搜索全站</span>
             <kbd className="site-search-btn__kbd" aria-hidden="true">{SHORTCUT.keys}</kbd>
           </button>}
-          <PinButton />
           <SkyButton />
         </div>
       </div>

@@ -1,7 +1,14 @@
 /* 投资区外壳下所有页面共用的外观（组件 InvestShell）：不改内容，只统一页名、面包屑和页宽。
    色系来自 index.css，与网站首页一致；页面自己的样式仍在各自的 css。 */
-:root:has(.ivs) .site-header__bar { max-width: var(--ivs-max); }
+/* 投资侧栏只拓宽正文，主导航维持全站相同的点击位置。 */
 :root { --ivs-rail: 228px; --ivs-max: calc(var(--page-max) + 228px + 32px); }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .ivs__rail, .ivs__bar, .inv-mast { animation: invest-enter var(--dur-2) var(--ease-out); }
+}
+@keyframes invest-enter {
+  from { opacity: .82; transform: translateY(6px); }
+}
 
 /* 面包屑收成一行小字，不再套框 */
 .ivs .section-chrome { padding-top: 14px; }

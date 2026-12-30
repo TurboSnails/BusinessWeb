@@ -9,12 +9,17 @@
 
 .site-nav { display: none; }
 .site-nav__link {
+  position: relative; isolation: isolate;
   display: inline-flex; align-items: center; min-height: 38px; padding: 0 clamp(10px, 1.15vw, 18px);
   border-radius: var(--radius-full); color: var(--text-note); font-size: .94rem; font-weight: 500;
   text-decoration: none; white-space: nowrap; transition: background-color var(--dur-1), color var(--dur-1);
 }
-.site-nav__link:hover { background: var(--bg-primary); color: var(--text-primary); }
-.site-nav__link.is-active { color: var(--accent-text); background: var(--accent-soft); font-weight: 650; }
+.site-nav__link:not(.is-active):hover { background: var(--bg-primary); color: var(--text-primary); }
+.site-nav__link.is-active { color: var(--accent-text); font-weight: 650; }
+.site-nav__marker {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--accent-soft); border-radius: inherit; transform-origin: left center;
+}
 
 .site-search-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 0 10px 0 13px; border: 1px solid transparent; border-radius: var(--radius-full); background: var(--bg-primary); color: var(--text-note); font-size: 14px; transition: border-color var(--dur-1); }
 .site-search-btn:hover { border-color: var(--accent); color: var(--text-primary); }

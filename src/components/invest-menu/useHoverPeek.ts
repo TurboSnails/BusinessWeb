@@ -9,7 +9,7 @@ const AIMING = 280
 const CLOSE = 220
 
 /** 鼠标指到就弹出、离开就收回；触屏和键盘不受影响 */
-export function useHoverPeek<T>(): {
+export function useHoverPeek<T>(openDelay = OPEN): {
   value: T | null
   peek: (next: T | null, e: PointerEvent) => void
   keep: () => void
@@ -32,8 +32,8 @@ export function useHoverPeek<T>(): {
       if (e.pointerType !== 'mouse') return
       const aiming = e.clientX - lastX.current > 3
       lastX.current = e.clientX
-      later(next, shown.current ? (aiming ? AIMING : SWITCH) : OPEN)
-    }, [later]),
+      later(next, shown.current ? (aiming ? AIMING : SWITCH) : openDelay)
+    }, [later, openDelay]),
     keep: useCallback(() => window.clearTimeout(timer.current), []),
     leave: useCallback(() => later(null, CLOSE), [later]),
     close: useCallback(() => { window.clearTimeout(timer.current); set(null) }, [set]),

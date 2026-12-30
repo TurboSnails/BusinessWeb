@@ -44,6 +44,35 @@ describe('Header', () => {
     expect(active.map(a => a.textContent)).toEqual(['投资'])
   })
 
+  it('点击投资时取消悬停计时，选中底色跟随当前栏目', async () => {
+    vi.useFakeTimers()
+    try {
+      renderAt('/')
+      const nav = screen.getByRole('navigation', { name: '主导航' })
+      const link = within(nav).getByRole('link', { name: '投资' })
+      expect(nav.querySelector('.site-nav__marker')?.parentElement?.textContent).toBe('首页')
+      fireEvent.pointerOver(link, { pointerType: 'mouse' })
+      await act(() => vi.advanceTimersByTimeAsync(180))
+      fireEvent.pointerDown(link, { pointerType: 'mouse' })
+      await act(() => vi.advanceTimersByTimeAsync(400))
+      expect(screen.queryByRole('group', { name: '投资的全部功能' })).toBeNull()
+      fireEvent.click(link)
+      expect(nav.querySelector('.site-nav__marker')?.parentElement).toBe(link)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('停在投资上仍可展开菜单，点击进入投资页后收起', async () => {
+    renderAt('/')
+    const nav = screen.getByRole('navigation', { name: '主导航' })
+    const link = within(nav).getByRole('link', { name: '投资' })
+    fireEvent.pointerOver(link, { pointerType: 'mouse' })
+    await screen.findByRole('group', { name: '投资的全部功能' })
+    fireEvent.click(link)
+    expect(screen.queryByRole('group', { name: '投资的全部功能' })).toBeNull()
+  })
+
   it('未知路径没有高亮项且不报错', () => {
     renderAt('/nope')
     const nav = screen.getByRole('navigation', { name: '主导航' })
