@@ -277,7 +277,7 @@ describe('RecentUpdates', () => {
     render(<MemoryRouter><RecentUpdates /></MemoryRouter>)
     expect(screen.getAllByRole('listitem')).toHaveLength(5)
     for (const update of SITE_UPDATES.slice(0, 5)) {
-      expect(screen.getByRole('link', { name: update.title }).getAttribute('href')).toBe(update.href)
+      expect(screen.getByRole('link', { name: `${update.date} ${update.title}` }).getAttribute('href')).toBe(update.href)
       expect(screen.getByText(update.description)).toBeTruthy()
     }
   })

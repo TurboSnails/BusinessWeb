@@ -98,7 +98,7 @@
   --panel-wash: var(--bg-card);
 }
 
-.hub-shortcuts svg:first-child, .hub-works svg:first-child, .about-list svg {
+.hub-shortcuts svg:first-child, .hub-works svg:first-child {
   color: var(--panel-ink);
   background: var(--panel-tint);
   padding: 9px;
@@ -925,42 +925,6 @@ table:not(:has([colspan], [rowspan])):has(> tbody > tr:first-child > .num:nth-ch
 .comments-link { min-height: 32px; padding: 0; border: 0; background: none; color: var(--accent-ink); font: inherit; cursor: pointer; }
 .comments-link.is-danger { color: var(--up-ink); }
 .comments-link.is-muted { color: var(--text-secondary); }
-
-/* 关于页 */
-.about-intro { margin: var(--space-7) 0; }
-.about-lead { margin: 0 0 var(--space-5); color: var(--text-secondary); line-height: 1.75; }
-.about-subhead { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: 1.36rem; }
-.about-subhead svg { color: var(--accent); width: 23px; height: 23px; }
-.about-comments { scroll-margin-top: calc(var(--header-offset) + 16px); }
-.about-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  list-style: none;
-  margin: 0 0 var(--space-7);
-  padding: 0;
-  color: var(--text-secondary);
-  line-height: 1.8;
-  font-size: .94rem;
-}
-@media (max-width: 639px) { .about-list { grid-template-columns: 1fr; } }
-.about-list li {
-  position: relative;
-  padding: 20px;
-  background: var(--panel-wash);
-  border: 1px solid var(--panel-tint);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-}
-.about-list li:hover { border-color: var(--panel-ink); }
-.about-list .about-link { display: flex; align-items: center; gap: 10px; color: var(--text-primary); margin-bottom: 12px; font-size: 1.05rem; font-weight: 650; }
-.about-list .about-link::before { content: "↗"; order: 1; margin-left: auto; color: var(--panel-ink); }
-.about-list .about-link::after { content: ""; position: absolute; inset: 0; }
-.about-link { color: var(--accent-ink); font-weight: 500; text-decoration: none; }
-.about-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-.about-gap { margin-bottom: var(--space-5); }
-.about-ext { border-radius: var(--radius-full); }
-.about-comments { margin-top: var(--space-7); }
 
 /* ---------- 折叠块（details > summary）统一指示 ----------
    很多 summary 改成 flex / grid 后浏览器自带三角消失，看起来像普通文字。

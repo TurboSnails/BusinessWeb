@@ -1,73 +1,123 @@
-import React from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import {
+  ArrowRight, BookOpen, ChartLine, ChevronLeft, ChevronRight, DatabaseBackup, ExternalLink,
+  Flower2, Info, MessageCircle, Network, NotebookPen, Quote,
+} from 'lucide-react'
 import ChapterComments from '../components/ChapterComments'
 import RecentUpdates from '../components/RecentUpdates'
-import { ExternalLink, AlertCircle, Compass, BookOpen, MessageCircle, ArrowRight, ChartPie, Bot, Map, NotebookPen } from 'lucide-react'
+import { Page } from '../components/ui'
 import { SECTIONS } from '../data/siteMap'
 import { QUOTES } from '../data/quotes'
-import { Callout, InkHero, Page } from '../components/ui'
 import LocalBackupPanel from '../features/local-backup/LocalBackupPanel'
+import { LakeHeader } from '../features/sky/LakeHeader'
+import { isWide } from '../hooks/useWide'
+import { SITE_ORIGIN } from '../utils/seo'
+import '../styles/about.css'
 
-const SECTION_ICONS = { invest: ChartPie, ai: Bot, life: Map, blog: NotebookPen }
+const SECTION_ICONS = { invest: ChartLine, ai: Network, life: Flower2, blog: NotebookPen }
+const commentsUrl = `${SITE_ORIGIN}/about#about-comments`
 
-export default function About(): JSX.Element {
+function SectionLinks() {
+  return <nav className="about-links" aria-label="浏览栏目">
+    {SECTIONS.map(section => {
+      const Icon = SECTION_ICONS[section.art]
+      return (
+        <Link key={section.path} to={section.path} aria-description={section.desc}>
+          <span className="about-links__icon"><Icon size={20} aria-hidden="true" /></span>
+          <span>{section.label}<small>{section.short}</small></span>
+          <ChevronRight size={16} aria-hidden="true" />
+        </Link>
+      )
+    })}
+  </nav>
+}
+
+function Quotes() {
+  const [index, setIndex] = useState(0)
+  const [showAll, setShowAll] = useState(isWide)
+  const step = (by: number) => setIndex(current => (current + by + QUOTES.length) % QUOTES.length)
+
   return (
-    <Page className="about-page">
-      {/* 站点介绍 */}
-      <InkHero
-        variant="sub"
-        artwork="about"
-        title="关于「Live」"
-        line="这是《正念投资》作者的个人站。"
-        hand="一个普通程序员关于钱、技术与自由生活的长期实验。"
-        acts={<>
-          <Link to="/first-book" className="ss-btn ss-btn--primary">读我的书 <ArrowRight size={16} aria-hidden="true" /></Link>
-          <a className="ss-btn ss-btn--ghost" href="#about-comments"><MessageCircle size={16} aria-hidden="true" />留言</a>
-        </>}
-      />
-      <section className="about-intro">
-        <h2 className="about-subhead"><Compass aria-hidden="true" />从这里逛逛</h2>
-        <ul className="about-list ui-tones">
-          {SECTIONS.map(section => {
-            const Icon = SECTION_ICONS[section.art]
-            return <li key={section.path}><Link to={section.path} className="about-link"><Icon aria-hidden="true" />{section.label}</Link>{section.desc}</li>
-          })}
-        </ul>
-        <h2 className="about-subhead"><BookOpen aria-hidden="true" />方法论</h2>
-        <p className="about-lead">
-          详见<Link to="/first-book/slow-is-fast" className="about-link">《正念投资》</Link>：以彼得·林奇的分类选股为主，借鉴巴菲特的能力圈与安全边际，重视买入价格的性价比，用规则代替盯盘。
-        </p>
-        <Callout tone="danger" icon={<AlertCircle size={18} />} className="about-gap">
-          内容仅为个人研究记录，不构成投资建议；过往业绩不代表未来表现。
-        </Callout>
-        <a href="https://businessweb-c0u.pages.dev/" target="_blank" rel="noopener noreferrer" className="tool-btn about-ext">
-          <ExternalLink size={16} aria-hidden="true" />
-          Train 策略独立站
-        </a>
-      </section>
-
-      <section id="local-backup" className="about-local-backup" aria-labelledby="local-backup-title">
-        <h2 id="local-backup-title" className="about-subhead">本机数据备份</h2>
-        <LocalBackupPanel />
-      </section>
-
-      <RecentUpdates />
-
-      <section className="about-quotes quotes" aria-labelledby="about-quotes-title">
-        <h2 id="about-quotes-title">投资大师名句</h2>
-        <div className="about-quotes__grid">
-          {QUOTES.map(q => (
-            <blockquote key={q.author} className="about-quote">
+    <section className="about-panel about-quotes quotes" aria-labelledby="about-quotes-title">
+      <div className="about-quotes__head">
+        <h2 id="about-quotes-title"><Quote size={19} aria-hidden="true" />投资大师名句</h2>
+        <button type="button" aria-expanded={showAll} aria-controls="about-quotes-list" onClick={() => setShowAll(!showAll)}>
+          {showAll ? '收起' : '查看全部'}
+        </button>
+      </div>
+      <div className="about-quotes__body">
+        <div id="about-quotes-list" className="about-quotes__list" aria-live="polite">
+          {QUOTES.map((q, i) => (
+            <blockquote key={q.author} hidden={!showAll && i !== index}>
               <p>{q.text}</p>
-              <footer>—— {q.author}</footer>
+              <footer>{q.author}</footer>
             </blockquote>
           ))}
         </div>
-      </section>
+        {!showAll && (
+          <div className="about-quotes__controls">
+            <button type="button" aria-label="上一条名句" onClick={() => step(-1)}><ChevronLeft size={18} aria-hidden="true" /></button>
+            <span>{index + 1} / {QUOTES.length}</span>
+            <button type="button" aria-label="下一条名句" onClick={() => step(1)}><ChevronRight size={18} aria-hidden="true" /></button>
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
 
-      <section id="about-comments" className="about-comments">
-        <ChapterComments slug="关于.md" title="留言" />
-      </section>
+export default function About(): JSX.Element {
+  // 与书评页一致，静态镜像没有 /api/comments，留言和审核在主站完成。
+  const mirror = import.meta.env.BASE_URL !== '/'
+  return (
+    <Page className="about-page">
+      <LakeHeader
+        title="关于「Live」"
+        subtitle="我是一名程序员，也是《正念投资》的作者。"
+        landmark="bench"
+        footer={<SectionLinks />}
+      >
+        <Link to="/first-book" className="ss-btn ss-btn--primary">读我的书 <ArrowRight size={16} aria-hidden="true" /></Link>
+        <a className="lake-secondary" href={mirror ? commentsUrl : '#about-comments'}>
+          <MessageCircle size={17} aria-hidden="true" />{mirror ? '去主站留言' : '留言'}
+        </a>
+      </LakeHeader>
+
+      <div className="about-grid">
+        <section className="about-panel about-method" aria-labelledby="about-method-title">
+          <h2 id="about-method-title"><BookOpen size={20} aria-hidden="true" />我的投资方法</h2>
+          <p className="about-method__lead">用规则代替盯盘</p>
+          <p>我用彼得·林奇的方法给公司分类，也借鉴巴菲特的能力圈和安全边际。买入前，先看自己能不能理解这门生意，再看价格是否合适。</p>
+          <div className="about-method__links">
+            <Link to="/first-book/slow-is-fast">《正念投资》目录 <ArrowRight size={15} aria-hidden="true" /></Link>
+            <a href="https://businessweb-c0u.pages.dev/" target="_blank" rel="noopener noreferrer">
+              Train 策略独立站 <ExternalLink size={15} aria-hidden="true" />
+            </a>
+          </div>
+          <p className="about-disclaimer"><Info size={16} aria-hidden="true" />内容仅为个人研究记录，不构成投资建议。过往业绩不代表未来表现。</p>
+        </section>
+
+        <RecentUpdates />
+
+        <section id="local-backup" className="about-panel about-local-backup" aria-labelledby="local-backup-title">
+          <h2 id="local-backup-title"><DatabaseBackup size={19} aria-hidden="true" />本机数据备份</h2>
+          <LocalBackupPanel />
+        </section>
+      </div>
+
+      <Quotes />
+
+      <div id="about-comments">
+        {mirror ? (
+          <section className="about-panel about-mirror" aria-labelledby="about-mirror-title">
+            <h2 id="about-mirror-title"><MessageCircle size={19} aria-hidden="true" />留言</h2>
+            <a className="ss-btn ss-btn--primary" href={commentsUrl}>去主站查看和发布留言 <ArrowRight size={16} aria-hidden="true" /></a>
+          </section>
+        ) : (
+          <ChapterComments slug="关于.md" title="留言" heading="h2" />
+        )}
+      </div>
     </Page>
   )
 }

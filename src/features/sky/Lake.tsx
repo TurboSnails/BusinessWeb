@@ -113,7 +113,32 @@ function Signpost({ night }: { night: boolean }) {
   </g>
 }
 
-export type LakeLandmark = 'lighthouse' | 'observatory' | 'cabin' | 'library' | 'signpost'
+/** 关于页沿用原来窗边的橘猫。它坐在长椅上看湖，入夜后亮起路灯。 */
+function Bench({ night }: { night: boolean }) {
+  const lamp = night ? 'var(--sun)' : 'var(--sail)'
+  return <g transform="translate(774 206)">
+    <path d="M-115 12Q-94 1 -57 -2T17 -5L70 -14L146 -14V12Z" fill="var(--shore)" />
+    <path d="M-111 10Q-67 -2 18 1L84 8Z" fill="var(--peak)" />
+    <path d="M-77 4H-57L-63 -3V-82H-71V-3ZM-72 -80H-62L-57 -102H-77Z" fill="var(--shore)" />
+    {night && <circle cx="-67" cy="-94" r="43" fill="url(#lake-halo)" />}
+    <path d="M-71 -85H-63L-60 -100H-74Z" fill={lamp} />
+    <path d="M-81 -101H-53L-65 -111V-115H-69V-111Z" fill="var(--shore)" />
+    <path d="M-76 -81H-58" stroke="var(--shore)" strokeWidth="3" />
+    <path d="M-26 -40V4M48 -40V4" stroke="var(--shore)" strokeWidth="5" />
+    <path d="M-37 -36H58V-27H-37ZM-37 -24H58V-17H-37ZM-43 -14H64V-8H-43Z" fill="var(--sail)" />
+    <path d="M-44 -9H65M-37 -27H58M-37 -17H58" stroke="var(--shore)" strokeWidth="2" />
+    <g fill="var(--sun)" stroke="var(--shore)" strokeWidth="2" strokeLinejoin="round">
+      <path d="M-17 -15Q-20 -28 -13 -36Q-21 -41 -17 -55L-10 -50Q-6 -52 -2 -50L6 -56Q9 -41 1 -36Q9 -26 6 -15Z" />
+      <path d="M2 -15C19 -13 12 4 23 -2" fill="none" strokeWidth="7" strokeLinecap="round" />
+      <path d="M2 -15C19 -13 12 4 23 -2" fill="none" stroke="var(--sun)" strokeWidth="4" strokeLinecap="round" />
+      <path d="M-8 -50L-7 -46M-3 -50V-47M-16 -29L-11 -28M-17 -24L-12 -23" fill="none" opacity=".55" />
+    </g>
+    <path d="M-88 18H41M-38 24H69M-28 32H24M-4 40H40M-22 52H8" stroke="var(--sail)" strokeWidth="3" opacity=".48" />
+    <path d="M-78 23H-57M-73 31H-50M-85 42H-65M-74 53H-59M-66 69H-55" stroke={lamp} strokeWidth="3" opacity={night ? .9 : .5} />
+  </g>
+}
+
+export type LakeLandmark = 'lighthouse' | 'observatory' | 'cabin' | 'library' | 'signpost' | 'bench'
 
 /** 共用一片天色，按栏目选择近岸建筑。拖动日轨时无需下载新图。 */
 export const Lake = memo(function Lake({ phase, landmark }: { phase: SkyPhase; landmark?: LakeLandmark }) {
@@ -178,6 +203,7 @@ export const Lake = memo(function Lake({ phase, landmark }: { phase: SkyPhase; l
       {landmark === 'cabin' && <Cabin night={night} />}
       {landmark === 'library' && <Library night={night} />}
       {landmark === 'signpost' && <Signpost night={night} />}
+      {landmark === 'bench' && <Bench night={night} />}
       <g transform={landmark ? 'translate(526 221) scale(.8)' : 'translate(556 222)'}>
         <path d="M-24 1H25L16 7H-16Z" fill="var(--shore)" />
         <path d="M1 -54V1" stroke="var(--shore)" strokeWidth="1.4" />

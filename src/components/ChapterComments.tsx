@@ -13,7 +13,11 @@ function saveToken(value: string): void {
 type Notice = { kind: 'ok' | 'error'; text: string }
 
 /** 章节评论：匿名提交，经审核后显示。后端为 /api/comments。 */
-export default function ChapterComments({ slug, title = '读者评论' }: { slug: string; title?: string }): JSX.Element {
+export default function ChapterComments({ slug, title = '读者评论', heading: Heading = 'h3' }: {
+  slug: string
+  title?: string
+  heading?: 'h2' | 'h3'
+}): JSX.Element {
   const [comments, setComments] = useState<Comment[]>([])
   const [disabled, setDisabled] = useState(false)
   const [nickname, setNickname] = useState('')
@@ -109,7 +113,7 @@ export default function ChapterComments({ slug, title = '读者评论' }: { slug
 
   return (
     <section aria-label={title} className="ui-card book-comments">
-      <h3 className="comments-title">{title}{comments.length > 0 && `（${comments.length}）`}</h3>
+      <Heading className="comments-title">{title}{comments.length > 0 && `（${comments.length}）`}</Heading>
       {comments.length === 0 && <p className="comments-empty">还没有评论，欢迎留下你的想法。</p>}
       <ul className="comments-list">
         {comments.map(c => (

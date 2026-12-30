@@ -546,70 +546,12 @@
   }
 }
 
-/* ---------- 通用操作与关于页最近更新 ---------- */
+/* ---------- 通用操作 ---------- */
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-}
-
-.updates-section {
-  margin-bottom: 32px;
-}
-
-.updates-section h2 {
-  font-size: 1.15rem;
-  margin-bottom: 12px;
-}
-
-.updates {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  background: var(--bg-card);
-}
-
-.updates li {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.updates li:last-child {
-  border-bottom: none;
-}
-
-.updates__date {
-  color: var(--text-secondary);
-  font-size: 0.82rem;
-}
-
-.updates__text {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.updates__description {
-  margin: 4px 0 0;
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-  line-height: 1.7;
-}
-
-@media (min-width: 768px) {
-  .updates li {
-    flex-direction: row;
-    gap: 16px;
-  }
-
-  .updates__date {
-    flex: 0 0 96px;
-  }
 }
 
 /* ---------- 书稿阅读：见 src/styles/book.css ---------- */
@@ -1391,56 +1333,6 @@ a.chapter-nav__item:hover {
 
   .lab-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-/* ---------- 关于页：投资大师名句（从首页移来） ---------- */
-.about-quotes {
-  margin-top: 32px;
-  padding-top: 24px;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.about-quotes h2 {
-  margin: 0 0 16px;
-  font-size: 1.25rem;
-}
-
-.about-quotes__grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 40px;
-}
-
-.about-quote {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding: 20px 0;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.about-quote p {
-  margin: 0 0 12px;
-  font-family: var(--font-sans);
-  font-size: 1.05rem;
-  line-height: 1.9;
-  text-wrap: pretty;
-}
-
-.about-quote footer {
-  margin-top: auto;
-  color: var(--text-secondary);
-  font-size: 0.875rem;
-}
-
-@media (max-width: 767px) {
-  .about-quotes__grid {
-    grid-template-columns: 1fr;
-  }
-
-  .about-quote p {
-    font-size: 1rem;
   }
 }
 
