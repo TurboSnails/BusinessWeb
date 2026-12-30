@@ -20,7 +20,7 @@
 .inv-view { padding: 26px var(--inv-pad) 30px; }
 .inv-view:only-child { border-radius: inherit; }
 .inv-view .lake { width: 59%; }
-.inv-view::before { background: linear-gradient(90deg, var(--veil) 41%, transparent 67%); }
+.inv-view::before { background: linear-gradient(90deg, var(--veil) 41%, color-mix(in srgb, var(--veil) 84%, transparent) 48%, transparent 69%); }
 .inv-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 18px; }
 .inv-title h1 { margin: 0; font: 700 clamp(2rem, 2.65vw, 2.4rem)/1.28 var(--font-sans); letter-spacing: -.035em; }
 .inv-title span { font-size: .875rem; font-weight: 500; color: var(--view-note); }
@@ -59,7 +59,7 @@
 .hh-heading { justify-content: space-between; min-height: 30px; }
 .hh-heading > :is(h2, p), .hh-rest > summary strong { margin: 0; gap: 8px; font: 600 1rem/1.65 var(--font-sans); }
 .hh-heading > :is(h2, p) svg, .hh-rest > summary .rf-icon, .invest-hub .nd__title svg { color: var(--accent); }
-.hh-heading h2 span { color: var(--text-secondary); font-size: .8125rem; font-weight: 400; }
+.hh-heading h2 span { color: var(--text-note); font-size: .8125rem; font-weight: 400; }
 .hh-today .rf-hero__title {
   margin: 10px 0 8px; font: 680 clamp(1.625rem, 2.27vw, 2rem)/1.38 var(--font-sans);
   letter-spacing: -.025em; text-wrap: balance;

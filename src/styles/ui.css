@@ -21,13 +21,13 @@
   --tone-warn-mark: #DB8F1F;
   --tone-bad: #A3242B;
   --tone-bad-soft: #FBE8E8;
-  --tone-info: #2A5198;
-  --tone-info-soft: #E3ECFA;
+  --tone-info: #295583;
+  --tone-info-soft: #E3ECF4;
   --tone-info-mark: #5583CC;
   --tone-cyan: #1F6480;
   --tone-cyan-soft: #E0EFF5;
-  --tone-plum: #6C4B94;
-  --tone-plum-soft: #EFE9F8;
+  --tone-plum: #575481;
+  --tone-plum-soft: #E8EAF3;
 }
 :root[data-theme='dark'] {
   --tone-good: #7FD0D8;

@@ -83,7 +83,7 @@ const lastIdx = crumbs.length - 1;
         else if (phase === 'night') phase = 'day'
         root.dataset.sky = phase
         root.dataset.theme = night ? 'dark' : 'light'
-        meta.content = night ? '#10151E' : { dawn: '#F5F4FA', day: '#F5F7FA', dusk: '#F7F4F3' }[phase]
+        meta.content = night ? '#10151E' : { dawn: '#F4F6FA', day: '#F5F7FA', dusk: '#F2F5F8' }[phase]
       })(document.documentElement, document.querySelector('meta[name="theme-color"]'))
     </script>
     <link rel="icon" href={`${mainSite}favicon.svg`} />

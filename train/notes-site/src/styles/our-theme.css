@@ -11,12 +11,12 @@
   --text-secondary: #536176;
   --text-note: #43526B;
   --text-tertiary: #5C697D;
-  --accent: #1263CD;
-  --accent-soft: rgba(18, 99, 205, 0.09);
-  --accent-ink: #134FAD;
+  --accent: #2A5C96;
+  --accent-soft: rgba(42, 92, 150, 0.105);
+  --accent-ink: #214E7D;
   --on-accent: #FFFFFF;
   --sun: #FFB938;
-  --here-soft: rgba(255, 185, 56, 0.24);
+  --here-soft: rgba(246, 184, 67, 0.28);
   --accent-warm: #C76F00;
   --border-subtle: #E0E6EF;
   --up: #CC2F36;
@@ -46,8 +46,8 @@
   --shadow-md: none;
   --shadow-lg: 0 12px 32px rgb(24 34 60 / 14%);
 }
-:root[data-sky='dawn'] { --bg-primary: #F5F4FA; }
-:root[data-sky='dusk'] { --bg-primary: #F7F4F3; }
+:root[data-sky='dawn'] { --bg-primary: #F4F6FA; }
+:root[data-sky='dusk'] { --bg-primary: #F2F5F8; }
 :root[data-theme='dark'] {
   color-scheme: dark;
   --bg-primary: #10151E;
@@ -57,9 +57,9 @@
   --text-secondary: #B5C2D6;
   --text-note: #C4CFE2;
   --text-tertiary: #A0AEC5;
-  --accent: #8CBBFF;
-  --accent-soft: rgba(143, 176, 255, 0.14);
-  --accent-ink: #B4D2FF;
+  --accent: #94C4EE;
+  --accent-soft: rgba(148, 196, 238, 0.15);
+  --accent-ink: #BEDDF7;
   --on-accent: #10151E;
   --sun: #FFC24D;
   --here-soft: rgba(255, 194, 77, 0.2);
@@ -102,9 +102,9 @@
   --color-sky-300: #9AB5E2;
   --color-sky-400: #6289CD;
   --color-sky-500: #3F6BB8;
-  --color-sky-600: #1263CD;
-  --color-sky-700: #115DBB;
-  --color-sky-800: #134FAD;
+  --color-sky-600: #2A5C96;
+  --color-sky-700: #285889;
+  --color-sky-800: #214E7D;
   --color-sky-900: #1B3566;
   --color-sky-950: #112345;
   --color-blue-50: #EEF3FB;
@@ -113,9 +113,9 @@
   --color-blue-300: #9AB5E2;
   --color-blue-400: #6289CD;
   --color-blue-500: #3F6BB8;
-  --color-blue-600: #1263CD;
-  --color-blue-700: #115DBB;
-  --color-blue-800: #134FAD;
+  --color-blue-600: #2A5C96;
+  --color-blue-700: #285889;
+  --color-blue-800: #214E7D;
   --color-blue-900: #1B3566;
   --color-blue-950: #112345;
   --color-indigo-50: #EEF3FB;
@@ -124,9 +124,9 @@
   --color-indigo-300: #9AB5E2;
   --color-indigo-400: #6289CD;
   --color-indigo-500: #3F6BB8;
-  --color-indigo-600: #1263CD;
-  --color-indigo-700: #115DBB;
-  --color-indigo-800: #134FAD;
+  --color-indigo-600: #2A5C96;
+  --color-indigo-700: #285889;
+  --color-indigo-800: #214E7D;
   --color-indigo-900: #1B3566;
   --color-indigo-950: #112345;
   --color-cyan-50: #EEF3FB;
@@ -135,9 +135,9 @@
   --color-cyan-300: #9AB5E2;
   --color-cyan-400: #6289CD;
   --color-cyan-500: #3F6BB8;
-  --color-cyan-600: #1263CD;
-  --color-cyan-700: #115DBB;
-  --color-cyan-800: #134FAD;
+  --color-cyan-600: #2A5C96;
+  --color-cyan-700: #285889;
+  --color-cyan-800: #214E7D;
   --color-cyan-900: #1B3566;
   --color-cyan-950: #112345;
   --color-red-50: #FCEDED;
@@ -284,9 +284,9 @@
   --color-sky-300: #47609F;
   --color-sky-400: #6C8BD6;
   --color-sky-500: #7C9FF0;
-  --color-sky-600: #8CBBFF;
-  --color-sky-700: #A1C8FF;
-  --color-sky-800: #B4D2FF;
+  --color-sky-600: #94C4EE;
+  --color-sky-700: #A9D1F5;
+  --color-sky-800: #BEDDF7;
   --color-sky-900: #CFDDFF;
   --color-sky-950: #E5EDFF;
   --color-blue-50: #1D2955;
@@ -295,9 +295,9 @@
   --color-blue-300: #47609F;
   --color-blue-400: #6C8BD6;
   --color-blue-500: #7C9FF0;
-  --color-blue-600: #8CBBFF;
-  --color-blue-700: #A1C8FF;
-  --color-blue-800: #B4D2FF;
+  --color-blue-600: #94C4EE;
+  --color-blue-700: #A9D1F5;
+  --color-blue-800: #BEDDF7;
   --color-blue-900: #CFDDFF;
   --color-blue-950: #E5EDFF;
   --color-indigo-50: #1D2955;
@@ -306,9 +306,9 @@
   --color-indigo-300: #47609F;
   --color-indigo-400: #6C8BD6;
   --color-indigo-500: #7C9FF0;
-  --color-indigo-600: #8CBBFF;
-  --color-indigo-700: #A1C8FF;
-  --color-indigo-800: #B4D2FF;
+  --color-indigo-600: #94C4EE;
+  --color-indigo-700: #A9D1F5;
+  --color-indigo-800: #BEDDF7;
   --color-indigo-900: #CFDDFF;
   --color-indigo-950: #E5EDFF;
   --color-cyan-50: #1D2955;
@@ -317,9 +317,9 @@
   --color-cyan-300: #47609F;
   --color-cyan-400: #6C8BD6;
   --color-cyan-500: #7C9FF0;
-  --color-cyan-600: #8CBBFF;
-  --color-cyan-700: #A1C8FF;
-  --color-cyan-800: #B4D2FF;
+  --color-cyan-600: #94C4EE;
+  --color-cyan-700: #A9D1F5;
+  --color-cyan-800: #BEDDF7;
   --color-cyan-900: #CFDDFF;
   --color-cyan-950: #E5EDFF;
   --color-red-50: #3B2238;
@@ -494,15 +494,15 @@
 :where(:root[data-theme='dark'] svg [fill='#3F6BB8' i]) { fill: var(--color-sky-500); }
 :where(:root[data-theme='dark'] svg [stroke='#3F6BB8' i]) { stroke: var(--color-sky-500); }
 :where(:root[data-theme='dark'] svg [stop-color='#3F6BB8' i]) { stop-color: var(--color-sky-500); }
-:where(:root[data-theme='dark'] svg [fill='#1263CD' i]) { fill: var(--color-sky-600); }
-:where(:root[data-theme='dark'] svg [stroke='#1263CD' i]) { stroke: var(--color-sky-600); }
-:where(:root[data-theme='dark'] svg [stop-color='#1263CD' i]) { stop-color: var(--color-sky-600); }
-:where(:root[data-theme='dark'] svg [fill='#115DBB' i]) { fill: var(--color-sky-700); }
-:where(:root[data-theme='dark'] svg [stroke='#115DBB' i]) { stroke: var(--color-sky-700); }
-:where(:root[data-theme='dark'] svg [stop-color='#115DBB' i]) { stop-color: var(--color-sky-700); }
-:where(:root[data-theme='dark'] svg [fill='#134FAD' i]) { fill: var(--color-sky-800); }
-:where(:root[data-theme='dark'] svg [stroke='#134FAD' i]) { stroke: var(--color-sky-800); }
-:where(:root[data-theme='dark'] svg [stop-color='#134FAD' i]) { stop-color: var(--color-sky-800); }
+:where(:root[data-theme='dark'] svg [fill='#2A5C96' i]) { fill: var(--color-sky-600); }
+:where(:root[data-theme='dark'] svg [stroke='#2A5C96' i]) { stroke: var(--color-sky-600); }
+:where(:root[data-theme='dark'] svg [stop-color='#2A5C96' i]) { stop-color: var(--color-sky-600); }
+:where(:root[data-theme='dark'] svg [fill='#285889' i]) { fill: var(--color-sky-700); }
+:where(:root[data-theme='dark'] svg [stroke='#285889' i]) { stroke: var(--color-sky-700); }
+:where(:root[data-theme='dark'] svg [stop-color='#285889' i]) { stop-color: var(--color-sky-700); }
+:where(:root[data-theme='dark'] svg [fill='#214E7D' i]) { fill: var(--color-sky-800); }
+:where(:root[data-theme='dark'] svg [stroke='#214E7D' i]) { stroke: var(--color-sky-800); }
+:where(:root[data-theme='dark'] svg [stop-color='#214E7D' i]) { stop-color: var(--color-sky-800); }
 :where(:root[data-theme='dark'] svg [fill='#1B3566' i]) { fill: var(--color-sky-900); }
 :where(:root[data-theme='dark'] svg [stroke='#1B3566' i]) { stroke: var(--color-sky-900); }
 :where(:root[data-theme='dark'] svg [stop-color='#1B3566' i]) { stop-color: var(--color-sky-900); }

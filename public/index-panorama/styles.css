@@ -9,14 +9,14 @@
   --text-secondary: #536176;
   --text-note: #43526B;
   --text-tertiary: #5C697D;
-  --accent: #1263CD;
-  --accent-soft: rgba(18, 99, 205, 0.09);
-  --accent-ink: #134FAD;
-  --accent-text: #115DBB;
+  --accent: #2A5C96;
+  --accent-soft: rgba(42, 92, 150, 0.105);
+  --accent-ink: #214E7D;
+  --accent-text: #285889;
   --on-accent: #FFFFFF;
-  --accent-hover: #134FAD;
+  --accent-hover: #214E7D;
   --sun: #FFB938;
-  --here-soft: rgba(255, 185, 56, 0.24);
+  --here-soft: rgba(246, 184, 67, 0.28);
   --accent-warm: #C76F00;
   --accent-warm-soft: rgba(255, 185, 56, 0.2);
   --warm-ink: #854800;
@@ -39,8 +39,8 @@
   --tone-warn-mark: #DB8F1F;
   --tone-bad: #A3242B;
   --tone-bad-soft: #FBE8E8;
-  --wash: 33 67 127;
-  --shade: 24 34 60;
+  --wash: 43 82 122;
+  --shade: 22 44 67;
   --shadow-lg: 0 12px 32px rgb(var(--shade) / 14%);
 
   /* 图表（画布读不了 color-mix，这里写成具体颜色，由 chart-edge.js 的 PanoTheme 读取） */
@@ -50,7 +50,7 @@
   --chart-axis: #7F8AA3;
   --chart-surface: #FFFFFF;
   --chart-label-bg: rgba(255, 255, 255, 0.85);
-  --chart-blue: #1263CD;
+  --chart-blue: #2A5C96;
   --chart-gold: #A8690F;
   --chart-price: #8296BC;
   --chart-raw: #192334;
@@ -64,7 +64,7 @@
   --chart-brush: rgba(18, 99, 205, 0.2);
   --chart-tint: #C6CFDE;
   --chart-tint-line: #E0E6EF;
-  --chart-c1: #1263CD;
+  --chart-c1: #2A5C96;
   --chart-c2: #B06200;
   --chart-c3: #237A84;
   --chart-c4: #7A5FA8;
@@ -112,8 +112,8 @@
           "Noto Sans CJK SC", "Segoe UI", Roboto, sans-serif;
   --mono: "SF Mono", Menlo, Consolas, "Roboto Mono", monospace;
 }
-:root[data-sky='dawn'] { --bg-primary: #F5F4FA; }
-:root[data-sky='dusk'] { --bg-primary: #F7F4F3; }
+:root[data-sky='dawn'] { --bg-primary: #F4F6FA; }
+:root[data-sky='dusk'] { --bg-primary: #F2F5F8; }
 :root[data-theme='dark'] {
   color-scheme: dark;
   --bg-primary: #10151E;
@@ -122,12 +122,12 @@
   --text-secondary: #B5C2D6;
   --text-note: #C4CFE2;
   --text-tertiary: #A0AEC5;
-  --accent: #8CBBFF;
-  --accent-soft: rgba(143, 176, 255, 0.14);
-  --accent-ink: #B4D2FF;
-  --accent-text: #A1C8FF;
+  --accent: #94C4EE;
+  --accent-soft: rgba(148, 196, 238, 0.15);
+  --accent-ink: #BEDDF7;
+  --accent-text: #A9D1F5;
   --on-accent: #10151E;
-  --accent-hover: #B4D2FF;
+  --accent-hover: #BEDDF7;
   --sun: #FFC24D;
   --here-soft: rgba(255, 194, 77, 0.2);
   --accent-warm: #FFC24D;
@@ -161,7 +161,7 @@
   --chart-axis: #8D99C2;
   --chart-surface: #1B2330;
   --chart-label-bg: rgba(24, 32, 67, 0.85);
-  --chart-blue: #8CBBFF;
+  --chart-blue: #94C4EE;
   --chart-gold: #FFC24D;
   --chart-price: #7C89B5;
   --chart-raw: #F1F5FC;
@@ -175,7 +175,7 @@
   --chart-brush: rgba(143, 176, 255, 0.25);
   --chart-tint: #47538A;
   --chart-tint-line: #37427A;
-  --chart-c1: #8CBBFF;
+  --chart-c1: #94C4EE;
   --chart-c2: #FFC24D;
   --chart-c3: #6CC4CD;
   --chart-c4: #BBA3E8;

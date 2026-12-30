@@ -1,4 +1,4 @@
-/* 「看天色」色板（2026-12-29 起）。颜色取自首页湖景插画：群青的天、灯光黄的太阳、夜空靛的底。
+/* 「看天色」色板（2026-12-29 起）。颜色取自首页湖景插画：湖蓝的天、灯光黄的太阳、夜空靛的底。
    全站只有三种颜色说话：蓝 = 可以点；黄 = 你在这里、现在；红和绿 = 涨跌。别的地方不要借用红绿。
    白天一套，夜里一套（data-theme），一天四段天色（data-sky）由 features/sky 按本机时间写到 <html>。 */
 @font-face {
@@ -23,16 +23,16 @@
   --text-tertiary: #5C697D;
 
   /* 蓝：链接、按钮、选中的控件 */
-  --accent: #1263CD;
-  --accent-soft: rgba(18, 99, 205, 0.09);
-  --accent-ink: #134FAD;
-  --accent-text: #115DBB;
+  --accent: #2A5C96;
+  --accent-soft: rgba(42, 92, 150, 0.105);
+  --accent-ink: #214E7D;
+  --accent-text: #285889;
   /* 蓝底上的字 */
   --on-accent: #FFFFFF;
-  --accent-hover: #134FAD;
+  --accent-hover: #214E7D;
   /* 黄：太阳，只表示「你在这里 / 现在」和图标，不写字 */
   --sun: #FFB938;
-  --here-soft: rgba(255, 185, 56, 0.24);
+  --here-soft: rgba(246, 184, 67, 0.28);
   --accent-warm: #C76F00;
   --accent-warm-soft: rgba(255, 185, 56, 0.2);
   --warm-ink: #854800;
@@ -60,15 +60,15 @@
   --seal-ochre: #A8690F;
   --seal-ink: #536176;
   /* 实色块（主按钮、重点块）与上面的字 */
-  --pine: #1263CD;
+  --pine: #2A5C96;
   --pine-ink: #FFFFFF;
   --gold: #FFC24D;
 
   /* 一段天色：左上到右下三个颜色，白字压在前两个上都看得清；默认白天 */
-  --sky-1: #1B4B96;
-  --sky-2: #22579E;
-  --sky-3: #63A0DB;
-  --sky-glow: rgba(150, 204, 248, 0.5);
+  --sky-1: #224769;
+  --sky-2: #28577E;
+  --sky-3: #6B9FB9;
+  --sky-glow: rgba(153, 203, 221, 0.38);
   --sky-ink: #FFFFFF;
   --sky-sub: #DCE8F8;
   --sky-line: rgba(255, 255, 255, 0.2);
@@ -76,8 +76,8 @@
   --sky-now: #FFD88F;
 
   /* 浅底和阴影的基色：写成 rgb(var(--wash) / 6%)，夜里自动反过来 */
-  --wash: 33 67 127;
-  --shade: 24 34 60;
+  --wash: 43 82 122;
+  --shade: 22 44 67;
 
   /* 动效：短、往外收，尊重「减少动态效果」 */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -140,32 +140,32 @@
 
 /* 四段天色。写在 <html> 上管全站，写在首页日轨的外框上只管那一块（拖太阳时预览别的时刻） */
 [data-sky='dawn'] {
-  --sky-1: #3E3F85;
-  --sky-2: #74447A;
-  --sky-3: #EE9A6B;
-  --sky-glow: rgba(255, 178, 140, 0.55);
+  --sky-1: #354565;
+  --sky-2: #515E81;
+  --sky-3: #E4AA87;
+  --sky-glow: rgba(248, 197, 160, 0.35);
 }
 [data-sky='day'] {
-  --sky-1: #1B4B96;
-  --sky-2: #22579E;
-  --sky-3: #63A0DB;
-  --sky-glow: rgba(150, 204, 248, 0.5);
+  --sky-1: #224769;
+  --sky-2: #28577E;
+  --sky-3: #6B9FB9;
+  --sky-glow: rgba(153, 203, 221, 0.38);
 }
 [data-sky='dusk'] {
-  --sky-1: #2C2B69;
-  --sky-2: #6A3B78;
-  --sky-3: #E8895A;
-  --sky-glow: rgba(255, 160, 116, 0.5);
+  --sky-1: #243F60;
+  --sky-2: #475C79;
+  --sky-3: #DE9C60;
+  --sky-glow: rgba(241, 175, 111, 0.34);
 }
 [data-sky='night'] {
-  --sky-1: #111842;
-  --sky-2: #212C70;
-  --sky-3: #4C57AE;
-  --sky-glow: rgba(124, 136, 226, 0.4);
+  --sky-1: #101F36;
+  --sky-2: #193953;
+  --sky-3: #456B93;
+  --sky-glow: rgba(134, 188, 228, 0.28);
 }
 /* 清晨和傍晚，页面底色也各偏一点点 */
-:root[data-sky='dawn'] { --bg-primary: #F5F4FA; }
-:root[data-sky='dusk'] { --bg-primary: #F7F4F3; }
+:root[data-sky='dawn'] { --bg-primary: #F4F6FA; }
+:root[data-sky='dusk'] { --bg-primary: #F2F5F8; }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
@@ -177,12 +177,12 @@
   --text-note: #C4CFE2;
   --text-tertiary: #A0AEC5;
 
-  --accent: #8CBBFF;
-  --accent-soft: rgba(143, 176, 255, 0.14);
-  --accent-ink: #B4D2FF;
-  --accent-text: #A1C8FF;
+  --accent: #94C4EE;
+  --accent-soft: rgba(148, 196, 238, 0.15);
+  --accent-ink: #BEDDF7;
+  --accent-text: #A9D1F5;
   --on-accent: #10151E;
-  --accent-hover: #B4D2FF;
+  --accent-hover: #BEDDF7;
   --sun: #FFC24D;
   --here-soft: rgba(255, 194, 77, 0.2);
   --accent-warm: #FFC24D;
@@ -200,7 +200,7 @@
   --seal: #F09A7E;
   --seal-ochre: #E9B765;
   --seal-ink: #B5C2D6;
-  --pine: #8CBBFF;
+  --pine: #94C4EE;
   --pine-ink: #10151E;
   --gold: #FFC24D;
 

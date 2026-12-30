@@ -10,7 +10,7 @@ const TOKENS: Record<string, string> = {
   '--bg-card': '#FFFFFF',
   '--text-primary': '#192334',
   '--text-secondary': '#536176',
-  '--accent': '#1263CD',
+  '--accent': '#2A5C96',
   '--sun': '#FFB938',
   '--accent-warm': '#C76F00',
   '--border-subtle': '#E0E6EF',

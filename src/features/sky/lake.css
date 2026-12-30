@@ -10,31 +10,108 @@
   overflow: hidden;
   background: var(--veil);
   color: var(--view-ink);
-  --view-ink: #102b50;
-  --view-note: #294360;
-  --veil: #e3f1ff;
-  --zenith: #8fcaff;
-  --horizon: #fff6df;
+  --view-ink: #172f48;
+  --view-note: #364f66;
+  --veil: #eaf4f8;
+  --zenith: #94c5dd;
+  --horizon: #fff3d9;
   --orb: #fffdf4;
   --sail: #fffdf5;
-  --mist: #cae8f5;
-  --water: #6db6e0;
-  --peak: #90b7dc;
-  --ridge: #558bc1;
-  --shore: #234f86;
+  --mist: #cfebed;
+  --water: #5795b2;
+  --peak: #91b5c6;
+  --ridge: #54849f;
+  --shore: #1e445f;
 }
 .lake-view[data-sky="dawn"] {
-  --veil: #efedff; --zenith: #ada8ed; --horizon: #ffebd6;
-  --mist: #efe1e8; --water: #a4b5e4; --peak: #aba4d3; --ridge: #777dbb; --shore: #453f74;
+  --veil: #eff1f6; --zenith: #9cb5d4; --horizon: #ffe6ce;
+  --mist: #f2ddce; --water: #80a5bf; --peak: #a2adc4; --ridge: #67839f; --shore: #2e4864;
 }
 .lake-view[data-sky="dusk"] {
-  --veil: #ffefdf; --zenith: #baa7db; --horizon: #ffd095; --orb: #fff8ce;
-  --mist: #f7c7a9; --water: #ae8fbf; --peak: #b589a4; --ridge: #78679d; --shore: #423666;
+  --veil: #faf1e6; --zenith: #93b0cb; --horizon: #ffce91; --orb: #fff8d9;
+  --mist: #f6d5ab; --water: #6590aa; --peak: #9b989f; --ridge: #4d708c; --shore: #233e55;
 }
 .lake-view[data-sky="night"] {
-  --view-ink: #f6f9ff; --view-note: #d2e3ff; --veil: #192e55;
-  --zenith: #112454; --horizon: #7489ca; --orb: #fff6cf;
-  --mist: #7499d7; --water: #1d417b; --peak: #4867aa; --ridge: #264684; --shore: #0a2247;
+  --view-ink: #f6f9ff; --view-note: #d2e3ff; --veil: #182c43;
+  --zenith: #0e203a; --horizon: #688ca6; --orb: #fff6cf;
+  --mist: #5883a3; --water: #153955; --peak: #446985; --ridge: #254966; --shore: #0d2237;
 }
 :where(.lake-view) .lake { position: absolute; inset: 0 0 0 auto; height: 100%; z-index: -2; }
 :where(.lake-view)::before { content: ''; position: absolute; inset: 0; z-index: -1; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .lake-sun { animation: lake-rise 8s ease-in-out -3s infinite alternate; }
+  .lake-glow {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: lake-light 5.6s ease-in-out -2s infinite alternate;
+  }
+  .lake-ripples { animation: lake-shimmer 2.3s ease-in-out infinite alternate; }
+  .lake-ripples:nth-child(2) { animation-delay: -1.5s; }
+  .lake-ripples:nth-child(3) { animation-delay: -3s; }
+  .lake-waves { animation: lake-current 4.8s ease-in-out -2s infinite alternate; }
+  .lake-drift { animation: lake-drift 7s ease-in-out -3s infinite alternate; }
+  .lake-boat { animation: lake-rock 2.4s ease-in-out infinite alternate; }
+  .lake-wake { animation: lake-reflection 2.4s ease-in-out -.15s infinite alternate; }
+  .lake-clouds path { animation: lake-breeze 21s ease-in-out -8s infinite alternate; }
+  .lake-clouds path + path { animation-duration: 29s; animation-delay: -16s; }
+  .lake-pine { animation: lake-sway 6.8s ease-in-out infinite; }
+  g:nth-of-type(n+5) > .lake-pine { animation-delay: -.45s; }
+  g:nth-of-type(n+9) > .lake-pine { animation-delay: -.9s; }
+  g:nth-of-type(n+13) > .lake-pine { animation-delay: -1.35s; }
+  g:nth-of-type(n+17) > .lake-pine { animation-delay: -1.8s; }
+  .lake-flock { animation: lake-glide 17s ease-in-out -4s infinite; }
+  .lake-flock path { animation: lake-flap 4.6s ease-in-out var(--beat, 0s) infinite; }
+  .lake-flock path:first-child { --wing: -1; }
+  .lake-flock g:nth-child(2) { --beat: -1.4s; }
+  .lake-flock g:nth-child(3) { --beat: -2.9s; }
+}
+
+@keyframes lake-rise {
+  to { transform: translateY(-6px); }
+}
+@keyframes lake-light {
+  from { transform: scale(.83); opacity: .6; }
+  to { transform: scale(1.1); opacity: 1; }
+}
+@keyframes lake-shimmer {
+  from { transform: translate(-5px, -1px); opacity: .42; }
+  to { transform: translate(5px, 1px); opacity: 1; }
+}
+@keyframes lake-current {
+  from { transform: translateX(-8px); opacity: .28; }
+  to { transform: translateX(8px); opacity: .6; }
+}
+@keyframes lake-drift {
+  from { transform: translateX(-8px); }
+  to { transform: translateX(8px); }
+}
+@keyframes lake-rock {
+  from { transform: translateY(-2.5px) rotate(-2.5deg); }
+  to { transform: translateY(2.5px) rotate(2.5deg); }
+}
+@keyframes lake-reflection {
+  from { transform: translateY(-2px) scaleX(.9); opacity: .48; }
+  to { transform: translateY(2px) scaleX(1.06); opacity: .76; }
+}
+@keyframes lake-breeze {
+  from { transform: translate(16px, 1px); }
+  to { transform: translate(-44px, -3px); }
+}
+@keyframes lake-sway {
+  0%, 100% { transform: skewX(-1.5deg); }
+  36% { transform: skewX(4.5deg); }
+  55% { transform: skewX(1deg); }
+  70% { transform: skewX(2.5deg); }
+}
+@keyframes lake-glide {
+  0%, 100% { transform: translate(21px, -2px); }
+  28% { transform: translate(-4px, -10px); }
+  52% { transform: translate(-30px, 1px); }
+  78% { transform: translate(-8px, 6px); }
+}
+@keyframes lake-flap {
+  0%, 25%, 50%, 100% { transform: rotate(0); }
+  12%, 37% { transform: rotate(calc(36deg * var(--wing, 1))); }
+  70% { transform: rotate(calc(-7deg * var(--wing, 1))); }
+}

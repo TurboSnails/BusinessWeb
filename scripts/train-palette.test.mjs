@@ -5,13 +5,13 @@ import { readFileSync } from 'node:fs'
 import { recolor, recolorCss, recolorFile, relabel, HEX_MAP, tailwindVarOverrides, nightSvgOverrides } from '../train/notes-site/theme/palette.mjs'
 
 test('Tailwind 色值换成主站色板，大小写都认', () => {
-  assert.equal(recolor('color:#0369a1;border:1px solid #E2E8F0'), 'color:#115DBB;border:1px solid #E0E6EF')
+  assert.equal(recolor('color:#0369a1;border:1px solid #E2E8F0'), 'color:#285889;border:1px solid #E0E6EF')
   assert.equal(recolor("fill='#dc2626' stroke=\"#16a34a\""), "fill='#CC2F36' stroke=\"#14794F\"")
 })
 
 test('三位简写与带透明度的写法', () => {
   assert.equal(recolor('background:#fff'), 'background:#FFFFFF')
-  assert.equal(recolor('box-shadow:0 0 0 3px #0369a126'), 'box-shadow:0 0 0 3px #115DBB26')
+  assert.equal(recolor('box-shadow:0 0 0 3px #0369a126'), 'box-shadow:0 0 0 3px #28588926')
 })
 
 test('不碰选择器、实体、未登记色值和更长的十六进制串', () => {

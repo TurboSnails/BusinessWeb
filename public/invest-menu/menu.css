@@ -1,8 +1,8 @@
 /* 由 scripts/build-invest-menu.mjs 生成，不要手改 */
 :where(.ivs, .ivs__rail, .ivs__open, .ivs-sheet) {
-  --accent: #1263CD;
-  --accent-ink: #134FAD;
-  --accent-soft: rgba(18, 99, 205, 0.09);
+  --accent: #2A5C96;
+  --accent-ink: #214E7D;
+  --accent-soft: rgba(42, 92, 150, 0.105);
   --accent-warm: #C76F00;
   --bg-card: #FFFFFF;
   --bg-primary: #F5F7FA;
@@ -11,7 +11,7 @@
   --on-accent: #FFFFFF;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-top: env(safe-area-inset-top, 0px);
-  --shade: 24 34 60;
+  --shade: 22 44 67;
   --shadow-lg: 0 12px 32px rgb(var(--shade) / 14%);
   --sun: #FFB938;
   --system-gray3: #C6CFDE;
@@ -21,15 +21,15 @@
 }
 :where(.ivs, .ivs__rail, .ivs__open, .ivs-sheet) { --page-max: 1200px; --ivs-rail: 228px; --ivs-max: calc(var(--page-max) + 228px + 32px); --header-offset: 61px; }
 :root[data-sky='dawn'] :where(.ivs, .ivs__rail, .ivs__open, .ivs-sheet) {
-  --bg-primary: #F5F4FA;
+  --bg-primary: #F4F6FA;
 }
 :root[data-sky='dusk'] :where(.ivs, .ivs__rail, .ivs__open, .ivs-sheet) {
-  --bg-primary: #F7F4F3;
+  --bg-primary: #F2F5F8;
 }
 :root[data-theme='dark'] :where(.ivs, .ivs__rail, .ivs__open, .ivs-sheet) {
-  --accent: #8CBBFF;
-  --accent-ink: #B4D2FF;
-  --accent-soft: rgba(143, 176, 255, 0.14);
+  --accent: #94C4EE;
+  --accent-ink: #BEDDF7;
+  --accent-soft: rgba(148, 196, 238, 0.15);
   --accent-warm: #FFC24D;
   --bg-card: #1B2330;
   --bg-primary: #10151E;
