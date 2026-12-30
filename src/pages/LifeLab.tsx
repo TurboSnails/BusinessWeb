@@ -11,6 +11,7 @@ import { usePlan } from '../features/investment-plan/usePlan'
 import { freedomProgress } from '../features/life/freedomProgress'
 import { WeeklyReview } from '../features/life/WeeklyReview'
 import { LakeHeader } from '../features/sky/LakeHeader'
+import { useLocalDay } from '../features/invest-home/useLocalDay'
 import { localDay } from '../utils/date'
 import { COURSE_STAGES, DESK_NOTES, THREE_ROLES, courseStatus, currentStage } from '../data/onePersonCompany'
 import { OPPORTUNITIES, stoppedWord, totalLeads } from '../data/opportunities'
@@ -40,7 +41,7 @@ const DAILY = [
 ]
 
 function OpportunityCard(): JSX.Element {
-  const { active, counts, next, talks } = OPPORTUNITIES
+  const { active, asOf, counts, next, talks } = OPPORTUNITIES
   const stopped = stoppedWord()
   return (
     <section aria-labelledby="life-opportunity-title">
@@ -49,7 +50,7 @@ function OpportunityCard(): JSX.Element {
         <Link className="life-link" to="/life/opportunities" aria-label="看全部生意">看全部 <ArrowUpRight aria-hidden="true" /></Link>
       </div>
       <p className="life-stat">查了 {totalLeads()} 条路</p>
-      <p className="life-meta">放下 {counts.dropped} 条，{stopped && `细查后停下 ${stopped}，`}{talks === 0 ? '还没和客户聊过' : `和真人聊过 ${talks} 次`}。</p>
+      <p className="life-meta">截至 {asOf}：放下 {counts.dropped} 条，{stopped && `细查后停下 ${stopped}，`}{talks === 0 ? '还没和客户聊过' : `和真人聊过 ${talks} 次`}。</p>
       <div className="life-next">
         <h3>下一步</h3>
         <p>{next.title}。{next.how}</p>
@@ -167,19 +168,21 @@ function LifePaths(): JSX.Element {
     <div className="life-panel life-columns life-paths">
       <section aria-labelledby="life-dual-track-title">
         <h2 id="life-dual-track-title"><Map aria-hidden="true" />双线职业计划</h2>
-        <p>回国后找远程工作，建议主攻 AI Agent 应用开发，先投 10 份简历。AI 视频暂作兴趣。</p>
+        <p>回国后找远程工作，建议主攻 AI Agent 应用开发。先看 20 份招聘，8 份以上对得上，再投 10 份简历。AI 视频暂作兴趣。</p>
         <p>还没开始，换不换主线也还没定。三个作品找工作、找生意都用得上，和一人公司合用每周 <span className="life-hours">8–10 小时</span>。</p>
         <Link className="life-link" to="/life/dual-track">看查到什么、先做什么 <ArrowRight aria-hidden="true" /></Link>
       </section>
       <section aria-labelledby="life-planning-title">
         <h2 id="life-planning-title"><NotebookPen aria-hidden="true" />人生规划</h2>
-        <p>想过怎样的一天？从真实经历出发，梳理生活的四个象限，再定下未来 90 天的行动。</p>
-        <Link className="life-link" to="/life/human-3">开始 Human 3.0 访谈 <ArrowRight aria-hidden="true" /></Link>
+        <p>四个大决定先小试，再拍板。比如攒到 400 万就辞职：先记满 3 个月日常开销，重算够不够，再看辞职的其他条件。</p>
+        <p>是不是真想要，先看最近 30 天有没有为它花过时间。再做一次访谈，找出未来 90 天只改哪一件。</p>
+        <Link className="life-link" to="/life/human-3">看怎么小试，再做访谈 <ArrowRight aria-hidden="true" /></Link>
         <Link className="life-link" to="/life/my-analysis">阅读我的人生解析（需密码）<ArrowRight aria-hidden="true" /></Link>
       </section>
       <section aria-labelledby="life-tools-title">
         <h2 id="life-tools-title"><Video aria-hidden="true" />工具蓝图</h2>
-        <p>从一篇文档自动做出完整视频。优先用本地工具，商业模型作补充，短剧用 LibTV 桌面端出镜头。还没装机实测。</p>
+        <p>两份视频蓝图，查完都建议先别装。文章变视频，剪映已经在做，先用现成工具做 3 条，看有没有人问。</p>
+        <p>AI 短剧建议暂时当兴趣：抖音上半年新上的，播放超过 5000 万的只有 1.3%，实际多少赚钱没查到。两份都还没装机实测，做不做还没定。</p>
         <Link className="life-link" to="/life/ai-video-studio">AI 视频工作室蓝图 <ArrowRight aria-hidden="true" /></Link>
         <Link className="life-link" to="/life/ai-short-drama">AI 短剧工作台（LibTV）<ArrowRight aria-hidden="true" /></Link>
       </section>
@@ -211,7 +214,7 @@ function LifeNotes(): JSX.Element {
 }
 
 export default function LifeLab(): JSX.Element {
-  const today = localDay()
+  const today = useLocalDay()
   return (
     <Page className="life-hub">
       <LakeHeader title="自由之路" subtitle="从攒下第一笔本金，到能自由安排每一天。" landmark="cabin" sections={SECTIONS}>

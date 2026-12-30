@@ -5,7 +5,7 @@ import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, rea
 import { tmpdir } from 'node:os'
 import { delimiter, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { badLinks, checkPublic, dropReasons } from '../.agents/skills/opportunity-mining/scripts/lib/public.mjs'
+import { badLinks, badSource, checkPublic, dropReasons } from '../.agents/skills/opportunity-mining/scripts/lib/public.mjs'
 import { countTalks, differences, readLedger } from '../.agents/skills/opportunity-mining/scripts/lib/ledger.mjs'
 import { additions, blocklist, scan, scanContacts } from '../.agents/skills/opportunity-mining/scripts/lib/scan.mjs'
 
@@ -122,6 +122,30 @@ test('只许白名单 HTTPS，所有层级的文字都不能夹联系方式、�
     copy.cards[0].why.push(text)
     assert.ok(check(copy).length, text)
   }
+})
+
+test('写在 TS 里的来源逐行查白名单，连同类型', () => {
+  const row = (kind, url) => `      { kind: '${kind}', label: '某报道', url: '${url}' },`
+  assert.equal(badSource(row('price', 'https://moges.cn/test')), false)
+  assert.equal(badSource("  { name: '某文档', url: 'https://developer.android.com/ai' },"), false)
+  assert.equal(badSource('没有链接的一行'), false)
+  assert.equal(badSource(row('official', 'https://moges.cn/test')), true)
+  assert.equal(badSource(row('report', 'https://juejin.cn/post/7000000000000000000')), true)
+  assert.equal(badSource(row('report', 'https://m.thepaper.cn/newsDetail_forward_1')), true)
+  assert.equal(badSource('export const LINKS: readonly { name: string; url: string }[] = ['), false)
+  for (const line of ['// 普通注释', '//普通注释', '  // 见 docs/video-tools.md']) assert.equal(badSource(line), false, line)
+  assert.equal(badSource('// 见 https://juejin.cn/post/7000000000000000000'), true)
+  assert.equal(badSource(row('price', 'https://moges.cn/test').replaceAll("'", '"')), false)
+  // 看不懂的写法一律不放行
+  for (const line of [
+    row('official', 'https://moges.cn/test').replaceAll("'", '"'),
+    row('price', '//moges.cn/test'), "  { to: '//example.org/post' },", "  { href: 'https://moges.cn/test' },",
+    "  { url: 'https://moges.cn/test' },", '  { url: `https://moges.cn/test` },', '  { url: LINK },',
+    "  { kind: KIND, url: 'https://moges.cn/test' },", "  { kind: 'price', url: 'https://moges.cn/' + id },",
+    "  { kind: 'price', url: 'https:\\/\\/moges.cn/test' },",
+    row('price', 'https://moges.cn/a') + row('price', 'https://moges.cn/b'),
+    "  kind: 'report',", "  url: 'https://moges.cn/test',", '  { url },', "  { ['url']: LINK },", "const url = 'ht' + 'tps:' + '/' + '/juejin.cn/post/1'",
+  ]) assert.equal(badSource(line), true, line)
 })
 
 test('账本按记录计接触次数，核对数量、编号、状态、最后扫描轮次和日期', () => {
@@ -369,6 +393,32 @@ test('合并时写进去的、历史版本里的个人链接、文件名，都�
   assert.doesNotMatch(named, /糖/)
   commit(web)
   assert.match(cli(4, ['check']), /改动的文件名:1/)
+})
+
+test('蓝图、人生决定、双线发展的来源也查白名单，公开检查和历史提交都拦得住', t => {
+  const { cli, web, git, commit } = fixture(t)
+  const page = join(web, 'src/data/toolBlueprints.ts')
+  write(page, "export const A = { kind: 'price', label: '报价', url: 'https://moges.cn/a' }")
+  cli(0, ['check', '--public'])
+  cli(0, ['check'])
+  write(page, "\nexport const A = { kind: 'report', label: '帖子', url: 'https://juejin.cn/post/7000000000000000000' }")
+  for (const args of [['check', '--public'], ['check']]) assert.match(cli(4, args), /toolBlueprints\.ts:2 的来源不在白名单里/)
+  commit(web)
+  write(page, '干净')
+  commit(web)
+  cli(0, ['check', '--public'])
+  assert.match(cli(4, ['check', '--push']), /toolBlueprints\.ts:2 的来源不在白名单里/)
+  git(web, 'reset', '-q', '--hard', 'origin/main')
+  cli(0, ['check', '--push'])
+  // 旧内容改个名就变成蓝图，也要整份重查
+  write(join(web, 'src/data/old.ts'), "export const A = { kind: 'report', label: '帖子', url: 'https://juejin.cn/post/7000000000000000000' }\n".repeat(9))
+  commit(web)
+  git(web, 'update-ref', 'refs/remotes/origin/main', 'HEAD')
+  git(web, 'mv', 'src/data/old.ts', 'src/data/toolBlueprints.ts')
+  commit(web)
+  git(web, 'mv', 'src/data/toolBlueprints.ts', 'src/data/old.ts')
+  commit(web)
+  assert.match(cli(4, ['check', '--push']), /toolBlueprints\.ts:1 的来源不在白名单里/)
 })
 
 test('会被公开的那一份单独和 BizLode 对账，工作区改对了也不放行', t => {

@@ -6,19 +6,21 @@ import { delimiter, dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { archiveProgram } from './lib/archive.mjs'
 import { differences, readLedger } from './lib/ledger.mjs'
-import { badLinks, checkPublic, dropReasons, phrases } from './lib/public.mjs'
+import { badLinks, badSource, checkPublic, dropReasons, phrases } from './lib/public.mjs'
 import { additions, blocklist, lines, message, scan, scanContacts } from './lib/scan.mjs'
 
 const web = fileURLToPath(new URL('../../../../', import.meta.url))
 const skill = '.agents/skills/opportunity-mining'
 const method = 'src/data/opportunityMethod.ts'
 const dataFile = 'src/data/opportunities.json'
-const paths = [skill, '.claude/skills/opportunity-mining', 'AGENTS.md', 'scripts/opportunity-mining.test.mjs',
+// 来源写在 TS 里的几页，链接也只许白名单里的
+const cited = ['src/data/dualTrack.ts', 'src/data/lifeDecisions.ts', 'src/data/toolBlueprints.ts']
+const paths = [skill, ...cited, '.claude/skills/opportunity-mining', 'AGENTS.md', 'scripts/opportunity-mining.test.mjs',
   'src/data/opportunit*', 'src/data/onePersonCompany.ts', 'src/pages/Opportunities*', 'src/pages/LifeLab*',
   'src/pages/OnePersonCompany*', 'src/styles/opportunities.css']
 const names = '改动的文件名'
 // 只在这些和商机有关的文件里找邮箱、手机号；行情数据里到处是十一位数字。
-const ours = /opportunit|OnePersonCompany|LifeLab|siteUpdates|^AGENTS\.md$/i
+const ours = /opportunit|OnePersonCompany|LifeLab|dualTrack|lifeDecisions|toolBlueprints|siteUpdates|^AGENTS\.md$/i
 const now = new Date()
 const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10)
 const read = file => readFileSync(file, 'utf8')
@@ -187,17 +189,22 @@ function* skillFiles(dir) {
   }
 }
 
+const strayLinks = rows => rows.filter(row => cited.includes(row.file) && badSource(row.text))
+  .map(row => `${row.file}:${row.line} 的来源不在白名单里，或者类型不对`)
+const citedFiles = () => cited.filter(path => exists(join(web, path)))
+
 function privacyScan(file, words) {
   const files = new Set([
     file, ...[dataFile, method, 'src/pages/Opportunities.tsx', 'src/data/onePersonCompany.ts',
       'src/pages/OnePersonCompany.tsx', 'src/pages/LifeLab.tsx',
       'docs/superpowers/specs/2026-12-29-opportunity-mining-design.md'].map(path => join(web, path)),
+    ...citedFiles().map(path => join(web, path)),
     ...skillFiles(join(web, skill)),
   ])
   const hits = new Set()
   function collect(rows) {
     const list = [...rows]
-    for (const hit of scan(list, words)) hits.add(hit)
+    for (const hit of [...scan(list, words), ...strayLinks(list)]) hits.add(hit)
     for (const hit of scanContacts(list.filter(row => [message, names].includes(row.file) || ours.test(row.file ?? '')), words)) hits.add(hit)
   }
   function need(...args) {
@@ -211,7 +218,8 @@ function privacyScan(file, words) {
   for (const path of files) collect(lines(relative(web, path), read(path)))
   // 分三层看：工作区、暂存区、每个还没推送的提交。只看最后的差异，会漏掉「先写进去、后来又删掉」的。
   // 合并提交默认不出补丁，remerge 只列合并时另外写进去的内容，不会把远端别人的改动算进来。
-  const patch = ['--no-ext-diff', '--no-textconv', '--no-color', '--src-prefix=a/', '--dst-prefix=b/', '-U0']
+  // 改名也要列出全文，不然从别处改名过来的旧内容看不到。
+  const patch = ['--no-renames', '--no-ext-diff', '--no-textconv', '--no-color', '--src-prefix=a/', '--dst-prefix=b/', '-U0']
   const unpushed = ['--diff-merges=remerge', 'origin/main..HEAD']
   collect(additions(need('diff', ...patch, '--')))
   collect(additions(need('diff', '--cached', ...patch, 'HEAD', '--')))
@@ -288,8 +296,10 @@ function check(opts, biz) {
   const current = () => ({ name: '网站数据', raw: read(file), method: read(join(web, method)) })
   if (opts.public) {
     const code = checkVersion(current())
-    if (!code) console.log('网站公开数据检查通过')
-    return code
+    const stray = citedFiles().flatMap(path => strayLinks([...lines(path, read(join(web, path)))]))
+    if (stray.length) console.error(stray.join('\n'))
+    if (!code && !stray.length) console.log('网站公开数据检查通过')
+    return stray.length ? 4 : code
   }
   const words = wordsFrom(biz)
   if (!words.length) throw Error('缺 private/site-blocklist.txt 或列表为空，不能发布')

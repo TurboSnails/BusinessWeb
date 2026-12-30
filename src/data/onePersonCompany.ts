@@ -185,7 +185,7 @@ export const BUSINESS_LINES: readonly BusinessLine[] = [
   {
     name: 'AI 音乐、MV 与短剧', role: '长期创意实验',
     detail: '积累原创歌曲、音乐视频和短剧，探索个人内容 IP。收入确定性低，不必过早施加盈利压力。',
-    found: '只查过几个比赛，都不报。靠作品能收多少钱，还没查。',
+    found: '2026 年上半年抖音新上的 AI 剧和漫剧，只有 1.3% 播放超过 5000 万；实际多少赚钱，没查到。建议暂时当兴趣，做不做还没定；几个比赛不报。',
   },
 ]
 
@@ -282,7 +282,7 @@ export const QUANT_CHECKLIST: readonly string[] = [
 ]
 
 export const FOUR_WEEK_PLAN: readonly { week: number; action: string }[] = [
-  { week: 1, action: '手工跑通 3 个真实选题：3 份研究报告、3 部视频。' },
+  { week: 1, action: '手工跑通 3 个真实选题，写 3 份研究报告。原计划还要做 3 部视频，账号要什么资质没弄清之前先不发。' },
   { week: 2, action: '统一数据来源、证据标签、回测和审核规则，写出研究 SOP V1.0。' },
   { week: 3, action: '定视频风格、图表、配音、字幕和文章模板，做出 3 套模板。' },
   { week: 4, action: '只自动化稳定、重复的部分，复盘质量、成本和读者反馈。' },

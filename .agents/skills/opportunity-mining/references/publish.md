@@ -27,6 +27,14 @@
 
 「回国后的双线发展」页的依据在 BizLode 的 `docs/remote-job.md`。那边先改，再改 `src/data/dualTrack.ts`；页面里的三个作品直接读 `practice`，练习改了名字，`WORK_USES` 跟着改。主线换不换由用户定，没定之前都写「建议」。
 
+另外三处也有各自的依据，同样先改 BizLode，再改网站，没拍板之前都写「建议」：
+
+| 网站 | BizLode |
+|---|---|
+| `src/data/toolBlueprints.ts` 和 `aiShortDrama.ts` 的 `PILOT`：两份视频蓝图值不值得做 | `docs/video-tools.md` |
+| `src/data/lifeDecisions.ts`：四个大决定先怎么小试。「靠自己的产品挣钱」那条写着还没有陌生人付过钱，有人付了就改 | `docs/life-decisions.md` |
+| 自由之路首页「本周复盘」顶上的期限和 14 天规则 | `biz-weekly` 和 `docs/gates.md` |
+
 这一轮改变了某个大方向的结论，再改 `src/data/onePersonCompany.ts` 里 `BUSINESS_LINES` 的 `found`，那是「我的一人公司」页上的「查到现在」。
 
 ## 每条怎么写
@@ -49,7 +57,7 @@
 
 ## 检查和发布
 
-1. `node .agents/skills/opportunity-mining/scripts/opportunity.mjs check`。返回 3 表示网站比 BizLode 旧，照它列的差异补；返回 4 照提示改；返回 1 先按 SKILL.md 第 1 步补齐。新来源要改 `scripts/lib/public.mjs` 里的白名单，连同来源类型：整站都是官方或卖家自己内容的才写 `any`，有用户投稿的只写核对过的那一页。命中的是别人没提交的文件，就告诉用户，不要替别人改。
+1. `node .agents/skills/opportunity-mining/scripts/opportunity.mjs check`。返回 3 表示网站比 BizLode 旧，照它列的差异补；返回 4 照提示改；返回 1 先按 SKILL.md 第 1 步补齐。新来源要改 `scripts/lib/public.mjs` 里的白名单，连同来源类型：整站都是官方或卖家自己内容的才写 `any`，有用户投稿的只写核对过的那一页。双线发展、两份视频蓝图、人生决定这三页的来源写在 `src/data/` 的 TS 里，一条写一行，也按这份白名单查。命中的是别人没提交的文件，就告诉用户，不要替别人改。
 2. 新认识的人，先把真名、网名、公司加进 BizLode 的 `private/site-blocklist.txt`，再跑一次。
 3. `npx vitest run src/pages/Opportunities.test.tsx src/pages/LifeLab.test.tsx`，再在浏览器里看一眼页面。
 4. 提交说明也是公开的，同样不写人和地点。提交以后、推送以前，跑 `check --push`：它核对的是已提交的那一份，工作区和暂存区改对了都不算数。两种 `check` 都会查没推送的每个提交、文件名和提交说明。说「提交 …… 里有」的，后来删掉也没用，历史会一起公开，要把那个提交改掉再推。

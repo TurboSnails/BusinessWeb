@@ -134,7 +134,7 @@ export const HARDWARE_FACTS = [
   'LTX 官方硬件表给出了 Mac 本地视频生成的档位，这支持走 Apple 路线，但不是对计划中具体 M5 机型的实测。Wan2.2 官方 5B 模型支持 720p，不代表 Intel / Mac 的吞吐和 CUDA 一样。',
 ]
 
-export const HARDWARE_PLAN = '先不换设备：在 B60 上验证 LLM、音乐、图片与渲染；Mac 到位后承担音频、导演和视频。视频模型不兼容时，仍能完全离线输出图文动效视频。'
+export const HARDWARE_PLAN = '先不买新电脑，过了「值不值得做」的第 4 关再说。真要做，先在 B60 上验证 LLM、音乐、图片与渲染；Mac 到位后承担音频、导演和视频。视频模型不兼容时，仍能完全离线输出图文动效视频。'
 
 export const PROJECT_TREE = `video-studio/
   api/         # FastAPI / jobs / project schema

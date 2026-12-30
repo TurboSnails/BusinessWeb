@@ -39,6 +39,9 @@
   line-height: 1.5;
 }
 
+.weekly-review__warn p { margin: 0; }
+.weekly-review__warn .weekly-review__actions { margin: 8px 0; }
+
 .weekly-review__remind {
   margin: 0;
   padding: 10px 12px;
@@ -48,12 +51,35 @@
   border-radius: 12px;
 }
 
+.weekly-review__clock {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 22px;
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.weekly-review__clock > div { padding: 10px 14px; border: 1px solid var(--border-subtle); border-radius: 12px; }
+.weekly-review__clock > div[data-late] { background: var(--tone-warn-soft); }
+.weekly-review__clock dt { font-weight: 600; }
+.weekly-review__clock dd { margin: 0; color: var(--text-secondary); }
+.weekly-review__clock a { color: var(--hub-link, var(--accent-ink)); text-decoration: underline; text-underline-offset: 3px; }
+
 .weekly-review form {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: end;
   gap: 16px 22px;
   min-width: 0;
+}
+
+.weekly-review__numbers {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 16px 22px;
 }
 
 .weekly-review__field {
@@ -88,7 +114,7 @@
   resize: vertical;
 }
 
-.weekly-review__field input[type='number'] {
+.weekly-review__field input:not([type='radio']) {
   min-height: 44px;
 }
 
@@ -122,6 +148,9 @@
   min-height: 44px;
   cursor: pointer;
 }
+
+.weekly-review form > .weekly-review__actions,
+.weekly-review__conflict { grid-column: 1 / -1; }
 
 .weekly-review__actions {
   display: flex;
@@ -229,12 +258,12 @@
 }
 
 @media (max-width: 1023px) {
-  .weekly-review form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .weekly-review form, .weekly-review__numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .weekly-review__hours { align-self: start; }
 }
 
 @media (max-width: 640px) {
-  .weekly-review form, .weekly-review__history { grid-template-columns: minmax(0, 1fr); }
+  .weekly-review form, .weekly-review__numbers, .weekly-review__clock, .weekly-review__history { grid-template-columns: minmax(0, 1fr); }
   .weekly-review__field textarea { min-height: 4.5rem; }
   .weekly-review__radios { justify-content: space-between; }
   .weekly-review__actions .tool-btn { flex: 1 1 auto; }

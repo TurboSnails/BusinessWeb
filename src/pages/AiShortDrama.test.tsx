@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import AiShortDrama from './AiShortDrama'
+import { DRAMA_WORTH } from '../data/toolBlueprints'
 import { ALTERNATIVES, FACTS, PILOT, PLACEMENT, REFERENCES, STEPS, TERMS, TIPS } from '../data/aiShortDrama'
 
 function renderPage(): void {
@@ -29,6 +30,13 @@ describe('自由之路 · AI 短剧工作台', () => {
     expect(within(screen.getByTestId('asd-pilot')).getAllByRole('listitem')).toHaveLength(PILOT.length)
     expect(PILOT.map(p => p.id)).toEqual(['P1', 'P2', 'P3'])
     expect(within(screen.getByTestId('asd-alt')).getAllByRole('row')).toHaveLength(ALTERNATIVES.length + 1)
+  })
+
+  it('先说值不值得做；试点每一步都写了最多花多少', () => {
+    renderPage()
+    expect(screen.getByTestId('asd-worth-rows').querySelectorAll('dt')).toHaveLength(DRAMA_WORTH.length)
+    expect(document.body.textContent).toContain('做不做由我定，现在还没定')
+    for (const row of within(screen.getByTestId('asd-pilot')).getAllByRole('listitem')) expect(row.textContent).toMatch(/最多花：.+元/)
   })
 
   it('代码不放进本站：密钥只在本机', () => {
@@ -58,10 +66,10 @@ describe('自由之路 · AI 短剧工作台', () => {
 it('第一屏先说结论，章节默认收起、能点开', () => {
   cleanup()
   const { container } = render(<MemoryRouter><AiShortDrama /></MemoryRouter>)
-  expect(container.querySelector('[data-testid="asd-card"]')?.textContent).toContain('还只是计划')
+  expect(container.querySelector('[data-testid="asd-card"]')?.textContent).toContain('建议暂时当兴趣')
   const folds = [...container.querySelectorAll<HTMLDetailsElement>('details.pf-fold')]
   expect(folds.length).toBeGreaterThan(5)
-  expect(folds.filter(f => f.open)).toHaveLength(0)
+  expect(folds.filter(f => f.open).map(f => f.parentElement?.id)).toEqual(['asd-worth'])
   const fold = container.querySelector<HTMLDetailsElement>('#asd-place > details')!
   fireEvent.click(fold.querySelector('summary')!)
   expect(fold.open).toBe(true)

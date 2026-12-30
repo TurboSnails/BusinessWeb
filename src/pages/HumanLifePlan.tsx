@@ -2,10 +2,12 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, Download, RotateCcw } from 'lucide-react'
 import { Page } from '../components/ui'
+import { LifeDecisions } from '../features/life/LifeDecisions'
 import HumanInterviewPrompt from '../components/life/HumanInterviewPrompt'
 import { renderMarkdown } from '../components/MarkdownView'
 import { FIRST_QUESTION, MAX_ANSWER, MAX_MESSAGES, MIN_REPORT_ANSWERS, validConversation, type LifeMessage } from '../features/human3/model'
 import { lifeReply, LifeReplyError } from '../features/human3/client'
+import '../styles/opportunities.css'
 import '../styles/human-life.css'
 
 const SAVE_KEY = 'human3.private-draft.v1'
@@ -147,7 +149,9 @@ export default function HumanLifePlan(): JSX.Element {
     <header className="human-life__header">
       <h1 data-scene="journey">你想怎样度过这一生？</h1>
       <p>借助 Human 3.0，从真实的一天开始，理清想要的生活、正在付出的代价，以及接下来90天值得做的事。</p>
+      <p className="human-life__jump"><a className="tool-btn tool-btn--primary" href="#human-interview-title">直接开始访谈</a></p>
     </header>
+    <LifeDecisions />
     <HumanInterviewPrompt />
     <div className="human-life__layout">
       <aside className="human-life__guide" aria-label="访谈方法">

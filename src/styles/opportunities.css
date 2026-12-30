@@ -26,6 +26,13 @@
 .opp-next dt { font-weight: 600; color: var(--text-primary); }
 .opp-next dd { margin: 2px 0 0; line-height: 1.75; color: var(--text-secondary); }
 
+/* 值不值得做：两两并排，疑问和停的条件用底色提一下 */
+.opp-worth { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 32px; margin: 0 0 8px; }
+.opp-worth > div { padding: 14px 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); }
+.opp-worth > div:nth-child(even) { background: var(--tone-warn-soft); }
+.opp-worth dt { font-weight: 600; color: var(--text-primary); }
+.opp-worth dd { margin: 4px 0 0; line-height: 1.75; color: var(--text-secondary); }
+
 /* 来源 */
 .opp-src { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 0.8125rem; line-height: 1.6; }
 .opp-src a { color: var(--hub-link); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
@@ -115,6 +122,7 @@
 .opp-named--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .opp-named--5,
 .opp-gates { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.opp-named--4,
 .opp-gates--4,
 .opp-dates { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .opp-named li,
@@ -145,12 +153,14 @@
   .opp-rulers,
   .opp-split,
   .opp-named--3 { grid-template-columns: minmax(0, 1fr); }
+  .opp-named--4,
   .opp-named--5,
   .opp-gates,
   .opp-dates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 640px) {
+  .opp-worth,
   .opp-next,
   .opp-picks,
   .opp-named,

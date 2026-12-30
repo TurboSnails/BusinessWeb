@@ -8,6 +8,9 @@ import { AnchorNav, Note, Page, TableWrap } from '../components/ui'
 import PlainCard from '../components/PlainCard'
 import PlainFold from '../components/PlainFold'
 import '../styles/guide-plain.css'
+import '../styles/opportunities.css'
+import { TrialGates, Worth } from '../features/life/Worth'
+import { STUDIO_GATES, STUDIO_WORTH, TOOLS_CHECKED } from '../data/toolBlueprints'
 import {
   AVS_CHECKED, AVS_CORE, AVS_PDF, AVS_VERSION, COST_NOTES, FFMPEG_CHAIN, FINAL_COMBOS, FIRST_APP, HARDWARE, HARDWARE_FACTS,
   HARDWARE_PLAN, MILESTONES, MIX_PARAMS, MODELS_A, MODELS_B, MODES, MUSIC_FLOW, MUSIC_META, MUSIC_PLAN, MUSIC_TASTE,
@@ -16,6 +19,7 @@ import {
 } from '../data/aiVideoStudio'
 
 const SECTIONS = [
+  { id: 'avs-worth', label: '值不值得做' },
   { id: 'avs-strategy', label: '总体策略' },
   { id: 'avs-arch', label: '架构' },
   { id: 'avs-models', label: '模型选型' },
@@ -106,22 +110,29 @@ export default function AiVideoStudio(): JSX.Element {
 
       <PlainCard
         testId="avs-card"
-        title="把文章自动做成视频：还只是一份设计图"
-        action={<>先做第一步「{MILESTONES[0].name}」和第二步「{MILESTONES[1].name}」，不用等更贵的电脑到位。</>}
+        title="把文章自动做成视频：建议先别装，用现成工具做 3 条试试"
+        action={<>「自动录单」的文章写好以后，用现成工具做一条 60–90 秒的视频，最多花 {STUDIO_GATES[0].cap}。</>}
         rows={[
           { id: 'state', label: '做到哪了', word: '没安装、没测试、没样片', tone: 'mid' },
-          { id: 'out', label: '想做出什么', word: '60–180 秒的竖屏视频', tone: 'mid' },
-          { id: 'how', label: '怎么做', word: '本地优先，付费服务做补充', tone: 'mid' },
+          { id: 'have', label: '有没有现成的', word: '有，剪映和谷歌都在做', tone: 'mid' },
+          { id: 'when', label: '什么时候写程序', word: '3 条发完有陌生人来问，再写最费时的一步', tone: 'mid' },
         ]}
-        note={<>资料核查于 {AVS_CHECKED}。</>}
+        note={<>市场情况查于 {TOOLS_CHECKED}，技术资料核查于 {AVS_CHECKED}。这是建议，做不做由我定，现在还没定。</>}
       />
 
       <AnchorNav items={SECTIONS} label="本页目录" classPrefix="opc-toc" />
 
+      <PlainFold id="avs-worth" title="值不值得做：先手工，再决定写不写程序" plain="已经有现成工具；投资类视频还要看账号资质。先做 3 条看有没有人问" defaultOpen>
+        <Worth rows={STUDIO_WORTH} testId="avs-worth-rows" />
+        <h3 className="opp-sub">一关一关来</h3>
+        <TrialGates gates={STUDIO_GATES} testId="avs-gates" />
+        <p className="opc-fine">做视频占用原来写文章的时间，每周总时间不增加。几条、几小时是先估的，跑完一轮再调。</p>
+      </PlainFold>
+
       <PlainFold id="avs-about" title="这页是什么" plain="从一篇文档到成片的全套设计，还没开始装">
         <p>从一篇文档到一部完整视频：自动导演、分镜、画面、配音、配乐、混音、字幕、渲染与质检。本地优先，商业旗舰做补充，模型都能替换。适用于财经研究、技术教学、知识解说、音乐 MV 与短剧，是一人公司里「AI 创意」和「投资内容」两条线共用的生产工具。</p>
         <Note>
-          <p>这是一份工程设计方案（{AVS_VERSION}，资料核查 {AVS_CHECKED}），还没有在任何设备上安装、跑性能测试或生成样片。先做 M1、M2，不用等更贵的电脑到位。</p>
+          <p>这是一份工程设计方案（{AVS_VERSION}，资料核查 {AVS_CHECKED}），还没有在任何设备上安装、跑性能测试或生成样片。下面各章留着备查，过了上面的第 4 关再拿出来用；第 3 关只写最费时的那一步。</p>
         </Note>
       <blockquote className="opc-motto" data-testid="avs-core">{AVS_CORE}</blockquote>
 
@@ -242,11 +253,11 @@ export default function AiVideoStudio(): JSX.Element {
         <ul className="avs-list">{COST_NOTES.map(c => <li key={c}>{c}</li>)}</ul>
 </Chapter>
 
-      <Chapter id="avs-milestones" no={8} title="开发里程碑" plain={`分 ${MILESTONES.length} 步做，先做前 2 步`} lead={<>按能交付的结果分阶段，不拿模型数量当进度。</>}>
+      <Chapter id="avs-milestones" no={8} title="开发里程碑" plain={`分 ${MILESTONES.length} 步做，过了上面的第 4 关才动手`} lead={<>按能交付的结果分阶段，不拿模型数量当进度。</>}>
         <ol className="avs-ms" data-testid="avs-milestones">
-          {MILESTONES.map(m => (
+          {MILESTONES.map((m, i) => (
             <li key={m.id} className="avs-ms__item">
-              <span className="avs-ms__id">{m.id}</span>
+              <span className="avs-ms__id">{i + 1}</span>
               <div>
                 <h3>{m.name}</h3>
                 <p>{m.scope}</p>
@@ -255,8 +266,9 @@ export default function AiVideoStudio(): JSX.Element {
             </li>
           ))}
         </ol>
-        <h3 className="opc-sub">第一个真实用途：本站的投资内容</h3>
+        <h3 className="opc-sub">原来想的第一个用途：本站的投资内容</h3>
         <p className="avs-p">{FIRST_APP}</p>
+        <p className="opc-fine">要发到视频平台，先弄清账号需要什么资质，没弄清之前不拿投资内容试。</p>
         <h3 className="opc-sub">最终推荐组合</h3>
         <div className="avs-modes">
           {FINAL_COMBOS.map(c => <article key={c.name} className="avs-mode"><h3>{c.name}</h3><p>{c.text}</p></article>)}

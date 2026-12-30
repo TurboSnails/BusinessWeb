@@ -1,13 +1,13 @@
 {
- "asOf": "2026-12-29",
- "round": 69,
+ "asOf": "2026-12-30",
+ "round": 70,
  "startedOn": "2026-12-28",
  "talks": 0,
  "counts": {
   "digging": 4,
   "watching": 18,
   "carded": 2,
-  "dropped": 105
+  "dropped": 107
  },
  "next": {
   "title": "先找一个用 AI 写软件、写到一半卡住的人，问清楚卡在哪",
@@ -439,6 +439,8 @@
   "L-126": "rule",
   "L-127": "small",
   "L-128": "taken",
-  "L-129": "taken"
+  "L-129": "taken",
+  "L-130": "taken",
+  "L-131": "small"
  }
 }

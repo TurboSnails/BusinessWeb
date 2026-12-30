@@ -37,7 +37,7 @@ export const FACTS: readonly FactRow[] = [
   { item: '桌面端功能', text: '灵感搜索、素材直连（本地 / NAS 文件夹实时同步）、软件调用（Agent 调工具、联动飞书）、本地模型、智能剪辑（自动字幕、去口头禅、导出）。网页端的节点画布、图像视频生成、剪辑配音桌面端都有。', status: '官网' },
   { item: '系统', text: '桌面页只给了 macOS 下载。有二手文章说也支持 Windows，没核实。', status: '官网' },
   { item: '本地模型', text: '一句话：「一键部署 H3 到本机，生成不耗积分」。H3 的底层模型、参数、内存和芯片要求都没写。', status: '没找到' },
-  { item: '云端模型与价格', text: '首页列着 Seedance 2.6 / 2.6 Flash、Kling 4.5、HappyWan、PixVerse V7 等，按秒计价，例如 Kling 4.5 ¥0.07/秒起、2.6 Flash ¥0.05/秒起（2026-12-21 页面上的促销价）。', status: '官网' },
+  { item: '云端模型与价格', text: '首页列着 Seedance 2.6 / 2.6 Flash、Kling 4.5、HappyWan、PixVerse V7 等，按秒计价，例如 Kling 4.5 ¥0.07/秒起、2.6 Flash ¥0.05/秒起（2026-12-21 页面上的促销价）。12 月 30 日再看，Kling 4.5 已经是 ¥0.09/秒起。', status: '官网' },
   { item: '短剧能力', text: '画布上的文本、图片、视频、音频、脚本节点连线；九宫格 / 25 宫格连贯分镜；框选人脸当参考保持人物；Agent 一句话出剧本、角色、分镜、视频、剪辑。来自 2026 年 3 月的测评，官网没有短剧专门的说明。', status: '第三方测评' },
   { item: '接口', text: '官方 libtv-skills（MIT）走 OpenAPI：建会话、发生成指令、上传文件、查进度、批量下载结果；要设 LIBTV_ACCESS_KEY。', status: '官方仓库' },
   { item: '口型 / 工程导出', text: '口型同步、能不能导出画布工程或逐镜头素材，都没找到说明。', status: '没找到' },
@@ -75,12 +75,13 @@ export const TERMS = [
   { clause: '6.2.5', text: '公开发行或商用前，自己审查是否合规，必要时问律师。', act: '发布清单加一项：肖像、声音、音乐、品牌有没有授权。' },
 ] as const
 
-export interface PilotRow { id: string; name: string; scope: string; done: string }
+/** cap 是最多花多少，没验证过的初始值，来自 BizLode 的 docs/video-tools.md */
+export interface PilotRow { id: string; name: string; cap: string; scope: string; done: string }
 
 export const PILOT: readonly PilotRow[] = [
-  { id: 'P1', name: '摸底一周', scope: 'Mac 装桌面端，部署本地模型；同一条提示词分别用本地和云端（Seedance、Kling）各出 5 秒镜头。', done: '记下机型、断网能不能生成、每条用时、内存占用、积分花费和主观评分；本地跑不起来就写「不可用」，不算成功。' },
-  { id: 'P2', name: '30 秒小样', scope: '1 个角色、5 个连续镜头、一句对白（双线发展原计划第 3–4 周的作业）。', done: '5 镜里角色认得出来；字幕对得上；记下总工时、生成次数和费用。' },
-  { id: 'P3', name: '作品集短剧', scope: '1–3 分钟，2 个场景、2 个角色（双线发展原计划作品集第 3 项）。', done: '剧本、角色卡、分镜表、生成记录齐全；和纯开源路线比合格镜头率、每分钟成本和人工小时，再定长期用哪条。' },
+  { id: 'P1', name: '摸底一个周末', cap: '一个周末、50 元', scope: 'Mac 装桌面端，部署本地模型；同一条提示词分别用本地和云端（Seedance、Kling）各出 5 秒镜头。', done: '记下机型、断网能不能生成、每条用时、内存占用、积分花费和主观评分；本地跑不起来就写「不可用」，不算成功。' },
+  { id: 'P2', name: '30 秒小样', cap: '两个周末、100 元', scope: '1 个角色、5 个连续镜头、一句对白（双线发展原计划第 3–4 周的作业）。', done: '5 镜里角色认得出来；字幕对得上；记下总工时、生成次数和费用。' },
+  { id: 'P3', name: '1–3 分钟短剧', cap: '四个周末、300 元', scope: '2 个场景、2 个角色（双线发展原计划作品集第 3 项）。', done: '剧本、角色卡、分镜表、生成记录齐全；和纯开源路线比合格镜头率、每分钟成本和人工小时，再定长期用哪条。' },
 ]
 
 export interface AltRow { name: string; url: string; license: string; text: string }

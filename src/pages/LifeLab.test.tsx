@@ -111,6 +111,14 @@ describe('LifeLab', () => {
     expect(block).toMatch(/合用每周 8–10 小时/)
   })
 
+  it('人生规划和工具蓝图：先说结论和怎么小试，写明是建议', () => {
+    const { container } = wrap()
+    const text = (id: string) => container.querySelector(`#${id}`)!.closest('section')!.textContent
+    expect(text('life-planning-title')).toMatch(/先小试，再拍板/)
+    expect(text('life-tools-title')).toMatch(/建议先别装/)
+    expect(text('life-tools-title')).toMatch(/1\.3%/)
+  })
+
   it('五条详情链接齐全，蓝图标明未实测，人生解析标明需密码', () => {
     wrap()
     const hrefs = ['/life/one-person-company', '/life/dual-track', '/life/ai-video-studio', '/life/human-3', '/life/my-analysis']

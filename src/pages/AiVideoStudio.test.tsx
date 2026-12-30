@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import AiVideoStudio from './AiVideoStudio'
+import { STUDIO_GATES, STUDIO_WORTH } from '../data/toolBlueprints'
 import { MILESTONES, MODELS_A, MODELS_B, MODES, REFERENCES } from '../data/aiVideoStudio'
 
 function renderPage(): void {
@@ -29,6 +30,15 @@ describe('自由之路 · AI 视频工作室', () => {
     expect(MILESTONES.map(m => m.id)).toEqual(['M1', 'M2', 'M3', 'M4', 'M5'])
   })
 
+  it('先说值不值得做：有现成的、资质的疑问、四关都写了最多花多少', () => {
+    renderPage()
+    expect(screen.getByTestId('avs-worth-rows').querySelectorAll('dt')).toHaveLength(STUDIO_WORTH.length)
+    const gates = within(screen.getByTestId('avs-gates')).getAllByRole('listitem')
+    expect(gates).toHaveLength(STUDIO_GATES.length)
+    for (const g of gates) expect(g.textContent).toMatch(/最多花：.+过：.+没过：.+/)
+    expect(document.body.textContent).toContain('这是建议，做不做由我定，现在还没定')
+  })
+
   it('18 条参考资料全是外链，选型表里的引用编号都能跳到对应条目', () => {
     renderPage()
     expect(REFERENCES.map(r => r.no)).toEqual(Array.from({ length: 18 }, (_, i) => i + 1))
@@ -46,10 +56,10 @@ describe('自由之路 · AI 视频工作室', () => {
 it('第一屏先说结论，章节默认收起、能点开', () => {
   cleanup()
   const { container } = render(<MemoryRouter><AiVideoStudio /></MemoryRouter>)
-  expect(container.querySelector('[data-testid="avs-card"]')?.textContent).toContain('还只是一份设计图')
+  expect(container.querySelector('[data-testid="avs-card"]')?.textContent).toContain('建议先别装')
   const folds = [...container.querySelectorAll<HTMLDetailsElement>('details.pf-fold')]
   expect(folds.length).toBeGreaterThan(5)
-  expect(folds.filter(f => f.open)).toHaveLength(0)
+  expect(folds.filter(f => f.open).map(f => f.parentElement?.id)).toEqual(['avs-worth'])
   const fold = container.querySelector<HTMLDetailsElement>('#avs-strategy > details')!
   fireEvent.click(fold.querySelector('summary')!)
   expect(fold.open).toBe(true)

@@ -3,6 +3,19 @@
 .human-life__header { max-width: 760px; margin-bottom: 44px; }
 .human-life__header h1 { font-family: var(--font-serif); font-size: clamp(28px, 4vw, 42px); line-height: 1.5; margin: 0 0 16px; font-weight: 600; }
 .human-life__header p { color: var(--text-secondary); font-size: 17px; line-height: 1.9; }
+.human-life__header .human-life__jump { margin: 20px 0 0; }
+.human-life__decisions { margin-bottom: 56px; }
+.human-life__decisions > h2 { margin: 0 0 8px; font-family: var(--font-serif); font-size: 24px; }
+.human-life__decisions > table + .opp-lead { margin-top: 14px; }
+@media (min-width: 1024px) {
+  .human-life__decisions .opp-active--5 th:nth-child(1),
+  .human-life__decisions .opp-active--5 th:nth-child(5) { width: 17%; }
+  .human-life__decisions .opp-active--5 th:nth-child(2),
+  .human-life__decisions .opp-active--5 th:nth-child(3) { width: 26%; }
+  .human-life__decisions .opp-active--5 th:nth-child(4) { width: 14%; }
+}
+.human-life__more { display: block; margin-top: 8px; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+#human-interview-title { scroll-margin-top: 88px; }
 .human-life__layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 56px; align-items: start; }
 .human-life__guide h2, .human-life__section-head h2 { margin: 0; font-size: 20px; font-family: var(--font-serif); }
 .human-life__guide dl { margin: 24px 0; }

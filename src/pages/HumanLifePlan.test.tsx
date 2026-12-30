@@ -3,6 +3,9 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import HumanLifePlan from './HumanLifePlan'
+import { LIFE_DECISIONS, PLAN_CHECKS, WANT_LEVELS } from '../data/lifeDecisions'
+import { human3Prompt } from '../features/human3/prompt'
+import copyPrompt from '../content/human3-interview-prompt.md?raw'
 
 beforeEach(() => {
   vi.stubEnv('VITE_SUPABASE_URL', 'https://example.supabase.co')
@@ -12,6 +15,30 @@ beforeEach(() => {
 })
 afterEach(() => { cleanup(); sessionStorage.clear(); localStorage.clear(); vi.unstubAllEnvs(); vi.unstubAllGlobals() })
 function mount() { render(<MemoryRouter><HumanLifePlan /></MemoryRouter>) }
+it('先看四个大决定怎么小试，再做访谈；每个都写了改主意的条件', async () => {
+  vi.stubGlobal('fetch', async () => Response.json({ remaining: 2 }))
+  mount()
+  const rows = screen.getByTestId('life-decisions').querySelectorAll('tbody tr')
+  expect(rows).toHaveLength(LIFE_DECISIONS.length)
+  rows.forEach(row => expect(row.querySelectorAll('td')).toHaveLength(4))
+  expect(screen.getByTestId('life-wants').children).toHaveLength(4)
+  expect(screen.getByRole('link', { name: '直接开始访谈' }).getAttribute('href')).toBe('#human-interview-title')
+  expect(document.getElementById('human-interview-title')).toBeTruthy()
+  await screen.findByText(/今日剩余 2/)
+})
+it('访谈提示词和页面用同一套说法：四级想要、小试上限、难回头的不直接劝', () => {
+  for (const { name } of WANT_LEVELS) expect(human3Prompt(true)).toContain(name)
+  expect(human3Prompt(true)).toMatch(/最可能错在哪、最小试法与时间和花费上限、看到什么继续、看到什么改主意/)
+  expect(human3Prompt(true)).toMatch(/只写怎么先小试，不直接建议去做/)
+  for (const { day } of PLAN_CHECKS) {
+    expect(human3Prompt(true)).toContain(`第${day}天`)
+    expect(copyPrompt).toContain(`第${day}天`)
+  }
+  // 「一次一个问题、200 字以内」只管访谈，不能和 2200 字的报告打架
+  expect(human3Prompt(false)).toMatch(/200字以内/)
+  expect(human3Prompt(true)).not.toMatch(/每次只问一个|200字以内/)
+  expect(human3Prompt(false)).not.toContain('检查日')
+})
 it('首个问题免费显示，不向模型发请求，也不默认保存私人回答', async () => {
   vi.stubGlobal('fetch', async () => Response.json({ remaining: 2 }))
   mount()

@@ -3,21 +3,36 @@
 const any = /^\//
 const pages = new Map(Object.entries({
   'ask.dcloud.net.cn': ['price', /^\/article\/13015$/],
+  'blog.google': ['official', any],
   'dev.mi.com': ['official', any],
   'developer.android.com': ['official', any],
+  'docs.comfy.org': ['official', any],
+  'fastapi.tiangolo.com': ['official', any],
+  'ffmpeg.org': ['official', any],
+  'finance.ifeng.com': ['report', /^\/c\/8yxDaQbGjYI$/],
+  'finance.sina.cn': ['report', /^\/2026-12-27\/detail-inkfqufc0608885\.d\.html$/],
   'juejin.cn': ['price', /^\/book\/7626976407423303731$/],
-  'm.thepaper.cn': ['report', /^\/newsDetail_forward_26221489$/],
+  'm.gmw.cn': ['report', /^\/toutiao\/2026-09\/17\/content_39006024\.htm$/],
+  'm.thepaper.cn': ['report', /^\/newsDetail_forward_(?:26221489|33665132|33816090)$/],
   'moges.cn': ['price', any],
   'rtl.berkeley.edu': ['official', any],
   'support.google.com': ['official', /^\/googleplay\/android-developer\/answer\/\d+(?:\?hl=[a-z-]+)?$/i],
+  'tech.ifeng.com': ['report', /^\/c\/8zDqOyIFDWC$/],
   'vheap.org': ['price', any],
+  'www.bjnews.com.cn': ['report', /^\/detail\/1797338495129228\.html$/],
+  'www.cac.gov.cn': ['official', any],
   'www.cnr.cn': ['report', any],
+  'www.donews.com': ['report', /^\/news\/detail\/4\/6590575\.html$/],
   'www.federalregister.gov': ['official', any],
   'www.fitconverter.com': ['price', any],
   'www.fully-kiosk.com': ['price', any],
   'www.gov.cn': ['official', any],
   'www.ithome.com': ['report', /^\/0\/983\/021\.htm$/],
+  // 这一页是新华网刊登的规定全文，别的页是新闻
+  'www.news.cn': ['official', /^\/legal\/20260731\/4b8eea40226644d0a347c72ea1b21b75\/c\.html$/],
   'www.pingwest.com': ['report', /^\/a\/320714$/],
+  'www.remotion.dev': ['official', any],
+  'www.tmtpost.com': ['report', /^\/7173392\.html$/],
   'www.todesk.com': ['price', any],
   'www.woshipm.com': ['report', /^\/\?p=6442702$/],
   'www.xunde.org': ['price', any],
@@ -73,7 +88,24 @@ export function phrases(raw) {
 
 /** 某个版本里有没有不该公开的链接。只看链接，不管当时的结构对不对 */
 // JSON 里同名的键只留最后一个，所以原文也查一遍。
-export const badLinks = raw => [raw, ...phrases(raw)].flatMap(text => text.match(/https?:[^\s"'<>）)]+/gi) ?? []).some(url => !allowedLink(url))
+const links = text => text.match(/https?:[^\s"'<>）)]+/gi) ?? []
+export const badLinks = raw => [raw, ...phrases(raw)].flatMap(links).some(url => !allowedLink(url))
+
+/**
+ * 写在 TS 里的来源逐行查。只认一种写法：一行一条，url 和 kind 在同一行、都直接写成字符串。
+ * 别的写法（分行、变量、拼接、简写、反引号）一律不放行，宁可误伤，改成认得的写法就行。
+ */
+export function badSource(line) {
+  const code = line.replace(/^\s*\/\/+/, '').replace(/\burl\??\s*:\s*string\b/g, '')
+  const seen = name => code.match(new RegExp(`(?<![\\w$])${name}(?![\\w$])`, 'g'))?.length ?? 0
+  const value = name => code.match(new RegExp(`(?<![\\w$])${name}\\s*:\\s*(['"])([^'"\\\\]*)\\1\\s*[,}]`))?.[2]
+  const loose = code.match(/(?:https?:)?\/\/[^\s"'`<>）)]+/gi) ?? []
+  if (!seen('url') && !seen('kind')) return loose.length > 0
+  const url = value('url')
+  // 没写类型的是学习资料，只许官方文档
+  const kind = seen('kind') ? value('kind') : 'official'
+  return seen('url') !== 1 || seen('kind') > 1 || !url || !kind || loose.length !== 1 || !allowedLink(url, kind)
+}
 
 const text = value => typeof value === 'string' && !!value.trim() && safeText(value)
 const count = value => Number.isSafeInteger(value) && value >= 0

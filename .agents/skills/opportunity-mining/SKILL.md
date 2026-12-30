@@ -35,7 +35,7 @@ description: Use when 用户要在 BusinessWeb 或 BizLode 里挖商机、找副
 | 深挖一条线索、建机会卡 | `.agents/skills/biz-discover/SKILL.md` |
 | 补一张卡的价格、获客、反证 | `.agents/skills/biz-investigate/SKILL.md` |
 | 盲审、核对证据 | `.agents/skills/biz-challenge/SKILL.md` |
-| 复盘、这周做什么、刚和客户聊完 | `.agents/skills/biz-weekly/SKILL.md` |
+| 复盘、这周做什么、刚和客户聊完，或贴来网站「本周复盘」的记录 | `.agents/skills/biz-weekly/SKILL.md` |
 | 只更新网站 | 跳到第 4 步 |
 
 **每冒出一个点子，联网之前先查重。** 在 BusinessWeb 根目录跑，它会自己找到 BizLode，把在看的和放弃过的一起搜，几秒钟就好，换两三种叫法：

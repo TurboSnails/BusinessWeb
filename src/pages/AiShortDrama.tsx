@@ -8,11 +8,15 @@ import { AnchorNav, Note, Page, TableWrap } from '../components/ui'
 import PlainCard from '../components/PlainCard'
 import PlainFold from '../components/PlainFold'
 import '../styles/guide-plain.css'
+import '../styles/opportunities.css'
+import { Worth } from '../features/life/Worth'
+import { DRAMA_WORTH, TOOLS_CHECKED } from '../data/toolBlueprints'
 import {
   ALT_NOTE, ALTERNATIVES, ASD_CHECKED, ASD_CORE, FACTS, PILOT, PLACEMENT, REFERENCES, STEPS, TERMS, TIPS,
 } from '../data/aiShortDrama'
 
 const SECTIONS = [
+  { id: 'asd-worth', label: '值不值得做' },
   { id: 'asd-place', label: '放在哪里' },
   { id: 'asd-facts', label: 'LibTV 能做什么' },
   { id: 'asd-flow', label: '短剧流程' },
@@ -48,17 +52,22 @@ export default function AiShortDrama(): JSX.Element {
 
       <PlainCard
         testId="asd-card"
-        title="用 LibTV 拍短剧：还只是计划，没动手"
-        action={<>先做「{PILOT[0].name}」：{PILOT[0].scope}</>}
+        title="用 LibTV 拍短剧：建议暂时当兴趣，别指望它挣钱"
+        action={<>真想拍，就先「{PILOT[0].name}」，最多花{PILOT[0].cap}。不急，排在找工作和做作品后面。</>}
         rows={[
           { id: 'state', label: '做到哪了', word: '没安装、没样片', tone: 'mid' },
-          { id: 'tool', label: 'LibTV 只管', word: '出图、出镜头', tone: 'mid' },
-          { id: 'keep', label: '自己留着', word: '剧本、角色卡、分镜表、成片', tone: 'mid' },
+          { id: 'pay', label: '播放超过 5000 万的', word: '占 1.3%，实际多少赚钱没查到', tone: 'mid' },
+          { id: 'rule', label: '发出去之前', word: '先问平台要走哪种审核', tone: 'mid' },
         ]}
-        note={<>资料核查于 {ASD_CHECKED}，价格和条款以官网为准。</>}
+        note={<>「别指望它挣钱」是我的判断。市场和规定查于 {TOOLS_CHECKED}；LibTV 的资料核查于 {ASD_CHECKED}，价格和条款以官网为准。做不做由我定，现在还没定。</>}
       />
 
       <AnchorNav items={SECTIONS} label="本页目录" classPrefix="opc-toc" />
+
+      <PlainFold id="asd-worth" title="值不值得做：我判断当兴趣可以，当生意很难" plain="抖音上播放超过 5000 万的占 1.3%，实际多少赚钱没查到；播出还要先过审核" defaultOpen>
+        <Worth rows={DRAMA_WORTH} testId="asd-worth-rows" />
+        <p className="opc-fine">每一步最多花多少，写在<a href="#asd-pilot">第六节「试点计划」</a>。</p>
+      </PlainFold>
 
       <PlainFold id="asd-about" title="这页是什么" plain="短剧怎么拍的一份策划，还没开始">
         <p>用 LibTV 桌面端做短剧：云端旗舰模型拍人物，本地模型补空镜和过场，剧本、角色卡、分镜表和成片工程都留在自己手里。这是 AI 视频工作室里的短剧线，也是双线发展原计划作品集里「原创 AI 漫剧 / 短剧」的做法；现在建议当兴趣做，不当求职作品。</p>
@@ -121,7 +130,7 @@ export default function AiShortDrama(): JSX.Element {
         </TableWrap>
 </Chapter>
 
-      <Chapter id="asd-pilot" no={6} title="试点计划" plain={`分 ${PILOT.length} 步试，前一步没过不往下做`} lead={<>三步走，每一步都有能检查的验收；前一步没过不做下一步。</>}>
+      <Chapter id="asd-pilot" no={6} title="试点计划" plain={`分 ${PILOT.length} 步试，前一步没过不往下做`} lead={<>三步走，每一步先写好最多花多少。在预算内做完、验收也过了，才进下一步；用完预算还没做到，就停。时间和钱是先估的，试过再调。</>}>
         <ol className="avs-ms" data-testid="asd-pilot">
           {PILOT.map(p => (
             <li key={p.id} className="avs-ms__item">
@@ -129,6 +138,7 @@ export default function AiShortDrama(): JSX.Element {
               <div>
                 <h3>{p.name}</h3>
                 <p>{p.scope}</p>
+                <p>最多花：{p.cap}</p>
                 <p className="avs-ms__done">验收：{p.done}</p>
               </div>
             </li>
