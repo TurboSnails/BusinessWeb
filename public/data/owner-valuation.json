@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-30T03:05:27.846Z",
+ "generatedAt": "2026-12-30T17:39:36.112Z",
  "asOf": "2026-12-30",
  "sources": {
   "prices": "组合行情已确认的拆股调整后收盘价，交易日见每只股票的 priceAsOf",
@@ -100,7 +100,7 @@
   }
  },
  "spx": {
-  "trailing": 23.76,
+  "trailing": 23.84,
   "forward": 17.26,
   "trailingAsOf": "2026-12-30",
   "forwardAsOf": "2026-12-29",
