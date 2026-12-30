@@ -154,7 +154,7 @@
   .alh-works a { gap: 10px; }
   .alh-row { gap: 12px; }
 }
-@media (max-width: 859px) {
+@media (max-width: 900px) {
   .alh-overview, .alh-tools, .alh-method { grid-template-columns: minmax(0, 1fr); }
   .alh-overview > section + section, .alh-tool + .alh-tool, .alh-rules {
     border-left: 0; border-top: 1px solid var(--border-subtle); padding: 20px 0 0;
@@ -180,15 +180,11 @@
   .alh-page .ai-limits { grid-template-columns: 1fr; gap: 4px; }
   .alh-page .ai-limits dd + dt { margin-top: 10px; }
 }
-@media (max-width: 575px) {
-  .alh-view .lake { right: 0; height: clamp(115px, 30vw, 154px); }
-  .alh-view::before {
-    background: linear-gradient(90deg, var(--veil) 24%, transparent 59%),
-      linear-gradient(transparent 49px, var(--veil) 112px);
-  }
-  .alh-intro { width: 100%; padding: 23px 18px 17px; }
+@media (max-width: 640px) {
+  .alh-view::before { background: linear-gradient(90deg, var(--veil) 50%, transparent 71%); }
+  .alh-intro { width: 74%; padding: 23px 18px 17px; }
   .alh-intro h1 { font-size: 1.8125rem; }
-  .alh-intro p { margin-top: 34px; font-size: .8125rem; }
+  .alh-intro p { font-size: .8125rem; }
   .alh-now-head, .alh-overview > section > h2 { margin-bottom: 5px; }
   .alh-now { padding-left: 24px; }
   .alh-now__head b { font-size: .9375rem; }
@@ -198,9 +194,17 @@
   .alh-now__log { font-size: .8125rem; }
   .alh-tool__acts { column-gap: 12px; }
 }
-@media (max-width: 359px) {
-  .alh-page { --lab-pad: 15px; }
-  .alh-intro { padding-inline: 15px; }
-  .alh-toc a { font-size: .75rem; }
-  .alh-actions { column-gap: 10px; }
+@media (max-width: 480px) {
+  .alh-page { --lab-pad: clamp(15px, 4.65vw, 18px); }
+  .alh-view .lake { right: 0; height: clamp(115px, 30vw, 125px); }
+  .alh-view::before {
+    background: linear-gradient(90deg, var(--veil) 28%, transparent 59%),
+      linear-gradient(transparent 52px, var(--veil) 112px);
+  }
+  .alh-intro { width: 100%; padding-inline: var(--lab-pad); }
+  .alh-intro p { margin-top: 34px; }
+  .alh-toc a { font-size: clamp(.75rem, 3.6vw, .8125rem); }
+  .alh-tool__acts { justify-content: center; gap: 4px 20px; }
+  .alh-tool__acts .ss-btn { width: 100%; min-height: 44px; }
+  .alh-tool__acts > a:not(.ss-btn) { padding-block: 9px; }
 }

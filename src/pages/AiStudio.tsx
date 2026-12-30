@@ -143,7 +143,7 @@ function LabTools() {
               <a className="ss-btn ss-btn--primary ss-btn--sm" href={`${import.meta.env.BASE_URL}ai-skills/dev-team.zip`} download="dev-team.zip" aria-label="下载 dev-team ZIP（Orca 开发团队）">
                 <Download size={16} aria-hidden="true" /> 下载 dev-team ZIP
               </a>
-              <Link to="/ai/dev-team">使用说明</Link>
+              <Link to="/ai/dev-team">使用说明 README</Link>
               <Link to="/ai/ai-skills">全部 Skills</Link>
             </div>
           </article>
