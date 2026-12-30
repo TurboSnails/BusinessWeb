@@ -2,7 +2,8 @@
 import { useEffect } from 'react'
 import { Details } from '../../components/ui/Details'
 import { Link } from 'react-router-dom'
-import { ChevronRight, ClipboardCheck } from 'lucide-react'
+import { Activity, ArrowUpRight, Bell, ChevronRight, ClipboardCheck, ListChecks, PieChart, SlidersHorizontal } from 'lucide-react'
+import { useWideOpen } from '../../hooks/useWideOpen'
 import { OWNER_LINES } from '../investment-plan/ownerPortfolio'
 import { pct, usd } from '../investment-plan/components/profitFormat'
 import type { Profit } from '../investment-plan/ownerProfit'
@@ -31,19 +32,24 @@ function Change({ label, profit }: { label: string; profit: Profit | null }) {
 export function HoldingsSummary({ book, value }: { book: OwnerBook; value: number | null }) {
   const ready = book.status === 'ready'
   const [whole, cents] = value === null ? [] : usd(value, 2).split('.')
-  return <section className="hh-book hold-height" style={hold(192, 247)} aria-label="作者模拟持仓概况">
-    <p className="rf-sub">作者模拟持仓，非实盘{ready && <> · {glueNumbers(book.label)}</>}</p>
-    {!ready || value === null
-      ? <p role="status" className="hh-gap">{book.status === 'loading' ? '正在读取行情…'
-        : book.status === 'stale' ? `行情已过期，停在「${book.label}」，暂不显示市值与盈亏。`
-        : '行情暂缺，暂不显示市值与盈亏。'}</p>
-      : <p className="rf-hero__big rf-hero__big--mid">{whole}<small>.{cents}</small></p>}
+  return <section className="hh-book hold-height" style={hold(182, 198)} aria-label="作者模拟持仓概况">
+    <div className="hh-heading">
+      <h2><PieChart size={19} aria-hidden="true" />作者模拟持仓<span>非实盘</span></h2>
+      <Link className="rf-link" to="/invest/my-plan">持仓明细<ArrowUpRight size={15} aria-hidden="true"/></Link>
+    </div>
+    <div className="hh-value">
+      {!ready || value === null
+        ? <p role="status" className="hh-gap">{book.status === 'loading' ? '正在读取行情…'
+          : book.status === 'stale' ? `行情已过期，停在「${book.label}」，暂不显示市值与盈亏。`
+          : '行情暂缺，暂不显示市值与盈亏。'}</p>
+        : <p className="rf-hero__big">{whole}<small>.{cents}</small></p>}
+      {ready && <p className="rf-sub">{glueNumbers(book.label)}</p>}
+    </div>
     <dl className="hh-metrics">
       {ready && <><Change label="当日" profit={book.daily}/><Change label="累计" profit={book.cumulative}/></>}
       <div className="rf-metric"><dt className="rf-sub">持有</dt><dd><b>{OWNER_LINES.length} 只</b></dd></div>
     </dl>
     {ready && !!book.days && book.days < 250 && <p className="rf-sub">只记了 {book.days} 个交易日，看不出好坏。</p>}
-    <Link className="rf-link" to="/invest/my-plan">作者的模拟持仓<ChevronRight size={15} aria-hidden="true"/></Link>
   </section>
 }
 
@@ -51,22 +57,28 @@ export function HoldingsSummary({ book, value }: { book: OwnerBook; value: numbe
 export function TodayFocus({ hero, settled = true }: { hero: DailyHero; settled?: boolean }) {
   // 核对期间只显示进度。今天不用动时收起依据，有事或资料不全时摊开。
   const quiet = hero.state === 'wait' || hero.state === 'clear'
+  const foldBasis = quiet && hero.official
+  const why = useWideOpen('why', false, true)
   const basis = hero.state !== 'checking' && <>
     {hero.why.map(text => <p key={text} className="rf-sub">{text}</p>)}
     {hero.official && <p className="rf-sub hh-official">{glueNumbers(hero.official)}</p>}
     {hero.notes.length > 0 && <p className="rf-sub">{hero.notes.join('')}</p>}
   </>
-  return <section className={settled ? 'hh-today' : 'hh-today hold-height'} style={hold(308, 335)} data-state={hero.state} aria-label="今天最重要的事">
+  return <section className={settled ? 'hh-today' : 'hh-today hold-height'} style={hold(245, 208)} data-state={hero.state} aria-label="今天最重要的事">
     <div role="status">
-      {hero.lead && <p className="rf-tag">{hero.lead}</p>}
+      <div className="hh-heading">
+        <p><ClipboardCheck size={19} aria-hidden="true" />今日投资决策</p>
+        {hero.lead && <span className="rf-sub">{glueNumbers(hero.lead)}</span>}
+      </div>
       <h2 className="rf-hero__title">{glueNumbers(hero.title)}</h2>
     </div>
     {hero.body.map(text => <p key={text} className="rf-hero__text">{here(text)}</p>)}
-    {quiet && hero.official ? <Details foldId="why" className="rf-why"><summary>为什么这么说</summary>{basis}</Details> : basis}
-    <p className="hh-links">
+    {!foldBasis && basis}
+    <div className="hh-links">
       {hero.link && <Link className="rf-link hh-go" to={hero.link.to}>{hero.link.label}<ChevronRight size={15} aria-hidden="true"/></Link>}
-      <Link className="rf-link" to="/invest/daily">打开每日决策<ChevronRight size={15} aria-hidden="true"/></Link>
-    </p>
+      <Link className={hero.link ? 'rf-link' : 'rf-link hh-go'} to="/invest/daily">打开每日决策<ArrowUpRight size={16} aria-hidden="true"/></Link>
+      {foldBasis && <details className="rf-why" {...why}><summary>为什么这么说</summary>{basis}</details>}
+    </div>
   </section>
 }
 
@@ -79,15 +91,15 @@ function Today({ day, onDecisionReady }: { day: string; onDecisionReady?: () => 
   const hero = dailyHero({ tasks, checking, nextReview, rules: owner.rules })
   const { rest } = hero
   return <>
-    <div className="rf-hero rf-hero--summary"><div className="rf-hero__body hh-body">
+    <div className="rf-hero rf-hero--summary hh-body">
       <TodayFocus hero={hero} settled={rulesReady && !checking}/>
       <HoldingsSummary book={book} value={value}/>
-    </div></div>
+    </div>
     <div className="hh-next">
       <NextDates dates={dates} starting={hero.starting}/>
-      <Details foldId="rest" className="rf-panel rf-fold hh-rest">
+      <Details foldId="rest" className="rf-fold hh-rest">
         <summary>
-          <span className="rf-mono"><ClipboardCheck className="rf-icon" aria-hidden="true"/></span>
+          <Bell className="rf-icon" aria-hidden="true"/>
           <span><strong>另外留意</strong>
             <small className="rf-sub">{rest.length ? rest.map(t => t.title).join('；') : checking ? '正在核对今天的事项…' : '没有其他事项'}</small></span>
           <ChevronRight className="rf-chevron" size={16} aria-hidden="true"/>
@@ -97,13 +109,13 @@ function Today({ day, onDecisionReady }: { day: string; onDecisionReady?: () => 
           <span className="hh-state"><i className={DOT[task.tone]} aria-hidden="true"/>{TASK_LABEL[task.tone]}</span>
           <ChevronRight className="inv-go" size={16} aria-hidden="true"/>
         </Link></li>)}</ul>}
-        <p className="rf-row hh-links">
-          <Link className="rf-link" to={riskUrl(primary, 'check')}>组合智能体检</Link>
-          <Link className="rf-link" to={riskUrl(primary, 'simulate')}>模拟调仓</Link>
-          <Link className="rf-link" to="/invest/daily">完整清单看每日决策</Link>
-          {result?.problem && <button type="button" className="rf-link" onClick={retry}>重试穿透数据</button>}
-        </p>
       </Details>
+      <div className="hh-links">
+        <Link className="rf-link" to={riskUrl(primary, 'check')}><Activity size={17} aria-hidden="true"/>组合智能体检</Link>
+        <Link className="rf-link" to={riskUrl(primary, 'simulate')}><SlidersHorizontal size={17} aria-hidden="true"/>模拟调仓</Link>
+        <Link className="rf-link" to="/invest/daily"><ListChecks size={17} aria-hidden="true"/>每日决策清单</Link>
+        {result?.problem && <button type="button" className="rf-link" onClick={retry}>重试穿透数据</button>}
+      </div>
     </div>
   </>
 }

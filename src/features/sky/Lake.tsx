@@ -1,8 +1,27 @@
 import { memo } from 'react'
 import type { SkyPhase } from './sky'
+import './lake.css'
 
-/** 首页湖景与日轨共用时段。图形随首页一起加载，拖动预览时只改颜色，不下载新图。 */
-export const Lake = memo(function Lake({ phase }: { phase: SkyPhase }) {
+/** 投资页的灯塔放在近岸，塔身和灯光在湖面上各有一段倒影。 */
+function Lighthouse({ night }: { night: boolean }) {
+  return <g transform="translate(771 207)">
+    {night && <path d="M0 -82L-225 -94V-50Z" fill="var(--orb)" opacity=".13" />}
+    <path d="M-38 9L-22 -3L0 -7L21 -5L49 7Z" fill="var(--shore)" />
+    <path d="M-15 -2L-9 -70H9L15 -2Z" fill="var(--sail)" />
+    <path d="M1 -70H9L15 -2H5Z" fill="var(--peak)" />
+    <path d="M-12 -33L-11 -46H11L12 -33Z" fill="var(--ridge)" />
+    <path d="M-4 -2V-12Q-4 -19 3 -15V-2ZM-4 -53V-61H0V-53Z" fill="var(--shore)" />
+    <path d="M-10 -73V-88H10V-73Z" fill="var(--sun)" />
+    <path d="M-14 -89L0 -99L14 -89ZM-14 -73H14L11 -68H-11Z" fill="var(--shore)" />
+    <path d="M-14 -73V-79H14V-73M-10 -89V-73M10 -89V-73M0 -98V-105" fill="none" stroke="var(--shore)" strokeWidth="2" />
+    <circle cy="-83" r="4.5" fill="var(--orb)" />
+    <path d="M-13 15H9M-9 20H14M-15 25H7M-7 31H11M-5 40H4" stroke="var(--sail)" strokeWidth="2.5" opacity=".65" />
+    <path d="M-6 49H7M-5 54H2" stroke="var(--sun)" strokeWidth="2" />
+  </g>
+}
+
+/** 首页和投资页共用时段。拖动日轨预览时只改颜色，不下载新图。 */
+export const Lake = memo(function Lake({ phase, lighthouse = false }: { phase: SkyPhase; lighthouse?: boolean }) {
   const night = phase === 'night'
   return (
     <svg className="lake" viewBox="0 0 920 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
@@ -59,7 +78,8 @@ export const Lake = memo(function Lake({ phase }: { phase: SkyPhase }) {
         })}
         <path opacity=".5" d="M395 223h89m38-9h21m-98 47h68m68-27h25m111-35h57m-18 32h58m-68 33h77m-11 16h41m-42-54h91m-17 18h36" />
       </g>
-      <g transform="translate(556 222)">
+      {lighthouse && <Lighthouse night={night} />}
+      <g transform={lighthouse ? 'translate(526 221) scale(.8)' : 'translate(556 222)'}>
         <path d="M-24 1H25L16 7H-16Z" fill="var(--shore)" />
         <path d="M1 -54V1" stroke="var(--shore)" strokeWidth="1.4" />
         <path d="M-2 -52Q-23 -22 -19 -4H-2Z" fill="var(--sail)" />

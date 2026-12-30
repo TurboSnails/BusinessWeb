@@ -105,7 +105,7 @@ export function HomeMarket({ children, enabled = true }: { children?: ReactNode;
     <section ref={panel} className="hm" aria-labelledby="hm-title">
       <div className="rf-panel hm-panel">
         <header className="rf-panel__bar hm-head">
-          <h2 id="hm-title"><Link to={'/invest/dashboard' + (market === 'us' ? '' : deskUrl(market))}>投资决策仪表盘<ChevronRight size={16} aria-hidden="true" /></Link></h2>
+          <h2 id="hm-title"><Link to={'/invest/dashboard' + (market === 'us' ? '' : deskUrl(market))}><ChartLine className="rf-icon" aria-hidden="true" />投资决策仪表盘<ChevronRight size={16} aria-hidden="true" /></Link></h2>
           <div className="hm-switch">
             <Link className="rf-link" to={'/invest/dashboard' + deskUrl('global')}>全球对照</Link>
             <div className="rf-tabs hm-tabs" role="tablist" aria-label="选择市场" ref={tabs} onKeyDown={step}>
@@ -201,17 +201,19 @@ function MarketReadings({ board, open }: { board: Board; open: (key: DetailKey) 
     <ul className="hm-grid" aria-label={tabName[board.market] + '六维读数 · ' + indices[board.market]}>
       {visible.map(({ id, word, tone, metric: m, last }) =>
         <li key={id} data-tone={tone}>
-          <button type="button" aria-haspopup="dialog" aria-label={'查看'+headings[id]+'详情'}
-            aria-describedby={'hm-reading-' + id} onClick={() => open(id)}>
-            <span className="hm-row" id={'hm-reading-' + id}>
-              <span className="hm-label"><b>{headings[id]}</b>{last && <small className="rf-sub">{m.label}</small>}</span>
-              <span className="hm-trend">{last && <ReadingTrend metric={m} />}</span>
-              <span className="hm-value">{last ? <><strong>{number(last[1]).replace('-', '−')}</strong><span className="rf-sub">{m.unit}</span></> : <span className="rf-sub">暂无读数</span>}</span>
-              <span className="hm-status"><span className="hm-state"><Dot tone={tone} />{word}</span>
-                {last && tone !== 'unknown' && change(m,board.day) && <small className="rf-sub">{deltaText(m,board.day)}</small>}</span>
-              {last && <time className="rf-sub">{last[0]}</time>}
+          <div className="hm-row">
+            <span className="hm-label">
+              <button type="button" aria-haspopup="dialog" aria-label={'查看'+headings[id]+'详情'}
+                aria-describedby={last ? `hm-metric-${id} hm-value-${id} hm-state-${id} hm-date-${id}` : `hm-value-${id} hm-state-${id}`}
+                onClick={() => open(id)}>{headings[id]}</button>
+              {last && <small className="rf-sub" id={'hm-metric-' + id}>{m.label}</small>}
             </span>
-          </button>
+            <span className="hm-trend">{last && <ReadingTrend metric={m} />}</span>
+            <span className="hm-value" id={'hm-value-' + id}>{last ? <><strong>{number(last[1]).replace('-', '−')}</strong><span className="rf-sub">{m.unit}</span></> : <span className="rf-sub">暂无读数</span>}</span>
+            <span className="hm-status" id={'hm-state-' + id}><span className="hm-state"><Dot tone={tone} />{word}</span>
+              {last && tone !== 'unknown' && change(m,board.day) && <small className="rf-sub">{deltaText(m,board.day)}</small>}</span>
+            {last && <time className="rf-sub" id={'hm-date-' + id}>{last[0]}</time>}
+          </div>
           <Link className="hm-topic" to={links[id].to} aria-label={headings[id] + '专题：' + links[id].title}
             title={links[id].title}><ArrowUpRight size={16} aria-hidden="true" /></Link>
         </li>)}

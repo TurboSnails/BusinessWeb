@@ -21,6 +21,10 @@ import { readLocalCandidates } from '../features/research-review/myReview'
 import { HomeMarket } from '../features/invest-desk/HomeMarket'
 import { HomeHero } from '../features/invest-home/HomeHero'
 import { PersonalOverview } from '../features/invest-home/PersonalOverview'
+import { Lake } from '../features/sky/Lake'
+import { useSky } from '../features/sky/useSky'
+import { cnDate } from '../utils/almanac'
+import { useMinuteClock } from '../utils/useMinuteClock'
 import { DEEP_LIMIT, companyCodeHits, deepInvestHits, mergeDeepHits, titleMatches, useCompanyCodes, useDeepIndex, type DeepHit } from '../features/invest-search/deepSearch'
 import '../styles/hub-pages.css'
 import '../styles/refine.css'
@@ -30,10 +34,68 @@ const TopicDesk = React.lazy(() => import('../features/mid-term/TopicDesk'))
 const ShortTermDesk = React.lazy(() => import('../features/short-term-theme/ShortTermDesk'))
 
 const planSections = [
-  // 与页面顺序一致：今天的事与持仓概况在深色块，接着是市场、自己的记录、仓位规则
+  // 与今日决策和日程下方的页面顺序一致
   ['mandate', '市场信号'], ['personal', '我的投资'], ['position-rules', '仓位规则'], ['portfolio', '作者示例'],
 ] as const
 
+function InvestMast({ query, filter, mine }: { query: string; filter: (q: string) => void; mine: number }) {
+  const { phase } = useSky()
+  const now = useMinuteClock()
+  const input = useRef<HTMLInputElement>(null)
+  return (
+    <header className="lake-mast inv-mast">
+      <div className="lake-view inv-view" data-sky={phase}>
+        <Lake phase={phase} lighthouse />
+        <div className="inv-title">
+          <h1>投资</h1>
+          <span>{cnDate(now)}</span>
+        </div>
+        <div className="inv-search">
+          <Search size={18} aria-hidden="true" />
+          <input ref={input} type="search" placeholder="搜公司、代码、工具或研究" aria-label="搜索全部投资页面"
+            value={query} onChange={e => filter(e.target.value)}
+            onKeyDown={e => {
+              if (e.key === 'Escape' && query) { e.preventDefault(); filter('') }
+            }} />
+          {query && <button type="button" aria-label="清空搜索" onClick={() => {
+            filter('')
+            input.current?.focus()
+          }}><X size={17} aria-hidden="true" /></button>}
+        </div>
+      </div>
+      {!query.trim() && <nav className="inv-quick" aria-label="投资快捷入口">
+        <Link to="/research-notes"><Building2 aria-hidden="true" />公司查询</Link>
+        <Link to="/invest/news"><Newspaper aria-hidden="true" />财经热点</Link>
+        <Link to="/candidates"><Star aria-hidden="true" />候选池{mine > 0 && <span>{mine}</span>}</Link>
+        <Link to="/earnings"><CalendarDays aria-hidden="true" />财报日历</Link>
+        <Link to="/watch"><Radar aria-hidden="true" />市场快览</Link>
+        <Link to="/invest/start"><Compass aria-hidden="true" />入门自测</Link>
+      </nav>}
+    </header>
+  )
+}
+
+/** 窄屏仅滚动分类栏，让选中项可见，保留页面的纵向阅读位置。 */
+function InvestCategories({ current }: { current: string }) {
+  const rail = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const nav = rail.current
+    const active = nav?.querySelector<HTMLElement>('[aria-current]')
+    if (!nav || !active) return
+    const reveal = () => { nav.scrollLeft = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2 }
+    reveal()
+    window.addEventListener('resize', reveal)
+    return () => window.removeEventListener('resize', reveal)
+  }, [current])
+  return <nav ref={rail} className="rf-panel inv-rail" aria-label="投资分类">
+    {INVEST_DESKS.map(d => {
+      const Icon = DESK_ICONS[d.id]
+      return <Link key={d.id} to={'?section=' + d.id} preventScrollReset aria-label={d.title} aria-current={current === d.id ? 'page' : undefined}>
+        <Icon className="rf-icon" aria-hidden="true" /><span>{d.title}</span>
+      </Link>
+    })}
+  </nav>
+}
 
 // 按目标地址统一入口图标，目录与搜索结果共用。
 const entryIcons: Record<string, LucideIcon> = {
@@ -194,7 +256,8 @@ export default function InvestHub(): JSX.Element {
   const shown = expanded ? deep : deep.slice(0, DEEP_LIMIT)
   const navigate = useNavigate()
   function filter(q: string) {
-    const next = new URLSearchParams({ section: desk.id })
+    const next = new URLSearchParams()
+    if (desk.id !== 'plan' || params.has('section')) next.set('section', desk.id)
     if (desk.id === 'plan' && params.has('market')) next.set('market',params.get('market')!)
     if (q) next.set('q', q)
     navigate({ search: next.toString(), hash }, { replace: true, preventScrollReset: true })
@@ -262,34 +325,9 @@ export default function InvestHub(): JSX.Element {
 
   return (
     <Page className="rf hub-page invest-hub">
-      <div className="rf-top inv-mast">
-        <div><h1 className="rf-title">投资</h1><p className="rf-sub">先看今天要处理的事，再看持仓和市场</p></div>
-        <div className="inv-search">
-          <Search className="rf-icon" aria-hidden="true" />
-          <input type="search" placeholder="搜公司、代码、工具或研究" aria-label="搜索全部投资页面" value={query} onChange={e => filter(e.target.value)} />
-          {query && <button type="button" aria-label="清空搜索" onClick={() => filter('')}><X size={16} aria-hidden="true" /></button>}
-        </div>
-      </div>
+      <InvestMast query={query} filter={filter} mine={mine} />
       {desk.id === 'plan' && !results && <HomeHero onDecisionReady={onDecisionReady} />}
-      <nav className="rf-panel inv-rail ui-tones" aria-label="投资分类">
-        {INVEST_DESKS.map(d => {
-          const Icon = DESK_ICONS[d.id]
-          return <Link key={d.id} to={'?section=' + d.id} preventScrollReset aria-label={d.title} aria-current={!results && desk === d ? 'page' : undefined}>
-            <Icon className="rf-icon" aria-hidden="true" /><span>{d.title}</span>
-          </Link>
-        })}
-      </nav>
-      <div className="inv-links inv-quick">
-        <span className="rf-sub" aria-hidden="true">常用</span>
-        <nav aria-label="投资快捷入口">
-          <Link to="/research-notes">公司查询</Link>
-          <Link to="/invest/news">财经热点</Link>
-          <Link to="/candidates">候选池{mine > 0 && <span> · {mine}</span>}</Link>
-          <Link to="/earnings">财报日历</Link>
-          <Link to="/watch">市场快览</Link>
-          <Link to="/invest/start">入门自测</Link>
-        </nav>
-      </div>
+      {!results && <InvestCategories current={desk.id} />}
       <div className="inv-body" ref={list.root} onClickCapture={e => (results || desk.id === 'midterm') && list.remember(e, { expanded })}>
           <div className="rf-head inv-head">
             <h2 className="rf-h2">{results ? '搜索结果' : desk.title}</h2>

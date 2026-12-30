@@ -29,8 +29,11 @@
 .hm-columns > :last-child { position: absolute; right: 0; width: var(--hm-end); text-align: center; }
 .hm-grid li { display: grid; grid-template-columns: minmax(0, 1fr) var(--hm-end); border-top: 1px solid var(--rf-line); }
 .hm-grid li:hover { background: var(--rf-wash); }
-.hm-grid button { min-width: 0; padding: 12px 0 12px 22px; border: 0; background: none; }
-.hm-label b { display: block; font-size: 15px; font-weight: 600; }
+/* 整行可点，专题链接独立。按钮只读标题，指标和值通过描述关联。 */
+.hm-row { position: relative; min-width: 0; padding: 12px 0 12px 22px; }
+.hm-label button { display: block; padding: 0; border: 0; background: none; font-size: 15px; font-weight: 600; }
+.hm-label button::after { content: ''; position: absolute; inset: 0; }
+.hm-row:has(:focus-visible) { box-shadow: inset 0 0 0 2px var(--accent); }
 .hm-trend { color: var(--text-secondary); }
 [data-tone='support'] .hm-trend { color: var(--rf-down); }
 [data-tone='watch'] .hm-trend { color: var(--warm-ink); }
@@ -62,17 +65,17 @@
 
 @media (max-width: 640px) {
   .hm-panel { --hm-end: 40px; }
-  .hm-switch { width: 100%; justify-content: space-between; }
-  .hm .rf-tab { padding: 0 13px; }
-  .hm-switch > .rf-link { order: 2; }
+  .hm .hm-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; padding: 12px 16px 0; }
+  .hm-switch { display: contents; }
+  .hm .hm-tabs { grid-column: 1 / -1; gap: 0; border: 0; }
+  .hm .rf-tab { flex: 1; min-width: 44px; padding: 0 4px; text-align: center; }
   .hm-columns, .hm-trend { display: none; }
   .hm-note, .hm-filters { padding-inline: 16px; }
   .hm-filters { gap: 0 14px; font-size: 12.5px; }
   .hm-focus { grid-template-columns: minmax(0, 1fr) 16px; gap: 2px 12px; }
   .hm-focus time { grid-area: 2 / 1; }
   .hm-focus svg { grid-area: 1 / 2 / 3; }
-  .hm-grid button { padding: 13px 0 13px 16px; }
-  .hm-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+  .hm-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 13px 0 13px 16px; }
   .hm-value, .hm-row time { text-align: right; }
   .hm .dx-pulse { grid-template-columns: minmax(0, 1fr); }
   .hm .dx-pulse > button { padding: 16px; }

@@ -1,45 +1,5 @@
-/* 湖景和左侧文字共享一片天。SVG 保持比例，文字增高时不影响操作。 */
-.home-mast { border-radius: var(--radius-lg); background: var(--bg-card); box-shadow: var(--shadow-sm); }
-.home-view {
-  position: relative;
-  isolation: isolate;
-  border-radius: inherit;
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
-  overflow: hidden;
-  background: var(--veil);
-  color: var(--view-ink);
-  --view-ink: #102b50;
-  --view-note: #294360;
-  --veil: #e3f1ff;
-  --zenith: #8fcaff;
-  --horizon: #fff6df;
-  --orb: #fffdf4;
-  --sail: #fffdf5;
-  --mist: #cae8f5;
-  --water: #6db6e0;
-  --peak: #90b7dc;
-  --ridge: #558bc1;
-  --shore: #234f86;
-}
-.home-view[data-sky="dawn"] {
-  --veil: #efedff; --zenith: #ada8ed; --horizon: #ffebd6;
-  --mist: #efe1e8; --water: #a4b5e4; --peak: #aba4d3; --ridge: #777dbb; --shore: #453f74;
-}
-.home-view[data-sky="dusk"] {
-  --veil: #ffefdf; --zenith: #baa7db; --horizon: #ffd095; --orb: #fff8ce;
-  --mist: #f7c7a9; --water: #ae8fbf; --peak: #b589a4; --ridge: #78679d; --shore: #423666;
-}
-.home-view[data-sky="night"] {
-  --view-ink: #f6f9ff; --view-note: #d2e3ff; --veil: #192e55;
-  --zenith: #112454; --horizon: #7489ca; --orb: #fff6cf;
-  --mist: #7499d7; --water: #1d417b; --peak: #4867aa; --ridge: #264684; --shore: #0a2247;
-}
-.home-view .lake { position: absolute; inset: 0 0 0 auto; width: 72%; height: 100%; z-index: -2; }
-.home-view::before {
-  content: ''; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(90deg, var(--veil) 30%, transparent 61%);
-}
+.home-view .lake { width: 72%; }
+.home-view::before { background: linear-gradient(90deg, var(--veil) 30%, transparent 61%); }
 .home-welcome { padding: 30px clamp(24px, 3vw, 44px); width: 54%; }
 .home-welcome p { margin: 0; font-size: 1rem; color: var(--view-note); text-wrap: pretty; }
 .home-welcome .home-date { font-size: .875rem; font-weight: 500; }

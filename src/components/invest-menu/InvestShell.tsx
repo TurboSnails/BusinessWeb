@@ -18,7 +18,7 @@ import './investMenu.css'
 export const OPEN_INVEST_MENU = 'live:invest-menu'
 
 export interface InvestPlace {
-  /** 当前分类；null 表示不属于任何分类（入门自测） */
+  /** 投资首页、搜索、入门自测不高亮分类 */
   deskId: string | null
   /** 菜单里高亮的入口地址；页签页高亮它的主入口 */
   path: string | null
@@ -33,6 +33,7 @@ export function resolveInvestPlace(pathname: string, search: string, hash: strin
     const params = new URLSearchParams(search)
     if (params.get('q')) return { deskId: null, path: null, exact: false }
     const group = hash.startsWith('#invest-') ? hash.slice('#invest-'.length) : ''
+    if (!params.get('section') && !group) return { deskId: null, path: '/invest', exact: true }
     return { deskId: resolveInvestTarget(params.get('section'), group).desk.id, path: null, exact: false }
   }
   const trail = resolveInvestTrail(pathname, search)
@@ -89,7 +90,7 @@ function InvestMenu({ place, onNavigate, onPeek }: { place: InvestPlace; onNavig
       {found ? <div className="ivm__found" role="status">
         {found.length ? <ul>{found.map(e => entry(e.link, e.desk.title))}</ul> : <p>没有叫「{typed}」的功能，换个词试试。</p>}
       </div> : <>
-      <Link className="ivm__home" to="/invest" aria-current={atHome && !place.deskId ? 'page' : undefined}><House className="ivm__icon" aria-hidden="true" />投资首页</Link>
+      <Link className="ivm__home" to="/invest" aria-current={place.path === '/invest' ? 'page' : undefined}><House className="ivm__icon" aria-hidden="true" />投资首页</Link>
       <MenuPins />
       <ul className="ivm__list">
         {INVEST_DESKS.map(desk => {
@@ -128,7 +129,7 @@ function InvestMenu({ place, onNavigate, onPeek }: { place: InvestPlace; onNavig
 /** 收起后的窄栏：只留图标，把宽度让给表格 */
 function MiniMenu({ place, onPeek }: { place: InvestPlace; onPeek: Peek }): JSX.Element {
   return <nav className="ivm-mini" aria-label="投资菜单">
-    <Link to="/invest" title="投资首页" aria-label="投资首页"><House className="ivm__icon" aria-hidden="true" /></Link>
+    <Link to="/invest" title="投资首页" aria-label="投资首页" aria-current={place.path === '/invest' ? 'page' : undefined}><House className="ivm__icon" aria-hidden="true" /></Link>
     {INVEST_DESKS.map(desk => {
       const Icon = DESK_ICONS[desk.id]
       return <Link key={desk.id} to={`/invest?section=${desk.id}`} aria-label={desk.title} aria-current={desk.id === place.deskId ? 'true' : undefined} onPointerEnter={e => onPeek(desk, e)}><Icon className="ivm__icon" aria-hidden="true" /></Link>
@@ -163,7 +164,7 @@ export default function InvestShell({ children }: { children: React.ReactNode })
   const activeKey = place ? `${place.deskId}|${place.path}` : ''
   useEffect(() => {
     const rail = railRef.current
-    const item = rail?.querySelector<HTMLElement>('.ivm__link[aria-current]') ?? rail?.querySelector<HTMLElement>('.ivm__title[aria-current]')
+    const item = rail?.querySelector<HTMLElement>('.ivm__link[aria-current]') ?? rail?.querySelector<HTMLElement>('a[aria-current]')
     if (!rail || !item) return
     const r = rail.getBoundingClientRect()
     const i = item.getBoundingClientRect()

@@ -25,7 +25,8 @@ describe('resolveInvestPlace', () => {
     }
   })
   it('投资首页按 section 和锚点定位；搜索时不高亮分类', () => {
-    expect(place('/invest')?.deskId).toBe('plan')
+    expect(place('/invest')).toEqual({ deskId: null, path: '/invest', exact: true })
+    expect(place('/invest?section=plan')?.deskId).toBe('plan')
     expect(place('/invest?section=market')?.deskId).toBe('market')
     expect(place('/invest#invest-funds')?.deskId).toBe('funds')
     expect(place('/invest?q=NVDA')?.deskId).toBeNull()
@@ -38,6 +39,15 @@ describe('resolveInvestPlace', () => {
 })
 
 describe('InvestShell', () => {
+  it('投资首页显示所有分类，主动选择持仓与风控后才展开', () => {
+    renderAt('/invest')
+    const nav = within(menu())
+    expect(nav.getByRole('link', { name: '投资首页' }).getAttribute('aria-current')).toBe('page')
+    expect(nav.getAllByRole('button', { expanded: false })).toHaveLength(INVEST_DESKS.length)
+    fireEvent.click(nav.getByRole('link', { name: '持仓与风控' }))
+    expect(nav.getByRole('button', { expanded: true }).getAttribute('aria-label')).toBe('收起持仓与风控')
+    expect(nav.getByRole('link', { name: '投资首页' }).hasAttribute('aria-current')).toBe(false)
+  })
   it('列出十个分类，只展开当前分类，并标出当前页', () => {
     renderAt('/candidates')
     for (const d of INVEST_DESKS) {

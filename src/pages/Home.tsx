@@ -205,8 +205,8 @@ export default function Home(): JSX.Element {
 
   return (
     <Page className="home">
-      <header className="home-mast">
-        <div className="home-view" data-sky={phase}>
+      <header className="lake-mast">
+        <div className="lake-view home-view" data-sky={phase}>
           <Lake phase={phase} />
           <div className="home-welcome">
             <p className="home-date">{cnDate(now)} · {termLabel(solarTerm(now))}</p>

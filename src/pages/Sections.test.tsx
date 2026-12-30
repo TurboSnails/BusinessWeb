@@ -38,6 +38,24 @@ afterEach(cleanup)
 const open = (url = '/invest') => render(<MemoryRouter initialEntries={[url]}><InvestHub /></MemoryRouter>)
 
 describe('InvestHub', () => {
+  it('投资页头共用天色，搜索期间让出快捷入口，清空后保留焦点和原分类', () => {
+    const { container } = open('/invest?section=market')
+    expect(container.querySelector('.lake-view[data-sky] svg.lake')).toBeTruthy()
+    const shortcuts = () => screen.queryByRole('navigation', { name: '投资快捷入口' })
+    expect(within(shortcuts()!).getAllByRole('link')).toHaveLength(6)
+    const input = screen.getByRole('searchbox', { name: '搜索全部投资页面' })
+    fireEvent.change(input, { target: { value: '市场' } })
+    expect(shortcuts()).toBeNull()
+    expect(screen.getByRole('heading', { name: '搜索结果' })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: '清空搜索' }))
+    expect(document.activeElement).toBe(input)
+    expect(shortcuts()).toBeTruthy()
+    fireEvent.change(input, { target: { value: '财报' } })
+    fireEvent.keyDown(input, { key: 'Escape' })
+    expect(screen.getByRole('heading', { name: '市场观察' })).toBeTruthy()
+    expect((input as HTMLInputElement).value).toBe('')
+  })
+
   it('首屏是今天的事与持仓概况，接着市场、个人工具、仓位规则，作者组合置后，搜索不加载市场区', () => {
     const { container } = open()
     const market = container.querySelector('#invest-mandate')!
