@@ -10,11 +10,12 @@ import './daily.css'
 
 const interval = 15 * 60_000
 
-function useSnapshots() {
+function useSnapshots(enabled: boolean) {
   const [snapshot, setSnapshot] = useState<{ data: Snapshots; checked: Date }>()
   const [updating, setUpdating] = useState(true)
   const [attempt, refresh] = useState(0)
   useEffect(() => {
+    if (!enabled) return
     let active = true
     let busy = false
     let checked = 0
@@ -45,7 +46,7 @@ function useSnapshots() {
       document.removeEventListener('visibilitychange', resume)
       window.removeEventListener('focus', resume)
     }
-  }, [attempt])
+  }, [attempt, enabled])
   return { snapshot, updating, refresh: () => refresh(n => n + 1) }
 }
 
@@ -67,10 +68,10 @@ function Action({ item }: { item: Recommendation }) {
   </details>
 }
 
-export function DailyActions({ compact = false }: { compact?: boolean }) {
+export function DailyActions({ compact = false, enabled = true }: { compact?: boolean; enabled?: boolean }) {
   const now = useMinuteClock()
   const { held, bought } = useDomesticProgress()
-  const { snapshot, updating, refresh } = useSnapshots()
+  const { snapshot, updating, refresh } = useSnapshots(enabled)
   const [showAll, setAll] = useState(!compact)
   const clock = snapshot && localParts(snapshot.checked, MARKETS.cn.tz)
   const list = snapshot && dailyRecommendations(snapshot.data, now, held, bought.includes('cbond'))

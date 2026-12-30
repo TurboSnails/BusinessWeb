@@ -28,7 +28,10 @@ it('首页优先显示到期事项，自动更新、手动重试和离开页面�
     }
   })
   const count = Object.keys(sources).length
-  const { container, unmount } = render(<MemoryRouter><DailyActions compact /></MemoryRouter>)
+  const { container, unmount, rerender } = render(<MemoryRouter><DailyActions compact enabled={false} /></MemoryRouter>)
+  expect(load).not.toHaveBeenCalled()
+  expect(screen.getByLabelText('策略行动清单')).toBeTruthy()
+  rerender(<MemoryRouter><DailyActions compact enabled /></MemoryRouter>)
   await act(async () => {})
   expect(container.querySelectorAll('details')).toHaveLength(6)
   expect(screen.getByText(/示例转债/)).toBeTruthy()

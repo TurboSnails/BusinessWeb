@@ -329,7 +329,7 @@ export default function InvestHub(): JSX.Element {
       <InvestMast query={query} filter={filter} mine={mine} />
       {desk.id === 'plan' && !results && <HomeHero onDecisionReady={onDecisionReady} />}
       {!results && <InvestCategories current={desk.id} />}
-      {!results && (desk.id === 'plan' || desk.id === 'lab') && <DailyActions compact />}
+      {!results && (desk.id === 'plan' || desk.id === 'lab') && <DailyActions key={desk.id} compact enabled={desk.id === 'lab' || decisionReady} />}
       <div className="inv-body" ref={list.root} onClickCapture={e => (results || desk.id === 'midterm') && list.remember(e, { expanded })}>
           <div className="rf-head inv-head">
             <h2 className="rf-h2">{results ? '搜索结果' : desk.title}</h2>
