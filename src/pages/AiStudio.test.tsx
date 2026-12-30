@@ -10,8 +10,11 @@ afterEach(() => { cleanup(); vi.unstubAllEnvs() })
 const wrap = () => render(<MemoryRouter><AiStudio /></MemoryRouter>)
 
 describe('AiStudio', () => {
-  it('可以从学习计划入口进入八周路线', () => {
-    wrap()
+  it('页头可以直达工具下载和八周路线，保留原有学习计划入口', () => {
+    const { container } = wrap()
+    const hero = within(container.querySelector('header')!)
+    expect(hero.getByRole('link', { name: '下载工具' }).getAttribute('href')).toBe('#lab-skills')
+    expect(hero.getByRole('link', { name: '8 周学习路线' }).getAttribute('href')).toBe('/ai/fullstack-roadmap')
     expect(screen.getByRole('link', { name: /AI 全栈 8 周学习路线/ }).getAttribute('href')).toBe('/ai/fullstack-roadmap')
   })
   it('页头：标题与统计', () => {
@@ -25,12 +28,13 @@ describe('AiStudio', () => {
   it('可下载区提供 Suno 扩展与 dev-team ZIP', () => {
     const { container } = wrap()
     const downloads = container.querySelector('#lab-skills') as HTMLElement
-    const link = within(downloads).getByRole('link', { name: '下载 Suno 音乐下载器完整 ZIP' })
+    const link = within(downloads).getByRole('link', { name: '下载扩展 ZIP（Suno 音乐下载器）' })
     expect(link.getAttribute('href')).toContain('downloads/suno-music-downloader.zip')
     expect(link.getAttribute('download')).toBe('suno-music-downloader.zip')
-    const devTeam = within(downloads).getByRole('link', { name: '下载 Orca 开发团队 dev-team 完整 ZIP' })
+    const devTeam = within(downloads).getByRole('link', { name: '下载 dev-team ZIP（Orca 开发团队）' })
     expect(devTeam.getAttribute('href')).toContain('ai-skills/dev-team.zip')
     expect(devTeam.getAttribute('download')).toBe('dev-team.zip')
+    for (const button of [link, devTeam]) expect(button.getAttribute('aria-label')).toContain(button.textContent!.trim())
   })
 
   it('作品区按展示顺序列出 4 个链接', () => {
@@ -41,21 +45,45 @@ describe('AiStudio', () => {
     expect(container.querySelector('main')?.classList.contains('lab-page')).toBe(true)
   })
 
-  it('正在做：只列进行中的方向，带每周时间和最近一条日志', () => {
+  it('正在做按最近日志倒序，只列进行中的方向，带每周时间', () => {
     const { container } = wrap()
     const now = container.querySelector('#lab-now') as HTMLElement
     const running = recommendedDirections().filter(d => d.status === '进行中')
     expect(running.length).toBeGreaterThan(0)
     const links = within(now).getAllByRole('link')
-    expect(links.map(a => a.getAttribute('href'))).toEqual(running.map(d => `/ai/${d.slug}`))
-    running.forEach((d, i) => {
+    const dates = links.map(a => a.querySelector('time')?.dateTime)
+    expect(dates).toEqual([...dates].sort().reverse())
+    expect(links).toHaveLength(running.length)
+    running.forEach(d => {
       // 取日期最新的一条，而不是数组第一条
       const latest = [...d.logs].sort((a, b) => b.date.localeCompare(a.date))[0]
+      const link = links.find(a => a.getAttribute('href') === `/ai/${d.slug}`)!
       expect(latest).toBeTruthy()
-      expect(within(links[i]).getByText(`每周 ${d.hoursPerWeek} 小时`)).toBeTruthy()
-      expect(within(links[i]).getByText(latest.date)).toBeTruthy()
-      expect(within(links[i]).getByText(latest.did)).toBeTruthy()
+      expect(within(link).getByText(`每周 ${d.hoursPerWeek} 小时`)).toBeTruthy()
+      expect(within(link).getByText(latest.date)).toBeTruthy()
+      expect(within(link).getByText(latest.did)).toBeTruthy()
     })
+  })
+
+  it('简介显示匹配度和理由，切回日志时项目次序和链接保持不变', () => {
+    const { container } = wrap()
+    const now = container.querySelector('#lab-now')!
+    const links = () => [...now.querySelectorAll('a')].map(a => a.getAttribute('href'))
+    const initial = links()
+    const group = within(screen.getByRole('group', { name: '实验信息' }))
+    fireEvent.click(group.getByRole('button', { name: '简介' }))
+    expect(group.getByRole('button', { name: '简介', pressed: true })).toBeTruthy()
+    expect(now.querySelector('time')).toBeNull()
+    for (const d of recommendedDirections().filter(d => d.status === '进行中')) {
+      const link = now.querySelector<HTMLElement>(`a[href="/ai/${d.slug}"]`)!
+      expect(link.textContent).toContain(d.reason)
+      expect(within(link).getByLabelText(`匹配度 ${d.fit}/5`)).toBeTruthy()
+    }
+    expect(links()).toEqual(initial)
+    fireEvent.click(group.getByRole('button', { name: '日志' }))
+    expect(group.getByRole('button', { name: '日志', pressed: true })).toBeTruthy()
+    expect(now.querySelectorAll('time')).toHaveLength(initial.length)
+    expect(links()).toEqual(initial)
   })
 
   it('候选方向：进行中之外的推荐方向按数据排序成行，带匹配度和状态', () => {
@@ -124,14 +152,13 @@ describe('AiStudio', () => {
     expect(toc.compareDocumentPosition(container.querySelector('#lab-now') as Node) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
-  it('最上面一张卡片说清在做什么，下面各块默认收起、点得开', () => {
+  it('实验、作品和学习入口始终展开，窄屏上的候选方向和规则可折叠', () => {
     const { container } = wrap()
-    const card = screen.getByTestId('lab-plain')
-    const running = recommendedDirections().filter(d => d.status === '进行中')
-    expect(card.textContent).toContain(`现在有 ${running.length} 个方向在做，${LAB_SHOWCASE.length} 个作品能直接用`)
-    for (const d of running) expect(card.textContent).toContain(d.title)
+    for (const id of ['lab-now', 'lab-works', 'lab-learning', 'lab-skills']) {
+      expect(container.querySelector(`#${id}`)!.closest('details')).toBeNull()
+    }
     const folds = [...container.querySelectorAll<HTMLDetailsElement>('details.pf-fold')]
-    expect(folds.length).toBeGreaterThanOrEqual(4)
+    expect(folds.length).toBeGreaterThanOrEqual(2)
     expect(folds.some(f => f.open)).toBe(false)
     fireEvent.click(folds[0].querySelector('summary')!)
     expect(folds[0].open).toBe(true)
@@ -148,7 +175,7 @@ describe('AiStudio', () => {
     const { container } = wrap()
     expect(container.querySelector('#lab-ask')).toBeNull()
     expect(screen.queryByRole('heading', { name: '试问 AI' })).toBeNull()
-    expect(screen.queryByRole('link', { name: '试问' })).toBeNull()
+    expect(screen.queryByRole('link', { name: '试问 AI' })).toBeNull()
   })
 
   it('已配置 Supabase：试问 AI 位于原理与规则之后，目录同步出现', () => {
@@ -157,7 +184,7 @@ describe('AiStudio', () => {
     const { container } = wrap()
     const ids = Array.from(container.querySelectorAll('main section[id]')).map(el => el.id)
     expect(ids.indexOf('lab-ask')).toBe(ids.indexOf('lab-rules') + 1)
-    expect(screen.getByRole('link', { name: '试问' }).getAttribute('href')).toBe('#lab-ask')
+    expect(screen.getByRole('link', { name: '试问 AI' }).getAttribute('href')).toBe('#lab-ask')
   })
 
   it('页头按钮指向页内真实锚点', () => {

@@ -50,6 +50,9 @@ describe('blog route SEO', () => {
     expect(resolveSeo('/blog/slow-investing', [{ ...post, status: 'draft' }])).toMatchObject({ known: false, noindex: true })
     expect(resolveSeo('/blog/unknown', [post])).toMatchObject({ known: false, noindex: true })
   })
+  it('AI 实验室的页面标题与导航名称一致', () => {
+    expect(resolveSeo('/ai')).toMatchObject({ known: true, title: 'AI实验室｜独立开发与 AI 学习路线' })
+  })
   it('AI 实验方向详情页使用对应标题与理由，EXACT 覆盖页保留专属描述', () => {
     expect(resolveSeo('/ai/ai-skills')).toEqual({
       title: 'AI Skills 工具库｜AI实验室',

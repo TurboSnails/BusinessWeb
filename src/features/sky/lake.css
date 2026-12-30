@@ -1,6 +1,6 @@
 /* 湖景和左侧文字共享一片天。SVG 保持比例，文字增高时不影响操作。 */
 .lake-mast { border-radius: var(--radius-lg); background: var(--bg-card); box-shadow: var(--shadow-sm); }
-/* 两个路由懒加载顺序不同。基础样式的优先级低于各页的裁切和渐变。 */
+/* 路由懒加载顺序不同。基础样式的优先级低于各页的裁切和渐变。 */
 :where(.lake-view) {
   position: relative;
   isolation: isolate;

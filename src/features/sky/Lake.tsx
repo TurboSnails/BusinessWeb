@@ -20,8 +20,32 @@ function Lighthouse({ night }: { night: boolean }) {
   </g>
 }
 
-/** 首页和投资页共用时段。拖动日轨预览时只改颜色，不下载新图。 */
-export const Lake = memo(function Lake({ phase, lighthouse = false }: { phase: SkyPhase; lighthouse?: boolean }) {
+/** 湖畔观测站。圆顶的开口朝向望远镜，入夜后窗灯映在水面。 */
+function Observatory({ night }: { night: boolean }) {
+  const windowFill = night ? 'var(--sun)' : 'var(--shore)'
+  return <g transform="translate(783 205)">
+    <path d="M-91 14L-73 6L-53 3L-44 -9H45L62 3L96 13Z" fill="var(--shore)" />
+    <path d="M-55 -36H49V1H-55Z" fill="var(--sail)" />
+    <path d="M8 -36H49V1H8Z" fill="var(--peak)" />
+    <path d="M-66 -36H57V-29H-66ZM-61 -4H54V3H-61Z" fill="var(--shore)" />
+    <path d="M-47 -36A44 44 0 0 1 41 -36Z" fill="var(--sail)" />
+    <path d="M-3 -80A44 44 0 0 1 41 -36H19Q19 -67 -3 -80Z" fill="var(--peak)" />
+    <path d="M-18 -77L-6 -80Q-23 -64 -22 -36H-39Q-37 -63 -18 -77Z" fill="var(--shore)" />
+    <g transform="translate(-29 -51) rotate(39)">
+      <path d="M-52 -7H5V7H-52Z" fill="var(--sail)" stroke="var(--shore)" strokeWidth="2.5" />
+      <path d="M-52 2H4V6H-52Z" fill="var(--peak)" />
+      <path d="M-56 -11H-45V11H-56ZM-20 -8H-14V8H-20Z" fill="var(--shore)" />
+      <path d="M-45 -8H-39V8H-45Z" fill="var(--sun)" />
+    </g>
+    <path d="M-63 -28V-38M54 -38V-28M-60 -44H-45M40 -44H54" fill="none" stroke="var(--shore)" strokeWidth="2" />
+    <path d="M-46 -19H-35M-28 -19H-17M-10 -19H1M16 -19H26M32 -19H42" stroke={windowFill} strokeWidth="9" />
+    <path d="M-72 19H40M-44 24H55M-52 32H10M-23 39H29M-39 50H-7M-13 58H16" stroke="var(--sail)" strokeWidth="3" opacity=".5" />
+    {night && <path d="M-43 28H-21M-15 28H3M9 28H29M-35 37H-6M-21 45H-2" stroke="var(--sun)" strokeWidth="2" opacity=".8" />}
+  </g>
+}
+
+/** 共用一片天色，按栏目选择近岸建筑。拖动日轨时无需下载新图。 */
+export const Lake = memo(function Lake({ phase, landmark }: { phase: SkyPhase; landmark?: 'lighthouse' | 'observatory' }) {
   const night = phase === 'night'
   return (
     <svg className="lake" viewBox="0 0 920 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
@@ -78,8 +102,9 @@ export const Lake = memo(function Lake({ phase, lighthouse = false }: { phase: S
         })}
         <path opacity=".5" d="M395 223h89m38-9h21m-98 47h68m68-27h25m111-35h57m-18 32h58m-68 33h77m-11 16h41m-42-54h91m-17 18h36" />
       </g>
-      {lighthouse && <Lighthouse night={night} />}
-      <g transform={lighthouse ? 'translate(526 221) scale(.8)' : 'translate(556 222)'}>
+      {landmark === 'lighthouse' && <Lighthouse night={night} />}
+      {landmark === 'observatory' && <Observatory night={night} />}
+      <g transform={landmark ? 'translate(526 221) scale(.8)' : 'translate(556 222)'}>
         <path d="M-24 1H25L16 7H-16Z" fill="var(--shore)" />
         <path d="M1 -54V1" stroke="var(--shore)" strokeWidth="1.4" />
         <path d="M-2 -52Q-23 -22 -19 -4H-2Z" fill="var(--sail)" />

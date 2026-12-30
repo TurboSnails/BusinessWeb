@@ -45,7 +45,7 @@ function InvestMast({ query, filter, mine }: { query: string; filter: (q: string
   return (
     <header className="lake-mast inv-mast">
       <div className="lake-view inv-view" data-sky={phase}>
-        <Lake phase={phase} lighthouse />
+        <Lake phase={phase} landmark="lighthouse" />
         <div className="inv-title">
           <h1>投资</h1>
           <span>{cnDate(now)}</span>

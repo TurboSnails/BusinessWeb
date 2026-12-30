@@ -11,7 +11,10 @@ const wrap = () => render(<MemoryRouter><AiLearningPlan /></MemoryRouter>)
 it('完整展示计划，每一天都能单独勾选，目录链接指向实际章节', () => {
   const { container } = wrap()
   expect(screen.getByRole('heading', { level: 1, name: 'AI 全栈 8 周实战学习路线' })).toBeTruthy()
-  for (let day = 1; day <= 56; day++) expect(screen.getByRole('checkbox', { name: `Day ${day} 已完成` })).toBeTruthy()
+  const days = screen.getAllByRole('checkbox', { name: /^Day \d+ 已完成$/ })
+  expect(days.map(day => day.getAttribute('aria-label'))).toEqual(
+    Array.from({ length: 56 }, (_, i) => `Day ${i + 1} 已完成`),
+  )
   expect(screen.getByRole('checkbox', { name: '正式域名可以通过 HTTPS 访问。' })).toBeTruthy()
   for (const link of container.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')) {
     expect(container.querySelector(`[id="${decodeURIComponent(link.hash.slice(1))}"]`), link.textContent ?? '').toBeTruthy()
