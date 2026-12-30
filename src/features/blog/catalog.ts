@@ -19,6 +19,12 @@ export interface BlogEntry {
   source?: 'static' | 'cloud'
 }
 
+/** 列表和正文共用同一套报告标题。期间是报告覆盖的日期，和发布日期分开。 */
+export function reportTitle(title: string) {
+  const match = title.match(/^(周报|财报)｜([^：]+)：(.+)$/)
+  return match ? { type: match[1], period: match[2], subject: match[3], clauses: match[3].split(/(?<=，)/) } : null
+}
+
 const entries = publishedManifest
 
 export function publishedPosts(posts: BlogEntry[] = entries): BlogEntry[] {

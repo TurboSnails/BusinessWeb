@@ -65,7 +65,32 @@ function Cabin({ night }: { night: boolean }) {
   </g>
 }
 
-export type LakeLandmark = 'lighthouse' | 'observatory' | 'cabin'
+/** 湖边图书馆。山墙上是一本翻开的书，夜里三扇拱窗的灯光落在湖面。 */
+function Library({ night }: { night: boolean }) {
+  const light = night ? 'var(--sun)' : 'var(--peak)'
+  return <g transform="translate(779 205)">
+    <path d="M-97 13L-69 4L-44 -8H47L93 13Z" fill="var(--shore)" />
+    <path d="M-61 -49H44V0H-61Z" fill="var(--sail)" />
+    <path d="M44 -48H67V0H44Z" fill="var(--peak)" />
+    <path d="M-72 -51L-9 -88H16L77 -51Z" fill="var(--ridge)" />
+    <path d="M-71 -51L-9 -88L54 -51Z" fill="var(--sail)" />
+    <path d="M-55 -55L-9 -82L37 -55Z" fill="var(--shore)" />
+    <path d="M-24 -71Q-17 -72 -10 -68V-58Q-17 -62 -24 -61ZM6 -71Q-1 -72 -8 -68V-58Q-1 -62 6 -61Z" fill="var(--sun)" />
+    <path d="M-72 -51H77V-46H-72ZM-67 -3H71V2H-67Z" fill="var(--shore)" />
+    {[-41, -9, 23].map(x => <g key={x} transform={`translate(${x} 0)`}>
+      <path d="M-12 -3V-28A12 12 0 0 1 12 -28V-3Z" fill="var(--shore)" />
+      <path d="M-9 -4V-28A9 9 0 0 1 9 -28V-4Z" fill={light} />
+      <path d="M-10 -27H10M0 -27V-3" stroke="var(--shore)" strokeWidth="2.5" />
+    </g>)}
+    <path d="M51 -10V-36H59V-10Z" fill="var(--shore)" />
+    <path d="M-66 2H48L57 10H-75Z" fill="var(--sail)" />
+    <path d="M-71 6H53" stroke="var(--peak)" strokeWidth="2" />
+    <path d="M-74 17H52M-55 24H27M-41 31H48M-30 41H16M-41 48H-9M-13 56H3" stroke="var(--sail)" strokeWidth="3" opacity=".52" />
+    {night && <path d="M-53 20H-35M-20 20H-1M12 20H31M-48 28H-30M-17 27H1M16 27H24M-31 36H-16M-3 36H11M-21 45H-3" stroke="var(--sun)" strokeWidth="2" />}
+  </g>
+}
+
+export type LakeLandmark = 'lighthouse' | 'observatory' | 'cabin' | 'library'
 
 /** 共用一片天色，按栏目选择近岸建筑。拖动日轨时无需下载新图。 */
 export const Lake = memo(function Lake({ phase, landmark }: { phase: SkyPhase; landmark?: LakeLandmark }) {
@@ -128,6 +153,7 @@ export const Lake = memo(function Lake({ phase, landmark }: { phase: SkyPhase; l
       {landmark === 'lighthouse' && <Lighthouse night={night} />}
       {landmark === 'observatory' && <Observatory night={night} />}
       {landmark === 'cabin' && <Cabin night={night} />}
+      {landmark === 'library' && <Library night={night} />}
       <g transform={landmark ? 'translate(526 221) scale(.8)' : 'translate(556 222)'}>
         <path d="M-24 1H25L16 7H-16Z" fill="var(--shore)" />
         <path d="M1 -54V1" stroke="var(--shore)" strokeWidth="1.4" />

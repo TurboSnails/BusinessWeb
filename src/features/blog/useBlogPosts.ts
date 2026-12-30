@@ -27,5 +27,7 @@ export function useBlogPosts(entries: BlogEntry[], api: BlogCloudApi, token: str
   }, [api, token, version, onUnauthorized])
 
   const reload = useCallback(() => setVersion(v => v + 1), [])
-  return { posts: mergePosts(entries, cloud), loading, error, reload }
+  // 锁定后立即移除上次请求中的私密稿，访客列表即使延迟或加载失败也不会残留。
+  const visible = token ? cloud : cloud.filter(post => post.visibility !== 'private')
+  return { posts: mergePosts(entries, visible), loading, error, reload }
 }

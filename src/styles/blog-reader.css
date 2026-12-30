@@ -1,0 +1,107 @@
+/* 正文保持单栏阅读宽度，目录在宽屏单独靠右，手机上放在导语下面。 */
+.blog-reader {
+  --reader-pad: clamp(20px, 3.1vw, 44px);
+  --reader-gap: clamp(14px, 1.5vw, 22px);
+  overflow-wrap: anywhere;
+}
+.blog-reader :is(a, button, summary) {
+  scroll-margin-top: calc(var(--header-offset) + 16px);
+  scroll-margin-bottom: calc(var(--tabbar) + var(--safe-bottom) + 14px);
+}
+.blog-reader__bar, .blog-article-actions, .blog-article-head__meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+}
+.blog-reader > .blog-reader__bar { max-width: none; justify-content: space-between; margin-bottom: 14px; }
+.blog-back, .blog-article-actions :is(a, button) {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 44px; text-decoration: none;
+  color: var(--accent-ink); font: 550 .9375rem/1.5 var(--font-sans);
+}
+.blog-article-actions :is(a, button) {
+  padding: 6px 18px; border: 0; background: var(--accent-soft); border-radius: var(--radius-full);
+  cursor: pointer; font-size: .875rem;
+}
+.blog-article-actions :is(a, button):hover, .blog-back:hover { text-decoration: underline; text-underline-offset: 4px; }
+.blog-article-actions [role=status] { font-size: .875rem; color: var(--accent-ink); }
+.blog-article-actions [role=status]:empty { display: none; }
+.blog-reader > .blog-reader__layout {
+  max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(232px, 25%);
+  gap: var(--reader-gap); align-items: start;
+}
+.blog-reader__body { min-width: 0; }
+.blog-reader__body:only-child { grid-column: 1/-1; width: min(100%, 840px); justify-self: center; }
+.blog-paper, .blog-toc-desktop, .blog-adjacent a, .blog-related, .blog-article-cta {
+  background: var(--bg-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+}
+.blog-paper { padding: var(--reader-pad); }
+.blog-article-head { padding-bottom: 22px; border-bottom: 1px solid var(--border-subtle); }
+.blog-article-head h1 {
+  margin: 0; font: 700 clamp(1.75rem, 2.5vw, 2.25rem)/1.4 var(--font-sans);
+  letter-spacing: -.025em; text-wrap: pretty;
+}
+.blog-article-head .blog-eyebrow, .blog-article-head__kicker {
+  display: block; margin: 0 0 10px; font: 550 .9375rem/1.6 var(--font-sans); color: var(--accent-ink); letter-spacing: normal;
+}
+.blog-article-head__clause { display: inline-block; max-width: 100%; text-wrap: pretty; }
+.blog-article-head__meta { margin: 12px 0 0; gap: 4px 18px; color: var(--text-secondary); font-size: .8125rem; }
+.blog-article-head__summary { margin: 16px 0 0; font-size: 1rem; line-height: 1.8; text-wrap: pretty; }
+.blog-paper .blog-markdown { padding-top: 8px; }
+.blog-paper .blog-markdown > :last-child { margin-bottom: 0; }
+.blog-paper .blog-markdown h3 { padding: 0; border: 0; }
+.blog-paper .blog-markdown blockquote { border-color: var(--border-subtle); }
+.blog-reader .blog-lead { background: var(--accent-soft); border-radius: var(--radius-md); }
+.blog-toc-desktop {
+  position: sticky; top: calc(var(--header-offset) + 16px); max-height: calc(100dvh - var(--header-offset) - 32px);
+  padding: 21px 16px 18px; overflow: auto; scrollbar-width: thin; scroll-padding: 15px;
+}
+.blog-toc-desktop > span {
+  display: flex; align-items: center; gap: 9px; margin: 0 10px 10px; font-weight: 650;
+}
+.blog-toc-desktop > span svg { color: var(--accent); }
+.blog-toc-desktop ol, .blog-toc-mobile ol { list-style: none; padding: 0; margin: 0; }
+:is(.blog-toc-desktop, .blog-toc-mobile) a {
+  display: flex; align-items: center; min-height: 36px; padding: 6px 10px; border-radius: 10px;
+  font-size: .875rem; line-height: 1.6; text-wrap: balance; color: var(--text-primary); text-decoration: none;
+}
+:is(.blog-toc-desktop, .blog-toc-mobile) .is-subsection a { padding-left: 24px; color: var(--text-secondary); font-size: .8125rem; }
+.blog-reader :is(.blog-toc-desktop, .blog-toc-mobile) a:is(:hover, [aria-current]) { color: var(--accent-ink); background: var(--accent-soft); }
+.blog-toc-desktop [aria-current] { font-weight: 600; }
+.blog-toc-mobile { display: none; }
+
+.blog-article-cta, .blog-adjacent, .blog-related { margin-top: var(--reader-gap); }
+.blog-article-cta {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px;
+  padding: 20px 24px; color: var(--text-primary); text-decoration: none;
+}
+.blog-article-cta svg { color: var(--accent); }
+.blog-article-cta small { display: block; margin-top: 3px; font-size: .875rem; color: var(--text-secondary); }
+.blog-adjacent { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: var(--reader-gap); }
+.blog-adjacent a { display: grid; gap: 5px; align-content: start; color: var(--text-primary); padding: 20px 24px; text-decoration: none; }
+.blog-adjacent span { color: var(--text-secondary); font-size: .8125rem; }
+.blog-related { padding: 20px 24px; }
+.blog-related h2 { margin: 0 0 10px; font-size: 1.0625rem; }
+.blog-related a { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; text-decoration: none; color: var(--text-primary); }
+.blog-related a + a { border-top: 1px solid var(--border-soft); }
+.blog-related svg { flex: none; color: var(--accent); }
+.blog-article-cta:hover strong, .blog-adjacent a:hover strong, .blog-related a:hover { color: var(--accent-ink); }
+
+@media (max-width: 900px) {
+  .blog-reader > .blog-reader__layout { display: block; }
+  .blog-toc-desktop { display: none; }
+  .blog-toc-mobile { display: block; border-bottom: 1px solid var(--border-subtle); }
+  .blog-toc-mobile summary { display: flex; align-items: center; min-height: 48px; color: var(--accent-ink); font-size: .9375rem; font-weight: 600; }
+  .blog-toc-mobile ol { margin-bottom: 10px; }
+  .blog-toc-mobile a { min-height: 44px; }
+}
+@media (max-width: 640px) {
+  .blog-reader { --reader-pad: clamp(15px, 4.65vw, 20px); }
+  .blog-reader > .blog-reader__bar { margin-bottom: 10px; }
+  .blog-article-head { padding-bottom: 16px; }
+  .blog-article-head h1 { font-size: clamp(1.35rem, 6.4vw, 1.5625rem); }
+  .blog-article-head .blog-eyebrow, .blog-article-head__kicker { font-size: .8125rem; }
+  .blog-article-head__meta { gap: 4px 12px; margin-top: 10px; }
+  .blog-article-head__summary { margin-top: 12px; font-size: .9375rem; }
+  .blog-paper .blog-markdown { font-size: 1rem; padding-top: 2px; }
+  .blog-reader .blog-lead { padding: 14px; }
+  .blog-paper .blog-markdown h2 { font-size: 1.25rem; }
+  .blog-article-cta, .blog-adjacent a, .blog-related { padding: var(--reader-pad); }
+}

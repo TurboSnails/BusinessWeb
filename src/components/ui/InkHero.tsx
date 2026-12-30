@@ -12,13 +12,11 @@ const cx = (...names: Array<string | false | undefined>): string => names.filter
  * - **full**（首页）：日期行、h1、一句话、简介、操作区、可选题字。
  * - **sub** （栏目页）：h1 + 标签、引言、作者的话。
  *
- * 博客页在 sub 基础上加 `className="ss-hero--blog"` 和 `kicker`。
- *
  * @param variant   'full' | 'sub'（默认 'full'）
- * @param className  额外类名（如 `ss-hero--blog`）
+ * @param className  额外类名
  * @param date       日期行（full 用）
- * @param title      h1 内容（ReactNode，博客可传 JSX）
- * @param kicker     眉题（博客页 `<p class="ss-hero__date">手记</p>` 上方可点击行）
+ * @param title      h1 内容（ReactNode）
+ * @param kicker     标题上方的眉题
  * @param line       副标题
  * @param intro      简介段落（full 用）
  * @param acts       操作区（按钮、搜索框）

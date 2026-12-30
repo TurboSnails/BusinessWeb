@@ -1,0 +1,126 @@
+/* 博客沿用湖景栏目的尺度，图下直接切换报告类型或搜索。 */
+.blog-index {
+  --blog-pad: clamp(18px, 2.5vw, 36px);
+  --blog-gap: clamp(14px, 1.35vw, 20px);
+  overflow-wrap: anywhere;
+}
+.blog-index :is(a, button, input) {
+  scroll-margin-top: calc(var(--header-offset) + 16px);
+  scroll-margin-bottom: calc(var(--tabbar) + var(--safe-bottom) + 12px);
+}
+.blog-index .lake-header:only-child { border-radius: inherit; }
+.blog-eyebrow-tap { cursor: pointer; touch-action: manipulation; user-select: none; padding-block: 10px; }
+.blog-filters { display: flex; align-items: center; justify-content: space-between; gap: 8px 18px; padding: 10px var(--blog-pad); }
+.blog-tabs, .blog-view, .blog-search { display: flex; align-items: center; }
+.blog-tabs { flex-wrap: wrap; gap: 4px; margin-left: -10px; }
+.blog-tabs button, .blog-view button, .blog-search button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  margin: 0; padding: 0; background: none; border: 0; cursor: pointer; color: var(--text-secondary);
+  font: 550 .9375rem/1.45 var(--font-sans); border-radius: var(--radius-full);
+}
+.blog-tabs button { padding: 6px 16px; min-height: 40px; }
+.blog-tabs button:hover, .blog-view button:hover, .blog-search button:hover { color: var(--accent-ink); }
+.blog-tabs button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
+.blog-search {
+  width: min(18rem, 40%); flex: none; gap: 9px; padding-inline: 14px 6px;
+  border-radius: var(--radius-full); background: var(--bg-secondary); color: var(--text-secondary);
+}
+.blog-search svg, .blog-view svg, .blog-results svg { flex: none; }
+.blog-search:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.blog-search input {
+  appearance: none; background: transparent; border: 0; border-radius: 0; padding: 0; margin: 0; min-height: 40px;
+  color: var(--text-primary); font: 400 .9375rem/1.5 var(--font-sans); min-width: 0; flex: 1; outline: none;
+}
+.blog-search input::placeholder { color: var(--text-secondary); opacity: 1; }
+.blog-search input::-webkit-search-cancel-button { appearance: none; }
+.blog-search button { width: 34px; height: 34px; flex: none; }
+.blog-panel {
+  margin-top: var(--blog-gap); padding: clamp(18px, 1.9vw, 28px) var(--blog-pad) 6px;
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); background: var(--bg-card);
+}
+.blog-results { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+.blog-results h2 {
+  display: flex; align-items: center; gap: 9px; margin: 0; font-weight: 650;
+  font-size: 1.0625rem; line-height: 1.5;
+}
+.blog-results h2 svg { color: var(--accent); stroke-width: 1.8; }
+.blog-results h2 span { color: var(--text-secondary); font: 500 .875rem/1.5 var(--font-num); }
+.blog-view { padding: 3px; border-radius: var(--radius-full); background: var(--bg-secondary); }
+.blog-view button { min-height: 32px; padding: 3px 14px; font-size: .8125rem; }
+.blog-view button[aria-pressed="true"] { background: var(--bg-card); box-shadow: var(--shadow-sm); color: var(--accent-ink); }
+.blog-empty { padding-block: clamp(32px, 6vw, 72px); text-align: center; }
+.blog-empty :is(h2, h3) { font-size: 1.25rem; }
+.blog-empty p { margin: .5em 0 1.25em; color: var(--text-secondary); }
+.blog-empty .ss-hero__acts { justify-content: center; }
+
+/* 发布日单列。报告覆盖的日期跟着主题显示，整行可点，编辑入口独立。 */
+.blog-row {
+  position: relative; display: grid; grid-template-columns: minmax(4rem, max-content) minmax(0, 1fr) auto;
+  gap: 24px; padding: 24px 0; align-items: start;
+}
+.blog-row + .blog-row { border-top: 1px solid var(--border-subtle); }
+.blog-date {
+  display: grid; justify-items: center; gap: 3px; padding-top: 1px;
+  font: 500 .875rem/1.4 var(--font-num); color: var(--text-secondary);
+}
+.blog-date > * { white-space: nowrap; }
+.blog-date b { font-size: 1.9rem; line-height: 1.2; font-weight: 700; color: var(--text-primary); }
+.blog-date small { font-size: .8125rem; }
+.blog-row__meta, .blog-row__tags { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; color: var(--text-secondary); font-size: .8125rem; line-height: 1.6; }
+.blog-kind { color: var(--accent-ink); font-size: .875rem; font-weight: 600; }
+.blog-row h3 { margin: 6px 0 0; font-size: clamp(1.125rem, 1.55vw, 1.375rem); font-weight: 650; line-height: 1.45; text-wrap: pretty; }
+.blog-row h3 a { text-decoration: none; color: inherit; }
+.blog-row h3 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-md); }
+.blog-row :is(h3 a, .blog-card__edit) { scroll-margin-top: calc(var(--header-offset) + 52px); }
+.blog-row h3 a:focus-visible { outline: none; }
+.blog-row h3 a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 3px; }
+.blog-row__go { pointer-events: none; align-self: center; color: var(--text-tertiary); }
+.blog-row:is(:hover, :focus-within) :is(h3, .blog-row__go) { color: var(--accent-ink); }
+.blog-row p { max-width: 60em; margin: 7px 0 0; font-size: .9375rem; color: var(--text-secondary); line-height: 1.75; text-wrap: pretty; }
+.blog-row__tags:not(:empty) { margin-top: 10px; }
+.blog-row .blog-card__edit { position: relative; min-height: 36px; color: var(--accent-ink); }
+
+@media (max-width: 767px) {
+  .blog-tabs button { min-height: 44px; padding: 6px 13px; font-size: .875rem; }
+  .blog-search input { min-height: 44px; font-size: 1rem; }
+  .blog-search button { width: 38px; height: 38px; }
+  .blog-row { gap: 14px; padding-block: 20px; grid-template-columns: minmax(3.25rem, max-content) minmax(0, 1fr) auto; }
+  .blog-row p { font-size: .875rem; }
+  .blog-date b { font-size: 1.55rem; }
+  .blog-view button { min-height: 36px; padding-inline: 11px; }
+}
+@container lake-chapter (max-width: 38em) {
+  .blog-filters { flex-direction: column; align-items: stretch; padding-block: 7px 14px; }
+  .blog-search { width: 100%; }
+  .blog-tabs { gap: 2px; margin-left: -5px; }
+}
+@media (max-width: 640px) {
+  .blog-panel { padding-block: 14px 4px; }
+  .blog-results h2 { font-size: 1rem; gap: 7px; }
+  .blog-results h2 span { font-size: .8125rem; }
+  .blog-row { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+  .blog-row__main { display: contents; }
+  .blog-date {
+    display: flex; gap: 3px; flex-wrap: wrap; align-items: baseline; font-size: .8125rem;
+    order: 3; padding: 0; margin: 6px 0 0 auto;
+  }
+  .blog-date b { color: inherit; font-size: inherit; font-weight: inherit; }
+  .blog-date b::after { content: ' 日发布'; }
+  .blog-date span { order: -1; }
+  .blog-date small { order: -2; }
+  .blog-row__meta { gap: 2px 8px; padding-right: 22px; }
+  .blog-row h3, .blog-row p { order: 1; width: 100%; }
+  .blog-row h3 { margin-top: 3px; }
+  .blog-row h3 a span { display: inline-block; max-width: 100%; }
+  .blog-row p { margin-top: 2px; }
+  .blog-row__go { position: absolute; right: 0; top: 21px; }
+  .blog-row__tags { order: 2; gap: 4px 8px; }
+  .blog-row__tags:empty { display: none; }
+  .blog-row__tags:not(:empty) { margin-top: 5px; }
+}
+@media (max-width: 480px) {
+  .blog-index { --blog-pad: clamp(15px, 4.65vw, 18px); }
+  .blog-view button { gap: 4px; padding-inline: 10px; }
+  .blog-view svg { display: none; }
+  .blog-row__tags, .blog-date { font-size: .75rem; }
+}

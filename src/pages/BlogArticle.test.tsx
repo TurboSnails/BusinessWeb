@@ -28,6 +28,18 @@ describe('BlogArticle', () => {
     expect(screen.getByRole('link', { name: /标题after/ }).getAttribute('href')).toBe('/blog/after')
     expect(screen.getByRole('link', { name: /正念投资/ }).getAttribute('href')).toBe('/first-book')
   })
+  it('返回列表沿用搜索、报告类型和显示方式，正文链接仍保持干净', async () => {
+    const blogSearch = 'q=AI&tag=%E5%91%A8%E6%8A%A5&view=titles'
+    render(<MemoryRouter initialEntries={[{ pathname: '/blog/current', state: { blogSearch } }]}>
+      <Routes><Route path="/blog/:slug" element={<BlogArticle entries={posts} markdownLoader={markdown} cloudApi={emptyCloud} />} /></Routes>
+    </MemoryRouter>)
+    await screen.findByText('正文')
+    expect(screen.getByRole('link', { name: '返回博客' }).getAttribute('href')).toBe(`/blog?${blogSearch}`)
+    fireEvent.click(screen.getByRole('link', { name: /标题after/ }))
+    await screen.findByRole('heading', { name: '标题after' })
+    expect(screen.getByRole('link', { name: '返回博客' }).getAttribute('href')).toBe(`/blog?${blogSearch}`)
+  })
+
   it('splits a weekly title into a date kicker and the theme inside one heading', async () => {
     const weekly = { ...entry('weekly'), title: '周报｜2026 年 12 月 21 日—25 日：美股上涨' }
     render(<MemoryRouter initialEntries={['/blog/weekly']}><Routes><Route path="/blog/:slug" element={<BlogArticle entries={[weekly]} markdownLoader={markdown} cloudApi={emptyCloud} />} /></Routes></MemoryRouter>)

@@ -1,14 +1,15 @@
-import React, { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, Lock, PenLine, Share2 } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Link, useLocation, useParams } from 'react-router-dom'
+import { ArrowLeft, ArrowRight, BookOpen, List, Lock, PenLine, Share2 } from 'lucide-react'
 import { Page } from '../components/ui'
 import NotFound from './NotFound'
-import { cloudEntry, findBlogPost, loadBlogMarkdown, publishedPosts, type BlogEntry } from '../features/blog/catalog'
+import { cloudEntry, findBlogPost, loadBlogMarkdown, publishedPosts, reportTitle, type BlogEntry } from '../features/blog/catalog'
 import { renderBlogMarkdown, type BlogHeading } from '../features/blog/markdown'
 import { BlogCloudError, blogCloudApi, useBlogOwner, type BlogCloudApi } from '../features/blog/cloud'
 import { useBlogPosts } from '../features/blog/useBlogPosts'
 import { useArticleSeo } from '../components/RouteSeo'
 import '../styles/blog.css'
+import '../styles/blog-reader.css'
 
 type Rendered = { html: string; toc: BlogHeading[] }
 
@@ -16,10 +17,31 @@ function dateLabel(date: string): string {
   return new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`))
 }
 
-/** 「周报｜日期区间：主题」这类标题拆成小字的栏目日期和大字的主题，读起来先看到主题。 */
-function splitTitle(title: string): { kicker: string; clauses: string[] } {
-  const match = title.match(/^(周报|财报)｜([^：]+)：(.+)$/)
-  return match ? { kicker: `${match[1]}｜${match[2]}`, clauses: match[3].split(/(?<=，)/) } : { kicker: '', clauses: [] }
+function Contents({ items, track = false }: { items: BlogHeading[]; track?: boolean }) {
+  const [current, setCurrent] = useState('')
+  useEffect(() => {
+    if (!track) return
+    const headings = items.map(item => document.getElementById(item.id)).filter((el): el is HTMLElement => !!el).reverse()
+    if (!headings.length) return
+    const update = () => {
+      const top = Math.max(100, window.innerHeight * .25)
+      const active = headings.find(el => el.getBoundingClientRect().top <= top)
+      setCurrent(active?.id ?? '')
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [items, track])
+
+  return <ol>{items.map(item => (
+    <li key={item.id} className={item.depth === 3 ? 'is-subsection' : undefined}>
+      <a href={`#${item.id}`} aria-current={item.id === current ? 'location' : undefined}>{item.title}</a>
+    </li>
+  ))}</ol>
 }
 
 const nextStep: Record<string, { path: string; label: string; description: string }> = {
@@ -30,6 +52,10 @@ const nextStep: Record<string, { path: string; label: string; description: strin
 
 export default function BlogArticle({ entries, markdownLoader = loadBlogMarkdown, cloudApi = blogCloudApi }: { entries?: BlogEntry[]; markdownLoader?: (file: string) => Promise<string>; cloudApi?: BlogCloudApi }): JSX.Element {
   const { slug = '' } = useParams()
+  const { state } = useLocation()
+  // 目录里的原生锚点会创建新历史条目。进文章时保留来路，不把搜索词带进分享链接。
+  const [blogSearch] = useState<string>(() => typeof state?.blogSearch === 'string' ? state.blogSearch : '')
+  const back = <Link to={{ pathname: '/blog', search: blogSearch }} className="blog-back"><ArrowLeft size={17} aria-hidden="true" />返回博客</Link>
   const staticPosts = publishedPosts(entries)
   const staticPost = findBlogPost(slug, staticPosts)
   const auth = useBlogOwner(cloudApi)
@@ -47,6 +73,7 @@ export default function BlogArticle({ entries, markdownLoader = loadBlogMarkdown
   useEffect(() => {
     let active = true
     setBody(null)
+    setShareStatus('')
     setError(false)
     setMissing(false)
     setCloudPost(null)
@@ -74,13 +101,13 @@ export default function BlogArticle({ entries, markdownLoader = loadBlogMarkdown
 
   if (!staticPost && missing) return <NotFound />
   if (!post) return <Page variant="reading" className="blog-reader">
-    <Link to="/blog" className="blog-back"><ArrowLeft size={17} aria-hidden="true" /> 返回博客</Link>
+    {back}
     {error ? <div role="alert">文章暂时无法加载。<Link to="/blog">返回博客</Link></div> : <p role="status">文章加载中…</p>}
   </Page>
   const index = posts.findIndex(item => item.slug === slug)
   const adjacent = index < 0 ? [] : [posts[index - 1], posts[index + 1]].filter((item): item is BlogEntry => Boolean(item))
   const related = posts.filter(item => item.slug !== slug && item.category === post.category && !adjacent.some(other => other.slug === item.slug)).slice(0, 2)
-  const heading = splitTitle(post.title)
+  const report = reportTitle(post.title)
   const cta = nextStep[post.category] || nextStep['投资']
 
   async function share() {
@@ -107,33 +134,56 @@ export default function BlogArticle({ entries, markdownLoader = loadBlogMarkdown
   }
 
   const toc = body?.toc || []
-  const tocLinks = toc.map(item => <li key={item.id} className={item.depth === 3 ? 'is-subsection' : ''}><a href={`#${item.id}`}>{item.title}</a></li>)
-
   return <Page variant="reading" className="blog-reader">
-    <Link to="/blog" className="blog-back"><ArrowLeft size={17} aria-hidden="true" /> 返回博客</Link>
-    <header className="blog-article-head">
-      {!heading.kicker && <p className="blog-eyebrow">{post.category}</p>}
-      <h1>{heading.kicker ? <><span className="blog-article-head__kicker">{heading.kicker}<span className="visually-hidden">：</span></span>{heading.clauses.map(clause => <span key={clause} className="blog-article-head__clause">{clause}</span>)}</> : post.title}</h1>
-      <p className="blog-article-head__summary">{post.summary}</p>
-      <div className="blog-article-head__foot">
-        <div className="blog-article-head__meta"><span>发布 <time dateTime={post.publishedAt}>{dateLabel(post.publishedAt)}</time></span>{post.updatedAt && post.updatedAt !== post.publishedAt && <span>更新 <time dateTime={post.updatedAt}>{dateLabel(post.updatedAt)}</time></span>}</div>
-        <div className="blog-article-actions">
-          {post.visibility !== 'private' && <button type="button" onClick={share}><Share2 size={17} aria-hidden="true" /> 分享文章</button>}
-          {post.visibility === 'private' && <span className="blog-private-badge"><Lock size={13} aria-hidden="true" /> 私密 · 只有解锁编辑后可见</span>}
-          {auth.owner && post.source === 'cloud' && <Link to={`/blog/${post.slug}/edit`} className="blog-article-actions__edit"><PenLine size={16} aria-hidden="true" /> 编辑文章</Link>}
-          <span role="status" aria-live="polite">{shareStatus}</span>
-        </div>
+    <div className="blog-reader__bar">
+      {back}
+      <div className="blog-article-actions">
+        {post.visibility !== 'private' && <button type="button" onClick={share}><Share2 size={16} aria-hidden="true" />分享文章</button>}
+        {post.visibility === 'private' && <span className="blog-private-badge"><Lock size={13} aria-hidden="true" />私密 · 只有解锁编辑后可见</span>}
+        {auth.owner && post.source === 'cloud' && <Link to={`/blog/${post.slug}/edit`}><PenLine size={16} aria-hidden="true" />编辑文章</Link>}
+        <span role="status" aria-live="polite">{shareStatus}</span>
       </div>
-    </header>
-    {toc.length > 0 && <details className="blog-toc-mobile"><summary>文章目录</summary><ol>{tocLinks}</ol></details>}
+    </div>
     <div className="blog-reader__layout">
       <div className="blog-reader__body">
-        {error ? <div role="alert">文章暂时无法加载。<Link to="/blog">返回博客</Link></div> : !body ? <p role="status">文章加载中…</p> : <article className="blog-markdown" dangerouslySetInnerHTML={{ __html: body.html }} />}
-        <div className="blog-article-cta"><span>下一步 / KEEP READING</span><h2>{cta.description}</h2><Link to={cta.path}>{cta.label} <ArrowRight size={18} aria-hidden="true" /></Link></div>
-        <nav className="blog-adjacent" aria-label="前后文章">{adjacent.map(item => <Link key={item.slug} to={`/blog/${item.slug}`}><span>继续阅读</span><strong>{item.title}</strong></Link>)}</nav>
-        {related.length > 0 && <section className="blog-related" aria-label="同主题文章"><h2>同主题文章</h2>{related.map(item => <Link key={item.slug} to={`/blog/${item.slug}`}>{item.title} <ArrowRight size={16} aria-hidden="true" /></Link>)}</section>}
+        <div className="blog-paper">
+          <header className="blog-article-head">
+            {!report && <p className="blog-eyebrow">{post.category}</p>}
+            <h1>
+              {report ? <>
+                <span className="blog-article-head__kicker">{report.type}｜{report.period}<span className="visually-hidden">：</span></span>
+                {report.clauses.map((clause, i) => <span key={i} className="blog-article-head__clause">{clause}</span>)}
+              </> : post.title}
+            </h1>
+            <div className="blog-article-head__meta">
+              <span>发布 <time dateTime={post.publishedAt}>{dateLabel(post.publishedAt)}</time></span>
+              {post.updatedAt && post.updatedAt !== post.publishedAt && <span>更新 <time dateTime={post.updatedAt}>{dateLabel(post.updatedAt)}</time></span>}
+            </div>
+            {post.summary && <p className="blog-article-head__summary">{post.summary}</p>}
+          </header>
+          {toc.length > 0 && <details className="blog-toc-mobile"><summary>文章目录</summary><Contents items={toc} /></details>}
+          {error ? <div role="alert">文章暂时无法加载。{back}</div> : !body ? <p role="status">文章加载中…</p> : <article className="blog-markdown" dangerouslySetInnerHTML={{ __html: body.html }} />}
+        </div>
+        <Link to={cta.path} className="blog-article-cta">
+          <BookOpen size={21} aria-hidden="true" />
+          <span><strong>{cta.label}</strong><small>{cta.description}</small></span>
+          <ArrowRight size={17} aria-hidden="true" />
+        </Link>
+        {adjacent.length > 0 && <nav className="blog-adjacent" aria-label="前后文章">{adjacent.map(item => (
+          <Link key={item.slug} to={`/blog/${item.slug}`} state={{ blogSearch }}>
+            <span>{item === posts[index - 1] ? '较新一篇' : '较早一篇'}</span>
+            <strong>{reportTitle(item.title)?.subject ?? item.title}</strong>
+          </Link>
+        ))}</nav>}
+        {related.length > 0 && <section className="blog-related" aria-label="同主题文章">
+          <h2>同主题文章</h2>
+          {related.map(item => <Link key={item.slug} to={`/blog/${item.slug}`} state={{ blogSearch }}>{reportTitle(item.title)?.subject ?? item.title} <ArrowRight size={16} aria-hidden="true" /></Link>)}
+        </section>}
       </div>
-      {toc.length > 0 && <nav className="blog-toc-desktop" aria-label="文章目录"><span>本文目录</span><ol>{tocLinks}</ol></nav>}
+      {toc.length > 0 && <nav className="blog-toc-desktop" aria-label="文章目录">
+        <span><List size={18} aria-hidden="true" />本文目录</span>
+        <Contents items={toc} track />
+      </nav>}
     </div>
   </Page>
 }

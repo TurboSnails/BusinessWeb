@@ -4,12 +4,13 @@ import { Lake, type LakeLandmark } from './Lake'
 import { useSky } from './useSky'
 import './lakeHeader.css'
 
-/** 栏目共用的湖景、操作区和页内目录。 */
-export function LakeHeader({ title, subtitle, landmark, sections, children }: {
+/** 栏目共用的湖景和操作区。图下放页内目录或列表筛选。 */
+export function LakeHeader({ title, subtitle, landmark, sections, footer, children }: {
   title: string
   subtitle: ReactNode
   landmark: LakeLandmark
-  sections: readonly { id: string; name: string; Icon: LucideIcon }[]
+  sections?: readonly { id: string; name: string; Icon: LucideIcon }[]
+  footer?: ReactNode
   children: ReactNode
 }) {
   const { phase } = useSky()
@@ -23,11 +24,11 @@ export function LakeHeader({ title, subtitle, landmark, sections, children }: {
           <div className="lake-actions">{children}</div>
         </div>
       </div>
-      <nav className="lake-toc" aria-label={`${title}页内目录`}>
+      {sections ? <nav className="lake-toc" aria-label={`${title}页内目录`}>
         {sections.map(({ id, name, Icon }) => (
           <a key={id} href={`#${id}`}><Icon size={18} aria-hidden="true" />{name}</a>
         ))}
-      </nav>
+      </nav> : footer}
     </header>
   )
 }
