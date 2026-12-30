@@ -8,10 +8,11 @@ import '../styles/opportunities.css'
 import { AnchorNav, Page } from '../components/ui'
 import PlainCard from '../components/PlainCard'
 import PlainFold from '../components/PlainFold'
+import { Sources } from '../features/life/Sources'
 import { localDay } from '../utils/date'
 import {
-  CARD_WORD, OPPORTUNITIES, SOURCE_WORD, STATUS_WORD, YEARLY_YARDSTICK, buyersNeeded, checkpointDates, dropReasonCounts, isStopped, stoppedWord, totalLeads,
-  type ActiveLead, type OpportunityCard, type OpportunityData, type Source,
+  CARD_WORD, OPPORTUNITIES, STATUS_WORD, YEARLY_YARDSTICK, buyersNeeded, checkpointDates, dropReasonCounts, isStopped, stoppedWord, totalLeads,
+  type ActiveLead, type OpportunityCard, type OpportunityData,
 } from '../data/opportunities'
 import {
   GATES, HARD_RULES, MARKET_RULER, ROUND_STEPS, SOLUTION_RULER, THREE_QUESTIONS, type NamedText, type RulerLevel,
@@ -23,17 +24,6 @@ const cn = (n: number): string => CN_NUM[n - 1] ?? ` ${n} `
 const many = (n: number): string => (n === 2 ? '两' : cn(n))
 
 const YARDSTICK = `${YEARLY_YARDSTICK / 10000} 万元`
-
-function Sources({ items }: { items: readonly Source[] }): JSX.Element {
-  if (!items.length) return <p className="opp-src opp-src--none">没有可公开的来源</p>
-  return (
-    <ul className="opp-src" aria-label="来源">
-      {items.map(s => (
-        <li key={s.url}><span className="opp-src__kind">{SOURCE_WORD[s.kind]}</span><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a></li>
-      ))}
-    </ul>
-  )
-}
 
 const priceText = ({ min, max, per }: ActiveLead['price']): string => `${min === max ? min : `${min}–${max}`} 元一${per}`
 

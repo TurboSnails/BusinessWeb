@@ -81,7 +81,7 @@ const EXACT: Record<string, RouteSeo> = {
   '/ai/fullstack-roadmap': { title: 'AI 全栈学习路线', description: '从零到独立开发者的 AI 全栈学习计划。' },
   '/ai/dev-team': { title: 'dev-team 使用说明｜Orca 开发团队', description: 'Orca 开发团队 dev-team 的完整使用说明：安装、自检、项目配置、日常派工、交接与验证范围，含完整 ZIP 和原文下载。' },
   '/life/my-analysis': { title: '我的人生解析', description: '个人访谈结论，需密码解锁阅读。', noindex: true },
-  '/life/dual-track': { title: '回国后的双线发展｜AI 远程就业与个人事业', description: '12 个月路线：先拿一份远程 AI 内容工程岗位，同时经营自己的内容、代码和产品；岗位选择、求职前 12 周、作品集、经营目标与退出关卡。' },
+  '/life/dual-track': { title: '回国后的双线发展｜找远程工作和做自己的事', description: '查完市场再定方向：AI Agent、安卓、AI 视频三类岗位各自的证据和疑问，先投简历再学的四关，三个作品两头用，12 个月怎么走，看到什么就停。' },
   '/life/ai-video-studio': { title: 'AI 视频工作室', description: 'AI 全自动视频生产系统工程蓝图：本地优先、商业旗舰双引擎，从文档到导演、配音、配乐、混音、字幕、渲染与质检；模型选型、硬件、里程碑与参考资料。' },
   '/life/ai-short-drama': { title: 'AI 短剧工作台｜LibTV 桌面端 + 本地模型', description: '用 LibTV 桌面端做 AI 短剧的策划：放在哪里、LibTV 已核实与未核实的能力、剧本到成片的分工、优化建议、用户协议要点、三步试点和开源备选。' },
   '/life/one-person-company': { title: '我的一人公司', description: 'AI 时代个人公司战略 2027—2029：六个探索方向、24 周课程、投资研究生产线与三年目标。' },

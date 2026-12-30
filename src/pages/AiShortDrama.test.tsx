@@ -16,7 +16,7 @@ describe('自由之路 · AI 短剧工作台', () => {
     expect(document.body.textContent).toContain('还没装 LibTV')
     expect(screen.getByRole('link', { name: /自由之路/ }).getAttribute('href')).toBe('/life')
     expect(screen.getByRole('link', { name: 'AI 视频工作室蓝图' }).getAttribute('href')).toBe('/life/ai-video-studio')
-    expect(screen.getByRole('link', { name: /双线发展/ }).getAttribute('href')).toBe('/life/dual-track')
+    expect(screen.getByRole('link', { name: /双线发展/ }).getAttribute('href')).toBe('/life/dual-track#dt-portfolio')
   })
 
   it('放置方案、事实表、流程、建议、条款、试点、备选完整列出', () => {

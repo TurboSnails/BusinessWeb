@@ -16,6 +16,8 @@
 
 .opp-lead { max-width: 52em; margin: 0 0 16px; line-height: 1.8; color: var(--text-secondary); }
 .opp-sub { margin: 28px 0 12px; font-size: 1.0625rem; font-weight: 600; color: var(--text-primary); }
+/* 能被链接直接跳到的小标题，停在固定导航和页内目录下面 */
+.opp-sub[id] { scroll-margin-top: 112px; }
 .pf-body > .opp-sub:first-child,
 .opp-split .opp-sub { margin-top: 0; }
 
@@ -52,6 +54,11 @@
   .opp-active th:nth-child(3) { width: 20%; }
   .opp-active th:nth-child(4) { width: 16%; }
   .opp-active th:nth-child(5) { width: 14%; }
+  .opp-active--5 th:nth-child(1) { width: 15%; }
+  .opp-active--5 th:nth-child(2) { width: 33%; }
+  .opp-active--5 th:nth-child(3) { width: 24%; }
+  .opp-active--5 th:nth-child(4),
+  .opp-active--5 th:nth-child(5) { width: 14%; }
   .opp-active tbody .opp-tag { display: block; width: fit-content; margin: 6px 0 0; }
   .opp-active .opp-src { display: grid; }
 }
@@ -108,6 +115,7 @@
 .opp-named--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .opp-named--5,
 .opp-gates { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.opp-gates--4,
 .opp-dates { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .opp-named li,
 .opp-gates li,

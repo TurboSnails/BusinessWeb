@@ -42,7 +42,7 @@ export default function AiShortDrama(): JSX.Element {
         <h1 data-scene="studio">AI 短剧工作台</h1>
         <p className="avs-actions">
           <Link className="tool-btn" to="/life/ai-video-studio">AI 视频工作室蓝图</Link>
-          <Link className="tool-btn" to="/life/dual-track">双线发展 · 作品集</Link>
+          <Link className="tool-btn" to="/life/dual-track#dt-portfolio">双线发展 · 原计划作品集</Link>
         </p>
       </header>
 
@@ -61,7 +61,7 @@ export default function AiShortDrama(): JSX.Element {
       <AnchorNav items={SECTIONS} label="本页目录" classPrefix="opc-toc" />
 
       <PlainFold id="asd-about" title="这页是什么" plain="短剧怎么拍的一份策划，还没开始">
-        <p>用 LibTV 桌面端做短剧：云端旗舰模型拍人物，本地模型补空镜和过场，剧本、角色卡、分镜表和成片工程都留在自己手里。这是 AI 视频工作室里的短剧线，也是双线发展作品集里「原创 AI 漫剧 / 短剧」的做法。</p>
+        <p>用 LibTV 桌面端做短剧：云端旗舰模型拍人物，本地模型补空镜和过场，剧本、角色卡、分镜表和成片工程都留在自己手里。这是 AI 视频工作室里的短剧线，也是双线发展原计划作品集里「原创 AI 漫剧 / 短剧」的做法；现在建议当兴趣做，不当求职作品。</p>
         <Note>
           <p>这是一份策划（资料核查 {ASD_CHECKED}），还没装 LibTV、没跑本地模型、没出样片。LibTV 的价格、模型名单和条款变得快，用之前以官网为准。</p>
         </Note>

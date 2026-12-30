@@ -1,54 +1,111 @@
-// 回国后的双线发展：AI 远程就业与个人事业（2026.12 规划，12 个月路线）
-// 来源：个人规划 PDF「AI 远程就业与个人事业发展路线图」（6 页）。家庭收支数字不上公开页。
+// 回国后的双线发展：一边找远程工作，一边做自己的事。
+// 市场依据和判断办法来自私有研究仓库 BizLode 的 docs/remote-job.md，那边改了再改这里；换不换主线由本人拍板，这里只写建议。
+// 「原计划」一节来自个人规划 PDF「AI 远程就业与个人事业发展路线图」（6 页）。家庭收支数字不上公开页。
+import type { Source } from './opportunities'
 
-export const DT_VERSION = '2026.12'
-export const DT_CHECKED = '2026-12-16'
+/** 市场情况查于哪天 */
+export const DT_CHECKED = '2026-12-30'
+export const OLD_VERSION = '2026-12-16'
 
-export const DT_CORE =
-  '先取得一份合法、可持续的远程 AI 内容工程岗位，获得现金流和真实产业经验；同时持续建设自己的内容、代码、数据、用户和产品资产。不是先辞职再找方向，也不是放弃原有的软件工程积累。'
+export const NEXT = {
+  title: '先看 20 份招聘，投 10 份简历，再决定学什么',
+  why: '原计划第 11 周才开始投简历。按每周 15–20 小时算，前面要先花 150–200 小时，才知道有没有人要。',
+  noReply: '可能是渠道不对，也可能是简历不对，先换了再投，不急着当成没人要我。累计投满 20 份还没有一家约聊，这个方向才停。',
+} as const
 
-export interface TrackCard { id: string; name: string; roles: string; gain: string }
+export interface Direction {
+  id: string
+  name: string
+  /** 建议怎么放 */
+  place: string
+  seen: string
+  doubt: string
+  go: string
+  stop: string
+  sources: readonly Source[]
+}
 
-export const TRACKS: readonly TrackCard[] = [
+/** 先后是建议。数字只写打开过原文的，说清是谁统计的 */
+export const DIRECTIONS: readonly Direction[] = [
   {
-    id: '主线',
-    name: '远程就业',
-    roles: 'AI 短剧工程师、AI 视频内容工程师、AIGC 工作流工程师；以 AI 视频生成组长为进阶目标。',
-    gain: '收入、商业交付经验、团队管理和行业需求洞察。',
+    id: 'agent',
+    name: 'AI Agent 应用开发',
+    place: '建议当主线',
+    seen: '脉脉统计的新经济行业里，2026 年 1–10 月招人最热的技术岗是 Agent 开发，岗位数比去年同期多了 397.7%。另一份对比看了 BOSS 直聘上北京、上海、杭州、深圳的 AI 影视岗位，招聘要求里提到 Agent 工作流的，从 9–10 月的 2.5% 升到 12 月活跃岗位的 6.6%。',
+    doubt: '抢的人多不多不清楚：脉脉给整个 AI 应用开发的人才供需比是 1.32，按我的理解是人比岗位多，单看 Agent 的没给。1–7 月新发 AI 岗位最多的是北京、上海、深圳，肯远程的占多少，没查到。',
+    go: '20 份招聘里，8 份以上的要求我已经会，或者三个月内补得上',
+    stop: '换过渠道、改过简历，累计投满 20 份还没有一家约聊',
+    sources: [
+      { kind: 'report', label: '新京报：脉脉 2026 年度人才报告', url: 'https://www.bjnews.com.cn/detail/1797338495129228.html' },
+      { kind: 'report', label: '光明网：脉脉 AI 人才流动报告', url: 'https://m.gmw.cn/toutiao/2026-09/17/content_39006024.htm' },
+      { kind: 'report', label: '娱乐资本论：AI 影视岗位三个月对比', url: 'https://finance.sina.cn/2026-12-27/detail-inkfqufc0608885.d.html' },
+    ],
   },
   {
-    id: '副线',
-    name: '独立经营',
-    roles: '财经研究内容、原创音乐 MV、AI 漫剧和可复用的内容自动化系统。',
-    gain: '自主版权、用户、作品集、软件与长期品牌。',
+    id: 'android',
+    name: '安卓开发',
+    place: '建议当保底',
+    seen: '多年的老本行，不用重新学。没找到可靠的岗位统计；搜到一条写明可远程的，打开已经暂停招聘。',
+    doubt: '写明可远程的可能很少。一条说明不了什么，要自己数。',
+    go: '看招聘时顺手数，有 5 条以上写明可远程、现在还在招，才值得单独走一遍下面四关',
+    stop: '找不到 5 条，就只当 AI Agent 岗位的加分项，不单独投',
+    sources: [],
+  },
+  {
+    id: 'video',
+    name: 'AI 短剧、AI 视频制作',
+    place: '建议降为兴趣',
+    seen: '原来的主线。岗位不少，DataEye 8 月 10 日数了三大招聘平台，AI 剧和漫剧相关的超过 1.9 万个。工资却分成两头：同样那四个城市，抽卡、生成类的月薪中位数 9 月是 9500 元，12 月新挂出来的是 8000 元，剪辑也在降；负责人和评测岗在涨。活跃的 AI 漫剧承制方，一季度 1216 家，二季度 698 家。',
+    doubt: '我能马上应聘的多半是执行岗，降薪的正是这一头。有报道说，学两周 ComfyUI 就能拿高薪的日子已经过去了，而原计划头两周学的正是它。',
+    go: '搭工作流、写 Agent 的工程岗，有 5 条以上写明可远程、现在还在招，再拿出来重看，做不做由我定',
+    stop: '这样的工程岗找不到 5 条；抽卡、剪辑这类按条出活的不算数',
+    sources: [
+      { kind: 'report', label: '娱乐资本论：AI 影视岗位三个月对比', url: 'https://finance.sina.cn/2026-12-27/detail-inkfqufc0608885.d.html' },
+      { kind: 'report', label: '搜狐科技：AI 短剧的 2026', url: 'https://tech.ifeng.com/c/8zDqOyIFDWC' },
+      { kind: 'report', label: 'DataEye：AI 短剧从业者数据', url: 'https://m.thepaper.cn/newsDetail_forward_33816090' },
+    ],
   },
 ]
 
-export const WHY_FIT =
-  '多年 Android 开发与小团队管理经验是核心优势；转型重点是多模态生成、影视表达、全栈服务与内容交付，而非从零学习编程。已有投资研究平台（就是这个网站）和原创歌曲，可以直接用真实业务验证所学。'
+/** 三个方向共同的疑问 */
+export const REMOTE_DOUBT =
+  '三个方向都押在「远程」上，这一环最没把握。我看了一个远程工作社区 2026 年 12 月 30 日最新的 25 帖：招人的 2 帖，没有一个招 AI 视频；找活的有 4 帖。只有一天，不能当结论，所以第一关就是自己去数。'
 
-export const PREMISE =
-  '400 万可投资资产是目标，不是已核实的余额。优先保住生活现金流，收入和资产收益都不作保证。远程岗位的雇主、合同和兼职条款必须独立核实。阶段目标按回国时间、招聘情况和实际学习进度调整。'
+export interface Step { name: string; doing: string; pass: string; fail: string }
 
-export interface RoleRow { role: string; tier: string; need: string }
-
-export const ROLES: readonly RoleRow[] = [
-  { role: 'AI 短剧工程师', tier: '第一梯队', need: '工作流、人物一致性、模型部署、批处理、稳定交付；优先找有系统建设职责的岗位。' },
-  { role: 'AI 视频内容工程师', tier: '第一梯队', need: '分镜理解、镜头生成、剪辑、质量控制；警惕岗位名称是工程师但实际仅重复生成。' },
-  { role: 'AIGC 全栈 / 工作流工程师', tier: '第一梯队', need: 'Python API、队列、任务状态、素材管理、模型接入；最容易发挥既有开发优势。' },
-  { role: 'AI 视频生成组长', tier: '进阶目标', need: '管理、产能、质量、成本、SOP；先用真实作品及团队管理证明跨行业能力。' },
-  { role: 'AI 导演 / 普通生成师', tier: '补充选择', need: '导演需要审美与成熟叙事能力；普通生成师可作为入门，但避免长期纯执行。' },
+/** 过一关才许多花一份时间。人数是没验证过的初始值，跑一轮再调 */
+export const STEPS: readonly Step[] = [
+  { name: '看 20 份招聘', doing: '按主线找，只看写明可远程、查得到公司全名的，记下要求、薪资和平台。', pass: '8 份以上的要求，我已经会，或者三个月内补得上。', fail: '换平台再看一轮；还不够，就换下一个方向数。' },
+  { name: '投 10 份简历', doing: '用现成的作品投。这时候不买课，不学新工具。', pass: '2 家以上约我聊。', fail: '换渠道、改简历，再投 10 份。累计 20 份一家都没有，这个方向停；约到 1 家也先去聊。' },
+  { name: '聊满 3 家', doing: '问清做什么、谁发工资、几点上班、能不能做自己的项目，再问我还差什么。', pass: '有 1 家肯往下谈。中途拿到录用，直接进第 4 关。', fail: '只补被问到最多、我又不会的那一样；看不出缺哪样，就改简历、挑更对口的岗位。然后接着投，一个方向最多试 12 周。' },
+  { name: '签合同', doing: '拿到录用，对照下面的六个条件。', pass: '六条都满足。', fail: '缺一条就不签，钱多也不签。' },
 ]
 
-export const MARKET_CHECK =
-  '公开招聘已经出现远程 AI 影视制作、ComfyUI 工作流、批量生产与带组职责。部分广告给出较高薪酬，但那是发布方报价，不是实际收入或市场平均薪资；有无空缺、合同主体、薪酬与劳动条件都要面试确认。'
+export interface Work { name: string; job: string; own: string }
 
-export const MARKET_SOURCES: readonly string[] = [
-  '远程 AI 视频创作与剪辑师（2026 年 12 月）',
-  'AI 真人短剧工作流岗位分析',
-  '远程 AIGC 视频导演岗位',
-  '远程 AIGC 影视团队招聘',
+/** 三个练习的名字和「做到什么算过」取自「找生意」页，这里只写两头各拿来干什么 */
+export const WORK_USES: readonly Work[] = [
+  { name: '自动录单', job: '断网、重试也不出错，证明能做真要用的东西，不只是演示。', own: '拿给想省人工的小公司看的样品。' },
+  { name: '做进安卓应用', job: '安卓老本行加上 Agent，和只会其中一样的人拉开差别。', own: '接安卓活的时候，直接给对方看。' },
+  { name: '接上飞书', job: '能接进公司每天在用的软件。', own: '对方不用换软件，就能试。' },
 ]
+
+export const READY_WORK = '现在就能放进简历的：这个投资研究网站，网页、后端、每天自动采集数据都是自己做的。投第一批简历，用它就够。'
+
+export const VIDEO_WORK = '财经视频、《雨雾追逐》MV 和 AI 短剧，建议当兴趣做，不当求职作品，也不占上面的时间。'
+
+export interface PhaseRow { when: string; job: string; own: string; check: string }
+
+/** 从启动那天算起 */
+export const PHASES: readonly PhaseRow[] = [
+  { when: '第 1 周', job: '看 20 份主线的招聘，顺手数安卓岗和 AI 视频的工程岗。', own: '找生意照常。', check: '数完就能看出先投哪个，由我定。三个方向都换过平台还不够数，远程先不找，只做自己的事。' },
+  { when: '第 2–4 周', job: '投 10 份，约聊。', own: '开始做「自动录单」。', check: '不到 2 家约聊：换渠道、改简历，再投 10 份。' },
+  { when: '第 5–12 周', job: '接着投、接着聊。聊满 3 家，再决定补哪一样。', own: '做完「自动录单」，写一篇文章。', check: '累计投满 20 份一家都没约聊，或者试满 12 周还没聊满 3 家、也没拿到录用：换下一个方向，从第 1 关重新走，重新算 12 周。' },
+  { when: '第 4–6 月', job: '继续投，或者走完换过的方向；拿到录用，对六个条件。', own: '做另外两个作品，各写一篇文章。', check: '满 6 个月没有合适的录用，不管试到哪个方向，远程这条停下，改看本地或部分远程的岗位。' },
+  { when: '第 7–12 月', job: '在职：先站稳，不急着争取带组。', own: '每周留 6–8 小时。有陌生人来问，先做被问到的那件；没人问，接着写文章、找人聊。', check: '三个作品和文章都发出去满三个月，还没有一个陌生人来问：停下重想。' },
+]
+
+export const TIME_RULE = '不再另算一份每周 15–20 小时。找工作、做作品、找生意，合用现在一人公司的每周 8–10 小时；面试多的那几周，作品先停。家庭、运动和休息不挤。'
 
 export const JOB_CONDITIONS: readonly string[] = [
   '真实合同和稳定结算',
@@ -61,6 +118,54 @@ export const JOB_CONDITIONS: readonly string[] = [
 
 export const JOB_WARNING =
   '宁可降低初期薪资预期，也不要接受长期超时或纯重复劳动。优先谈清交付指标、休息时间、设备成本和竞业条款。看到的招聘广告都未经核实，尤其警惕匿名 Telegram 招聘、押金、代收转账和要求安装不明软件。'
+
+export interface IncomeRow { when: string; target: string; proof: string }
+
+/** 个人经营目标，不是收益预测 */
+export const INCOME_GOALS: readonly IncomeRow[] = [
+  { when: '回国前或准备期', target: '首笔付费 / 1,000 元', proof: '有陌生人真的付了钱。' },
+  { when: '回国后半年', target: '3,000–5,000 元', proof: '同一个办法能找来第二、第三个客户。' },
+  { when: '回国后一年', target: '10,000 元', proof: '每个月都有，不靠一单大的。' },
+  { when: '回国后两年', target: '20,000 元', proof: '有人一直在续费或回头再买。' },
+]
+
+export const INCOME_REALITY: { text: string; source: Source } = {
+  text: '拿一个真实数字比一比：闲鱼公布的 2026 年上半年数据里，AI 类卖家平均每月成交 897 元。所以半年 3,000–5,000 元并不低，到时候没做到，先查是没人来问，还是问了没买。',
+  source: { kind: 'report', label: 'IT之家：闲鱼 2026 上半年数据', url: 'https://www.ithome.com/0/983/021.htm' },
+}
+
+export const MONTHLY_REVIEW: readonly string[] = [
+  '投了几份、几家约聊、几家肯往下谈',
+  '做完几个作品、发了几篇文章',
+  '和几个陌生人聊过、几个人付了钱',
+  '经营收入、成本和净现金流',
+  '每周实际用了几小时',
+]
+
+export const EXIT_RULES: readonly string[] = [
+  '个人业务净收入连续 6–12 个月具有稳定性',
+  '生活现金储备覆盖至少 12 个月家庭缺口，并留有应急资金',
+  '有可重复的获客渠道',
+  '家庭达成共识',
+  '收入不依赖单一平台或客户',
+]
+
+export const EXIT_NOTE = '未全部满足时继续双线经营或调整工作，不因单月收入高就辞职。'
+
+export const BOUNDARIES =
+  '核验招聘主体、业务合法性及合同；不支付入职押金或培训费，不代收款，不提供不必要的敏感信息。个人项目使用个人时间、账号、算力和合法素材，不搬运雇主代码、客户数据、内部工作流或未授权知识产权。财经内容注意事实准确、版权和平台合规；AI 作品遵守生成内容标识及相关授权要求。'
+
+// ── 原计划（2026-12-16 版），留着备查 ──
+
+export interface RoleRow { role: string; tier: string; need: string }
+
+export const ROLES: readonly RoleRow[] = [
+  { role: 'AI 短剧工程师', tier: '第一梯队', need: '工作流、人物一致性、模型部署、批处理、稳定交付；优先找有系统建设职责的岗位。' },
+  { role: 'AI 视频内容工程师', tier: '第一梯队', need: '分镜理解、镜头生成、剪辑、质量控制；警惕岗位名称是工程师但实际仅重复生成。' },
+  { role: 'AIGC 全栈 / 工作流工程师', tier: '第一梯队', need: 'Python API、队列、任务状态、素材管理、模型接入；最容易发挥既有开发优势。' },
+  { role: 'AI 视频生成组长', tier: '进阶目标', need: '管理、产能、质量、成本、SOP；先用真实作品及团队管理证明跨行业能力。' },
+  { role: 'AI 导演 / 普通生成师', tier: '补充选择', need: '导演需要审美与成熟叙事能力；普通生成师可作为入门，但避免长期纯执行。' },
+]
 
 export interface WeekRow { weeks: string; learn: string; deliver: string }
 
@@ -105,64 +210,3 @@ export const REVIEW_METRICS =
 
 export const EDGE =
   '不是只展示一条漂亮视频，而是证明能稳定、可控、可复现地生产一批合格视频，并能找出成本、质量与速度的瓶颈。'
-
-export interface PhaseRow { months: string; job: string; own: string }
-
-export const TWELVE_MONTHS: readonly PhaseRow[] = [
-  { months: '第 1–3 月', job: '完成 12 周核心训练和作品集；开始投递与面试。', own: '完成财经、MV、短剧三个小样；用自己的内容测试工作台。' },
-  { months: '第 4–6 月', job: '争取远程工程岗位；熟悉企业流程、产能和质量要求。没有合适岗位时保留全栈求职通道。', own: '选择一个内容主方向，以每周 1 条高质量作品为起点；其他方向低频实验。' },
-  { months: '第 7–9 月', job: '参与完整商业项目，沉淀通用经验；尝试负责模块或小组，建立工作流优化证据。', own: '完善任务监控、素材管理和质量评估；争取首笔合法付费收入。' },
-  { months: '第 10–12 月', job: '评估能否进阶组长、技术负责人；比较薪酬、学习价值和个人时间。', own: '选择反馈最好的内容与服务，尝试产品化；停止无效实验。' },
-]
-
-export interface TimeRow { part: string; hours: string; how: string }
-
-export const WEEKLY_TIME: readonly TimeRow[] = [
-  { part: '正式远程工作', hours: '约 40 小时', how: '按合同约定；拒绝长期无偿超时。' },
-  { part: '个人内容与产品', hours: '6–8 小时', how: '工作日短时推进，周末集中制作。' },
-  { part: '专项学习与复盘', hours: '2–4 小时', how: '优先解决实际制作和工程瓶颈。' },
-  { part: '家庭、运动、休息', hours: '保留', how: '不以长期透支换取副业产量。' },
-]
-
-export const TIME_NOTE =
-  '个人业务时间以每周 8–12 小时为起点，不强求每日发布。入职适应期可适当降低副业节奏；工作和家庭负荷提高时，优先保住休息与核心业务。'
-
-export const FOCUS =
-  '财经研究内容优先，复用已有积累；原创音乐与短剧作为创作训练和市场试验；技术底座共同演进，不同时启动多个大型产品。'
-
-export interface IncomeRow { when: string; target: string; proof: string }
-
-/** 个人经营目标，不是收益预测 */
-export const INCOME_GOALS: readonly IncomeRow[] = [
-  { when: '回国前或准备期', target: '首笔付费 / 1,000 元', proof: '有真实用户愿意付费。' },
-  { when: '回国后半年', target: '3,000–5,000 元', proof: '可重复获客与交付。' },
-  { when: '回国后一年', target: '10,000 元', proof: '建立更稳定的经营现金流。' },
-  { when: '回国后两年', target: '20,000 元', proof: '验证规模化或持续付费。' },
-]
-
-export const MONTHLY_REVIEW: readonly string[] = [
-  '个人可支配时间',
-  '合格作品数及每分钟成本',
-  '目标用户、收藏、完播和真实反馈',
-  '经营收入、成本与净现金流',
-  '新增可复用代码、数据、作品和知识资产',
-]
-
-export const EXIT_RULES: readonly string[] = [
-  '个人业务净收入连续 6–12 个月具有稳定性',
-  '生活现金储备覆盖至少 12 个月家庭缺口，并留有应急资金',
-  '有可重复的获客渠道',
-  '家庭达成共识',
-  '收入不依赖单一平台或客户',
-]
-
-export const EXIT_NOTE = '未全部满足时继续双线经营或调整工作，不因单月收入高就辞职。'
-
-export const BOUNDARIES =
-  '核验招聘主体、业务合法性及合同；不支付入职押金或培训费，不代收款，不提供不必要的敏感信息。个人项目使用个人时间、账号、算力和合法素材，不搬运雇主代码、客户数据、内部工作流或未授权知识产权。财经内容注意事实准确、版权和平台合规；AI 作品遵守生成内容标识及相关授权要求。'
-
-export const THIS_WEEK =
-  '选定一个原创角色，用 ComfyUI 制作角色参考图；完成 5 个连续镜头与 30 秒成片；记录工时、生成费用与失败原因。每周交付比单纯学习更重要。'
-
-export const ASSUMPTIONS =
-  '路线图假设：准备期每周 15–20 小时，在职后副业及学习 8–12 小时；岗位和收入目标是规划值。实际进度取决于招聘、技能、合同以及家庭安排。每月更新一次。'

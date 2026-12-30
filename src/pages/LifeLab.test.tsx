@@ -73,6 +73,14 @@ describe('LifeLab', () => {
     expect(block.textContent).not.toMatch(/\b[MSL]-?\d/)
   })
 
+  it('双线职业：说清是建议、还没定，时间和一人公司合用', () => {
+    const { container } = wrap()
+    const block = container.querySelector('#life-dual-track-title')!.closest('section')!.textContent
+    expect(block).toMatch(/建议主攻 AI Agent/)
+    expect(block).toMatch(/换不换主线也还没定/)
+    expect(block).toMatch(/合用每周 8–10 小时/)
+  })
+
   it('五条详情链接齐全，蓝图标明未实测，人生解析标明需密码', () => {
     wrap()
     const hrefs = ['/life/one-person-company', '/life/dual-track', '/life/ai-video-studio', '/life/human-3', '/life/my-analysis']

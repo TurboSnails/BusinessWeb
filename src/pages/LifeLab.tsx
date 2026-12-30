@@ -160,9 +160,9 @@ export default function LifeLab(): JSX.Element {
       <div className="lab-paths">
         <section className="lab-path" aria-labelledby="life-dual-track-title">
           <h2 id="life-dual-track-title"><Map aria-hidden="true" />双线职业计划</h2>
-          <p>回国后，我计划找一份远程 AI 内容工程工作，同时用业余时间做财经内容、原创音乐 MV 和 AI 漫剧。</p>
-          <p className="life-path__note">还没开始。它和一人公司用的是同一份业余时间：准备期按每周 15–20 小时写，现在一人公司是 8–10 小时，两份计划不能同时照做，启动前要先定谁先。</p>
-          <p className="life-actions"><Link className="tool-btn tool-btn--primary" to="/life/dual-track">看 12 个月路线 →</Link></p>
+          <p>回国后一边找远程工作，一边做自己的事。查完市场，建议主攻 AI Agent 应用开发，AI 视频降为兴趣；先投 10 份简历，再决定学什么。</p>
+          <p className="life-path__note">还没开始，换不换主线也还没定。三个作品找工作、找生意都用得上，和一人公司合用每周 8–10 小时。</p>
+          <p className="life-actions"><Link className="tool-btn tool-btn--primary" to="/life/dual-track">看查到什么、先做什么 →</Link></p>
         </section>
 
         <section className="lab-path" aria-labelledby="life-planning-title">
