@@ -111,7 +111,7 @@ describe('MyPlan', () => {
     expect(fetchSpy).not.toHaveBeenCalled()
   })
 
-  it('SectionChrome+MyPlan：仅一个面包屑与一个 h1；我的组合组链接正确', () => {
+  it('作者模拟持仓只有一个面包屑和主标题，同组只列作者示例', () => {
     renderWithChrome()
     const crumbs = screen.getAllByRole('navigation', { name: '面包屑' })
     expect(crumbs).toHaveLength(1)
@@ -121,8 +121,6 @@ describe('MyPlan', () => {
     const tabs = screen.getByRole('navigation', { name: '同组页面' })
     expect(within(tabs).getAllByRole('link').map(a => [a.getAttribute('href'), a.textContent])).toEqual([
       ['/invest/my-plan', '作者的模拟持仓'],
-      ['/invest/my-rules', '我的策略'],
-      ['/invest/playbook', '投资分析流程'],
       ['/investment-plan-2026', '2026 投资计划（作者示例）'],
     ])
     expect(within(tabs).getByRole('link', { name: '作者的模拟持仓' }).getAttribute('aria-current')).toBe('page')

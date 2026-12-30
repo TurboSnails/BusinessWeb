@@ -95,6 +95,17 @@ describe('INVEST_GROUPS', () => {
     })
   })
 
+  it('策略和分析流程从作者示例移到各自的使用场景', () => {
+    for (const [path, desk, group] of [
+      ['/invest/my-rules', '选择策略', '长短线策略与信号'],
+      ['/invest/playbook', '方法与档案', '入门与投资流程'],
+    ]) {
+      const entry = findInvestEntry(path)!
+      expect(entry.group.title).toBe(group)
+      expect(deskOfGroup(entry.group.id)?.title).toBe(desk)
+    }
+  })
+
   it('个人工具在作者示例之前直接展开，模拟与债券、期权分组', () => {
     const account = INVEST_DESKS.find(d => d.id === 'account')!
     expect(account.groups[0].id).toBe('personal')
