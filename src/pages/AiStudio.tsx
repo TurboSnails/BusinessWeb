@@ -12,8 +12,7 @@ import {
   LAB_DIRECTIONS, LAB_PRINCIPLE, LAB_SHOWCASE, avoidedDirections, findDirection,
   recommendedDirections, type LabDirection, type LabLogEntry,
 } from '../data/aiLab'
-import { Lake } from '../features/sky/Lake'
-import { useSky } from '../features/sky/useSky'
+import { LakeHeader } from '../features/sky/LakeHeader'
 import '../styles/ai-studio.css'
 import '../styles/ai-lab-home.css'
 
@@ -30,30 +29,20 @@ const SECTIONS = [
 ]
 
 function LabHeader({ running, hasAsk }: { running: number; hasAsk: boolean }) {
-  const { phase } = useSky()
   return (
-    <header className="lake-mast">
-      <div className="lake-view alh-view" data-sky={phase}>
-        <Lake phase={phase} landmark="observatory" />
-        <div className="alh-intro">
-          <h1>AI实验室</h1>
-          <p>{running} 个方向进行中 · {LAB_SHOWCASE.length} 个作品 · {LAB_DIRECTIONS.length} 个实验方向</p>
-          <div className="alh-actions">
-            <a className="ss-btn ss-btn--primary" href="#lab-skills">
-              <Download size={16} aria-hidden="true" />下载工具
-            </a>
-            <Link to="/ai/fullstack-roadmap" className="alh-learn">
-              <GraduationCap size={19} aria-hidden="true" />8 周学习路线
-            </Link>
-          </div>
-        </div>
-      </div>
-      <nav className="alh-toc" aria-label="AI实验室页内目录">
-        {SECTIONS.map(({ id, name, Icon }) => (id !== 'lab-ask' || hasAsk) && (
-          <a key={id} href={`#${id}`}><Icon size={18} aria-hidden="true" />{name}</a>
-        ))}
-      </nav>
-    </header>
+    <LakeHeader
+      title="AI实验室"
+      subtitle={<>{running} 个方向进行中 · {LAB_SHOWCASE.length} 个作品 · {LAB_DIRECTIONS.length} 个实验方向</>}
+      landmark="observatory"
+      sections={SECTIONS.filter(({ id }) => id !== 'lab-ask' || hasAsk)}
+    >
+      <a className="ss-btn ss-btn--primary" href="#lab-skills">
+        <Download size={16} aria-hidden="true" />下载工具
+      </a>
+      <Link to="/ai/fullstack-roadmap" className="lake-secondary">
+        <GraduationCap size={19} aria-hidden="true" />8 周学习路线
+      </Link>
+    </LakeHeader>
   )
 }
 

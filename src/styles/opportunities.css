@@ -140,13 +140,6 @@
 .opp-dates .opp-dates__day { margin: 0; color: var(--text-primary); }
 .opp-dates time { font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text-primary); }
 
-/* 自由之路首页的一块 */
-.opp-home { margin: 0 0 20px; padding: 0; list-style: none; }
-.opp-home li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 2px 24px; padding: 9px 0; border-top: 1px solid var(--border-subtle); line-height: 1.7; }
-.opp-home strong { font-weight: 600; color: var(--text-primary); }
-.opp-home span { color: var(--text-secondary); }
-.opp-home__next { margin: 0 0 14px; line-height: 1.8; }
-
 @media (max-width: 900px) {
   .opp-cards,
   .opp-rulers,
@@ -162,8 +155,7 @@
   .opp-picks,
   .opp-named,
   .opp-gates,
-  .opp-dates,
-  .opp-home li { grid-template-columns: minmax(0, 1fr); }
+  .opp-dates { grid-template-columns: minmax(0, 1fr); }
   .opp-card,
   .opp-ruler { padding: 16px; }
   .opp-card dl > div { grid-template-columns: minmax(0, 1fr); gap: 0; }

@@ -1,0 +1,162 @@
+/* 自由之路。首屏并列两件正在做的事，计划和本机账本另放在路线图里。 */
+.life-hub {
+  --life-pad: clamp(18px, 2.5vw, 36px);
+  --life-gap: clamp(14px, 1.35vw, 20px);
+  --life-inset: clamp(18px, 1.9vw, 28px);
+  overflow-wrap: anywhere;
+}
+.life-hub :is(h2[id], summary, a, button, textarea, input) {
+  scroll-margin-top: calc(var(--header-offset) + 16px);
+  scroll-margin-bottom: calc(var(--tabbar) + var(--safe-bottom) + 12px);
+}
+.life-hub :is(a, summary, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.life-panel {
+  margin-top: var(--life-gap); padding: var(--life-inset) var(--life-pad);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); background: var(--bg-card);
+}
+.life-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--life-pad); }
+.life-columns > section + section { border-left: 1px solid var(--border-subtle); padding-left: var(--life-pad); }
+.life-hub h2, .life-hub h3 {
+  margin: 0; font-size: 1.0625rem; font-weight: 650; line-height: 1.5; color: var(--text-primary);
+}
+.life-hub h2 { display: flex; align-items: center; gap: 9px; }
+.life-hub h2 svg { flex: none; width: 19px; height: 19px; stroke-width: 1.8; color: var(--accent); }
+.life-hub h3 { font-size: .9375rem; }
+.life-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 8px; }
+.life-link {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 40px; max-width: 100%;
+  padding: 0; border: 0; background: transparent; font: 550 .875rem/1.5 var(--font-sans);
+  text-decoration: none; text-align: left; color: var(--accent-ink); cursor: pointer;
+}
+.life-link svg { flex: none; width: 16px; height: 16px; }
+.life-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.life-meta { margin: 0; font-size: .875rem; line-height: 1.7; color: var(--text-secondary); text-wrap: pretty; }
+
+/* 先看结论和下一步，需要时再展开依据和大纲。 */
+.life-overview { padding-block: calc(var(--life-inset) - 6px) var(--life-inset); }
+.life-stat {
+  margin: 10px 0 6px; font: 700 clamp(1.45rem, 2.1vw, 1.875rem)/1.4 var(--font-num);
+  color: var(--text-primary); letter-spacing: -.02em;
+}
+.life-course { display: flex; align-items: center; flex-wrap: wrap; gap: 0 22px; margin: 10px 0 6px; }
+.life-course .life-stat { margin: 0; }
+.life-meter {
+  display: block; appearance: none; width: 100%; height: 8px; border: 0;
+  border-radius: var(--radius-full); overflow: hidden;
+  background: var(--border-subtle); accent-color: var(--accent);
+}
+.life-meter::-webkit-progress-bar { background: var(--border-subtle); }
+.life-meter::-webkit-progress-value { border-radius: var(--radius-full); background: var(--accent); }
+.life-meter::-moz-progress-bar { border-radius: var(--radius-full); background: var(--accent); }
+.life-course .life-meter { flex: 1 0 5rem; min-width: 0; margin-block: 7px; }
+.life-next { margin: 18px 0 16px; }
+.life-next p, .life-overview .ss-fold p, .life-paths p, .life-notes p {
+  margin: 5px 0 0; font-size: .9375rem; color: var(--text-secondary); line-height: 1.75; text-wrap: pretty;
+}
+.life-next p { max-width: 31em; text-wrap: balance; }
+.life-overview .ss-fold { margin-top: 0; font-size: .875rem; line-height: 1.7; }
+.life-overview .ss-fold > summary {
+  display: flex; justify-content: space-between; width: 100%; min-height: 46px; padding: 9px 14px;
+  background: var(--bg-secondary); color: var(--text-primary); font-weight: 550; border: 0; border-radius: var(--radius-md);
+}
+.life-overview .ss-fold > summary:hover { color: var(--accent-ink); background: var(--accent-soft); }
+.life-overview .ss-fold > summary svg { flex: none; color: var(--text-secondary); }
+.life-overview .ss-fold[open] > summary svg { transform: rotate(180deg); }
+.opp-home, .life-roles, .life-stages, .life-route { margin: 0; padding: 0; list-style: none; }
+.opp-home li, .life-roles li { display: grid; gap: 4px; padding: 12px 0; }
+.opp-home li + li, .life-roles li + li { border-top: 1px solid var(--border-soft); }
+.opp-home span, .life-roles span, .life-stages { color: var(--text-secondary); }
+.life-roles li { grid-template-columns: 4em minmax(0, 1fr); }
+.life-stages { display: grid; gap: 8px; margin-top: 8px; }
+.life-stages li { display: flex; align-items: center; gap: 10px; }
+.life-stages span {
+  display: grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: 50%;
+  font: 600 .8125rem var(--font-num); background: var(--bg-secondary);
+}
+.life-stages .is-current { color: var(--accent-ink); font-weight: 650; }
+.life-stages .is-current span { background: var(--accent-soft); }
+.life-overview blockquote { margin: 18px 0 0; color: var(--warm-ink); }
+
+/* 四个阶段共用一条轴。只有现在有实心标记。 */
+.life-roadmap { padding-bottom: calc(var(--life-inset) - 8px); }
+.life-route { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1fr; margin: 24px 0 18px; }
+.life-route li { position: relative; padding: 18px 20px 0 0; }
+.life-route li:last-child { padding-right: 0; }
+.life-route li:not(:last-child)::after {
+  content: ''; position: absolute; top: 0; left: 14px; right: 5px; height: 1px; background: var(--border-subtle);
+}
+.life-route li::before {
+  content: ''; position: absolute; top: -4px; left: 0; width: 9px; height: 9px;
+  border-radius: 50%; background: var(--system-gray3);
+}
+.life-route [aria-current]::before { background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.life-route [aria-current] strong { color: var(--accent-ink); }
+.life-hours { white-space: nowrap; }
+.life-route strong { font-size: .9375rem; font-weight: 650; }
+.life-route li > span { display: block; margin-top: 5px; font-size: .875rem; line-height: 1.65; color: var(--text-secondary); text-wrap: balance; }
+.life-finance { display: flex; flex-wrap: wrap; gap: 4px 26px; align-items: center; padding-top: 10px; border-top: 1px solid var(--border-soft); }
+.life-finance button { font-size: .875rem; }
+.life-plan { margin-left: auto; }
+#life-progress {
+  margin-block: 10px; padding: 14px 16px; font-size: .9375rem; font-weight: 550;
+  background: var(--bg-secondary); border-radius: var(--radius-md);
+}
+#life-progress .life-meter { margin-block: 10px; }
+#life-progress p { font-size: .8125rem; font-weight: 400; }
+
+/* 职业、规划和工具沿用首页的彩色入口。 */
+.life-paths { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.life-paths h2 svg { width: 38px; height: 38px; padding: 9px; border-radius: 12px; background: var(--accent-soft); }
+.life-paths section:nth-child(2) h2 svg { color: var(--tone-good); background: var(--tone-good-soft); }
+.life-paths section:nth-child(3) h2 svg { color: var(--tone-plum); background: var(--tone-plum-soft); }
+.life-paths > section { display: flex; flex-direction: column; }
+.life-paths .life-link:first-of-type { margin-top: auto; }
+.life-paths p { margin-top: 12px; font-size: .875rem; }
+.life-paths p + p { margin-top: 6px; }
+.life-paths p:last-of-type { margin-bottom: 8px; }
+.life-paths .life-link { display: flex; justify-content: space-between; gap: 14px; min-height: 44px; }
+.life-paths .life-link + a { border-top: 1px solid var(--border-soft); }
+.life-notes dl { margin: 8px 0 0; font-size: .875rem; line-height: 1.7; }
+.life-notes dl > div { display: grid; grid-template-columns: 5.75em minmax(0, 1fr); padding-block: 9px; }
+.life-notes dl > div + div { border-top: 1px solid var(--border-soft); }
+.life-notes dt { font-weight: 600; }
+.life-notes dd { margin: 0; color: var(--text-secondary); }
+.life-notes h3 { margin-top: 17px; }
+.life-notes p { font-size: .875rem; }
+.life-notes .life-meta { font-size: .8125rem; }
+
+@media (min-width: 900px) {
+  /* 正文换行时，两栏的下一步和折叠入口仍从同一行开始。 */
+  .life-overview { row-gap: 0; }
+  .life-overview > section { display: grid; grid-row: span 5; grid-template-rows: subgrid; align-items: start; }
+}
+@media (max-width: 899px) {
+  .life-columns { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .life-columns > section + section { padding: 18px 0 0; border-left: 0; border-top: 1px solid var(--border-subtle); }
+  .life-next p { max-width: none; text-wrap: pretty; }
+  .life-finance { column-gap: 18px; }
+  .life-course .life-meter { max-width: 18rem; }
+}
+@media (max-width: 767px) {
+  .life-link { min-height: 44px; }
+  .life-plan { margin-left: 0; }
+  .life-route { display: block; margin: 17px 0; }
+  .life-route li { padding: 0 0 16px 25px; }
+  .life-route li:last-child { padding-bottom: 0; }
+  .life-route li::before { top: 8px; left: 2px; }
+  .life-route li:not(:last-child)::after { top: 22px; bottom: -3px; left: 6px; width: 1px; height: auto; }
+  .life-route li > span { margin-top: 2px; }
+}
+@media (max-width: 480px) {
+  .life-hub { --life-pad: clamp(15px, 4.65vw, 18px); }
+  .life-link { gap: 5px; font-size: .8125rem; }
+  .life-stat { margin-top: 6px; }
+  .life-course { margin-top: 6px; column-gap: 14px; }
+  .life-meta, .life-route li > span { font-size: .8125rem; }
+  .life-next { margin: 14px 0; }
+  .life-next p { font-size: .875rem; }
+  .life-overview .ss-fold > summary { font-size: .8125rem; padding-inline: 12px; }
+  .life-columns { gap: 16px; }
+  .life-overview > section + section { padding-top: 10px; }
+  .life-notes dl > div { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+}

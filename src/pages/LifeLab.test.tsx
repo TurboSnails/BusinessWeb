@@ -1,5 +1,5 @@
 import React from 'react'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { RiskView } from '../features/invest-desk/riskModel'
@@ -7,9 +7,10 @@ import LifeLab from './LifeLab'
 import { OPPORTUNITIES, totalLeads } from '../data/opportunities'
 
 const risk = vi.hoisted(() => ({ view: { status: 'empty' } as RiskView }))
-vi.mock('../features/invest-desk/riskModel', () => ({ buildRisk: () => risk.view }))
+const readLedger = vi.hoisted(() => vi.fn(() => risk.view))
+vi.mock('../features/invest-desk/riskModel', () => ({ buildRisk: readLedger }))
 
-afterEach(() => { cleanup(); risk.view = { status: 'empty' } })
+afterEach(() => { cleanup(); readLedger.mockClear(); risk.view = { status: 'empty' } })
 
 const wrap = () => render(<MemoryRouter><LifeLab /></MemoryRouter>)
 
@@ -50,6 +51,35 @@ describe('LifeLab', () => {
     expect(main).toHaveLength(1)
     expect(main[0].textContent).toContain('找生意')
     expect(main[0].getAttribute('href')).toBe('/life/opportunities')
+  })
+
+  it('湖景页头能直接写周复盘，目录各项都有对应的标题', () => {
+    wrap()
+    const nav = screen.getByRole('navigation', { name: '自由之路页内目录' })
+    const links = within(nav).getAllByRole('link')
+    expect(links.map(a => a.getAttribute('href'))).toEqual([
+      '#life-company-title', '#life-route-title', '#life-dual-track-title', '#life-planning-title', '#life-tools-title',
+    ])
+    const review = screen.getByRole('link', { name: '写本周复盘' })
+    expect(review.getAttribute('href')).toBe('#weekly-review-title')
+    for (const link of [...links, review]) {
+      expect(document.querySelector(link.getAttribute('href')!)?.tagName).toBe('H2')
+    }
+  })
+
+  it('下一步默认可见，备选方向和课程大纲能独立展开和收起', () => {
+    const { container } = wrap()
+    expect(screen.getByText(OPPORTUNITIES.next.title, { exact: false }).closest('details')).toBeNull()
+    const leads = container.querySelector('.opp-home')!.closest('details')!
+    const course = container.querySelector('[aria-label="六个阶段"]')!.closest('details')!
+    expect(leads.open).toBe(false)
+    fireEvent.click(leads.querySelector('summary')!)
+    expect(leads.open).toBe(true)
+    expect(course.open).toBe(false)
+    fireEvent.click(course.querySelector('summary')!)
+    fireEvent.click(leads.querySelector('summary')!)
+    expect(leads.open).toBe(false)
+    expect(course.open).toBe(true)
   })
 
   it('路线入口顺序：找生意 → 一人公司 → 双线职业 → 人生规划 → 工具蓝图', () => {
@@ -108,7 +138,9 @@ describe('LifeLab', () => {
     expect(screen.queryByText(/收益账本/, { selector: 'span[aria-live]' })).toBeNull()
     expect(screen.getByRole('link', { name: '算算我的自由数字' }).getAttribute('href')).toBe('/money-freedom')
     expect(screen.getByRole('link', { name: /还没有本机投资计划/ }).getAttribute('href')).toBe('/invest/my-plan?view=local')
-    fireEvent.click(screen.getByRole('button', { name: '查看本机进度' }))
+    expect(readLedger).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByRole('button', { name: '查看本机进度', expanded: false }))
+    expect(readLedger).toHaveBeenCalledTimes(1)
     expect(screen.getByText(/还没有收益账本/)).toBeTruthy()
     unmount()
     risk.view = {
@@ -121,7 +153,8 @@ describe('LifeLab', () => {
     expect(screen.getByText('账本里的资产已到 30.8% · 估值日 2026-12-18')).toBeTruthy()
     expect(screen.getByRole('progressbar', { name: '本金目标进度' })).toBeTruthy()
     expect(container.textContent).not.toMatch(/1,234|123\.4|万元/)
-    fireEvent.click(screen.getByRole('button', { name: '收起' }))
+    fireEvent.click(screen.getByRole('button', { name: '收起', expanded: true }))
     expect(screen.queryByRole('progressbar', { name: '本金目标进度' })).toBeNull()
+    expect(container.textContent).not.toContain('30.8%')
   })
 })

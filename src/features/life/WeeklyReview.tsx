@@ -132,11 +132,13 @@ export function WeeklyReview({ today }: { today: string }): JSX.Element {
   }
 
   return (
-    <section className="weekly-review life-section" aria-labelledby="weekly-review-title">
-      <header className="weekly-review__head life-section__head">
-        <h2 id="weekly-review-title"><ClipboardPen aria-hidden="true" />本周复盘</h2>
-        <p className="life-section__desc">每周花两分钟记下交付、用时、反馈和下周唯一动作；月底从这里看继续、调整还是暂停。</p>
-        <p className="weekly-review__sub">本周从 {monday}（周一）开始 · 只存在这台设备的浏览器里，不上传、不发给 AI</p>
+    <section className="weekly-review life-panel" aria-labelledby="weekly-review-title">
+      <header>
+        <div className="life-head">
+          <h2 id="weekly-review-title"><ClipboardPen aria-hidden="true" />本周复盘</h2>
+          <p className="weekly-review__sub">本周从 {monday}（周一）开始</p>
+        </div>
+        <p className="weekly-review__sub">只存在这台设备的浏览器里，不上传、不发给 AI。</p>
       </header>
 
       {broken && (
@@ -163,21 +165,6 @@ export function WeeklyReview({ today }: { today: string }): JSX.Element {
           />
         </div>
         <div className="weekly-review__field">
-          <label htmlFor="wr-hours">实际用时（小时）</label>
-          <input
-            id="wr-hours"
-            name="hours"
-            type="number"
-            inputMode="decimal"
-            min={0}
-            max={80}
-            step="any"
-            value={draft.hours}
-            disabled={broken}
-            onChange={e => setDraft(d => ({ ...d, hours: e.target.value }))}
-          />
-        </div>
-        <div className="weekly-review__field">
           <label htmlFor="wr-feedback">收到什么反馈（没有就写没有）</label>
           <textarea
             id="wr-feedback"
@@ -199,6 +186,21 @@ export function WeeklyReview({ today }: { today: string }): JSX.Element {
             value={draft.next}
             disabled={broken}
             onChange={e => setDraft(d => ({ ...d, next: e.target.value }))}
+          />
+        </div>
+        <div className="weekly-review__field weekly-review__hours">
+          <label htmlFor="wr-hours">实际用时（小时）</label>
+          <input
+            id="wr-hours"
+            name="hours"
+            type="number"
+            inputMode="decimal"
+            min={0}
+            max={80}
+            step="any"
+            value={draft.hours}
+            disabled={broken}
+            onChange={e => setDraft(d => ({ ...d, hours: e.target.value }))}
           />
         </div>
         <fieldset className="weekly-review__status" disabled={broken}>
@@ -247,45 +249,47 @@ export function WeeklyReview({ today }: { today: string }): JSX.Element {
         </label>
       )}
 
-      <Details foldId="month">
-        <summary>本月小结</summary>
-        <div className="weekly-review__fold">
-          {summary.weekCount === 0 ? (
-            <p className="weekly-review__empty">这个月还没有周记录。</p>
-          ) : (
-            <>
-              <p className="weekly-review__stat">已有 {summary.weekCount} 周 · 总用时 {summary.totalHours} 小时</p>
-              <p className="weekly-review__stat">
-                继续 {summary.counts.continue} · 调整 {summary.counts.adjust} · 暂停 {summary.counts.pause}
-                {summary.counts.unset ? ` · 未选 ${summary.counts.unset}` : ''}
-              </p>
-              <p className="weekly-review__stat">最近一条下周唯一动作：{summary.latestNext || '（空）'}</p>
-            </>
-          )}
-        </div>
-      </Details>
+      <div className="weekly-review__history">
+        <Details foldId="month">
+          <summary>本月小结</summary>
+          <div className="weekly-review__fold">
+            {summary.weekCount === 0 ? (
+              <p className="weekly-review__empty">这个月还没有周记录。</p>
+            ) : (
+              <>
+                <p className="weekly-review__stat">已有 {summary.weekCount} 周 · 总用时 {summary.totalHours} 小时</p>
+                <p className="weekly-review__stat">
+                  继续 {summary.counts.continue} · 调整 {summary.counts.adjust} · 暂停 {summary.counts.pause}
+                  {summary.counts.unset ? ` · 未选 ${summary.counts.unset}` : ''}
+                </p>
+                <p className="weekly-review__stat">最近一条下周唯一动作：{summary.latestNext || '（空）'}</p>
+              </>
+            )}
+          </div>
+        </Details>
 
-      <Details foldId="past">
-        <summary>往期记录</summary>
-        <div className="weekly-review__fold">
-          {past.length === 0 ? (
-            <p className="weekly-review__empty">还没有往期记录。</p>
-          ) : (
-            <ul className="weekly-review__past">
-              {past.map(({ key, record }) => (
-                <li key={key}>
-                  <strong>{key} 这一周</strong>
-                  <p>交付：{record.delivered || '（空）'}</p>
-                  <p>用时：{record.hours === null ? '未记' : `${record.hours} 小时`}</p>
-                  <p>反馈：{record.feedback || '（空）'}</p>
-                  <p>下周：{record.next || '（空）'}</p>
-                  <p>结论：{record.status ? STATUS_LABEL[record.status] : '未选'}</p>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </Details>
+        <Details foldId="past">
+          <summary>往期记录</summary>
+          <div className="weekly-review__fold">
+            {past.length === 0 ? (
+              <p className="weekly-review__empty">还没有往期记录。</p>
+            ) : (
+              <ul className="weekly-review__past">
+                {past.map(({ key, record }) => (
+                  <li key={key}>
+                    <strong>{key} 这一周</strong>
+                    <p>交付：{record.delivered || '（空）'}</p>
+                    <p>用时：{record.hours === null ? '未记' : `${record.hours} 小时`}</p>
+                    <p>反馈：{record.feedback || '（空）'}</p>
+                    <p>下周：{record.next || '（空）'}</p>
+                    <p>结论：{record.status ? STATUS_LABEL[record.status] : '未选'}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </Details>
+      </div>
     </section>
   )
 }

@@ -999,12 +999,12 @@ table:not(:has([colspan], [rowspan])):has(> tbody > tr:first-child > .num:nth-ch
 }
 
 /* 电脑上文字按钮至少 24px，鼠标不用瞄 */
-:where(.lab-textbtn, .lab-text-btn, .etf-note__more, .life-route__toggle, .up-star, .fq-sort, .kd-sortbtn, .mh-sort) { min-width: 24px; min-height: 24px; }
+:where(.lab-textbtn, .lab-text-btn, .etf-note__more, .up-star, .fq-sort, .kd-sortbtn, .mh-sort) { min-width: 24px; min-height: 24px; }
 /* 手机上手指好点：折叠标题和几种文字按钮至少 32px 高（原来 16–27px）。:where() 特异性为 0，各页自己写了高度的照旧 */
 @media (max-width: 767px) {
   :where(main details > summary) { min-height: 32px; align-content: center; }
   .ne-link, .lab-textbtn, .lab-text-btn, .etf-note__more, .etf-holdings__more, .etf-broad-metrics,
-  .life-route__toggle, .up-star, .fq-sort, .shc-range { min-height: 32px; }
+  .up-star, .fq-sort, .shc-range { min-height: 32px; }
   .up-star, .fq-sort, .kd-sortbtn { min-width: 32px; }
 }
 
@@ -1106,12 +1106,12 @@ table:not(:has([colspan], [rowspan])):has(> tbody > tr:first-child > .num:nth-ch
 /* 手机上单独成行的小链接：看着不变，能点的范围上下各多 10px */
 @media (pointer: coarse) {
   .mt-co__link, .mt-reminder, .up-grid, .cs-head__desk, .cs-diag__name, .opc-back, .human-life__back,
-  .personal-life__back, .life-route__plan, .fn-event__theme, .fq-research-badge, .etf-name-link {
+  .personal-life__back, .fn-event__theme, .fq-research-badge, .etf-name-link {
     position: relative;
   }
 
   .mt-co__link::after, .mt-reminder::after, .up-grid::after, .cs-head__desk::after, .cs-diag__name::after, .opc-back::after, .human-life__back::after,
-  .personal-life__back::after, .life-route__plan::after, .fn-event__theme::after, .fq-research-badge::after, .etf-name-link::after {
+  .personal-life__back::after, .fn-event__theme::after, .fq-research-badge::after, .etf-name-link::after {
     content: '';
     position: absolute;
     inset: -10px 0;

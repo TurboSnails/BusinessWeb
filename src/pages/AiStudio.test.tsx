@@ -146,7 +146,7 @@ describe('AiStudio', () => {
     const hasAsk = Boolean(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY)
     const ids = ['lab-now', 'lab-works', 'lab-skills', 'lab-learning', 'lab-directions', 'lab-principle', 'lab-rules', ...(hasAsk ? ['lab-ask'] : [])]
     expect(Array.from(container.querySelectorAll('main section[id]')).map(el => el.id)).toEqual(ids)
-    const toc = container.querySelector('nav.alh-toc') as HTMLElement
+    const toc = screen.getByRole('navigation', { name: 'AI实验室页内目录' })
     const tocIds = ['lab-now', 'lab-works', 'lab-directions', 'lab-principle', ...(hasAsk ? ['lab-ask'] : [])]
     expect(within(toc).getAllByRole('link').map(a => a.getAttribute('href'))).toEqual(tocIds.map(id => `#${id}`))
     expect(toc.compareDocumentPosition(container.querySelector('#lab-now') as Node) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
