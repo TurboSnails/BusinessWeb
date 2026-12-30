@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="theme-color" content="#F1F5FA">
+  <meta name="theme-color" content="#F5F7FA">
   <script id="sky">
     // 样式之前先定好天色和明暗，夜里打开不会先闪白屏。规则与 src/features/sky/sky.ts 相同（sky.test.ts 会比对）
     ;(function (root, meta) {
@@ -15,7 +15,7 @@
       else if (phase === 'night') phase = 'day'
       root.dataset.sky = phase
       root.dataset.theme = night ? 'dark' : 'light'
-      meta.content = night ? '#0F1531' : { dawn: '#F5F4FA', day: '#F1F5FA', dusk: '#F7F4F3' }[phase]
+      meta.content = night ? '#10151E' : { dawn: '#F5F4FA', day: '#F5F7FA', dusk: '#F7F4F3' }[phase]
     })(document.documentElement, document.querySelector('meta[name="theme-color"]'))
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
