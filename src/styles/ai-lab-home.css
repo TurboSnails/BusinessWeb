@@ -19,7 +19,7 @@
 /* ---------- 正在做 ---------- */
 .alh-now-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
 .alh-now-grid > li { display: flex; min-width: 0; }
-.alh-now { display: flex; flex-direction: column; gap: var(--space-2); width: 100%; padding: var(--space-5); border: 1px solid var(--border-subtle); border-top: 3px solid var(--accent); border-radius: var(--radius-md); background: var(--bg-card); color: var(--text-primary); text-decoration: none; transition: border-color var(--dur-1) var(--ease-out), transform var(--dur-1) var(--ease-out); }
+.alh-now { display: flex; flex-direction: column; gap: var(--space-2); width: 100%; padding: var(--space-5); border: 1px solid var(--border-soft); box-shadow: var(--shadow-sm); border-radius: var(--radius-lg); background: var(--bg-card); color: var(--text-primary); text-decoration: none; transition: border-color var(--dur-1) var(--ease-out), transform var(--dur-1) var(--ease-out); }
 .alh-now:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border-subtle)); border-top-color: var(--accent); transform: translateY(-1px); }
 .alh-now__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); }
 .alh-now__time { margin-left: auto; color: var(--text-tertiary); font-size: .75rem; white-space: nowrap; }

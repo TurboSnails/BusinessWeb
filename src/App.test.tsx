@@ -33,9 +33,9 @@ describe('App 路由拆分', () => {
     }
   })
 
-  it('404 保持同步加载；首页单独成包（别的页面不用等它），进首页时页面和配图同时取', () => {
+  it('404 保持同步加载；首页单独成包（别的页面不用等它），湖景与首页一起加载', () => {
     expect(appSource).toMatch(/^import NotFound from/m)
-    expect(appSource).toMatch(/const Home = lazy\(\(\) => \{\s*preloadHomeArtwork\(\)\s*return import\('\.\/pages\/Home'\)/)
+    expect(appSource).toContain("const Home = lazy(() => import('./pages/Home'))")
   })
 
   it.each([

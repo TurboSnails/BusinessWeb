@@ -7,7 +7,7 @@
 卷首山水 SVG（远山 + 朱日 + 飞鸟），`<defs>` 渐变 id 用 `useId` 避免冲突。
 
 ```tsx
-<InkScene sun birds />            // 完整（首页）
+<InkScene sun birds />            // 完整山水
 <InkScene sun birds={false} />    // 无飞鸟（栏目页）
 <InkScene birds={false} inlineSun />  // 知识图谱解锁框
 ```
@@ -20,10 +20,10 @@
 
 ## InkHero
 
-卷首区块。首页用 `full`，栏目页用 `sub`。
+栏目页卷首用 `sub`，完整山水卷首用 `full`。首页单独使用 `src/features/sky` 的 `Lake` 和 `MarketHours`，见 `docs/design/sky.md`。
 
 ```tsx
-// 首页
+// 完整山水卷首
 <InkHero
   title="中午好。"
   date="十二月十五日 · 星期二"
@@ -50,7 +50,7 @@
 
 | 参数 | 类型 | 说明 |
 |------|------|------|
-| `variant` | `'full' \| 'sub'` | 首页 full，栏目页 sub |
+| `variant` | `'full' \| 'sub'` | 完整卷首 full，栏目页 sub |
 | `className` | `string` | 额外类名，如 `ss-hero--blog` |
 | `title` | `ReactNode` | h1 内容 |
 | `kicker` | `ReactNode` | 眉题（博客页用） |

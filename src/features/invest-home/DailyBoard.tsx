@@ -59,7 +59,7 @@ function Hero({ hero, rules }: { hero: DailyHero; rules?: DailyRules }) {
   // 「待核对」四格里已经写了，这里只补完整的原因
   if (!plan && official && !official.startsWith('正式档位：')) notes.unshift(official)
   return <>
-    <section className="rf-hero" data-state={state} aria-label="今天最重要的事">
+    <section className="rf-hero rf-hero--summary" data-state={state} aria-label="今天最重要的事">
       <div className={line ? 'rf-hero__body dr-focus--chart' : 'rf-hero__body'}>
         <div>
           <div role="status" className="dr-focus__head">

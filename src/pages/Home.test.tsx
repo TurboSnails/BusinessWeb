@@ -1,5 +1,5 @@
 import React from 'react'
-import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import Home from './Home'
@@ -47,21 +47,20 @@ describe('Home', () => {
     expect(tools.map(a => a.getAttribute('href'))).toEqual(WORKBENCH_TOOLS.map(t => t.path))
   })
 
-  it.each([[4, 'night'], [5, 'desk'], [18, 'desk'], [19, 'night']])('本地 %i 点的插画与问候同步', (hour, art) => {
+  it.each([[4, 'night'], [5, 'dawn'], [12, 'day'], [18, 'dusk'], [19, 'night']])('本地 %i 点的湖景与问候同步', (hour, art) => {
     vi.useFakeTimers({ toFake: ['Date'] })
     try {
       vi.setSystemTime(new Date(2026, 11, 8, hour))
       stubFetch(() => new Promise(() => {}))
       const { container } = render(<MemoryRouter><Home /></MemoryRouter>)
-      const hero = container.querySelector('picture.ss-hero__art')!
-      expect(hero.querySelector('source')?.getAttribute('srcset')).toContain(`window-${art}-mobile.webp`)
-      expect(hero.querySelector('img')?.getAttribute('fetchpriority')).toBe('high')
-      for (const image of container.querySelectorAll('.ss-door img, .ss-book__cover img')) {
-        expect(image.getAttribute('loading')).toBe('lazy')
-        expect(Number(image.getAttribute('width'))).toBeGreaterThan(0)
-        expect(Number(image.getAttribute('height'))).toBeGreaterThan(0)
-      }
-      expect(container.querySelector('.ss-hero__art')?.classList.contains(`ss-hero__art--${art}`)).toBe(true)
+      const view = container.querySelector('.home-view')!
+      expect(view.getAttribute('data-sky')).toBe(art)
+      expect(view.querySelector('svg.lake')?.getAttribute('aria-hidden')).toBe('true')
+      expect(view.querySelector('img')).toBeNull()
+      const cover = container.querySelector('.ss-book__cover img')!
+      expect(cover.getAttribute('loading')).toBe('lazy')
+      expect(Number(cover.getAttribute('width'))).toBeGreaterThan(0)
+      expect(Number(cover.getAttribute('height'))).toBeGreaterThan(0)
     } finally {
       vi.useRealTimers()
     }
@@ -76,11 +75,31 @@ describe('Home', () => {
       expect(screen.getByText('傍晚好。')).toBeTruthy()
       act(() => { vi.advanceTimersByTime(1000) })
       expect(screen.getByText('晚上好。')).toBeTruthy()
-      expect(container.querySelector('.ss-hero__art--night')).toBeTruthy()
+      expect(container.querySelector('.home-view')?.getAttribute('data-sky')).toBe('night')
       unmount()
     } finally {
       vi.useRealTimers()
     }
+  })
+
+  it('交易时段默认精简，展开后可预览其他时刻，松开回到本地时间', () => {
+    vi.useFakeTimers({ now: new Date(2026, 11, 29, 10, 30) })
+    stubFetch(() => new Promise(() => {}))
+    const { container } = render(<MemoryRouter><Home /></MemoryRouter>)
+    const hours = container.querySelector<HTMLDetailsElement>('.market-hours')!
+    const summary = hours.querySelector('summary')!
+    expect(hours.open).toBe(false)
+    expect(summary.textContent).toMatch(/10:30.*A 股.*港股.*美股/)
+    fireEvent.click(summary)
+    expect(hours.open).toBe(true)
+    const range = screen.getByRole('slider', { name: /拖动太阳/ })
+    fireEvent.change(range, { target: { value: '1260' } })
+    expect(screen.getByText('晚上好。')).toBeTruthy()
+    expect(container.querySelector('.home-view')?.getAttribute('data-sky')).toBe('night')
+    fireEvent.keyUp(range, { key: 'ArrowRight' })
+    act(() => { vi.advanceTimersByTime(1600) })
+    expect(screen.getByText('上午好。')).toBeTruthy()
+    expect(container.querySelector('.home-view')?.getAttribute('data-sky')).toBe('day')
   })
 
   it('本机没有数据时不显示最近访问和我的记录', () => {

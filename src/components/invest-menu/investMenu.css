@@ -19,14 +19,14 @@
 .ivm__found p { margin: 12px 8px; color: var(--text-secondary); }
 .ivm__icon { flex: none; width: 19px; height: 19px; color: var(--accent); stroke-width: 1.9; }
 .ivm__home, .ivm__title { display: flex; flex: 1; align-items: center; gap: 11px; min-width: 0; min-height: 40px; padding: 0 10px; border-radius: 10px; font-weight: 550; }
-.ivm__home[aria-current] { background: var(--here-soft); font-weight: 700; }
+.ivm__home[aria-current] { background: var(--accent-soft); font-weight: 700; }
 .ivm__row { display: flex; align-items: center; border-radius: 10px; }
 .ivm__row:hover, .ivm__home:hover, .ivm__link:hover { background: var(--accent-soft); }
 .ivm__toggle { display: grid; place-items: center; flex: none; width: 34px; height: 40px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--text-secondary); cursor: pointer; }
 .ivm__toggle svg { transition: transform var(--dur-1); }
 .ivm__toggle[aria-expanded='true'] svg { transform: rotate(90deg); }
 .ivm__title[aria-current='true'] { font-weight: 600; }
-.ivm__title[aria-current='page'] { background: var(--here-soft); font-weight: 700; }
+.ivm__title[aria-current='page'] { background: var(--accent-soft); font-weight: 700; }
 .ivm__body { margin: 0 0 10px 30px; }
 .ivm__group { display: flex; align-items: center; gap: 6px; margin: 10px 0 3px 10px; color: var(--text-secondary); font-size: 13px; line-height: 20px; }
 /* 只有一个入口的组不写组名，用细线隔开 */
@@ -34,7 +34,7 @@
 .ivm__link { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; min-height: 34px; padding: 3px 10px; border-radius: 10px; }
 .ivm .ivm__link { color: var(--text-note); }
 .ivm__link small { margin-left: auto; color: var(--text-secondary); font-size: 12px; }
-.ivm .ivm__link:is([aria-current], [data-here]) { background: var(--here-soft); color: var(--text-primary); font-weight: 600; }
+.ivm .ivm__link:is([aria-current], [data-here]) { background: var(--accent-soft); color: var(--text-primary); font-weight: 600; }
 .ivm__link:is([aria-current], [data-here])::before { content: ''; position: absolute; left: -5px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--sun); }
 .ivm__pins { margin: 4px 0 8px; padding-bottom: 8px; border-bottom: 1px solid var(--border-subtle); }
 .ivm__pins svg { color: var(--accent-warm); fill: var(--sun); }
@@ -43,7 +43,7 @@
 .ivm-mini { display: grid; gap: 4px; justify-items: center; }
 .ivm-mini a { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; }
 .ivm-mini a:hover { background: var(--accent-soft); }
-.ivm-mini a[aria-current] { background: var(--here-soft); }
+.ivm-mini a[aria-current] { background: var(--accent-soft); }
 
 /* 指到分类就弹出的功能列表：贴着左侧栏，跟指着的那一行对齐 */
 .ivf { position: absolute; left: calc(100% - 6px); z-index: 1; width: 330px; max-height: calc(100% - 16px); padding: 8px; overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--border-subtle); border-radius: 16px; background: var(--bg-card); box-shadow: var(--shadow-lg); font-size: 15px; line-height: 1.5; animation: fadeIn .12s; }
@@ -59,7 +59,7 @@
 .ivf__link b { font-weight: 600; }
 .ivf__link small { color: var(--text-secondary); font-size: 13px; line-height: 1.45; }
 .ivf :is(.ivf__link, .ivf__head):hover { background: var(--accent-soft); }
-.ivf__link[data-here] { background: var(--here-soft); }
+.ivf__link[data-here] { background: var(--accent-soft); }
 
 /* 顶栏「投资」指一下：全部功能一屏排开 */
 .ivg { position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100vh - var(--header-offset) - 16px); overflow-y: auto; border-bottom: 1px solid var(--border-subtle); background: var(--bg-card); box-shadow: var(--shadow-lg); animation: fadeIn .12s; }

@@ -18,7 +18,7 @@
   --rf-down: var(--down-ink);
   --rf-up-wash: color-mix(in srgb, var(--up) 10%, transparent);
   --rf-down-wash: color-mix(in srgb, var(--down) 10%, transparent);
-  /* 重点块是一片天：颜色跟着 data-sky 走，字色固定为白 */
+  /* 图表重点块用深色底。文字摘要用下方的 rf-hero--summary。 */
   --rf-hero-accent: #CDE0FF;
   --rf-hero-text: var(--sky-ink);
   --rf-hero-sub: var(--sky-sub);
@@ -52,7 +52,17 @@
 .rf-icon { flex: none; width: 18px; height: 18px; color: var(--rf-gold); stroke-width: 1.6; }
 
 /* 重点块：底色在 features/sky/sky.css */
-.rf-hero { position: relative; overflow: hidden; border-radius: 16px; }
+.rf-hero { position: relative; overflow: hidden; border-radius: var(--radius-lg); }
+.rf-hero--summary {
+  --rf-hero-accent: var(--accent-text);
+  --rf-hero-text: var(--text-primary);
+  --rf-hero-sub: var(--text-secondary);
+  --rf-hero-soft: var(--text-note);
+  --rf-hero-up: var(--up-ink);
+  --rf-hero-down: var(--down-ink);
+  --rf-hero-line: var(--border-subtle);
+  --rf-hero-track: var(--rf-track);
+}
 .rf-hero__body { padding: 24px; }
 .rf-hero .rf-sub { color: var(--rf-hero-sub); }
 .rf-hero .rf-link, .rf-hero .rf-icon { color: var(--rf-hero-accent); }
@@ -96,7 +106,9 @@
 .rf-hero .rf-pill.rf-up { background: rgb(8 14 40 / 30%); }
 .rf-hero .rf-pill.rf-down { background: rgb(8 14 40 / 30%); }
 .rf-tag { display: inline-block; padding: 3px 10px; border-radius: 99px; background: var(--rf-track); font-size: 13px; font-weight: 600; }
-.rf-hero .rf-tag { background: rgb(8 14 40 / 30%); color: var(--sky-now); }
+.rf-hero:not(.rf-hero--summary) .rf-tag { background: rgb(8 14 40 / 30%); color: var(--sky-now); }
+.rf-hero--summary .rf-tag { background: var(--accent-soft); color: var(--accent-ink); }
+.rf-hero--summary .rf-hero__cells { background: var(--bg-card); }
 .rf-dot { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--system-gray2); }
 .rf-dot--good { background: var(--tone-good-mark); }
 .rf-dot--warn { background: var(--tone-warn-mark); }

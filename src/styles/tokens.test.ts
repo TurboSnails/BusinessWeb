@@ -6,14 +6,14 @@ const css = readFileSync(resolve(__dirname, '../index.css'), 'utf8')
 const html = readFileSync(resolve(__dirname, '../../index.html'), 'utf8')
 
 const TOKENS: Record<string, string> = {
-  '--bg-primary': '#F1F5FA',
+  '--bg-primary': '#F5F7FA',
   '--bg-card': '#FFFFFF',
-  '--text-primary': '#18223C',
-  '--text-secondary': '#55607A',
-  '--accent': '#2E59A7',
+  '--text-primary': '#192334',
+  '--text-secondary': '#536176',
+  '--accent': '#1263CD',
   '--sun': '#FFB938',
   '--accent-warm': '#C76F00',
-  '--border-subtle': '#DBE3EE',
+  '--border-subtle': '#E0E6EF',
   '--up': '#CC2F36',
   '--down': '#14794F',
 }

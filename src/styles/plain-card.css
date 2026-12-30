@@ -1,6 +1,6 @@
-/* 页面最上面的大白话卡片：一句结论、要不要动、几行现状。第一张是一块天色（底色和里面的变量在 features/sky/sky.css），同级后面的几张是白卡 */
-.plain-card { margin-bottom: 20px; padding: 16px 24px; border-radius: 16px; background: var(--bg-card); line-height: 1.7; }
-.plain-card[data-tone] > h3 { margin: 0; font: 700 30px/40px var(--font-num); }
+/* 页面最上面的大白话卡片：一句结论、要不要动、几行现状。第一张随天色变化，同级后面的几张是白卡 */
+.plain-card { margin-bottom: 20px; padding: 24px 28px; border-radius: var(--radius-lg); background: var(--bg-card); line-height: 1.7; }
+.plain-card[data-tone] > h3 { margin: 0; font: 650 27px/38px var(--font-num); }
 /* 换行只在标点和空格处，不把一个词拆到两行；一段太长放不下时改回普通换行（data-long） */
 .plain-card > h3, .plain-card dd { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
 .plain-card > h3[data-long], .plain-card dd[data-long] { word-break: normal; overflow-wrap: break-word; }
@@ -16,7 +16,7 @@
   .plain-card dl:has(> :nth-child(8):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .plain-card dl:has(> :nth-child(10):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
-.plain-card dl > div { padding: 12px 16px; border-radius: 12px; background: var(--bg-secondary); }
+.plain-card dl > div { padding: 12px 16px; border-radius: 12px; background: rgb(var(--wash) / 5%); }
 .plain-card dt { margin-bottom: 4px; color: var(--text-note); font-size: 13px; line-height: 20px; }
 .iv-plain dd { white-space: pre-line; }
 .plain-card dd { margin: 0; color: var(--text-primary); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 26px; }

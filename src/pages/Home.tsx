@@ -3,7 +3,7 @@ import { useCandidateCounts } from '../features/invest-home/useCandidateCounts'
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  ArrowRight, ChevronRight, MoonStar, BookMarked, CalendarDays, NotebookPen, BookOpen, LayoutGrid,
+  ArrowRight, ChevronRight, BookMarked, CalendarDays, NotebookPen, BookOpen, LayoutGrid,
   Building2, Calculator, ChartLine, ChartColumnDecreasing, Flower2, Grid3x3, ListChecks, Network, Search, Star, Thermometer,
   type LucideIcon,
 } from 'lucide-react'
@@ -16,26 +16,22 @@ import { RATING_REVIEW_HREF } from '../features/signals/rating-review-anchor'
 import { localToday } from '../features/invest-start/checks'
 import { PlanSummaryCard } from '../features/investment-plan/components/PlanSummaryCard'
 import { usePlan } from '../features/investment-plan/usePlan'
-import investArt from '../assets/section-invest.webp'
-import aiArt from '../assets/section-ai.webp'
-import lifeArt from '../assets/section-life.webp'
-import blogArt from '../assets/section-blog.webp'
 import bookCover from '../assets/home-book.webp'
 import '../styles/home.css'
 import '../styles/investment-plan.css'
-import { Page, Seal, Signature, InkHero, SectionHead } from '../components/ui'
+import { Page, Seal, Signature, SectionHead } from '../components/ui'
 import { useNearViewport } from '../hooks/useNearViewport'
 import { RECENT_STUDIES, type RecentStudy } from '../data/recentStudies'
 import { publishedPosts } from '../features/blog/catalog'
 import { cnDate, greeting, solarTerm, termLabel } from '../utils/almanac'
-import { homeScene, loadScene, type HomeScene } from '../utils/homeArtwork'
-import { DayTrack } from '../features/sky/DayTrack'
+import { Lake } from '../features/sky/Lake'
+import { MarketHours } from '../features/sky/MarketHours'
 import { phaseAt } from '../features/sky/sky'
 import { useSky } from '../features/sky/useSky'
 import { usePins } from '../features/pins/store'
 import { hold } from '../utils/hold'
 
-const sectionArt = { invest: investArt, ai: aiArt, life: lifeArt, blog: blogArt }
+const sectionIcons = { invest: ChartLine, ai: Network, life: Flower2, blog: NotebookPen }
 
 const MonthRuleRows = React.lazy(() => import('../features/invest-home/MonthRuleRows'))
 const HomeToday = React.lazy(()=>import('../features/invest-home/HomeToday').then(m=>({default:m.HomeToday})))
@@ -182,7 +178,7 @@ export default function Home(): JSX.Element {
   const [records] = useState(() => summarizeLocalRecords())
   const [now, setNow] = useState(() => new Date())
   useEffect(() => {
-    // 问候、日期和插画共用本地时间，标签页重新可见时立即校准。
+    // 问候、日期和湖景共用本地时间，标签页重新可见时立即校准。
     const refresh = () => setNow(new Date())
     const next = new Date(now)
     next.setHours(now.getHours() + 1, 0, 0, 0)
@@ -195,18 +191,10 @@ export default function Home(): JSX.Element {
   }, [now])
   const sky = useSky()
   const pins = usePins()
-  // 拖着太阳看别的时刻：天色、窗景和问候跟着走，松手回到现在
+  // 拖着太阳看别的时刻：天色、湖景和问候跟着走，松手回到现在
   const [held, setHeld] = useState<number | null>(null)
-  const [ready, setReady] = useState<HomeScene | null>(null)
-  const scene = sky.theme === 'dark' ? 'night' : sky.mode === 'day' ? 'desk' : homeScene(now.getHours())
-  const wanted = held === null ? scene : homeScene(Math.floor(held / 60))
-  useEffect(() => {
-    if (wanted === scene) return
-    let alive = true
-    void loadScene(wanted).then(() => { if (alive) setReady(wanted) })
-    return () => { alive = false }
-  }, [wanted, scene])
-  const DateIcon = scene === 'night' ? MoonStar : CalendarDays
+  const phase = held !== null ? phaseAt(Math.floor(held / 60))
+    : sky.mode === 'auto' && sky.theme === 'light' ? phaseAt(now.getHours()) : sky.phase
   const { snapshot: planSnap } = usePlan()
   const today = localToday()
   const hasPlan =
@@ -217,26 +205,25 @@ export default function Home(): JSX.Element {
 
   return (
     <Page className="home">
-      {/* 卷首 */}
-      <InkHero
-        artwork={wanted === ready ? wanted : scene}
-        sky={held === null ? true : phaseAt(Math.floor(held / 60))}
-        title={hi.hello}
-        date={<><DateIcon size={16} aria-hidden="true" />{cnDate(now)} · {termLabel(solarTerm(now))}</>}
-        line={hi.line}
-        intro="这是我用规则做投资的笔记本，也记录 AI 项目和工作之外的生活。"
-        acts={<>
-          <Link to={hasPlan ? '/invest/my-plan?view=local' : '/invest/start'} className="ss-btn ss-btn--primary">
-            {hasPlan ? '查看我的计划' : '投资入门'} <ArrowRight size={16} aria-hidden="true" />
-          </Link>
-          <button type="button" className="ss-search" aria-label="搜索全站" onClick={palette.open}>
-            <Search size={16} aria-hidden="true" />
-            <span>搜索全站</span>
-          </button>
-        </>}
-      >
-        <DayTrack onPreview={setHeld} />
-      </InkHero>
+      <header className="home-mast">
+        <div className="home-view" data-sky={phase}>
+          <Lake phase={phase} />
+          <div className="home-welcome">
+            <p className="home-date">{cnDate(now)} · {termLabel(solarTerm(now))}</p>
+            <h1>{hi.hello}</h1>
+            <p>{hasPlan || held !== null ? hi.line : '这是我用规则做投资的笔记本。'}</p>
+            <div className="ss-hero__acts">
+              <Link to={hasPlan ? '/invest/my-plan?view=local' : '/invest/start'} className="ss-btn ss-btn--primary">
+                {hasPlan ? '查看我的计划' : '投资入门'} <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+              <button type="button" className="ss-search" onClick={palette.open}>
+                <Search size={16} aria-hidden="true" />搜索全站
+              </button>
+            </div>
+          </div>
+        </div>
+        <MarketHours phase={phase} onPreview={setHeld} />
+      </header>
 
       {pins.length > 0 && (
         <nav className="home-pins" aria-label="我的常用">
@@ -245,16 +232,19 @@ export default function Home(): JSX.Element {
         </nav>
       )}
 
-      <React.Suspense fallback={<div className="hold-height" style={hold(785, 387)}><Link to="/invest/daily">每日决策中心</Link></div>}><HomeToday/></React.Suspense>
+      <React.Suspense fallback={<div className="hold-height" style={hold(665, 332)}><Link to="/invest/daily">每日决策中心</Link></div>}><HomeToday/></React.Suspense>
 
       <nav aria-label="浏览栏目" className="home-doors">
-        {SECTIONS.map(d => (
-          <Link key={d.path} to={d.path} className="ss-card ss-door">
-            <img className="ss-door__art" src={sectionArt[d.art]} alt="" width={300} height={200} loading="lazy" />
-            <span><b>{d.label}</b><small>{d.short}</small></span>
-            <ChevronRight size={17} aria-hidden="true" />
-          </Link>
-        ))}
+        {SECTIONS.map(d => {
+          const Icon = sectionIcons[d.art]
+          return (
+            <Link key={d.path} to={d.path} className="ss-card ss-door">
+              <span className="ss-door__icon"><Icon size={22} aria-hidden="true" /></span>
+              <span><b>{d.label}</b><small>{d.short}</small></span>
+              <ChevronRight size={17} aria-hidden="true" />
+            </Link>
+          )
+        })}
       </nav>
 
       {/* 我的计划、今日待办 */}

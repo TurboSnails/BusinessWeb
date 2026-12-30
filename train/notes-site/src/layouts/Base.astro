@@ -70,7 +70,7 @@ const lastIdx = crumbs.length - 1;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#F1F5FA" />
+    <meta name="theme-color" content="#F5F7FA" />
     <script id="sky" is:inline>
       // 样式之前先定好天色和明暗，夜里打开不会先闪白屏。规则与 src/features/sky/sky.ts 相同（sky.test.ts 会比对）
       ;(function (root, meta) {
@@ -83,7 +83,7 @@ const lastIdx = crumbs.length - 1;
         else if (phase === 'night') phase = 'day'
         root.dataset.sky = phase
         root.dataset.theme = night ? 'dark' : 'light'
-        meta.content = night ? '#0F1531' : { dawn: '#F5F4FA', day: '#F1F5FA', dusk: '#F7F4F3' }[phase]
+        meta.content = night ? '#10151E' : { dawn: '#F5F4FA', day: '#F5F7FA', dusk: '#F7F4F3' }[phase]
       })(document.documentElement, document.querySelector('meta[name="theme-color"]'))
     </script>
     <link rel="icon" href={`${mainSite}favicon.svg`} />

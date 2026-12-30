@@ -32,7 +32,7 @@ export function HoldingsSummary({ book, value }: { book: OwnerBook; value: numbe
   const ready = book.status === 'ready'
   const [whole, cents] = value === null ? [] : usd(value, 2).split('.')
   return <section className="hh-book hold-height" style={hold(192, 247)} aria-label="作者模拟持仓概况">
-    <p className="rf-sub">{`作者模拟持仓，非实盘${ready ? ' · ' + book.label : ''}`}</p>
+    <p className="rf-sub">作者模拟持仓，非实盘{ready && <> · {glueNumbers(book.label)}</>}</p>
     {!ready || value === null
       ? <p role="status" className="hh-gap">{book.status === 'loading' ? '正在读取行情…'
         : book.status === 'stale' ? `行情已过期，停在「${book.label}」，暂不显示市值与盈亏。`
@@ -53,7 +53,7 @@ export function TodayFocus({ hero, settled = true }: { hero: DailyHero; settled?
   const quiet = hero.state === 'wait' || hero.state === 'clear'
   const basis = hero.state !== 'checking' && <>
     {hero.why.map(text => <p key={text} className="rf-sub">{text}</p>)}
-    {hero.official && <p className="rf-sub hh-official">{hero.official}</p>}
+    {hero.official && <p className="rf-sub hh-official">{glueNumbers(hero.official)}</p>}
     {hero.notes.length > 0 && <p className="rf-sub">{hero.notes.join('')}</p>}
   </>
   return <section className={settled ? 'hh-today' : 'hh-today hold-height'} style={hold(308, 335)} data-state={hero.state} aria-label="今天最重要的事">
@@ -79,7 +79,7 @@ function Today({ day, onDecisionReady }: { day: string; onDecisionReady?: () => 
   const hero = dailyHero({ tasks, checking, nextReview, rules: owner.rules })
   const { rest } = hero
   return <>
-    <div className="rf-hero"><div className="rf-hero__body hh-body">
+    <div className="rf-hero rf-hero--summary"><div className="rf-hero__body hh-body">
       <TodayFocus hero={hero} settled={rulesReady && !checking}/>
       <HoldingsSummary book={book} value={value}/>
     </div></div>

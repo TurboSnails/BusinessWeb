@@ -1,23 +1,22 @@
 /* 接下来几件事：左边哪天，右边做什么 */
-.nd { margin: 20px 0; padding: 16px 24px; border: 1px solid var(--border-subtle); border-radius: 16px; background: var(--bg-card); line-height: 1.6; }
-.nd__title { display: flex; align-items: center; gap: 7px; margin: 0 0 8px; font: 600 16px/26px var(--font-sans); color: var(--text-note); }
+.nd { margin: 20px 0; padding: 16px 24px; border: 1px solid var(--border-soft); border-radius: var(--radius-lg); background: var(--bg-card); line-height: 1.6; }
+.nd__title { display: flex; align-items: center; gap: 7px; margin: 0 0 8px; font: 600 16px/26px var(--font-sans); color: var(--text-primary); }
 .nd__title svg { color: var(--accent-ink); }
 .nd__list { position: relative; margin: 0; padding: 0; list-style: none; }
 /* 一条时间线：越往下越晚 */
 .nd__list li { position: relative; padding-left: 24px; }
-.nd__list li::before { content: ''; position: absolute; left: 4px; top: 16px; box-sizing: border-box; width: 13px; height: 13px; border: 2px solid var(--accent); border-radius: 50%; background: var(--bg-card); z-index: 1; }
-.nd__list li:not(:last-child)::after { content: ''; position: absolute; left: 10px; top: 28px; bottom: -17px; width: 1px; background: var(--border-subtle); }
-.nd__list a { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 12px; padding: 10px 0 6px; color: var(--text-primary); text-decoration: none; font-size: 15px; }
-/* 日期列宽按上面的 15px 算，文字本身 16px */
-.nd__list a > :is(b, span) { font-size: 16px; line-height: 24px; }
-.nd__list b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.nd__list li::before { content: ''; position: absolute; left: 5px; top: 18px; box-sizing: border-box; width: 9px; height: 9px; border-radius: 50%; background: var(--system-gray3); z-index: 1; }
+.nd__list li:first-child::before { background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.nd__list li:not(:last-child)::after { content: ''; position: absolute; left: 9px; top: 29px; bottom: -16px; width: 1px; background: var(--border-subtle); }
+.nd__list a { display: grid; grid-template-columns: minmax(7.8em, 29%) minmax(0, 1fr); gap: 12px; padding: 10px 0; color: var(--text-primary); text-decoration: none; font-size: 15px; }
+.nd__list a > :is(b, span) { font-size: .9375rem; line-height: 1.6; }
+.nd__list b { font-weight: 600; font-variant-numeric: tabular-nums; }
 /* 股票比例可能要变的那一行说得重一点；其他行照常 */
 .nd__list a[data-kind='change'] > span { font-weight: 600; }
+.nd__list a > span { text-wrap: pretty; }
 .nd__list a:hover span { text-decoration: underline; text-underline-offset: 3px; }
 .nd__list a:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; border-radius: 6px; }
-/* 首页卡片里已经有边框，不再套一层 */
-.dc-local .nd { margin: 0 0 12px; padding: 4px 0 0; border: 0; border-radius: 0; background: none; }
 @media (max-width: 480px) {
   .nd { padding: 14px 18px 8px; }
-  .nd__list a { grid-template-columns: 1fr; gap: 1px; padding: 9px 0; }
+  .nd__list a { grid-template-columns: minmax(0, 1fr); gap: 1px; padding: 9px 0; }
 }

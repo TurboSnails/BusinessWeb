@@ -13,9 +13,9 @@
 @keyframes sky-blink { 40%, 60% { transform: scaleY(.1); } }
 @keyframes sky-twinkle { 50% { transform: scale(1.5) rotate(40deg); } }
 
-/* 一块天：首页卷首、投资页重点块、每页最上面的结论卡都用它。一页只有一块，写的是这一页最要紧的那句话。
+/* 深色天景供日轨、图表和概览使用。
    把常用变量换成适合天色的值，里面的按钮、链接、小格子不用另写样式 */
-.sky-block, .rf-hero, .plain-card:not(.plain-card ~ .plain-card, .hf *) {
+.sky-block, .rf-hero:not(.rf-hero--summary) {
   --text-primary: var(--sky-ink);
   --text-secondary: var(--sky-sub);
   --text-note: var(--sky-sub);
@@ -47,8 +47,16 @@
     linear-gradient(118deg, var(--sky-1), var(--sky-2) 78%, color-mix(in srgb, var(--sky-2) 84%, var(--sky-3)));
   color: var(--sky-ink);
 }
-.sky-block :is(h1, h2, h3), .plain-card:not(.plain-card ~ .plain-card, .hf *) > h3 { color: inherit; }
-:is(.sky-block, .rf-hero, .plain-card:not(.plain-card ~ .plain-card, .hf *)) :focus-visible { outline-color: var(--sky-ink) !important; }
+.sky-block :is(h1, h2, h3) { color: inherit; }
+:is(.sky-block, .rf-hero:not(.rf-hero--summary)) :focus-visible { outline-color: var(--sky-ink) !important; }
+
+/* 文字多的结论用轻色底。保留普通正文、链接和涨跌色，随昼夜和时段调整底色。 */
+.rf-hero--summary, .plain-card:not(.plain-card ~ .plain-card, .hf *) {
+  --summary-wash: color-mix(in srgb, var(--sky-3) 14%, var(--bg-card));
+  background: linear-gradient(110deg, var(--bg-card) 8%, var(--summary-wash));
+  box-shadow: var(--shadow-sm);
+  color: var(--text-primary);
+}
 
 /* 换天色：新的一套从点击处铺开，不要浏览器默认的淡入淡出 */
 .sky-turning::view-transition-old(root), .sky-turning::view-transition-new(root) { animation: none; mix-blend-mode: normal; }

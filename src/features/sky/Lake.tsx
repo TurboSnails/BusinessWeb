@@ -1,0 +1,72 @@
+import { memo } from 'react'
+import type { SkyPhase } from './sky'
+
+/** 首页湖景与日轨共用时段。图形随首页一起加载，拖动预览时只改颜色，不下载新图。 */
+export const Lake = memo(function Lake({ phase }: { phase: SkyPhase }) {
+  const night = phase === 'night'
+  return (
+    <svg className="lake" viewBox="0 0 920 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="lake-sky" x2="0" y2="1">
+          <stop stopColor="var(--zenith)" /><stop offset=".6" stopColor="var(--horizon)" />
+        </linearGradient>
+        <linearGradient id="lake-water" x2=".2" y2="1">
+          <stop stopColor="var(--mist)" /><stop offset="1" stopColor="var(--water)" />
+        </linearGradient>
+        <linearGradient id="lake-haze" x2="0" y2="1">
+          <stop stopColor="var(--peak)" /><stop offset="1" stopColor="var(--mist)" />
+        </linearGradient>
+        <radialGradient id="lake-halo">
+          <stop stopColor="var(--orb)" stopOpacity=".6" /><stop offset="1" stopColor="var(--orb)" stopOpacity="0" />
+        </radialGradient>
+        <path id="lake-pine" d="M0 0 -3 -1 -2 -6 -7 -5 -3 -13 -6 -12 -2 -20 -4 -19 0 -32 4 -18 2 -20 6 -11 3 -13 7 -4 2 -6 3 0Z" />
+        <path id="lake-bank" d="M920 84Q894 94 888 105T854 134C825 153 800 145 775 162S713 174 697 184L920 191Z" />
+        <g id="lake-isle">
+          <path d="M746 213Q758 207 781 205T829 191T875 186T920 165V218Z" />
+          {[14, 24, 16, 21, 34, 28, 55, 35, 42, 76, 27, 38, 55, 45, 75, 100, 61, 90].map((h, i) =>
+            <use key={i} href="#lake-pine" transform={`translate(${776 + 8.6 * i} ${207 - 1.94 * i}) scale(${h / 42} ${h / 32})`} />)}
+        </g>
+      </defs>
+
+      <path fill="url(#lake-sky)" d="M0 0H920V300H0Z" />
+      <circle cx="648" cy="86" r="180" fill="url(#lake-halo)" />
+      {night && <g fill="var(--orb)">{Array.from({ length: 94 }, (_, i) =>
+        <circle key={i} cx={i * 197 % 920} cy={(i * i * 41) % 133} r={i % 6 === 0 ? 1.2 : .68} opacity={.35 + (i % 5) * .14} />)}
+        <path d="M779 48l1.5 5 5 1-5 1-1.5 5-1-5-5-1 5-1zM488 26l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" />
+      </g>}
+      <circle cx="648" cy="86" r={night ? 27 : 34} fill="var(--orb)" />
+      <g fill="var(--orb)" opacity={night ? .12 : .53}>
+        <path d="M318 72Q376 67 405 53T460 55Q482 50 499 62L568 69Z" />
+        <path d="M683 86L741 79Q757 67 774 72Q809 50 840 69L903 76Z" />
+      </g>
+      <path fill="url(#lake-haze)" d="M180 154L352 91L382 97L411 85L428 90L487 122L544 93L558 100L570 98L628 136L704 106L731 111L778 92L852 135L920 132V185H180Z" />
+      <path fill="var(--mist)" opacity=".56" d="M488 122L544 93L558 100L570 98L602 119L566 106L573 113L546 103L527 121L535 106Z" />
+      <path fill="var(--peak)" opacity=".72" d="M0 64C310 55 369 97 423 111S479 112 529 138S590 147 637 176H0ZM522 176C614 141 655 156 714 127S772 134 822 100L920 61V182Z" />
+      <path fill="var(--ridge)" d="M0 53C200 42 253 132 371 134C463 136 468 169 551 182H0Z" />
+      <use href="#lake-bank" fill="var(--ridge)" />
+      <path fill="url(#lake-water)" d="M0 179H920V300H0Z" />
+      <g opacity=".3" fill="var(--ridge)">
+        <use href="#lake-bank" transform="translate(0 258) scale(1 -.43)" />
+        <path d="M0 178L536 179L450 195L390 198L234 247H0Z" />
+      </g>
+      <use href="#lake-isle" fill="var(--shore)" />
+      <use href="#lake-isle" fill="var(--shore)" transform="translate(0 334) scale(1 -.54)" opacity=".35" />
+      <g stroke="var(--orb)" strokeLinecap="round">
+        {Array.from({ length: 54 }, (_, i) => {
+          const x = 648 + ((i * 37 % 17) - 8) * (1 + i / 10)
+          const y = 181 + i * 2.2
+          return <path key={i} d={`M${x - 8} ${y}h${6 + i * 17 % 28}`} opacity={i % 3 ? .42 : .8} strokeWidth={i % 4 ? 1 : 2} />
+        })}
+        <path opacity=".5" d="M395 223h89m38-9h21m-98 47h68m68-27h25m111-35h57m-18 32h58m-68 33h77m-11 16h41m-42-54h91m-17 18h36" />
+      </g>
+      <g transform="translate(556 222)">
+        <path d="M-24 1H25L16 7H-16Z" fill="var(--shore)" />
+        <path d="M1 -54V1" stroke="var(--shore)" strokeWidth="1.4" />
+        <path d="M-2 -52Q-23 -22 -19 -4H-2Z" fill="var(--sail)" />
+        <path d="M4 -42L22 -4H4Z" fill="var(--sun)" />
+        <path d="M-18 10H17M-10 14H15M-17 18H6M-10 22H3M-13 27H0" stroke="var(--sail)" strokeWidth="2" opacity=".64" />
+      </g>
+      <path stroke="var(--shore)" strokeWidth="1.8" fill="none" strokeLinecap="round" d="M490 78q6 -1 9 4q2 -6 8 -7m15-10q4 0 6 3q1-4 5-5m11-16q6 1 8 4q3-5 8-5" />
+    </svg>
+  )
+})

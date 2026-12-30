@@ -14,8 +14,8 @@ const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
 
 /** 白天色阶（与 src/index.css 的变量对齐：500/600 ≈ 主色，700/800 ≈ 深色文字 ink） */
 export const OUR_RAMPS = {
-  neutral: ['#F1F5FA', '#E8EEF6', '#DBE3EE', '#C6CFDE', '#656F8B', '#5F6A84', '#55607A', '#465069', '#2A3452', '#18223C', '#101830'],
-  accent: ['#EEF3FB', '#E0E9F8', '#C5D5F0', '#9AB5E2', '#6289CD', '#3F6BB8', '#2E59A7', '#2A5198', '#21437F', '#1B3566', '#112345'],
+  neutral: ['#F5F7FA', '#ECF0F5', '#E0E6EF', '#C6CFDE', '#656F8B', '#5C697D', '#536176', '#43526B', '#2A3452', '#192334', '#101830'],
+  accent: ['#EEF3FB', '#E0E9F8', '#C5D5F0', '#9AB5E2', '#6289CD', '#3F6BB8', '#1263CD', '#115DBB', '#134FAD', '#1B3566', '#112345'],
   up: ['#FCEDED', '#F8D8D8', '#F1B8BA', '#E88F92', '#DA5D62', '#CC2F36', '#CC2F36', '#A3242B', '#8A1E24', '#6C171C', '#4A0F13'],
   down: ['#E6F4EC', '#D2ECDD', '#A9DCC0', '#75C49A', '#3EA474', '#14794F', '#14794F', '#0E6243', '#0B5037', '#083D2A', '#05291C'],
   warm: ['#FFF6E0', '#FFEDC2', '#FFE09A', '#FFCE66', '#F0A52E', '#C76F00', '#C76F00', '#854800', '#6E3B00', '#572E00', '#3D2000'],
@@ -25,8 +25,8 @@ export const OUR_RAMPS = {
 
 /** 夜间色阶：中性色整体反转，其余色系浅级变深底、深级变亮字 */
 export const NIGHT_RAMPS = {
-  neutral: ['#1C254A', '#222C55', '#2C3765', '#47538A', '#8D99C2', '#98A4CC', '#AEB8DA', '#C0C9E6', '#D9DFF5', '#E9EDFB', '#F5F7FF'],
-  accent: ['#1D2955', '#243468', '#2F427F', '#47609F', '#6C8BD6', '#7C9FF0', '#8FB0FF', '#A3BFFF', '#B4CAFF', '#CFDDFF', '#E5EDFF'],
+  neutral: ['#1C254A', '#222C55', '#303C4D', '#47538A', '#8D99C2', '#A0AEC5', '#B5C2D6', '#C4CFE2', '#D9DFF5', '#F1F5FC', '#F5F7FF'],
+  accent: ['#1D2955', '#243468', '#2F427F', '#47609F', '#6C8BD6', '#7C9FF0', '#8CBBFF', '#A1C8FF', '#B4D2FF', '#CFDDFF', '#E5EDFF'],
   up: ['#3B2238', '#4A2739', '#6B2F3F', '#94404A', '#E0666A', '#FF7F78', '#FF7F78', '#FFA29C', '#FFB9B4', '#FFD0CC', '#FFE5E3'],
   down: ['#163545', '#184048', '#1F5650', '#2C7560', '#3FAE80', '#4FCB93', '#4FCB93', '#84E0B4', '#A5EAC8', '#C4F2DB', '#E0F9EC'],
   warm: ['#352D3C', '#433536', '#5E4530', '#8A6530', '#D69A3C', '#FFC24D', '#FFC24D', '#FFD27D', '#FFDD9C', '#FFE9BF', '#FFF4DF'],
@@ -70,9 +70,9 @@ export const FAMILY_TO_RAMP = {
 /** 朋友页面里不在 Tailwind 色板上的零散色值，按最接近的主站色处理 */
 const EXTRA = {
   '#ffffff': '#FFFFFF', '#fff': '#FFFFFF',
-  '#eef2f6': '#E8EEF6', '#eef2f7': '#E8EEF6', '#e8edf5': '#E8EEF6', '#dde3ec': '#DBE3EE', '#fafaff': '#F1F5FA',
-  '#f8faff': '#F1F5FA', '#fcfdff': '#F1F5FA', '#f4f7fc': '#E8EEF6', '#f5faff': '#F1F5FA', '#f7f9fc': '#F1F5FA',
-  '#172033': '#18223C', '#667085': '#5F6A84', '#f4e4c4': '#FFE09A', '#fffbf2': '#FFF6E0', '#926323': '#854800',
+  '#eef2f6': '#ECF0F5', '#eef2f7': '#ECF0F5', '#e8edf5': '#ECF0F5', '#dde3ec': '#E0E6EF', '#fafaff': '#F5F7FA',
+  '#f8faff': '#F5F7FA', '#fcfdff': '#F5F7FA', '#f4f7fc': '#ECF0F5', '#f5faff': '#F5F7FA', '#f7f9fc': '#F5F7FA',
+  '#172033': '#192334', '#667085': '#5C697D', '#f4e4c4': '#FFE09A', '#fffbf2': '#FFF6E0', '#926323': '#854800',
   '#b45353': '#A3242B', '#fdf0ef': '#FCEDED', '#e8f5ef': '#E6F4EC',
   '#168575': '#14794F', '#d84a4a': '#CC2F36',
   '#db2777': '#B8447A', '#c026d3': '#9A3FB0',
@@ -99,7 +99,7 @@ const varLines = (ramps, white) => {
 /** Tailwind 工具类引用的 --color-* 变量覆盖，白天和夜里两份（写进 src/styles/our-theme.css 的同一张表） */
 export function tailwindVarOverrides() {
   const day = [...varLines(OUR_RAMPS, '#FFFFFF'), ...SPARE.map(([name, light]) => `  ${name}: ${light};`)];
-  const night = [...varLines(NIGHT_RAMPS, '#182043'), ...SPARE.map(([name, , dark]) => `  ${name}: ${dark};`)];
+  const night = [...varLines(NIGHT_RAMPS, '#1B2330'), ...SPARE.map(([name, , dark]) => `  ${name}: ${dark};`)];
   return `:root {\n${day.join('\n')}\n}\n:root[data-theme='dark'] {\n${night.join('\n')}\n}\n`;
 }
 

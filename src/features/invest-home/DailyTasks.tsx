@@ -19,7 +19,6 @@ import { cheapTask } from './cheapTask'
 import { DailyBoard } from './DailyBoard'
 import { dailyVerdict, type DailyRules, type Task } from './dailyHero'
 import type { NextDate } from './dateList'
-import './daily.css'
 
 export { dailyVerdict, type Task }
 

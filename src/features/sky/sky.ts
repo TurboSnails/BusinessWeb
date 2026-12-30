@@ -8,10 +8,10 @@ export type Theme = 'light' | 'dark'
 
 export const SKY_KEY = 'live.sky'
 export const THEME_COLOR: Record<SkyPhase | 'dark', string> = {
-  dawn: '#F5F4FA', day: '#F1F5FA', dusk: '#F7F4F3', night: '#F1F5FA', dark: '#0F1531',
+  dawn: '#F5F4FA', day: '#F5F7FA', dusk: '#F7F4F3', night: '#F5F7FA', dark: '#10151E',
 }
 
-/** 与首页窗景插画同一条分界：19 点到次日 5 点是夜里 */
+/** 与首页湖景插画同一条分界：19 点到次日 5 点是夜里 */
 export function phaseAt(hour: number): SkyPhase {
   if (hour < 5 || hour >= 19) return 'night'
   if (hour < 8) return 'dawn'

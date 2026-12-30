@@ -1,64 +1,76 @@
+/* 今日结论和日程共用一张纸。正文按阅读顺序排，下面的入口跨两栏。 */
 .dc-local {
-  font-size: 15px;
-  line-height: 1.65;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: clamp(18px, 2.2vw, 30px) clamp(18px, 2.5vw, 36px) 14px;
+  margin-top: 20px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+  font-size: .9375rem;
+  line-height: 1.7;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: 16px;
-  padding: 16px clamp(16px, 2.3vw, 24px);
 }
-.dc-title, .dc-title :is(h2,a,button), .dc-shortcuts, .inv-daily {
+.dc-local a { text-decoration: none; }
+.dc-heading, .dc-heading h2, .dc-heading a, .dc-action, .dc-action a, .dc-shortcuts, .dc-shortcuts a {
   display: flex;
   align-items: center;
   gap: 6px;
 }
-.dc-title { flex-wrap: wrap; justify-content: space-between; margin-bottom: 4px; }
-.dc-title h2 { margin: 0; font: 600 16px/26px var(--font-sans); color: var(--text-note); }
-.dc-title svg { color: var(--accent-ink); }
-.dc-title a, .dc-shortcuts a, .inv-daily { color: var(--accent-ink); text-decoration: none; font-size: 14px; font-weight: 600; }
-.dc-local > .dc-title a { font-weight: 500; }
-.inv-daily { width: fit-content; margin-block: 10px 14px; }
-.dc-title button, .dc-shortcuts a, .dc-local button { font: 600 14px/1.5 var(--font-sans); border: none; border-radius: 9px; background: var(--accent-soft); padding: 9px 13px; color: var(--accent-ink); cursor: pointer; }
-.dc-shortcuts { flex-wrap: wrap; margin-top: 14px; gap: 8px; }
-.dc-shortcuts a:last-child { margin-left: auto; padding-inline: 4px; background: transparent; }
-.dc-local small { display: block; font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
-.dc-rest { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-primary); color: var(--text-primary); text-decoration: none; }
-.dc-rest b { font-weight: 600; line-height: 24px; }
-.dc-local .dc-rest small { font-size: 14px; line-height: 22px; }
-.dc-rest:hover { background: var(--accent-soft); }
-.dc-rest svg { flex: none; color: var(--text-secondary); }
-.dc-local :is(a,button):focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
-.dc-badge { display: inline-flex; white-space: nowrap; color: var(--text-secondary); background: var(--bg-secondary); border-radius: 6px; padding: 3px 8px; font-size: 13px; font-weight: 600; }
-.dc-badge[data-tone=risk] { color: var(--tone-bad); background: var(--tone-bad-soft); }
-.dc-badge[data-tone=watch] { color: var(--tone-warn); background: var(--tone-warn-soft); }
-.dc-badge:is([data-tone=support],[data-tone=ok]) { color: var(--tone-good); background: var(--tone-good-soft); }
-.dc-badge:is([data-tone=info],[data-tone=neutral]) { color: var(--tone-info); background: var(--tone-info-soft); }
-.dc-verdict { margin: 0 0 12px; font-weight: 600; line-height: 1.65; }
-.dc-verdict p { margin: 4px 0 0; color: var(--text-note); font-weight: 400; line-height: 24px; }
-.dc-verdict a { display: inline-flex; align-items: center; min-height: 32px; margin-top: 8px; padding: 0 12px; border-radius: 8px; background: var(--accent-ink); color: var(--on-accent); text-decoration: none; font-size: 14px; }
-.dc-answer { display: block; font: 700 34px/44px var(--font-num); text-wrap: balance; }
-.dc-verdict[data-tone=risk] .dc-answer::before, .dc-verdict[data-tone=watch] .dc-answer::before { content: ''; display: inline-block; width: 11px; height: 11px; margin-right: 10px; border-radius: 50%; background: var(--sun); vertical-align: 3px; }
-.dc-verdict[data-tone=risk] .dc-answer::before { background: var(--tone-bad-mark, var(--tone-bad)); }
-.dc-verdict .dc-next { color: var(--text-secondary); font-size: 13px; line-height: 20px; }
-@media (max-width: 899px) { .dc-answer { font-size: clamp(1.4rem, 2.2vw, 1.75rem); line-height: 1.4; } }
-/* 核对时已按成品高度占位：入口先放在底部，结果出来后不再往下跳 */
-.dc-local.hold-height { display: flex; flex-direction: column; }
-.dc-local.hold-height > .dc-verdict { margin-bottom: auto; }
-@media(max-width:767px) {
-  .dc-title h2 { font-size: 16px; }
-  .dc-title a, .dc-shortcuts a { font-size: 13px; }
-  .dc-shortcuts a { padding: 9px 7px; }
-  .dc-shortcuts { gap: 5px; }
+.dc-heading { flex-wrap: wrap; justify-content: space-between; }
+.dc-heading h2, .dc-local .nd__title { margin: 0; gap: 8px; font: 600 1rem/1.65 var(--font-sans); }
+.dc-heading h2 svg, .dc-local .nd__title svg { color: var(--accent); }
+.dc-heading a { color: var(--accent-text); font-size: .875rem; font-weight: 500; }
+.dc-heading a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.dc-answer {
+  display: block;
+  margin: 14px 0 10px;
+  font: 680 clamp(1.625rem, 2.27vw, 2rem)/1.38 var(--font-sans);
+  letter-spacing: -.025em;
+  text-wrap: balance;
 }
-.home .dc-local { margin-top: 16px; }
-/* 宽屏：左边今天的结论，右边接下来几件事，同一行看完 */
+.dc-verdict[data-tone=watch] .dc-answer::before {
+  content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 10px;
+  border-radius: 50%; background: var(--sun); vertical-align: middle;
+}
+.dc-verdict p { margin: 3px 0; color: var(--text-note); text-wrap: pretty; }
+.dc-action { margin-top: 18px; flex-wrap: wrap; gap: 8px 16px; font-size: .875rem; color: var(--text-secondary); }
+.dc-action a, .dc-local button {
+  min-height: 42px; padding: 0 16px 0 20px;
+  background: var(--accent); color: var(--on-accent); border: 0; border-radius: var(--radius-full);
+  font-weight: 600;
+}
+.dc-action a:hover, .dc-local button:hover { background: var(--accent-hover); }
+.dc-local .nd { margin: 0; padding: 0; border-radius: 0; border: 0; background: none; }
+.dc-local .nd__list { margin-top: 7px; }
+.dc-rest {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
+  gap: 14px; padding: 12px 16px; border-radius: var(--radius-md); background: var(--bg-primary);
+  font-size: .875rem; color: var(--text-note);
+}
+.dc-rest b { font-weight: 600; color: var(--text-primary); }
+.dc-rest:hover, .dc-shortcuts a:hover { background: var(--accent-soft); color: var(--accent-ink); }
+.dc-shortcuts { align-self: end; flex-wrap: wrap; gap: 4px 16px; margin: -4px -8px 0; }
+.dc-shortcuts a { min-height: 40px; padding: 0 8px; font-size: .875rem; border-radius: 10px; color: var(--accent-text); font-weight: 500; }
+.dc-shortcuts a:last-child { margin-left: auto; }
 @media (min-width: 900px) {
-  .dc-local:not(.hold-height):has(.nd) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); column-gap: 32px; }
-  .dc-local:has(.nd) > :not(.dc-verdict, .nd) { grid-column: 1 / -1; }
-  .dc-local .nd { padding: 0 0 0 32px; border-left: 1px solid var(--border-subtle); }
-  /* 另外留意放在结论下面，填上左边的空 */
-  .dc-local:not(.hold-height):has(.nd):has(.dc-rest) { grid-template-rows: auto auto 1fr; }
-  .dc-local:has(.nd):has(.dc-rest) > .nd { grid-column: 2; grid-row: 2 / span 2; }
-  .dc-local:has(.nd) > .dc-rest { grid-column: 1; grid-row: 3; align-self: end; margin-bottom: 12px; }
+  .dc-local:has(.nd) { grid-template-columns: 1fr 1fr; column-gap: clamp(22px, 2.5vw, 36px); }
+  .dc-local .nd { border-left: 1px solid var(--border-subtle); padding-left: clamp(22px, 2.5vw, 36px); }
+  .dc-shortcuts, .dc-rest { grid-column: 1 / -1; }
+}
+@media (max-width: 899px) {
+  .dc-local .nd { padding-top: 18px; border-top: 1px solid var(--border-soft); }
+}
+@media (max-width: 639px) {
+  .dc-local { margin-top: 14px; gap: 18px; }
+  .dc-answer { font-size: clamp(1.35rem, 6vw, 1.625rem); margin-top: 10px; }
+  .dc-heading a, .dc-action { font-size: .8125rem; }
+  .dc-action { margin-top: 14px; }
+  .dc-shortcuts { gap: 4px; justify-content: space-between; }
+  .dc-shortcuts a { flex-direction: column; gap: 3px; font-size: .75rem; padding: 6px 4px; }
+  .dc-shortcuts a:last-child { margin-left: 0; }
+  .dc-rest { grid-template-columns: 1fr auto; gap: 4px 8px; }
+  .dc-rest svg { grid-column: 2; grid-row: 1 / 3; }
 }

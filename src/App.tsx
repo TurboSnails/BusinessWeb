@@ -16,15 +16,11 @@ import NotFound from './pages/NotFound'
 import StaticPageRedirect from './components/StaticPageRedirect'
 import LegacyRedirect from './components/LegacyRedirect'
 import { TRAIN_REVIEW_PATH } from './data/notesLinks'
-import { preloadHomeArtwork } from './utils/homeArtwork'
 import { loadDataJson } from './utils/dataJson'
 import { lazy } from './utils/lazyPage'
 import { resolveInvestTarget } from './data/siteMap'
 
-const Home = lazy(() => {
-  preloadHomeArtwork()
-  return import('./pages/Home')
-})
+const Home = lazy(() => import('./pages/Home'))
 
 // 与路由 JS 同时开始，页面的正式校验、重试与共享缓存仍由原读取器负责。
 function preloadDecisionRules() {

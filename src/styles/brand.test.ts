@@ -5,13 +5,13 @@ import { describe, expect, it } from 'vitest'
 const read = (p: string): string => readFileSync(resolve(__dirname, '../../', p), 'utf8')
 
 describe('品牌文件', () => {
-  it('manifest 名称、描述、主题色都是Live / 暖白色', () => {
+  it('manifest 名称、描述、主题色都是Live / 雾灰色', () => {
     const m = JSON.parse(read('public/manifest.webmanifest'))
     expect(m.name).toBe('Live')
     expect(m.short_name).toBe('Live')
     expect(m.description).toContain('投资')
-    expect(m.theme_color).toBe('#F1F5FA')
-    expect(m.background_color).toBe('#F1F5FA')
+    expect(m.theme_color).toBe('#F5F7FA')
+    expect(m.background_color).toBe('#F5F7FA')
   })
 
   it('图标改为使用和顶栏相同的暖橙太阳', () => {

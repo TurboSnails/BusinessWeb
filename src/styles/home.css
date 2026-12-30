@@ -1,23 +1,102 @@
-/* 首页卷首：一整块天。左边问好，右边一扇窗，底下是今天的日轨 */
-.ss-hero--sky { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 41%); column-gap: 48px; align-content: center; margin-top: 0; padding: 16px 24px; border-radius: 16px; transition: background .4s; }
-.ss-hero--sky > * { grid-column: 1; }
-.ss-hero--sky > .ss-hero__art { position: relative; grid-column: 2; grid-row: 1 / 7; align-self: stretch; min-height: 208px; border-radius: 12px; }
-.ss-hero--sky > .ss-hero__art img { position: absolute; inset: 0; transform: scale(1.24); transform-origin: 100% 62%; }
-.ss-hero--sky .ss-hero__line { color: var(--sky-ink); }
-.ss-hero--sky :is(.ss-hero__date, .ss-hero__title, .ss-hero__intro) { color: var(--sky-sub); }
-.ss-hero--sky .ss-hero__title { margin: 4px 0; font-weight: 500; }
-.ss-hero--sky .ss-hero__date { align-self: end; padding-top: 6px; font-weight: 500; }
-.ss-hero--sky > .ss-hero__acts { margin-top: 16px; }
-.ss-hero--sky :is(.ss-btn--primary, .ss-search) { gap: 8px; font-size: 14px; }
-.ss-hero--sky .ss-btn--primary { background: #fff; color: #21437F; font-weight: 600; }
-.ss-hero--sky .ss-btn--primary:hover { background: var(--sky-now); }
-.ss-hero--sky .ss-search { border-color: rgb(255 255 255 / 42%); background: rgb(255 255 255 / 10%); color: #fff; font-weight: 500; }
-.ss-hero--sky .ss-search:hover { border-color: #fff; background: rgb(255 255 255 / 18%); }
-.ss-hero--sky > .daytrack { grid-column: 1 / -1; margin-top: 0; padding: 6px 14px 0 0; }
-@media (min-width: 768px) {
-  .ss-hero--sky .ss-hero__title { font-size: 28px; line-height: 36px; }
-  .ss-hero--sky .ss-hero__line { font-size: 16px; line-height: 28px; }
-  .ss-hero--sky :is(.ss-hero__date, .ss-hero__intro) { font-size: 14px; line-height: 24px; }
+/* 湖景和左侧文字共享一片天。SVG 保持比例，文字增高时不影响操作。 */
+.home-mast { border-radius: var(--radius-lg); background: var(--bg-card); box-shadow: var(--shadow-sm); }
+.home-view {
+  position: relative;
+  isolation: isolate;
+  border-radius: inherit;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  overflow: hidden;
+  background: var(--veil);
+  color: var(--view-ink);
+  --view-ink: #102b50;
+  --view-note: #294360;
+  --veil: #e3f1ff;
+  --zenith: #8fcaff;
+  --horizon: #fff6df;
+  --orb: #fffdf4;
+  --sail: #fffdf5;
+  --mist: #cae8f5;
+  --water: #6db6e0;
+  --peak: #90b7dc;
+  --ridge: #558bc1;
+  --shore: #234f86;
+}
+.home-view[data-sky="dawn"] {
+  --veil: #efedff; --zenith: #ada8ed; --horizon: #ffebd6;
+  --mist: #efe1e8; --water: #a4b5e4; --peak: #aba4d3; --ridge: #777dbb; --shore: #453f74;
+}
+.home-view[data-sky="dusk"] {
+  --veil: #ffefdf; --zenith: #baa7db; --horizon: #ffd095; --orb: #fff8ce;
+  --mist: #f7c7a9; --water: #ae8fbf; --peak: #b589a4; --ridge: #78679d; --shore: #423666;
+}
+.home-view[data-sky="night"] {
+  --view-ink: #f6f9ff; --view-note: #d2e3ff; --veil: #192e55;
+  --zenith: #112454; --horizon: #7489ca; --orb: #fff6cf;
+  --mist: #7499d7; --water: #1d417b; --peak: #4867aa; --ridge: #264684; --shore: #0a2247;
+}
+.home-view .lake { position: absolute; inset: 0 0 0 auto; width: 72%; height: 100%; z-index: -2; }
+.home-view::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, var(--veil) 30%, transparent 61%);
+}
+.home-welcome { padding: 30px clamp(24px, 3vw, 44px); width: 54%; }
+.home-welcome p { margin: 0; font-size: 1rem; color: var(--view-note); text-wrap: pretty; }
+.home-welcome .home-date { font-size: .875rem; font-weight: 500; }
+.home-welcome h1 { margin: 8px 0 6px; font: 700 clamp(2rem, 3vw, 2.65rem)/1.25 var(--font-sans); letter-spacing: -.035em; color: inherit; }
+.home-welcome .ss-hero__acts { margin-top: 20px; gap: 8px; }
+.home-welcome .ss-search { border: 0; background: transparent; color: var(--view-ink); padding: 0 14px; }
+.home-welcome .ss-search:hover { background: color-mix(in srgb, var(--view-ink) 8%, transparent); }
+.home-welcome :focus-visible { outline-color: var(--view-ink); }
+.market-hours > summary {
+  cursor: pointer; list-style: none; display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between;
+  padding: 12px clamp(20px, 2.5vw, 36px); gap: 10px; min-height: 56px;
+  font-size: .875rem; font-variant-numeric: tabular-nums; color: var(--text-secondary);
+}
+.market-hours > summary::before { content: none; }
+.market-hours > summary::-webkit-details-marker { display: none; }
+.market-hours :is(time, summary > span) { display: inline-flex; align-items: center; gap: 8px; }
+.market-hours time, .market-hours summary b { color: var(--text-primary); font-weight: 600; }
+.market-hours time { font-size: 1rem; }
+.market-hours time svg, .market-hours__more, .market-hours [data-open] { color: var(--accent-text); }
+.market-hours [data-open] { font-weight: 600; }
+.market-hours summary b::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--system-gray3); vertical-align: 2px; }
+.market-hours [data-open] b::before { background: var(--sun); }
+.market-hours small { font-size: .8125rem; color: var(--text-secondary); font-weight: 400; }
+.market-hours[open] .market-hours__more svg { transform: rotate(180deg); }
+.market-hours summary:hover .market-hours__more { text-decoration: underline; text-underline-offset: 4px; }
+.market-hours .sky-block { border-radius: 0 0 var(--radius-lg) var(--radius-lg); padding: 20px 32px; }
+@media (max-width: 1023px) {
+  .home-welcome { width: 52%; }
+  .home-view::before { background: linear-gradient(90deg, var(--veil) 33%, transparent 65%); }
+  .market-hours summary small { display: none; }
+}
+@media (max-width: 767px) {
+  .home-welcome { padding: 23px 20px; width: 52%; }
+  .home-welcome p { font-size: .9rem; text-wrap: balance; }
+  .home-welcome .home-date { font-size: .8rem; }
+  .home-welcome .ss-btn { padding: 0 14px; font-size: .875rem; }
+  .home-welcome .ss-search, .market-hours__more span { display: none; }
+  .home-view .lake { width: 100%; right: -18%; }
+  .home-view::before { background: linear-gradient(90deg, var(--veil) 38%, transparent 70%); }
+  .market-hours > summary { gap: 6px; min-height: 50px; padding: 10px 15px; font-size: .8125rem; }
+  .market-hours :is(time, summary > span) { gap: 4px; }
+  .market-hours summary b::before { display: none; }
+  .market-hours time { font-size: .875rem; }
+}
+@media (max-width: 480px) {
+  .home-view .lake { height: auto; aspect-ratio: 2; inset: auto -16% 0 auto; }
+  .home-view { background: linear-gradient(var(--veil), var(--zenith)); }
+  .home-view::before { background: linear-gradient(90deg, var(--veil) 16%, color-mix(in srgb, var(--veil) 90%, transparent) 43%, transparent 68%), linear-gradient(var(--veil) calc(100% - 46vw), transparent calc(100% - 36vw)); }
+  .home-welcome { width: 100%; padding: 20px 18px 30px; }
+  .home-welcome p:not(.home-date) { max-width: min(50%, 10em); }
+  .home-welcome .ss-hero__acts { margin-top: 14px; }
+  .home-welcome .ss-btn { max-width: 62%; }
+  .market-hours time svg { display: none; }
+  .market-hours summary > span:not(.market-hours__more) { flex-direction: column; gap: 0; line-height: 1.45; }
+  .market-hours__more { min-width: 18px; }
+  .market-hours > summary { padding-inline: 10px; font-size: .75rem; }
+  .market-hours .sky-block { padding: 12px 23px 20px; }
 }
 
 /* 我的常用：自己收藏的页面 */
@@ -26,16 +105,7 @@
 .home-pins a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--border-subtle); border-radius: 99px; background: var(--bg-card); color: var(--text-primary); font-size: 15px; font-weight: 550; text-decoration: none; }
 .home-pins a:hover { border-color: var(--accent); color: var(--accent-ink); }
 
-@media (max-width: 899px) {
-  .ss-hero--sky { grid-template-columns: minmax(0, 1fr); padding: 20px; border-radius: 24px; }
-  .ss-hero--sky > .ss-hero__art { grid-column: 1; grid-row: auto; height: clamp(104px, 28vw, 230px); min-height: 0; margin-bottom: 14px; border-radius: 16px; }
-  .ss-hero--sky > .ss-hero__art img { transform: none; --art-position: 80% 70%; }
-  .ss-hero--sky > .daytrack { margin-top: 18px; padding: 0; }
-}
 @media (max-width: 639px) {
-  .ss-hero--sky { margin-inline: -4px; padding: 14px 16px 18px; }
-  /* 搜索在底部导航里 */
-  .ss-hero--sky .ss-search { display: none; }
   .home-pins { flex-wrap: nowrap; margin-inline: -16px; padding-inline: 16px; overflow-x: auto; scrollbar-width: none; }
   .home-pins a { flex: none; min-height: 44px; }
 }
@@ -55,8 +125,8 @@
 .home-rule {
   position: relative;
   padding: 18px 20px;
-  background: var(--panel-wash);
-  border: 1px solid var(--panel-tint);
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
   border-radius: var(--radius-lg);
   transition: border-color .18s;
 }
@@ -344,7 +414,7 @@
   }
 }
 
-/* 四个栏目和顶栏同序，插画分别取自同一张四格水彩。 */
+/* 栏目入口与顶栏同序 */
 .home-doors {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -355,22 +425,22 @@
   display: flex;
   align-items: center;
   gap: clamp(8px, 1vw, 16px);
-  padding: 15px 16px 15px 12px;
+  padding: 18px;
   transition: border-color var(--dur-1);
 }
 .ss-door:is(:hover, :focus-visible) { border-color: var(--accent); }
-.ss-door__art {
-  width: 36%;
-  flex: none;
-  aspect-ratio: 3 / 2;
-  height: auto;
-  border-radius: 10px;
+.ss-door__icon {
+  display: grid; place-items: center; width: 46px; height: 46px;
+  flex: none; border-radius: 15px; background: var(--accent-soft); color: var(--accent);
 }
+.ss-door:nth-child(2) .ss-door__icon { background: var(--tone-plum-soft); color: var(--tone-plum); }
+.ss-door:nth-child(3) .ss-door__icon { background: var(--tone-good-soft); color: var(--tone-good); }
+.ss-door:nth-child(4) .ss-door__icon { background: var(--tone-warn-soft); color: var(--warm-ink); }
 .home .ss-book__cover { background: none; }
 .home .ss-book__cover img { display: block; width: 100%; height: auto; }
 .ss-door b { font-size: 1.05rem; font-weight: 650; }
 .ss-door small { display: block; color: var(--text-secondary); font-size: .82rem; margin-top: 3px; }
-.ss-door svg { flex: none; margin-left: auto; color: var(--text-tertiary); }
+.ss-door > svg { flex: none; margin-left: auto; color: var(--text-tertiary); }
 .home-study-review a {
   display: flex;
   align-items: center;
@@ -383,12 +453,13 @@
 .home-study-review a:hover { text-decoration: underline; }
 @media (max-width: 1023px) {
   .home-doors { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .ss-door__art { max-width: 86px; }
+
 }
 @media (max-width: 639px) {
   .home-doors { margin-top: 14px; }
   .home-doors .ss-door { padding: 12px 8px; gap: 7px; }
+  .ss-door__icon { width: 36px; height: 36px; border-radius: 12px; }
   .ss-door b { font-size: .93rem; }
   .ss-door small { font-size: .75rem; margin: 0; }
-  .ss-door svg { display: none; }
+  .ss-door > svg { display: none; }
 }

@@ -142,7 +142,6 @@ export default function Header(): JSX.Element {
     }
   }, [open])
 
-  const searchLabel = narrow ? '搜索全站' : `搜索全站（${SHORTCUT.spoken}）`
   const openSearch = () => { setOpen(false); palette.open() }
   // 已经在投资区时，底部的「投资」直接打开投资菜单，不用先回投资首页
   const inInvest = resolveInvestPlace(pathname, search, hash) !== null
@@ -176,13 +175,14 @@ export default function Header(): JSX.Element {
           {!narrow && <button
             type="button"
             className="site-search-btn"
-            aria-label={searchLabel}
+            aria-label={`搜索全站 ${SHORTCUT.keys}`}
+            aria-keyshortcuts="Meta+k Control+k"
             title={`搜索全站：页面、页签、正文和公司；没输入时可打开全站蒲公英（${SHORTCUT.spoken}）`}
             onClick={openSearch}
           >
             <Search size={18} aria-hidden="true" />
-            <span className="site-search-btn__text">搜索</span>
-            <kbd className="site-search-btn__kbd">{SHORTCUT.keys}</kbd>
+            <span className="site-search-btn__text">搜索全站</span>
+            <kbd className="site-search-btn__kbd" aria-hidden="true">{SHORTCUT.keys}</kbd>
           </button>}
           <PinButton />
           <SkyButton />
@@ -218,7 +218,7 @@ export default function Header(): JSX.Element {
       {inInvest
         ? <button type="button" className="tabbar__item" data-here aria-haspopup="dialog" onClick={() => { setOpen(false); window.dispatchEvent(new Event(OPEN_INVEST_MENU)) }}><ChartLine size={22} aria-hidden="true" />投资菜单</button>
         : <Link to="/invest" className="tabbar__item"><ChartLine size={22} aria-hidden="true" />投资</Link>}
-      <button type="button" className="tabbar__item" aria-label={narrow ? searchLabel : '搜索'} onClick={openSearch}><Search size={22} aria-hidden="true" />搜索</button>
+      <button type="button" className="tabbar__item" aria-label={narrow ? '搜索全站' : '搜索'} onClick={openSearch}><Search size={22} aria-hidden="true" />搜索</button>
       <button type="button" className="tabbar__item" aria-haspopup="dialog" aria-expanded={pinsOpen} onClick={() => { setOpen(false); setPinsOpen(true) }}><Star size={22} aria-hidden="true" />常用</button>
       <button
         ref={toggleRef}

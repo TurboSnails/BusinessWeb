@@ -21,22 +21,25 @@
 .inv-search input::-webkit-search-cancel-button { display: none; }
 .inv-search button { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; color: var(--rf-text-small); cursor: pointer; }
 
-/* 首屏深色块 */
+/* 今日结论与模拟持仓 */
 .hh-body { display: grid; grid-template-columns: 1.25fr 1fr; gap: 26px 32px; }
 .hh-body .rf-link { font-size: 14px; }
-.hh-today .rf-tag { color: var(--sky-sub); font-weight: 500; line-height: 20px; }
-.hh-today .rf-hero__title { margin-top: 8px; font-size: 36px; line-height: 44px; }
-.hh-today .rf-hero__text { color: var(--sky-sub); font-size: 15px; line-height: 24px; }
+.hh-today .rf-tag { color: var(--text-note); font-weight: 500; line-height: 20px; }
+.hh-today .rf-hero__title { margin-top: 8px; font-size: clamp(1.65rem, 2.35vw, 2rem); line-height: 1.38; text-wrap: balance; }
+.hh-today .rf-hero__text { color: var(--text-note); font-size: 15px; line-height: 24px; }
 .hh-today .rf-hero__text + .rf-hero__text { margin-top: 4px; }
 .hh-today .rf-why > summary { font-weight: 500; }
+.hh-book { align-self: start; padding: 20px; background: var(--bg-card); border-radius: var(--radius-md); }
+.hh-book .rf-sub { text-wrap: pretty; }
+.hh-today .hh-go:hover { background: var(--accent-hover); }
 /* 模拟市值比左边的结论轻一档 */
 .hh-book .rf-hero__big { margin-top: 4px; font-size: 28px; line-height: 36px; font-variant-numeric: tabular-nums; }
-.hh-book .rf-hero__big small { color: var(--sky-sub); font-size: 14px; font-weight: 400; line-height: 24px; }
-.hh-book .rf-link { color: var(--sky-ink); font-weight: 500; }
-.hh-today .hh-official { margin-top: 8px; color: var(--sky-ink); font-size: 16px; font-weight: 600; line-height: 24px; }
+.hh-book .rf-hero__big small { color: var(--text-note); font-size: 14px; font-weight: 400; line-height: 24px; }
+.hh-book .rf-link { color: var(--accent-text); font-weight: 500; }
+.hh-today .hh-official { margin-top: 8px; text-wrap: balance; color: var(--text-primary); font-size: 16px; font-weight: 600; line-height: 24px; }
 /* 今天要去做的那一个入口垫一层底，其余只是文字链接 */
-.hh-today .rf-link { color: var(--sky-ink); font-weight: 500; }
-.hh-today .hh-go { padding-inline: 12px; border-radius: 8px; background: rgb(255 255 255 / 16%); font-weight: 600; }
+.hh-today .rf-link { color: var(--accent-text); font-weight: 500; }
+.hh-today .hh-go { padding-inline: 16px; border-radius: var(--radius-full); color: var(--on-accent); background: var(--accent); font-weight: 600; }
 .hh-links { display: flex; flex-wrap: wrap; gap: 0 20px; }
 .hh-links button { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; cursor: pointer; }
 /* 链接上方预留一行标题、正文和折叠的依据。 */

@@ -1,4 +1,4 @@
-/* 「看天色」色板（2026-12-29 起）。颜色取自首页窗景插画：群青的天、灯光黄的太阳、夜空靛的底。
+/* 「看天色」色板（2026-12-29 起）。颜色取自首页湖景插画：群青的天、灯光黄的太阳、夜空靛的底。
    全站只有三种颜色说话：蓝 = 可以点；黄 = 你在这里、现在；红和绿 = 涨跌。别的地方不要借用红绿。
    白天一套，夜里一套（data-theme），一天四段天色（data-sky）由 features/sky 按本机时间写到 <html>。 */
 @font-face {
@@ -12,24 +12,24 @@
 
 :root {
   color-scheme: light;
-  --bg-primary: #F1F5FA;
+  --bg-primary: #F5F7FA;
   --bg-card: #FFFFFF;
   /* 旧名：插画横幅的底 */
   --paper-cream: #FFF3DC;
-  --text-primary: #18223C;
-  --text-secondary: #55607A;
+  --text-primary: #192334;
+  --text-secondary: #536176;
   /* 说明文字、分组名：比 --text-secondary 深一档 */
-  --text-note: #465069;
-  --text-tertiary: #5F6A84;
+  --text-note: #43526B;
+  --text-tertiary: #5C697D;
 
   /* 蓝：链接、按钮、选中的控件 */
-  --accent: #2E59A7;
-  --accent-soft: rgba(46, 89, 167, 0.09);
-  --accent-ink: #21437F;
-  --accent-text: #2A5198;
+  --accent: #1263CD;
+  --accent-soft: rgba(18, 99, 205, 0.09);
+  --accent-ink: #134FAD;
+  --accent-text: #115DBB;
   /* 蓝底上的字 */
   --on-accent: #FFFFFF;
-  --accent-hover: #21437F;
+  --accent-hover: #134FAD;
   /* 黄：太阳，只表示「你在这里 / 现在」和图标，不写字 */
   --sun: #FFB938;
   --here-soft: rgba(255, 185, 56, 0.24);
@@ -37,9 +37,9 @@
   --accent-warm-soft: rgba(255, 185, 56, 0.2);
   --warm-ink: #854800;
 
-  --border-subtle: #DBE3EE;
+  --border-subtle: #E0E6EF;
   /* 列表行间的细线，比边框更浅 */
-  --border-soft: #E8EEF6;
+  --border-soft: #ECF0F5;
 
   /* 涨跌（A 股、港股红涨绿跌） */
   --up: #CC2F36;
@@ -58,9 +58,9 @@
   /* 印章：朱砂只给落款和印，不表示行情 */
   --seal: #B4472E;
   --seal-ochre: #A8690F;
-  --seal-ink: #55607A;
+  --seal-ink: #536176;
   /* 实色块（主按钮、重点块）与上面的字 */
-  --pine: #2E59A7;
+  --pine: #1263CD;
   --pine-ink: #FFFFFF;
   --gold: #FFC24D;
 
@@ -104,8 +104,8 @@
   --system-gray2: #A3ADC1;
   --system-gray3: #C6CFDE;
   --system-gray4: #D4DCE8;
-  --system-gray5: #DBE3EE;
-  --system-gray6: #E8EEF6;
+  --system-gray5: #E0E6EF;
+  --system-gray6: #ECF0F5;
 
   /* 老页面引用但此前从未定义的变量，统一指向新色板 */
   --border-primary: var(--border-subtle);
@@ -119,15 +119,15 @@
   --glass-border: var(--border-subtle);
   --glass-blur: none;
 
-  /* 卡片靠底色分层，不投影；只有浮在页面上的东西（弹层、菜单、浮动按钮）才有影子 */
-  --shadow-sm: none;
+  /* 内容只留细微的边缘阴影，弹层、菜单和浮动按钮用较深的阴影 */
+  --shadow-sm: 0 2px 6px rgb(var(--shade) / 4%), 0 0 0 1px rgb(var(--shade) / 3%);
   --shadow-md: none;
   --shadow-lg: 0 12px 32px rgb(var(--shade) / 14%);
   --shadow-glass: none;
 
   --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
   --header-height: 60px;
   --header-offset: calc(var(--header-height) + var(--safe-top) + 1px);
   --radius-full: 9999px;
@@ -169,28 +169,28 @@
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg-primary: #0F1531;
-  --bg-card: #182043;
-  --paper-cream: #212B54;
-  --text-primary: #E9EDFB;
-  --text-secondary: #AEB8DA;
-  --text-note: #C0C9E6;
-  --text-tertiary: #98A4CC;
+  --bg-primary: #10151E;
+  --bg-card: #1B2330;
+  --paper-cream: #242E3F;
+  --text-primary: #F1F5FC;
+  --text-secondary: #B5C2D6;
+  --text-note: #C4CFE2;
+  --text-tertiary: #A0AEC5;
 
-  --accent: #8FB0FF;
+  --accent: #8CBBFF;
   --accent-soft: rgba(143, 176, 255, 0.14);
-  --accent-ink: #B4CAFF;
-  --accent-text: #A3BFFF;
-  --on-accent: #0F1531;
-  --accent-hover: #B4CAFF;
+  --accent-ink: #B4D2FF;
+  --accent-text: #A1C8FF;
+  --on-accent: #10151E;
+  --accent-hover: #B4D2FF;
   --sun: #FFC24D;
   --here-soft: rgba(255, 194, 77, 0.2);
   --accent-warm: #FFC24D;
   --accent-warm-soft: rgba(255, 194, 77, 0.16);
   --warm-ink: #FFD27D;
 
-  --border-subtle: #2C3765;
-  --border-soft: #242E59;
+  --border-subtle: #303C4D;
+  --border-soft: #273141;
 
   --up: #FF7F78;
   --down: #4FCB93;
@@ -199,9 +199,9 @@
 
   --seal: #F09A7E;
   --seal-ochre: #E9B765;
-  --seal-ink: #AEB8DA;
-  --pine: #8FB0FF;
-  --pine-ink: #0F1531;
+  --seal-ink: #B5C2D6;
+  --pine: #8CBBFF;
+  --pine-ink: #10151E;
   --gold: #FFC24D;
 
   --wash: 170 192 255;
@@ -217,8 +217,8 @@
   --system-gray2: #6F7BA6;
   --system-gray3: #47538A;
   --system-gray4: #37427A;
-  --system-gray5: #2C3765;
-  --system-gray6: #212B54;
+  --system-gray5: #303C4D;
+  --system-gray6: #242E3F;
 
   --shadow-lg: 0 12px 32px rgb(var(--shade) / 60%);
 }
