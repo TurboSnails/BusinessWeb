@@ -113,9 +113,18 @@
 
 @media (min-width: 900px) {
   .invest-hub .hh-body, .hh-next:has(> .nd) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hh-body .hh-today { min-height: 13rem; }
-  .hh-today[data-state='checking'] .rf-hero__text { min-height: 3.375rem; }
+  /* 核对结束后说明可能多一行。按面板实际宽度留出换行空间，让操作区贴底。 */
+  .invest-hub .hh-body { container: invest-summary / inline-size; }
+  .hh-body .hh-today { display: flex; flex-direction: column; min-height: 14.375rem; }
+  .hh-body .hh-today .hh-links { margin-top: auto; padding-top: 16px; }
+  @container invest-summary (width < 62rem) {
+    .hh-body .hh-today { min-height: 17rem; }
+  }
   .hh-body .hh-value { min-height: 2.75rem; }
+  /* 行情到达前只有持有数量，先放在最后一列，等当日和累计数字填入前两列。 */
+  .hh-book .hh-metrics { display: grid; grid-template-columns: repeat(3, minmax(max-content, 1fr)); }
+  .hh-metrics .rf-metric:last-child { grid-column: 3; }
+  .hh-metrics .rf-metric:only-child { padding-left: clamp(12px, 2vw, 30px); border-left: 1px solid transparent; }
   .hh-book, .hh-next .nd + .hh-rest { padding-left: var(--inv-pad); border-left: 1px solid var(--border-subtle); }
 }
 @media (max-width: 899px) {
