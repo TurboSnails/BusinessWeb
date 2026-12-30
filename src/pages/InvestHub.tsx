@@ -20,6 +20,7 @@ import { OWNER_LINES, OWNER_SLOTS } from '../features/investment-plan/ownerPortf
 import { readLocalCandidates } from '../features/research-review/myReview'
 import { HomeMarket } from '../features/invest-desk/HomeMarket'
 import { HomeHero } from '../features/invest-home/HomeHero'
+import { DailyActions } from '../features/strategy-guide/DailyActions'
 import { PersonalOverview } from '../features/invest-home/PersonalOverview'
 import { Lake } from '../features/sky/Lake'
 import { useSky } from '../features/sky/useSky'
@@ -328,6 +329,7 @@ export default function InvestHub(): JSX.Element {
       <InvestMast query={query} filter={filter} mine={mine} />
       {desk.id === 'plan' && !results && <HomeHero onDecisionReady={onDecisionReady} />}
       {!results && <InvestCategories current={desk.id} />}
+      {!results && (desk.id === 'plan' || desk.id === 'lab') && <DailyActions compact />}
       <div className="inv-body" ref={list.root} onClickCapture={e => (results || desk.id === 'midterm') && list.remember(e, { expanded })}>
           <div className="rf-head inv-head">
             <h2 className="rf-h2">{results ? '搜索结果' : desk.title}</h2>

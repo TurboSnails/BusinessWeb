@@ -77,6 +77,7 @@ export function TodayFocus({ hero, settled = true }: { hero: DailyHero; settled?
     <div className="hh-links">
       {hero.link && <Link className="rf-link hh-go" to={hero.link.to}>{hero.link.label}<ChevronRight size={15} aria-hidden="true"/></Link>}
       <Link className={hero.link ? 'rf-link' : 'rf-link hh-go'} to="/invest/daily">打开每日决策<ArrowUpRight size={16} aria-hidden="true"/></Link>
+      <a className="rf-link" href="#daily-actions">看今日策略<ChevronRight size={15} aria-hidden="true"/></a>
       {foldBasis && <details className="rf-why" {...why}><summary>为什么这么说</summary>{basis}</details>}
     </div>
   </section>

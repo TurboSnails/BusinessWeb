@@ -1,0 +1,34 @@
+.da-panel { margin: 18px 0; scroll-margin-top: 88px; font-size: 14px; line-height: 1.55; }
+.da-bar, .da-bar > div, .da-panel footer, .da-name, .da-panel .rf-link {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px;
+}
+.da-bar, .da-panel footer { justify-content: space-between; padding: 10px 20px; }
+.da-panel .rf-link { gap: 4px; min-height: 34px; font-size: 14px; }
+.da-panel button.rf-link { cursor: pointer; background: none; border: 0; padding: 0; }
+.da-panel button:disabled { opacity: .65; }
+.da-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-block: 1px solid var(--rf-line); }
+.da-pair > section + section { border-left: 1px solid var(--rf-line); }
+.da-panel .da-pair h3 { display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 20px; background: var(--rf-wash); font-size: 14px; }
+.da-pair h3 span, .da-name time { font-size: 12px; font-weight: 400; color: var(--rf-text-small); font-variant-numeric: tabular-nums; }
+.da-item + .da-item { border-top: 1px solid var(--rf-line); }
+.da-panel .da-item summary { display: grid; grid-template-columns: 4em minmax(0, 1fr) 16px; gap: 10px; align-items: start; padding: 13px 20px; cursor: pointer; list-style: none; font-weight: 400; }
+.da-item summary::-webkit-details-marker { display: none; }
+.da-item summary:hover, .da-item[open] { background: var(--rf-wash); }
+.da-item summary svg { margin-top: 4px; color: var(--rf-text-small); }
+.da-item[open] summary svg { transform: rotate(180deg); }
+.da-name { gap: 0 10px; margin-bottom: 2px; }
+.da-name b { font-size: 15px; }
+.da-state { padding: 2px 0; border-radius: 5px; background: var(--rf-wash); color: var(--rf-text-small); font-size: 13px; font-weight: 550; text-align: center; }
+.da-item:is([data-state='按计划'],[data-state='核对']) .da-state { color: var(--rf-pine); background: color-mix(in srgb, var(--rf-bar) 12%, transparent); }
+.da-item:is([data-state='暂缓'],[data-state='待更新']) .da-state { border: 1px dashed var(--rf-sand); }
+.da-why { padding: 0 20px 8px 86px; color: var(--rf-text-small); }
+.da-panel .da-why p { margin: 0 0 5px; }
+@media (max-width: 767px) {
+  .da-pair { grid-template-columns: minmax(0, 1fr); }
+  .da-pair > section + section { border-left: none; border-top: 1px solid var(--rf-line); }
+  .da-panel .da-item summary, .da-panel .da-pair h3, .da-bar, .da-panel footer, .da-why { padding-inline: 14px; }
+  .da-panel .da-item summary { gap: 7px; padding-block: 11px; }
+  .da-bar > div { gap: 8px; }
+  .da-panel footer .rf-sub { order: 1; flex-basis: 100%; }
+}
+.da-panel .da-item > summary::before { content: none; }

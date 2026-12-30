@@ -8,6 +8,7 @@ import { useRegistryList } from '../features/research-registry/useRegistry'
 import { buildCatalog, inView, matches, views, type Entry } from '../features/strategy-guide/catalog'
 import { sections, type Section } from '../features/strategy-guide/families'
 import { Decisions } from '../features/strategy-guide/Decisions'
+import { DailyActions } from '../features/strategy-guide/DailyActions'
 import '../styles/refine.css'
 import '../styles/strategy-guide.css'
 
@@ -82,10 +83,12 @@ export default function StrategyGuide() {
   return <Page className="rf sg">
     <header className="rf-top">
       <div><h1 className="rf-title">策略总览</h1>
-        <p className="rf-sub">按用途与证据选策略 · 2026-12-30 复核 · 历史研究，不构成买卖建议</p>
+        <p className="rf-sub">先核对当日信号，再查历史证据与适用范围。未验证的策略只作模拟。</p>
       </div>
       <nav className="sg-links" aria-label="核查研究"><Link to="/invest/strategy-lab?tab=long">中长线回测</Link><Link to="/invest/short-term-theme#st-ranking">短线回测</Link><Link to="/invest/strategy-lab?tab=forward">前推日历</Link><Link to="/invest/strategy-health">失效监测</Link></nav>
     </header>
+    <DailyActions />
+    <h2 className="rf-h2">按投资目标看历史证据</h2>
     <Decisions />
     <section className="rf-section" aria-label="全部策略目录">
       <div className="rf-head">
