@@ -1,75 +1,165 @@
-.directory-bar, .directory-search, .directory-bar button, .directory-filters,
-.directory-results h2, .directory-results a { display: flex; align-items: center; gap: 8px; }
-.directory-bar { flex-wrap: wrap; gap: 8px 18px; font-size: .88rem; color: var(--text-secondary); }
+/* 湖景里直接搜索，桌面左侧选分类，窄屏用吸顶的分类菜单。 */
+.directory {
+  --dir-gap: clamp(14px, 1.5vw, 20px);
+  --dir-pad: clamp(18px, 2vw, 28px);
+  overflow-wrap: anywhere;
+}
+.directory :is(a, button, input) {
+  scroll-margin-top: calc(var(--header-offset) + 20px);
+  scroll-margin-bottom: calc(var(--tabbar) + var(--safe-bottom) + 12px);
+}
+.directory svg { flex: none; }
+.directory .lake-header { border-radius: inherit; }
 .directory-search {
-  flex: 1 1 300px;
-  min-height: var(--tap);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--system-gray3);
-  padding: 0 14px;
-  background: var(--bg-card);
+  display: flex; align-items: center; gap: 10px; width: min(100%, 25rem);
+  padding: 0 5px 0 17px; border-radius: var(--radius-full); box-shadow: var(--shadow-sm);
+  color: var(--text-secondary); background: var(--bg-card);
 }
-.directory-search:focus-within { outline: 2px solid var(--accent); }
-.directory-search input { min-width: 0; flex: 1; font: inherit; color: var(--text-primary); background: none; border: none; outline: none; }
-.directory-bar button, .directory-filters button {
-  cursor: pointer;
-  color: var(--accent-ink);
-  font: inherit;
-  border: none;
-  background: none;
-  min-height: 40px;
-  padding: 0;
+/* 焦点环包住完整搜索框，避免输入区和外壳各画一圈。 */
+.directory-search:has(input:focus) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.directory-search input:focus-visible { outline: none !important; }
+.directory-search input {
+  appearance: none; background: none; border: 0; outline: none; padding: 0; min-width: 0; min-height: 46px;
+  flex: 1; color: var(--text-primary); font: 400 1rem/1.5 var(--font-sans); text-overflow: ellipsis;
 }
-.directory-filters { flex-wrap: wrap; margin: 16px 0 28px; font-size: .88rem; }
-.directory-filters button {
-  padding: 0 14px;
-  background: var(--bg-card);
-  color: var(--text-primary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-full);
+.directory-search input::-webkit-search-cancel-button { appearance: none; }
+.directory-search input::placeholder { color: var(--text-secondary); opacity: 1; }
+.directory :is(.directory-search, .directory-bar, .directory-filters, .directory-group) button {
+  display: flex; align-items: center; padding: 0; margin: 0; background: none; color: inherit;
+  border: none; border-radius: var(--radius-md); font: inherit; text-align: left; cursor: pointer;
 }
-.directory-filters button:hover { border-color: var(--accent); }
-.directory-filters button[aria-pressed=true] { color: var(--on-accent); background: var(--accent); }
-.directory-results section + section { margin-top: 30px; }
-.directory-results h2 { font-size: 1.17rem; margin: 0 0 10px; }
-.directory-results h2 svg { color: var(--accent); }
-.directory-results ul {
-  display: grid;
-  list-style: none;
-  margin: 0;
-  padding: 10px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4px 16px;
-  background: var(--bg-card);
-  box-shadow: var(--shadow-subtle);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
+.directory .directory-search button { width: 38px; height: 38px; border-radius: 50%; justify-content: center; }
+.directory .directory-search button:hover { background: var(--accent-soft); color: var(--accent-ink); }
+
+.directory-layout {
+  display: grid; align-items: start; grid-template-columns: clamp(224px, max(21%, 10em), 36%) minmax(0, 1fr);
+  gap: var(--dir-gap); margin-top: var(--dir-gap);
 }
-.directory-results a {
-  min-height: var(--tap);
-  padding: 9px 12px;
-  color: var(--text-primary);
-  font-size: .94rem;
-  border-radius: var(--radius-md);
-  text-decoration: none;
+.directory-main { scroll-margin-top: var(--header-offset); container: directory-main / inline-size; }
+.directory-sidebar, .directory-group, .directory-empty {
+  background: var(--bg-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
 }
-.directory-results a:is(:hover, :focus-visible) { background: var(--accent-soft); color: var(--accent-ink); }
-.directory-results small { color: var(--warm-ink); font-size: .76rem; }
-.directory-results a svg { margin-left: auto; color: var(--text-tertiary); flex: none; }
-@media (max-width: 899px) { .directory-results ul { grid-template-columns: repeat(2,minmax(0,1fr)); } }
-@media (max-width: 639px) {
-  .directory-results ul { grid-template-columns: 1fr; gap: 0; padding: 5px; }
-  .directory-results li + li { border-top: 1px solid var(--border-subtle); }
-  /* 手机上目录很长：分类筛选收成一行横滑，并吸在顶栏下，换分类不用滚回顶部 */
-  .directory-filters {
-    position: sticky; top: var(--header-offset); z-index: 5;
-    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
-    margin: 10px 0 18px; padding: 6px 0; gap: 6px; font-size: .8rem;
+.directory-sidebar {
+  position: sticky; top: calc(var(--header-offset) + 14px); padding: 12px;
+  max-height: calc(100dvh - var(--header-offset) - 28px); overflow-y: auto; scrollbar-width: thin;
+}
+.directory-filters { display: grid; gap: 2px; }
+.directory .directory-filters button {
+  min-height: 40px; gap: 11px; padding: 6px 14px;
+  color: var(--text-note); font: 500 .9375rem/1.5 var(--font-sans);
+}
+.directory-filters button > svg { color: var(--text-secondary); stroke-width: 1.75; }
+.directory-filters button small, .directory-group h2 small {
+  flex: none; white-space: nowrap; font: 500 .875rem/1.5 var(--font-num); color: var(--text-secondary);
+}
+.directory-filters button small { margin-left: auto; }
+.directory .directory-filters button:is(:hover, [aria-pressed=true]) { color: var(--accent-ink); background: var(--accent-soft); }
+.directory .directory-filters button[aria-pressed=true] { font-weight: 600; }
+.directory-filters button[aria-pressed=true] :is(svg, small) { color: inherit; }
+.directory-bar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 10px;
+  color: var(--text-secondary); font: 500 .875rem/1.5 var(--font-num);
+}
+.directory .directory-bar button { gap: 6px; min-height: 44px; color: var(--accent-ink); font-weight: 600; }
+.directory .directory-bar button:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 900px) {
+  .directory-bar:not(.is-filtered), .directory .directory-bar .directory-choose { display: none; }
+  .directory-bar.is-filtered { margin: -7px 8px 6px; }
+}
+
+.directory-results { display: grid; gap: var(--dir-gap); }
+.directory-group { padding: 0 var(--dir-pad); }
+.directory-group h2 { margin: 0; font-size: 1.125rem; font-weight: 650; }
+.directory .directory-group h2 button { width: 100%; min-height: 64px; padding-block: 12px; gap: 10px; }
+.directory-group h2 svg:first-child { stroke-width: 1.8; color: var(--accent); }
+.directory-group h2 svg:last-child { margin-left: auto; color: var(--text-tertiary); }
+.directory-group h2 [aria-expanded=false] svg:last-child { transform: rotate(-90deg); }
+.directory-group h2 button:is(:hover, :focus-visible) { color: var(--accent-ink); }
+.directory-group ul {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr)); gap: 2px clamp(18px, 2vw, 26px);
+  padding: 10px 0 16px; margin: 0; list-style: none; border-top: 1px solid var(--border-subtle);
+}
+.directory-group a {
+  display: flex; align-items: center; gap: 8px; min-height: 44px; height: 100%;
+  margin-inline: -8px; padding: 8px; color: var(--text-primary); border-radius: var(--radius-sm);
+  font-size: .9375rem; line-height: 1.6; text-decoration: none;
+}
+.directory-group a > svg:last-child { margin-left: auto; color: var(--text-tertiary); }
+.directory-group a small { font: 500 .75rem/1.5 var(--font-sans); color: var(--warm-ink); }
+.directory-group a:is(:hover, :focus-visible) { background: var(--accent-soft); color: var(--accent-ink); }
+.directory-group a:is(:hover, :focus-visible) > svg:last-child { color: inherit; }
+.directory-start { grid-column: 1 / -1; margin: 4px 0 8px; }
+.directory-group .directory-start a {
+  gap: 10px; padding: 11px 15px; margin: 0; border-radius: var(--radius-md); font-weight: 550;
+  background: var(--accent-soft); color: var(--accent-ink);
+}
+.directory-start a > svg:last-child { color: inherit; }
+.directory-start a span span { display: inline-block; max-width: 100%; }
+.directory-start a:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.directory-empty { padding: clamp(40px, 6vw, 80px) var(--dir-pad); text-align: center; }
+.directory-empty > svg { color: var(--accent); }
+.directory-empty h2 { margin: 10px 0; font-size: 1.125rem; }
+.directory-empty p { margin: 0; color: var(--text-secondary); font-size: .9375rem; }
+.directory-empty button { margin-top: 10px; padding-block: 8px; max-width: 100%; text-wrap: balance; }
+
+.directory-picker .directory-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.directory-picker .directory-filters button { min-height: 46px; padding-inline: 10px; gap: 8px; font-size: .875rem; }
+.directory-picker .directory-filters button:first-child { grid-column: 1 / -1; }
+.directory-picker button small { font-size: .8125rem; }
+.directory-picker .ui-dialog__body { padding: 4px 16px; container: directory-picker / inline-size; }
+.directory-picker .ui-dialog__actions { padding: 10px 18px 16px; }
+
+@container directory-picker (max-width: 17.5em) {
+  .directory-picker .directory-filters { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 899px) {
+  .directory-layout { display: block; margin-top: 0; }
+  .directory-sidebar { display: none; }
+  .directory-bar {
+    position: sticky; top: var(--header-offset); z-index: 5; padding: 6px 0;
     background: var(--bg-primary);
   }
-  .directory-filters::-webkit-scrollbar { display: none; }
-  .directory-filters button { flex: none; padding: 0 10px; }
-  .directory-bar { justify-content: space-between; }
-  .directory-bar > span { display: flex; align-items: center; min-height: 40px; }
-  .directory-search { flex-basis: 100%; min-width: 0; }
+  .directory .directory-bar .directory-choose {
+    background: var(--bg-card); box-shadow: var(--shadow-sm); padding-inline: 14px 12px;
+    gap: 8px; border-radius: var(--radius-full); color: var(--text-primary);
+  }
+  .directory-choose svg:first-child { color: var(--accent); }
+  .directory-bar span { margin-right: auto; font-size: .8125rem; }
+  .directory-bar:not(.is-filtered) span { display: none; }
+  .directory-results :is(a, button) { scroll-margin-top: calc(var(--header-offset) + 76px); }
+}
+@media (max-width: 639px) {
+  .directory { --dir-pad: clamp(15px, 4.65vw, 18px); --dir-gap: 12px; }
+  .directory-search { width: 100%; gap: 8px; padding-left: 14px; }
+  .directory .directory-search input { min-height: 44px; }
+  .directory-bar { font-size: .8125rem; gap: 0 8px; padding-block: 9px; }
+  .directory-group h2 { font-size: 1.0625rem; }
+  .directory .directory-group h2 button { min-height: 56px; gap: 8px; }
+  .directory-group ul { grid-template-columns: minmax(0, 1fr); padding: 0 0 7px; gap: 0; }
+  .directory-group li:not(.directory-start) + li { border-top: 1px solid var(--border-soft); }
+  .directory-group a { min-height: 48px; }
+  .directory-start { margin: 12px 0 0; }
+  .directory-group .directory-start a { padding: 10px 12px; font-size: .875rem; text-wrap: balance; }
+  .directory .directory-picker .directory-filters button { padding-inline: 8px; gap: 6px; }
+}
+@media (max-width: 480px) {
+  @container lake-chapter (17.5em < width <= 26em) {
+    .directory .lake-header::before {
+      background: linear-gradient(90deg, var(--veil) 38%, transparent 65%),
+        linear-gradient(transparent 52px, var(--veil) 112px);
+    }
+  }
+}
+@container directory-main (max-width: 17.5em) {
+  /* 放大字号时给多行按钮留出空间，不让吸顶栏挡住目录。 */
+  .directory-bar { position: static; }
+  .directory .directory-bar .directory-choose { flex-basis: 100%; }
+  .directory-choose svg:last-child { margin-left: auto; }
+  .directory-bar > button:last-child { margin-left: auto; }
+}
+@container directory-main (max-width: 21em) {
+  .directory .directory-bar .directory-choose { gap: 5px; padding-inline: 9px; }
+}
+@container directory-picker (max-width: 21em) {
+  .directory-picker .directory-filters svg { display: none; }
 }

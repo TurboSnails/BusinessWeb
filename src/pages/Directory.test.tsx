@@ -1,5 +1,5 @@
 import React from 'react'
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it } from 'vitest'
 import { SEARCHABLE_PAGES } from '../data/siteMap'
@@ -35,7 +35,68 @@ describe('全站目录', () => {
     fireEvent.click(screen.getByRole('button', { name: 'AI实验室' }))
     expect(list.queryByText('公司研究')).toBeNull()
   })
-  it('八个投资工作区各有一个目录分类，旧 section=tools / follow 落到公司研究，旧页名可搜', () => {
+  it('可单独收起分类或收起全部，搜索时自动展开匹配的入口', () => {
+    const list = openDirectory()
+    const sections = list.getAllByRole('region')
+    const entries = list.getAllByRole('link')
+    expect(screen.getByRole('heading', { name: '全站目录', level: 1 })).toBeTruthy()
+    expect(screen.getByText(`${sections.length} 个分类，${entries.length} 个入口`)).toBeTruthy()
+    fireEvent.click(list.getByRole('button', { name: /公司研究/, expanded: true }))
+    expect(list.queryByRole('link', { name: '候选池' })).toBeNull()
+    expect(list.getByRole('link', { name: '指数估值' })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: '收起全部' }))
+    expect(list.queryAllByRole('link')).toHaveLength(0)
+    fireEvent.click(screen.getByRole('button', { name: '展开全部' }))
+    expect(list.getAllByRole('link')).toHaveLength(entries.length)
+    fireEvent.click(screen.getByRole('button', { name: '收起全部' }))
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'gsyj' } })
+    expect(list.getByRole('link', { name: '公司研究' })).toBeTruthy()
+  })
+
+  it('当前分类无结果时可跨分类查看，保留关键词与各分类的匹配数', () => {
+    const list = openDirectory('/directory?section=funds&q=gsyj')
+    const filters = within(screen.getByRole('group', { name: '按用途筛选' }))
+    expect(filters.getByRole('button', { name: '指数与基金', pressed: true }).textContent).toContain('0')
+    expect(filters.getByRole('button', { name: '公司研究' }).textContent).toContain('1')
+    expect(list.queryAllByRole('link')).toHaveLength(0)
+    fireEvent.click(list.getByRole('button', { name: /查看其他分类/ }))
+    expect((screen.getByRole('searchbox') as HTMLInputElement).value).toBe('gsyj')
+    expect(list.getByRole('link', { name: '公司研究' }).getAttribute('href')).toBe('/research-notes')
+    expect(filters.getByRole('button', { name: '全部分类', pressed: true })).toBeTruthy()
+  })
+
+  it('分类菜单可用键盘取消，也可选择分类，清除关键词不会重置分类', () => {
+    const list = openDirectory('/directory?q=gsyj')
+    const choose = screen.getByRole('button', { name: /选择分类/ })
+    choose.focus()
+    fireEvent.click(choose)
+    expect(screen.getByRole('dialog', { name: '选择分类' })).toBeTruthy()
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(document.activeElement).toBe(choose)
+    fireEvent.click(choose)
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: '公司研究' }))
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(list.queryByRole('link', { name: '候选池' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: '清除搜索' }))
+    expect(document.activeElement).toBe(screen.getByRole('searchbox'))
+    expect(list.getByRole('link', { name: '候选池' })).toBeTruthy()
+    expect(list.getAllByRole('region')).toHaveLength(1)
+  })
+
+  it('连续选择分类和输入拼音时保留两项条件', () => {
+    const list = openDirectory()
+    const box = screen.getByRole('searchbox') as HTMLInputElement
+    const category = screen.getByRole('button', { name: '指数与基金' })
+    act(() => {
+      fireEvent.click(category)
+      fireEvent.change(box, { target: { value: 'bgqyys' } })
+    })
+    expect(category.getAttribute('aria-pressed')).toBe('true')
+    expect(box.value).toBe('bgqyys')
+    expect(list.getByRole('link', { name: '伯格预期收益' }).getAttribute('href')).toBe('/invest/index-valuation?tab=bogle')
+  })
+
+  it('投资工作区各有一个目录分类，旧 section=tools / follow 落到公司研究，旧页名可搜', () => {
     openDirectory()
     const filters = within(screen.getByRole('group', { name: '按用途筛选' }))
     for (const name of ['持仓与风控', '公司研究', '产业链', '热门题材', '短线策略', '市场观察', '指数与基金', '策略验证', '方法与档案']) expect(filters.getByRole('button', { name })).toBeTruthy()
