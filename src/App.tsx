@@ -117,6 +117,7 @@ const PolymarketSentiment = lazy(() => import('./pages/PolymarketSentiment'))
 const NarrativeEngine = lazy(() => import('./pages/NarrativeEngine'))
 const CombinedStrategy = lazy(() => import('./pages/CombinedStrategy'))
 const StrategySpec = lazy(() => import('./pages/StrategySpec'))
+const StrategyGuide = lazy(() => import('./pages/StrategyGuide'))
 const StrategyLab = lazy(() => import('./pages/StrategyLab'))
 const TrainLongBacktests = lazy(() => import('./pages/TrainLongBacktests'))
 const VerifiedStrategies = lazy(() => import('./pages/VerifiedStrategies'))
@@ -233,6 +234,7 @@ const PAGES = (
     <Route path="/invest/narrative" element={<NarrativeEngine />} />
     <Route path="/invest/strategy" element={<CombinedStrategy />} />
     <Route path="/invest/strategy/spec" element={<StrategySpec />} />
+    <Route path="/invest/strategies" element={<StrategyGuide />} />
     <Route path="/invest/strategy-lab" element={<StrategyLab />} />
     <Route path="/invest/train-backtests" element={<TrainLongBacktests />} />
     <Route path="/invest/verified" element={<VerifiedStrategies />} />

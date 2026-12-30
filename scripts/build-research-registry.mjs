@@ -27,8 +27,12 @@ export function generate(root = ROOT, log = console) {
   const sha256 = text => createHash('sha256').update(text).digest('hex')
   // 研究命令靠这两个哈希判断产物是否过期；归类同时取决于明细表
   const studiesSha256 = studies == null ? null : sha256(studies)
+  // 只投影规则与判定，策略总览不下载选股器的逐股明细。
+  const screen = read('public/data/fundamental-quant/screen-cn.json')
+  const presets = screen ? JSON.parse(screen).presets.map(({ key, label, verdict, verdictNote }) =>
+    ({ key, label, verdict, verdictNote })) : []
   const files = [
-    ['research-registry.json', { ledgerSha256: sha256(ledger), rows: out.rows }],
+    ['research-registry.json', { ledgerSha256: sha256(ledger), rows: out.rows, presets }],
     ['research-registry-text.json', out.texts],
   ]
   log.log(`[research-registry] 行数 ${out.rows.length}，警告 ${out.warnings.length}`)

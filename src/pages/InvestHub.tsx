@@ -114,7 +114,7 @@ const entryIcons: Record<string, LucideIcon> = {
   '/industry-etf': ListFilter, '/invest/tech-etf-compare': GitCompareArrows, '/notes': NotebookPen,
   '/grid-trading': Grid3X3, '/train/': Target, '/invest/train-backtests': History,
   '/invest/cbond-double-low-guide': Banknote, '/invest/bear-market-options': ShieldCheck,
-  '/invest/strategy-lab': FlaskConical, '/invest/strategy-health': HeartPulse, '/invest/verified': CircleCheck,
+  '/invest/strategies': Library, '/invest/strategy-lab': FlaskConical, '/invest/strategy-health': HeartPulse, '/invest/verified': CircleCheck,
   '/invest/factor-lab': Microscope, '/invest/fundamental-quant': ListFilter, '/lab/portfolio-rebalance': Scale,
   '/lab/etf-timing': Timer, '/lab/etf-signal-plans': GitCompareArrows, '/lab/etf-macd-good': ChartNoAxesCombined,
   '/lab/etf-hs300-timing': Landmark, '/lab/etf-flow': ArrowLeftRight, '/lab/etf-uptrend': TrendingUp,
@@ -332,6 +332,7 @@ export default function InvestHub(): JSX.Element {
           <div className="rf-head inv-head">
             <h2 className="rf-h2">{results ? '搜索结果' : desk.title}</h2>
             {!results && desk.id === 'plan' && <nav className="inv-links" aria-label="持仓快捷入口">
+              <Link to="/invest/strategies">策略总览</Link>
               <Link to="/invest/returns">持仓账本</Link>
               <Link to="/invest/portfolio-risk">组合风险</Link>
             </nav>}

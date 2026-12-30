@@ -52,7 +52,7 @@ describe('INVEST_GROUPS', () => {
       '/sector-rotation', '/trading-philosophy', '/valuation', '/invest/index-valuation', '/invest/index-valuation?tab=bogle', '/invest/index-valuation?tab=lookthrough', '/market-mood', '/ths-mood', '/jixing',
       '/index-panorama/', '/invest/blogger-views',
       '/lab/etf-flow', '/lab/etf-uptrend', '/lab/etf-watch-pool', '/lab/portfolio-rebalance', '/lab/etf-macd-good', '/lab/etf-hs300-timing', '/lab/etf-signal-plans', '/lab/etf-timing',
-      '/invest/strategy/spec', '/invest/strategy-lab', '/invest/strategy-health', '/invest/verified', '/invest/us-data', '/invest/bear-market-options', '/invest/cbond-double-low-guide',
+      '/invest/strategy/spec', '/invest/strategies', '/invest/strategy-lab', '/invest/strategy-health', '/invest/verified', '/invest/us-data', '/invest/bear-market-options', '/invest/cbond-double-low-guide',
       '/invest/mid-term/ai', '/invest/mid-term/oncology', '/invest/mid-term/adas', '/invest/mid-term/robotics', '/invest/mid-term/cn-semis', '/invest/mid-term/biotech-global', '/invest/short-term-theme',
     ].sort())
     expect(new Set(all).size).toBe(all.length)
@@ -94,7 +94,7 @@ describe('INVEST_GROUPS', () => {
     expect(groupIds('market')).toEqual(['today', 'third-party'])
     expect(groupIds('news')).toEqual(['news', 'events'])
     expect(groupIds('funds')).toEqual(['index', 'funds', 'execution', 'bond-option'])
-    expect(groupIds('lab')).toEqual(['verify', 'lab-observe', 'signals'])
+    expect(groupIds('lab')).toEqual(['verify', 'quant-tools', 'lab-observe', 'signals'])
     expect(groupIds('library')).toEqual(['rules', 'related', 'fixed-income', 'archived'])
   })
 
@@ -118,7 +118,8 @@ describe('INVEST_GROUPS', () => {
 
   it('现行规则、市场观察与回测验证分开', () => {
     expect(tabsOf('/invest/strategy')).toEqual(['/invest/strategy', '/invest/strategy/spec', '/invest/macro-posture', '/invest/market-radar'])
-    expect(paths('verify')).toEqual(['/invest/strategy-lab', '/invest/strategy-health', '/invest/verified', '/invest/factor-lab', '/invest/fundamental-quant', '/lab/portfolio-rebalance'])
+    expect(paths('verify')).toEqual(['/invest/strategies', '/invest/strategy-lab', '/invest/strategy-health', '/invest/verified'])
+    expect(paths('quant-tools')).toEqual(['/invest/factor-lab', '/invest/fundamental-quant', '/lab/portfolio-rebalance'])
     expect(paths('today')).toContain('/watch')
     expect(paths('third-party')).toContain('/daily-analysis')
     expect(tabsOf('/invest/train-backtests')).toEqual(['/train/', '/invest/train-backtests'])

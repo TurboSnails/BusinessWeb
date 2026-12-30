@@ -49,6 +49,8 @@ export function filterRows(rows: readonly RegistryRow[], f: Filters, texts: Reco
     if (f.verdict && r.verdict !== f.verdict) return false
     if (f.year && !r.date.startsWith(f.year)) return false
     if (!words.length) return true
+    // 总览深链用 = 精确定位一条登记，保留普通编号的全文搜索。
+    if (/^=l-\d+(#\d+)?$/.test(words[0]) && words.length === 1) return r.key.toLowerCase() === words[0].slice(1)
     const haystack = `${r.id} ${r.title} ${texts?.[r.key] ?? r.conclusion}`.toLowerCase()
     return words.every(w => haystack.includes(w))
   })

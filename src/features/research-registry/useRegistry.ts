@@ -1,12 +1,18 @@
+import type { PresetMeta } from '../fundamental-quant/types'
 import { useEffect, useState } from 'react'
 import { loadDataset, type DatasetSchema } from '../../utils/dataJson'
 import type { RegistryRow } from './model'
 
 type State<T> = { data: T | null; error: string | null; retry(): void }
 
-const listSchema: DatasetSchema<{ rows: RegistryRow[] }> = {
+export type RegistryList = {
+  rows: RegistryRow[]
+  presets?: Pick<PresetMeta, 'key' | 'label' | 'verdict' | 'verdictNote'>[]
+}
+
+const listSchema: DatasetSchema<RegistryList> = {
   safeParse: data => (Array.isArray((data as { rows?: unknown } | null)?.rows)
-    ? { success: true, data: data as { rows: RegistryRow[] } }
+    ? { success: true, data: data as RegistryList }
     : { success: false, error: { issues: [{ path: ['rows'], message: '格式不对' }] } }),
 }
 

@@ -266,17 +266,24 @@ export const INVEST_DESKS: InvestDesk[] = [
   },
   {
     id: 'lab', title: '策略验证', compact: '验证', question: '哪些表现来自历史回测，哪些已经过独立验证？',
-    stages: { verify: '回测与采用', 'lab-observe': '观察中 · 未验证', signals: '观察中 · 未验证' },
+    stages: { verify: '回测与采用', 'quant-tools': '回测与采用', 'lab-observe': '观察中 · 未验证', signals: '观察中 · 未验证' },
     groups: [
       {
         id: 'verify', title: '研究与检验',
         hint: '通过检验仅代表达到预设门槛。采用情况以现行策略说明书为准。',
         links: [
+          { path: '/invest/strategies', label: '策略总览', short: '长线、中线、短线与外部策略', desc: '按用途、来源和证据查全部投资策略，比较当前优先项、适用条件、失败风险和通用投资逻辑，追溯原始检验与前推。' },
           { path: '/invest/strategy-lab', label: '研究中', short: '能用的、在验证的、不用了的', desc: '做过的每一项研究：总览先列美股 / A 股 / 港股 / 卫星各市场首选，再按「字母看回测、减号看证据」分成「可以用 / 证据还不够 / 在验证 / 不用了」四篮；「全部研究」可按新目标筛选并含综合排名；「查研究」按编号、题目、结论搜全部检验记录，试新想法前先查有没有做过；「哪天出结果」按日期列出还在记录的策略；「方法与可信度」讲研究纪律；「按主题」收着每一项研究的原始记录' },
           { path: '/invest/strategy-health', label: '策略失效监测', short: '策略预警与自动复盘', desc: '对照前推净值和基准，查看策略失效预警、持续跑输与回撤恢复，按周或按月自动复盘。' },
           { path: '/invest/verified', label: '通过检验', short: '逐项说清要不要照做', desc: '通过检验的 9 项策略（港股高股息、五月卖出、谷底回补、板块轮动等），逐项写明要不要照做、怎么做、好处和坏处' },
+        ],
+      },
+      {
+        id: 'quant-tools', title: '选股与组合回测',
+        hint: '从单个因子到组合，逐步核对选股规则和再平衡结果。',
+        links: [
           { path: '/invest/factor-lab', label: '因子实验室', short: '三市场因子挖掘与回测', desc: '长期因子挖掘的研究基建：三个市场的数据、引擎校验、试验登记簿与锁箱护栏、每一轮挖掘的进度和候选；通过检验也不自动加入综合策略，不构成买卖建议' },
-          { path: '/invest/fundamental-quant', label: '基本面量化', short: 'A 股全市场选股器与因子证据', desc: 'A 股基本面量化工作台：按 8 套事先写定的规则给全 A 股打分（选股器），公开每个因子与规则 2005–2023 年的历史证据、扣成本回测与回撤，按月冻结名单做前推跟踪；附方法手册' },
+          { path: '/invest/fundamental-quant', label: '基本面量化', short: 'A 股全市场选股器与因子证据', desc: 'A 股基本面量化工作台：按事先写定的多套规则给全 A 股打分（选股器），公开每个因子与规则 2005–2023 年的历史证据、扣成本回测与回撤，按月冻结名单做前推跟踪；附方法手册' },
           { path: '/lab/portfolio-rebalance', label: '组合再平衡回测', short: '偏离目标权重时的再平衡', desc: '选几只美股设目标权重，对比不动、动态平衡、等权与纳指 100；支持大跌时分步切换稳定股；历史回测，不是买卖指令' },
         ],
       },
@@ -395,6 +402,7 @@ const PAGE_ALIASES: Record<string, string[]> = {
   '/invest/strategy/spec': ['说明书', '规则全文'],
   '/invest/bond-fund-report': ['债基研究报告', '债基'],
   '/invest/strategy-health': ['策略失效', '策略监测', '持续跑输', '回撤恢复', '前推净值'],
+  '/invest/strategies': ['策略大全', '长线策略', '中长线策略', '短线策略', '研究中', '朋友策略', '别人', '策略推荐', '投资逻辑', '策略分类'],
   '/invest/strategy-lab': ['策略研究', '研究进度', '前推日历', '哪天出结果', '查研究', '研究登记', '有没有试过'],
   '/invest/us-data': ['暗池', '期权资金', '美股'],
   '/money-freedom': ['FIRE', '4% 法则', '财务自由'],
@@ -496,7 +504,7 @@ const PAGE_PINYIN: Record<string, string> = {
   我的策略: 'wdcl', 市场叙事引擎: 'scxsyq', 'AI Token 与产业链': 'aitokenycyl', 'AI 主题': 'aizt', 定制抗癌: 'dzka', 智能驾驶: 'znjs', 智能机器人: 'znjqr',
   中国半导体突破: 'zgbdttp', 创新药出海: 'cxych', 市场周期: 'sczq', 'Train 长历史回测': 'trainclshc', '可转债双低 · 操作指南': 'kzzsdczzn',
   熊市期权策略对比: 'xsqqcldb', '复盘：还要补什么': 'fphybsm', '债基研究报告（存档）': 'zjyjbgcd', 大师持仓: 'dscc', 研究筛出: 'yjsc', 债基研究报告: 'zjyjbg', 博主观点整理: 'bzgdzl', 'ETF 资金流': 'etfzjl',
-  'ETF 主升浪': 'etfzsl', 行业观察池: 'hygcc', 创业板择时名单: 'cybzsmd', '沪深300择时名单': 'hs300zsmd', 策略说明书: 'clsms', 研究中: 'yjz', 通过检验: 'tgjy',
+  'ETF 主升浪': 'etfzsl', 行业观察池: 'hygcc', 创业板择时名单: 'cybzsmd', '沪深300择时名单': 'hs300zsmd', 策略总览: 'clzl', 策略说明书: 'clsms', 研究中: 'yjz', 通过检验: 'tgjy',
   三方案回测: 'sfahc', 择时实验: 'zssy', 组合再平衡回测: 'zhzphhc', 开盘啦: 'kpl', 同花顺: 'ths',
   今天几星: 'jtjx', 'AI 投研 Skills': 'aityskills', '道与术（短线策略）': 'dysdxcl',
   综合投资策略框架: 'zhtzclkj', 'A 股观察池（AI 扩散）': 'aggccai',

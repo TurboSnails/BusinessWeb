@@ -1,0 +1,56 @@
+.sg { line-height: 1.6; font-size: 15px; overflow-wrap: anywhere; }
+.sg p { margin: 6px 0 0; }
+.sg h3 { margin: 0; font-size: 16px; }
+.sg button.rf-link { border: 0; background: none; padding: 0; cursor: pointer; }
+.sg summary { cursor: pointer; font-weight: 600; }
+.sg-links { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 20px; }
+.sg a { text-decoration: none; color: var(--accent-ink); }
+.sg a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sg-links a, .sg-record a { font-size: 14px; font-weight: 550; padding: 5px 0; }
+.sg-decisions > .rf-seg { padding: 6px 22px 0; column-gap: 26px; border-bottom: 1px solid var(--rf-line); font-size: 15px; }
+.sg .rf-seg button { min-height: 42px; }
+.sg .rf-seg button[aria-pressed=true] { color: var(--accent-ink); }
+.sg-choice { padding: 22px; display: grid; grid-template-columns: 1.8fr minmax(310px, 1fr); gap: 32px; align-items: center; }
+.sg-choice h2 { font-size: 22px; }
+.sg-risk { color: var(--text-secondary); }
+.sg-risk b { color: var(--warm-ink); }
+.sg-compare { background: var(--accent-soft); padding: 14px 18px 7px; border-radius: 12px; }
+.sg-compare div + div { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.sg-compare strong { color: var(--accent-ink); font-size: 17px; }
+.sg-decisions ol { margin: 10px 0; padding-left: 1.5em; }
+.sg-decisions li { margin: 6px 0; }
+.sg-decisions .sg-links { margin-top: 10px; }
+.sg-controls { display: grid; grid-template-columns: 1fr auto auto auto; gap: 10px; margin-bottom: 8px; }
+.sg-controls :is(label,select) { display: flex; align-items: center; padding: 0 14px; border: 1px solid var(--border-subtle); border-radius: 10px; background: var(--bg-card); min-width: 0; color: inherit; font: inherit; min-height: 44px; }
+.sg-controls input { padding: 0 8px; border: none; background: none; width: 100%; min-width: 0; font: inherit; color: inherit; }
+.sg-count { margin: 9px 0 14px; }
+.sg-group + .sg-group { margin-top: 18px; }
+.sg-group h3 span { color: var(--accent-ink); margin-left: 6px; font: 600 14px var(--font-num); }
+.sg-group .rf-panel__bar { background: var(--rf-wash); }
+.sg-item summary { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; font-weight: 400; }
+.sg-item summary::-webkit-details-marker { display: none; }
+.sg-item summary::before, .sg-item summary::after { display: none; }
+.sg-item[open] svg { transform: rotate(180deg); }
+.sg-item summary p { font-size: 14px; margin: 3px 0; color: var(--text-secondary); }
+.sg-item:not([open]) summary p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sg-title { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; font-size: 16px; }
+.sg-title span { font-size: 12px; font-weight: 550; border-radius: 6px; padding: 2px 7px; background: var(--rf-wash); color: var(--text-note); }
+.sg-title :is([data-advice="优先了解"],[data-advice="有条件参考"]) { background: var(--accent-soft); color: var(--accent-ink); }
+.sg-title [data-advice="只观察"] { background: var(--accent-warm-soft); color: var(--warm-ink); }
+.sg-detail { padding: 0 52px 16px 22px; }
+.sg-record { margin-top: 12px; padding: 10px 14px; background: var(--rf-wash); border-radius: 8px; font-size: 14px; }
+.sg-record a { margin-right: 12px; }
+.sg-more { padding-block: 5px; text-align: center; }
+@media (max-width: 760px) {
+  .sg-choice { grid-template-columns: 1fr; gap: 14px; padding: 16px; }
+  .sg-choice h2 { font-size: 19px; }
+  .sg-decisions > .rf-seg { column-gap: 14px; padding: 4px 16px; font-size: 14px; }
+  .sg-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sg-controls label { grid-column: 1 / -1; }
+  .sg-controls input { font-size: 16px; }
+  .sg-controls select { padding: 0 3px; font-size: 13px; }
+  .sg-controls { gap: 6px; }
+  .sg-decisions > .rf-seg { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .sg-detail { padding-inline: 16px; }
+  .sg .rf-seg { justify-content: flex-start; }
+}
