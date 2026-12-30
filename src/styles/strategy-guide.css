@@ -41,7 +41,7 @@
 .sg-record { margin-top: 12px; padding: 10px 14px; background: var(--rf-wash); border-radius: 8px; font-size: 14px; }
 .sg-record a { margin-right: 12px; }
 .sg-more { padding-block: 5px; text-align: center; }
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .sg-choice { grid-template-columns: 1fr; gap: 14px; padding: 16px; }
   .sg-choice h2 { font-size: 19px; }
   .sg-decisions > .rf-seg { column-gap: 14px; padding: 4px 16px; font-size: 14px; }
