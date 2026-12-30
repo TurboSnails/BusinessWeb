@@ -85,7 +85,7 @@ function OpportunityCard(): JSX.Element {
       <ul className="opp-home" aria-label="现在在看的">
         {active.map(a => <li key={a.id}><strong>{a.name}</strong><span>什么时候停：{a.stop}</span></li>)}
       </ul>
-      <p className="life-actions"><Link className="tool-btn" to="/life/opportunities">看全部 →</Link></p>
+      <p className="life-actions"><Link className="tool-btn tool-btn--primary" to="/life/opportunities">看全部：每条是谁要、卖多少、最大的疑问 →</Link></p>
     </section>
   )
 }
@@ -134,9 +134,10 @@ export default function LifeLab(): JSX.Element {
         variant="sub" artwork="life"
         title="自由之路"
         line="从攒下第一笔本金，到能自由安排每一天。"
-        hand="这里记录我一边工作，一边尝试经营一人公司的过程。"
+        hand="这里记录我一边工作，一边找一门小生意、试做一人公司的过程。"
         acts={<>
-          <a className="ss-btn ss-btn--primary" href="#life-company-title">一人公司 <ArrowRight size={16} aria-hidden="true" /></a>
+          <Link className="ss-btn ss-btn--primary" to="/life/opportunities">找生意 <ArrowRight size={16} aria-hidden="true" /></Link>
+          <a className="ss-btn ss-btn--ghost" href="#life-company-title">一人公司</a>
           <a className="ss-btn ss-btn--ghost" href="#life-planning-title">人生规划</a>
         </>}
       />
@@ -150,9 +151,9 @@ export default function LifeLab(): JSX.Element {
         ))}
       </ol>
 
-      <CompanyCard />
-
       <OpportunityCard />
+
+      <CompanyCard />
 
       <WeeklyReview today={localDay()} />
 

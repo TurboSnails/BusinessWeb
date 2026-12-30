@@ -44,9 +44,17 @@ describe('LifeLab', () => {
     expect(container.querySelector('#life-company-title')!.closest('section')!.textContent).not.toMatch(/作业|分数|82|76/)
   })
 
-  it('路线入口顺序：一人公司 → 找生意 → 双线职业 → 人生规划 → 工具蓝图', () => {
+  it('第一屏就能进「找生意」：卷首主按钮直达新页', () => {
     const { container } = wrap()
-    const ids = ['life-company-title', 'life-opportunity-title', 'life-dual-track-title', 'life-planning-title', 'life-tools-title']
+    const main = container.querySelectorAll('.ss-btn--primary')
+    expect(main).toHaveLength(1)
+    expect(main[0].textContent).toContain('找生意')
+    expect(main[0].getAttribute('href')).toBe('/life/opportunities')
+  })
+
+  it('路线入口顺序：找生意 → 一人公司 → 双线职业 → 人生规划 → 工具蓝图', () => {
+    const { container } = wrap()
+    const ids = ['life-opportunity-title', 'life-company-title', 'life-dual-track-title', 'life-planning-title', 'life-tools-title']
     const heads = ids.map(id => container.querySelector(`#${id}`) as Node)
     heads.forEach(h => expect(h).toBeTruthy())
     for (let i = 1; i < heads.length; i++) {
