@@ -18,7 +18,7 @@ import './investMenu.css'
 export const OPEN_INVEST_MENU = 'live:invest-menu'
 
 export interface InvestPlace {
-  /** 投资首页、搜索、入门自测不高亮分类 */
+  /** 投资首页、搜索不高亮分类 */
   deskId: string | null
   /** 菜单里高亮的入口地址；页签页高亮它的主入口 */
   path: string | null

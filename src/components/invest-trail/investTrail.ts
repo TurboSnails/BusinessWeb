@@ -148,7 +148,7 @@ const ORPHANS: { path: string; parent: string; label: string }[] = [
 export function resolveInvestTrail(pathname: string, search = ''): InvestTrail | null {
   const params = new URLSearchParams(search)
   const here = trimSlash(pathname)
-  if (here === '/invest' || here === '/invest/start') return null
+  if (here === '/invest') return null
 
   const local = here === '/invest/my-plan' && params.get('view') === 'local'
   let entry = findInvestEntry(local ? pathname + '?view=local' : pathname)

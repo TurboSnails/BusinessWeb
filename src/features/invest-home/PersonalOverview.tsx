@@ -67,11 +67,25 @@ function Portfolio({risk, enabled}:{enabled:boolean; risk:RiskView}) {
   </>
 }
 
+/** 持仓分类只显示本机比例，空账本不借用作者组合。 */
+export function AccountSummary() {
+  const risk = buildRisk(localDay())
+  if (risk.status !== 'ok') return <p className="rf-sub">
+    {risk.status === 'empty' ? '本机还没有持仓记录，打开账本录入期初持仓。' : risk.reason}
+  </p>
+  return <p className="rf-sub inv-account-summary">
+    <span>本机账本 · {risk.asOf}{risk.stale && ' · 估值待更新'}</span>
+    <span>累计收益（TWR）<b>{percent(risk.twr)}</b></span>
+    <span>前三大持仓 <b>{share(risk.topShare)}</b></span>
+    <span>现金 <b>{share(risk.cashShare)}</b></span>
+  </p>
+}
+
 export function PersonalOverview({candidates, enabled = true}:{candidates:ReadResult; enabled?:boolean}) {
   const marker = useRef<HTMLElement>(null)
   const near = useNearViewport(marker)
   const { hash } = useLocation()
-  const activeSection = enabled && (near || hash === '#invest-personal' || hash === '#iph-title')
+  const activeSection = enabled && (near || hash === '#invest-overview' || hash === '#iph-title')
   const today = localDay()
   const data = useMemo(()=>{
     const items = candidates.status==='ok'?candidates.items:[]
@@ -92,7 +106,7 @@ export function PersonalOverview({candidates, enabled = true}:{candidates:ReadRe
   const count = (key:string) => checks.filter(r=>r.check.state===key).length
   const repeated = stats?.patterns.filter(p=>p.count>1 && p.key!=='other').length
   const showTasks = broken || !!rows.length || !!active.length || risk.status==='unvalued' || risk.status==='broken' || (risk.status==='ok' && risk.stale)
-  return <section ref={marker} id="invest-personal" aria-labelledby="iph-title" className="rf-section iph-personal">
+  return <section ref={marker} id="invest-overview" aria-labelledby="iph-title" className="rf-section iph-personal">
       <header className="rf-head"><h2 id="iph-title" className="rf-h2">我的投资</h2><small className="rf-sub">仅本机 · 隐藏金额</small></header>
     {showTasks && <nav aria-label="今日关注" className="rf-panel iph-tasks">
       <strong><CalendarDays className="rf-icon" aria-hidden="true"/>今日关注</strong>
@@ -123,7 +137,7 @@ export function PersonalOverview({candidates, enabled = true}:{candidates:ReadRe
         <Tile to="/invest/portfolio-risk" icon={ShieldCheck} title="组合底层风险" note="持仓重合与行业集中"/>
         <Tile to="/invest/my-plan?view=local" icon={ListChecks} title="本机计划" note="预算、配置与检查日"/>
         <Tile to="/money-freedom" icon={Calculator} title="财富自由计算器" note="估算所需本金"/>
-        <Tile to="/invest/my-rules" icon={PieChart} title="作者的策略" note="每月检查的四条规则"/>
+        <Tile to="/invest/my-rules" icon={PieChart} title="我的策略" note="作者每月检查的四条规则"/>
       </div>
     </section>
 }

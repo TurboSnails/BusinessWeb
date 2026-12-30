@@ -13,7 +13,7 @@
 .invest-hub :is(h1, h2, h3) { color: inherit; }
 /* 全站给 summary 加了默认箭头，折叠面板用自己的箭头 */
 .invest-hub .rf-fold > summary::before { content: none; }
-.invest-hub :is(#invest-mandate, #invest-personal, #invest-position-rules, .inv-group) { scroll-margin-top: calc(var(--header-height) + 16px); }
+.invest-hub :is(#invest-mandate, #invest-overview, #invest-position-rules, .inv-group) { scroll-margin-top: calc(var(--header-height) + 16px); }
 .inv-go { flex: none; color: var(--rf-text-small); }
 
 /* 湖景沿用首页的昼夜色板，留出左侧搜索和右侧的灯塔。 */
@@ -152,8 +152,8 @@
 
 /* 分类与常用链接 */
 .invest-hub .inv-rail {
-  position: relative; display: flex; gap: 4px; margin-top: var(--inv-gap); padding: 6px;
-  overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px;
+  margin-top: var(--inv-gap); padding: 6px;
 }
 .inv-rail a {
   display: flex; flex: 1 0 auto; align-items: center; justify-content: center; gap: 7px;
@@ -162,25 +162,30 @@
 }
 .inv-rail .rf-icon { color: inherit; }
 .inv-rail a:hover { background: var(--rf-wash); }
-.inv-rail a[aria-current] { background: var(--accent-soft); color: var(--accent-ink); }
+.inv-rail a[aria-current] { background: var(--here-soft); color: var(--text-primary); font-weight: 700; }
+.inv-rail a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+@media (max-width: 680px) {
+  .invest-hub .inv-rail { gap: 2px; padding: 4px; }
+  .inv-rail a { flex-direction: column; gap: 4px; min-height: 60px; padding: 4px 0; font-size: clamp(12px, 3.4vw, 14px); }
+  .inv-rail .rf-icon { color: var(--accent); }
+}
 .inv-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
 .inv-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; color: var(--rf-pine); font-size: 13px; font-weight: 600; text-decoration: none; }
 .inv-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .inv-links a[aria-current] { box-shadow: inset 0 -2px var(--rf-gold); color: var(--rf-text); }
+.inv-account-summary { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.inv-account-summary b { color: var(--rf-text); font-variant-numeric: tabular-nums; }
 .inv-index a { font-size: 14px; }
 
-/* 分类标题、目录、研究步骤 */
+/* 分类标题与目录 */
 .inv-body { margin-top: 28px; }
 .inv-body .rf-panel { border-radius: var(--radius-lg); }
 .inv-head { margin-bottom: 0; }
 .inv-head .rf-h2 { font-size: 22px; line-height: 28px; }
-.inv-jump b { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--rf-track); color: var(--rf-text); font-size: 12px; }
 .inv-index { margin-bottom: 12px; }
 .inv-index strong { color: var(--rf-text-small); font-size: 13px; font-weight: 400; }
 .inv-group { margin-top: 26px; }
 #invest-midterm { margin-top: 6px; }
-.inv-stage { display: flex; align-items: center; gap: 9px; margin-bottom: 6px; color: var(--rf-text-small); font-size: 13px; font-weight: 600; }
-.inv-stage b { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-ink); font-size: 12px; }
 .inv-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin-bottom: 10px; }
 .inv-category.is-target > .rf-panel { box-shadow: var(--rf-shadow), inset 0 0 0 1.5px var(--rf-mark); }
 .inv-category .rf-fold { margin: 0; }

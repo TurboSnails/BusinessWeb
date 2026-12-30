@@ -26,8 +26,8 @@ describe('resolveInvestTrail', () => {
     }
   })
 
-  it('不属于投资的页面、/invest 总览与自带面包屑的 /invest/start 没有外框', () => {
-    for (const p of ['/', '/ai', '/ai/ai-skills', '/life', '/about', '/blog', '/nope', '/invest', '/invest/start']) expect(resolveInvestTrail(p), p).toBeNull()
+  it('不属于投资的页面、/invest 总览 没有外框', () => {
+    for (const p of ['/', '/ai', '/ai/ai-skills', '/life', '/about', '/blog', '/nope', '/invest']) expect(resolveInvestTrail(p), p).toBeNull()
   })
 
   it('公司笔记返回对应公司，公司再回对应市场的公司库', () => {

@@ -279,7 +279,7 @@ h1, h2, h3 { margin: 0; color: var(--ink); font-weight: 700; }
 .topbar-meta .pill { background: var(--brandbg); color: var(--brand); border: 1px solid var(--brandline); padding: 1px 8px; border-radius: 99px; margin-right: 6px; }
 .topbar-meta .pill-warn { background: var(--goldbg); color: var(--goldtx); border-color: var(--goldline); }
 .topbar-actions { display: flex; gap: 8px; }
-/* 返回投资目录：与主站面包屑同序（投资 / 指数与基金），窄屏只留直接上级 */
+/* 返回投资目录：与主站面包屑同序（投资 / 指数基金），窄屏只留直接上级 */
 .hub-trail { display: flex; align-items: center; flex: none; gap: 4px; font-size: 12.5px; color: var(--mut); padding-right: 14px; border-right: 1px solid var(--line); }
 .hub-trail a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 4px; border-radius: 6px; color: var(--mut); }
 .hub-trail a:hover { color: var(--brand); background: var(--brandbg); text-decoration: none; }

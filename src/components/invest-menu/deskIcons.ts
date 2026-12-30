@@ -1,7 +1,7 @@
-import { BookOpen, Building2, ChartLine, Flame, FlaskConical, Layers, Network, Newspaper, PieChart, Zap, type LucideIcon } from 'lucide-react'
+import { BookOpen, Building2, ChartLine, ClipboardCheck, Compass, Flame, FlaskConical, Layers, PieChart, Zap, type LucideIcon } from 'lucide-react'
 
-/** 十个投资分类的图标，左侧菜单与投资首页共用 */
+/** 投资首页、侧栏、全站目录与静态工具共用。 */
 export const DESK_ICONS: Record<string, LucideIcon> = {
-  plan: PieChart, company: Building2, industry: Network, midterm: Flame, shortterm: Zap, market: ChartLine,
-  news: Newspaper, funds: Layers, lab: FlaskConical, library: BookOpen,
+  plan: ClipboardCheck, account: PieChart, lab: Compass, market: ChartLine, shortterm: Zap,
+  company: Building2, midterm: Flame, funds: Layers, backtest: FlaskConical, library: BookOpen,
 }

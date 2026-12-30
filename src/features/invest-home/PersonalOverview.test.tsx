@@ -6,7 +6,7 @@ import { KEY, saveBook } from '../decision-quality/storage'
 import { emptyLedger } from '../return-attribution/types'
 import { STORAGE_KEY, serializeBackup } from '../return-attribution/storage'
 import type { ReadResult } from '../research-review/myReview'
-import { PersonalOverview } from './PersonalOverview'
+import { AccountSummary, PersonalOverview } from './PersonalOverview'
 
 const mocks = vi.hoisted(()=>({ calendar:vi.fn(), load:vi.fn(), failure:'' }))
 vi.mock('./useUpcoming',()=>({useUpcoming:mocks.calendar}))
@@ -96,4 +96,7 @@ it('持仓占总资产，期末与基准同窗，不泄露金额，过期提示�
   expect(link('我的持仓账本')).toBe('/invest/returns#positions')
   expect(link('收益归因')).toBe('/invest/returns#performance')
   expect(link('更新估值')).toBe('/invest/returns')
+  const summary = render(<AccountSummary />).container.textContent
+  expect(summary).toMatch(/2026-12-01.*估值待更新.*[+]11.11%.*80.0%.*20.0%/)
+  expect(summary).not.toMatch(/PRIVATE|8000|9000|10,000/)
 })

@@ -52,17 +52,17 @@ describe('InvestHub', () => {
     expect(shortcuts()).toBeTruthy()
     fireEvent.change(input, { target: { value: '财报' } })
     fireEvent.keyDown(input, { key: 'Escape' })
-    expect(screen.getByRole('heading', { name: '市场观察' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: '市场动态' })).toBeTruthy()
     expect((input as HTMLInputElement).value).toBe('')
   })
 
-  it('首屏是今天的事与持仓概况，接着市场、个人工具、仓位规则，作者组合置后，搜索不加载市场区', () => {
+  it('首屏是今天的事与持仓概况，接着市场、个人工具、仓位规则，作者示例放在我的持仓，搜索不加载市场区', () => {
     const { container } = open()
     const market = container.querySelector('#invest-mandate')!
-    const personal = container.querySelector('#invest-personal')!
-    const portfolio = container.querySelector('#invest-portfolio')!
-    const order = [container.querySelector('.rf-hero')!, screen.getByRole('navigation', { name: '投资分类' }),
-      container.querySelector('.hm-panel')!, personal, container.querySelector('#invest-position-rules')!, portfolio]
+    const personal = container.querySelector('#invest-overview')!
+    expect(container.querySelector('#invest-portfolio')).toBeNull()
+    const order = [screen.getByRole('navigation', { name: '投资分类' }), container.querySelector('.rf-hero')!,
+      container.querySelector('.hm-panel')!, personal, container.querySelector('#invest-position-rules')!]
     order.slice(1).forEach((el, i) => expect(order[i].compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING, String(i)).toBeTruthy())
     expect(container.querySelectorAll('.rf-hero')).toHaveLength(1)
     expect(screen.getByRole('link', { name: '打开每日决策' }).getAttribute('href')).toBe('/invest/daily')
@@ -70,7 +70,6 @@ describe('InvestHub', () => {
     expect(market.querySelector('a[href="/invest/strategy"]')).toBeTruthy()
     expect(personal.querySelector('details')).toBeNull()
     expect(screen.getByText('我的持仓账本').closest('a')?.getAttribute('href')).toBe('/invest/returns')
-    expect(within(portfolio as HTMLElement).getByText('作者的模拟持仓').closest('a')?.getAttribute('href')).toBe('/invest/my-plan')
     expect(screen.getByText('策略失效监测').closest('a')?.getAttribute('href')).toBe('/invest/strategy-health')
     expect(screen.getByText('组合底层风险').closest('a')?.getAttribute('href')).toBe('/invest/portfolio-risk')
     expect(screen.getByText('财报验证').closest('a')?.getAttribute('href')).toBe('/invest/decision-quality')
@@ -83,8 +82,8 @@ describe('InvestHub', () => {
 
   it('持仓分组可直接到仓位规则和个人工具，保留选定的市场', () => {
     const { container } = open('/invest?section=plan&market=cn')
-    const nav = within(screen.getByRole('navigation', { name: '持仓与风控分组导航' }))
-    expect(nav.getAllByRole('link').map(a => a.textContent)).toEqual(['市场信号', '我的投资', '仓位规则', '作者示例'])
+    const nav = within(screen.getByRole('navigation', { name: '今日决策分组导航' }))
+    expect(nav.getAllByRole('link').map(a => a.textContent)).toEqual(['市场信号', '我的投资', '仓位规则'])
     const link = nav.getByRole('link', { name: '仓位规则' })
     expect(link.getAttribute('href')).toBe('/invest?section=plan&market=cn#invest-position-rules')
     fireEvent.click(link)
@@ -132,8 +131,8 @@ describe('十个工作区', () => {
   it('导航列出十个工作区，当前项标 aria-current，主入口下方是它的页签', () => {
     const { container } = open('/invest?section=company')
     const nav = within(screen.getByRole('navigation', { name: '投资分类' }))
-    expect(nav.getAllByRole('link').map(a => a.getAttribute('aria-label'))).toEqual(['持仓与风控', '公司研究', '产业链', '热门题材', '短线策略', '市场观察', '新闻与事件', '指数与基金', '策略验证', '方法与档案'])
-    expect(nav.getByRole('link', { name: '公司研究' }).getAttribute('aria-current')).toBe('page')
+    expect(nav.getAllByRole('link').map(a => a.getAttribute('aria-label'))).toEqual(['今日决策', '我的持仓', '选择策略', '市场动态', '短线复盘', '选股估值', '题材跟踪', '指数基金', '回测验证', '方法与档案'])
+    expect(nav.getByRole('link', { name: '选股估值' }).getAttribute('aria-current')).toBe('page')
     const candidates = container.querySelector('#invest-candidates')!
     const subs = within(candidates.querySelector('.inv-subs')!).getAllByRole('link').map(a => a.getAttribute('href'))
     expect(subs).toEqual(['/candidates?tab=research', '/radar'])
@@ -141,9 +140,8 @@ describe('十个工作区', () => {
   })
 
   it.each([
-    ['industry', '产业链', '/industry-landscape'],
-    ['midterm', '热门题材', '/invest/mid-term/ai'],
-    ['shortterm', '短线策略', '/invest/short-term-theme'],
+    ['midterm', '题材跟踪', '/invest/mid-term/ai'],
+    ['shortterm', '短线复盘', '/invest/short-term-theme'],
   ])('%s 是独立一级入口，旧公司研究锚点也选中新分类', (id, title, path) => {
     const { container } = open('/invest?section=company')
     const nav = within(screen.getByRole('navigation', { name: '投资分类' }))
@@ -161,37 +159,40 @@ describe('十个工作区', () => {
     expect(legacy.container.querySelector('#invest-' + id + '.is-target')).toBeTruthy()
   })
 
-  it('公司研究按发现、估值、验证分段，顶部有行内步骤锚点，不再另放持仓条', () => {
+  it('选股估值按筛选、查公司、估价的顺序导航，点击定位到本组', () => {
     const { container } = open('/invest?section=company')
-    expect([...container.querySelectorAll('.inv-stage')].map(n => n.textContent)).toEqual(['1发现', '2估值', '3验证'])
-    const jump = within(screen.getByRole('navigation', { name: '公司研究的研究步骤' }))
-    expect(jump.getAllByRole('link').map(a => a.textContent)).toEqual(['1发现', '2估值', '3验证'])
+    const jump = within(screen.getByRole('navigation', { name: '选股估值分组导航' }))
     expect(jump.getAllByRole('link').map(a => a.getAttribute('href'))).toEqual([
-      '/invest?section=company#invest-research', '/invest?section=company#invest-tools', '/invest?section=company#invest-candidates',
+      '/invest?section=company#invest-candidates', '/invest?section=company#invest-research', '/invest?section=company#invest-tools',
     ])
-    expect(container.querySelector('.inv-holdbar')).toBeNull()
-    cleanup()
-    expect(screen.queryByRole('navigation', { name: /研究步骤/ })).toBeNull()
-    expect(open('/invest').container.querySelector('.inv-jump')).toBeNull()
-  })
-
-  it('同一阶段的 ETF 实验和信号可分别从目录直达', () => {
-    const { container } = open('/invest?section=lab')
-    const nav = within(screen.getByRole('navigation', { name: '策略验证分组导航' }))
-    for (const [name, id] of [['ETF 择时实验', 'lab-observe'], ['ETF 信号观察', 'signals']]) {
-      const link = nav.getByRole('link', { name })
-      expect(link.getAttribute('href')).toBe('/invest?section=lab#invest-' + id)
-      fireEvent.click(link)
-      expect(link.getAttribute('aria-current')).toBe('location')
-      expect(container.querySelector('.inv-category.is-target h3')?.textContent).toBe(name)
-    }
-  })
-
-  it('点步骤锚点后定位到那一组并标出，工作区不变', () => {
-    const { container } = open('/invest?section=company')
-    fireEvent.click(within(screen.getByRole('navigation', { name: '公司研究的研究步骤' })).getByRole('link', { name: '2估值' }))
+    fireEvent.click(jump.getByRole('link', { name: '估算合理价格' }))
     expect(container.querySelector('#invest-tools.is-target')).toBeTruthy()
     expect(container.querySelector('#invest-candidates')).toBeTruthy()
+  })
+
+  it('我的持仓先列本机记录，窄屏作者示例单独折叠，旧锚点可展开', () => {
+    const { container } = open('/invest?section=account')
+    expect(container.querySelector('#invest-personal a[href="/invest/returns"]')).toBeTruthy()
+    const quick = within(screen.getByRole('navigation', { name: '持仓快捷入口' }))
+    expect(quick.getByRole('link', { name: '我的持仓账本' }).getAttribute('href')).toBe('/invest/returns')
+    expect(quick.getByRole('link', { name: '作者的模拟持仓' }).getAttribute('href')).toBe('/invest/my-plan')
+    const portfolio = container.querySelector<HTMLDetailsElement>('#invest-portfolio details')!
+    expect(portfolio.open).toBe(false)
+    expect(portfolio.querySelector('a[href="/invest/my-plan"]')).toBeTruthy()
+    cleanup()
+    expect(open('/invest?section=plan#invest-portfolio').container.querySelector<HTMLDetailsElement>('#invest-portfolio details')?.open).toBe(true)
+  })
+
+  it.each([
+    ['ETF 择时实验', 'lab-observe', '回测验证'],
+    ['ETF 信号观察', 'signals', '指数基金'],
+    ['产业链与竞争', 'industry', '题材跟踪'],
+    ['财经要闻', 'news', '市场动态'],
+  ])('旧链接中的 %s 可定位到新分类，目录与当前页面一致', (name, id, title) => {
+    const { container } = open('/invest?section=lab#invest-' + id)
+    const nav = within(screen.getByRole('navigation', { name: title + '分组导航' }))
+    expect(nav.getByRole('link', { name }).getAttribute('aria-current')).toBe('location')
+    expect(container.querySelector('.inv-category.is-target h3')?.textContent).toBe(name)
   })
 
   it('旧 ?section=tools / follow 定位到公司研究对应的组', () => {
@@ -236,8 +237,8 @@ describe('投资内深层搜索', () => {
     const links = [...deep.querySelectorAll('a')].map(a => a.getAttribute('href'))
     expect(links).toEqual(['/invest/us-data?tab=darkpool', '/first-book/dark-pool'])
     expect(deep.textContent).toContain('在「美股数据中心」')
-    expect(deep.textContent).toContain('公司研究 · 公司研究与数据')
-    expect(deep.textContent).toContain('方法与档案 · 投资方法')
+    expect(deep.textContent).toContain('选股估值 · 查公司与财报')
+    expect(deep.textContent).toContain('方法与档案 · 入门与投资流程')
     expect(container.querySelector('.inv-list--results a[href="/invest/us-data"]')).toBeTruthy()
     expect(screen.getByRole('status').textContent).toContain('另有 2 条页签、章节与研究')
     // 标题直接命中的深层结果排在仅靠说明命中的页面入口之前
@@ -253,7 +254,7 @@ describe('投资内深层搜索', () => {
     expect(screen.getByRole('status').textContent).toBe('找到 1 条页签、章节与研究')
     const hit = container.querySelector('.inv-deep a[href="/market-mood/lhb"]')!
     expect(hit.textContent).toContain('在「开盘啦」')
-    expect(hit.textContent).toContain('市场观察 · A 股复盘')
+    expect(hit.textContent).toContain('短线复盘 · A 股复盘')
   })
 
   it('索引载入失败时保留基础搜索并提示', async () => {

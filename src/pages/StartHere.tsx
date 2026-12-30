@@ -150,14 +150,6 @@ export default function StartHere(): JSX.Element {
 
   return (
     <Page className="invest-start">
-      <nav className="breadcrumb is-breadcrumb" aria-label="面包屑">
-        <Link to="/">Live</Link>
-        <span aria-hidden="true">›</span>
-        <Link to="/invest">投资</Link>
-        <span aria-hidden="true">›</span>
-        <span className="breadcrumb__current">从这里开始</span>
-      </nav>
-
       <header className="page-head is-head">
         <h1 data-scene="portfolio">从这里开始</h1>
         <p>先确认该不该投，再决定投什么、投多少、什么时候检查。</p>

@@ -1,23 +1,18 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import {
-  ArrowRight, BookOpen, BriefcaseBusiness, Building2, ChartLine, ChevronDown, ChevronRight, ChevronsDownUp,
-  ChevronsUpDown, Compass, Flame, FlaskConical, Flower2, History, Layers, LayoutGrid, Network, Newspaper,
-  NotebookPen, Search, SearchX, Workflow, X, Zap,
+  ArrowRight, ChevronDown, ChevronRight, ChevronsDownUp, ChevronsUpDown, Compass, Flower2,
+  History, LayoutGrid, Network, NotebookPen, Search, SearchX, X,
 } from 'lucide-react'
 import { Dialog, Page } from '../components/ui'
 import { LakeHeader } from '../features/sky/LakeHeader'
 import SmartLink from '../components/SmartLink'
-import { INVEST_DESKS, SEARCHABLE_PAGES, investSearchExtras, searchPages, type SearchablePage } from '../data/siteMap'
+import { DESK_ICONS } from '../components/invest-menu/deskIcons'
+import { INVEST_DESKS, resolveInvestTarget, SEARCHABLE_PAGES, investSearchExtras, searchPages, type SearchablePage } from '../data/siteMap'
 import '../styles/directory.css'
 
-const icons: Record<string, typeof Search> = {
-  plan: BriefcaseBusiness, company: Building2, industry: Workflow, midterm: Flame, shortterm: Zap, market: ChartLine, news: Newspaper, funds: Layers, lab: FlaskConical, library: BookOpen,
-}
-// 旧版 ?section= 参数：估值分析、候选与跟踪已并入公司研究
-const legacySection: Record<string, string> = { tools: 'company', follow: 'company' }
 const categories = [
-  ...INVEST_DESKS.map(({ id, title }) => ({ id, title, icon: icons[id] })),
+  ...INVEST_DESKS.map(({ id, title }) => ({ id, title, icon: DESK_ICONS[id] })),
   { id: 'ai', title: 'AI实验室', icon: Network },
   { id: 'life', title: '自由之路', icon: Flower2 },
   { id: 'read', title: '阅读与笔记', icon: NotebookPen },
@@ -43,8 +38,8 @@ function categoryOf(page: SearchablePage): string {
   const [base] = page.path.split('?')
   if (base === '/ai' || base.startsWith('/ai/')) return 'ai'
   if (base === '/life' || base.startsWith('/life/')) return 'life'
-  if (base === '/invest' || base === '/invest/start') return 'plan'
-  if (base === '/grid-trading/records') return 'funds'
+  if (base === '/invest') return 'plan'
+  if (base === '/grid-trading/records') return 'backtest'
   if (base === '/first-book/slow-is-fast') return 'library'
   return sections.get(page.path) ?? sections.get(base) ?? 'read'
 }
@@ -76,7 +71,8 @@ function DirectoryLinks({ items, browsing }: { items: SearchablePage[]; browsing
 export default function Directory(): JSX.Element {
   const [params, setParams] = useSearchParams()
   const section = params.get('section') ?? ''
-  const selected = categories.find(c => c.id === (legacySection[section] ?? section)) ?? all
+  const target = resolveInvestTarget(section, '')
+  const selected = categories.find(c => c.id === (target.groupId ? target.desk.id : section)) ?? all
   const input = useRef<HTMLInputElement>(null)
   const list = useRef<HTMLDivElement>(null)
   const [pickerOpen, setPickerOpen] = useState(false)

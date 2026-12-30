@@ -15,7 +15,7 @@ describe('全站目录', () => {
   it('每个登记入口只列一次，保留独立工具和查询串，标出访问条件', () => {
     const list = openDirectory()
     const paths = list.getAllByRole('link').map(a => a.getAttribute('href'))
-    const first = within(list.getByRole('region', { name: '持仓与风控' })).getAllByRole('link')[0]
+    const first = within(list.getByRole('region', { name: '方法与档案' })).getAllByRole('link')[0]
     expect(first.textContent).toBe('第一次来？先用 5 分钟看看自己适合哪条投资路线')
     expect(first.getAttribute('href')).toBe('/invest/start')
     expect(paths.sort()).toEqual(SEARCHABLE_PAGES.map(p => p.path).filter(p => p !== '/directory').sort())
@@ -41,7 +41,7 @@ describe('全站目录', () => {
     const entries = list.getAllByRole('link')
     expect(screen.getByRole('heading', { name: '全站目录', level: 1 })).toBeTruthy()
     expect(screen.getByText(`${sections.length} 个分类，${entries.length} 个入口`)).toBeTruthy()
-    fireEvent.click(list.getByRole('button', { name: /公司研究/, expanded: true }))
+    fireEvent.click(list.getByRole('button', { name: /选股估值/, expanded: true }))
     expect(list.queryByRole('link', { name: '候选池' })).toBeNull()
     expect(list.getByRole('link', { name: '指数估值' })).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: '收起全部' }))
@@ -56,8 +56,8 @@ describe('全站目录', () => {
   it('当前分类无结果时可跨分类查看，保留关键词与各分类的匹配数', () => {
     const list = openDirectory('/directory?section=funds&q=gsyj')
     const filters = within(screen.getByRole('group', { name: '按用途筛选' }))
-    expect(filters.getByRole('button', { name: '指数与基金', pressed: true }).textContent).toContain('0')
-    expect(filters.getByRole('button', { name: '公司研究' }).textContent).toContain('1')
+    expect(filters.getByRole('button', { name: '指数基金', pressed: true }).textContent).toContain('0')
+    expect(filters.getByRole('button', { name: '选股估值' }).textContent).toContain('1')
     expect(list.queryAllByRole('link')).toHaveLength(0)
     fireEvent.click(list.getByRole('button', { name: /查看其他分类/ }))
     expect((screen.getByRole('searchbox') as HTMLInputElement).value).toBe('gsyj')
@@ -74,7 +74,7 @@ describe('全站目录', () => {
     fireEvent.keyDown(document, { key: 'Escape' })
     expect(document.activeElement).toBe(choose)
     fireEvent.click(choose)
-    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: '公司研究' }))
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: '选股估值' }))
     expect(screen.queryByRole('dialog')).toBeNull()
     expect(list.queryByRole('link', { name: '候选池' })).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: '清除搜索' }))
@@ -86,7 +86,7 @@ describe('全站目录', () => {
   it('连续选择分类和输入拼音时保留两项条件', () => {
     const list = openDirectory()
     const box = screen.getByRole('searchbox') as HTMLInputElement
-    const category = screen.getByRole('button', { name: '指数与基金' })
+    const category = screen.getByRole('button', { name: '指数基金' })
     act(() => {
       fireEvent.click(category)
       fireEvent.change(box, { target: { value: 'bgqyys' } })
@@ -99,7 +99,7 @@ describe('全站目录', () => {
   it('投资工作区各有一个目录分类，旧 section=tools / follow 落到公司研究，旧页名可搜', () => {
     openDirectory()
     const filters = within(screen.getByRole('group', { name: '按用途筛选' }))
-    for (const name of ['持仓与风控', '公司研究', '产业链', '热门题材', '短线策略', '市场观察', '指数与基金', '策略验证', '方法与档案']) expect(filters.getByRole('button', { name })).toBeTruthy()
+    for (const name of ['今日决策', '我的持仓', '选择策略', '市场动态', '短线复盘', '选股估值', '题材跟踪', '指数基金', '回测验证', '方法与档案']) expect(filters.getByRole('button', { name })).toBeTruthy()
     cleanup()
     const legacy = openDirectory('/directory?section=follow')
     expect(legacy.getByText('候选池')).toBeTruthy()

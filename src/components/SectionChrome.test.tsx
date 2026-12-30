@@ -103,8 +103,8 @@ describe('SectionChrome 面包屑', () => {
     expect(screen.queryByRole('note')).toBeNull()
   })
 
-  it('/invest 本身、首页、/invest/start、/ai、未知路径都不渲染', () => {
-    for (const p of ['/invest', '/', '/invest/start', '/ai', '/life', '/about', '/nope']) {
+  it('/invest 本身、首页、/ai、未知路径都不渲染', () => {
+    for (const p of ['/invest', '/', '/ai', '/life', '/about', '/nope']) {
       const { container, unmount } = renderAt(p)
       expect(container.innerHTML, p).toBe('')
       unmount()

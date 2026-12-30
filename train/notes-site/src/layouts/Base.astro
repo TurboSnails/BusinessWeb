@@ -43,13 +43,13 @@ const TABS = [
   { href: href('lab/grid-trading/'), label: '网格计算器', active: isGridCalc },
 ];
 
-// 层级与主站 SectionChrome 一致：投资 / 指数与基金 / 交易与模拟 / Train 策略 / 网格列表 / 明细或分钟线。
+// 层级与主站 SectionChrome 一致：投资 / 回测验证 / 网格与交易模拟 / Train 策略 / 网格列表 / 明细或分钟线。
 // 没有 to 的是当前页；窄屏只显示直接上级与当前页，「完整路径」展开全部。
 type Crumb = { label: string; to?: string };
 const trunk: Crumb[] = [
   { label: '投资', to: `${mainSite}invest` },
-  { label: '指数与基金', to: `${mainSite}invest?section=funds` },
-  { label: '交易与模拟', to: `${mainSite}invest?section=funds#invest-execution` },
+  { label: '回测验证', to: `${mainSite}invest?section=backtest` },
+  { label: '网格与交易模拟', to: `${mainSite}invest?section=backtest#invest-execution` },
 ];
 const trainCrumb: Crumb = { label: 'Train 策略', to: href('lab/etf-review/') };
 const listCrumb: Crumb = { label: '网格列表', to: href('lab/grid-trading/saved/') };

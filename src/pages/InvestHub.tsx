@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Details } from '../components/ui/Details'
 import { Link, useLocation, useNavigate, useNavigationType } from 'react-router-dom'
 import {
   Activity, Archive, ArrowLeftRight, Banknote, BookOpen, Bot, BriefcaseBusiness,
@@ -9,19 +8,20 @@ import {
   Microscope, Network, Newspaper, NotebookPen, PanelTop, PieChart, Radar, RefreshCw, Scale, Search, ShieldCheck,
   Sparkles, Star, Target, Telescope, Timer, TrendingUp, Wallet, Waves, X, type LucideIcon, Zap,
 } from 'lucide-react'
+import { useWideOpen } from '../hooks/useWideOpen'
 import { useListReturn } from '../hooks/useListReturn'
 import SmartLink from '../components/SmartLink'
 import { DESK_ICONS } from '../components/invest-menu/deskIcons'
 import { CompanyIcon } from '../components/CompanyIcon'
 import { Page } from '../components/ui'
-import { INVEST_DESKS, INVEST_GROUPS, SEARCHABLE_PAGES, investSearchExtras, resolveInvestTarget, searchPages, type HubGroup, type HubLink, type SearchablePage } from '../data/siteMap'
+import { INVEST_DESKS, INVEST_GROUPS, SEARCHABLE_PAGES, deskOfGroup, investSearchExtras, resolveInvestTarget, searchPages, type HubGroup, type HubLink, type SearchablePage } from '../data/siteMap'
 import { isAbsoluteUrl, withBase } from '../data/notesLinks'
 import { OWNER_LINES, OWNER_SLOTS } from '../features/investment-plan/ownerPortfolio'
 import { readLocalCandidates } from '../features/research-review/myReview'
 import { HomeMarket } from '../features/invest-desk/HomeMarket'
 import { HomeHero } from '../features/invest-home/HomeHero'
 import { DailyActions } from '../features/strategy-guide/DailyActions'
-import { PersonalOverview } from '../features/invest-home/PersonalOverview'
+import { AccountSummary, PersonalOverview } from '../features/invest-home/PersonalOverview'
 import { Lake } from '../features/sky/Lake'
 import { useSky } from '../features/sky/useSky'
 import { cnDate } from '../utils/almanac'
@@ -36,7 +36,7 @@ const ShortTermDesk = React.lazy(() => import('../features/short-term-theme/Shor
 
 const planSections = [
   // 与今日决策和日程下方的页面顺序一致
-  ['mandate', '市场信号'], ['personal', '我的投资'], ['position-rules', '仓位规则'], ['portfolio', '作者示例'],
+  ['mandate', '市场信号'], ['overview', '我的投资'], ['position-rules', '仓位规则'],
 ] as const
 
 function InvestMast({ query, filter, mine }: { query: string; filter: (q: string) => void; mine: number }) {
@@ -76,19 +76,8 @@ function InvestMast({ query, filter, mine }: { query: string; filter: (q: string
   )
 }
 
-/** 窄屏仅滚动分类栏，让选中项可见，保留页面的纵向阅读位置。 */
 function InvestCategories({ current }: { current: string }) {
-  const rail = useRef<HTMLElement>(null)
-  useEffect(() => {
-    const nav = rail.current
-    const active = nav?.querySelector<HTMLElement>('[aria-current]')
-    if (!nav || !active) return
-    const reveal = () => { nav.scrollLeft = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2 }
-    reveal()
-    window.addEventListener('resize', reveal)
-    return () => window.removeEventListener('resize', reveal)
-  }, [current])
-  return <nav ref={rail} className="rf-panel inv-rail" aria-label="投资分类">
+  return <nav className="rf-panel inv-rail" aria-label="投资分类">
     {INVEST_DESKS.map(d => {
       const Icon = DESK_ICONS[d.id]
       return <Link key={d.id} to={'?section=' + d.id} preventScrollReset aria-label={d.title} aria-current={current === d.id ? 'page' : undefined}>
@@ -102,6 +91,8 @@ function InvestCategories({ current }: { current: string }) {
 const entryIcons: Record<string, LucideIcon> = {
   '/candidates?tab=research': ListChecks, '/radar': Radar, '/earnings': CalendarDays, '/invest/news': Newspaper, '/invest/macro-calendar': Landmark,
   '/invest/index-valuation?tab=bogle': Calculator, '/monitor?tab=market-cycle': RefreshCw,
+  '/invest/returns': ChartLine, '/invest/portfolio-risk': ShieldCheck, '/invest/my-plan?view=local': ListChecks,
+  '/invest/decision-quality': Target, '/invest/playbook': ClipboardCheck,
   '/invest/my-rules': ShieldCheck, '/investment-plan-2026': CalendarDays, '/invest/my-plan': PieChart,
   '/research-notes': Building2, '/invest/us-data': Database, '/invest/national-team': Landmark,
   '/industry-landscape': Factory, '/future-trends': Telescope, '/invest/narrative': Waves,
@@ -127,7 +118,6 @@ const entryIcons: Record<string, LucideIcon> = {
 interface HubItem extends SearchablePage { short?: string }
 
 const entryTitle = (link: HubLink) => {
-  if (link.path === '/invest/my-rules') return '作者的策略'
   if (link.path === '/research-notes') return '公司库与个股查询'
   return link.label
 }
@@ -140,10 +130,10 @@ const searchable = INVEST_DESKS.flatMap(desk => desk.groups.flatMap(group => gro
     ...page, path: link.path, label: entryTitle(link), group: desk.title + ' · ' + group.title, short: entryDetail(link),
     desc: [link.short, link.desc, page?.label, investSearchExtras(link.path, group.id)].join(' '),
   }
-}))).concat([{ ...pages.get('/invest/start')!, short: undefined, desc: '入门自测 新手 定投 从这里开始' }]) as HubItem[]
+}))) as HubItem[]
 
 // 页面入口组已列出的地址，深层结果不再重复
-const HUB_PATHS: ReadonlySet<string> = new Set([...INVEST_GROUPS.flatMap(g => g.links.map(l => l.path)), '/invest/start'])
+const HUB_PATHS: ReadonlySet<string> = new Set(INVEST_GROUPS.flatMap(g => g.links.map(l => l.path)))
 
 function Arrow() {
   return <ChevronRight className="inv-go" size={16} aria-hidden="true" />
@@ -204,6 +194,22 @@ function GroupEntries({ group }: { group: HubGroup }) {
   </ul>
 }
 
+function FoldedGroup({ group, targeted }: { group: HubGroup; targeted: boolean }) {
+  // 电脑端默认展开模拟组合，停更资料默认收起。读者操作过的以本机选择为准。
+  const fold = useWideOpen('group-' + group.id, targeted, group.collapsed)
+  return <details className="rf-panel rf-fold" {...fold}>
+    <summary>
+      <span className="rf-mono">{group.collapsed ? <Archive className="rf-icon" aria-hidden="true" /> : <PieChart className="rf-icon" aria-hidden="true" />}</span>
+      <span>
+        <strong>{group.title} · {group.links.length} 项</strong>
+        {group.hint && <small className="rf-sub">{group.hint}</small>}
+      </span>
+      <ChevronRight className="rf-chevron" size={16} aria-hidden="true" />
+    </summary>
+    <GroupEntries group={group} />
+  </details>
+}
+
 export default function InvestHub(): JSX.Element {
   const { search, hash, key } = useLocation()
   const navType = useNavigationType()
@@ -228,9 +234,8 @@ export default function InvestHub(): JSX.Element {
       window.removeEventListener('storage', refresh)
     }
   }, [])
-  const anchor = hash === '#invest-annex-title' ? 'verify' : hash.replace(/^#invest-/, '')
-  const { desk, groupId: resolvedGroup } = resolveInvestTarget(params.get('section'), anchor)
-  const groupId = desk.id === 'plan' && anchor === 'position-rules' ? anchor : resolvedGroup
+  const anchor = hash.replace(/^#invest-/, '')
+  const { desk, groupId } = resolveInvestTarget(params.get('section'), anchor)
   const results = useMemo(() => query.trim() ? searchPages(query, searchable) as HubItem[] : null, [query])
   const { state: deepIndex, retry } = useDeepIndex(query.trim())
   const company = useCompanyCodes(query.trim())
@@ -241,7 +246,7 @@ export default function InvestHub(): JSX.Element {
     const holding = OWNER_LINES.find(l => l.code === query.trim().toUpperCase())
     if (!codes.length && holding) {
       codes.push({ path: '/invest/us-data?tab=stock&s=' + encodeURIComponent(holding.code),
-        title: holding.code + ' ' + holding.name, kind: '持仓行情', where: '市场观察 · 美股数据中心', strong: true })
+        title: holding.code + ' ' + holding.name, kind: '持仓行情', where: `${deskOfGroup('research')?.title} · 美股数据中心`, strong: true })
     }
     return codes
   }, [companies, query])
@@ -257,16 +262,20 @@ export default function InvestHub(): JSX.Element {
   const shown = expanded ? deep : deep.slice(0, DEEP_LIMIT)
   const navigate = useNavigate()
   function filter(q: string) {
-    const next = new URLSearchParams()
-    if (desk.id !== 'plan' || params.has('section')) next.set('section', desk.id)
-    if (desk.id === 'plan' && params.has('market')) next.set('market',params.get('market')!)
+    const next = new URLSearchParams(params)
     if (q) next.set('q', q)
+    else next.delete('q')
     navigate({ search: next.toString(), hash }, { replace: true, preventScrollReset: true })
   }
 
-  // 旧的 ?section=tools / follow、步骤跳转和 #invest-<组> 锚点：滚到对应的组
+  // 题材与短线面板异步展开后，下面的产业链或复盘入口会下移。面板挂载时再校准一次。
+  const alignAfterLoad = useCallback((panel: HTMLDivElement | null) => {
+    if (panel && (groupId === 'industry' || groupId === 'third-party')) {
+      document.getElementById('invest-' + groupId)?.scrollIntoView?.({ block: 'start' })
+    }
+  }, [groupId])
   useEffect(() => {
-    if (results || (desk.id === 'midterm' && navType === 'REPLACE')) return
+    if (results || (desk.id === 'midterm' && navType === 'REPLACE' && !groupId)) return
     // 在原位置切换市场，不把已滚动的页面拉回顶部。
     if (desk.id === 'plan' && navType === 'REPLACE' && !groupId) return
     if (groupId) {
@@ -277,11 +286,6 @@ export default function InvestHub(): JSX.Element {
     }
   }, [desk.id, groupId, results, key, navType, hash])
 
-  // 研究步骤（相邻同名的组并为一步）：{ 名称, 第一个组 }
-  const steps = desk.groups.flatMap(g => {
-    const name = desk.stages?.[g.id]
-    return name && !desk.groups.slice(0, desk.groups.indexOf(g)).some(x => desk.stages?.[x.id] === name) ? [{ name, first: g.id }] : []
-  })
   const strong = results?.filter(r => titleMatches(query, r.label, r.p)) ?? []
   const weak = results?.filter(r => !strong.includes(r)) ?? []
   const deepFirst = deep.some(h => h.strong)
@@ -327,30 +331,36 @@ export default function InvestHub(): JSX.Element {
   return (
     <Page className="rf hub-page invest-hub">
       <InvestMast query={query} filter={filter} mine={mine} />
-      {desk.id === 'plan' && !results && <HomeHero onDecisionReady={onDecisionReady} />}
       {!results && <InvestCategories current={desk.id} />}
+      {desk.id === 'plan' && !results && <HomeHero onDecisionReady={onDecisionReady} />}
       {!results && (desk.id === 'plan' || desk.id === 'lab') && <DailyActions key={desk.id} compact enabled={desk.id === 'lab' || decisionReady} />}
       <div className="inv-body" ref={list.root} onClickCapture={e => (results || desk.id === 'midterm') && list.remember(e, { expanded })}>
           <div className="rf-head inv-head">
             <h2 className="rf-h2">{results ? '搜索结果' : desk.title}</h2>
             {!results && desk.id === 'plan' && <nav className="inv-links" aria-label="持仓快捷入口">
               <Link to="/invest/strategies">策略总览</Link>
+              <Link to="?section=account">我的持仓</Link>
               <Link to="/invest/returns">持仓账本</Link>
               <Link to="/invest/portfolio-risk">组合风险</Link>
             </nav>}
-            {!results && steps.length > 1 && <nav className="inv-links inv-jump" aria-label={desk.title + '的研究步骤'}>
-              {steps.map((step, i) => <Link key={step.name} to={{ search: '?section=' + desk.id, hash: '#invest-' + step.first }} preventScrollReset><b>{i + 1}</b>{step.name}</Link>)}
+            {!results && desk.id === 'account' && <nav className="inv-links" aria-label="持仓快捷入口">
+              <Link to="/invest/returns">我的持仓账本</Link>
+              <Link to="/invest/my-plan">作者的模拟持仓</Link>
+            </nav>}
+            {!results && desk.id === 'lab' && <nav className="inv-links" aria-label="策略研究入口">
+              <Link to="?section=shortterm">短线复盘</Link>
+              <Link to="?section=backtest">回测验证</Link>
             </nav>}
           </div>
-          {!results && desk.id !== 'plan' && desk.id !== 'midterm' && <p className="rf-sub inv-question">{desk.question}</p>}
-          {!results && desk.groups.length > 1 && (
+          {!results && (desk.id === 'account' ? <AccountSummary /> : <p className="rf-sub inv-question">{desk.question}</p>)}
+          {!results && (desk.id === 'plan' || desk.groups.length > 1) && (
             <nav className="inv-links inv-index" aria-label={desk.title + '分组导航'}>
               <strong className="rf-sub">本页目录</strong>
               {desk.id === 'plan' ? planSections.map(([id, title]) => (
                 <Link key={id} to={{ search, hash: '#invest-' + id }} preventScrollReset
                   aria-current={groupId === id ? 'location' : undefined}>{title}</Link>
               )) : desk.groups.map(group => (
-                <Link key={group.id} to={{ search: '?section=' + desk.id, hash: '#invest-' + group.id }}
+                <Link key={group.id} to={{ search, hash: '#invest-' + group.id }}
                   preventScrollReset aria-current={groupId === group.id ? 'location' : undefined}>
                   <span>{group.title}</span>
                   <span className="rf-sub" aria-hidden="true">{group.links.length}</span>
@@ -379,41 +389,25 @@ export default function InvestHub(): JSX.Element {
               {resultList(weak)}
             </>}
             {!deepFirst && deepSection}
-          </> : desk.id === 'midterm' ? (
-            <section id="invest-midterm" className={'inv-group' + (groupId === 'midterm' ? ' is-target' : '')} aria-label="热门题材研究">
-              <React.Suspense fallback={<GroupEntries group={desk.groups[0]} />}>
-                <TopicDesk />
-              </React.Suspense>
-            </section>
-          ) : <>
+          </> : <>
             {desk.id === 'plan' && <div id="invest-mandate">
               <HomeMarket enabled={decisionReady}><PersonalOverview candidates={candidates} enabled={decisionReady} /></HomeMarket>
             </div>}
             {desk.groups.map(group => {
-              if (group.id === 'personal' || group.id === 'mandate') return null
-              const stageIndex = steps.findIndex(step => step.first === group.id)
-              return <section key={group.id} id={'invest-' + group.id}
+              if (group.id === 'mandate') return null
+              return <section key={group.id} id={'invest-' + group.id} aria-label={group.title}
                 className={'inv-group inv-category' + (groupId === group.id ? ' is-target' : '')}>
-                {stageIndex >= 0 && <p className="inv-stage"><b>{stageIndex + 1}</b>{steps[stageIndex].name}</p>}
                 {group.collapsed || group.id === 'portfolio'
-                  ? <Details foldId={`group-${group.id}`} className="rf-panel rf-fold" open={group.id === groupId}>
-                      <summary>
-                        <span className="rf-mono">{group.collapsed ? <Archive className="rf-icon" aria-hidden="true" /> : <PieChart className="rf-icon" aria-hidden="true" />}</span>
-                        <span>
-                          <strong>{group.title} · {group.links.length} 项</strong>
-                          {group.hint && <small className="rf-sub">{group.hint}</small>}
-                        </span>
-                        <ChevronRight className="rf-chevron" size={16} aria-hidden="true" />
-                      </summary>
-                      <GroupEntries group={group} />
-                    </Details>
+                  ? <FoldedGroup group={group} targeted={group.id === groupId} />
                   : <>
                       <div className="inv-heading">
                         <h3 className="rf-h2">{group.title}</h3>
                         {group.hint && <p className="rf-sub">{group.hint}</p>}
                       </div>
-                      <div className="rf-panel"><GroupEntries group={group} /></div>
-                      {group.id === 'shortterm' && <React.Suspense fallback={null}><ShortTermDesk /></React.Suspense>}
+                      {group.id === 'midterm'
+                        ? <React.Suspense fallback={<GroupEntries group={group} />}><div ref={alignAfterLoad}><TopicDesk /></div></React.Suspense>
+                        : <div className="rf-panel"><GroupEntries group={group} /></div>}
+                      {group.id === 'shortterm' && <React.Suspense fallback={null}><div ref={alignAfterLoad}><ShortTermDesk /></div></React.Suspense>}
                     </>}
               </section>
             })}

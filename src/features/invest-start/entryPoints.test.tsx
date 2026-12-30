@@ -28,10 +28,10 @@ describe('/invest/start 的入口', () => {
     expect(screen.getByRole('link', { name: '入门自测' }).getAttribute('href')).toBe('/invest/start')
   })
 
-  it('进 ⌘K 搜索（开始 / 新手 / 入门 / 定投都能找到），但不进 INVEST_GROUPS 与导航', () => {
+  it('进 ⌘K 搜索（开始 / 新手 / 入门 / 定投都能找到），列入学习分组且不重复占用顶栏', () => {
     expect(SEARCHABLE_PAGES.filter(p => p.path === '/invest/start')).toHaveLength(1)
     for (const q of ['开始', '新手', '入门', '定投']) expect(searchPages(q).map(p => p.path)).toContain('/invest/start')
-    expect(INVEST_GROUPS.flatMap(g => g.links).some(l => l.path === '/invest/start')).toBe(false)
+    expect(INVEST_GROUPS.find(g => g.id === 'rules')?.links[0].path).toBe('/invest/start')
     expect(NAV_ITEMS.some(i => i.path === '/invest/start')).toBe(false)
   })
 

@@ -261,7 +261,7 @@ describe('中线题材', () => {
 
   it('热门题材总览支持按产业、公司代码和事件过滤，并定位到对应的详情', async () => {
     render(<MemoryRouter initialEntries={['/invest?section=midterm']}><InvestHub /></MemoryRouter>)
-    const desk = within(screen.getByRole('region', { name: '热门题材研究' }))
+    const desk = within(screen.getByRole('region', { name: '中线题材' }))
     fireEvent.click(await desk.findByRole('button', { name: /医药健康/ }))
     expect(desk.getAllByRole('link')).toHaveLength(2)
     expect(desk.getByText(briefs.oncology.watch)).toBeTruthy()

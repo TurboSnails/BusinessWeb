@@ -31,21 +31,21 @@ describe('resolveInvestPlace', () => {
     expect(place('/invest#invest-funds')?.deskId).toBe('funds')
     expect(place('/invest?q=NVDA')?.deskId).toBeNull()
   })
-  it('公司详情高亮公司研究；入门自测有菜单但不高亮；非投资页没有菜单', () => {
+  it('公司详情高亮选股估值，入门自测归入方法与档案；非投资页没有菜单', () => {
     expect(place('/research-notes/us/NVDA')).toMatchObject({ deskId: 'company', path: '/research-notes', exact: false })
-    expect(place('/invest/start')).toMatchObject({ deskId: null })
+    expect(place('/invest/start')).toMatchObject({ deskId: 'library', path: '/invest/start' })
     for (const path of ['/', '/blog', '/ai', '/life', '/about']) expect(place(path), path).toBeNull()
   })
 })
 
 describe('InvestShell', () => {
-  it('投资首页显示所有分类，主动选择持仓与风控后才展开', () => {
+  it('投资首页显示所有分类，主动选择今日决策后才展开', () => {
     renderAt('/invest')
     const nav = within(menu())
     expect(nav.getByRole('link', { name: '投资首页' }).getAttribute('aria-current')).toBe('page')
     expect(nav.getAllByRole('button', { expanded: false })).toHaveLength(INVEST_DESKS.length)
-    fireEvent.click(nav.getByRole('link', { name: '持仓与风控' }))
-    expect(nav.getByRole('button', { expanded: true }).getAttribute('aria-label')).toBe('收起持仓与风控')
+    fireEvent.click(nav.getByRole('link', { name: '今日决策' }))
+    expect(nav.getByRole('button', { expanded: true }).getAttribute('aria-label')).toBe('收起今日决策')
     expect(nav.getByRole('link', { name: '投资首页' }).hasAttribute('aria-current')).toBe(false)
   })
   it('列出十个分类，只展开当前分类，并标出当前页', () => {
@@ -53,13 +53,13 @@ describe('InvestShell', () => {
     for (const d of INVEST_DESKS) {
       expect(within(menu()).getAllByRole('link', { name: d.title })[0].getAttribute('aria-current')).toBe(d.id === 'company' ? 'true' : null)
     }
-    expect(within(menu()).getByRole('button', { name: '收起公司研究' }).getAttribute('aria-expanded')).toBe('true')
-    expect(within(menu()).getByRole('button', { name: '展开市场观察' }).getAttribute('aria-expanded')).toBe('false')
+    expect(within(menu()).getByRole('button', { name: '收起选股估值' }).getAttribute('aria-expanded')).toBe('true')
+    expect(within(menu()).getByRole('button', { name: '展开市场动态' }).getAttribute('aria-expanded')).toBe('false')
     expect(within(menu()).getByRole('link', { name: '我的候选池' }).getAttribute('aria-current')).toBe('page')
   })
   it('点箭头展开其他分类，不离开当前页', () => {
     renderAt('/candidates')
-    fireEvent.click(within(menu()).getByRole('button', { name: '展开市场观察' }))
+    fireEvent.click(within(menu()).getByRole('button', { name: '展开市场动态' }))
     const market = INVEST_DESKS.find(d => d.id === 'market')!
     for (const l of market.groups.flatMap(topLevelLinks)) expect(within(menu()).getByRole('link', { name: entryLabel(l) })).toBeTruthy()
     expect(within(menu()).getByRole('link', { name: '我的候选池' }).getAttribute('aria-current')).toBe('page')
@@ -77,17 +77,17 @@ describe('InvestShell', () => {
     const box = within(menu()).getByRole('searchbox', { name: '在投资菜单里找功能' })
     fireEvent.change(box, { target: { value: '财报' } })
     expect(within(menu()).getByRole('link', { name: /财报日历/ })).toBeTruthy()
-    expect(within(menu()).queryByRole('button', { name: '展开市场观察' })).toBeNull()
+    expect(within(menu()).queryByRole('button', { name: '展开市场动态' })).toBeNull()
     fireEvent.change(box, { target: { value: '没有这个' } })
     expect(menu().textContent).toContain('没有叫「没有这个」的功能')
     fireEvent.keyDown(box, { key: 'Escape' })
-    expect(within(menu()).getByRole('button', { name: '展开市场观察' })).toBeTruthy()
+    expect(within(menu()).getByRole('button', { name: '展开市场动态' })).toBeTruthy()
   })
   it('左侧栏收成一列图标，下次打开还是收着的', () => {
     renderAt('/candidates')
     fireEvent.click(screen.getByRole('button', { name: '收起左侧栏' }))
     expect(within(menu()).queryByRole('searchbox')).toBeNull()
-    expect(within(menu()).getByRole('link', { name: '公司研究' }).getAttribute('aria-current')).toBe('true')
+    expect(within(menu()).getByRole('link', { name: '选股估值' }).getAttribute('aria-current')).toBe('true')
     cleanup()
     renderAt('/candidates')
     fireEvent.click(screen.getByRole('button', { name: '展开左侧栏' }))
@@ -111,7 +111,7 @@ describe('InvestShell', () => {
       renderAt('/candidates')
       const market = INVEST_DESKS.find(d => d.id === 'market')!
       const row = within(menu()).getByRole('link', { name: market.title }).closest('li')!
-      const flyout = () => screen.queryByRole('group', { name: '市场观察的功能' })
+      const flyout = () => screen.queryByRole('group', { name: '市场动态的功能' })
       const point = (el: Element, type = 'mouse') => {
         fireEvent(el, Object.assign(new MouseEvent('pointerover', { bubbles: true }), { pointerType: type }))
         act(() => { vi.advanceTimersByTime(400) })
@@ -122,7 +122,7 @@ describe('InvestShell', () => {
       for (const l of market.groups.filter(g => !g.collapsed).flatMap(topLevelLinks)) expect(within(flyout()!).getByText(entryLabel(l))).toBeTruthy()
       fireEvent.click(within(flyout()!).getAllByRole('link')[1])
       expect(flyout()).toBeNull()
-      // 换到市场观察以后，这一类已经就地展开，不用再弹
+      // 换到市场动态以后，这一类已经就地展开，不用再弹
       point(within(menu()).getByRole('link', { name: market.title }).closest('li')!)
       expect(flyout()).toBeNull()
     } finally { vi.useRealTimers() }

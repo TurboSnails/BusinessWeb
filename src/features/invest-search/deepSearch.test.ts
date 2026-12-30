@@ -29,7 +29,7 @@ describe('投资内深层搜索', () => {
     expect(titleMatches('暗池', '龙虎榜')).toBe(false)
     const hits = deepInvestHits('龙虎榜', index, new Set(['/notes/a']))
     expect(hits.map(h => h.path)).toEqual(['/market-mood/lhb'])
-    expect(hits[0]).toMatchObject({ parent: '开盘啦', strong: true, where: '市场观察 · A 股复盘' })
+    expect(hits[0]).toMatchObject({ parent: '开盘啦', strong: true, where: '短线复盘 · A 股复盘' })
   })
 
   it('不再有 80 条隐含上限，去重后返回全部真实命中', () => {

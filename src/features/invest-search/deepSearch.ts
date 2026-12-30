@@ -106,7 +106,7 @@ export function companyCodeHits(query: string, companies: readonly CompanyIndexE
   const out: DeepHit[] = []
   for (const c of found) {
     if (c.m === 'us' || c.m === 'ndx' || c.m === 'adr') { if (usTaken) continue; usTaken = true }
-    out.push({ path: companyPath(c), title: `${c.c} ${c.n}`, kind: '公司', where: `公司研究 · ${COMPANY_MARKET_LABEL[c.m]}`, strong: true })
+    out.push({ path: companyPath(c), title: `${c.c} ${c.n}`, kind: '公司', where: `${deskOfGroup('research')?.title} · ${COMPANY_MARKET_LABEL[c.m]}`, strong: true })
   }
   return out
 }
