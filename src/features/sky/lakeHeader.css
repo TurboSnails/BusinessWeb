@@ -53,3 +53,20 @@
   .lake-intro p { margin-top: 34px; }
   .lake-toc a { font-size: clamp(.75rem, 3.6vw, .8125rem); }
 }
+
+/* 按文字实际占用的空间切换布局。大字号时，先看湖景，再读标题。 */
+.lake-chapter { container: lake-chapter / inline-size; }
+@media (min-width: 480px) {
+  @container lake-chapter (max-width: 27em) {
+    .lake-actions { max-width: 10.5em; }
+    .lake-toc a { flex-direction: column; gap: 5px; line-height: 1.4; }
+  }
+}
+@container lake-chapter (max-width: 17.5em) {
+  .lake-header .lake { width: 100%; height: 122px; right: 0; }
+  .lake-header::before { background: linear-gradient(transparent 64px, var(--veil) 122px); }
+  .lake-intro { width: 100%; padding-top: 112px; }
+  .lake-intro p { margin-top: 8px; }
+  .lake-toc { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; }
+  .lake-toc a { flex: 0 0 auto; padding-inline: 4px; }
+}

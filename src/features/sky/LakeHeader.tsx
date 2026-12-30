@@ -14,7 +14,7 @@ export function LakeHeader({ title, subtitle, landmark, sections, children }: {
 }) {
   const { phase } = useSky()
   return (
-    <header className="lake-mast">
+    <header className="lake-mast lake-chapter">
       <div className="lake-view lake-header" data-sky={phase}>
         <Lake phase={phase} landmark={landmark} />
         <div className="lake-intro">
