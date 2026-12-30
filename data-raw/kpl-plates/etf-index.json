@@ -1749,6 +1749,7 @@
 "589610":{"name":"N科创芯片ETF华夏","indexCode":"000685","indexName":"上证科创板芯片指数","fetchedAt":"2026-12-21"},
 "589630":{"name":"科创综指ETF国泰","indexCode":"000680","indexName":"上证科创板综合指数","fetchedAt":"2026-11-18"},
 "589660":{"name":"科创综指ETF南方","indexCode":"000680","indexName":"上证科创板综合指数","fetchedAt":"2026-11-18"},
+"589670":{"name":"N科创新材料ETF华夏","indexCode":"000689","indexName":"上证科创板新材料指数","fetchedAt":"2026-12-30"},
 "589680":{"name":"科创综指ETF鹏华","indexCode":"000680","indexName":"上证科创板综合指数","fetchedAt":"2026-11-18"},
 "589700":{"name":"科创成长ETF南方","indexCode":"000690","indexName":"上证科创板成长指数","fetchedAt":"2026-11-18"},
 "589720":{"name":"科创创新药ETF国泰","indexCode":"950161","indexName":"上证科创板创新药指数","fetchedAt":"2026-11-18"},
