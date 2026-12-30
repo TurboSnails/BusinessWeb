@@ -1,7 +1,22 @@
 {
  "ths_code": "36:159719",
- "fetched_at": "2026-11-21T06:17:38+08:00",
+ "fetched_at": "2026-12-31T05:31:44+08:00",
  "periods": [
+  {
+   "start_day": "2026-12-07",
+   "end_day": "2026-12-30",
+   "period_rise": 5.53,
+   "period_change": 0.091,
+   "main_amount_in": 660830,
+   "duration": 18,
+   "has_step_signal": true,
+   "step_signal_count": 2,
+   "step_signal_dates": [
+    "2026-12-10",
+    "2026-12-17"
+   ],
+   "up_down_flag": null
+  },
   {
    "start_day": "2026-11-16",
    "end_day": "2026-11-20",
