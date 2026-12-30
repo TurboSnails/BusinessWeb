@@ -1,15 +1,16 @@
 {
-  "auditDate": "2026-12-15",
-  "normalizedAt": "2026-12-15T22:31:02.627730+00:00",
+  "auditDate": "2026-12-30",
+  "normalizedAt": "2026-12-30T22:30:00.806326+00:00",
   "mcpInfoSuccess": 0,
   "mcpInfoErrors": 0,
-  "quoteSymbols": 1882,
-  "companyRecordsCovered": 1560,
-  "companyRecordsRequested": 1560,
+  "quoteSymbols": 1898,
+  "companyRecordsCovered": 1581,
+  "companyRecordsRequested": 1581,
   "macroUpdatedFields": {
     "us": [
       "curve",
       "hy",
+      "nfci",
       "dd",
       "tenYear",
       "dxy",
@@ -18,7 +19,10 @@
       "wti"
     ],
     "cn": [],
-    "hk": []
+    "hk": [
+      "fedTarget",
+      "south"
+    ]
   },
   "futureUpdated": 625,
   "solidListingsUpdated": 68,
