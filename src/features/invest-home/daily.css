@@ -45,6 +45,17 @@
 .dc-action a:hover, .dc-local button:hover { background: var(--accent-hover); }
 .dc-local .nd { margin: 0; padding: 0; border-radius: 0; border: 0; background: none; }
 .dc-local .nd__list { margin-top: 7px; }
+/* 不让先到的「另外留意」挤进日程所在的位置。 */
+.dc-local[data-pending=true] :is(.dc-verdict, .nd)::after {
+  content: '';
+  display: block;
+  width: 78%;
+  height: 10px;
+  border-radius: var(--radius-full);
+  margin-top: 24px;
+  background: var(--bg-secondary);
+  box-shadow: 0 26px var(--bg-secondary), 0 52px var(--bg-secondary);
+}
 .dc-rest {
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
   gap: 14px; padding: 12px 16px; border-radius: var(--radius-md); background: var(--bg-primary);
@@ -59,9 +70,15 @@
   .dc-local:has(.nd) { grid-template-columns: 1fr 1fr; column-gap: clamp(22px, 2.5vw, 36px); }
   .dc-local .nd { border-left: 1px solid var(--border-subtle); padding-left: clamp(22px, 2.5vw, 36px); }
   .dc-shortcuts, .dc-rest { grid-column: 1 / -1; }
+  /* 宽屏日程和结论并排，预留下面的提醒、快捷入口两行，避免加载时推走栏目导航。 */
+  .dc-local[data-pending=true] { grid-template-rows: auto minmax(48px, auto) minmax(36px, auto); }
+  .dc-local[data-pending=true] .nd { min-height: 17.5rem; }
+  .dc-local[data-pending=true] .dc-rest span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dc-local[data-pending=true] .dc-shortcuts { grid-row: 3; }
 }
 @media (max-width: 899px) {
   .dc-local .nd { padding-top: 18px; border-top: 1px solid var(--border-soft); }
+  .dc-local[data-pending=true] .dc-verdict { min-height: 215px; }
 }
 @media (max-width: 639px) {
   .dc-local { margin-top: 14px; gap: 18px; }

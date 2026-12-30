@@ -12,6 +12,17 @@ function openDirectory(url = '/directory') {
 }
 
 describe('全站目录', () => {
+  it('中文选词时保留原列表，提交后再筛选', () => {
+    const list = openDirectory()
+    const box = screen.getByRole('searchbox')
+    fireEvent.compositionStart(box)
+    fireEvent.change(box, { target: { value: 'gongsi' } })
+    expect(list.getByText('伯格预期收益')).toBeTruthy()
+    fireEvent.compositionEnd(box, { target: { value: '公司研究' } })
+    expect(list.queryByText('伯格预期收益')).toBeNull()
+    expect(list.getByText('公司研究')).toBeTruthy()
+  })
+
   it('每个登记入口只列一次，保留独立工具和查询串，标出访问条件', () => {
     const list = openDirectory()
     const paths = list.getAllByRole('link').map(a => a.getAttribute('href'))

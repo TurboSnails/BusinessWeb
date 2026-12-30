@@ -27,7 +27,7 @@ import { ownerPlanDocument } from '../investment-plan/ownerPortfolio'
 import { computeTracking, trackInputs } from '../investment-plan/tracking'
 import { useCompositePosture } from '../macro-posture/composite/load'
 import { readEquityCap } from '../macro-posture/composite/useEquityCapInput'
-import { loadDataJson } from '../../utils/dataJson'
+import { loadSpFunds } from '../investment-plan/loadSpFunds'
 import { loadDataSlice } from '../../utils/dataSlice'
 import type { OwnerSummary } from './DailyTasks'
 import type { Task } from './dailyHero'
@@ -130,7 +130,7 @@ function useSpPremium(attempt: number, enabled: boolean) {
   useEffect(() => {
     let alive = true
     if (!enabled) return
-    loadDataJson<unknown>('qdii-funds.json', { fresh: attempt > 0, timeoutMs: 15_000 })
+    loadSpFunds({ fresh: attempt > 0, timeoutMs: 15_000 })
       .then(body => { if (alive) setList(spPremiums(body)) }).catch(() => { if (alive) setList([]) })
     return () => { alive = false }
   }, [attempt, enabled])

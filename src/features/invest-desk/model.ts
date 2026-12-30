@@ -26,6 +26,9 @@ export const inputs: Record<Market, string[]> = {
 /** 面板只用到这几份文件的一小部分：先读构建时切出的小文件 */
 const SLICES: Record<string, [string, (body: Record<string, unknown>) => boolean]> = {
   'us-market-data': ['us-market-desk', body => !!body.series],
+  'us-market-breadth': ['us-breadth-desk', body => !!object(body.breadth).spx && !!object(body.breadth).ndx],
+  'macro-us': ['macro-us-desk', body => !!object(body.series).sahm && !!object(body.series).unrate && !!object(body.series).corePce],
+  'stress-signal': ['stress-desk', body => !!body.latest && Array.isArray(body.recent)],
   'portfolio-prices/SPY': ['portfolio-prices-recent/SPY', body => Array.isArray(body.dates)],
   'portfolio-prices/QQQ': ['portfolio-prices-recent/QQQ', body => Array.isArray(body.dates)],
 }

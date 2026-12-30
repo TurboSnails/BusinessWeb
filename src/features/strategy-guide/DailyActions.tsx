@@ -3,12 +3,29 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight, ChevronDown, RefreshCw } from 'lucide-react'
 import { localParts, MARKETS } from '../../../scripts/lib/trading-calendar.mjs'
 import { loadDataJson } from '../../utils/dataJson'
+import { loadDataSlice } from '../../utils/dataSlice'
+import { parseDatasetMeta } from '../../utils/datasetEnvelope'
 import { useMinuteClock } from '../../utils/useMinuteClock'
+import { loadSpFunds } from '../investment-plan/loadSpFunds'
 import { useDomesticProgress } from '../investment-plan/domesticProgress'
 import { dailyRecommendations, sources, type Recommendation, type Snapshots } from './daily'
 import './daily.css'
 
 const interval = 15 * 60_000
+
+function loadActionSource(path: string, fresh: boolean) {
+  // 首次展示时复用今日决策刚核对过的文件。手动刷新和定时核对始终向服务器确认。
+  const options = { timeoutMs: 12_000, maxAgeMs: 10_000, fresh }
+  const file = path + '.json'
+  if (path === sources.premium) return loadSpFunds(options)
+  if (path === sources.issuance) {
+    return loadDataSlice(path + '-issues.json', file, body => Array.isArray(body.issues) && parseDatasetMeta(body).success, options)
+  }
+  if (path === sources.bonds || path === sources.breadth) {
+    return loadDataSlice(path + '-latest.json', file, body => !!body.latest && parseDatasetMeta(body).success, options)
+  }
+  return loadDataJson(file, options)
+}
 
 function useSnapshots(enabled: boolean) {
   const [snapshot, setSnapshot] = useState<{ data: Snapshots; checked: Date }>()
@@ -19,12 +36,12 @@ function useSnapshots(enabled: boolean) {
     let active = true
     let busy = false
     let checked = 0
-    async function update() {
+    async function update(fresh: boolean) {
       if (busy) return
       busy = true
       setUpdating(true)
       const entries = await Promise.all(Object.entries(sources).map(async ([key, path]) => {
-        const file = await loadDataJson(path + '.json', { timeoutMs: 12000, fresh: true }).catch(() => null)
+        const file = await loadActionSource(path, fresh).catch(() => null)
         return [key, file] as const
       }))
       if (!active) return
@@ -34,9 +51,9 @@ function useSnapshots(enabled: boolean) {
       busy = false
     }
     const resume = () => {
-      if (!document.hidden && Date.now() - checked >= interval) void update()
+      if (!document.hidden && Date.now() - checked >= interval) void update(true)
     }
-    void update()
+    void update(attempt > 0)
     const timer = window.setInterval(resume, 60_000)
     document.addEventListener('visibilitychange', resume)
     window.addEventListener('focus', resume)

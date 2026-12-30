@@ -40,6 +40,18 @@ export function researchDateOf(asOf: string | null | undefined): ResearchDate | 
 }
 
 export interface LatestReport { date: string; period: string | null }
+export type ReportDateRow = [id: string, date: string, period: string | null]
+
+/** 本机当天以前的最近披露。同日有多份来源时优先保留报告期。 */
+export function reportsAsOf(rows: ReportDateRow[], today: string): Map<string, LatestReport> {
+  const out = new Map<string, LatestReport>()
+  for (const [id, date, period] of rows) {
+    if (date > today) continue
+    const old = out.get(id)
+    if (!old || date > old.date || (date === old.date && !old.period && period)) out.set(id, { date, period })
+  }
+  return out
+}
 
 /**
  * 每家公司最近一次已披露财报：财报追踪里有结果的事件，加上财报日历的历史披露、窗口外最近披露（持仓公司）
@@ -47,12 +59,14 @@ export interface LatestReport { date: string; period: string | null }
  * 键为证券身份（us / ndx / adr 同一只美股算同一家）。只有预期、没有结果的排期不算已披露。
  */
 export function latestReports(track: EarningsTrackFile | null, calendar: EarningsCalendar | null, today: string): Map<string, LatestReport> {
-  const out = new Map<string, LatestReport>()
+  return reportsAsOf(reportDateRows(track, calendar), today)
+}
+
+/** 构建列表索引和读取完整文件共用这套披露判断，不在构建机上截断日期。 */
+export function reportDateRows(track: EarningsTrackFile | null, calendar: EarningsCalendar | null): ReportDateRow[] {
+  const out: ReportDateRow[] = []
   const add = (item: { market: string; code: string }, date: string, period: string | null): void => {
-    if (!isCalendarDate(date) || date > today) return
-    const id = candidateIdentity(item)
-    const old = out.get(id)
-    if (!old || date > old.date || (date === old.date && !old.period && period)) out.set(id, { date, period })
+    if (isCalendarDate(date)) out.push([candidateIdentity(item), date, period])
   }
   for (const e of track?.events ?? []) {
     const r = e.result

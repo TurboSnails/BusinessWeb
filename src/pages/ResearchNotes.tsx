@@ -43,7 +43,7 @@ import { useReportDates } from '../features/signals/useReportDates'
 import { cheapOnes, isCheap, libraryPlain } from '../features/signals/libraryPlain'
 import { NearCheapCard } from '../features/research/ReviewNotes'
 import OtherMarketHits, { matchesQuery } from './ResearchNotes.otherMarkets'
-import { byGap, useReviewedGates, type ReviewedGate } from '../features/research/reviewedGates'
+import { byGap, useReviewedGateState, type ReviewedGate } from '../features/research/reviewedGates'
 import PlainCard from '../components/PlainCard'
 import { hold } from '../utils/hold'
 import { localDay } from '../components/DecisionDialog'
@@ -161,14 +161,14 @@ export default function ResearchNotes(): JSX.Element {
   const lynchPending = needLynch && (lynchState.loading || (!lynchState.failed && Object.keys(lynch).length === 0))
   const cand = useCandidates(inCategory)
   // 财报新旧：研究日期与最近一次已披露财报比较（features/signals/reportFreshness）
-  const reportDates = useReportDates(localDay(), inCategory && view !== 'overview')
+  const reportDates = useReportDates(localDay(), inCategory && view !== 'overview', 'index')
   const reportKindOf = (c: ListCompany): 'stale' | 'unknown' | 'ok' => {
     const kind = reportDates.of(c).kind
     return kind === 'stale' || kind === 'unknown' ? kind : 'ok'
   }
   // 重看过的公司的便宜价：列表直接写还要再跌多少，并按远近排
-  const gates = useReviewedGates(inCategory && view === 'list')
-  const gateByKey = new Map((gates ?? []).map(g => [g.key, g]))
+  const gates = useReviewedGateState(inCategory && view === 'list', true)
+  const gateByKey = React.useMemo(() => new Map((gates ?? []).map(g => [g.key, g])), [gates])
   /** 研究早于最近财报的、结论是先不碰的，不给便宜价 */
   const gateOf = (c: ListCompany): ReviewedGate | undefined => {
     const g = gateByKey.get(`${c.market}:${c.code}`)
@@ -704,14 +704,14 @@ export default function ResearchNotes(): JSX.Element {
       )}
       {activeTab === 'companies' && view === 'list' && (
         combinedLoading || reportDates.status === 'loading'
-          ? <div className="plain-card hold-height" style={hold(382, 217)} role="status">正在数哪些公司的结论还新…</div>
+          ? <div className="plain-card hold-height" style={hold(382, 240)} role="status">正在数哪些公司的结论还新…</div>
           : !progPartial && <PlainCard testId="rn-plain" {...libraryPlain(plainItems, marketLabel(catMarket).replace(/(\D)(\d)/, '$1 $2'))}
               note={<>
                 {cheapNow.length > 0 && <span className="rn-plain-cheap">按现有估价算便宜的：{cheapNow.map(({ c }) => <Link key={c.market + c.code} className="rn-link" to={`/research-notes/${c.market}/${encodeURIComponent(c.code)}`} state={{ from: listUrl }} onClick={rememberScroll}>{c.name}</Link>)}</span>}
                 股价每天会更新，评级不会跟着变。点公司名字，能看到结论是哪天写的。
               </>} />
       )}
-      {activeTab === 'companies' && view === 'list' && <NearCheapCard onOpen={rememberScroll} />}
+      {activeTab === 'companies' && view === 'list' && <NearCheapCard list={gates} onOpen={rememberScroll} />}
       {activeTab === 'companies' && (
         <div className="rn-info-bar">
           {!combinedLoading && <PageDataFreshness

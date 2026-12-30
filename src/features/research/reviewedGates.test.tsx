@@ -100,7 +100,7 @@ describe('重看过的公司离便宜价还有多远', () => {
 
   it('卡片：没有到价时说最近的是谁，点名字进公司页', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ version: 1, items }))))
-    render(<MemoryRouter><NearCheapCard /></MemoryRouter>)
+    render(<MemoryRouter><NearCheapCard list={list} /></MemoryRouter>)
     expect(await screen.findByText('各市场已复核的公司中，网易（美股）最接近便宜价')).toBeTruthy()
     expect(screen.getByRole('link', { name: '看逐笔金额表' }).getAttribute('href')).toBe('/invest/my-rules#ip-owner-plan-domestic-title')
     expect(screen.getByTestId('near-cheap').textContent).toContain('等的只是个股')

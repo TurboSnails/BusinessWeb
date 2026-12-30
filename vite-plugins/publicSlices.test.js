@@ -4,15 +4,20 @@ import path from 'node:path'
 import { DESK_SERIES, PRICE_TAIL, PUBLIC_SLICES, buildSlice } from './publicSlices.mjs'
 import { parsePosture } from '../src/features/invest-desk/posture'
 import { makeBoard, inputs } from '../src/features/invest-desk/model'
+import { parseStress } from '../src/features/invest-desk/stress'
 import { monthDrop } from '../src/features/invest-home/useDailyOwner'
 import { evaluateQqqRisk } from '../src/features/combined-strategy/qqqRisk'
 import { OWNER_ENTRY } from '../src/features/investment-plan/ownerPortfolio'
 import { ownerMarks } from '../src/features/investment-plan/ownerMarks'
 import { recentBook } from '../src/features/investment-plan/components/useOwnerHistory'
 import { parseReviewedGates } from '../src/features/research/reviewedGates'
+import { spPremiums } from '../src/features/investment-plan/ownerPlanDomestic'
+import { dailyRecommendations } from '../src/features/strategy-guide/daily'
 import { recentReports } from '../src/features/invest-home/ownerModel'
 import { stockWarning } from '../src/features/invest-home/useDailyOwner'
 import { parseEarningsTrack } from '../src/features/research-hub/earningsTrack'
+import { asEarningsCalendar } from '../src/features/earnings/model'
+import { latestReports, reportsAsOf } from '../src/features/signals/reportFreshness'
 import { datasetPayload } from '../src/utils/datasetEnvelope'
 import { asDetailMap, latestPeriod, sortRows } from '../src/features/etf-uptrend/model'
 
@@ -25,6 +30,17 @@ const build = async to => {
 }
 
 describe('public slices', () => {
+  it('公司库按本机日期截取披露历史，所有公司的财报日期和报告期与完整文件一致', async () => {
+    const { body, text } = await build('report-dates.json')
+    const track = parseEarningsTrack(datasetPayload(read('earnings-track.json'))).data
+    const calendar = asEarningsCalendar(read('earnings-calendar.json'))
+    expect(body.rows.length).toBeGreaterThan(0)
+    expect(Buffer.byteLength(text)).toBeLessThan(150 * 1024)
+    for (const day of ['2026-09-30', track.asOf, '2099-01-01']) {
+      expect(reportsAsOf(body.rows, day)).toEqual(latestReports(track, calendar, day))
+    }
+  })
+
   it('us-market-volume.json 与完整文件里的 series.volume 完全一致', async () => {
     const { text, body } = await build('us-market-volume.json')
     expect(body).toEqual({ series: { volume: read('us-market-data.json').series.volume } })
@@ -52,6 +68,8 @@ describe('public slices', () => {
   it('市场面板用切片算出的读数与完整文件一致', async () => {
     const slices = {
       'us-market-data': (await build('us-market-desk.json')).body,
+      'us-market-breadth': (await build('us-breadth-desk.json')).body,
+      'macro-us': (await build('macro-us-desk.json')).body,
       'portfolio-prices/SPY': (await build('portfolio-prices-recent/SPY.json')).body,
       'portfolio-prices/QQQ': (await build('portfolio-prices-recent/QQQ.json')).body,
     }
@@ -62,6 +80,24 @@ describe('public slices', () => {
       expect(makeBoard(market, day, sliced)).toEqual(makeBoard(market, day, full))
     }
     for (const key of Object.keys(slices['us-market-data'].series)) expect(Object.keys(DESK_SERIES)).toContain(key)
+  })
+
+  it('市场面板保留所用指数、宏观指标及主版压力信号的全部校验数据', async () => {
+    const breadth = await build('us-breadth-desk.json')
+    const macro = await build('macro-us-desk.json')
+    const stress = await build('stress-desk.json')
+    for (const [k, row] of Object.entries(read('us-market-breadth.json').breadth)) {
+      const { covered, total, date, above200, history } = row
+      expect(breadth.body.breadth[k]).toEqual({ covered, total, date, above200, history })
+    }
+    for (const k of ['sahm', 'unrate', 'corePce']) expect(macro.body.series[k]).toEqual(read('macro-us.json').series[k])
+    const full = read('stress-signal.json')
+    for (const day of [full.asOf, '2000-01-01']) {
+      const now = new Date(day)
+      expect(parseStress(stress.body, day, now)).toEqual(parseStress(full, day, now))
+    }
+    expect(stress.body.recent).toEqual(full.recent)
+    expect(Buffer.byteLength(breadth.text + macro.text + stress.text)).toBeLessThan(95 * 1024)
   })
 
   it('QQQ 回撤提醒用切片算出的结果与完整文件一致', async () => {
@@ -94,8 +130,34 @@ describe('public slices', () => {
   })
 
   it('复核过的公司清单与公司库一致', async () => {
-    const { body } = await build('company-gates.json')
+    const { body, text } = await build('company-gates.json')
     expect(parseReviewedGates(body)).toEqual(parseReviewedGates(read('company-refs.json')))
+    expect(Buffer.byteLength(text)).toBeLessThan(140 * 1024)
+  })
+
+  it('标普基金切片保留溢价、净值交叉校验和数据日期', async () => {
+    const { text, body } = await build('qdii-sp500-latest.json')
+    const full = read('qdii-funds.json')
+    expect(spPremiums(body)).toEqual(spPremiums(full))
+    expect(body.navCheck).toEqual(full.navCheck)
+    expect(body.asOf).toEqual(full.asOf)
+    expect(Buffer.byteLength(text)).toBeLessThan(20 * 1024)
+  })
+
+  it('策略行动清单用发行日历和最新读数，与完整快照的日期、提示和依据一致', async () => {
+    const full = { issuance: read('ths-tab-cbond.json'), bonds: read('cbond-guide/market.json'), breadth: read('market-mood.json'), theme: read('short-term-theme.json') }
+    const issuance = await build('ths-tab-cbond-issues.json')
+    const bonds = await build('cbond-guide/market-latest.json')
+    const breadth = await build('market-mood-latest.json')
+    expect(Buffer.byteLength(issuance.text + bonds.text + breadth.text)).toBeLessThan(48 * 1024)
+    expect(issuance.body.issues).toEqual(full.issuance.issues)
+    expect(bonds.body.latest).toEqual(full.bonds.latest)
+    expect(breadth.body.latest).toEqual(full.breadth.latest)
+    const sliced = { ...full, issuance: issuance.body, bonds: bonds.body, breadth: breadth.body }
+    for (const file of Object.values(full)) {
+      const now = new Date(file.generatedAt)
+      expect(dailyRecommendations(sliced, now)).toEqual(dailyRecommendations(full, now))
+    }
   })
 
   it('个股预警只用最新读数就能得出同样的结论', async () => {

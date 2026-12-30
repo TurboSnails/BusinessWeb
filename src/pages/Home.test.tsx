@@ -89,6 +89,7 @@ describe('Home', () => {
     const hours = container.querySelector<HTMLDetailsElement>('.market-hours')!
     const summary = hours.querySelector('summary')!
     expect(hours.open).toBe(false)
+    expect(hours.querySelector('input[type=range]')).toBeNull()
     expect(summary.textContent).toMatch(/10:30.*A 股.*港股.*美股/)
     fireEvent.click(summary)
     expect(hours.open).toBe(true)

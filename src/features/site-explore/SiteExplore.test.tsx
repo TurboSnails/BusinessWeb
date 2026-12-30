@@ -39,6 +39,19 @@ const setup = (path = '/explore') => render(
 )
 
 describe('全站蒲公英', () => {
+  it('选词时不重建搜索结果或修改地址，确认后才替换查询词', async () => {
+    setup()
+    await screen.findByRole('button', { name: '打开 我的书' })
+    const box = screen.getByRole('textbox', { name: '搜索全站' })
+    fireEvent.compositionStart(box)
+    fireEvent.change(box, { target: { value: 'tengxun' } })
+    expect(screen.getByTestId('where').textContent).toBe('/explore')
+    expect(screen.getByRole('button', { name: '打开 我的书' })).toBeTruthy()
+    fireEvent.compositionEnd(box, { target: { value: '腾讯' } })
+    expect(screen.getByTestId('where').textContent).toBe('/explore?q=' + encodeURIComponent('腾讯'))
+    expect(screen.getByRole('button', { name: '打开 腾讯控股' })).toBeTruthy()
+  })
+
   it('显示种子数，全景里每个栏目都有，公司库也在', async () => {
     setup()
     expect(await screen.findByText(/5 颗种子 · \d+ 条站内链接 · 4 个栏目/)).toBeTruthy()

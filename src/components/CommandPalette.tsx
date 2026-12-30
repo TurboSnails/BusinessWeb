@@ -1,6 +1,8 @@
-import React, { createContext, startTransition, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from 'react'
+import React, { createContext, startTransition, useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { CornerDownLeft, Search, X } from 'lucide-react'
+import { SearchInput } from './ui/SearchInput'
+import { useIdleAfter } from '../hooks/useIdleAfter'
 import {
   COMPANY_MARKET_LABEL,
   companyPath,
@@ -13,9 +15,10 @@ import {
 import { readRecent } from '../features/recent-pages/store'
 import { roughLine, searchLine, useReviewedGates, useRoughGates } from '../features/research/reviewedGates'
 import { loadDataJson } from '../utils/dataJson'
-import { loadSiteIndex, loadSiteTextChunks } from '../features/site-search/load'
+import { loadSiteIndex } from '../features/site-search/load'
+import { useTextSearch } from '../features/site-search/useTextSearch'
 import { openSitePath } from '../features/site-search/navigate'
-import { searchEntries, searchText, type SnippetPart } from '../features/site-search/search'
+import { searchEntries, type SnippetPart } from '../features/site-search/search'
 import { KIND_LABEL, PAGE_KINDS, type SiteIndex, type SiteIndexEntry } from '../features/site-search/types'
 import '../styles/command-palette.css'
 
@@ -58,7 +61,7 @@ type CompanyIndexState =
 const COMPANY_LIMIT = 8
 const PAGE_LIMIT = 12
 const CONTENT_LIMIT = 10
-const TEXT_LIMIT = 12
+const INITIAL_OPTIONS = 20
 
 /** 全站索引（site-index.json）：同公司索引，首次打开才取；失败时页面组回落到旧的页面注册表搜索 */
 type SiteIndexState =
@@ -94,22 +97,23 @@ const entryItem = (e: SiteIndexEntry, clusterLabel: Map<string, string>, index: 
 /** 地址里的查询词（/explore?q=） */
 export const explorePath = (query: string): string => `/explore?q=${encodeURIComponent(query.trim())}`
 
-function buildSections(query: string, companies: CompanyIndexEntry[], site: SiteIndex | null): Section[] {
-  if (query.trim()) {
-    const companySection = { title: '公司', items: searchCompanies(query, companies, COMPANY_LIMIT).map(companyItem) }
-    if (!site) return [companySection, { title: '页面', items: searchPages(query) }]
-    const clusterLabel = new Map(site.clusters.map(c => [c.id, c.label]))
-    const pages = searchEntries(query, site, { limit: PAGE_LIMIT, filter: e => PAGE_KINDS.has(e.k) })
-    const content = searchEntries(query, site, { limit: CONTENT_LIMIT, filter: e => !PAGE_KINDS.has(e.k) })
-    // 页面注册表里有、索引没收的入口页（如知识图谱入口）照样能搜到
-    const indexed = new Set(site.entries.map(e => e.u))
-    const registryOnly = searchPages(query).filter(p => !indexed.has(p.path))
-    return [
-      companySection,
-      { title: '页面与页签', items: [...pages.map(h => entryItem(h.entry, clusterLabel, site)), ...registryOnly].slice(0, PAGE_LIMIT) },
-      { title: '研究与文章', items: content.map(h => entryItem(h.entry, clusterLabel, site)) },
-    ]
-  }
+function searchSections(query: string, companies: CompanyIndexEntry[], site: SiteIndex | null,
+  clusterLabel: Map<string, string>, indexed: Set<string>): Section[] {
+  const companySection = { title: '公司', items: searchCompanies(query, companies, COMPANY_LIMIT).map(companyItem) }
+  if (!site) return [companySection, { title: '页面', items: searchPages(query) }]
+  const hits = searchEntries(query, site, { limit: Infinity })
+  const pages = hits.filter(h => PAGE_KINDS.has(h.entry.k)).slice(0, PAGE_LIMIT)
+  const content = hits.filter(h => !PAGE_KINDS.has(h.entry.k)).slice(0, CONTENT_LIMIT)
+  // 页面注册表里有、索引没收的入口页照样能搜到
+  const registryOnly = searchPages(query).filter(p => !indexed.has(p.path))
+  return [
+    companySection,
+    { title: '页面与页签', items: [...pages.map(h => entryItem(h.entry, clusterLabel, site)), ...registryOnly].slice(0, PAGE_LIMIT) },
+    { title: '研究与文章', items: content.map(h => entryItem(h.entry, clusterLabel, site)) },
+  ]
+}
+
+function browseSections(): Section[] {
   const recent = readRecent().map(findSearchablePage).filter((p): p is SearchablePage => p !== null)
   const seen = new Set(recent.map(p => p.path))
   const rest = searchPages('').filter(p => !seen.has(p.path))
@@ -118,48 +122,10 @@ function buildSections(query: string, companies: CompanyIndexEntry[], site: Site
   return [browse, ...(recent.length ? [{ title: '最近访问', items: recent.filter(p => p.path !== '/explore') }] : []), { title: '全部页面', items: rest.filter(p => p.path !== '/explore') }]
 }
 
-type TextHitsState = { status: 'idle' | 'loading' | 'ready' | 'error'; items: PaletteItem[]; q: string }
-const NO_ITEMS: PaletteItem[] = []
-const NO_TEXT: TextHitsState = { status: 'idle', items: NO_ITEMS, q: '' }
-
-/** 全文命中：停顿 200 ms 后查；分片首次查询时才下载；已在上面各组出现的条目不重复列 */
-function useTextHits(query: string, site: SiteIndex | null, shown: Section[]): TextHitsState {
-  const [state, setState] = useState<TextHitsState>(NO_TEXT)
-  const q = query.trim()
-  useEffect(() => {
-    if (!site || q.replace(/\s+/g, '').length < 2) {
-      setState(NO_TEXT)
-      return
-    }
-    let active = true
-    const timer = setTimeout(() => {
-      setState({ status: 'loading', items: NO_ITEMS, q })
-      loadSiteTextChunks(site).then(chunks => {
-        if (!active) return
-        const byId = new Map(site.entries.map(e => [e.id, e]))
-        const exclude = new Set(shown.flatMap(sec => sec.items.map(i => i.path)))
-        const clusterLabel = new Map(site.clusters.map(c => [c.id, c.label]))
-        const items = searchText(q, chunks, byId, { limit: TEXT_LIMIT, exclude }).map((h): PaletteItem => ({
-          path: h.u,
-          label: h.title,
-          group: [h.entry ? (h.entry.k === 'page' ? clusterLabel.get(h.entry.c) : KIND_LABEL[h.entry.k]) : '公司研究', h.heading].filter(Boolean).join(' · '),
-          snippet: h.parts,
-          ...(h.entry?.f ? { full: true } : {}),
-        }))
-        setState({ status: 'ready', items, q })
-      }, () => { if (active) setState({ status: 'error', items: NO_ITEMS, q }) })
-    }, 200)
-    return () => { active = false; clearTimeout(timer) }
-  }, [q, site, shown])
-  // 只认当前查询词的结果：换词后旧结果立即不显示，等新结果（返回稳定引用，免得下游 useMemo/useEffect 每次渲染都重算）
-  const pending = useMemo<TextHitsState>(() => ({ status: 'loading', items: NO_ITEMS, q }), [q])
-  if (state.q !== q) return q.replace(/\s+/g, '').length >= 2 && site ? pending : NO_TEXT
-  return state
-}
-
 export function CommandPaletteProvider({ children }: { children: React.ReactNode }): JSX.Element {
   const [isOpen, setOpen] = useState(false)
   const open = useCallback(() => setOpen(true), [])
+  const close = useCallback(() => setOpen(false), [])
   const { pathname } = useLocation()
   const [companyIndex, setCompanyIndex] = useState<CompanyIndexState>({ status: 'idle' })
   const [siteIndex, setSiteIndex] = useState<SiteIndexState>({ status: 'idle' })
@@ -194,6 +160,7 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.isComposing || e.keyCode === 229) return
       if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === 'k') {
         e.preventDefault()
         setOpen(v => !v)
@@ -212,7 +179,7 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
   return (
     <PaletteContext.Provider value={value}>
       {children}
-      {isOpen && <Palette onClose={() => setOpen(false)} companyIndex={companyIndex} siteIndex={siteIndex} />}
+      {isOpen && <Palette onClose={close} companyIndex={companyIndex} siteIndex={siteIndex} />}
     </PaletteContext.Provider>
   )
 }
@@ -220,9 +187,13 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
 function Palette({ onClose, companyIndex, siteIndex }: { onClose: () => void; companyIndex: CompanyIndexState; siteIndex: SiteIndexState }): JSX.Element {
   const navigate = useNavigate()
   const [query, setQuery] = useState('')
-  const [active, setActive] = useState(0)
+  const [selectedPath, setSelectedPath] = useState<string | null>(null)
+  const commit = (value: string) => {
+    setQuery(value)
+    setSelectedPath(null)
+  }
+  const overlayRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
-  const closeRef = useRef<HTMLButtonElement>(null)
   const listRef = useRef<HTMLDivElement>(null)
   const baseId = useId()
   const listId = `${baseId}-list`
@@ -230,27 +201,53 @@ function Palette({ onClose, companyIndex, siteIndex }: { onClose: () => void; co
 
   const companies = companyIndex.status === 'ready' ? companyIndex.entries : NO_COMPANIES
   const site = siteIndex.status === 'ready' ? siteIndex.index : null
-  const baseSections = useMemo(() => buildSections(query, companies, site), [query, companies, site])
   const hasQuery = query.trim() !== ''
-  const gates = useReviewedGates(hasQuery)
-  const rough = useRoughGates(hasQuery)
-  const textHits = useTextHits(query, site, baseSections)
+  const clusterLabel = useMemo(() => new Map(site?.clusters.map(c => [c.id, c.label])), [site])
+  const indexed = useMemo(() => new Set(site?.entries.map(e => e.u)), [site])
+  const browse = useMemo(browseSections, [])
+  const baseSections = useMemo(() => hasQuery ? searchSections(query, companies, site, clusterLabel, indexed) : browse,
+    [hasQuery, query, companies, site, clusterLabel, indexed, browse])
+  const hasCompany = hasQuery && baseSections[0].items.length > 0
+  const gates = useReviewedGates(hasCompany)
+  const rough = useRoughGates(hasCompany)
+  const exclude = useMemo(() => new Set(baseSections.flatMap(sec => sec.items.map(i => i.path))), [baseSections])
+  const text = useTextSearch(query, site, exclude)
   const sections = useMemo(() => {
-    if (!hasQuery || !site) return baseSections
-    return [
-      ...baseSections,
-      { title: '正文命中', items: textHits.items },
-      { title: '更多', items: [{ path: explorePath(query), label: `在全站蒲公英中查看「${query.trim()}」`, group: '' }] },
-    ]
-  }, [baseSections, hasQuery, site, textHits.items, query])
-  const companyStatus =
+    if (!text.hits.length) return baseSections
+    const items = text.hits.map((h): PaletteItem => ({
+      path: h.u,
+      label: h.title,
+      group: [h.entry ? (h.entry.k === 'page' ? clusterLabel.get(h.entry.c) : KIND_LABEL[h.entry.k]) : '公司研究', h.heading].filter(Boolean).join(' · '),
+      snippet: h.parts,
+      ...(h.entry?.f ? { full: true } : {}),
+    }))
+    return [...baseSections, { title: '正文命中', items }]
+  }, [baseSections, text.hits, clusterLabel])
+  // 「更多」固定在结果区底部，仍然是方向键能选到的最后一项。
+  const more = useMemo(() => hasQuery && site
+    ? { path: explorePath(query), label: `在全站蒲公英中查看「${query.trim()}」`, group: '' }
+    : null, [hasQuery, site, query])
+  const flat = useMemo(() => {
+    const items = sections.flatMap(s => s.items)
+    if (more) items.push(more)
+    return items
+  }, [sections, more])
+  const count = flat.length - (more ? 1 : 0)
+  const status =
     !hasQuery ? null
     : companyIndex.status === 'loading' || companyIndex.status === 'idle' ? '正在载入公司索引…'
     : companyIndex.status === 'error' ? '公司索引载入失败，暂时只能搜页面'
-    : textHits.status === 'loading' ? '正在载入全文…'
-    : textHits.status === 'error' ? '全文载入失败，暂时只搜标题'
+    : text.needsOptIn ? '省流量模式，已跳过正文'
+    : text.loading ? '正在搜索正文…'
+    : text.partial ? '部分正文未能载入'
+    : more ? count ? `显示 ${count} 条结果` : '没有匹配的结果'
     : null
-  const flat = useMemo(() => sections.flatMap(s => s.items), [sections])
+  // 用地址记录选择。公司和正文稍后插入时，回车仍然打开已选的一项。
+  const active = selectedPath === null ? 0 : Math.max(0, flat.findIndex(item => item.path === selectedPath))
+  const selectedMore = !!more && active === count
+  // 首次打开先画一屏多。方向键按完整列表计算，跳到末项时在同一帧补齐。
+  const idle = useIdleAfter(!hasQuery)
+  const showAll = hasQuery || idle || active >= INITIAL_OPTIONS
 
   // 打开时记住原焦点并锁滚动，关闭时恢复；原元素已卸载（如 Enter 跳转后）则回落到顶栏「跳转」
   useEffect(() => {
@@ -260,38 +257,50 @@ function Palette({ onClose, companyIndex, siteIndex }: { onClose: () => void; co
     inputRef.current?.focus()
     return () => {
       document.body.style.overflow = previousOverflow
-      if (previous?.isConnected) {
-        previous.focus()
-        return
+      if (previous?.isConnected && previous !== document.body) {
+        previous.focus({ preventScroll: true })
+        if (document.activeElement === previous) return
       }
-      document.querySelector<HTMLElement>('.site-search-btn')?.focus()
+      const opener = document.querySelector<HTMLElement>('.site-search-btn')
+      opener?.focus({ preventScroll: true })
+      if (document.activeElement !== opener) {
+        document.querySelector<HTMLElement>('.tabbar__item[aria-label="搜索全站"]')?.focus({ preventScroll: true })
+      }
     }
   }, [])
 
-  useEffect(() => {
-    setActive(0)
-  }, [query, companies])
+  // 手机软键盘可能只缩小可视视口，列表和底部的重试按钮都要留在键盘上方。
+  useLayoutEffect(() => {
+    const viewport = window.visualViewport
+    const overlay = overlayRef.current
+    if (!viewport || !overlay) return
+    const resize = () => {
+      if (viewport.scale !== 1) return
+      overlay.style.setProperty('--cmdk-height', viewport.height + 'px')
+      overlay.style.setProperty('--cmdk-top', viewport.offsetTop + 'px')
+    }
+    resize()
+    viewport.addEventListener('resize', resize)
+    viewport.addEventListener('scroll', resize)
+    return () => {
+      viewport.removeEventListener('resize', resize)
+      viewport.removeEventListener('scroll', resize)
+    }
+  }, [])
 
-  // 结果异步补进来（正文命中）时：用户没动过高亮就停在第一项；动过就跟着原来那一项走，不让回车打开别的地址
-  const selectedPath = useRef<string | undefined>(undefined)
-  const userMoved = useRef(false)
-  const lastQuery = useRef(query)
-  useEffect(() => {
-    if (lastQuery.current !== query) { lastQuery.current = query; userMoved.current = false; return }
-    if (!userMoved.current) { setActive(0); return }
-    const at = selectedPath.current ? flat.findIndex(p => p.path === selectedPath.current) : -1
-    if (at >= 0) setActive(at)
-    else setActive(i => Math.min(i, Math.max(0, flat.length - 1)))
-  }, [flat, query])
-  useEffect(() => {
-    selectedPath.current = flat[active]?.path
-  }, [active, flat])
+  // 只在换词时重置列表。正文在末尾补入时，不把正在翻阅的用户拉回顶部。
+  useLayoutEffect(() => {
+    if (listRef.current) listRef.current.scrollTop = 0
+  }, [query])
+  useLayoutEffect(() => {
+    if (selectedPath === null || selectedMore) return
+    const list = listRef.current
+    if (!list) return
+    if (active === 0) list.scrollTop = 0
+    else list.querySelector<HTMLElement>('[aria-selected="true"]')?.scrollIntoView?.({ block: 'nearest' })
+  }, [active, selectedPath, selectedMore])
 
-  useEffect(() => {
-    listRef.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.scrollIntoView?.({ block: 'nearest' })
-  }, [active, flat])
-
-  const go = (page: PaletteItem | undefined) => {
+  const go = useCallback((page: PaletteItem | undefined) => {
     if (!page) return
     // 静态工具页（指数全景等）整页跳转并补部署 base；其余走 SPA。路由变化会触发 provider 关闭面板；同一路径时手动关
     // react-router v7 把 navigate 包进 transition：关面板也放进同一个 transition，二者同批提交，
@@ -300,11 +309,9 @@ function Palette({ onClose, companyIndex, siteIndex }: { onClose: () => void; co
       onClose()
       openSitePath(navigate, page.path, page.full)
     })
-  }
+  }, [navigate, onClose])
 
   const onKeyDown = (e: React.KeyboardEvent) => {
-    // 拼音输入法选词时的回车 / 方向键 / Esc 属于输入法，不当作面板操作（Safari 用 keyCode 229 表示）
-    if (e.nativeEvent.isComposing || e.keyCode === 229) return
     switch (e.key) {
       case 'Escape':
         e.preventDefault()
@@ -312,13 +319,11 @@ function Palette({ onClose, companyIndex, siteIndex }: { onClose: () => void; co
         break
       case 'ArrowDown':
         e.preventDefault()
-        userMoved.current = true
-        if (flat.length) setActive(i => (i + 1) % flat.length)
+        if (flat.length) setSelectedPath(flat[(active + 1) % flat.length].path)
         break
       case 'ArrowUp':
         e.preventDefault()
-        userMoved.current = true
-        if (flat.length) setActive(i => (i - 1 + flat.length) % flat.length)
+        if (flat.length) setSelectedPath(flat[(active - 1 + flat.length) % flat.length].path)
         break
       case 'Enter':
         if (e.target === inputRef.current) {
@@ -327,10 +332,10 @@ function Palette({ onClose, companyIndex, siteIndex }: { onClose: () => void; co
         }
         break
       case 'Tab': {
-        // 面板里只有输入框和关闭按钮可聚焦，Tab 在两者之间循环
         e.preventDefault()
-        const next = document.activeElement === inputRef.current ? closeRef.current : inputRef.current
-        next?.focus()
+        const controls = Array.from(e.currentTarget.querySelectorAll<HTMLElement>('input, button'))
+        const i = controls.indexOf(document.activeElement as HTMLElement)
+        controls[(i + (e.shiftKey ? -1 : 1) + controls.length) % controls.length]?.focus()
         break
       }
     }
@@ -338,11 +343,11 @@ function Palette({ onClose, companyIndex, siteIndex }: { onClose: () => void; co
 
   let index = -1
   return (
-    <div className="cmdk-overlay" onMouseDown={e => { if (e.target === e.currentTarget) onClose() }}>
+    <div ref={overlayRef} className="cmdk-overlay" onMouseDown={e => { if (e.target === e.currentTarget) onClose() }}>
       <div className="cmdk" role="dialog" aria-modal="true" aria-label="搜索全站" onKeyDown={onKeyDown}>
         <div className="cmdk__search">
           <Search size={18} aria-hidden="true" />
-          <input
+          <SearchInput
             ref={inputRef}
             className="cmdk__input"
             role="combobox"
@@ -350,67 +355,50 @@ function Palette({ onClose, companyIndex, siteIndex }: { onClose: () => void; co
             aria-controls={listId}
             aria-autocomplete="list"
             aria-activedescendant={flat.length ? optionId(active) : undefined}
-            placeholder="搜页面、页签、文章、正文或公司，如 龙虎榜、护城河、txkg、700"
+            aria-label="搜索全站"
+            placeholder="搜页面、正文、公司或代码"
             value={query}
-            onChange={e => setQuery(e.target.value)}
+            onQuery={commit}
             autoComplete="off"
             spellCheck={false}
             enterKeyHint="go"
           />
-          <button ref={closeRef} type="button" className="cmdk__close" aria-label="关闭" onClick={onClose}>
+          {query && <button type="button" className="cmdk__action" aria-label="清空搜索"
+            onMouseDown={e => e.preventDefault()}
+            onClick={() => { commit(''); inputRef.current?.focus() }}>清空</button>}
+          <button type="button" className="cmdk__close" aria-label="关闭" onClick={onClose}>
             <X size={18} aria-hidden="true" />
           </button>
         </div>
 
-        {companyStatus && (
-          <p className="cmdk__empty cmdk__status" role="status">
-            {companyStatus}
-          </p>
-        )}
-
         <div ref={listRef} id={listId} className="cmdk__list" role="listbox" aria-label="页面和公司">
           {flat.length === 0 && <p className="cmdk__empty">没有匹配的页面或公司</p>}
           {sections.map(section =>
-            section.items.length === 0 ? null : (
+            section.items.length === 0 || (!showAll && index + 1 >= INITIAL_OPTIONS) ? null : (
               <div key={section.title} role="group" aria-label={section.title} className="cmdk__group">
                 <div className="cmdk__group-title" aria-hidden="true">{section.title}</div>
                 {section.items.map(page => {
-                  index += 1
-                  const i = index
-                  const selected = i === active
+                  const i = ++index
+                  if (!showAll && i >= INITIAL_OPTIONS) return null
                   const gap = searchLine(gates, page.gateKey) ?? roughLine(rough, page.gateKey)
-                  return (
-                    <div
-                      key={`${section.title}-${page.path}`}
-                      id={optionId(i)}
-                      role="option"
-                      aria-selected={selected}
-                      data-path={page.path}
-                      className={selected ? 'cmdk__item is-active' : 'cmdk__item'}
-                      onMouseMove={() => { if (!selected) { userMoved.current = true; setActive(i) } }}
-                      onClick={() => go(page)}
-                    >
-                      <span className="cmdk__item-main">
-                        <span className="cmdk__item-label">{page.label}</span>
-                        {page.code && <span className="cmdk__tag">{page.code}</span>}
-                        {page.archived && <span className="cmdk__tag">已舍弃</span>}
-                      </span>
-                      <span className="cmdk__item-group">{page.group}</span>
-                      {gap && <span className="cmdk__snippet">{gap}</span>}
-                      {page.snippet && (
-                        <span className="cmdk__snippet">
-                          {page.snippet.map((part, k) => (part.hit ? <mark key={k}>{part.text}</mark> : <React.Fragment key={k}>{part.text}</React.Fragment>))}
-                        </span>
-                      )}
-                      {selected && <CornerDownLeft size={16} className="cmdk__enter" aria-hidden="true" />}
-                    </div>
-                  )
+                  return <ResultOption key={page.path} id={optionId(i)} page={page} gap={gap}
+                    selected={i === active} select={setSelectedPath} open={go} />
                 })}
               </div>
             )
           )}
+          {more && <div role="group" aria-label="更多" className="cmdk__more">
+            <ResultOption id={optionId(count)} page={more} selected={selectedMore} select={setSelectedPath} open={go} />
+          </div>}
         </div>
 
+        {status && <div className="cmdk__status">
+          <span role="status">{status}</span>
+          {(text.needsOptIn || text.partial) && <button type="button" className="cmdk__action"
+            onClick={() => { inputRef.current?.focus(); if (text.needsOptIn) text.enable(); else text.retry() }}>
+            {text.needsOptIn ? '搜索正文' : '重试正文搜索'}
+          </button>}
+        </div>}
         <div className="cmdk__footer" aria-hidden="true">
           <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
           <span><kbd>↵</kbd> 打开</span>
@@ -420,3 +408,36 @@ function Palette({ onClose, companyIndex, siteIndex }: { onClose: () => void; co
     </div>
   )
 }
+
+// 空查询列出全站入口。方向键和指针移动时只更新前后两个选项。
+const ResultOption = React.memo(function ResultOption({ page, id, selected, gap, select, open }: {
+  page: PaletteItem; id: string; selected: boolean; gap?: string
+  select: (path: string) => void; open: (page: PaletteItem) => void
+}) {
+  return (
+    <div
+      id={id}
+      role="option"
+      aria-selected={selected}
+      data-path={page.path}
+      data-company={page.gateKey ? true : undefined}
+      className={selected ? 'cmdk__item is-active' : 'cmdk__item'}
+      onMouseMove={() => { if (!selected) select(page.path) }}
+      onClick={() => open(page)}
+    >
+      <span className="cmdk__item-main">
+        <span className="cmdk__item-label">{page.label}</span>
+        {page.code && <span className="cmdk__tag">{page.code}</span>}
+        {page.archived && <span className="cmdk__tag">已舍弃</span>}
+      </span>
+      <span className="cmdk__item-group">{page.group}</span>
+      {gap && <span className="cmdk__snippet">{gap}</span>}
+      {page.snippet && (
+        <span className="cmdk__snippet">
+          {page.snippet.map((part, k) => (part.hit ? <mark key={k}>{part.text}</mark> : <React.Fragment key={k}>{part.text}</React.Fragment>))}
+        </span>
+      )}
+      {selected && <CornerDownLeft size={16} className="cmdk__enter" aria-hidden="true" />}
+    </div>
+  )
+})

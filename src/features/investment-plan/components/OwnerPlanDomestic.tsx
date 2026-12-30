@@ -8,7 +8,7 @@ import { monthDay } from '../../../utils/monthDay'
 import { PURCHASES, useDomesticProgress, type Purchase } from '../domesticProgress'
 import PlainFold from '../../../components/PlainFold'
 import { TableWrap } from '../../../components/ui'
-import { loadDataJson } from '../../../utils/dataJson'
+import { loadSpFunds } from '../loadSpFunds'
 import { BROAD_ETFS, CAPITAL_WAN, CASH_LOT, CBOND_COUNT, CBOND_LOT, DOMESTIC_CAPITAL, DOMESTIC_TIERS, FALLBACK, PREMIUM_LINE, SP500_FUNDS, cautiousShare, domesticAmounts, fallbackOpen, limitText, parseCapital, OLD_PREMIUM, premiumDate, premiumState, spPremiums, wan, type PremiumReading } from '../ownerPlanDomestic'
 import { refillGap, type useRuleReadings } from './OwnerRulesCard'
 
@@ -43,7 +43,7 @@ export function OwnerPlanDomestic({ readings, fetcher }: { readings: Pick<Return
     lists.alerts.kind === 'ready' ? lists.alerts.data : null, now)
   useEffect(() => {
     let alive = true
-    loadDataJson<unknown>('qdii-funds.json', { fetcher, timeoutMs: 15_000 })
+    loadSpFunds({ fetcher, timeoutMs: 15_000 })
       .then(body => { if (alive) setPremiums(spPremiums(body)) })
       .catch(() => { if (alive) setPremiums([]) })
     return () => { alive = false }

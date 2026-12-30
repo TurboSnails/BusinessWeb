@@ -12,25 +12,40 @@ const KIND_ORDER: Record<EntryKind, number> = {
 
 export interface EntryHit { entry: SiteIndexEntry; index: number; rank: number }
 
+type SearchIndex = Pick<SiteIndex, 'entries' | 'clusters'>
+// 索引只读；标题、所属和摘要的大小写归一化只做一次，三个搜索入口共用。
+const normalized = new WeakMap<SearchIndex, { title: string; hay: string }[]>()
+
+function searchFields(index: SearchIndex) {
+  const cached = normalized.get(index)
+  if (cached) return cached
+  const labels = new Map(index.clusters.map(c => [c.id, c.label]))
+  const fields = index.entries.map(entry => ({
+    title: entry.t.toLowerCase(),
+    hay: `${entry.t} ${entry.s ?? ''} ${labels.get(entry.c) ?? ''} ${entry.u}`.toLowerCase(),
+  }))
+  normalized.set(index, fields)
+  return fields
+}
+
 /**
  * 与 searchPages 同一套规则推广到全站条目：每个词都要命中；
  * 标题开头 > 标题包含 > 拼音首字母（精确 > 前缀）> 全拼前缀 > 摘要/地址/所属；已舍弃永远最后。
  */
 export function searchEntries(
   query: string,
-  index: Pick<SiteIndex, 'entries' | 'clusters'>,
+  index: SearchIndex,
   { limit = 20, filter }: { limit?: number; filter?: (e: SiteIndexEntry) => boolean } = {},
 ): EntryHit[] {
   const terms = queryTerms(query)
   if (!terms.length) return []
   const first = terms[0]
   const py = /^[a-z]+$/.test(first) && first.length >= 2 ? first : ''
-  const clusterLabel = new Map(index.clusters.map(c => [c.id, c.label]))
+  const fields = searchFields(index)
   const hits: EntryHit[] = []
   index.entries.forEach((entry, i) => {
     if (filter && !filter(entry)) return
-    const title = entry.t.toLowerCase()
-    const hay = `${entry.t} ${entry.s ?? ''} ${clusterLabel.get(entry.c) ?? ''} ${entry.u}`.toLowerCase()
+    const { title, hay } = fields[i]
     if (!terms.every(t => hay.includes(t) || !!entry.p?.includes(t) || (t.length >= 3 && !!entry.q?.includes(t)))) return
     const rank = title.startsWith(first) ? 0
       : title.includes(first) ? 1

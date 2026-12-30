@@ -18,16 +18,10 @@ import LegacyRedirect from './components/LegacyRedirect'
 import { TRAIN_REVIEW_PATH } from './data/notesLinks'
 import { loadDataJson } from './utils/dataJson'
 import { lazy } from './utils/lazyPage'
+import { preloadDecisionRules } from './features/invest-home/preloadDecisionRules'
 import { resolveInvestTarget } from './data/siteMap'
 
 const Home = lazy(() => import('./pages/Home'))
-
-// 与路由 JS 同时开始，页面的正式校验、重试与共享缓存仍由原读取器负责。
-function preloadDecisionRules() {
-  for (const name of ['combined-strategy.json', 'macro-posture-recent.json', 'macro-posture.json']) {
-    void loadDataJson(name, { priority: 'high', timeoutMs: name === 'macro-posture-recent.json' ? 20000 : 15000 }).catch(() => {})
-  }
-}
 
 // 重页面按路由拆包：首屏只下载首页和几个小页面，其余进入时再加载
 const InvestHub = lazy(() => {

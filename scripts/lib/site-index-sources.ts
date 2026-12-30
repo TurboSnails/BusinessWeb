@@ -1,4 +1,5 @@
 // Explicit public registries used by the site-index build. Keep runtime UI and stores out.
+export { buildTextFilter } from '../../src/features/site-search/textFilter'
 export { SEARCHABLE_PAGES, INVEST_GROUPS, companyPath } from '../../src/data/siteMap'
 export { isAbsoluteUrl, isNotesPath, isStaticToolPath } from '../../src/data/notesLinks'
 export { NOTES } from '../../src/data/notes'

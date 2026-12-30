@@ -73,6 +73,21 @@ describe('loadDataJson', () => {
     expect(spy).toHaveBeenCalledTimes(DATA_JSON_CACHE_LIMIT + 2)
   })
 
+  it('短时复用按请求完成时间计算，命中不续期，刷新和过期请求仍合并', async () => {
+    vi.useFakeTimers()
+    const { fetcher, spy } = okFetcher()
+    const read = (fresh = false) => loadDataJson('same.json', { fetcher, maxAgeMs: 10_000, fresh })
+    const first = await read()
+    vi.advanceTimersByTime(9_999)
+    expect(await read()).toBe(first)
+    vi.advanceTimersByTime(1)
+    const [second, shared] = await Promise.all([read(), read()])
+    expect(second).not.toBe(first)
+    expect(shared).toBe(second)
+    expect(await read(true)).not.toBe(second)
+    expect(spy).toHaveBeenCalledTimes(3)
+  })
+
   it('aborting one caller does not cancel the shared request for others', async () => {
     const { fetcher, calls, spy } = deferredFetcher()
     const controller = new AbortController()

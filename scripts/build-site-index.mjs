@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, w
 import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { gzipSync } from 'node:zlib'
+import { createHash } from 'node:crypto'
 import { build } from 'esbuild'
 import ts from 'typescript'
 import { namePinyin } from './build-company-index.mjs'
@@ -511,9 +512,18 @@ function validate(index, shards, companyPaths, complete) {
 
 const serialize = value => Buffer.from(JSON.stringify(value) + '\n')
 
-function artifacts(index, shards, companies, complete) {
+function artifacts(index, shards, companies, complete, buildTextFilter) {
   const stats = validate(index, shards, companies, complete)
   const files = new Map([...shards].map(([file, shard]) => [file, serialize(shard)]))
+  if (complete) {
+    // 文件名跟随内容变化，旧清单不会拿新版筛选表来排除正文。
+    const filters = serialize(Object.fromEntries([...shards].map(([file, shard]) => [
+      file, Buffer.from(buildTextFilter(shard)).toString('base64'),
+    ])))
+    const id = createHash('sha256').update(filters).digest('hex').slice(0, 16)
+    index.textFilter = `site-text-pairs-${id}.json`
+    files.set(index.textFilter, filters)
+  }
   const manifest = serialize(index)
   const manifestGzip = gzipSync(manifest).length
   if (manifestGzip > INDEX_LIMIT) throw new Error(`Index gzip budget: ${manifestGzip} B > ${INDEX_LIMIT} B`)
@@ -542,7 +552,7 @@ async function generate() {
     entries, edges, companyEdges,
     text: [...shards].map(([file, shard]) => ({ kind: shard.kind, file, chunks: shard.chunks.length })),
   }
-  return artifacts(index, shards, companies.paths, true)
+  return artifacts(index, shards, companies.paths, true, source.buildTextFilter)
 }
 
 async function minimal() {

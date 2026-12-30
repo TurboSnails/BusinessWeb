@@ -4,6 +4,7 @@ import { ArrowUpRight, Pause, Play, RefreshCw } from 'lucide-react'
 import GardenScene, { type GardenSceneText } from '../knowledge/GardenScene'
 import { loadDataJson } from '../../utils/dataJson'
 import { Page } from '../../components/ui'
+import { SearchInput } from '../../components/ui/SearchInput'
 import type { CompanyIndexEntry } from '../../data/siteMap'
 import { loadSiteIndex } from '../site-search/load'
 import { openSitePath } from '../site-search/navigate'
@@ -91,7 +92,7 @@ export default function SiteExplore(): JSX.Element {
           <button type="button" onClick={() => setRevision(n => n + 1)} disabled={state.status === 'loading'}><RefreshCw size={15} />重新载入</button>
         </div>
         <div className="kb-garden-controls">
-          <input aria-label="搜索全站" placeholder="搜索页面、页签、文章、公司，如 龙虎榜、固态、txkg" value={query} onChange={e => update({ q: e.target.value, focus: '' }, true)} />
+          <SearchInput aria-label="搜索全站" placeholder="搜索页面、页签、文章、公司，如 龙虎榜、固态、txkg" value={query} onQuery={q => update({ q, focus: '' }, true)} />
           <select aria-label="栏目" value={cluster} onChange={e => update({ c: e.target.value, focus: '' })}>
             <option value="">全部栏目</option>
             {graph?.clusters.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}

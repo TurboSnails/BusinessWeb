@@ -273,6 +273,7 @@ describe('本机账本是可选入口', () => {
   it('网站首页的资料没读完时只说正在核对，不说今天无事', () => {
     render(<MemoryRouter><HomeToday /></MemoryRouter>)
     expect(screen.getByRole('status').textContent).toBe('正在核对今天的事项…')
+    expect(screen.getByLabelText('接下来几件事').className).toContain('hold-height')
     expect(screen.queryByText(/没有需要处理|不用操作/)).toBeNull()
   })
   it('账本损坏仍提示检查；有账本时保留估值提醒，不出现可选入口', () => {

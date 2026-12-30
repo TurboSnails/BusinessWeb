@@ -14,6 +14,7 @@ import SmartLink from '../components/SmartLink'
 import { DESK_ICONS } from '../components/invest-menu/deskIcons'
 import { CompanyIcon } from '../components/CompanyIcon'
 import { Page } from '../components/ui'
+import { SearchInput } from '../components/ui/SearchInput'
 import { INVEST_DESKS, INVEST_GROUPS, SEARCHABLE_PAGES, deskOfGroup, investSearchExtras, resolveInvestTarget, searchPages, type HubGroup, type HubLink, type SearchablePage } from '../data/siteMap'
 import { isAbsoluteUrl, withBase } from '../data/notesLinks'
 import { OWNER_LINES, OWNER_SLOTS } from '../features/investment-plan/ownerPortfolio'
@@ -53,8 +54,8 @@ function InvestMast({ query, filter, mine }: { query: string; filter: (q: string
         </div>
         <div className="inv-search">
           <Search size={18} aria-hidden="true" />
-          <input ref={input} type="search" placeholder="搜公司、代码、工具或研究" aria-label="搜索全部投资页面"
-            value={query} onChange={e => filter(e.target.value)}
+          <SearchInput ref={input} type="search" placeholder="搜公司、代码、工具或研究" aria-label="搜索全部投资页面"
+            value={query} onQuery={filter}
             onKeyDown={e => {
               if (e.key === 'Escape' && query) { e.preventDefault(); filter('') }
             }} />

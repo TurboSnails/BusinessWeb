@@ -8,7 +8,7 @@ import { ReachOddsNote } from './ReachOddsNote'
 import { issuerGroups } from '../portfolio-risk/issuers'
 import { issuerKey } from '../investment-plan/diversification'
 import { researchHref } from './archive'
-import { distanceToGate, gateText, nearCheap, nearRough, type ReviewedGate, useReviewedGateState, useRoughGates } from './reviewedGates'
+import { distanceToGate, gateText, nearCheap, nearRough, type ReviewedGate, useRoughGates } from './reviewedGates'
 
 const crossListed = new Set(issuerGroups.flatMap(group => group.keys))
 
@@ -44,16 +44,19 @@ export function pricedOn(list: readonly Pick<ReviewedGate, 'market' | 'priceDate
 }
 
 /** 离便宜价最近的几家好公司；每天跟着报价自动变。只用已有的估价，不改评级 */
-export function NearCheapCard({ onOpen }: { /** 点公司名时记下列表滚到哪了 */ onOpen?: () => void }): JSX.Element | null {
-  const list = useReviewedGateState()
+export function NearCheapCard({ list, onOpen }: {
+  list: ReviewedGate[] | null | undefined
+  /** 点公司名时记下列表滚到哪了 */
+  onOpen?: () => void
+}): JSX.Element | null {
   const state = useFrom()
-  if (list === undefined) return <div className="plain-card hold-height" style={hold(608, 316)} role="status">正在找最接近便宜价的公司…</div>
+  if (list === undefined) return <div className="plain-card hold-height" style={hold(608, 350)} role="status">正在找最接近便宜价的公司…</div>
   if (!list) return null
   const near = nearCheap(list)
   if (!near.length) return null
   const arrived = near.filter(r => r.gap! <= 0)
   return (
-    <PlainCard testId="near-cheap" tone={arrived.length ? 'good' : 'mid'}
+    <PlainCard testId="near-cheap" className={arrived.length ? undefined : 'rn-near-odds'} tone={arrived.length ? 'good' : 'mid'}
       title={arrived.length ? `${arrived.map(listedName).join('、')}跌到便宜价了` : `各市场已复核的公司中，${listedName(near[0])}最接近便宜价`}
       action={arrived.length ? '先点进去看最新消息和财报，没有变坏再考虑。' : <>等的只是个股。方案里的钱按各自的条件走，不用一起等。<Link to={DOMESTIC_TABLE}>看逐笔金额表</Link></>}
       rows={near.map(r => ({

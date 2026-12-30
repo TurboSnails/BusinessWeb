@@ -154,6 +154,14 @@ test('rerunning generates the same bytes and removes stale shards', () => {
   assert.equal(hash(), before)
 })
 
+test('正文筛选表与清单逐项对应，独立于首屏索引', () => {
+  assert.match(index.textFilter, /^site-text-pairs-[a-f0-9]{16}\.json$/)
+  const filters = json(index.textFilter)
+  assert.deepEqual(Object.keys(filters), index.text.map(ref => ref.file))
+  assert.ok(bytes(index.textFilter).length < 150_000)
+  for (const data of Object.values(filters)) assert.equal(Buffer.from(data, 'base64').length, 8192)
+})
+
 test('Pages creates direct entries for search hits without copying static tools', () => {
   const directory = mkdtempSync(join(tmpdir(), 'businessweb-search-pages-'))
   try {

@@ -90,7 +90,8 @@ function Today({ day, onDecisionReady }: { day: string; onDecisionReady?: () => 
     if (rulesReady && !checking) onDecisionReady?.()
   }, [rulesReady, checking, onDecisionReady])
   const hero = dailyHero({ tasks, checking, nextReview, rules: owner.rules })
-  const { rest } = hero
+  // 宽屏默认展开。核对期间部分条目会改序，等结论确定再一次显示；紧急事项照常即时展示。
+  const rest = hero.state === 'checking' ? [] : hero.rest
   return <>
     <div className="rf-hero rf-hero--summary hh-body">
       <TodayFocus hero={hero} settled={rulesReady && !checking}/>

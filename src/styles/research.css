@@ -1625,6 +1625,10 @@ details[open] > summary .rn-chev {
 
 /* 公司库大白话卡片里「现在便宜的」公司名：一行放不下就换行，名字之间留空 */
 .rn-plain-cheap { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 8px; color: var(--text-primary); }
+/* 最后一行等到便宜价的统计稍后才到，宽屏先为它留一行。 */
+@media (min-width: 900px) {
+  .rn-near-odds .plain-card__history { min-height: 2lh; }
+}
 
 /* 一句话结论：电脑照常全显；手机先露两行，点一下看全 */
 .rn-headline > summary { display: block; list-style: none; cursor: auto; }

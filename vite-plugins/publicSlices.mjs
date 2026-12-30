@@ -86,6 +86,26 @@ function deskMarket(data) {
   return { ...data, series }
 }
 
+// 投资面板绘制指数和行业的 200 日线宽度，覆盖率与观测历史仍由页面校验。
+function deskBreadth(data) {
+  if (!data?.breadth?.spx || !data.breadth.ndx) return null
+  const pick = ({ covered, total, date, above200, history }) => ({ covered, total, date, above200, history })
+  return { ...data, breadth: Object.fromEntries(Object.entries(data.breadth).map(([key, row]) => [key, pick(row)])) }
+}
+
+function deskMacro(data) {
+  const { sahm, unrate, corePce } = data?.series ?? {}
+  if (!sahm || !unrate || !corePce) return null
+  return { ...data, series: { sahm, unrate, corePce } }
+}
+
+// 保留 parseStress 检查的完整 recent 及佐证，去掉其他版本和长历史。
+function deskStress(data) {
+  if (!data?.latest || !Array.isArray(data.recent)) return null
+  const { asOf, calendar, expectedLagDays, status, rule, latest, evidence, lastTrigger, recent } = data
+  return { asOf, calendar, expectedLagDays, status, rule, latest, evidence, lastTrigger, recent }
+}
+
 /** 作者持仓代码（含两项基准） */
 const ownerCodes = allocation => new Set([...Object.keys(allocation.benchmarks), ...allocation.groups.flatMap(g => g.members.map(m => m.code))])
 
@@ -108,6 +128,24 @@ function latestPeriods(body, read, mod) {
   })) }
 }
 
+// 行动清单只看最新读数和新债日历，保留时间、来源及完整性字段供页面照常校验。
+const actionSlice = (from, to, key) => ({
+  from: `data/${from}.json`, to: `data/${to}.json`,
+  modules: { parse: ['src/utils/datasetEnvelope.ts', 'parseDatasetMeta'] },
+  pick(data, read, { parse }) {
+    const meta = parse(data)
+    return meta.success && data[key] ? { ...meta.data, [key]: data[key] } : null
+  },
+})
+
+function reviewedGates(data) {
+  if (!data?.items) return null
+  const items = Object.entries(data.items).filter(([, item]) => item?.w).map(([key, { n, r, w, q }]) => [
+    key, { n, r, w, q: q && { price: q.price, priceDate: q.priceDate, currency: q.currency, tradability: q.tradability } },
+  ])
+  return { ...data, items: Object.fromEntries(items) }
+}
+
 export const PUBLIC_SLICES = Object.freeze([
   {
     from: 'data/us-market-data.json',
@@ -119,12 +157,37 @@ export const PUBLIC_SLICES = Object.freeze([
   priceTail('QQQ'),
   { from: 'data/macro-posture-daily.json', to: 'data/macro-posture-recent.json', modules: { parsePosture: ['src/features/invest-desk/posture.ts', 'parsePosture'] }, pick: (data, read, mod) => postureRecent(data, read, mod.parsePosture) },
   { from: 'data/us-market-data.json', to: 'data/us-market-desk.json', pick: deskMarket },
+  { from: 'data/us-market-breadth.json', to: 'data/us-breadth-desk.json', pick: deskBreadth },
+  { from: 'data/macro-us.json', to: 'data/macro-us-desk.json', pick: deskMacro },
+  { from: 'data/stress-signal.json', to: 'data/stress-desk.json', pick: deskStress },
   { from: 'data/macro-us.json', to: 'data/macro-us-latest.json', pick: latestOnly },
   { from: 'data/earnings-track.json', to: 'data/earnings-track-owner.json', modules: { parse: ['src/features/research-hub/earningsTrack.ts', 'parseEarningsTrack'], payload: ['src/utils/datasetEnvelope.ts', 'datasetPayload'] }, pick: ownerEarnings },
+  {
+    from: 'data/earnings-track.json', to: 'data/report-dates.json',
+    modules: {
+      parse: ['src/features/research-hub/earningsTrack.ts', 'parseEarningsTrack'],
+      payload: ['src/utils/datasetEnvelope.ts', 'datasetPayload'],
+      calendar: ['src/features/earnings/model.ts', 'asEarningsCalendar'],
+      dates: ['src/features/signals/reportFreshness.ts', 'reportDateRows'],
+    },
+    pick(data, read, mod) {
+      const track = mod.parse(mod.payload(data))
+      const calendar = mod.calendar(read('data/earnings-calendar.json'))
+      if (!track.success || !calendar) return null
+      return { version: 1, rows: mod.dates(track.data, calendar) }
+    },
+  },
   // 主升浪列表每只只显示、排序最近一段区间；历史区间和上涨原因展开时再读完整文件
   { from: 'data/etf-uptrend/detail.json', to: 'data/etf-uptrend/detail-latest.json', modules: { latest: ['src/features/etf-uptrend/model.ts', 'latestPeriod'] }, pick: latestPeriods },
   // 每日决策只列复核过便宜价（w）的公司
-  { from: 'data/company-refs.json', to: 'data/company-gates.json', pick: data => data?.items && ({ ...data, items: Object.fromEntries(Object.entries(data.items).filter(([, item]) => item?.w)) }) },
+  { from: 'data/company-refs.json', to: 'data/company-gates.json', pick: reviewedGates },
+  // 只删历史和其他指数，净值交叉校验（navCheck）及其余元数据原样保留。
+  { from: 'data/qdii-funds.json', to: 'data/qdii-sp500-latest.json', pick: data => Array.isArray(data?.funds) && ({
+    ...data, funds: data.funds.filter(f => f?.tracks === '标普 500').map(f => ({ ...f, history: undefined })),
+  }) },
+  actionSlice('ths-tab-cbond', 'ths-tab-cbond-issues', 'issues'),
+  actionSlice('cbond-guide/market', 'cbond-guide/market-latest', 'latest'),
+  actionSlice('market-mood', 'market-mood-latest', 'latest'),
 ])
 
 /** 读源文件并切片；源文件缺失、不是 JSON 或不适合切时返回 null（不生成切片，页面会回退到完整文件） */

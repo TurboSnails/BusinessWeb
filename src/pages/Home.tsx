@@ -1,4 +1,6 @@
 import { ALERT_LABEL } from '../features/candidates/alerts'
+import { HomeTodayFrame } from '../features/invest-home/HomeTodayFrame'
+import { preloadDecisionRules } from '../features/invest-home/preloadDecisionRules'
 import { useCandidateCounts } from '../features/invest-home/useCandidateCounts'
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -18,7 +20,7 @@ import { PlanSummaryCard } from '../features/investment-plan/components/PlanSumm
 import { usePlan } from '../features/investment-plan/usePlan'
 import bookCover from '../assets/home-book.webp'
 import '../styles/home.css'
-import '../styles/investment-plan.css'
+import '../styles/plan-actions.css'
 import { Page, Seal, Signature, SectionHead } from '../components/ui'
 import { useNearViewport } from '../hooks/useNearViewport'
 import { RECENT_STUDIES, type RecentStudy } from '../data/recentStudies'
@@ -34,7 +36,10 @@ import { hold } from '../utils/hold'
 const sectionIcons = { invest: ChartLine, ai: Network, life: Flower2, blog: NotebookPen }
 
 const MonthRuleRows = React.lazy(() => import('../features/invest-home/MonthRuleRows'))
-const HomeToday = React.lazy(()=>import('../features/invest-home/HomeToday').then(m=>({default:m.HomeToday})))
+const HomeToday = React.lazy(() => {
+  preloadDecisionRules()
+  return import('../features/invest-home/HomeToday').then(m => ({ default: m.HomeToday }))
+})
 
 const TOOL_ICONS: Record<string, LucideIcon> = {
   '/invest/strategy': ChartLine,
@@ -172,8 +177,41 @@ function TodayStrip(): JSX.Element | null {
   )
 }
 
-export default function Home(): JSX.Element {
+// 拖动时间只重绘湖景和问候，不重复渲染下方的决策、记录和工具。
+function HomeMast({ now, hasPlan }: { now: Date; hasPlan: boolean }) {
   const palette = useCommandPalette()
+  const sky = useSky()
+  // 拖着太阳看别的时刻：天色、湖景和问候跟着走，松手回到现在
+  const [held, setHeld] = useState<number | null>(null)
+  const phase = held !== null ? phaseAt(Math.floor(held / 60))
+    : sky.mode === 'auto' && sky.theme === 'light' ? phaseAt(now.getHours()) : sky.phase
+  const seen = new Date(now)
+  if (held !== null) seen.setHours(Math.floor(held / 60), held % 60)
+  const hi = greeting(seen)
+  return (
+    <header className="lake-mast">
+      <div className="lake-view home-view" data-sky={phase}>
+        <Lake phase={phase} />
+        <div className="home-welcome">
+          <p className="home-date">{cnDate(now)} · {termLabel(solarTerm(now))}</p>
+          <h1>{hi.hello}</h1>
+          <p>{hasPlan || held !== null ? hi.line : '这是我用规则做投资的笔记本。'}</p>
+          <div className="ss-hero__acts">
+            <Link to={hasPlan ? '/invest/my-plan?view=local' : '/invest/start'} className="ss-btn ss-btn--primary">
+              {hasPlan ? '查看我的计划' : '投资入门'} <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            <button type="button" className="ss-search" onClick={palette.open}>
+              <Search size={16} aria-hidden="true" />搜索全站
+            </button>
+          </div>
+        </div>
+      </div>
+      <MarketHours phase={phase} onPreview={setHeld} />
+    </header>
+  )
+}
+
+export default function Home(): JSX.Element {
   const [recent] = useState(() => readRecent().map(findSearchablePage).filter((p): p is SearchablePage => p !== null))
   const [records] = useState(() => summarizeLocalRecords())
   const [now, setNow] = useState(() => new Date())
@@ -189,41 +227,15 @@ export default function Home(): JSX.Element {
       document.removeEventListener('visibilitychange', refresh)
     }
   }, [now])
-  const sky = useSky()
   const pins = usePins()
-  // 拖着太阳看别的时刻：天色、湖景和问候跟着走，松手回到现在
-  const [held, setHeld] = useState<number | null>(null)
-  const phase = held !== null ? phaseAt(Math.floor(held / 60))
-    : sky.mode === 'auto' && sky.theme === 'light' ? phaseAt(now.getHours()) : sky.phase
   const { snapshot: planSnap } = usePlan()
   const today = localToday()
   const hasPlan =
     !!planSnap.document || planSnap.mode === 'corrupt' || (planSnap.unsaved && planSnap.mode === 'unavailable')
-  const seen = new Date(now)
-  if (held !== null) seen.setHours(Math.floor(held / 60), held % 60)
-  const hi = greeting(seen)
 
   return (
     <Page className="home">
-      <header className="lake-mast">
-        <div className="lake-view home-view" data-sky={phase}>
-          <Lake phase={phase} />
-          <div className="home-welcome">
-            <p className="home-date">{cnDate(now)} · {termLabel(solarTerm(now))}</p>
-            <h1>{hi.hello}</h1>
-            <p>{hasPlan || held !== null ? hi.line : '这是我用规则做投资的笔记本。'}</p>
-            <div className="ss-hero__acts">
-              <Link to={hasPlan ? '/invest/my-plan?view=local' : '/invest/start'} className="ss-btn ss-btn--primary">
-                {hasPlan ? '查看我的计划' : '投资入门'} <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-              <button type="button" className="ss-search" onClick={palette.open}>
-                <Search size={16} aria-hidden="true" />搜索全站
-              </button>
-            </div>
-          </div>
-        </div>
-        <MarketHours phase={phase} onPreview={setHeld} />
-      </header>
+      <HomeMast now={now} hasPlan={hasPlan} />
 
       {pins.length > 0 && (
         <nav className="home-pins" aria-label="我的常用">
@@ -232,7 +244,9 @@ export default function Home(): JSX.Element {
         </nav>
       )}
 
-      <React.Suspense fallback={<div className="hold-height" style={hold(665, 332)}><Link to="/invest/daily">每日决策中心</Link></div>}><HomeToday/></React.Suspense>
+      <React.Suspense fallback={<HomeTodayFrame />}>
+        <HomeToday />
+      </React.Suspense>
 
       <nav aria-label="浏览栏目" className="home-doors">
         {SECTIONS.map(d => {

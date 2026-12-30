@@ -1,3 +1,5 @@
+@import './plan-actions.css';
+
 /* /invest/my-plan。颜色只用全站变量；300px 不横滚；触控 ≥44px；尊重减少动态效果。 */
 .investment-plan {
   max-width: 60em;
@@ -34,15 +36,6 @@
 }
 .investment-plan p { line-height: 1.75; }
 
-.investment-plan .ip-actions,
-.ip-summary .ip-actions,
-.ip-actions--gap {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin: 10px 0 0;
-  align-items: center;
-}
 .investment-plan .ip-btn { min-height: 44px; font-size: 0.92rem; }
 .investment-plan .ip-inline {
   display: inline-flex;

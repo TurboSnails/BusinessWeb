@@ -38,6 +38,20 @@ afterEach(cleanup)
 const open = (url = '/invest') => render(<MemoryRouter initialEntries={[url]}><InvestHub /></MemoryRouter>)
 
 describe('InvestHub', () => {
+  it('选词期间保留当前分类与快捷入口，确认中文后才查索引', async () => {
+    open('/invest?section=market')
+    const box = screen.getByRole('searchbox') as HTMLInputElement
+    fireEvent.compositionStart(box)
+    fireEvent.change(box, { target: { value: 'longhu' } })
+    fireEvent.keyDown(box, { key: 'Escape', isComposing: true })
+    expect(box.value).toBe('longhu')
+    expect(screen.getByRole('navigation', { name: '投资快捷入口' })).toBeTruthy()
+    expect(loadSiteIndex).not.toHaveBeenCalled()
+    fireEvent.compositionEnd(box, { target: { value: '龙虎榜' } })
+    await waitFor(() => expect(loadSiteIndex).toHaveBeenCalledTimes(1))
+    expect(screen.getByRole('heading', { name: '搜索结果' })).toBeTruthy()
+  })
+
   it('投资页头共用天色，搜索期间让出快捷入口，清空后保留焦点和原分类', () => {
     const { container } = open('/invest?section=market')
     expect(container.querySelector('.lake-view[data-sky] svg.lake')).toBeTruthy()

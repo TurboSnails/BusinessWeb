@@ -42,6 +42,8 @@ export interface SiteIndex {
   /** [entries 下标, 研究公司页路径 companyPath()]：研究公司库节点在前端合成，按路径接合 */
   companyEdges?: [number, string][]
   text: SiteTextShardRef[]
+  /** 独立的全文分片筛选表，旧站点索引没有此项。 */
+  textFilter?: string
 }
 
 export interface SiteTextChunk {

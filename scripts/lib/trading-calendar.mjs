@@ -133,11 +133,19 @@ export function isTradingDay(market, date) {
   return !marketOf(market).closed.some(([from, to]) => date >= from && date <= to)
 }
 
+// 时段图会连续换算同一交易所的多个时刻。只复用格式化器，夏令时偏移仍按每个时刻计算。
+const zoneFormats = new Map()
+
 /** 某一时刻在指定时区的本地日期与 HH:MM */
 export function localParts(now, tz) {
-  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
-    timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-  }).formatToParts(now).map(p => [p.type, p.value]))
+  let format = zoneFormats.get(tz)
+  if (!format) {
+    format = new Intl.DateTimeFormat('en-CA', {
+      timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+    })
+    if (tz) zoneFormats.set(tz, format)
+  }
+  const parts = Object.fromEntries(format.formatToParts(now).map(p => [p.type, p.value]))
   return { date: `${parts.year}-${parts.month}-${parts.day}`, time: `${parts.hour}:${parts.minute}` }
 }
 

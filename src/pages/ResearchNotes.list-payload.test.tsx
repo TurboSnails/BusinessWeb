@@ -11,6 +11,12 @@ import type { CompanyListPayload } from '../data/companyList'
 import type { Market } from '../data/companies'
 // @ts-ignore 构建插件是 .mjs
 import { buildCompanyShard, indexCompanySources, matchShardRequest } from '../../vite-plugins/companyShards.mjs'
+// @ts-ignore 构建插件是 .mjs
+import { PUBLIC_SLICES } from '../../vite-plugins/publicSlices.mjs'
+import { asEarningsCalendar } from '../features/earnings/model'
+import { parseEarningsTrack } from '../features/research-hub/earningsTrack'
+import { reportDateRows } from '../features/signals/reportFreshness'
+import { datasetPayload } from '../utils/datasetEnvelope'
 
 // 公司库列表改读精简载荷（data/list/{market}.json）后，页面文字（列表行、计数、筛选芯片、覆盖说明、行情日期）
 // 必须与回退到全量 public/data/{market}.json 时逐字一致；详情页仍读完整数据。
@@ -25,12 +31,20 @@ const json = (data: unknown): Response => {
 const notFound = (): Response => ({ ok: false, status: 404, headers: { get: () => 'application/json' }, json: async () => ({}), text: async () => '{}' }) as unknown as Response
 
 const payloads: Partial<Record<Market, CompanyListPayload>> = {}
+const slices = new Map<string, unknown>()
 let shardIndex: unknown
 let mode: 'slim' | 'full' = 'slim'
 let requested: string[] = []
 
 beforeAll(async () => {
   for (const m of LIST_MARKETS) payloads[m] = await buildCompanyListPayload(m, async rel => readJson(rel))
+  const read = (file: string) => readJson(file.replace(/^data\//, ''))
+  for (const file of ['company-gates.json', 'report-dates.json']) {
+    const slice = PUBLIC_SLICES.find((s: { to: string }) => s.to === `data/${file}`)
+    slices.set(file, slice.pick(read(slice.from), read, {
+      parse: parseEarningsTrack, payload: datasetPayload, calendar: asEarningsCalendar, dates: reportDateRows,
+    }))
+  }
   shardIndex = indexCompanySources()
 }, 60_000)
 
@@ -43,6 +57,8 @@ beforeEach(() => {
   vi.stubGlobal('fetch', async (url: string) => {
     const u = String(url)
     requested.push(u)
+    const file = u.split('/').at(-1)!
+    if (slices.has(file)) return mode === 'slim' ? json(slices.get(file)) : notFound()
     const list = u.match(/data\/list\/([a-z]+)\.json$/)
     if (list) return mode === 'slim' && payloads[list[1] as Market] ? json(payloads[list[1] as Market]) : notFound()
     const shard = matchShardRequest(u)
@@ -72,7 +88,8 @@ async function pageText(path: string, which: 'slim' | 'full', ready: RegExp = /^
   await waitFor(() => {
     expect(document.querySelector('.rn-list-skel')).toBeNull()
     expect(screen.getAllByText(ready).length).toBeGreaterThan(0)
-    // 便宜价卡片单独取数，最后一句要等小表到了才出；等齐再比，否则比的是快慢
+    // 便宜价卡片最后一句要等小表到了才出；等齐再比，否则比的是快慢
+    expect(document.querySelector('.plain-card.hold-height')).toBeNull()
     if (document.querySelector('[data-testid="near-cheap"]')) expect(document.querySelector('[data-testid="near-cheap"]')!.textContent).toMatch(/等得到吗|到价了/)
   }, { timeout: 15_000 })
   const text = document.querySelector('.rn-page')?.textContent ?? ''
@@ -80,7 +97,7 @@ async function pageText(path: string, which: 'slim' | 'full', ready: RegExp = /^
   return text
 }
 
-const FULL_FILES = /data\/(us|cn|hk|adr)\.json$|company-valuations\/|lynch\.json$/
+const FULL_FILES = /data\/(us|cn|hk|adr|company-refs|earnings-track|earnings-calendar)\.json$|company-valuations\/|lynch\.json$/
 
 describe('公司库列表：精简载荷与全量回退渲染一致', () => {
   it.each([
@@ -102,6 +119,9 @@ describe('公司库列表：精简载荷与全量回退渲染一致', () => {
     // 精简路径不下载全量公司、全量估值和林奇数据
     expect(slimRequests.filter(u => FULL_FILES.test(u))).toEqual([])
     expect(slimRequests.some(u => u.includes('data/list/'))).toBe(true)
+    if (!path.includes('v=overview')) {
+      for (const file of slices.keys()) expect(slimRequests.filter(u => u.endsWith(file))).toHaveLength(1)
+    }
   }, 60_000)
 
   it('林奇分类视图按需加载林奇数据，其它字段仍来自精简载荷', async () => {

@@ -113,6 +113,9 @@
 
 @media (min-width: 900px) {
   .invest-hub .hh-body, .hh-next:has(> .nd) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hh-body .hh-today { min-height: 13rem; }
+  .hh-today[data-state='checking'] .rf-hero__text { min-height: 3.375rem; }
+  .hh-body .hh-value { min-height: 2.75rem; }
   .hh-book, .hh-next .nd + .hh-rest { padding-left: var(--inv-pad); border-left: 1px solid var(--border-subtle); }
 }
 @media (max-width: 899px) {

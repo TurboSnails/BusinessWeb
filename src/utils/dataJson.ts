@@ -27,6 +27,8 @@ export type LoadDataJsonOptions = {
   priority?: RequestPriority
   /** 跳过会话缓存重新请求（仍走 HTTP 的 ETag 确认）；用于“刷新”按钮。进行中的请求仍会复用。 */
   fresh?: boolean
+  /** 只复用最近这么多毫秒内读完的结果。不传时仍是整个会话；fresh 优先。 */
+  maxAgeMs?: number
   /** 注入的 fetch（测试用）；每个 fetch 函数有各自独立的缓存。默认用调用时的全局 fetch。 */
   fetcher?: Fetcher
   /** 底层请求超时，仅在本次调用新建请求时生效。默认 60 秒（慢网下 2 MB 文件也够）。 */
@@ -65,9 +67,10 @@ class DataJsonParseError extends SyntaxError {
   }
 }
 
+type Cached = { value: unknown; loadedAt: number }
 type Store = {
   /** 已解析的结果；Map 的插入顺序即最近使用顺序（命中时重新插入）。 */
-  done: Map<string, unknown>
+  done: Map<string, Cached>
   inflight: Map<string, Promise<unknown>>
 }
 
@@ -82,7 +85,7 @@ function storeFor(fetcher: Fetcher): Store {
   return store
 }
 
-function remember(store: Store, url: string, value: unknown): void {
+function remember(store: Store, url: string, value: Cached): void {
   store.done.delete(url)
   store.done.set(url, value)
   while (store.done.size > DATA_JSON_CACHE_LIMIT) {
@@ -193,13 +196,15 @@ function load<T>(kind: Kind, href: string, options: LoadDataJsonOptions): Promis
   const url = kind === 'json' ? href : `text:${href}`
   const store = storeFor(fetcher)
 
-  if (!fresh && store.done.has(url)) {
-    const value = store.done.get(url)
-    remember(store, url, value)
-    return untilAborted(Promise.resolve(value as T), signal)
-  }
-
   let pending = store.inflight.get(url)
+  const cached = store.done.get(url)
+  if (!fresh && cached) {
+    const age = Date.now() - cached.loadedAt
+    if (options.maxAgeMs === undefined || (!pending && age >= 0 && age < options.maxAgeMs)) {
+      remember(store, url, cached)
+      return untilAborted(Promise.resolve(cached.value as T), signal)
+    }
+  }
   if (!pending) {
     const created = request(href, kind, fetcher, timeoutMs, options.priority)
     pending = created
@@ -207,7 +212,7 @@ function load<T>(kind: Kind, href: string, options: LoadDataJsonOptions): Promis
     created.then(
       value => {
         if (store.inflight.get(url) === created) store.inflight.delete(url)
-        remember(store, url, value)
+        remember(store, url, { value, loadedAt: Date.now() })
       },
       () => {
         // 失败不进缓存，下次调用重新请求

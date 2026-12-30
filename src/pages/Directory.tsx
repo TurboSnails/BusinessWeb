@@ -5,6 +5,7 @@ import {
   History, LayoutGrid, Network, NotebookPen, Search, SearchX, X,
 } from 'lucide-react'
 import { Dialog, Page } from '../components/ui'
+import { SearchInput } from '../components/ui/SearchInput'
 import { LakeHeader } from '../features/sky/LakeHeader'
 import SmartLink from '../components/SmartLink'
 import { DESK_ICONS } from '../components/invest-menu/deskIcons'
@@ -148,8 +149,8 @@ export default function Directory(): JSX.Element {
       <LakeHeader title="全站目录" landmark="signpost" subtitle={`${categories.length} 个分类，${pages.length} 个入口`}>
         <div className="directory-search">
           <Search size={19} aria-hidden="true" />
-          <input type="search" ref={input} value={query} aria-label="筛选目录" placeholder="页面名或拼音首字母"
-            onChange={e => change({ q: e.target.value })} />
+          <SearchInput type="search" ref={input} value={query} aria-label="筛选目录" placeholder="页面名或拼音首字母"
+            onQuery={q => change({ q })} />
           {query && <button type="button" aria-label="清除搜索" onClick={() => { change({ q: '' }); input.current?.focus() }}>
             <X size={17} aria-hidden="true" />
           </button>}

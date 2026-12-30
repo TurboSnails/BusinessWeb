@@ -50,7 +50,7 @@ const okFetch = (withSite = false) => vi.fn(async (url: string) => {
   return new Response('nope', { status: 404 })
 })
 const callsTo = (name: string) => fetchMock.mock.calls.filter(c => String(c[0]).endsWith(name)).length
-let fetchMock: ReturnType<typeof vi.fn>
+let fetchMock: ReturnType<typeof okFetch>
 beforeEach(() => { fetchMock = okFetch(); vi.stubGlobal('fetch', fetchMock) })
 afterEach(() => { vi.unstubAllGlobals(); resetSiteTextCache() })
 
@@ -212,6 +212,23 @@ describe('CommandPalette', () => {
     expect(options[1].getAttribute('data-path')).toBe('/monitor')
     expect(options.filter(o => o.getAttribute('data-path') === '/explore')).toHaveLength(1)
     expect(screen.getAllByRole('option').filter(o => o.getAttribute('data-path') === '/monitor')).toHaveLength(1)
+  })
+
+  it('先呈现靠前的入口，浏览器还没空闲就按 ↑ 也能选中末项并打开', () => {
+    vi.stubGlobal('requestIdleCallback', () => 1)
+    vi.stubGlobal('cancelIdleCallback', vi.fn())
+    setup()
+    fireEvent.keyDown(document.body, { key: 'k', ctrlKey: true })
+    const box = screen.getByRole('combobox')
+    const firstCount = screen.getAllByRole('option').length
+    expect(firstCount).toBeLessThan(30)
+    fireEvent.keyDown(box, { key: 'ArrowUp' })
+    const options = screen.getAllByRole('option')
+    expect(options.length).toBeGreaterThan(firstCount)
+    expect(box.getAttribute('aria-activedescendant')).toBe(options.at(-1)?.id)
+    const target = options.at(-1)!.getAttribute('data-path')!
+    fireEvent.keyDown(box, { key: 'Enter' })
+    expect(screen.getByTestId('where').textContent).toBe(new URL(target, 'https://example.org').pathname)
   })
 
   it('路由变化时自动关闭并解除滚动锁', () => {
@@ -461,6 +478,8 @@ describe('CommandPalette · 正文异步补入', () => {
     fireEvent.change(screen.getByRole('combobox'), { target: { value: '长期赚钱' } })
     const text = await screen.findByRole('group', { name: '正文命中' }, { timeout: 2000 })
     expect(text.querySelector('[aria-selected="true"]')).toBeTruthy()
+    expect(screen.getByRole('status').textContent).toBe('显示 1 条结果')
+    expect(screen.getAllByRole('option').at(-1)?.getAttribute('data-path')).toMatch(/^\/explore\?q=/)
   })
 
   it('用户移到「更多」后正文结果补进来，回车仍打开「更多」', async () => {
@@ -486,5 +505,67 @@ describe('CommandPalette · 正文异步补入', () => {
     await screen.findByRole('group', { name: '正文命中' }, { timeout: 2000 })
     fireEvent.change(box, { target: { value: '长期赚钱x' } })
     expect(screen.queryByRole('group', { name: '正文命中' })).toBeNull()
+  })
+})
+
+describe('CommandPalette · 连续搜索', () => {
+  beforeEach(() => { fetchMock = okFetch(true); vi.stubGlobal('fetch', fetchMock) })
+
+  it('中文选词期间不查拼音和正文，提交后才查；清空后仍能继续输入', async () => {
+    setup()
+    fireEvent.keyDown(document.body, { key: '/' })
+    const box = screen.getByRole('combobox', { name: '搜索全站' }) as HTMLInputElement
+    fireEvent.compositionStart(box)
+    fireEvent.change(box, { target: { value: 'txkg' } })
+    await act(() => new Promise<void>(resolve => setTimeout(resolve, 260)))
+    expect(callsTo('site-text-chapter.json')).toBe(0)
+    expect(callsTo('company-refs.json')).toBe(0)
+    fireEvent.compositionEnd(box, { target: { value: '长期赚钱' } })
+    await screen.findByRole('group', { name: '正文命中' })
+    expect(callsTo('company-refs.json')).toBe(0)
+    fireEvent.keyDown(box, { key: 'Tab' })
+    const clear = screen.getByRole('button', { name: '清空搜索' })
+    expect(document.activeElement).toBe(clear)
+    fireEvent.click(clear)
+    expect(box.value).toBe('')
+    expect(document.activeElement).toBe(box)
+    expect(screen.getByText('浏览全站')).toBeTruthy()
+    fireEvent.keyDown(box, { key: 'Tab', shiftKey: true })
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: '关闭' }))
+  })
+
+  it('省流量时可以先查标题，再主动搜索正文', async () => {
+    const original = Object.getOwnPropertyDescriptor(navigator, 'connection')
+    Object.defineProperty(navigator, 'connection', { configurable: true, value: { saveData: true } })
+    try {
+      setup()
+      fireEvent.keyDown(document.body, { key: '/' })
+      const box = screen.getByRole('combobox')
+      fireEvent.change(box, { target: { value: '长期赚钱' } })
+      const enable = await screen.findByRole('button', { name: '搜索正文' })
+      await act(() => new Promise<void>(resolve => setTimeout(resolve, 260)))
+      expect(callsTo('site-text-chapter.json')).toBe(0)
+      fireEvent.click(enable)
+      expect(document.activeElement).toBe(box)
+      expect(await screen.findByRole('group', { name: '正文命中' })).toBeTruthy()
+    } finally {
+      if (original) Object.defineProperty(navigator, 'connection', original)
+      else Reflect.deleteProperty(navigator, 'connection')
+    }
+  })
+
+  it('正文读取失败，无需改词或重开即可重试', async () => {
+    let failed = true
+    vi.stubGlobal('fetch', async (url: string) => failed && url.endsWith('site-text-chapter.json')
+      ? new Response('', { status: 503 }) : fetchMock(url))
+    setup()
+    fireEvent.keyDown(document.body, { key: '/' })
+    const box = screen.getByRole('combobox')
+    fireEvent.change(box, { target: { value: '长期赚钱' } })
+    const retry = await screen.findByRole('button', { name: '重试正文搜索' })
+    failed = false
+    fireEvent.click(retry)
+    expect(document.activeElement).toBe(box)
+    expect(await screen.findByRole('group', { name: '正文命中' })).toBeTruthy()
   })
 })

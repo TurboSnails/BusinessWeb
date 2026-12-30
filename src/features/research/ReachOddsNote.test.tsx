@@ -4,6 +4,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import CompanyDetailHeader from '../../components/research/CompanyDetailHeader'
 import published from '../../../public/data/reach-odds.json'
 import { NearCheapCard } from './ReviewNotes'
+import { parseReviewedGates } from './reviewedGates'
 import { ReachOddsNote, reachRate } from './ReachOddsNote'
 
 const drops = [3, 5, 10, 15, 20, 25, 30, 40]
@@ -21,20 +22,19 @@ it('同市场的相邻两档之间插值', () => {
 })
 
 it('卡片按最近公司的市场读表，公司短句按所在市场和跌幅读表', async () => {
-  vi.stubGlobal('fetch', vi.fn(async (url: string) => new Response(JSON.stringify(url.includes('company-refs') ? refs : table))))
-  render(<MemoryRouter><NearCheapCard /><ReachOddsNote market="adr" gap={6} /></MemoryRouter>)
+  vi.stubGlobal('fetch', vi.fn(async () => Response.json(table)))
+  render(<MemoryRouter><NearCheapCard list={parseReviewedGates(refs)} /><ReachOddsNote market="adr" gap={6} /></MemoryRouter>)
   expect((await screen.findByText(/港股大公司等一年/)).textContent).toContain('再跌 6%，10 次里约有 7 次等到；再跌 25%，10 次里约有 3 次等到')
   expect((await screen.findByText(/美股大公司等一年/)).textContent).toContain('再跌 6%，10 次里约有 4 次等到。到价了')
 })
 
 it('表缺失时保留便宜价卡片，省去历史比例', async () => {
   let attempts = 0
-  vi.stubGlobal('fetch', vi.fn(async (url: string) => {
-    if (url.includes('company-refs')) return new Response(JSON.stringify(refs))
+  vi.stubGlobal('fetch', vi.fn(async () => {
     attempts++
     return new Response('', { status: 404 })
   }))
-  render(<MemoryRouter><NearCheapCard /><ReachOddsNote market="hk" gap={6} /></MemoryRouter>)
+  render(<MemoryRouter><NearCheapCard list={parseReviewedGates(refs)} /><ReachOddsNote market="hk" gap={6} /></MemoryRouter>)
   expect(await screen.findByTestId('near-cheap')).toBeTruthy()
   await waitFor(() => expect(attempts).toBeGreaterThan(0))
   expect(screen.queryByText(/等得到吗/)).toBeNull()

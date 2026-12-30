@@ -1,15 +1,16 @@
-// 公司页与公司列表共用：读财报追踪与财报日历，算出每家公司最近一次已披露财报。两份文件都有会话缓存。
+// 公司页与公司列表共用，按访问者当天日期找最近一次已披露财报。
 import { useEffect, useMemo, useState } from 'react'
 import type { Company } from '../../data/companies'
 import { noteOverrideFor } from '../../data/noteOverrides'
-import { loadDataset } from '../../utils/dataJson'
+import { loadDataJson, loadDataset } from '../../utils/dataJson'
+import { isOfflineError } from '../../utils/dataSlice'
+import { isCalendarDate } from '../../utils/datasetEnvelope'
 import { candidateIdentity } from '../candidates/identity'
 import { loadEarningsCalendar } from '../earnings/loadCalendar'
-import type { EarningsCalendar } from '../earnings/model'
 import { parseEarningsTrack, type EarningsTrackFile } from '../research-hub/earningsTrack'
-import { latestReports, reportFreshness, researchDateOf, type ReportFreshness } from './reportFreshness'
+import { reportDateRows, reportsAsOf, reportFreshness, researchDateOf, type ReportDateRow, type ReportFreshness } from './reportFreshness'
 
-type Loaded = { track: EarningsTrackFile | null; calendar: EarningsCalendar | null }
+type Loaded = { rows: ReportDateRow[]; complete: boolean }
 type Refresh = NonNullable<Company['marketRefresh']>
 type FreshnessCompany = { market: string; code: string; asOf?: string; marketRefresh?: Pick<Refresh, 'checkedAt'> & Partial<Pick<Refresh, 'originalAsOf'>> }
 
@@ -19,23 +20,44 @@ export interface ReportDates {
   of: (company: FreshnessCompany) => ReportFreshness
 }
 
-export function useReportDates(today: string, enabled = true): ReportDates {
+/** 公司详情还会展示预期和日历，继续共享那两份文件。列表只读日期，索引缺失时也能独立使用任一来源。 */
+async function loadDates(source: 'full' | 'index', signal: AbortSignal): Promise<Loaded> {
+  if (source === 'index') {
+    const index = await loadDataJson<{ version: number; rows: ReportDateRow[] }>('report-dates.json', { signal, timeoutMs: 12_000 })
+      .catch(error => {
+        // 网络已断或超时，不让用户再等两份大文件。
+        if (isOfflineError(error)) throw error
+        return null
+      })
+    if (index?.version === 1 && Array.isArray(index.rows) && index.rows.length && index.rows.every(row =>
+      Array.isArray(row) && row.length === 3 && typeof row[0] === 'string' && row[0] && isCalendarDate(row[1])
+        && (row[2] === null || typeof row[2] === 'string'),
+    )) return { rows: index.rows, complete: true }
+    if (signal.aborted) return { rows: [], complete: false }
+  }
+  const [track, calendar] = await Promise.all([
+    loadDataset<EarningsTrackFile>('earnings-track.json', { safeParse: parseEarningsTrack }, { signal }).then(r => r.data, () => null),
+    loadEarningsCalendar(signal),
+  ])
+  return { rows: reportDateRows(track, calendar), complete: !!track && !!calendar }
+}
+
+export function useReportDates(today: string, enabled = true, source: 'full' | 'index' = 'full'): ReportDates {
   const [loaded, setLoaded] = useState<Loaded | null>(null)
   useEffect(() => {
     if (!enabled) return
     const controller = new AbortController()
-    void Promise.all([
-      loadDataset<EarningsTrackFile>('earnings-track.json', { safeParse: parseEarningsTrack }, { signal: controller.signal }).then(r => r.data, () => null),
-      loadEarningsCalendar(controller.signal),
-    ]).then(([track, calendar]) => { if (!controller.signal.aborted) setLoaded({ track, calendar }) })
+    void loadDates(source, controller.signal)
+      .catch(() => ({ rows: [], complete: false }))
+      .then(data => { if (!controller.signal.aborted) setLoaded(data) })
     return () => controller.abort()
-  }, [enabled])
+  }, [enabled, source])
   return useMemo(() => {
-    const reports = latestReports(loaded?.track ?? null, loaded?.calendar ?? null, today)
+    const reports = reportsAsOf(loaded?.rows ?? [], today)
     // 列表每次渲染都会对全部公司取值，同一家只算一次
     const cache = new WeakMap<FreshnessCompany, ReportFreshness>()
     return {
-      status: !loaded ? 'loading' : loaded.track && loaded.calendar ? 'ready' : 'failed',
+      status: !loaded ? 'loading' : loaded.complete ? 'ready' : 'failed',
       of: company => {
         const hit = cache.get(company)
         if (hit) return hit
