@@ -13,12 +13,13 @@ import { ratioTiming, frozenTimingGold as timingGold } from './strategies.mjs'
 import { publish } from './publish.mjs'
 import {
   EM_KLINE_HOSTS, alignBars, archiveCloses, assertContinuous, assertSegmentComplete, assertShadowPatchable, commonAsOf, eastmoneyUrl, isComplete, mergeShadowPatch, needsProportional,
-  parseEastmoney, proportionalFromPair, shouldOverwrite, snapshotExitCode, tencentSegments,
+  parseEastmoney, preciseClosingRow, proportionalFromPair, shouldOverwrite, snapshotExitCode, tencentSegments, tencentSegmentUrl,
 } from './sources.mjs'
 import { recordParallel } from './lowvol-parallel.mjs'
 import { recordY1 } from './y1-parallel.mjs'
-import { writeBroad } from './broad.mjs'
-import { isTradingDay } from '../../lib/trading-calendar.mjs'
+import { broadComplete, readBroad, writeBroad } from './broad.mjs'
+import { latestReadySession } from '../../lib/trading-calendar.mjs'
+import { createTencentMirrors, TENCENT_KLINE_MIRRORS } from '../../lib/cn-quotes-ths.mjs'
 
 const here = new URL('.', import.meta.url).pathname
 const universe = JSON.parse(fs.readFileSync(here + 'universe.json', 'utf8'))
@@ -46,24 +47,31 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const DEADLINE = Date.now() + 25 * 60_000
 const overBudget = () => Date.now() > DEADLINE
 // 北京时间：15:30 前当天的日线还没收盘（盘中手动或 push 触发时），一律丢掉当天这根，避免用盘中 MACD 记录信号
-const bj = new Date(Date.now() + 8 * 3600_000)
+const now = new Date()
+const bj = new Date(now.getTime() + 8 * 3600_000)
 const bjToday = bj.toISOString().slice(0, 10)
 const beforeClose = bj.getUTCHours() * 60 + bj.getUTCMinutes() < 15 * 60 + 30
-// 兜底排程（SKIP_IF_COMPLETE=1）：今天已有完整快照就不再跑，免得重复抓取加重限流、重复提交
-if (process.env.SKIP_IF_COMPLETE === '1' && !beforeClose) {
-  const f = `data-raw/etf-timing-shadow/${bjToday}.json`
-  if (fs.existsSync(f) && (JSON.parse(fs.readFileSync(f, 'utf8')).missing ?? [1]).length === 0) { console.log(`今天（${bjToday}）已有完整快照，跳过`); process.exit(0) }
+// 排程可能迟到到午夜以后。按最近已收盘交易日检查两份产物，不能只看大名单。
+const expected = latestReadySession('cn', now, '15:30')
+const expectedFile = `${DEFAULT_SHADOW_DIR}/${expected}.json`
+const saved = fs.existsSync(expectedFile) ? JSON.parse(fs.readFileSync(expectedFile, 'utf8')) : null
+const skipComplete = !PATCH_ASOF && process.env.SKIP_IF_COMPLETE === '1'
+const onlyBroad = process.env.BROAD_ONLY === '1' || (skipComplete && saved?.asOf === expected && isComplete(saved))
+const broadReady = !PATCH_ASOF && broadComplete(readBroad(), expected)
+if (skipComplete && onlyBroad && broadReady) {
+  console.log(`${expected} 快照和四宽基均已完整，跳过`)
+  process.exit(0)
 }
-// 腾讯对连续请求会返回 HTML 拦截页：退避重试一次，仍失败交给第二轮补抓
-async function getJson(url, headers = {}, retries = 1) {
-  for (let attempt = 0; ; attempt++) {
-    try { return await (await fetch(url, { headers, signal: AbortSignal.timeout(10000) })).json() } catch (e) {
-      if (attempt >= retries || overBudget()) throw e
-      await sleep(5000)
-    }
-  }
+async function getJson(url, headers = {}) {
+  if (overBudget()) throw new Error('time budget exceeded')
+  const res = await fetch(url, { headers, signal: AbortSignal.timeout(10000) })
+  if (!res.ok) throw new Error(`${new URL(url).host} HTTP ${res.status}`)
+  return res.json()
 }
 const sym = (c) => (/^(5|6)/.test(c) ? 'sh' : 'sz') + c
+// 分段交替取数，单个服务返回 HTML 或网络失败时只重取该段。
+const mirrors = TENCENT_KLINE_MIRRORS.map((_, i, hosts) =>
+  createTencentMirrors([...hosts.slice(i), ...hosts.slice(0, i)])(getJson))
 const clean = (list) => list.sort((a, b) => a.date.localeCompare(b.date)).filter((b) => b.open > 0 && b.close > 0 && b.date <= bjToday && !(beforeClose && b.date === bjToday))
 // 数据本身有问题（触顶、缺口、两份对不上），不是被拦截：不计入腾讯连续失败次数
 const dataIssue = (fn) => { try { return fn() } catch (e) { e.dataIssue = true; throw e } }
@@ -71,12 +79,14 @@ const dataIssue = (fn) => { try { return fn() } catch (e) { e.dataIssue = true; 
 async function tencentBars(code, kind = 'qfq') {
   const out = new Map()
   for (const [i, [from, to]] of tencentSegments(2010, bjToday).entries()) {
-    const host = i % 2 ? 'https://proxy.finance.qq.com/ifzqgtimg' : 'https://web.ifzq.gtimg.cn'
-    const url = `${host}/appstock/app/fqkline/get?param=${sym(code)},day,${from},${to},1000,${kind === 'raw' ? '' : 'qfq'}`
-    const j = await getJson(url)
+    const url = tencentSegmentUrl(TENCENT_KLINE_MIRRORS[0], sym(code), from, to, bjToday, kind)
+    const j = await mirrors[i % mirrors.length](url)
     const d = j?.data?.[sym(code)]
     const rows = (kind === 'raw' ? d?.day : d?.qfqday || d?.day) || []
     dataIssue(() => assertSegmentComplete(rows, from, to))
+    if (!beforeClose && to === bjToday && rows.length) {
+      rows[rows.length - 1] = dataIssue(() => preciseClosingRow(rows.at(-1), d.qt?.[sym(code)], code, bjToday))
+    }
     for (const r of rows) out.set(r[0], { date: r[0], open: +r[1], close: +r[2], high: +r[3], low: +r[4] })
     await sleep(400)
   }
@@ -89,7 +99,7 @@ async function eastmoneyBars(code, kind = 'qfq') {
   for (const host of EM_KLINE_HOSTS) {
     if (overBudget()) break
     try {
-      const b = clean(parseEastmoney(await getJson(eastmoneyUrl(code, bjToday, host, kind === 'raw' ? 0 : 1), { 'user-agent': UA, referer: 'https://quote.eastmoney.com/' }, 0), code))
+      const b = clean(parseEastmoney(await getJson(eastmoneyUrl(code, bjToday, host, kind === 'raw' ? 0 : 1), { 'user-agent': UA, referer: 'https://quote.eastmoney.com/' }), code))
       await sleep(300)
       return b
     } catch (e) { errors.push(`${new URL(host).host} ${String(e.message).slice(0, 40)}`) }
@@ -132,8 +142,7 @@ async function bars(code, want = null) {
 // 所以基准缺最新交易日时再取东财，用最后日期更新的那份
 async function benchBars(code) {
   const first = await bars(code)
-  const want = beforeClose ? null : bjToday
-  if (first.src !== 'tencent' || !want || first.bars.at(-1).date >= want) return first
+  if (first.src !== 'tencent' || first.bars.at(-1).date >= expected) return first
   try {
     const em = await adjustedBars(code, eastmoneyBars)
     if (em.bars.length >= 150 && em.bars.at(-1).date > first.bars.at(-1).date) return { bars: em.bars, src: 'em', adjust: em.adjust }
@@ -157,8 +166,10 @@ if (PATCH_ASOF && asOf !== PATCH_ASOF) throw new Error(`仅可补齐基准共同
 const [hs300, div, cybEtf] = bench.map((x) => alignBars(x.bars, asOf))
 const tHs = ratioTiming(hs300, div), tCyb = ratioTiming(cybEtf, div)
 const timing = { hs300Bull: [...tHs.values()].at(-1), cybBull: [...tCyb.values()].at(-1) }
-if (!beforeClose && isTradingDay('cn', bjToday) && asOf < bjToday && !PATCH_ASOF) {
-  console.log(`::warning::基准日线只到 ${asOf}，今天（${bjToday}）的快照要等数据源更新后由下一次排程补跑`)
+if (!PATCH_ASOF && asOf !== expected) {
+  const dates = bench.map((x, i) => ['510300', '510880', '159915'][i] + '=' + x.bars.at(-1).date)
+  console.error(`::error::应为 ${expected}，基准日线未对齐（${dates.join('，')}），保留已有文件，等待重试`)
+  process.exit(3)
 }
 const pick = (r) => ({ holding: r.pos.at(-1) === 1, pending: r.pending ?? null, lastSignal: r.lastSignal ?? null })
 async function collect(list, into, keptMap) {
@@ -205,16 +216,21 @@ if (PATCH_ASOF) {
   process.exit(exitCode)
 }
 
-// 作者「我用的规则」第④条：4 只宽基 ETF 的同一规则状态，单独写 etf-timing-broad.json（不进快照）；出错只告警。
+// 作者「我用的规则」第④条：独立检查四宽基，失败不能被大名单的成功掩盖。
 // BROAD_ONLY=1 时只做这一步（手动补数据用），不抓冻结名单、不动快照。
-try {
-  console.log(JSON.stringify({ broad: await writeBroad({
-    asOf, bull: tHs, hsBull: timing.hs300Bull,
-    have: new Map([['510300', hs300], ['159915', cybEtf]]),
-    fetchBars: async code => (await bars(code, asOf)).bars,
-  }) }))
-} catch (e) { console.log(`::warning::宽基 ETF 状态写入失败：${String(e.message).slice(0, 160)}`) }
-if (process.env.BROAD_ONLY === '1') process.exit(0)
+if (!skipComplete || !broadReady) {
+  try {
+    const broad = await writeBroad({
+      asOf, bull: tHs, hsBull: timing.hs300Bull,
+      have: new Map([['510300', hs300], ['159915', cybEtf]]),
+      fetchBars: async code => (await bars(code, asOf)).bars,
+    })
+    console.log(JSON.stringify({ asOf, broad }))
+  } catch (e) { console.log(`::warning::宽基 ETF 状态写入失败：${String(e.message).slice(0, 160)}`) }
+}
+const broadOk = broadComplete(readBroad(), expected)
+if (!broadOk) console.error(`::error::${expected} 四宽基不完整，等待重试`)
+if (onlyBroad) process.exit(broadOk ? 0 : 3)
 const items = []
 // 本次取到的日线（code → { bars, src }），只给 L-062 / L-123 并行记录用；快照内容不受影响
 const kept = new Map()
@@ -259,5 +275,5 @@ try { console.log(JSON.stringify({ lowvolParallel: recordParallel({ asOf, univer
 // 2026-11-30 为基线、之前不写。只记录、不判定；这里出错只告警，不影响上面的快照与退出码。存档 data-raw/etf-timing-shadow/y1/，汇总由 publish() 写进 y1Parallel。
 try { console.log(JSON.stringify({ y1Parallel: recordY1({ asOf, universe: universe.items, kept, timingCyb: tCyb, timingHs: tHs }) })) } catch (e) { console.log(`::warning::Y1 并行记录失败：${String(e.message).slice(0, 160)}`) }
 console.log(publish())
-process.exitCode = snapshotExitCode(final)
-if (process.exitCode) console.log(`::error::${asOf} 快照不完整：${final.missing.length} 只 ETF 行情没取到（已保存；下一次排程会补跑）`)
+if (!isComplete(final)) console.log(`::error::${asOf} 快照不完整：${final.missing.length} 只 ETF 行情没取到（已保存；下一次排程会补跑）`)
+process.exitCode = snapshotExitCode(final) || (broadOk ? 0 : 3)

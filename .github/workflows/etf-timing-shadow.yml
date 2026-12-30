@@ -4,17 +4,17 @@ name: ETF timing shadow run
 # 供 /lab/etf-timing 与次日早上的择时观察邮件读取；不是买卖指令）。
 on:
   schedule:
-    # 主触发是 Vercel Cron（vercel.json，UTC 8 点周一至周五 → cron-dispatch）；这里是 GitHub 兜底排程，
-    # 兜底运行时设 SKIP_IF_COMPLETE：当天已有完整快照就直接退出；不完整时补跑，且不会用更少的结果覆盖
+    # 北京时间 16 点和 18 点由 Vercel 触发，另有两次 GitHub 兜底。
+    # 两份产物都齐全才跳过，仅缺四宽基时不重抓冻结名单。
     - cron: '45 8 * * 1-5'
     # 第二个兜底（北京时间 20:30）：16 点前后腾讯常还没有当天日线、东财在运行器上常不可达，早场只能记到前一天或缺行情；
-    # 当天已有完整快照时 SKIP_IF_COMPLETE 直接跳过
     - cron: '30 12 * * 1-5'
   push:
     branches: [main]
     paths:
       - '.github/workflows/etf-timing-shadow.yml'
       - 'scripts/research/etf-strategy-oos/shadow.mjs'
+      - 'scripts/research/etf-strategy-oos/broad.mjs'
       - 'scripts/research/etf-strategy-oos/universe.json'
       - 'scripts/research/etf-strategy-oos/strategies.mjs'
       - 'scripts/research/etf-strategy-oos/publish.mjs'
@@ -25,6 +25,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: market-data-publish
@@ -44,7 +45,7 @@ jobs:
         id: snapshot
         shell: bash
         env:
-          SKIP_IF_COMPLETE: ${{ github.event_name == 'schedule' && '1' || '' }}
+          SKIP_IF_COMPLETE: '1'
         run: |
           set +e
           node scripts/research/etf-strategy-oos/shadow.mjs
@@ -52,6 +53,7 @@ jobs:
           echo "code=$code" >> "$GITHUB_OUTPUT"
           if [ "$code" -ne 0 ] && [ "$code" -ne 3 ]; then exit "$code"; fi
       - name: Commit if changed
+        id: commit
         shell: bash
         run: |
           set -euo pipefail
@@ -60,13 +62,20 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           # 部署预算：只改了生成时间戳（20 小时内）就不提交（docs/data-maintenance.md「部署预算」）
           gate=0; node scripts/data-commit-gate.mjs || gate=$?
-          if [ "$gate" = 10 ]; then git reset -q; exit 0; fi
+          if [ "$gate" = 10 ]; then git reset -q; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "$gate" -ne 0 ]; then exit "$gate"; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "data(etf-timing): 影子运行快照 $(date -u +%Y-%m-%d)"
           bash scripts/git-push-retry.sh
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Deploy GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
       - name: Fail if the snapshot is incomplete
         if: steps.snapshot.outputs.code == '3'
         run: |
-          echo "::error::ETF shadow snapshot is incomplete (some ETFs missing); saved and committed, the next scheduled run retries"
+          echo "::error::ETF shadow or broad data is stale or incomplete; the next scheduled run retries"
           exit 1

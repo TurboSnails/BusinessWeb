@@ -150,6 +150,34 @@ export function tencentSegments(startYear, today) {
   return out
 }
 
+// 收盘后指定结束日的前复权接口仍可能少最后一天。只对最后一段留空结束日，
+// 起点与历史段不变，仍在本地按北京时间过滤未收盘日。
+export function tencentSegmentUrl(host, symbol, from, to, today, kind) {
+  const end = to === today ? '' : to
+  return `${host}/appstock/app/fqkline/get?param=${symbol},day,${from},${end},1000,${kind === 'raw' ? '' : 'qfq'}`
+}
+
+// 腾讯临时追加的末根 ETF 日线有时只保留两位小数。只对已有的同日 K 线校准精度，
+// 不用报价拼接缺失交易日。末日的前复权价应等于原价，复权历史交给原算法处理。
+export function preciseClosingRow(row, quote, code, today) {
+  if (!row || row[0] !== today) return row
+  const values = row.slice(1, 5)
+  const needsQuote = values.some(v => !/\.\d{3,}$/.test(String(v)))
+  if (!quote && !needsQuote) return row
+  const stamp = String(quote?.[30] ?? '')
+  if (quote?.[2] !== code || !/^\d{14}$/.test(stamp) || stamp.slice(0, 8) !== today.replaceAll('-', '') || stamp.slice(8) < '150000') {
+    throw new Error(`${code} 缺少同日收盘报价，不能核实日线`)
+  }
+  const prices = [quote[5], quote[3], quote[33], quote[34]].map(Number)
+  const [open, close, high, low] = prices
+  if (prices.some((p, i) => !Number.isFinite(p) || !(p > 0) || !(Number(values[i]) > 0)
+    || Math.abs(p - Number(values[i])) > (/\.\d{3,}$/.test(String(values[i])) ? 0.0005 : 0.00501))
+    || low > Math.min(open, close) || high < Math.max(open, close)) {
+    throw new Error(`${code} 收盘报价与最新日线不一致`)
+  }
+  return [today, ...prices, ...row.slice(5)]
+}
+
 /** 一段返回满 640 根说明被截断（该段开头缺行情），不能静默使用 */
 export function assertSegmentComplete(rows, from, to) {
   if ((rows?.length ?? 0) >= TENCENT_MAX_ROWS) throw new Error(`腾讯 ${from}–${to} 返回 ${rows.length} 根，已触及上限，该段开头缺行情`)

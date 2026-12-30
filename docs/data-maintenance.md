@@ -288,6 +288,12 @@ uv run pytest -q tests/test_fq_site.py
 - **`deploy` 尚不存在**：工作流打印提示后退出 0；首次由维护者 `git branch deploy <main头> && git push -u origin deploy`，再在 Vercel 改 Production Branch。
 - **回退**：Vercel Production Branch 改回 `main`，并删掉 `vercel.json` 里的 `git.deploymentEnabled`；可停用或删除 `deploy-branch.yml`。`GITHUB_TOKEN` 推 `deploy` 不会触发其他 Actions，但 Vercel GitHub App 仍收 webhook（预期行为）。
 
+### 四宽基停在上一交易日时
+
+按北京时间 15:30 判定最近应到的收盘日。核对 `public/data/etf-timing-broad.json` 的 `asOf`、四只 ETF 各自的 `date`、`status` 和 `missing`。大名单的存档完整也可能缺四宽基。若只有四宽基缺失，重跑 `gh workflow run etf-timing-shadow.yml --ref main` 会只补这部分。本机可以用 `BROAD_ONLY=1 node scripts/research/etf-strategy-oos/shadow.mjs` 单独核对。
+
+腾讯前复权日线指定结束日有时少最后一根。末段保留开始日期，结束日留空，过滤未收盘日。如当天末根只给两位小数，用同代码同日的收盘报价核对开高低收，不能用报价补造缺失的 K 线。基准 510300、510880、159915 日期落后或四只未齐时保留旧文件，任务以退出码 3 告警。检查工作流日志与两站实际数据日，不能只看运行时间。
+
 ## Vercel Cron 准点触发（2026-11-14 新增）
 
 **为什么**：GitHub 的 `schedule` 实测迟到 6–10 小时（2026-11-14 统计近 10 次中位 5h44m–8h04m，最大 10h36m）。每日分析跑到北京时间次日凌晨，当天收盘快照已取不到；公司行情 cron 10:40 UTC 实际约 18:00 UTC 才跑，正值美股盘中，存进去的美股价是盘中价。
@@ -306,14 +312,14 @@ uv run pytest -q tests/test_fq_site.py
 | `0 22 * * 1-5` | `us-market-breadth.yml` | 同上 | 美股成分股宽度（2026-12-24 起）：首页和每日页的「站上 200 日线」读它；GitHub 兜底（美东 16:40、次日 03:15）常迟到到次日盘中，收盘读数会晚一天 |
 | `0 23 * * 1-5` | `portfolio-prices.yml` | 纽约 18:00（冬令时）／19:00（夏令时） | 个股与 ETF 日线（2026-12-24 起）：仪表盘的标普、纳指走势和组合回测读它；GitHub 兜底（`45 22 * * 1-5`、`0 10 * * 2-6`）常迟到到次日北京中午，收盘价会晚一天 |
 | `0 23 * * 1-5` | `dcf-prefill.yml` | 北京次日 07:00–07:59 | 自动 DCF 现价（2026-12-24 起）：排在 22 点档公司行情之后（同一并发组），当天三地收盘价当晚就进买入参考价比较；GitHub 兜底（`30 22 * * *`）常迟到 3–5 小时 |
-| `0 8 * * 1-5` | `etf-timing-shadow.yml` | 北京 16:00–16:59 | A 股收盘后记录择时影子运行并刷新 `public/data/etf-timing.json`；次日早上的择时观察邮件读取它（GitHub 兜底 `45 8 * * 1-5`） |
+| `0 8 * * 1-5`、`0 10 * * 1-5` | `etf-timing-shadow.yml` | 北京 16 点采集、18 点补跑 | 同步择时快照和四宽基。GitHub 另在北京 16:45 和 20:30 排程兜底。两份完整才跳过，数据有变更时派发 Pages 检查。 |
 | `0 2 * * 1-5` | `fx-rates.yml` | 北京 10:00–10:59 | 人民币汇率中间价 9:15 公布之后刷新统一汇率表 `public/data/fx.json`（唯一生产者，2026-12-01 从 `company-refresh` 移出）；当天北京 15:35 起的同花顺 AH 溢价与 UTC 09:30 的 DCF 预填按行情日读它，汇率落后会把产物标 partial（GitHub 兜底 `40 1 * * 1-5`） |
 
 **去重与 `ignoreScheduledRuns`**：`cron-dispatch` 在派发前查最近的运行，有排队 / 运行中的就跳过；`skipIfSucceededWithinMinutes` 内有成功运行也跳过。`company-refresh`、`macro-snapshot`、`earnings-calendar` 另设 `ignoreScheduledRuns`：GitHub schedule 触发的运行不算。原因：迟到的兜底排程见到已有提交会 `exit 0`，也记为 success；2026-12-02 财报前瞻的兜底排程迟到约 19 小时、18:30 空跑，23:00 的准点派发被它挡掉，当天盘后财报没更新。代价是兜底排程真跑过的日子准点会再跑一次。
 
 未纳入：`dcf-prefill`（基本面按周、价格不要求当日）、`market-cycle`（每日两次增量采集，美股成分股宽度另有盘后排程）、`national-team`（每周）、`data-freshness`（按实际运行时刻推算，迟到不误报）。
 
-**Hobby 计划限制**（[官方](https://vercel.com/docs/cron-jobs/usage-and-pricing)）：每个 cron 每天最多一次（更频繁的表达式会让部署失败）；只保证在指定的**那个小时内**触发（`0 8` 可能是 08:00–08:59 任一时刻），所以上表按「整小时窗口都可接受」选档、分钟一律写 0。Pro 计划精确到分钟。每项目 100 个 cron，本项目用 12 个（9 条派发工作流 + 候选池每日提醒邮件 + 每周变化摘要 + ETF 择时观察邮件）。Vercel 不重试失败的调用，也可能偶尔重复调用；cron 只在 Production 部署上运行。
+**Hobby 计划限制**（[官方](https://vercel.com/docs/cron-jobs/usage-and-pricing)）：每个 cron 每天最多一次（更频繁的表达式会让部署失败）；只保证在指定的**那个小时内**触发（`0 8` 可能是 08:00–08:59 任一时刻），所以上表按「整小时窗口都可接受」选档、分钟一律写 0。Pro 计划精确到分钟。每项目 100 个 cron，实际排程见 `vercel.json`。Vercel 不重试失败的调用，也可能偶尔重复调用；cron 只在 Production 部署上运行。
 
 **重复运行的处理**（GitHub `schedule` 保留为兜底，未删除）：
 

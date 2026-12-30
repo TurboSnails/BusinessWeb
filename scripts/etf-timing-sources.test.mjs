@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import {
   EM_KLINE_HOSTS, TENCENT_MAX_ROWS, alignBars, archiveCloses, assertContinuous, assertSegmentComplete, assertShadowPatchable, commonAsOf, eastmoneyUrl, emMarket,
-  isComplete, mergeShadowPatch, needsProportional, parseEastmoney, proportionalAdjust, proportionalFromPair, shouldOverwrite, snapshotExitCode, tencentSegments,
+  isComplete, mergeShadowPatch, needsProportional, parseEastmoney, preciseClosingRow, tencentSegmentUrl, proportionalAdjust, proportionalFromPair, shouldOverwrite, snapshotExitCode, tencentSegments,
 } from './research/etf-strategy-oos/sources.mjs'
 
 test('交易所：5/6 开头上交所，其余深交所', () => {
@@ -98,8 +98,12 @@ test('影子运行工作流：退出码 3 先提交、最后一步失败；有�
   const steps = yml.split('\n      - name: ').slice(1).map((b) => ({ name: b.split('\n')[0], body: b }))
   const rec = steps.findIndex((x) => x.name === 'Record daily snapshot')
   const commit = steps.findIndex((x) => x.name === 'Commit if changed')
+  const deploy = steps.findIndex((x) => x.name === 'Deploy GitHub Pages')
   const fail = steps.findIndex((x) => x.name === 'Fail if the snapshot is incomplete')
-  assert.ok(rec >= 0 && rec < commit && commit < fail && fail === steps.length - 1)
+  assert.ok(rec >= 0 && rec < commit && commit < deploy && deploy < fail && fail === steps.length - 1)
+  assert.match(steps[deploy].body, /if: steps\.commit\.outputs\.changed == 'true'/)
+  assert.match(steps[deploy].body, /gh workflow run pages\.yml --ref main/)
+  assert.match(steps[rec].body, /SKIP_IF_COMPLETE: '1'/)
   assert.match(steps[rec].body, /\[ "\$code" -ne 3 \]; then exit "\$code"/)
   assert.match(steps[fail].body, /if: steps\.snapshot\.outputs\.code == '3'/)
 })
@@ -306,4 +310,25 @@ test('补缺合并拒绝覆盖、重复、丢失、跨日或无效的记录', ()
   for (const patch of [{ date: '2026-12-15' }, { close: 0 }, { close: NaN }, { src: '?' }, { adjust: '?' }, { hs: {} }]) {
     assert.throws(() => merge([{ ...good, ...patch }]), /记录异常/)
   }
+})
+
+test('腾讯仅最新一段不填结束日，分段起点与前复权口径保持不变', () => {
+  const today = '2026-12-30'
+  const url = (to, kind) => tencentSegmentUrl('https://web.ifzq.gtimg.cn', 'sz159915', '2026-01-01', to, today, kind)
+  assert.match(url(today, 'qfq'), /sz159915,day,2026-01-01,,1000,qfq$/)
+  assert.match(url(today, 'raw'), /,2026-01-01,,1000,$/)
+  assert.match(url('2026-06-30', 'qfq'), /,2026-01-01,2026-06-30,1000,qfq$/)
+})
+
+test('末根两位小数只用同一只、同日收盘报价补精度，不能补日期或接受冲突价格', () => {
+  const day = '2026-12-30'
+  const quote = { 2: '159915', 3: '2.212', 5: '2.204', 30: '20261230161454', 33: '2.233', 34: '2.188' }
+  const row = [day, '2.20', '2.21', '2.23', '2.19', '33271977']
+  assert.deepEqual(preciseClosingRow(row, quote, '159915', day), [day, 2.204, 2.212, 2.233, 2.188, '33271977'])
+  for (const bad of [null, { ...quote, 2: '510300' }, { ...quote, 30: '20261229161500' },
+    { ...quote, 30: '20261230145900' }, { ...quote, 3: '2.221' }, { ...quote, 33: '' }]) {
+    assert.throws(() => preciseClosingRow(row, bad, '159915', day))
+  }
+  const old = ['2026-12-29', '2.217', '2.215', '2.246', '2.197']
+  assert.deepEqual(preciseClosingRow(old, quote, '159915', day), old)
 })

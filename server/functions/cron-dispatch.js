@@ -41,8 +41,8 @@ export const WORKFLOWS = Object.freeze({
   'earnings-calendar.yml': { skipIfSucceededWithinMinutes: RECENT_MINUTES, ignoreScheduledRuns: true },
   // 自动 DCF 现价：公司行情 22 点档刷新之后；同一并发组，会排在它后面。候选池的「进入买入区」读它，兜底常迟到到北京上午
   'dcf-prefill.yml': { skipIfSucceededWithinMinutes: RECENT_MINUTES, ignoreScheduledRuns: true },
-  // ETF 择时影子运行：工作日 A 股收盘后（UTC 8 点 = 北京 16:00–16:59），次日早上的择时观察邮件读取它的产物
-  'etf-timing-shadow.yml': { skipIfSucceededWithinMinutes: RECENT_MINUTES },
+  // 北京时间 16 点采集、18 点补漏，迟到的 schedule 不挡收盘后派发。
+  'etf-timing-shadow.yml': { skipIfSucceededWithinMinutes: RECENT_MINUTES, ignoreScheduledRuns: true },
   // 统一汇率表：工作日北京 10 点档（中间价 9:15 公布后），当天同花顺 AH 与 DCF 预填按行情日读它
   'fx-rates.yml': { skipIfSucceededWithinMinutes: RECENT_MINUTES },
   // 财经热点：每天北京 07:30、19:30 两档（两条 Vercel Cron，各每天一次）；GitHub 兜底晚 40 分钟

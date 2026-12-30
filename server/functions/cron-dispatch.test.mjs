@@ -169,6 +169,8 @@ test('every vercel.json cron-dispatch path names an allowlisted workflow file th
     assert.ok(existsSync(new URL(`../../.github/workflows/${workflow}`, import.meta.url)), `${workflow} missing`)
   }
   assert.deepEqual(dispatched.filter(([w]) => w === 'earnings-calendar.yml').map(([, s]) => s), ['0 23 * * *'])
+  assert.deepEqual(dispatched.filter(([w]) => w === 'etf-timing-shadow.yml').map(([, s]) => s), ['0 8 * * 1-5', '0 10 * * 1-5'])
+  assert.deepEqual(WORKFLOWS['etf-timing-shadow.yml'], { skipIfSucceededWithinMinutes: 30, ignoreScheduledRuns: true })
   assert.deepEqual(WORKFLOWS['earnings-calendar.yml'], { skipIfSucceededWithinMinutes: 30, ignoreScheduledRuns: true })
   assert.deepEqual(dispatched.filter(([w]) => w === 'macro-snapshot.yml').map(([, s]) => s), ['0 22 * * 1-5'])
   assert.deepEqual(WORKFLOWS['macro-snapshot.yml'], { skipIfSucceededWithinMinutes: 30, ignoreScheduledRuns: true })
