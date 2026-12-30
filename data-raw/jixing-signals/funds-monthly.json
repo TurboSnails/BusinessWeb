@@ -348,15 +348,15 @@
    "month": "2026-11",
    "equity": 248.68,
    "equityFunds": 90,
-   "unknown": 102,
-   "funds": 281
+   "unknown": 110,
+   "funds": 289
   },
   {
    "month": "2026-12",
-   "equity": 191.81,
-   "equityFunds": 114,
-   "unknown": 7,
-   "funds": 191
+   "equity": 217.1,
+   "equityFunds": 134,
+   "unknown": 21,
+   "funds": 232
   }
  ]
 }
