@@ -134,17 +134,14 @@
   color: var(--text-secondary);
 }
 
-/* ── 试问 AI：横幅卡片风格（登录态也保持，提问态才展开） ── */
+/* 试问 AI 使用外层折叠面板的底色。字号放大时，登录区可以占一整行。 */
 .ai-ask .ask-lab__card {
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 18px;
-  padding: 20px 24px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: 16px;
-  box-shadow: 0 1px 0 rgb(var(--shade) / 3%), 0 12px 28px -20px rgb(var(--shade) / 28%);
+  padding: 0;
+  border: 0;
   max-width: none;
 }
 
@@ -158,12 +155,18 @@
 
 .ai-ask .ask-lab__intro {
   flex: 1 1 0;
-  min-width: 14em;
+  min-width: min(14em, 100%);
 }
 
 .ai-ask .ask-lab__actions--login {
   margin-left: auto;
   flex-shrink: 0;
+  max-width: 100%;
+}
+
+.ai-ask .ask-lab__account,
+.ai-ask .ask-lab__meta {
+  flex-wrap: wrap;
 }
 
 .ai-ask .ask-lab__form {
@@ -171,6 +174,7 @@
 }
 
 .ai-ask .tool-btn {
+  min-height: 44px;
   border-radius: 99px;
 }
 
@@ -234,9 +238,9 @@
     gap: 8px;
   }
 
-  /* 覆盖 ask-lab.css 在手机上强制换行的规则，保持按钮并排 */
+  /* 空间够时并排，字号变大时让两个按钮各占一行。 */
   .ai-ask .ask-lab__actions--login .tool-btn {
-    flex: 0 1 auto;
+    flex: 1 1 auto;
   }
 
   .ai-limits {

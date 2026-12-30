@@ -145,7 +145,6 @@
 .alh-gates li { position: relative; display: grid; gap: 2px; padding: 13px 0 0 28px; font-size: .875rem; line-height: 1.65; }
 .alh-gates li::before { top: 21px; }
 .alh-gates span { color: var(--text-secondary); }
-.alh-fold .ask-lab__card { box-shadow: none; padding: 0; border: 0; }
 
 @media (max-width: 1023px) {
   .alh-intro { width: 62%; }
