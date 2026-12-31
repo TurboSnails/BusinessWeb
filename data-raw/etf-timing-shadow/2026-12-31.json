@@ -1,16 +1,16 @@
 {
  "asOf": "2026-12-31",
- "generatedAt": "2026-12-31T08:20:30.879Z",
+ "generatedAt": "2026-12-31T10:24:46.716Z",
  "universeVersion": "2026-11-15",
  "timing": {
   "hs300Bull": false,
   "cybBull": false
  },
  "summary": {
-  "n": 29,
-  "hsHolding": 4,
-  "cybHolding": 4,
-  "missing": 47
+  "n": 76,
+  "hsHolding": 12,
+  "cybHolding": 14,
+  "missing": 0
  },
  "sources": {
   "benchmarks": {
@@ -19,15 +19,15 @@
    "510880": "tencent"
   },
   "tencent": 26,
-  "em": 3,
+  "em": 50,
   "adjust": {
    "benchmarks": {
     "159915": "tr",
     "510300": "tr",
     "510880": "tr"
    },
-   "tr": 9,
-   "qfq": 20
+   "tr": 30,
+   "qfq": 46
   }
  },
  "items": [
@@ -656,6 +656,150 @@
    }
   },
   {
+   "code": "159967",
+   "name": "创业板成长ETF华夏",
+   "close": 0.43,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-07-02",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-07-02",
+     "side": "sell"
+    }
+   }
+  },
+  {
+   "code": "159992",
+   "name": "创新药ETF银华",
+   "close": 0.784,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-24",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-24",
+     "side": "sell"
+    }
+   }
+  },
+  {
+   "code": "161716",
+   "name": "招商双债增强债券（LOF）C",
+   "close": 1.635,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-23",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-23",
+     "side": "sell"
+    }
+   }
+  },
+  {
+   "code": "512010",
+   "name": "医药ETF易方达",
+   "close": 0.392,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-17",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-17",
+     "side": "sell"
+    }
+   }
+  },
+  {
+   "code": "512070",
+   "name": "证券保险ETF易方达",
+   "close": 0.755,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-09",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-09",
+     "side": "sell"
+    }
+   }
+  },
+  {
+   "code": "512170",
+   "name": "医疗ETF华宝",
+   "close": 0.342,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-04",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-04",
+     "side": "sell"
+    }
+   }
+  },
+  {
    "code": "512200",
    "name": "房地产ETF南方",
    "close": 0.959,
@@ -726,197 +870,992 @@
      "side": "sell"
     }
    }
-  }
- ],
- "missing": [
-  {
-   "code": "159967",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
-  },
-  {
-   "code": "159992",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
-  },
-  {
-   "code": "161716",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
-  },
-  {
-   "code": "512010",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
-  },
-  {
-   "code": "512070",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
-  },
-  {
-   "code": "512170",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
   },
   {
    "code": "512660",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "军工ETF国泰",
+   "close": 0.973,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-28",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-28",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "512670",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "国防ETF鹏华",
+   "close": 0.658,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "512690",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "酒ETF鹏华",
+   "close": 0.48,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-18",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-18",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "512720",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "计算机ETF国泰",
+   "close": 1.037,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-23",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-23",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "512760",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "芯片ETF国泰",
+   "close": 0.788,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-21",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-21",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "512800",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "银行ETF华宝",
+   "close": 0.924,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-04-29",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-04-29",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "512880",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "证券ETF国泰",
+   "close": 0.966,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-18",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-21",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "512890",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "红利低波ETF华泰柏瑞",
+   "close": 1.259,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-05-06",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-05-06",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "512950",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "央企改革ETF华夏",
+   "close": 1.448,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-22",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-22",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "512980",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "传媒ETF广发",
+   "close": 0.738,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-28",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-28",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "513050",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "中概互联网ETF易方达",
+   "close": 0.864,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-04",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-04",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "513090",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "香港证券ETF易方达",
+   "close": 1.53,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "513120",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "港股创新药ETF广发",
+   "close": 1.259,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-29",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-29",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "513130",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "恒生科技ETF华泰柏瑞",
+   "close": 0.435,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-01",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-01",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "513180",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "恒生科技ETF华夏",
+   "close": 0.438,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-01",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-01",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "513190",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "港股通金融ETF华夏",
+   "close": 1.886,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-01-19",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-21",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "513290",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "纳指生物科技ETF汇添富",
+   "close": 1.992,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-14",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-30",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "513310",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "中韩半导体ETF华泰柏瑞",
+   "close": 3.399,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-23",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-23",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "513630",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "港股低波红利ETF摩根",
+   "close": 1.627,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-05-15",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-05-15",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "513750",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "港股通非银ETF广发",
+   "close": 1.381,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-15",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-15",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "515000",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "科技ETF华宝",
+   "close": 0.879,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-09-29",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-07-03",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "515030",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "新能源车ETF华夏",
+   "close": 1.255,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-01",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-01",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "515170",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "食品饮料ETF华夏",
+   "close": 0.517,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-18",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-08-14",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "515210",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "钢铁ETF国泰",
+   "close": 0.975,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-25",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-25",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "515220",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "煤炭ETF国泰",
+   "close": 1.196,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "515790",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "光伏ETF华泰柏瑞",
+   "close": 0.61,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-25",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-25",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "515880",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "通信ETF国泰",
+   "close": 0.372,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-24",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-24",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "516150",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "稀土ETF嘉实",
+   "close": 1.397,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "516160",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "新能源ETF南方",
+   "close": 1.813,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-29",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-29",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "516510",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "云计算ETF易方达",
+   "close": 1.49,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-23",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-23",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "516650",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "有色金属ETF华夏",
+   "close": 1.398,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-29",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-29",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "516750",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "建材ETF富国",
+   "close": 0.502,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-16",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-09-24",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "517520",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "黄金股ETF永赢",
+   "close": 1.592,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-25",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-25",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "518880",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "黄金ETF华安",
+   "close": 7.297,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-30",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-30",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "560080",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "中药ETF汇添富",
+   "close": 0.973,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-09-28",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-09-28",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "560860",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "工业有色ETF万家",
+   "close": 1.205,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "562500",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "机器人ETF华夏",
+   "close": 0.9,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-30",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-30",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "588000",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "科创50ETF华夏",
+   "close": 1.311,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-18",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-07-07",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "588170",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "科创半导体ETF华夏",
+   "close": 0.707,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-22",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-07-07",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "588200",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "科创芯片ETF嘉实",
+   "close": 0.823,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-21",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-07-07",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "588800",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: proxy.finance.qq.com HTTP 501"
+   "name": "科创100ETF华夏",
+   "close": 1.249,
+   "date": "2026-12-31",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-23",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-23",
+     "side": "sell"
+    }
+   }
   }
  ],
+ "missing": [],
  "note": "影子运行存档：用于事后检验规则，不是买卖指令。"
 }
