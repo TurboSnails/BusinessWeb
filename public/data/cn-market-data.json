@@ -43,7 +43,7 @@
     }
   ],
   "asOf": "2026-12-31",
-  "generatedAt": "2026-12-31T10:18:39.942Z",
+  "generatedAt": "2026-12-31T17:34:56.481Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "cn",
@@ -5419,7 +5419,8 @@
           "2026-12-31",
           13093.82
         ]
-      ]
+      ],
+      "refreshError": "来源连接失败"
     },
     "cnVolumeRatio": {
       "name": "两市成交额 20 日量比",
@@ -10744,7 +10745,8 @@
           "2026-12-31",
           0.92
         ]
-      ]
+      ],
+      "refreshError": "来源连接失败"
     },
     "cnMarginBalance": {
       "name": "两融余额（融资 + 融券）",
