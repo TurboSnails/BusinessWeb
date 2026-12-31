@@ -39,7 +39,10 @@ export function startSky(): void {
 }
 
 type Origin = { x: number; y: number }
-type TransitionDocument = Document & { startViewTransition?: (update: () => void) => { ready: Promise<void> } }
+type ViewTransitionLike = { ready: Promise<void>; finished: Promise<void> }
+type TransitionDocument = Document & { startViewTransition?: (update: () => void) => ViewTransitionLike }
+
+let turning = 0
 
 /** 换天色。给了起点就从那里把新的天色铺开；浏览器不支持或用户要求少动效时直接换 */
 export function setSkyMode(next: SkyMode, origin?: Origin): void {
@@ -49,14 +52,20 @@ export function setSkyMode(next: SkyMode, origin?: Origin): void {
   if (!origin || calm || !doc.startViewTransition) { update(); return }
   const { x, y } = origin
   const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
-  document.documentElement.classList.add('sky-turning')
-  doc.startViewTransition(update).ready.then(() => {
-    const turn = document.documentElement.animate(
+  const root = document.documentElement
+  const id = ++turning
+  root.classList.add('sky-turning')
+  const transition = doc.startViewTransition(update)
+  transition.ready.then(() => {
+    root.animate(
       { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-      { duration: 520, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)', pseudoElement: '::view-transition-new(root)' },
+      { duration: 520, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)', fill: 'forwards', pseudoElement: '::view-transition-new(root)' },
     )
-    return turn.finished
-  }).catch(() => {}).finally(() => document.documentElement.classList.remove('sky-turning'))
+  }).catch(() => {})
+  // 圆形动画一结束过渡层还在；这时摘掉 sky-turning，默认淡入淡出会再闪一下
+  transition.finished.catch(() => {}).finally(() => {
+    if (id === turning) root.classList.remove('sky-turning')
+  })
 }
 
 const subscribe = (fn: () => void): (() => void) => { listeners.add(fn); return () => { listeners.delete(fn) } }
@@ -74,5 +83,7 @@ export function resetSkyForTests(): void {
   started = false
   mode = 'auto'
   current = resolveSky('auto', 12, false)
+  turning = 0
   window.clearTimeout(timer)
+  document.documentElement.classList.remove('sky-turning')
 }

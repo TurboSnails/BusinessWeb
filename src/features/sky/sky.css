@@ -58,9 +58,10 @@
   color: var(--text-primary);
 }
 
-/* 换天色：新的一套从点击处铺开，不要浏览器默认的淡入淡出 */
-.sky-turning::view-transition-old(root), .sky-turning::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-.sky-turning::view-transition-new(root) { z-index: 1; }
+/* 换天色：新的一套从点击处铺开，不要浏览器默认的淡入淡出。过渡层还在时也不能恢复默认动画 */
+:is(.sky-turning, :active-view-transition)::view-transition-old(root),
+:is(.sky-turning, :active-view-transition)::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+:is(.sky-turning, :active-view-transition)::view-transition-new(root) { z-index: 1; }
 
 @keyframes sheet-up { from { transform: translateY(24px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
