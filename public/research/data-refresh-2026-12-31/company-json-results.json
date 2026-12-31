@@ -3,28 +3,28 @@
     "total": 295,
     "changed": 295,
     "quoteDates": [
-      "2026-12-16"
+      "2026-12-31"
     ]
   },
   "cn": {
     "total": 812,
     "changed": 812,
     "quoteDates": [
-      "2026-12-16"
+      "2026-12-31"
     ]
   },
   "hk": {
     "total": 157,
     "changed": 157,
     "quoteDates": [
-      "2026-12-16"
+      "2026-12-31"
     ]
   },
   "adr": {
-    "total": 67,
-    "changed": 67,
+    "total": 71,
+    "changed": 71,
     "quoteDates": [
-      "2026-12-16"
+      "2026-12-31"
     ]
   }
 }
