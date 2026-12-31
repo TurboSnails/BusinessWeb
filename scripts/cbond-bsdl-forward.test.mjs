@@ -205,12 +205,20 @@ test('解析：个股估值表、Shibor 3M', () => {
   assert.throws(() => shiborOn({ result: { data: [{ REPORT_DATE: '2026-12-31', IR_RATE: 1, INDICATOR_ID: '101' }] } }, '2026-12-31'), /3M/)
 })
 
-test('初始数据文件只有元数据和空记录', () => {
+test('已提交台账保留元数据；首期之前记录为空，之后只核对这些数组还在', () => {
   const file = JSON.parse(readFileSync(new URL('../public/data/cbond-bsdl-forward/l139.json', import.meta.url), 'utf8'))
   assert.equal(file.ledger, 'L-139')
   assert.equal(file.since, SINCE)
-  for (const k of ['rankings', 'missedRankings', 'prices', 'index', 'ended', 'recoveries']) assert.deepEqual(file[k], [], k)
-  assert.deepEqual(file.bonds, {})
-  assert.equal(file.summary, null)
-  assert.equal(file.decision, null)
+  for (const k of ['rankings', 'missedRankings', 'prices', 'index', 'ended', 'recoveries']) assert.ok(Array.isArray(file[k]), k)
+  if (!file.rankings.length) {
+    for (const k of ['rankings', 'missedRankings', 'prices', 'index', 'ended', 'recoveries']) assert.deepEqual(file[k], [], k)
+    assert.deepEqual(file.bonds, {})
+    assert.equal(file.summary, null)
+    assert.equal(file.decision, null)
+    return
+  }
+  for (const row of file.rankings) {
+    assert.match(row.rankDate, /^\d{4}-\d{2}-\d{2}$/)
+    assert.ok(Array.isArray(row.picks))
+  }
 })

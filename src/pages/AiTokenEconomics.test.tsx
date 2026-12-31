@@ -6,6 +6,7 @@ import AiTokenEconomics from './AiTokenEconomics'
 import { SAVED_SNAPSHOTS, impliedPriceChange, naiveSpendChange, pickLatest } from '../features/ai-token-economics/data'
 import InvestTab from '../features/ai-token-economics/tabs/InvestTab'
 import { COMPANIES, INVEST_AS_OF } from '../features/ai-token-economics/investView'
+import { spendStatus } from '../features/ai-token-economics/tabs/DangerCheck'
 
 // 页面显示最新一期；预期值从同一份快照算，每周新增数据不用改测试
 const latest = pickLatest(SAVED_SNAPSHOTS)
@@ -276,7 +277,7 @@ describe('AI 降价与利润页', () => {
     const { container } = renderPage()
     const rows = container.querySelectorAll('.ate-risk-table tbody tr')
     expect(rows).toHaveLength(3)
-    expect(rows[1].textContent).toContain(latest.tokenSpend < 0 ? '已出现' : '')
+    expect(rows[1].textContent).toContain(spendStatus(latest.tokenUsage, latest.tokenSpend))
     expect(rows[0].textContent).toContain('代理指标')
   })
 
