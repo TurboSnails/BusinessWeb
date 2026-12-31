@@ -1,208 +1,217 @@
 {
   "baseline": "2026-12-18",
-  "day": "2026-12-31",
+  "day": "2027-01-01",
   "models": 67,
-  "missing": [],
+  "missing": [
+    "6880.HK",
+    "2498.HK",
+    "2432.HK",
+    "2590.HK",
+    "2050.HK",
+    "1276.HK",
+    "9926.HK",
+    "6990.HK"
+  ],
   "quotes": {
     "300124": {
-      "day": "2026-12-30",
-      "value": 57.6,
+      "day": "2026-12-31",
+      "value": 58.5,
       "source": "腾讯证券"
     },
     "301269": {
-      "day": "2026-12-30",
-      "value": 88.88,
+      "day": "2026-12-31",
+      "value": 93.2,
       "source": "腾讯证券"
     },
     "600584": {
-      "day": "2026-12-30",
-      "value": 49.5,
+      "day": "2026-12-31",
+      "value": 50.34,
       "source": "腾讯证券"
     },
     "601100": {
-      "day": "2026-12-30",
-      "value": 112.88,
+      "day": "2026-12-31",
+      "value": 116.92,
       "source": "腾讯证券"
     },
     "601689": {
-      "day": "2026-12-30",
-      "value": 48.1,
+      "day": "2026-12-31",
+      "value": 51.23,
       "source": "腾讯证券"
     },
     "603596": {
-      "day": "2026-12-30",
-      "value": 19.76,
+      "day": "2026-12-31",
+      "value": 20.91,
       "source": "腾讯证券"
     },
     "688012": {
-      "day": "2026-12-30",
-      "value": 244.94,
+      "day": "2026-12-31",
+      "value": 244.96,
       "source": "腾讯证券"
     },
     "688017": {
-      "day": "2026-12-30",
-      "value": 305.5,
+      "day": "2026-12-31",
+      "value": 324.81,
       "source": "腾讯证券"
     },
     "688019": {
-      "day": "2026-12-30",
-      "value": 218.5,
+      "day": "2026-12-31",
+      "value": 220,
       "source": "腾讯证券"
     },
     "688041": {
-      "day": "2026-12-30",
-      "value": 190.55,
+      "day": "2026-12-31",
+      "value": 192.2,
       "source": "腾讯证券"
     },
     "688072": {
-      "day": "2026-12-30",
-      "value": 502.96,
+      "day": "2026-12-31",
+      "value": 499.18,
       "source": "腾讯证券"
     },
     "688120": {
-      "day": "2026-12-30",
-      "value": 201.65,
+      "day": "2026-12-31",
+      "value": 211.11,
       "source": "腾讯证券"
     },
     "688126": {
-      "day": "2026-12-30",
-      "value": 24.77,
+      "day": "2026-12-31",
+      "value": 24.55,
       "source": "腾讯证券"
     },
     "688256": {
-      "day": "2026-12-30",
-      "value": 839.73,
+      "day": "2026-12-31",
+      "value": 837.7,
       "source": "腾讯证券"
     },
     "688326": {
-      "day": "2026-12-30",
-      "value": 47.25,
+      "day": "2026-12-31",
+      "value": 49.39,
       "source": "腾讯证券"
     },
     "688795": {
-      "day": "2026-12-30",
-      "value": 328.68,
+      "day": "2026-12-31",
+      "value": 348.15,
       "source": "腾讯证券"
     },
     "688802": {
-      "day": "2026-12-30",
-      "value": 370.13,
+      "day": "2026-12-31",
+      "value": 378.77,
       "source": "腾讯证券"
     },
     "688825": {
-      "day": "2026-12-30",
-      "value": 35.95,
+      "day": "2026-12-31",
+      "value": 36.4,
       "source": "腾讯证券"
     },
     "688836": {
-      "day": "2026-12-30",
-      "value": 663.85,
+      "day": "2026-12-31",
+      "value": 676.58,
       "source": "腾讯证券"
     },
     "688981": {
-      "day": "2026-12-30",
-      "value": 108.77,
+      "day": "2026-12-31",
+      "value": 111.91,
       "source": "腾讯证券"
     },
     "AVGO": {
-      "day": "2026-12-30",
-      "value": 393.69,
+      "day": "2026-12-31",
+      "value": 386.85,
       "source": "腾讯证券"
     },
     "TSM": {
-      "day": "2026-12-30",
-      "value": 341.38,
+      "day": "2026-12-31",
+      "value": 339.09,
       "source": "腾讯证券"
     },
     "ASML": {
-      "day": "2026-12-30",
-      "value": 1367.67,
+      "day": "2026-12-31",
+      "value": 1354.29,
       "source": "腾讯证券"
     },
     "LRCX": {
-      "day": "2026-12-30",
-      "value": 175.84,
+      "day": "2026-12-31",
+      "value": 172.29,
       "source": "腾讯证券"
     },
     "INTC": {
-      "day": "2026-12-30",
-      "value": 56.57,
+      "day": "2026-12-31",
+      "value": 55.52,
       "source": "腾讯证券"
     },
     "CRWV": {
-      "day": "2026-12-30",
-      "value": 53.82,
+      "day": "2026-12-31",
+      "value": 51.57,
       "source": "腾讯证券"
     },
     "MSFT": {
-      "day": "2026-12-30",
-      "value": 462.17,
+      "day": "2026-12-31",
+      "value": 457.31,
       "source": "腾讯证券"
     },
     "NTRA": {
-      "day": "2026-12-30",
-      "value": 310.28,
+      "day": "2026-12-31",
+      "value": 307.75,
       "source": "腾讯证券"
     },
     "TEM": {
-      "day": "2026-12-30",
-      "value": 64.75,
+      "day": "2026-12-31",
+      "value": 64.15,
       "source": "腾讯证券"
     },
     "GH": {
-      "day": "2026-12-30",
-      "value": 173.77,
+      "day": "2026-12-31",
+      "value": 174.37,
       "source": "腾讯证券"
     },
     "CAI": {
-      "day": "2026-12-30",
-      "value": 16.57,
+      "day": "2026-12-31",
+      "value": 16.48,
       "source": "腾讯证券"
     },
     "BLLN": {
-      "day": "2026-12-30",
-      "value": 89.26,
+      "day": "2026-12-31",
+      "value": 88.33,
       "source": "腾讯证券"
     },
     "VCYT": {
-      "day": "2026-12-30",
-      "value": 33.29,
+      "day": "2026-12-31",
+      "value": 33.12,
       "source": "腾讯证券"
     },
     "ADPT": {
-      "day": "2026-12-30",
-      "value": 31.48,
+      "day": "2026-12-31",
+      "value": 31.06,
       "source": "腾讯证券"
     },
     "IOVA": {
-      "day": "2026-12-30",
-      "value": 6.07,
+      "day": "2026-12-31",
+      "value": 6.01,
       "source": "腾讯证券"
     },
     "TSLA": {
-      "day": "2026-12-30",
-      "value": 387.54,
+      "day": "2026-12-31",
+      "value": 389.99,
       "source": "腾讯证券"
     },
     "MBLY": {
-      "day": "2026-12-30",
-      "value": 4.58,
+      "day": "2026-12-31",
+      "value": 4.59,
       "source": "腾讯证券"
     },
     "PONY": {
-      "day": "2026-12-30",
-      "value": 2.68,
+      "day": "2026-12-31",
+      "value": 2.84,
       "source": "腾讯证券"
     },
     "WRD": {
-      "day": "2026-12-30",
-      "value": 2.88,
+      "day": "2026-12-31",
+      "value": 2.98,
       "source": "腾讯证券"
     },
     "9660.HK": {
-      "day": "2026-12-30",
-      "value": 3.495,
-      "source": "腾讯证券"
+      "day": "2026-12-31",
+      "value": 3.64,
+      "source": "腾讯延迟行情"
     },
     "6880.HK": {
       "day": "2026-12-30",
@@ -210,8 +219,8 @@
       "source": "腾讯证券"
     },
     "HSAI": {
-      "day": "2026-12-30",
-      "value": 16.68,
+      "day": "2026-12-31",
+      "value": 17.06,
       "source": "腾讯证券"
     },
     "2498.HK": {
@@ -220,24 +229,24 @@
       "source": "腾讯证券"
     },
     "XPEV": {
-      "day": "2026-12-30",
-      "value": 9.15,
+      "day": "2026-12-31",
+      "value": 9.3,
       "source": "腾讯证券"
     },
     "002920": {
-      "day": "2026-12-30",
-      "value": 75.2,
+      "day": "2026-12-31",
+      "value": 79.41,
       "source": "腾讯证券"
     },
     "SYM": {
-      "day": "2026-12-30",
-      "value": 32.13,
+      "day": "2026-12-31",
+      "value": 30.72,
       "source": "腾讯证券"
     },
     "9880.HK": {
-      "day": "2026-12-30",
-      "value": 68.55,
-      "source": "腾讯证券"
+      "day": "2026-12-31",
+      "value": 68.35,
+      "source": "腾讯延迟行情"
     },
     "2432.HK": {
       "day": "2026-12-30",
@@ -255,8 +264,8 @@
       "source": "腾讯证券"
     },
     "002472": {
-      "day": "2026-12-30",
-      "value": 55.06,
+      "day": "2026-12-31",
+      "value": 58.89,
       "source": "腾讯证券"
     },
     "6954.T": {
@@ -275,23 +284,23 @@
       "source": "Yahoo Finance"
     },
     "0981.HK": {
-      "day": "2026-12-30",
-      "value": 42.56,
-      "source": "腾讯证券"
+      "day": "2026-12-31",
+      "value": 42.6,
+      "source": "腾讯延迟行情"
     },
     "1347.HK": {
-      "day": "2026-12-30",
-      "value": 66.4,
-      "source": "腾讯证券"
+      "day": "2026-12-31",
+      "value": 65.15,
+      "source": "腾讯延迟行情"
     },
     "002371": {
-      "day": "2026-12-30",
-      "value": 507.68,
+      "day": "2026-12-31",
+      "value": 518.6,
       "source": "腾讯证券"
     },
     "ONC": {
-      "day": "2026-12-30",
-      "value": 455.67,
+      "day": "2026-12-31",
+      "value": 457.86,
       "source": "腾讯证券"
     },
     "1276.HK": {
@@ -300,9 +309,9 @@
       "source": "腾讯证券"
     },
     "1801.HK": {
-      "day": "2026-12-30",
-      "value": 82,
-      "source": "腾讯证券"
+      "day": "2026-12-31",
+      "value": 82.9,
+      "source": "腾讯延迟行情"
     },
     "9926.HK": {
       "day": "2026-12-30",
@@ -315,38 +324,82 @@
       "source": "腾讯证券"
     },
     "3692.HK": {
-      "day": "2026-12-30",
-      "value": 32.46,
-      "source": "腾讯证券"
+      "day": "2026-12-31",
+      "value": 33.08,
+      "source": "腾讯延迟行情"
     },
     "1093.HK": {
-      "day": "2026-12-30",
-      "value": 7.94,
-      "source": "腾讯证券"
+      "day": "2026-12-31",
+      "value": 8.15,
+      "source": "腾讯延迟行情"
     },
     "HCM": {
-      "day": "2026-12-30",
-      "value": 13.73,
+      "day": "2026-12-31",
+      "value": 14.45,
       "source": "腾讯证券"
     },
     "LEGN": {
-      "day": "2026-12-30",
-      "value": 15.31,
+      "day": "2026-12-31",
+      "value": 15.13,
       "source": "腾讯证券"
     },
     "ZLAB": {
-      "day": "2026-12-30",
-      "value": 22.97,
+      "day": "2026-12-31",
+      "value": 23.38,
       "source": "腾讯证券"
     }
   },
   "sources": {
-    "earnings": "2026-12-31",
-    "disclosures": "2026-12-30",
-    "news": "2026-12-30",
-    "actions": "2026-12-24"
+    "earnings": "2027-01-01",
+    "disclosures": "2026-12-31",
+    "news": "2026-12-31",
+    "actions": "2026-12-28"
   },
   "alerts": [
+    {
+      "id": "2026-12-18:adas:NVDA:risk:news:25943dfd-c732-37be-88f7-8219ed59691c",
+      "topic": "adas",
+      "code": "NVDA",
+      "kind": "risk",
+      "rule": "news",
+      "day": "2026-12-31",
+      "title": "新闻线索待核实",
+      "detail": "‘Big Short’ Investor Steve Eisman Warned CoreWeave Could Go Bankrupt. Today the Stock Is Sliding 4%, Deepening Its 28% Loss for 2026 · 24/7 Wall St.。核实是否涉及该公司。",
+      "source": "https://finance.yahoo.com/markets/stocks/articles/big-short-investor-steve-eisman-165154180.html"
+    },
+    {
+      "id": "2026-12-18:adas:NVDA:risk:news:4f1098a7-ec94-3677-8741-502b14d2d2aa",
+      "topic": "adas",
+      "code": "NVDA",
+      "kind": "risk",
+      "rule": "news",
+      "day": "2026-12-31",
+      "title": "新闻线索待核实",
+      "detail": "NVIDIA Is Down 27% in 2026 as the Megaspeed Chip Probe Hangs Over the Stock. What Will It Take to Get NVDA Stock Back to $175? · 24/7 Wall St.。核实是否涉及该公司。",
+      "source": "https://finance.yahoo.com/markets/stocks/articles/nvidia-down-27-2026-megaspeed-145556354.html"
+    },
+    {
+      "id": "2026-12-18:ai:CRWV:risk:news:25943dfd-c732-37be-88f7-8219ed59691c",
+      "topic": "ai",
+      "code": "CRWV",
+      "kind": "risk",
+      "rule": "news",
+      "day": "2026-12-31",
+      "title": "新闻线索待核实",
+      "detail": "‘Big Short’ Investor Steve Eisman Warned CoreWeave Could Go Bankrupt. Today the Stock Is Sliding 4%, Deepening Its 28% Loss for 2026 · 24/7 Wall St.。核实是否涉及该公司。",
+      "source": "https://finance.yahoo.com/markets/stocks/articles/big-short-investor-steve-eisman-165154180.html"
+    },
+    {
+      "id": "2026-12-18:ai:INTC:risk:news:4f1098a7-ec94-3677-8741-502b14d2d2aa",
+      "topic": "ai",
+      "code": "INTC",
+      "kind": "risk",
+      "rule": "news",
+      "day": "2026-12-31",
+      "title": "新闻线索待核实",
+      "detail": "NVIDIA Is Down 27% in 2026 as the Megaspeed Chip Probe Hangs Over the Stock. What Will It Take to Get NVDA Stock Back to $175? · 24/7 Wall St.。核实是否涉及该公司。",
+      "source": "https://finance.yahoo.com/markets/stocks/articles/nvidia-down-27-2026-megaspeed-145556354.html"
+    },
     {
       "id": "2026-12-18:adas:6880.HK:risk:model:2026-12-30",
       "topic": "adas",
@@ -377,7 +430,7 @@
       "rule": "model",
       "day": "2026-12-29",
       "title": "触及或跌破悲观价",
-      "detail": "2026-12-30 USD 56.57 · 悲观 58 / 2∶1 线 71.667 / 基准 99。盈亏比失去参考价值，先重估下行情景。",
+      "detail": "2026-12-31 USD 55.52 · 悲观 58 / 2∶1 线 71.667 / 基准 99。盈亏比失去参考价值，先重估下行情景。",
       "source": "https://gu.qq.com/usINTC"
     },
     {
@@ -480,6 +533,54 @@
       "source": ""
     },
     {
+      "id": "2026-12-18:adas::event:2027-01-01:2",
+      "topic": "adas",
+      "code": "",
+      "index": 2,
+      "kind": "event",
+      "rule": "deadline",
+      "day": "2027-01-01",
+      "title": "GB 47955-2026 组合驾驶辅助安全国标实施",
+      "detail": "计划日期已到，结果待确认。车企是否下线或降级部分 NOA 功能；多家下架城市 NOA，渗透率曲线变平",
+      "source": ""
+    },
+    {
+      "id": "2026-12-18:ai::event:2027-01-01:6",
+      "topic": "ai",
+      "code": "",
+      "index": 6,
+      "kind": "event",
+      "rule": "deadline",
+      "day": "2027-01-01",
+      "title": "特朗普决定签不签芯片出口管制法案（S.6088）的期限",
+      "detail": "计划日期已到，结果待确认。一旦生效，最强的 AI 芯片不能卖给中国，其他受管的要先拿许可；到期不签也会自动生效；否决了，要看国会来不来得及在 1 月 3 日换届前推翻",
+      "source": ""
+    },
+    {
+      "id": "2026-12-18:biotech-global::event:2027-01-01:2",
+      "topic": "biotech-global",
+      "code": "",
+      "index": 2,
+      "kind": "event",
+      "rule": "deadline",
+      "day": "2027-01-01",
+      "title": "2026 年版医保目录执行",
+      "detail": "计划日期已到，结果待确认。新纳入品种 Q1 是否放量；销量没有因降价放大，国内收入假设下修",
+      "source": ""
+    },
+    {
+      "id": "2026-12-18:cn-semis::event:2027-01-01:15",
+      "topic": "cn-semis",
+      "code": "",
+      "index": 15,
+      "kind": "event",
+      "rule": "deadline",
+      "day": "2027-01-01",
+      "title": "特朗普决定签不签芯片出口管制法案（S.6088）的期限",
+      "detail": "计划日期已到，结果待确认。一旦生效，90 天内定设备名单，150 天内出规则；中芯、华虹、长鑫买设备和维修都会更难。到期不签也会自动生效；否决了，要看国会来不来得及在 1 月 3 日换届前推翻",
+      "source": ""
+    },
+    {
       "id": "2026-12-18:adas::event:2026-12-31:1",
       "topic": "adas",
       "code": "",
@@ -490,6 +591,28 @@
       "title": "Waymo「年底每周超过 100 万单」目标；小马 3,500 辆、20 城",
       "detail": "计划日期已到，结果待确认。Alphabet Q4 是否给出周单量、加州高速禁令是否解除；周单量低于 70 万或禁令延续到 2027Q1 以后，美国 Robotaxi 扩张节奏下调",
       "source": ""
+    },
+    {
+      "id": "2026-12-18:adas:PONY:price:cross:2026-12-31",
+      "topic": "adas",
+      "code": "PONY",
+      "kind": "price",
+      "rule": "cross",
+      "day": "2026-12-31",
+      "title": "回到 2∶1 线与基准价之间",
+      "detail": "2026-12-30 2.68 → USD 2.84 · 悲观 1.8 / 2∶1 线 2.8 / 基准 4.8。核对盈利假设与最新经营数据。",
+      "source": "https://gu.qq.com/usPONY"
+    },
+    {
+      "id": "2026-12-18:robotics:SYM:price:cross:2026-12-31",
+      "topic": "robotics",
+      "code": "SYM",
+      "kind": "price",
+      "rule": "cross",
+      "day": "2026-12-31",
+      "title": "回到 2∶1 线与基准价之间",
+      "detail": "2026-12-30 32.13 → USD 30.72 · 悲观 19.7 / 2∶1 线 23.6 / 基准 31.4。核对盈利假设与最新经营数据。",
+      "source": "https://gu.qq.com/usSYM"
     },
     {
       "id": "2026-12-18:cn-semis:600584:price:cross:2026-12-30",
