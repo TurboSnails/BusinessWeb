@@ -4,11 +4,11 @@
     {
       "id": "eastmoney-datacenter",
       "url": "https://datacenter-web.eastmoney.com/api/data",
-      "fetchedAt": "2026-12-31T12:44:35.749Z"
+      "fetchedAt": "2026-12-31T16:43:52.764Z"
     }
   ],
-  "asOf": "2026-12-31",
-  "generatedAt": "2026-12-31T12:44:35.750Z",
+  "asOf": "2027-01-01",
+  "generatedAt": "2026-12-31T16:43:52.765Z",
   "frequency": "intraday",
   "expectedLagDays": 2,
   "calendar": "cn",
@@ -19,18 +19,18 @@
   "status": "complete",
   "data": {
     "schemaVersion": 1,
-    "asOf": "2026-12-31",
-    "generatedAt": "2026-12-31T12:44:35.750Z",
-    "checkedAt": "2026-12-31T12:44:35.749Z",
+    "asOf": "2027-01-01",
+    "generatedAt": "2026-12-31T16:43:52.765Z",
+    "checkedAt": "2026-12-31T16:43:52.764Z",
     "source": [
       {
         "id": "eastmoney-datacenter",
         "url": "https://datacenter-web.eastmoney.com/api/data",
-        "fetchedAt": "2026-12-31T12:44:35.749Z"
+        "fetchedAt": "2026-12-31T16:43:52.764Z"
       }
     ],
     "coverage": {
-      "rankDate": "2026-11-30",
+      "rankDate": "2026-12-31",
       "codes": [
         "110081",
         "110095",
@@ -38,18 +38,23 @@
         "113042",
         "113051",
         "113052",
+        "113054",
         "113056",
         "113058",
         "113062",
         "113631",
         "113681",
+        "113691",
         "118020",
         "118034",
         "123107",
+        "127030",
         "127040",
         "127045",
+        "127047",
         "127056",
         "127061",
+        "127089",
         "127110"
       ],
       "failed": []
@@ -57,10 +62,6 @@
     "calendar": {
       "coverageThrough": "2027-12-31",
       "upcoming": [
-        {
-          "rankDate": "2026-12-31",
-          "execDate": "2027-01-04"
-        },
         {
           "rankDate": "2027-01-29",
           "execDate": "2027-02-01"
@@ -148,6 +149,10 @@
         "name": "兴业转债",
         "status": "clear"
       },
+      "113054": {
+        "name": "绿动转债",
+        "status": "clear"
+      },
       "113056": {
         "name": "重银转债",
         "status": "clear"
@@ -170,6 +175,12 @@
         "name": "镇洋转债",
         "status": "clear"
       },
+      "113691": {
+        "name": "和邦转债",
+        "status": "clear",
+        "noticeDate": "2026-03-11",
+        "note": "已公告不提前赎回"
+      },
       "118020": {
         "name": "芳源转债",
         "status": "clear"
@@ -184,6 +195,12 @@
         "noticeDate": "2022-07-20",
         "note": "已公告不提前赎回"
       },
+      "127030": {
+        "name": "盛虹转债",
+        "status": "clear",
+        "noticeDate": "2022-08-12",
+        "note": "已公告不提前赎回"
+      },
       "127040": {
         "name": "国泰转债",
         "status": "clear"
@@ -192,12 +209,22 @@
         "name": "牧原转债",
         "status": "clear"
       },
+      "127047": {
+        "name": "帝欧转债",
+        "status": "clear",
+        "noticeDate": "2026-05-09",
+        "note": "已公告不提前赎回"
+      },
       "127056": {
         "name": "中特转债",
         "status": "clear"
       },
       "127061": {
         "name": "美锦转债",
+        "status": "clear"
+      },
+      "127089": {
+        "name": "晶澳转债",
         "status": "clear"
       },
       "127110": {
