@@ -12,6 +12,14 @@
 //   提交点，下次启动先核对摘要，混代（数据改了一半）就停止，见 commit.mjs。
 // - coldStart 的暂存改为每批独立、不可变的键（含快照标识与批号），batches 记每批的键与内容摘要；
 //   提交进度前先把暂存读回核对摘要（能恢复才记为完成）。
+// - coverPending：封面 R1 404 的发行人。申报入账后仍按 UTC 自然日重取，封面恢复就更新证券结构。
+//   旧文件没有这个字段时读成 null，增量首轮按 CLASS_UNKNOWN / ADR_RATIO_MISSING 补名单。
+// - coverAttemptDay：最近一次封面补取的 UTC 日，同一天重跑不再取。
+// - coverAttempt：当天各发行人最近一次封面取数（含成功但因 companyfacts 暂缺尚未并入的）。同一天同一 accession 不再请求。
+//   只留当前 UTC 日：跨日之后的重试由 coverPending / coverAttemptDay 决定。落盘压成 { d, a: { cik: [accn, flags] } }，
+//   flags 为 ok=1、applied=2。口径整库重算当天约 4,000 家要记封面，逐条对象会把状态文件顶过 512 KB。
+// - rulesVersion：生成这批行时的口径版本。缺失或与代码不一致时，无新申报的发行人也整库重算。
+// - rulesPending：口径重算时上游暂缺、仍沿用旧行的 CIK，恢复后补算。
 import { businessDaysBetween, shiftBusinessDays } from './sec-calendar.mjs'
 
 export const STATE_SCHEMA = 'screener-edgar-state/2'
@@ -20,7 +28,7 @@ export const KEEP_BUSINESS_DAYS = 10
 export const OVERLAP_BUSINESS_DAYS = 5
 export const MAX_ATTEMPTS = 5
 
-export const emptyState = () => ({ schema: STATE_SCHEMA, watermark: null, days: {}, accessions: {}, excluded: [], published: null, coldStart: null })
+export const emptyState = () => ({ schema: STATE_SCHEMA, watermark: null, days: {}, accessions: {}, excluded: [], published: null, coldStart: null, coverPending: [], coverAttemptDay: null, coverAttempt: {}, rulesVersion: null, rulesPending: [] })
 
 const SETTLED = ['ingested', 'no-facts']
 
@@ -34,13 +42,63 @@ export function parseState(text) {
     for (const [day, groups] of Object.entries(s.settled ?? {})) {
       for (const state of SETTLED) for (const acc of groups?.[state] ?? []) accessions[acc] = { cik: null, form: null, indexDay: day, state, attempts: null, lastAttemptDay: null }
     }
-    return { schema: STATE_SCHEMA, watermark: s.watermark ?? null, days: s.days ?? {}, accessions, excluded: s.excluded ?? [], published: s.published ?? null, coldStart: s.coldStart ?? null }
+    return {
+      schema: STATE_SCHEMA, watermark: s.watermark ?? null, days: s.days ?? {}, accessions, excluded: s.excluded ?? [], published: s.published ?? null, coldStart: s.coldStart ?? null,
+      coverPending: Array.isArray(s.coverPending) ? [...s.coverPending].map(String).sort() : null,
+      coverAttemptDay: s.coverAttemptDay ?? null,
+      coverAttempt: readCoverAttempt(s.coverAttempt ?? s.coverFail),
+      rulesVersion: s.rulesVersion ?? null,
+      rulesPending: Array.isArray(s.rulesPending) ? [...s.rulesPending].map(String).sort() : [],
+    }
   } catch {
     return null
   }
 }
 
 const sortObject = obj => Object.fromEntries(Object.keys(obj).sort().map(k => [k, obj[k]]))
+
+const attemptFlags = a => (a?.ok ? 1 : 0) + (a?.applied ? 2 : 0)
+
+/** 读封面取数记录：内存里一律展开成 { accn, day, ok, applied }。兼容旧对象写法与旧名 coverFail */
+function readCoverAttempt(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {}
+  if (raw.a && typeof raw.a === 'object' && !Array.isArray(raw.a)) {
+    const day = raw.d ?? null
+    const out = {}
+    for (const [cik, v] of Object.entries(raw.a)) {
+      if (!Array.isArray(v) || !v[0]) continue
+      const flags = Number(v[1]) || 0
+      out[cik] = { accn: String(v[0]), day, ok: !!(flags & 1), applied: !!(flags & 2) }
+    }
+    return out
+  }
+  const out = {}
+  for (const [cik, v] of Object.entries(raw)) {
+    if (Array.isArray(v) && v[0]) {
+      const flags = Number(v[2] ?? v[1]) || 0
+      out[cik] = { accn: String(v[0]), day: v[2] != null ? v[1] : null, ok: !!(flags & 1), applied: !!(flags & 2) }
+    } else if (v && typeof v === 'object') {
+      out[cik] = { accn: v.accn, day: v.day ?? null, ok: !!v.ok, applied: !!v.applied }
+    }
+  }
+  return out
+}
+
+/** 封面取数只服务当天的去重；跨日记录丢掉，重试交给 coverPending */
+export function pruneCoverAttempts(state, day) {
+  state.coverAttempt = Object.fromEntries(Object.entries(state.coverAttempt ?? {}).filter(([, a]) => a?.day === day))
+  return state
+}
+
+function writeCoverAttempt(attempts) {
+  const entries = Object.entries(attempts ?? {}).filter(([, a]) => a?.accn)
+  if (!entries.length) return {}
+  const days = new Set(entries.map(([, a]) => a.day ?? null))
+  if (days.size === 1) {
+    return { d: [...days][0], a: sortObject(Object.fromEntries(entries.map(([cik, a]) => [cik, [a.accn, attemptFlags(a)]]))) }
+  }
+  return sortObject(Object.fromEntries(entries.map(([cik, a]) => [cik, [a.accn, a.day ?? null, attemptFlags(a)]])))
+}
 
 /** 确定性序列化：键排序，每个 accession 一行（便于 git 增量） */
 export function serializeState(state) {
@@ -64,7 +122,12 @@ export function serializeState(state) {
     `  "settled": {${settledLines.length ? `\n${settledLines.join(',\n')}\n  ` : ''}},`,
     `  "excluded": ${JSON.stringify([...(state.excluded ?? [])].sort())},`,
     `  "published": ${JSON.stringify(state.published ? { fundamentals: state.published.fundamentals, securities: state.published.securities } : null)},`,
-    `  "coldStart": ${JSON.stringify(state.coldStart)}`,
+    `  "coldStart": ${JSON.stringify(state.coldStart)},`,
+    `  "coverPending": ${JSON.stringify([...(state.coverPending ?? [])].sort())},`,
+    `  "coverAttemptDay": ${JSON.stringify(state.coverAttemptDay ?? null)},`,
+    `  "coverAttempt": ${JSON.stringify(writeCoverAttempt(state.coverAttempt))},`,
+    `  "rulesVersion": ${JSON.stringify(state.rulesVersion ?? null)},`,
+    `  "rulesPending": ${JSON.stringify([...(state.rulesPending ?? [])].sort())}`,
     '}',
     '',
   ].join('\n')

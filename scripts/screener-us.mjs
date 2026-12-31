@@ -10,7 +10,7 @@
 //     --sample-ciks <a,b>    只跑这些 CIK（样本试跑，必须同时给 --out-dir）
 //     --min-coverage <x>     有财报行占比门槛，默认 0.9；不达标不写任何文件、退出码 1
 //     --timeout-sec <秒>     单次 SEC 请求（含读完响应体）超时，默认 45
-//     --refetch-ciks <a,b|@文件>  增量时另外重取这些发行人（口径修正后只重算受影响的行；不改 accession 状态）
+//     --refetch-ciks <a,b|@文件>  增量时另外重取这些发行人（只重算点名的行；不改 accession 状态）。口径版本变化时作业会自动整库重算
 //   node scripts/screener-us.mjs --check-behind           只判断水位是否落后最近已落地营业日（兜底运行用），打印 behind=true|false
 //
 // 失败（限流停止、403、校验失败、状态超上限）不写财报、证券与状态文件，退出码 1；分批冷启动每完成一批写一次状态文件。

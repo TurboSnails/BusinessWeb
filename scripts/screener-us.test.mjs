@@ -17,7 +17,7 @@ import { computeIssuerRow, applyStructure } from './lib/screener/metrics.mjs'
 import { adsRatioFromTitle, buildSecurities, parseCoverR1 } from './lib/screener/cover.mjs'
 import { STATE_MAX_BYTES, advanceWatermark, checkStateSize, emptyState, parseState, serializeState } from './lib/screener/edgar-state.mjs'
 import { entriesFromFiles, validatePayloads, withCutoffFlags } from './lib/screener/output.mjs'
-import { runIncremental, runScreenerUs } from './lib/screener/pipeline.mjs'
+import { RULES_VERSION, runIncremental, runScreenerUs } from './lib/screener/pipeline.mjs'
 import { buildUniverse } from './lib/screener/universe.mjs'
 import { FILES, downloadBulk, main, parseArgs } from './screener-us.mjs'
 
@@ -914,7 +914,7 @@ function issuerFacts(n, filings) {
 }
 
 function world(n = 6) {
-  const w = { cf: new Map(), sub: new Map(), idx: new Map(), missing: new Set(), deny403: new Set(), listing: null, calls: [], stopAt: null }
+  const w = { cf: new Map(), sub: new Map(), idx: new Map(), missing: new Set(), deny403: new Set(), listing: null, calls: [], stopAt: null, covers: new Map(), cover404: new Set() }
   for (let i = 1; i <= n; i++) w.cf.set(cikOf(i), issuerFacts(i, [{ accn: `${cikOf(i)}-25-000001`, filed: '2025-02-20' }]))
   for (let i = 1; i <= n; i++) w.sub.set(cikOf(i), sub(3571, '1231', [{ form: '10-K', accn: `${cikOf(i)}-25-000001`, filed: '2025-02-20' }]))
   w.cf.set(cikOf(99), null)
@@ -943,7 +943,12 @@ function world(n = 6) {
       return `${idxHeader}\n${(w.idx.get(day) ?? []).join('\n')}\n`
     }
     if (/daily-index\/\d{4}\/QTR\d\/index\.json$/.test(url)) return w.listing
-    if (/R1\.htm$/.test(url)) return null
+    m = /Archives\/edgar\/data\/(\d+)\/[^/]+\/R1\.htm$/.exec(url)
+    if (m) {
+      const cik = m[1].padStart(10, '0')
+      if (w.cover404.has(cik)) return null
+      return w.covers.get(cik) ?? null
+    }
     throw new Error(`没想到的请求 ${url}`)
   }
   w.sec = { stats: {}, json: async (u, o) => serve(u, o), text: async (u, o) => serve(u, o) }
@@ -1246,6 +1251,14 @@ test('状态文件：确定性序列化、按营业日裁剪、超过 512 KB 作
   for (let i = 0; i < 1500; i++) peak.accessions[`0000000009-26-${String(i).padStart(6, '0')}`] = { cik: '0000000009', form: '6-K', indexDay: bdays[i % 10], state: 'pending', attempts: 2, lastAttemptDay: '2026-11-17' }
   const peakText = serializeState(peak)
   assert.ok(checkStateSize(peakText) < STATE_MAX_BYTES)
+  // 口径整库重算当天约 4,000 家封面取数也要落在上限内；跨日记录不进文件
+  for (let i = 0; i < 4000; i++) peak.coverAttempt[`${String(1_000_000 + i).padStart(10, '0')}`] = { accn: `${String(1_000_000 + i).padStart(10, '0')}-26-${String(i).padStart(6, '0')}`, day: '2026-11-17', ok: true, applied: true }
+  const withCovers = serializeState(peak)
+  assert.ok(checkStateSize(withCovers) < STATE_MAX_BYTES, `旺季状态加封面取数 ${Buffer.byteLength(withCovers)} 字节`)
+  const coverBack = parseState(withCovers)
+  assert.equal(coverBack.coverAttempt['0001000000'].accn, '0001000000-26-000000')
+  assert.equal(coverBack.coverAttempt['0001000000'].applied, true)
+  assert.equal(serializeState(coverBack), withCovers)
   const back = parseState(peakText)
   assert.equal(Object.keys(back.accessions).length, 6300)
   assert.equal(back.accessions['0001000000-26-000000'].state, 'no-facts')
@@ -1308,6 +1321,498 @@ test('EDGAR 增量：已发布发行人的源文件 404 时保留上一版（com
   assert.equal(r4.state.accessions[accn4].state, 'ingested')
   assert.equal(rowOf(r4, c4).revenue, 4001)
   assert.equal(secs4(r4), secs4(cold2))
+  assert.ok(r4.state.coverPending.includes(c4))
+  // 没有新申报：下一个 UTC 日仍补取封面；封面恢复后更新证券结构，不必等下一次申报
+  const tueCover = await runScreenerUs(ctxOf(w2, T('2026-12-22T12:00:00Z'), { previous: handOff(r4) }))
+  assert.equal(secs4(tueCover), secs4(cold2))
+  assert.ok(tueCover.state.coverPending.includes(c4))
+  w2.cover404.delete(c4)
+  w2.covers.set(c4, readFix('cover/r1-googl.htm'))
+  w2.universe[3].tickers = ['GOOGL', 'GOOG']
+  const wedCover = await runScreenerUs(ctxOf(w2, T('2026-12-23T12:00:00Z'), { previous: handOff(tueCover) }))
+  assert.equal(wedCover.state.coverPending.includes(c4), false)
+  assert.notEqual(secs4(wedCover), secs4(cold2))
+  assert.deepEqual(wedCover.payloads.fundamentals.rows.tickers[wedCover.payloads.fundamentals.rows.issuer.indexOf(c4)], ['GOOGL', 'GOOG'])
+})
+
+test('口径版本变化：没有新申报也重算已发布行；同版本同日重跑不重取', async () => {
+  const w = world()
+  const cold = await runScreenerUs(ctxOf(w, SAT))
+  assert.equal(cold.state.rulesVersion, RULES_VERSION)
+  const day = T('2026-12-21T12:00:00Z')
+  const same = await runScreenerUs(ctxOf(w, day, { previous: handOff(cold) }))
+  const before = factCalls(w)
+  const again = await runScreenerUs(ctxOf(w, day, { previous: handOff(same) }))
+  assert.equal(factCalls(w), before)
+  assert.equal(out(again), out(same))
+  const bumped = await runScreenerUs(ctxOf(w, T('2026-12-22T12:00:00Z'), { previous: handOff(same), rulesVersion: 'screener-us-rules/test-bump' }))
+  assert.equal(bumped.state.rulesVersion, 'screener-us-rules/test-bump')
+  assert.ok(factCalls(w) - before >= 6, '口径变了要重取已发布发行人')
+  assert.equal(bumped.summary.incremental.rulesRefetched, 6)
+})
+
+test('旧状态没有封面补取名单：按 CLASS_UNKNOWN / ADR_RATIO_MISSING 列入，次日无新申报也重取', async () => {
+  const w = world()
+  w.universe[3].tickers = ['T4', 'T4B']
+  const cold = await runScreenerUs(ctxOf(w, SAT))
+  const c4 = cikOf(4)
+  const flags = cold.payloads.fundamentals.rows.flags[cold.payloads.fundamentals.rows.issuer.indexOf(c4)]
+  assert.ok(flags & FLAG.CLASS_UNKNOWN)
+  const legacy = JSON.parse(serializeState(cold.state))
+  delete legacy.coverPending
+  delete legacy.coverAttemptDay
+  const before = factCalls(w)
+  const next = await runScreenerUs(ctxOf(w, T('2026-12-21T12:00:00Z'), { previous: { state: parseState(JSON.stringify(legacy)), entries: entriesFromFiles(cold.payloads.fundamentals, cold.payloads.securities) } }))
+  assert.ok(factCalls(w) > before, '旧状态补名单后要重取类别未确认的发行人')
+  assert.ok(next.state.coverPending.includes(c4))
+})
+
+test('旧状态没有口径版本：已发布行按当前口径整库重算', async () => {
+  const w = world()
+  const cold = await runScreenerUs(ctxOf(w, SAT))
+  const legacy = JSON.parse(serializeState(cold.state))
+  delete legacy.rulesVersion
+  const before = factCalls(w)
+  const next = await runScreenerUs(ctxOf(w, T('2026-12-21T12:00:00Z'), { previous: { state: parseState(JSON.stringify(legacy)), entries: entriesFromFiles(cold.payloads.fundamentals, cold.payloads.securities) } }))
+  assert.equal(next.state.rulesVersion, RULES_VERSION)
+  assert.ok(factCalls(w) - before >= 6, '缺版本号要重取已发布发行人')
+  assert.ok(next.summary.incremental.rulesRefetched >= 6)
+})
+
+test('口径重算时上游暂缺：沿用旧行并留在待重算名单，恢复后补算', async () => {
+  const w = world()
+  const cold = await runScreenerUs(ctxOf(w, SAT))
+  const c3 = cikOf(3)
+  const revenueOf = r => r.payloads.fundamentals.rows.v.revenue[r.payloads.fundamentals.rows.issuer.indexOf(c3)]
+  const before = revenueOf(cold)
+  const saved = w.cf.get(c3)
+  w.cf.set(c3, null)
+  const bumped = await runScreenerUs(ctxOf(w, T('2026-12-21T12:00:00Z'), { previous: handOff(cold), rulesVersion: 'screener-us-rules/test-bump' }))
+  assert.equal(revenueOf(bumped), before)
+  assert.ok(bumped.state.rulesPending.includes(c3))
+  assert.equal(bumped.state.rulesVersion, 'screener-us-rules/test-bump')
+  w.cf.set(c3, saved)
+  w.ingest(3, `${c3}-26-000099`, '2026-12-21')
+  const recovered = await runScreenerUs(ctxOf(w, T('2026-12-22T12:00:00Z'), { previous: handOff(bumped), rulesVersion: 'screener-us-rules/test-bump' }))
+  assert.equal(recovered.state.rulesPending.includes(c3), false)
+  assert.notEqual(revenueOf(recovered), before)
+})
+
+test('封面补取时 companyfacts 暂缺：发行人仍留在 coverPending', async () => {
+  const w = world()
+  w.universe[3].tickers = ['T4', 'T4B']
+  w.cover404.add(cikOf(4))
+  const cold = await runScreenerUs(ctxOf(w, SAT))
+  const c4 = cikOf(4)
+  assert.ok(cold.state.coverPending.includes(c4))
+  const saved = w.cf.get(c4)
+  w.cf.set(c4, null)
+  const miss = await runScreenerUs(ctxOf(w, T('2026-12-21T12:00:00Z'), { previous: handOff(cold) }))
+  assert.ok(miss.state.coverPending.includes(c4), 'companyfacts 404 不能把封面补取名单清掉')
+  w.cf.set(c4, saved)
+  w.cover404.delete(c4)
+  w.covers.set(c4, readFix('cover/r1-googl.htm'))
+  w.universe[3].tickers = ['GOOGL', 'GOOG']
+  const recovered = await runScreenerUs(ctxOf(w, T('2026-12-22T12:00:00Z'), { previous: handOff(miss) }))
+  assert.equal(recovered.state.coverPending.includes(c4), false)
+  assert.deepEqual(recovered.payloads.fundamentals.rows.tickers[recovered.payloads.fundamentals.rows.issuer.indexOf(c4)], ['GOOGL', 'GOOG'])
+})
+
+test('封面 200 但解析不成封面：沿用上一版证券结构，仍留在 coverPending', async () => {
+  const w = world()
+  w.universe[3].tickers = ['T4', 'T4B']
+  w.covers.set(cikOf(4), readFix('cover/r1-googl.htm'))
+  const cold = await runScreenerUs(ctxOf(w, SAT))
+  const c4 = cikOf(4)
+  const secs4 = r => JSON.stringify(Object.values(r.payloads.securities.rows).map(col => col.filter((_, i) => r.payloads.securities.rows.issuer[i] === c4)))
+  const before = secs4(cold)
+  w.covers.set(c4, '<html>not a cover</html>')
+  const bad = await runScreenerUs(ctxOf(w, T('2026-12-21T12:00:00Z'), { previous: handOff(cold), refetch: new Set([c4]) }))
+  assert.equal(secs4(bad), before)
+  assert.ok(bad.state.coverPending.includes(c4))
+  w.covers.set(c4, readFix('cover/r1-googl.htm'))
+  const recovered = await runScreenerUs(ctxOf(w, T('2026-12-22T12:00:00Z'), { previous: handOff(bad) }))
+  assert.equal(recovered.state.coverPending.includes(c4), false)
+})
+
+test('冷启动当天封面 404：补缺口不再同一天重取 R1', async () => {
+  const w = world()
+  w.universe[3].tickers = ['T4', 'T4B']
+  w.cover404.add(cikOf(4))
+  w.file(4, '2026-12-18', `${cikOf(4)}-26-000011`)
+  const cold = await runScreenerUs(ctxOf(w, SAT))
+  const r1 = w.calls.filter(u => /\/R1\.htm$/.test(u) && u.includes('/4/'))
+  assert.equal(r1.length, 1)
+  assert.ok(cold.state.coverPending.includes(cikOf(4)))
+  assert.equal(cold.state.coverAttemptDay, '2026-12-19')
+})
+
+test('封面响应截断成空表：不算恢复，仍留在 coverPending', async () => {
+  const w = world()
+  w.universe[3].tickers = ['T4', 'T4B']
+  w.covers.set(cikOf(4), readFix('cover/r1-googl.htm'))
+  const cold = await runScreenerUs(ctxOf(w, SAT))
+  const c4 = cikOf(4)
+  const secs4 = r => JSON.stringify(Object.values(r.payloads.securities.rows).map(col => col.filter((_, i) => r.payloads.securities.rows.issuer[i] === c4)))
+  const before = secs4(cold)
+  w.covers.set(c4, '<html>defref_dei_DocumentType</html>')
+  const bad = await runScreenerUs(ctxOf(w, T('2026-12-21T12:00:00Z'), { previous: handOff(cold), refetch: new Set([c4]) }))
+  assert.equal(secs4(bad), before)
+  assert.ok(bad.state.coverPending.includes(c4))
+})
+
+test('封面 HTML 截断但仍能解析出第一栏：不替换已发布证券结构', async () => {
+  const w = world()
+  w.universe[3].tickers = ['GOOGL', 'GOOG']
+  w.covers.set(cikOf(4), readFix('cover/r1-googl.htm'))
+  const cold = await runScreenerUs(ctxOf(w, SAT))
+  const c4 = cikOf(4)
+  const tickersOf = r => r.payloads.fundamentals.rows.tickers[r.payloads.fundamentals.rows.issuer.indexOf(c4)]
+  assert.deepEqual(tickersOf(cold), ['GOOGL', 'GOOG'])
+  const html = readFix('cover/r1-googl.htm')
+  const cut = html.slice(0, html.indexOf('</tr>', html.indexOf('Security12bTitle')) + 5)
+  w.covers.set(c4, cut)
+  const bad = await runScreenerUs(ctxOf(w, T('2026-12-21T12:00:00Z'), { previous: handOff(cold), refetch: new Set([c4]) }))
+  assert.deepEqual(tickersOf(bad), ['GOOGL', 'GOOG'])
+  assert.ok(bad.state.coverPending.includes(c4))
+})
+
+test('没有新落地日也没有封面补取：跨日重跑不改状态文件', async () => {
+  const w = world()
+  const cold = await runScreenerUs(ctxOf(w, SAT))
+  const sun = await runScreenerUs(ctxOf(w, T('2026-12-20T12:00:00Z'), { previous: handOff(cold) }))
+  const mon = await runScreenerUs(ctxOf(w, T('2026-12-21T08:00:00Z'), { previous: handOff(sun) }))
+  assert.equal(serializeState(mon.state), serializeState(sun.state))
+})
+
+test('companyfacts 科目在但没有任何观测值：保留上一版，不把空行写进去', async () => {
+  const w = world()
+  const cold = await runScreenerUs(ctxOf(w, SAT))
+  const c3 = cikOf(3)
+  const assetsOf = r => r.payloads.fundamentals.rows.v.totalAssets[r.payloads.fundamentals.rows.issuer.indexOf(c3)]
+  const before = assetsOf(cold)
+  w.cf.set(c3, { facts: { 'us-gaap': { Assets: { units: { USD: [] } } } } })
+  const bumped = await runScreenerUs(ctxOf(w, T('2026-12-21T12:00:00Z'), { previous: handOff(cold), rulesVersion: 'screener-us-rules/test-bump' }))
+  assert.equal(assetsOf(bumped), before)
+  assert.ok(bumped.state.rulesPending.includes(c3))
+})
+
+test('companyfacts 只有 DEI、没有财务报表科目：保留上一版，不把空行写进去', async () => {
+  const w = world()
+  const cold = await runScreenerUs(ctxOf(w, SAT))
+  const c3 = cikOf(3)
+  const revenueOf = r => r.payloads.fundamentals.rows.v.revenue[r.payloads.fundamentals.rows.issuer.indexOf(c3)]
+  const before = revenueOf(cold)
+  w.cf.set(c3, { facts: { dei: { EntityCommonStockSharesOutstanding: { units: { shares: [] } } } } })
+  const bumped = await runScreenerUs(ctxOf(w, T('2026-12-21T12:00:00Z'), { previous: handOff(cold), rulesVersion: 'screener-us-rules/test-bump' }))
+  assert.equal(revenueOf(bumped), before)
+  assert.ok(bumped.state.rulesPending.includes(c3))
+})
+
+test('同一天出现新的封面申报：即使旧封面刚失败过，也取新 accession 的 R1', async () => {
+  const w = world()
+  w.universe[3].tickers = ['T4', 'T4B']
+  w.cover404.add(cikOf(4))
+  const cold = await runScreenerUs(ctxOf(w, SAT))
+  const c4 = cikOf(4)
+  const day = T('2026-12-22T12:00:00Z')
+  const miss = await runScreenerUs(ctxOf(w, day, { previous: handOff(cold) }))
+  assert.ok(miss.state.coverPending.includes(c4))
+  const r1 = () => w.calls.filter(u => /\/R1\.htm$/.test(u) && u.includes('/4/')).length
+  const before = r1()
+  const accn = `${c4}-26-000021`
+  w.file(4, '2026-12-21', accn)
+  w.sub.set(c4, sub(3571, '1231', [{ form: '10-Q', accn, filed: '2026-12-21' }, { form: '10-K', accn: `${c4}-25-000001`, filed: '2025-02-20' }]))
+  w.cover404.delete(c4)
+  w.covers.set(c4, readFix('cover/r1-googl.htm'))
+  w.universe[3].tickers = ['GOOGL', 'GOOG']
+  const next = await runScreenerUs(ctxOf(w, day, { previous: handOff(miss) }))
+  assert.ok(r1() > before, '新申报的封面 URL 当天仍要取')
+  assert.equal(next.state.coverPending.includes(c4), false)
+})
+
+test('封面成功但 companyfacts 仍缺：facts 未恢复前同日不再取 R1', async () => {
+  const w = world()
+  w.universe[3].tickers = ['T4', 'T4B']
+  w.cover404.add(cikOf(4))
+  const cold = await runScreenerUs(ctxOf(w, SAT))
+  const c4 = cikOf(4)
+  const day = T('2026-12-21T12:00:00Z')
+  w.cover404.delete(c4)
+  w.covers.set(c4, readFix('cover/r1-googl.htm'))
+  w.cf.set(c4, null)
+  const first = await runScreenerUs(ctxOf(w, day, { previous: handOff(cold), rulesVersion: 'screener-us-rules/test-bump' }))
+  assert.ok(first.state.coverPending.includes(c4))
+  const r1 = () => w.calls.filter(u => /\/R1\.htm$/.test(u) && u.includes('/4/')).length
+  const before = r1()
+  await runScreenerUs(ctxOf(w, day, { previous: handOff(first), rulesVersion: 'screener-us-rules/test-bump' }))
+  assert.equal(r1(), before)
+})
+
+test('封面已恢复但 companyfacts 仍缺：facts 同日恢复后要把新证券结构并进去', async () => {
+  const w = world()
+  w.universe[3].tickers = ['T4', 'T4B']
+  w.cover404.add(cikOf(4))
+  const cold = await runScreenerUs(ctxOf(w, SAT))
+  const c4 = cikOf(4)
+  const tickersOf = r => r.payloads.fundamentals.rows.tickers[r.payloads.fundamentals.rows.issuer.indexOf(c4)]
+  const day = T('2026-12-21T12:00:00Z')
+  w.cover404.delete(c4)
+  w.covers.set(c4, readFix('cover/r1-googl.htm'))
+  w.universe[3].tickers = ['GOOGL', 'GOOG']
+  const saved = w.cf.get(c4)
+  w.cf.set(c4, null)
+  const first = await runScreenerUs(ctxOf(w, day, { previous: handOff(cold), rulesVersion: 'screener-us-rules/test-bump' }))
+  assert.ok(first.state.coverPending.includes(c4))
+  assert.deepEqual(tickersOf(first), tickersOf(cold))
+  w.cf.set(c4, saved)
+  const recovered = await runScreenerUs(ctxOf(w, day, { previous: handOff(first), rulesVersion: 'screener-us-rules/test-bump' }))
+  assert.equal(recovered.state.coverPending.includes(c4), false)
+  assert.deepEqual(tickersOf(recovered), ['GOOGL', 'GOOG'])
+})
+
+test('原先不在封面名单：facts 暂缺时读到的新封面，同日 facts 恢复后仍要落地', async () => {
+  const w = world()
+  w.universe[3].tickers = ['GOOGL', 'GOOG']
+  w.covers.set(cikOf(4), readFix('cover/r1-googl.htm'))
+  const cold = await runScreenerUs(ctxOf(w, SAT))
+  const c4 = cikOf(4)
+  const tickersOf = r => r.payloads.fundamentals.rows.tickers[r.payloads.fundamentals.rows.issuer.indexOf(c4)]
+  assert.deepEqual(tickersOf(cold), ['GOOGL', 'GOOG'])
+  const day = T('2026-12-21T12:00:00Z')
+  const saved = w.cf.get(c4)
+  w.cf.set(c4, null)
+  w.universe[3].tickers = ['GOOG', 'GOOGL']
+  const miss = await runScreenerUs(ctxOf(w, day, { previous: handOff(cold), rulesVersion: 'screener-us-rules/test-bump' }))
+  assert.deepEqual(tickersOf(miss), ['GOOGL', 'GOOG'])
+  assert.ok(miss.state.coverPending.includes(c4))
+  w.cf.set(c4, saved)
+  const recovered = await runScreenerUs(ctxOf(w, day, { previous: handOff(miss), rulesVersion: 'screener-us-rules/test-bump' }))
+  assert.equal(recovered.state.coverPending.includes(c4), false)
+  assert.deepEqual(tickersOf(recovered), ['GOOG', 'GOOGL'])
+})
+
+test('封面 404 后 DEI 股数出现：仍要补取封面，不能只清 coverPending', async () => {
+  const w = world()
+  const c4 = cikOf(4)
+  const saved = structuredClone(w.cf.get(c4))
+  delete w.cf.get(c4).facts.dei
+  w.cover404.add(c4)
+  const cold = await runScreenerUs(ctxOf(w, SAT))
+  assert.ok(cold.state.coverPending.includes(c4))
+  assert.equal(cold.state.coverAttempt[c4].ok, false)
+  w.cf.set(c4, saved)
+  w.cover404.delete(c4)
+  w.covers.set(c4, readFix('cover/r1-googl.htm'))
+  const r1 = () => w.calls.filter(u => /\/R1\.htm$/.test(u) && u.includes('/4/')).length
+  const before = r1()
+  const next = await runScreenerUs(ctxOf(w, T('2026-12-21T12:00:00Z'), { previous: handOff(cold) }))
+  assert.ok(r1() > before, 'DEI 恢复后仍要取上次没落地的封面')
+  assert.equal(next.state.coverAttempt[c4].day, '2026-12-21')
+  assert.equal(next.state.coverAttempt[c4].ok, true)
+  assert.equal(next.state.coverPending.includes(c4), false)
+})
+
+test('封面只有代码没有证券名称：不算恢复，已发布行不剔除', async () => {
+  const w = world()
+  w.universe[3].tickers = ['T4', 'T4B']
+  const cold = await runScreenerUs(ctxOf(w, SAT))
+  const c4 = cikOf(4)
+  assert.ok(cold.state.coverPending.includes(c4))
+  w.covers.set(c4, '<html><body><table><tr><td><a href="#defref_dei_TradingSymbol">Ticker</a></td><td>T4</td></tr></table></body></html>')
+  const next = await runScreenerUs(ctxOf(w, T('2026-12-21T12:00:00Z'), { previous: handOff(cold) }))
+  assert.equal(next.state.excluded.includes(c4), false)
+  assert.ok(next.payloads.fundamentals.rows.issuer.includes(c4))
+  assert.ok(next.state.coverPending.includes(c4))
+})
+
+test('封面普通股栏只有代码、旁边却有完整优先股栏：不算恢复，已发布行不剔除', async () => {
+  const w = world()
+  w.universe[3].tickers = ['T4', 'T4B']
+  const cold = await runScreenerUs(ctxOf(w, SAT))
+  const c4 = cikOf(4)
+  w.covers.set(c4, `<html><body><table>
+    <tr class="rh"><td><a href="#defref_us-gaap_PreferredStockMember">Preferred</a></td></tr>
+    <tr><td><a href="#defref_dei_Security12bTitle">Title</a></td><td>Preferred Stock</td></tr>
+    <tr><td><a href="#defref_dei_TradingSymbol">Ticker</a></td><td>T4P</td></tr>
+    <tr class="rh"><td><a href="#defref_us-gaap_CommonStockMember">Common</a></td></tr>
+    <tr><td><a href="#defref_dei_TradingSymbol">Ticker</a></td><td>T4</td></tr>
+  </table></body></html>`)
+  const next = await runScreenerUs(ctxOf(w, T('2026-12-21T12:00:00Z'), { previous: handOff(cold) }))
+  assert.equal(next.state.excluded.includes(c4), false)
+  assert.ok(next.payloads.fundamentals.rows.issuer.includes(c4))
+  assert.ok(next.state.coverPending.includes(c4))
+})
+
+test('封面补取时暂时没有 XBRL 申报：沿用上一版并留在 coverPending', async () => {
+  const w = world()
+  w.universe[3].tickers = ['T4', 'T4B']
+  w.cover404.add(cikOf(4))
+  const cold = await runScreenerUs(ctxOf(w, SAT))
+  const c4 = cikOf(4)
+  const secs4 = r => JSON.stringify(Object.values(r.payloads.securities.rows).map(col => col.filter((_, i) => r.payloads.securities.rows.issuer[i] === c4)))
+  assert.ok(cold.state.coverPending.includes(c4))
+  const sub4 = w.sub.get(c4)
+  sub4.filings.recent.isXBRL = sub4.filings.recent.isXBRL.map(() => 0)
+  const miss = await runScreenerUs(ctxOf(w, T('2026-12-21T12:00:00Z'), { previous: handOff(cold) }))
+  assert.equal(secs4(miss), secs4(cold))
+  assert.ok(miss.state.coverPending.includes(c4))
+  sub4.filings.recent.isXBRL = sub4.filings.recent.isXBRL.map(() => 1)
+  w.cover404.delete(c4)
+  w.covers.set(c4, readFix('cover/r1-googl.htm'))
+  w.universe[3].tickers = ['GOOGL', 'GOOG']
+  const recovered = await runScreenerUs(ctxOf(w, T('2026-12-22T12:00:00Z'), { previous: handOff(miss) }))
+  assert.equal(recovered.state.coverPending.includes(c4), false)
+  assert.deepEqual(recovered.payloads.fundamentals.rows.tickers[recovered.payloads.fundamentals.rows.issuer.indexOf(c4)], ['GOOGL', 'GOOG'])
+})
+
+test('冷启动 companyfacts 暂缺：补缺口同日恢复后要按封面重算证券结构', async () => {
+  const w = world()
+  const c4 = cikOf(4)
+  w.universe[3].tickers = ['T4', 'T4B']
+  const saved = w.cf.get(c4)
+  w.cf.set(c4, null)
+  w.covers.set(c4, '<html><table><tr><td><a href="#defref_dei_Security12bTitle">Title</a></td><td>Common Stock</td></tr><tr><td><a href="#defref_dei_TradingSymbol">Ticker</a></td><td>T4</td></tr></table></html>')
+  w.file(4, '2026-12-18', `${c4}-26-000012`)
+  let factsCalls = 0
+  const inner = w.sec.json
+  w.sec.json = async (u, o) => {
+    if (/companyfacts\/CIK0000000004/.test(u)) {
+      factsCalls++
+      if (factsCalls > 1) w.cf.set(c4, saved)
+    }
+    return inner(u, o)
+  }
+  const cold = await runScreenerUs(ctxOf(w, SAT))
+  const shares = cold.payloads.fundamentals.rows.v.sharesOut[cold.payloads.fundamentals.rows.issuer.indexOf(c4)]
+  assert.equal(shares, 40)
+  assert.equal(cold.state.coverPending.includes(c4), false)
+})
+
+test('冷启动封面没有股数：补缺口刷新 companyfacts 后股数要跟着更新', async () => {
+  const w = world()
+  const c4 = cikOf(4)
+  w.universe[3].tickers = ['T4', 'T4B']
+  w.covers.set(c4, '<html><table><tr><td><a href="#defref_dei_Security12bTitle">Title</a></td><td>Common Stock</td></tr><tr><td><a href="#defref_dei_TradingSymbol">Ticker</a></td><td>T4</td></tr></table></html>')
+  w.file(4, '2026-12-18', `${c4}-26-000012`)
+  const stale = structuredClone(w.cf.get(c4))
+  stale.facts.dei.EntityCommonStockSharesOutstanding.units.shares[0].val = 100
+  const fresh = structuredClone(w.cf.get(c4))
+  fresh.facts.dei.EntityCommonStockSharesOutstanding.units.shares[0].val = 200
+  let n = 0
+  const inner = w.sec.json
+  w.sec.json = async (u, o) => {
+    if (/companyfacts\/CIK0000000004/.test(u)) w.cf.set(c4, ++n === 1 ? stale : fresh)
+    return inner(u, o)
+  }
+  const cold = await runScreenerUs(ctxOf(w, SAT))
+  assert.equal(cold.payloads.fundamentals.rows.v.sharesOut[cold.payloads.fundamentals.rows.issuer.indexOf(c4)], 200)
+  assert.equal(w.calls.filter(u => /\/R1\.htm$/.test(u) && u.includes('/4/')).length, 1)
+})
+
+test('冷启动换运行器后续跑：暂存里的封面仍能配上新的 companyfacts 股数', async () => {
+  const w = world()
+  const c4 = cikOf(4)
+  w.universe[3].tickers = ['T4', 'T4B']
+  w.covers.set(c4, '<html><table><tr><td><a href="#defref_dei_Security12bTitle">Title</a></td><td>Common Stock</td></tr><tr><td><a href="#defref_dei_TradingSymbol">Ticker</a></td><td>T4</td></tr></table></html>')
+  w.file(4, '2026-12-18', `${c4}-26-000012`)
+  w.cf.get(c4).facts.dei.EntityCommonStockSharesOutstanding.units.shares[0].val = 100
+  const staging = memStaging()
+  const part = await runScreenerUs(ctxOf(w, SAT, { staging, maxBatches: 2 }))
+  assert.equal(part.phase, 'cold-start-partial')
+  const w2 = world()
+  w2.universe[3].tickers = ['T4', 'T4B']
+  w2.covers.set(c4, w.covers.get(c4))
+  w2.file(4, '2026-12-18', `${c4}-26-000012`)
+  w2.cf.get(c4).facts.dei.EntityCommonStockSharesOutstanding.units.shares[0].val = 200
+  const resumed = await runScreenerUs(ctxOf(w2, SAT, { staging: memStaging(new Map(staging.store)), previous: { state: parseState(serializeState(part.state)), entries: new Map() } }))
+  assert.equal(resumed.payloads.fundamentals.rows.v.sharesOut[resumed.payloads.fundamentals.rows.issuer.indexOf(c4)], 200)
+  assert.equal(w2.calls.filter(u => /\/R1\.htm$/.test(u) && u.includes('/4/')).length, 0)
+})
+
+test('同日换运行器再遇到新申报：封面没写股数时要用新的 companyfacts 重算', async () => {
+  const w = world()
+  const c4 = cikOf(4)
+  w.universe[3].tickers = ['T4', 'T4B']
+  w.covers.set(c4, '<html><table><tr><td><a href="#defref_dei_Security12bTitle">Title</a></td><td>Common Stock</td></tr><tr><td><a href="#defref_dei_TradingSymbol">Ticker</a></td><td>T4</td></tr></table></html>')
+  const cold = await runScreenerUs(ctxOf(w, SAT))
+  assert.equal(cold.payloads.fundamentals.rows.v.sharesOut[cold.payloads.fundamentals.rows.issuer.indexOf(c4)], 40)
+  const accn = `${c4}-26-000012`
+  w.file(4, '2026-12-18', accn)
+  w.ingest(4, accn, '2026-12-18')
+  w.cf.get(c4).facts.dei.EntityCommonStockSharesOutstanding.units.shares[0].val = 70
+  const w2 = world()
+  w2.universe = w.universe
+  w2.cf = w.cf
+  w2.sub = w.sub
+  w2.idx = w.idx
+  w2.covers = w.covers
+  const next = await runScreenerUs(ctxOf(w2, SAT, { previous: handOff(cold) }))
+  assert.equal(next.state.accessions[accn].state, 'ingested')
+  assert.equal(next.payloads.fundamentals.rows.v.sharesOut[next.payloads.fundamentals.rows.issuer.indexOf(c4)], 70)
+})
+
+test('冷启动 companyfacts 暂缺但封面已读到：补缺口恢复时沿用暂存封面，不再因第二次 404 丢股数', async () => {
+  const w = world()
+  const c4 = cikOf(4)
+  w.universe[3].tickers = ['T4', 'T4B']
+  const saved = w.cf.get(c4)
+  w.cf.set(c4, null)
+  const cover = '<html><table><tr><td><a href="#defref_dei_Security12bTitle">Title</a></td><td>Common Stock</td></tr><tr><td><a href="#defref_dei_TradingSymbol">Ticker</a></td><td>T4</td></tr></table></html>'
+  w.covers.set(c4, cover)
+  w.file(4, '2026-12-18', `${c4}-26-000012`)
+  let factsCalls = 0, coverCalls = 0
+  const innerJson = w.sec.json, innerText = w.sec.text
+  w.sec.json = async (u, o) => {
+    if (/companyfacts\/CIK0000000004/.test(u) && ++factsCalls > 1) w.cf.set(c4, saved)
+    return innerJson(u, o)
+  }
+  w.sec.text = async (u, o) => {
+    if (/\/4\/.*R1\.htm$/.test(u) && ++coverCalls > 1) return null
+    return innerText(u, o)
+  }
+  const cold = await runScreenerUs(ctxOf(w, SAT))
+  assert.equal(cold.payloads.fundamentals.rows.v.sharesOut[cold.payloads.fundamentals.rows.issuer.indexOf(c4)], 40)
+  assert.equal(coverCalls, 1)
+})
+
+test('冷启动已成功读过封面：补缺口同一天不再取同一 accession', async () => {
+  const w = world()
+  w.universe[3].tickers = ['GOOGL', 'GOOG']
+  w.covers.set(cikOf(4), readFix('cover/r1-googl.htm'))
+  w.file(4, '2026-12-18', `${cikOf(4)}-26-000011`)
+  const cold = await runScreenerUs(ctxOf(w, SAT))
+  const r1 = w.calls.filter(u => /\/R1\.htm$/.test(u) && u.includes('/4/'))
+  assert.equal(r1.length, 1)
+  assert.equal(cold.state.coverPending.includes(cikOf(4)), false, '封面已落地的发行人不能因补缺口跳过封面又进补取名单')
+})
+
+test('口径待重算同日再跑：companyfacts 仍缺时不再重取封面', async () => {
+  const w = world()
+  w.universe[3].tickers = ['T4', 'T4B']
+  w.cover404.add(cikOf(4))
+  const cold = await runScreenerUs(ctxOf(w, SAT))
+  const c4 = cikOf(4)
+  w.cf.set(c4, null)
+  const day = T('2026-12-21T12:00:00Z')
+  const bumped = await runScreenerUs(ctxOf(w, day, { previous: handOff(cold), rulesVersion: 'screener-us-rules/test-bump' }))
+  assert.ok(bumped.state.rulesPending.includes(c4))
+  assert.ok(bumped.state.coverPending.includes(c4))
+  const r1 = () => w.calls.filter(u => /\/R1\.htm$/.test(u) && u.includes('/4/')).length
+  const before = r1()
+  await runScreenerUs(ctxOf(w, day, { previous: handOff(bumped), rulesVersion: 'screener-us-rules/test-bump' }))
+  assert.equal(r1(), before)
+})
+
+test('分批冷启动中途口径版本变化：丢弃旧暂存，整库按新口径重取', async () => {
+  const staging = memStaging()
+  const part = await runScreenerUs(ctxOf(world(), SAT, { staging, maxBatches: 1 }))
+  assert.equal(part.phase, 'cold-start-partial')
+  const w = world()
+  const resumed = await runScreenerUs(ctxOf(w, SAT, { staging: memStaging(new Map(staging.store)), previous: { state: parseState(serializeState(part.state)), entries: new Map() }, rulesVersion: 'screener-us-rules/test-bump' }))
+  assert.equal(resumed.phase, 'cold-start-complete')
+  assert.equal(resumed.state.rulesVersion, 'screener-us-rules/test-bump')
+  assert.equal(factCalls(w), 7, '口径变了不能沿用旧批次')
 })
 
 test('营收口径待核（复审第 4 轮）：增量更新——已标记的发行人没重取、新申报重取、指定重取、companyfacts 暂缺保留上一版时，都仍取同一个最大值并带标记，不被优先级值替换', async () => {

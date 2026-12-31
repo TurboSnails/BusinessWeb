@@ -4,7 +4,7 @@
 import { SecStopError, companyFactsUrl, dailyFormIndexUrl, filingFolderUrl, submissionsUrl } from '../sec-facts.mjs'
 import { buildSecurities, parseCoverR1 } from './cover.mjs'
 import { parseFormIndex, reportFilings, sha256 } from './daily-index.mjs'
-import { MAX_ATTEMPTS, OVERLAP_BUSINESS_DAYS, advanceWatermark, emptyState, pruneState } from './edgar-state.mjs'
+import { MAX_ATTEMPTS, OVERLAP_BUSINESS_DAYS, advanceWatermark, emptyState, pruneCoverAttempts, pruneState } from './edgar-state.mjs'
 import { accessionSet } from './facts.mjs'
 import { FLAG } from './fields.mjs'
 import { FINANCIAL_NAMESPACES, applyStructure, computeIssuerRow } from './metrics.mjs'
@@ -15,6 +15,9 @@ export const BATCH_SIZE = 1000
 export const COVER_FORMS = ['10-K', '10-Q', '20-F', '40-F', '10-KT', '10-QT', '10-K/A', '10-Q/A', '20-F/A', '40-F/A']
 /** 判定临时闭馆：缺的那天之后至少这么多个营业日的索引已落地 */
 export const CLOSED_DAY_MIN_LAG = 3
+/** 发行人行的计算口径。改 facts / metrics / 营收同范围规则时递增，增量作业会重算无新申报的旧行 */
+export const RULES_VERSION = 'screener-us-rules/2027-01-01'
+const COVER_SEED_FLAGS = FLAG.CLASS_UNKNOWN | FLAG.ADR_RATIO_MISSING
 
 export const UNIVERSE_RULES = [
   'SEC company_tickers_exchange.json 中交易所为 NYSE、Nasdaq、Cboe（及 NYSE American）的代码；OTC、空值与其他交易所不收',
@@ -56,24 +59,56 @@ const hasReportFilings = submissions => (submissions?.filings?.recent?.form ?? [
  *    'cover'（该读的封面 R1 404）：财务列用新值，证券结构（类别、股数、相关旗标）沿用上一版（base 是套结构前的行）。
  * curatedClasses：share-classes.json 的 issuers。
  */
-export async function fetchIssuer(sec, issuer, { curatedClasses = {} } = {}) {
+export async function fetchIssuer(sec, issuer, { curatedClasses = {}, coverAttempt = null, coverPending = null, today = null, coverCache = null } = {}) {
   const [companyfacts, submissions] = [await sec.json(companyFactsUrl(issuer.cik), { allow404: true }), await sec.json(submissionsUrl(issuer.cik), { allow404: true })]
   if (submissions == null) return { unavailable: 'submissions' }
-  const hasFacts = FINANCIAL_NAMESPACES.some(ns => companyfacts?.facts?.[ns] && Object.keys(companyfacts.facts[ns]).length)
+  const hasFacts = FINANCIAL_NAMESPACES.some(ns => Object.values(companyfacts?.facts?.[ns] ?? {}).some(fact => Object.values(fact?.units ?? {}).some(rows => Array.isArray(rows) && rows.length)))
   if (!hasFacts && !hasReportFilings(submissions)) return { excluded: true, reason: 'no-periodic-reports' }
-  let upstreamMissing = companyfacts == null ? 'companyfacts' : null
+  // 有定期报告却没有 us-gaap / ifrs-full：按 companyfacts 暂缺处理，避免用空行盖掉已发布行
+  let upstreamMissing = (!companyfacts || !hasFacts) ? 'companyfacts' : null
   let row = computeIssuerRow({ cik: issuer.cik, companyfacts, submissions })
   const curated = curatedClasses[issuer.cik] ?? null
   const deiInfo = row.dei
-  const needCover = !!curated || issuer.tickers.length > 1 || row.annualForm === '20-F' || row.annualForm === '40-F' || !deiInfo || deiInfo.classes > 1
-  let cover = null, coverAccn = null
+  const pendingCover = coverPending instanceof Set ? coverPending.has(issuer.cik) : Array.isArray(coverPending) && coverPending.includes(issuer.cik)
+  // 已在补取名单里的，即使 DEI 股数后来出现、表面不再需要封面，也要把上次没落地的封面取回来
+  const needCover = pendingCover || !!curated || issuer.tickers.length > 1 || row.annualForm === '20-F' || row.annualForm === '40-F' || !deiInfo || deiInfo.classes > 1
+  let cover = null, coverAccn = null, coverMissing = false, coverFilingAccn = null, coverSkipped = false, coverReused = false
   if (needCover) {
     const filing = latestCoverFiling(submissions)
     if (filing) {
-      const html = await sec.text(`${filingFolderUrl(issuer.cik, filing.accession)}/R1.htm`, { allow404: true, accept: 'text/html' })
-      if (html == null) upstreamMissing ??= 'cover'
-      const parsed = html ? parseCoverR1(html) : null
-      if (parsed?.ok) { cover = parsed; coverAccn = filing.accession }
+      coverFilingAccn = filing.accession
+      const attempt = coverAttempt?.[issuer.cik]
+      const sameAttempt = !!(attempt && today && attempt.day === today && attempt.accn === filing.accession)
+      const cached = coverCache?.get(issuer.cik)
+      const cachedHit = !!(cached?.accn === filing.accession && cached.cover)
+      if (sameAttempt && !attempt.ok) {
+        // 当天已经失败过的封面不再请求
+        coverSkipped = true
+        coverMissing = true
+        upstreamMissing ??= 'cover'
+      } else if (sameAttempt && attempt.ok && cachedHit) {
+        // 当天已读到的封面：配上当前 companyfacts 重算，不再请求 R1
+        cover = cached.cover
+        coverAccn = filing.accession
+        coverSkipped = true
+        coverReused = true
+      } else if (sameAttempt && upstreamMissing === 'companyfacts') {
+        // facts 仍缺时不重复下载已成功的封面，等恢复后再算
+        coverSkipped = true
+      } else {
+        const html = await sec.text(`${filingFolderUrl(issuer.cik, filing.accession)}/R1.htm`, { allow404: true, accept: 'text/html' })
+        const parsed = html && /<\/html>/i.test(html) ? parseCoverR1(html) : null
+        // 只有代码、没有证券名称或股数的栏不能当封面：buildSecurities 会把无名代码当成剔除证据。
+        // 旁边即使有完整的优先股栏，也不能据此把已发布发行人剔除。
+        const incompleteTicker = parsed?.sections?.some(s => s.ticker && !s.title && s.shares == null)
+        const coverUsable = parsed?.ok && !incompleteTicker && parsed.sections?.some(s => s.title || s.shares != null)
+        if (coverUsable) { cover = parsed; coverAccn = filing.accession; coverCache?.set(issuer.cik, { accn: filing.accession, cover: parsed }) }
+        else { coverMissing = true; upstreamMissing ??= 'cover' }
+      }
+    } else if (pendingCover) {
+      // 名单里的发行人暂时没有可取的 XBRL 封面：不能当封面已恢复，沿用上一版证券结构
+      coverMissing = true
+      upstreamMissing ??= 'cover'
     }
   }
   const structure = buildSecurities({ issuer, cover, dei: deiInfo, annualForm: row.annualForm, curated, coverAccn })
@@ -86,6 +121,10 @@ export async function fetchIssuer(sec, issuer, { curatedClasses = {} } = {}) {
     securities: structure.securities,
     accns: companyfacts ? accessionSet(companyfacts) : new Set(),
     upstreamMissing,
+    coverMissing,
+    coverFilingAccn,
+    coverSkipped,
+    coverReused,
     ...(upstreamMissing === 'cover' ? { base: { ...base, name: issuer.name } } : {}),
   }
 }
@@ -110,6 +149,30 @@ function mergeResult(entries, excluded, cik, r) {
   entries.set(cik, { row: r.row, securities: r.securities })
   excluded?.delete(cik)
   return true
+}
+
+function setCoverPending(state, cik, missing) {
+  const pending = new Set(state.coverPending ?? [])
+  if (missing) pending.add(cik)
+  else pending.delete(cik)
+  state.coverPending = [...pending].sort()
+}
+
+function noteCoverAttempt(state, cik, accn, day, ok, applied) {
+  if (!accn) return
+  state.coverAttempt = { ...(state.coverAttempt ?? {}), [cik]: { accn, day, ok: !!ok, applied: !!applied } }
+}
+
+function setRulesPending(state, cik, pending) {
+  const set = new Set(state.rulesPending ?? [])
+  if (pending) set.add(cik)
+  else set.delete(cik)
+  state.rulesPending = [...set].sort()
+}
+
+/** 旧状态没有封面补取名单时，把类别未确认或 ADS 比例缺失的已发布行先列入，封面恢复后能改结构 */
+function seedCoverPending(entries) {
+  return [...entries].filter(([, e]) => ((e.row.flags ?? 0) & COVER_SEED_FLAGS) !== 0).map(([cik]) => cik).sort()
 }
 
 /** 同一证券 id 出现在两个发行人下（代码表偶有重复）：后一个发行人的改用 US.CIK<cik>.<代码> */
@@ -195,13 +258,25 @@ export async function runIncremental(ctx, state, entries, { overlapDays = OVERLA
     due.get(a.cik).push(acc)
   }
   const fresh = universe.filter(i => !entries.has(i.cik) && !due.has(i.cik) && !ctx.excluded?.has(i.cik)).map(i => i.cik)
+  if (state.coverPending == null) {
+    state.coverPending = seedCoverPending(entries)
+    if (state.coverPending.length) log(`[screener-us] 旧状态没有封面补取名单，按类别未确认 / ADS 比例缺失列入 ${state.coverPending.length} 家`)
+  }
+  const rulesVersion = ctx.rulesVersion ?? RULES_VERSION
+  // 旧快照没有口径版本，或版本已变：整库重算。冷启动补缺口不走这条，行刚按当前口径算过
+  const rulesStale = !!ctx.recomputeMissingRules || (!!state.rulesVersion && state.rulesVersion !== rulesVersion)
+  // 封面补取每个 UTC 自然日最多一次；口径版本变了则整库重算，不受当天是否已补取限制
+  const coverDue = c => (state.coverAttempt?.[c]?.day ? state.coverAttempt[c].day !== today : state.coverAttemptDay !== today)
+  const coverRetry = (state.coverPending ?? []).filter(c => universeMap.has(c) && !due.has(c) && !fresh.includes(c) && coverDue(c))
+  const rulesRetry = (state.rulesPending ?? []).filter(c => universeMap.has(c) && !due.has(c) && !fresh.includes(c) && !ctx.excluded?.has(c))
+  const rulesRefetch = rulesStale ? [...universeMap.keys()].filter(c => !due.has(c) && !fresh.includes(c) && !ctx.excluded?.has(c)) : rulesRetry
   // 指定重取（口径修正后只重算受影响的发行人）：不改任何 accession 状态
-  const refetch = [...(ctx.refetch ?? [])].filter(c => universeMap.has(c) && !due.has(c) && !fresh.includes(c))
+  const refetch = [...new Set([...(ctx.refetch ?? []), ...coverRetry, ...rulesRefetch])].filter(c => universeMap.has(c) && !due.has(c) && !fresh.includes(c))
   const targets = [...due.keys(), ...fresh, ...refetch].sort()
-  log(`[screener-us] 索引 ${days.length} 天（${days[0] ?? '—'} ～ ${days.at(-1) ?? '—'}），待核对申报 ${[...due.values()].flat().length} 份 / ${due.size} 家，新进股票池 ${fresh.length} 家`)
+  log(`[screener-us] 索引 ${days.length} 天（${days[0] ?? '—'} ～ ${days.at(-1) ?? '—'}），待核对申报 ${[...due.values()].flat().length} 份 / ${due.size} 家，新进股票池 ${fresh.length} 家${coverRetry.length ? `，封面补取 ${coverRetry.length} 家` : ''}${rulesStale ? `，口径 ${state.rulesVersion} → ${rulesVersion}，重算 ${rulesRefetch.length} 家` : ''}`)
   let done = 0
   const results = await mapLimit(targets, concurrency, async cik => {
-    const r = await fetchIssuer(sec, universeMap.get(cik), ctx)
+    const r = await fetchIssuer(sec, universeMap.get(cik), { ...ctx, coverAttempt: state.coverAttempt, coverPending: new Set(state.coverPending ?? []), today })
     if (++done % 250 === 0) log(`[screener-us] 已取 ${done}/${targets.length} 家`)
     return r
   })
@@ -209,6 +284,13 @@ export async function runIncremental(ctx, state, entries, { overlapDays = OVERLA
   targets.forEach((cik, i) => {
     const r = results[i]
     const usable = mergeResult(entries, ctx.excluded, cik, r)
+    if (r.coverFilingAccn && (!r.coverSkipped || r.coverReused)) noteCoverAttempt(state, cik, r.coverFilingAccn, today, !r.coverMissing, !r.coverMissing && usable && r.upstreamMissing !== 'companyfacts')
+    if (r.excluded || !entries.has(cik)) { setCoverPending(state, cik, false); setRulesPending(state, cik, false) }
+    else if (r.coverMissing || (r.upstreamMissing === 'cover' && !r.coverSkipped) || (r.coverFilingAccn && r.upstreamMissing === 'companyfacts')) setCoverPending(state, cik, true)
+    else if (!r.unavailable && r.upstreamMissing !== 'companyfacts') setCoverPending(state, cik, false)
+    const rulesFailed = !r.excluded && (!usable || r.unavailable || r.upstreamMissing === 'companyfacts')
+    if (!rulesFailed) setRulesPending(state, cik, false)
+    else if (rulesStale || (state.rulesPending ?? []).includes(cik) || rulesRefetch.includes(cik)) setRulesPending(state, cik, true)
     if (!usable && !r.excluded) { kept++; log(`[screener-us] ${cik} 上游暂缺（${r.unavailable ?? r.upstreamMissing}）：${entries.has(cik) ? '保留上一版' : '下次再取'}`) }
     for (const acc of due.get(cik) ?? []) {
       const a = state.accessions[acc]
@@ -219,11 +301,16 @@ export async function runIncremental(ctx, state, entries, { overlapDays = OVERLA
     }
   })
   for (const cik of [...entries.keys()]) if (!universeMap.has(cik)) entries.delete(cik)
+  state.coverPending = (state.coverPending ?? []).filter(c => universeMap.has(c) && entries.has(c)).sort()
+  state.coverAttempt = Object.fromEntries(Object.entries(state.coverAttempt ?? {}).filter(([c]) => universeMap.has(c)))
+  state.rulesPending = (state.rulesPending ?? []).filter(c => universeMap.has(c) && entries.has(c)).sort()
+  if (coverRetry.length) state.coverAttemptDay = today
+  pruneCoverAttempts(state, today)
 
   state.watermark = advanceWatermark(state.watermark, dayStatus, latest)
   state.days = { ...state.days, ...dayStatus }
   pruneState(state, latest)
-  return { latest, indexRequests, fetched: targets.length, refetched: refetch.length, dueFilings: [...due.values()].flat().length, upstreamMissing: kept }
+  return { latest, indexRequests, fetched: targets.length, refetched: refetch.length, coverRetried: coverRetry.length, rulesRefetched: rulesRefetch.length, dueFilings: [...due.values()].flat().length, upstreamMissing: kept }
 }
 
 // ---------------------------------------------------------------- 冷启动
@@ -254,18 +341,19 @@ export async function runColdStartBatched(ctx, state) {
   const { staging, nowMs, universe, log = () => {}, maxBatches = Infinity, deadlineMs = Infinity, concurrency = 6, clock = () => nowMs, batchSize = BATCH_SIZE } = ctx
   let cs = state.coldStart
   let manifest = null
+  const rulesVersion = ctx.rulesVersion ?? RULES_VERSION
   if (cs) {
-    const ok = cs.mode === 'batched' && await stagedOk(staging, manifestKey(cs.stagingKey), cs.manifestSha256)
+    const ok = cs.mode === 'batched' && cs.rulesVersion === rulesVersion && await stagedOk(staging, manifestKey(cs.stagingKey), cs.manifestSha256)
       && (await Promise.all(cs.batchesDone.map(i => stagedOk(staging, cs.batches?.[i]?.key, cs.batches?.[i]?.sha256)))).every(Boolean)
     if (ok) manifest = JSON.parse(await staging.read(manifestKey(cs.stagingKey)))
-    else { log('[screener-us] 冷启动暂存缺失或不一致：清空进度，换新快照重来'); cs = null }
+    else { log('[screener-us] 冷启动暂存缺失、口径已变或不一致：清空进度，换新快照重来'); cs = null }
   }
   if (!cs) {
     const snapshot = new Date(nowMs).toISOString()
     const stagingKey = `screener-us-coldstart/${snapshot.replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z')}`
-    manifest = { snapshot, ciks: universe.map(i => i.cik) }
+    manifest = { snapshot, ciks: universe.map(i => i.cik), rulesVersion }
     const manifestSha256 = await stageVerified(staging, manifestKey(stagingKey), JSON.stringify(manifest))
-    cs = { snapshot, mode: 'batched', batchCount: Math.ceil(manifest.ciks.length / batchSize), batchSize, batchesDone: [], stagingKey, manifestSha256, batches: {} }
+    cs = { snapshot, mode: 'batched', batchCount: Math.ceil(manifest.ciks.length / batchSize), batchSize, batchesDone: [], stagingKey, manifestSha256, batches: {}, rulesVersion }
     state.coldStart = cs
   }
   state.coldStart = cs
@@ -278,9 +366,13 @@ export async function runColdStartBatched(ctx, state) {
     const ciks = manifest.ciks.slice(i * size, (i + 1) * size).filter(c => universeMap.has(c))
     log(`[screener-us] 冷启动第 ${i + 1}/${cs.batchCount} 批：${ciks.length} 家`)
     const results = await mapLimit(ciks, concurrency, cik => fetchIssuer(ctx.sec, universeMap.get(cik), ctx))
-    const rows = Object.fromEntries(ciks.map((cik, k) => [cik, results[k].excluded ? { excluded: true } : results[k].unavailable ? { unavailable: true } : { row: results[k].row, securities: results[k].securities }]))
+    const day = iso(nowMs)
+    const rows = Object.fromEntries(ciks.map((cik, k) => {
+      const cached = ctx.coverCache?.get(cik)
+      return [cik, results[k].excluded ? { excluded: true } : results[k].unavailable ? { unavailable: true } : { row: results[k].row, securities: results[k].securities, ...(results[k].coverFilingAccn ? { coverAccn: results[k].coverFilingAccn, coverOk: !results[k].coverMissing } : {}), ...(cached?.cover && cached.accn === results[k].coverFilingAccn ? { cover: cached.cover } : {}), ...(results[k].coverMissing ? { coverMissing: true } : {}), ...(results[k].upstreamMissing === 'companyfacts' ? { factsMissing: true } : {}) }]
+    }))
     const key = batchKey(cs.stagingKey, i)
-    const digest = await stageVerified(staging, key, JSON.stringify({ snapshot: cs.snapshot, batch: i, rows }))
+    const digest = await stageVerified(staging, key, JSON.stringify({ snapshot: cs.snapshot, batch: i, day, rows }))
     cs.batches[i] = { key, sha256: digest }
     cs.batchesDone = [...cs.batchesDone, i].sort((a, b) => a - b)
     ran++
@@ -289,14 +381,23 @@ export async function runColdStartBatched(ctx, state) {
   if (cs.batchesDone.length < cs.batchCount) return { done: false, batchesDone: cs.batchesDone.length, batchCount: cs.batchCount }
   // 全部批次完成：合并；清单之后新进股票池的发行人在补缺口时按「新进」取，退出的丢弃
   const entries = new Map()
+  const coverPending = []
+  const coverAttempt = {}
   for (let i = 0; i < cs.batchCount; i++) {
     const body = JSON.parse(await staging.read(cs.batches[i].key))
     for (const [cik, r] of Object.entries(body.rows)) {
       if (r.excluded) ctx.excluded?.add(cik)
-      else if (!r.unavailable && universeMap.has(cik)) entries.set(cik, { row: r.row, securities: r.securities })
+      else if (!r.unavailable && universeMap.has(cik)) {
+        entries.set(cik, { row: r.row, securities: r.securities })
+        if (r.cover && r.coverAccn) ctx.coverCache?.set(cik, { accn: r.coverAccn, cover: r.cover })
+        const coverOk = r.coverOk !== false && !r.coverMissing
+        // companyfacts 暂缺时封面即使读到了，结构也还没按恢复后的事实落地
+        if (r.coverAccn) coverAttempt[cik] = { accn: r.coverAccn, day: body.day ?? cs.snapshot.slice(0, 10), ok: coverOk, applied: coverOk && !r.factsMissing }
+        if (r.coverMissing || (r.factsMissing && r.coverAccn)) coverPending.push(cik)
+      }
     }
   }
-  return { done: true, entries, snapshotDay: cs.snapshot.slice(0, 10) }
+  return { done: true, entries, snapshotDay: cs.snapshot.slice(0, 10), coverPending: coverPending.sort(), coverAttempt }
 }
 
 /**
@@ -335,9 +436,21 @@ export async function runColdStartBulk(ctx) {
   log(`[screener-us] 批量快照 ${snapshot}，股票池 ${universe.length} 家`)
   const entries = new Map()
   const results = await mapLimit(universe, concurrency, issuer => fetchIssuer(local, issuer, ctx))
-  universe.forEach((issuer, i) => { if (results[i].excluded) ctx.excluded?.add(issuer.cik); else if (!results[i].unavailable) entries.set(issuer.cik, { row: results[i].row, securities: results[i].securities }) })
+  const coverPending = []
+  const coverAttempt = {}
+  const day = iso(ctx.nowMs)
+  universe.forEach((issuer, i) => {
+    if (results[i].excluded) ctx.excluded?.add(issuer.cik)
+    else if (!results[i].unavailable) {
+      entries.set(issuer.cik, { row: results[i].row, securities: results[i].securities })
+      const coverOk = !results[i].coverMissing
+      const factsMissing = results[i].upstreamMissing === 'companyfacts'
+      if (results[i].coverFilingAccn) coverAttempt[issuer.cik] = { accn: results[i].coverFilingAccn, day, ok: coverOk, applied: coverOk && !factsMissing }
+      if (results[i].coverMissing || (factsMissing && results[i].coverFilingAccn)) coverPending.push(issuer.cik)
+    }
+  })
   await bulk.cleanup?.()
-  return { done: true, entries, snapshotDay: snapshot.slice(0, 10), snapshot }
+  return { done: true, entries, snapshotDay: snapshot.slice(0, 10), snapshot, coverPending: coverPending.sort(), coverAttempt }
 }
 
 /**
@@ -348,6 +461,7 @@ export async function runScreenerUs(ctx) {
   const prevState = ctx.previous?.state ?? null
   const state = prevState ? structuredClone(prevState) : emptyState()
   ctx.excluded ??= new Set(state.excluded ?? [])
+  ctx.coverCache ??= new Map()
   let entries, phase
   const summary = {}
   const needCold = !prevState || prevState.coldStart || !prevState.watermark
@@ -365,17 +479,28 @@ export async function runScreenerUs(ctx) {
     state.watermark = shiftBusinessDays(cold.snapshotDay, -OVERLAP_BUSINESS_DAYS)
     state.days = {}
     state.accessions = {}
+    state.coverPending = [...(cold.coverPending ?? [])]
+    state.coverAttempt = { ...(cold.coverAttempt ?? {}) }
+    // 只有当天失败的封面才算当天已取过；跨日续跑的旧失败留给补缺口重取
+    const today = iso(ctx.nowMs)
+    state.coverAttemptDay = state.coverPending.every(c => state.coverAttempt[c]?.day === today) ? today : null
     summary.snapshotDay = cold.snapshotDay
     summary.incremental = await runIncremental(ctx, state, entries, { overlapDays: 0 })
     state.coldStart = null
     phase = 'cold-start-complete'
   } else {
     entries = new Map(ctx.previous.entries)
+    if (!state.rulesVersion) ctx.recomputeMissingRules = true
     summary.incremental = await runIncremental(ctx, state, entries)
     phase = 'incremental'
   }
   const inUniverse = new Set(ctx.universe.map(i => i.cik))
   state.excluded = [...ctx.excluded].filter(c => inUniverse.has(c)).sort()
+  state.coverPending = (state.coverPending ?? []).filter(c => inUniverse.has(c)).sort()
+  state.coverAttempt = Object.fromEntries(Object.entries(state.coverAttempt ?? {}).filter(([c]) => inUniverse.has(c)))
+  pruneCoverAttempts(state, iso(ctx.nowMs))
+  state.rulesPending = (state.rulesPending ?? []).filter(c => inUniverse.has(c)).sort()
+  state.rulesVersion = ctx.rulesVersion ?? RULES_VERSION
   dedupeSecurityIds(entries)
   const payloads = buildPayloads([...entries.values()], { cutoff: state.watermark, rules: UNIVERSE_RULES })
   summary.flags = Object.fromEntries(Object.entries(FLAG).map(([k, bit]) => [k, payloads.fundamentals.rows.flags.filter(f => f & bit).length]))
