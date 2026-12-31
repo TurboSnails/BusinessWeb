@@ -112,6 +112,14 @@ test('SEC 请求器：403 立即停止，之后的请求不再发出；404 可�
   assert.ok(h.sec.stopped instanceof SecStopError)
 })
 
+test('SEC 请求器：missing403 的 403 不闩死，后续请求还能发', async () => {
+  const missing = 'https://www.sec.gov/missing.idx', next = 'https://www.sec.gov/next.idx'
+  const h = harness({ [missing]: [{ status: 403 }], [next]: [{ status: 200, body: 'ok' }] })
+  await assert.rejects(h.sec.text(missing, { allow404: true, missing403: true }), err => err.status === 403)
+  assert.equal(h.sec.stopped, null)
+  assert.equal(await h.sec.text(next), 'ok')
+})
+
 test('SEC 请求器：超时覆盖到读完响应体——响应体卡住按超时重试，不会无限挂起', async () => {
   const url = 'https://data.sec.gov/api/xbrl/companyfacts/CIK0000000001.json'
   let calls = 0

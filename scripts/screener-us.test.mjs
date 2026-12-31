@@ -741,7 +741,7 @@ function issuerFacts(n, filings) {
 }
 
 function world(n = 6) {
-  const w = { cf: new Map(), sub: new Map(), idx: new Map(), missing: new Set(), listing: null, calls: [], stopAt: null }
+  const w = { cf: new Map(), sub: new Map(), idx: new Map(), missing: new Set(), deny403: new Set(), listing: null, calls: [], stopAt: null }
   for (let i = 1; i <= n; i++) w.cf.set(cikOf(i), issuerFacts(i, [{ accn: `${cikOf(i)}-25-000001`, filed: '2025-02-20' }]))
   for (let i = 1; i <= n; i++) w.sub.set(cikOf(i), sub(3571, '1231', [{ form: '10-K', accn: `${cikOf(i)}-25-000001`, filed: '2025-02-20' }]))
   w.cf.set(cikOf(99), null)
@@ -765,6 +765,7 @@ function world(n = 6) {
     m = /form\.(\d{4})(\d{2})(\d{2})\.idx$/.exec(url)
     if (m) {
       const day = `${m[1]}-${m[2]}-${m[3]}`
+      if (w.deny403.has(day)) throw Object.assign(new Error(`403 ${url}`), { status: 403, url })
       if (w.missing.has(day)) return null
       return `${idxHeader}\n${(w.idx.get(day) ?? []).join('\n')}\n`
     }
@@ -994,6 +995,21 @@ test('EDGAR 增量：中间缺口——缺的那天之后已落地 3 个营业�
   w.listing = { directory: { item: ['form.20261221.idx'].map(name => ({ name })) } }
   const listed = await runScreenerUs(ctxOf(w, thu, { previous: handOff(cold) }))
   assert.equal(listed.state.watermark, '2026-12-18', '目录里有却读不到：当作未落地')
+})
+
+test('EDGAR 增量：缺文件的 form 索引回 403 时，季度目录没有它就按未落地，有它或目录读不到就停止', async () => {
+  const w = world()
+  const cold = await runScreenerUs(ctxOf(w, SAT))
+  w.deny403.add('2026-12-21')
+  const thu = T('2026-12-25T12:00:00Z')
+  w.listing = { directory: { item: ['form.20261222.idx', 'form.20261223.idx', 'form.20261224.idx'].map(name => ({ name })) } }
+  const closed = await runScreenerUs(ctxOf(w, thu, { previous: handOff(cold) }))
+  assert.equal(closed.state.days['2026-12-21'].status, 'closed')
+  assert.equal(closed.state.watermark, '2026-12-24')
+  w.listing = { directory: { item: ['form.20261221.idx', 'form.20261222.idx'].map(name => ({ name })) } }
+  await assert.rejects(runScreenerUs(ctxOf(w, thu, { previous: handOff(cold) })), SecStopError)
+  w.listing = null
+  await assert.rejects(runScreenerUs(ctxOf(w, thu, { previous: handOff(cold) })), SecStopError)
 })
 
 test('指定重取（口径修正后只重算受影响的发行人）：只重取名单里的，不改 accession 状态与水位', async () => {

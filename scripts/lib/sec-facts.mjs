@@ -255,7 +255,8 @@ export function retryAfterMs(value, nowMs = Date.now()) {
 /**
  * SEC 请求器：全局节流（默认 5 次/秒，并发调用也按发起时刻排队）、429 退避、403 停止、只允许 SEC 官方域名。
  *  - 429：按 Retry-After 等待，没有就 2、4、8 秒；单 URL 最多重试 maxRetries（3）次，仍 429 抛错（status 429）。
- *  - 403：抛 SecStopError，之后的任何调用都直接抛同一错误，不再发请求。
+ *  - 403：默认抛 SecStopError，之后的任何调用都直接抛同一错误，不再发请求。
+ *    `missing403` 时 403 不闩死请求器，把带 status 403 的错误交给调用方：每日索引缺文件时 SEC 的对象存储回的是 403，不是 404。
  *  - 404：allow404 时返回 null（每日索引未落地），否则抛错。
  *  - 网络错误、超时、5xx：同样按 2、4、8 秒重试 maxRetries 次。
  * stats 记请求数、429 次数、响应字节数，供核对报告。
@@ -277,7 +278,7 @@ export function createSecFetcher({
     if (at > t) await sleepImpl(at - t)
   }
   /** 节流、403 停止、404、429 / 5xx / 网络 / 超时重试的公共循环；once(wrappedFetch) 发一次请求并读完响应 */
-  async function withRetries(url, once, { allow404 = false, retries = maxRetries } = {}) {
+  async function withRetries(url, once, { allow404 = false, missing403 = false, retries = maxRetries } = {}) {
     const host = new URL(url).hostname
     if (!SEC_HOSTS.includes(host)) throw new Error(`只允许请求 SEC 官方域名：${url}`)
     for (let attempt = 0; ; attempt++) {
@@ -294,7 +295,11 @@ export function createSecFetcher({
       try {
         return await once(wrapped)
       } catch (error) {
-        if (error.status === 403) { stopped = new SecStopError(url); throw stopped }
+        if (error.status === 403) {
+          if (missing403) throw error
+          stopped = new SecStopError(url)
+          throw stopped
+        }
         if (error.status === 404) { stats.status404++; if (allow404) return null; throw error }
         const retriable = error.status === 429 || error.status >= 500 || error.kind === 'network' || error.kind === 'timeout'
         if (error.status === 429) stats.status429++
@@ -305,13 +310,13 @@ export function createSecFetcher({
       }
     }
   }
-  async function request(url, { allow404 = false, accept = 'application/json' } = {}) {
+  async function request(url, { allow404 = false, missing403 = false, accept = 'application/json' } = {}) {
     return withRetries(url, async wrapped => {
       // 超时覆盖到读完响应体：只管到响应头时，响应体卡住会让整轮运行无限期挂起（首跑第 6 批遇到过）
       const text = await fetchText(url, { fetchImpl: wrapped, retries: 0, timeoutMs, userAgent, headers: { Accept: accept } })
       stats.bytes += Buffer.byteLength(text)
       return text
-    }, { allow404 })
+    }, { allow404, missing403 })
   }
   async function download(url, file, { timeoutMs: fileTimeoutMs = timeoutMs, maxRetries: retries = maxRetries, accept = '*/*' } = {}) {
     return withRetries(url, async wrapped => {

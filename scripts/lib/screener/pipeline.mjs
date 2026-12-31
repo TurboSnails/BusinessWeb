@@ -128,6 +128,24 @@ export function dedupeSecurityIds(entries) {
 }
 
 /**
+ * 读某一天的 form 索引。缺文件时 SEC 对象存储回 403（AccessDenied），不是 404。
+ * 只有季度目录读得到、且目录里没有这份 form 索引时，才把 403 当成未落地；目录读不到或目录里有这份文件，仍按拒绝访问停止。
+ */
+async function readDailyFormIndex(sec, day) {
+  const url = dailyFormIndexUrl(day)
+  try {
+    return await sec.text(url, { allow404: true, missing403: true, accept: 'text/plain' })
+  } catch (error) {
+    if (error?.status !== 403) throw error
+    const [y, m] = day.split('-')
+    const listing = await sec.json(`https://www.sec.gov/Archives/edgar/daily-index/${y}/QTR${Math.floor((Number(m) - 1) / 3) + 1}/index.json`, { allow404: true })
+    const names = (listing?.directory?.item ?? []).map(it => String(it?.name ?? ''))
+    if (listing && !names.includes(`form.${day.replace(/-/g, '')}.idx`)) return null
+    throw new SecStopError(url)
+  }
+}
+
+/**
  * 增量一轮：扫描重叠窗口的每日索引 → 登记 accession → 取有待核对申报与新进股票池的发行人 → 推进水位。
  * 就地修改 state 与 entries（Map(cik → { row, securities })）。overlapDays：冷启动补缺口时为 0（从水位当天读起）。
  */
@@ -143,7 +161,7 @@ export async function runIncremental(ctx, state, entries, { overlapDays = OVERLA
   let indexRequests = 0
   for (const d of days) {
     indexRequests++
-    const text = await sec.text(dailyFormIndexUrl(d), { allow404: true, accept: 'text/plain' })
+    const text = await readDailyFormIndex(sec, d)
     if (text == null) { dayStatus[d] = { status: 'not-landed', lines: 0, sha256: null }; continue }
     const lines = parseFormIndex(text)
     dayStatus[d] = { status: 'landed', lines: lines.length, sha256: sha256(text) }
