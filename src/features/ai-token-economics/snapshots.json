@@ -508,6 +508,66 @@
         }
       },
       "source": "https://ramp.com/data/ai-index"
+    },
+    {
+      "weekEnding": "2026-12-25",
+      "comparedWeekEnding": "2026-11-27",
+      "tokenUsage": -0.144,
+      "tokenSpend": -0.112,
+      "price": {
+        "combined": {
+          "now": 0.43,
+          "prev": 0.42,
+          "change": 0.042
+        },
+        "openai": {
+          "now": 0.38,
+          "prev": 0.32,
+          "change": 0.165
+        },
+        "anthropic": {
+          "now": 0.48,
+          "prev": 0.48,
+          "change": 0.001
+        }
+      },
+      "spendShare": {
+        "anthropic": {
+          "now": 0.585,
+          "prev": 0.658
+        },
+        "openai": {
+          "now": 0.384,
+          "prev": 0.31
+        },
+        "xai": {
+          "now": 0.015,
+          "prev": 0.018
+        },
+        "google": {
+          "now": 0.014,
+          "prev": 0.013
+        }
+      },
+      "volumeShare": {
+        "anthropic": {
+          "now": 0.526,
+          "prev": 0.571
+        },
+        "openai": {
+          "now": 0.445,
+          "prev": 0.403
+        },
+        "xai": {
+          "now": 0.01,
+          "prev": 0.013
+        },
+        "google": {
+          "now": 0.01,
+          "prev": 0.007
+        }
+      },
+      "source": "https://ramp.com/data/ai-index"
     }
   ]
 }
