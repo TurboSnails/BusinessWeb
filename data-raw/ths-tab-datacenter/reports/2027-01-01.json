@@ -1,0 +1,1 @@
+{"date":"2027-01-01","fetchedAt":"2026-12-31T18:04:29.826Z","stock":{"cols":["id","code","name","org","rating","sRating","change","last","aimHigh","aimLow","ind","title"],"rows":[]},"industry":{"cols":["id","ind","org","rating","change","title"],"rows":[]}}
