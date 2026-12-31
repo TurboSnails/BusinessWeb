@@ -137,7 +137,7 @@ export function OwnerBooksSection({ linkFor, today: todayProp }: { linkFor?: (co
         </table>
       </TableWrap>
       <p className="ip-muted">
-        理由和门槛是草拟的检查点，不是研究结论，作者可以改；每次财报后对照一次。「没碰到、碰到、说不清」是 {THESIS_CHECKS_AS_OF} 按各公司最近一期披露整理的，下次财报后要更新。说不清的先不加仓。12 月 24 日把几家说不清的条件改成了数字，从各家下次财报起算，以前的结论不改。12 月 28 日又改了 Cerebras 两处：客户占比换了算法，补上 OpenAI 交付。{missing.length ? `还没定账本：${missing.join('、')}。` : ''}
+        理由和门槛是草拟的检查点，不是研究结论，作者可以改；每次财报后对照一次。「没碰到、碰到、说不清」是 {THESIS_CHECKS_AS_OF} 按各公司最近一期披露整理的，下次财报后要更新。说不清的先不加仓。12 月 24 日把几家说不清的条件改成了数字，从各家下次财报起算，以前的结论不改。12 月 28 日又改了 Cerebras 两处：客户占比换了算法，补上 OpenAI 交付。12 月 31 日再核了一次：持仓都还没出新一季财报，对照数字没改。台积电 12 月营收 1 月 8 日公布，四季报 1 月 14 日。{missing.length ? `还没定账本：${missing.join('、')}。` : ''}
         加仓前的检查清单见<Link to="/invest/my-rules#ip-buy-checklist-title">我的策略</Link>。
       </p>
     </OwnerFold>

@@ -16,24 +16,24 @@ export interface Outcome {
 }
 
 /** 核对日：没有结果的事项写「到这一天没查到」 */
-export const OUTCOME_DAY = '2026-12-26'
+export const OUTCOME_DAY = '2026-12-31'
 
 const CHIP_BILL_EVENT = '特朗普决定签不签芯片出口管制法案（S.6088）的期限'
 const chipBillSources = [
-  { label: '半岛电视台 12-25', href: 'https://www.aljazeera.com/news/2026/12/25/trump-set-to-sign-bill-seeking-ai-chip-curbs-on-china-what-we-know' },
-  { label: '雅虎新闻 12-24', href: 'https://www.yahoo.com/news/politics/articles/trump-tells-nbc-sign-chip-211340925.html' },
+  { label: '美联社 12-27', href: 'https://apnews.com/article/trump-china-chips-nvidia-controls-c71d4ef00d5decd2a4ab04734edd265d' },
+  { label: 'NBC 12-27', href: 'https://www.nbcnews.com/politics/white-house/trump-wont-sign-ai-chip-export-bill-unanimously-passed-cong-rcna616142' },
   { label: '中国商务部 12-25', href: 'https://www.mofcom.gov.cn/xwfb/xwfyrth/art/2026/art_4f1aca32e418439db04c76bdc83e97a6.html' },
   { label: '期限怎么算', href: 'https://casrai.org/news/us-china-truce-july-2027-bis-affiliates-rule' },
 ]
-const chipBillNews = `特朗普 12-24 对美国 NBC 电视台说会签：「这个法案可能带来很多麻烦，但我会签」，还说不会否决。前两天他的口气还是偏向不签，所以也可能再变。哪天签，他和白宫都没说。到 ${OUTCOME_DAY}，还没查到已经签字的公告。到 1 月 1 日不签也不否决，法案一样会生效。中国商务部说，真的实施就会反制。`
+const chipBillNews = `特朗普 12-27 改口：不签这份法案，但也不否决，让它 1 月 1 日自动生效。12-24 他还对 NBC 说会签。到 ${OUTCOME_DAY}，法案还没成为法律。中国商务部 12-25 说，真的实施就会反制。`
 
 const outcomes: Record<MidTermTheme['id'], Record<string, Outcome>> = {
   ai: {
     [CHIP_BILL_EVENT]: {
-      day: '2026-12-24',
+      day: '2026-12-27',
       early: true,
       text: chipBillNews,
-      so: '多半会生效。12-22 芯片股大跌过一次（费城半导体指数一天跌 5.5%），说明市场怕它；真签字、中国出反制的那几天，股价还可能大起大落。评级不变，不用抢在前面买卖。',
+      so: '多半会生效。签字与否已经不挡生效；真生效、中国出反制的那几天，芯片股还可能大起大落。评级不变，不用抢在前面买卖。',
       sources: chipBillSources,
     },
     '英伟达 10-Q 延展期截止（12b-25 规则：原截止日后 5 个日历日）': {
@@ -69,15 +69,14 @@ const outcomes: Record<MidTermTheme['id'], Record<string, Outcome>> = {
   },
   oncology: {
     'intismeran 上市申请是否提交；RESULTS Act 能否通过': {
-      day: '2026-12-22',
-      text: '两件都有结果。第一件：定制抗癌疫苗的上市申请，美国药监局 12-22 公布已受理，还给了加快审批，2027-06-28 前决定批不批。试验有 1,137 个做完手术的皮肤癌（黑色素瘤）病人。加了这个疫苗的，两年没复发的占 82.2%，没加的占 70.0%。能不能让人活得更久，还看不出来。第二件：原来盯的那个法案（RESULTS Act）没单独通过，但国会 12-20 通过了另一个医疗法案，把检验费降价推迟到 2028 年，12-22 已送交总统，还没查到签字。就算不签，也要到 2027-04-01 才开始降。',
-      so: '两件都是好消息。原来担心 2027 年 1 月 1 日就降检验费，这一关先过了。疫苗就算批了，检测公司也只多一点收入，利润表最先受益的是莫德纳和默沙东。评级不变，不因为这条新闻去买。',
+      day: '2026-12-29',
+      text: '两件都有结果。第一件：定制抗癌疫苗的上市申请，美国药监局 12-22 公布已受理，还给了加快审批，2027-06-28 前决定批不批。试验有 1,137 个做完手术的皮肤癌（黑色素瘤）病人。加了这个疫苗的，两年没复发的占 82.2%，没加的占 70.0%。能不能让人活得更久，还看不出来。第二件：原来盯的那个法案（RESULTS Act）没单独通过。国会 12-20 通过了 H.R. 2290，第 203 条把检验费按 PAMA 降价整年推迟：2027 年不降，每年最多降 15% 改从 2028、2029、2030 年起。总统 12-29 签了。',
+      so: '两件都是好消息。原来担心 2027 年 1 月 1 日就降检验费，这一关过了，不是只拖到 4 月。疫苗就算批了，检测公司也只多一点收入，利润表最先受益的是莫德纳和默沙东。评级不变，不因为这条新闻去买。',
       sources: [
         { label: 'OncLive 12-22', href: 'https://www.onclive.com/view/fda-grants-priority-review-to-intismeran-pembrolizumab-in-melanoma' },
         { label: '审批日期', href: 'https://www.pharmaceutical-technology.com/news/priority-review-countdown-begins-for-moderna-and-msds-personalised-cancer-vaccine/' },
-        { label: '医疗法案内容', href: 'https://hooperlundy.com/congress-passes-bipartisan-health-care-package-addressing-medicare-payments-medicaid-medicare-advantage-and-health-care-transparency/' },
-        { label: '检验费推迟到哪天', href: 'https://synergiehealthcare.com/blog/medicare-lab-cuts-delayed-what-labs-should-budget-2027/' },
-        { label: '送交总统', href: 'https://watch.vote/congress/119/bills/119-hr-2290' },
+        { label: 'H.R. 2290 成稿第 203 条', href: 'https://www.govinfo.gov/content/pkg/BILLS-119hr2290enr/html/BILLS-119hr2290enr.htm' },
+        { label: '众议院能源与商务委员会 12-29', href: 'https://energycommerce.house.gov/news/documentsingle.aspx?DocumentID=21327' },
       ],
     },
     'BillionToOne Northstar Clear MRD 上市': {
@@ -93,15 +92,47 @@ const outcomes: Record<MidTermTheme['id'], Record<string, Outcome>> = {
   adas: {
     '欧盟对特斯拉 FSD（监督版）表决': {
       day: '2026-12-15',
-      text: '投票通过，达到了 15 国、65% 人口的门槛。欧盟委员会还要正式批准，预计在 1 月。有的国家法律要求手不离方向盘，就算能卖，那里也用不了。',
+      text: '12-15 投票通过：22 国赞成，1 国弃权。欧盟委员会还要正式批准，自己说在 1 月，没给具体日子。荷兰车辆认证机构随后才能把批准改成全欧盟有效。有的国家法律要求手不离方向盘，就算能卖，那里也用不了。到 12-31，正式决定还没公布。',
       so: '「推迟或否决」没有发生，欧洲这一关比原来想的顺。正式批准前还不算落地。',
       sources: [
-        { label: 'investingLive', href: 'https://investinglive.com/stocks/tesla-wins-eu-vote-on-assisted-driving-after-three-concessions-final-nod-due-in-january/' },
-        { label: '各国规定', href: 'https://www.goodcarbadcar.net/tesla-assisted-driving-eu-vote-december-2026/' },
+        { label: '欧盟委员会投票记录', href: 'https://ec.europa.eu/transparency/comitology-register/screen/documents/120276/1' },
+        { label: '荷兰车辆认证机构 12-15', href: 'https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-for-tesla-assisted-driving' },
+        { label: 'Agence Europe 12-15', href: 'https://agenceurope.eu/en/bulletin/article/14004/6/member-states-approve-possibility-of-eu-wide-authorisation-for-teslas-assisted-driving-system' },
+      ],
+    },
+    'Waymo「年底每周超过 100 万单」目标；小马 3,500 辆、20 城': {
+      day: '2026-12-31',
+      waiting: true,
+      text: 'Waymo 12-22 年终回顾：商业运营从 5 城扩到 15 城，车队超过 7,000 辆，上一周提供超过 925,000 单。原文写的是 rides，没有写付费单。到 12-31，公司没有再公布更高的周单量，也没有宣布达到每周 100 万单。加州车辆管理局 11-11 起禁止 Waymo 在本州高速上无人驾驶；12-08 管理局仍说禁令有效。到 12-31，没查到解除通知。小马最近一次车队数仍是 9-30 的 2,768 辆。12-30 公司只公布国内 App 注册用户超过 200 万，没有公布年底 3,500 辆、20 城的实际数。',
+      so: 'Waymo 最新官方数是上一周超过 92.5 万单，这是下限，不能据此断定没到 100 万。小马年底车队数还没公布。高速禁令还在。两条年底目标都还没对上最终数，继续等。评级都不变。Alphabet 四季报若给出新的周单量，再对一次。',
+      sources: [
+        { label: 'Waymo 12-22 年终回顾', href: 'https://waymo.com/blog/2026/12/2026-year-in-review/' },
+        { label: '美联社 11-17 高速禁令', href: 'https://apnews.com/article/waymo-driverless-vehicle-california-freeway-ban-37bcd5371a4699a1850b7666b271946b' },
+        { label: '小马三季报', href: 'https://ir.pony.ai/news-releases/news-release-details/pony-ai-inc-reports-third-quarter-2026-financial-results-total' },
+        { label: '小马 12-30 用户数', href: 'https://www.globenewswire.com/news-release/2026/12/30/3428385/0/en/pony-ai-inc-s-ponypilot-tops-2-million-registered-users-in-china.html' },
       ],
     },
   },
-  robotics: {},
+  robotics: {
+    'Optimus 执行「非预编程」任务的演示视频（马斯克 10-21 说「一个月左右」）': {
+      day: '2026-12-31',
+      text: '马斯克 10-21 电话会说，大约一个月后可能放出 Optimus 做事的视频，并强调不要预先编排好的动作。11-18 他又说也许还要一两个月。12-03 股东会没有公布这段视频，也没有给出 V3 亮相日期。12-05 至 06 伦敦有一台 Optimus 做桌上抓取展示，特斯拉没有说明是自主还是遥控。到 12-31，特斯拉官方没有放出所说的非预编程演示。',
+      so: '原计划写明：再推迟或仍是遥操作，就下调 2027 年外部交付的概率。窗口过了，视频没来。外部交付仍写 2027 年底，要等四季报再对产量和交付。评级先不动，这次只记结果。',
+      sources: [
+        { label: '特斯拉三季度电话会录像', href: 'https://www.youtube.com/watch?v=tFezqXBF-gw' },
+        { label: 'Yahoo 12-04 股东会', href: 'https://finance.yahoo.com/markets/stocks/article/teslas-optimus-v3-robot-is-8-months-late-and-musk-still-isnt-saying-when-well-see-it-170918981.html' },
+      ],
+    },
+    '软银收购 ABB Robotics，中国业务分拆方案（原计划 2026Q4 完成）': {
+      day: '2026-12-31',
+      text: '软银 11-06、ABB 随后确认：中国外商投资安全审查工作机制办公室 11-04 禁止软银收购 ABB 机器人的中国业务。两家都说交易还在谈，没有宣布终止。到 12-31，没有查到交割公告，也没有新的价格、拆分方案或完成日期。原计划 2026 年四季度完成，没有做成。',
+      so: '中国业务卖给谁、国内买家会不会接手，都还没定。埃斯顿等国产龙头的定价权假设先不重估。评级不变。',
+      sources: [
+        { label: '软银 11-06', href: 'https://group.softbank/en/news/press/20261106' },
+        { label: 'ABB 更新', href: 'https://www.abb.com/global/en/news/140154/update-on-divestment-of-abb-robotics' },
+      ],
+    },
+  },
   'cn-semis': {
     '摩尔线程解禁 1.86 亿股（39.55%）': {
       day: '2026-12-11',
@@ -116,32 +147,31 @@ const outcomes: Record<MidTermTheme['id'], Record<string, Outcome>> = {
       sources: [{ label: '腾讯行情', href: 'https://gu.qq.com/sh688802' }],
     },
     '美国国防法案表决（含 MATCH Act、Chip Security Act 等）': {
-      day: '2026-12-21',
-      text: '国防法案卡住了，芯片条款被单独拿出来，变成 S.6088。两院都通过了（众议院 331 比 0），12-21 已送到特朗普那里；他 12-24 说会签，还没查到签字的公告。条文写明：关键设备（包括所有浸没式光刻机）对中国管制，被限制的工厂买不到；维修要先拿许可，不是一律禁止。荷兰、日本等国要在 150 天内跟上，最多再延 90 天。',
-      so: '还没成为法律，原来写的「禁止维修」也没有出现，评级先不变。签字以后，最该看维修许可批不批、荷兰跟不跟。',
+      day: '2026-12-27',
+      text: '国防法案卡住了，芯片条款被单独拿出来，变成 S.6088。两院都通过了（众议院 331 比 0），12-21 已送到特朗普那里。他 12-24 说会签，12-27 改口不签、也不否决，让它 1 月 1 日自动生效。到 12-31，还没成为法律。条文写明：关键设备（包括所有浸没式光刻机）对中国管制，被限制的工厂买不到；维修要先拿许可，不是一律禁止。荷兰、日本等国要在 150 天内跟上，最多再延 90 天。',
+      so: '还没成为法律，原来写的「禁止维修」也没有出现，评级先不变。生效以后，最该看维修许可批不批、荷兰跟不跟。',
       sources: [
         { label: '法案全文', href: 'https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm' },
         { label: '众议院公告', href: 'https://chinaselectcommittee.house.gov/media/press-releases/house-passes-moolenaar-backed-export-control-legislation' },
-        { label: '审议进度', href: 'https://watch.vote/congress/119/bills/119-s-6088' },
+        { label: '美联社 12-27', href: 'https://apnews.com/article/trump-china-chips-nvidia-controls-c71d4ef00d5decd2a4ab04734edd265d' },
       ],
     },
     '中美休战、50% 关联方规则暂停、稀土管制暂停同时到期': {
-      day: '2026-12-24',
+      day: '2026-12-31',
       early: true,
-      text: '中美都确认了：美国财政部长 12-23、中国商务部 12-24 先后宣布，休战安排从 2027-01-10 再延半年，到 2027-07-10。商务部说，两边会各自再发公告落实。所以还差两份公告：美国的「50% 关联方规则」（被限制的公司持股一半以上的子公司也一起受限）和中国的稀土管制，现在的公告写的还是暂停到 1 月 10 日。路透社还说，中国在考虑收紧稀土出口，用来回应芯片法案。',
-      so: '1 月 10 日这一关基本过去了，这是好消息；只差两份公告，上一次的公告是到期前一天才出的。下一次要看的日子是 2027-07-10。评级不变。',
+      text: '中美都确认了：美国财政部长 12-23、中国商务部 12-24 先后宣布，休战安排从 2027-01-10 再延半年，到 2027-07-10。商务部说，两边会各自再发公告落实。到 12-31，美国联邦公报上「50% 关联方规则」的暂停仍写到 2027-01-10；中国商务部稀土相关暂停公告仍写到 2027-01-10。两份把期限改到 7 月 10 日的落实公告，都还没查到。',
+      so: '政治上 1 月 10 日这一关已经谈妥延期，这是好消息；法律文本还停在旧日期。下一次要看的日子仍是落实公告，以及 2027-07-10。评级不变。',
       sources: [
-        { label: '中国商务部 12-24（华尔街见闻转载全文）', href: 'https://wallstreetcn.com/articles/3788821' },
-        { label: '澳洲广播公司 12-24', href: 'https://abc.net.au/news/2026-12-24/us-says-china-trade-truce-extended-for-six-months/107534346' },
+        { label: '中国商务部 12-24', href: 'https://www.mofcom.gov.cn/xwfb/rcxwfb/art/2026/art_ad459360529c4a17ac03431e17383c3c.html' },
         { label: '50% 规则现行公告（美国联邦公报）', href: 'https://www.federalregister.gov/documents/2026/11/09/2026-22793/extension-of-the-suspension-of-expansion-of-end-user-controls-for-affiliates-of-certain-listed' },
-        { label: '两件公告的期限', href: 'https://casrai.org/news/us-china-truce-july-2027-bis-affiliates-rule' },
+        { label: '商务部稀土暂停公告 2026 年第 58 号', href: 'https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_91466027f465467985942a639a9485f4.html' },
       ],
     },
     [CHIP_BILL_EVENT]: {
-      day: '2026-12-24',
+      day: '2026-12-27',
       early: true,
       text: chipBillNews,
-      so: '多半会生效。那样中芯、华虹、长鑫以后买设备会更难，修设备也要先拿许可。接下来看哪天签、荷兰和日本跟不跟、中国怎么反制。评级不变。',
+      so: '多半会生效。那样中芯、华虹、长鑫以后买设备会更难，修设备也要先拿许可。接下来看 1 月 1 日是否自动生效、荷兰和日本跟不跟、中国怎么反制。评级不变。',
       sources: chipBillSources,
     },
   },
@@ -155,9 +185,12 @@ const outcomes: Record<MidTermTheme['id'], Record<string, Outcome>> = {
     'OMB 首批 BIOSECURE「受关注生物技术公司」名单': {
       day: OUTCOME_DAY,
       waiting: true,
-      text: `法定期限 12-18 已过。到 ${OUTCOME_DAY}，美国联邦公报上还没有这份名单，新闻里也没查到。`,
+      text: `法定期限 12-18 已过。到 ${OUTCOME_DAY}，美国联邦公报当天目录和「biotechnology companies of concern」检索里都没有这份名单。`,
       so: '风险没有解除，药明系的风险折价先保留，等名单出来再改。',
-      sources: [{ label: '联邦公报检索', href: 'https://www.federalregister.gov/documents/search?conditions%5Bterm%5D=%22biotechnology+companies+of+concern%22&order=newest' }],
+      sources: [
+        { label: '联邦公报 12-31 目录', href: 'https://www.federalregister.gov/documents/2026/12/31' },
+        { label: '联邦公报检索', href: 'https://www.federalregister.gov/documents/search?conditions%5Bterm%5D=%22biotechnology+companies+of+concern%22&order=newest' },
+      ],
     },
   },
 }

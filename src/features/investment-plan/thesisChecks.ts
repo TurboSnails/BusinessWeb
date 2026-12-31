@@ -47,7 +47,7 @@ export const THESIS_CHECKS: readonly ThesisCheck[] = [
   { code: 'TSM', item: '美元营收同比增速连续两个季度低于 20%', verdict: 'clear', isNew: true, reported: '2026-10-15', source: SEC + '0001046179/000104617926000726/a3q26e_withguidancexfinal.htm',
     latest: '二季度多 33.7%，三季度多 41.2%。各客户的订单和新厂单独的回报，公司不公布。' },
   { code: 'RKLB', item: '到 2027 年底 Neutron 还没有首飞', verdict: 'clear', isNew: true, reported: '2026-10-14', source: SEC + '0001819994/000181999426000067/rklb-20261014.htm',
-    latest: '还没到期。原定 2026 年四季度首飞，公司现在说不早于 2027 年。' },
+    latest: '还没到期。原定 2026 年四季度首飞，公司现在说不早于 2027 年。12-23 完成推力模块地面联试，仍未首飞。' },
   { code: 'RKLB', item: '发射业务连续两个季度收入抵不上成本', verdict: 'clear', isNew: true, reported: '2026-11-09', source: SEC + '1819994/000181999426000074/rklb-20260930.htm',
     latest: '三季度收入 0.531 亿美元，成本 0.343 亿，毛利率约 35%，是今年最低（二季度约 43%）。数字在季报的分部表里。' },
   { code: 'AVGO', item: 'AI 半导体收入连续两个季度同比增速低于 20%', verdict: 'clear', reported: '2026-12-09', source: SEC + '0001730168/000173016826000089/avgo-11012026x8kxex99.htm',
