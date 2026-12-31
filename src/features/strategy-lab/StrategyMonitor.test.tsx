@@ -14,7 +14,8 @@ type Override = (path: string) => Response | null | undefined
 
 function isAfterNow(line: string): boolean {
   try {
-    const date = (JSON.parse(line) as { date?: unknown }).date
+    const row = JSON.parse(line) as { date?: unknown; decision_date?: unknown }
+    const date = typeof row.date === 'string' ? row.date : row.decision_date
     return typeof date === 'string' && date > NOW.toISOString().slice(0, 10)
   } catch {
     return false

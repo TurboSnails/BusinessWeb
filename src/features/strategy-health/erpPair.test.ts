@@ -69,8 +69,11 @@ const TWO = jsonl([
 const ONE = jsonl([{ date: '2026-12-31', tier: 0.5 }])
 
 describe('真实库', () => {
-  it('l057.jsonl 现在没有决策，应为 waiting', () => {
-    const r = erpPair(read('public/data/erp-forward/l057.jsonl'), JSON.parse(read('public/data/limitdown-forward/l087.json')), '2026-12-18')
+  it('l057.jsonl 首个决策已写入、收益日未到时应为 waiting', () => {
+    const raw = read('public/data/erp-forward/l057.jsonl')
+    const rows = raw.split('\n').filter(l => l.trim().startsWith('{'))
+    const today = rows.length ? (JSON.parse(rows[rows.length - 1]) as { decision_date: string }).decision_date : '2026-12-18'
+    const r = erpPair(raw, JSON.parse(read('public/data/limitdown-forward/l087.json')), today)
     expect(r.mode).toBe('waiting')
     expect(r.reference).toBe(true)
     expect(r.points).toEqual([])
