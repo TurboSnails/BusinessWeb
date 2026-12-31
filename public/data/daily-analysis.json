@@ -4,41 +4,41 @@
     {
       "id": "indices",
       "url": "https://qt.gtimg.cn/q=sh000001,sz399001,sz399006",
-      "fetchedAt": "2026-12-31T08:47:04.661Z"
+      "fetchedAt": "2026-12-31T10:11:50.100Z"
     },
     {
       "id": "limitUp",
       "url": "https://push2ex.eastmoney.com/getTopicZTPool?ut=7eea3edcaed734bea9cbfc24409ed989&dpt=wz.ztzt&Pageindex=0&pagesize=10000&sort=fbt%3Aasc&date=20261231",
-      "fetchedAt": "2026-12-31T08:47:04.661Z"
+      "fetchedAt": "2026-12-31T10:11:50.100Z"
     },
     {
       "id": "brokenUp",
       "url": "https://push2ex.eastmoney.com/getTopicZBPool?ut=7eea3edcaed734bea9cbfc24409ed989&dpt=wz.ztzt&Pageindex=0&pagesize=10000&sort=fbt%3Aasc&date=20261231",
-      "fetchedAt": "2026-12-31T08:47:04.661Z"
+      "fetchedAt": "2026-12-31T10:11:50.100Z"
     },
     {
       "id": "limitDown",
       "url": "https://push2ex.eastmoney.com/getTopicDTPool?ut=7eea3edcaed734bea9cbfc24409ed989&dpt=wz.ztzt&Pageindex=0&pagesize=10000&sort=fund%3Aasc&date=20261231",
-      "fetchedAt": "2026-12-31T08:47:04.661Z"
+      "fetchedAt": "2026-12-31T10:11:50.100Z"
     },
     {
       "id": "amountRank",
       "url": "https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHQNodeData?node=hs_a&sort=amount&asc=0&num=5&page=1",
-      "fetchedAt": "2026-12-31T08:47:04.661Z"
+      "fetchedAt": "2026-12-31T10:11:50.100Z"
     },
     {
       "id": "turnoverRank",
       "url": "https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHQNodeData?node=hs_a&sort=turnoverratio&asc=0&num=5&page=1",
-      "fetchedAt": "2026-12-31T08:47:04.661Z"
+      "fetchedAt": "2026-12-31T10:11:50.100Z"
     },
     {
       "id": "flows",
       "url": "https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/MoneyFlow.ssl_bkzj_bk?paixu=op%2Fturnover&fenlei=0",
-      "fetchedAt": "2026-12-31T08:47:04.661Z"
+      "fetchedAt": "2026-12-31T10:11:50.100Z"
     }
   ],
   "asOf": "2026-12-31",
-  "generatedAt": "2026-12-31T08:47:04.661Z",
+  "generatedAt": "2026-12-31T10:11:50.100Z",
   "frequency": "daily",
   "expectedLagDays": 1,
   "calendar": "cn",
@@ -47,19 +47,35 @@
     "snapshots[].metrics": "见各指标 unit 字段"
   },
   "currency": "CNY",
-  "status": "partial",
+  "status": "complete",
   "snapshots": [
     {
       "schemaVersion": 1,
       "dataDate": "2026-12-31",
-      "fetchedAt": "2026-12-31T08:47:04.661Z",
+      "fetchedAt": "2026-12-31T10:11:50.100Z",
       "sentiment": {
         "asOf": "2026-12-31",
         "breadth": {
-          "status": "incomplete",
-          "reason": "The operation was aborted due to timeout",
-          "expected": 5586,
-          "received": null
+          "status": "ready",
+          "total": 5586,
+          "up": 4758,
+          "down": 711,
+          "flat": 114,
+          "suspended": 3,
+          "buckets": {
+            "limitUp": 77,
+            "above7": 170,
+            "from5To7": 283,
+            "from3To5": 746,
+            "from0To3": 3482,
+            "flat": 114,
+            "from0ToMinus3": 587,
+            "fromMinus3ToMinus5": 48,
+            "fromMinus5ToMinus7": 22,
+            "belowMinus7": 38,
+            "limitDown": 16
+          },
+          "medianPct": 1.61
         },
         "turnover": {
           "status": "ready",
@@ -256,8 +272,8 @@
             }
           ],
           "averagePct": -0.51,
-          "marketMedianPct": null,
-          "strength": null
+          "marketMedianPct": 1.61,
+          "strength": "weak"
         },
         "sources": [
           {
@@ -265,25 +281,25 @@
             "label": "新浪A股总数",
             "url": "https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHQNodeStockCount?node=hs_a",
             "date": null,
-            "fetchedAt": "2026-12-31T08:47:04.661Z",
-            "status": "partial",
-            "note": "The operation was aborted due to timeout"
+            "fetchedAt": "2026-12-31T10:11:50.100Z",
+            "status": "undated",
+            "note": "hs_a A股；无源交易日期，仅代表本次采集"
           },
           {
             "id": "sentimentBreadth",
             "label": "新浪A股分页行情（无交易日期）",
             "url": "https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHQNodeData?node=hs_a&sort=symbol&asc=1&num=80&page=1",
             "date": null,
-            "fetchedAt": "2026-12-31T08:47:04.661Z",
-            "status": "partial",
-            "note": "The operation was aborted due to timeout"
+            "fetchedAt": "2026-12-31T10:11:50.100Z",
+            "status": "undated",
+            "note": "hs_a A股；无源交易日期，仅代表本次采集"
           },
           {
             "id": "sentimentYesterday",
             "label": "东方财富昨日涨停股池",
             "url": "https://push2ex.eastmoney.com/getYesterdayZTPool?ut=7eea3edcaed734bea9cbfc24409ed989&dpt=wz.ztzt&Pageindex=0&pagesize=10000&sort=zs%3Adesc&date=20261231",
             "date": "2026-12-31",
-            "fetchedAt": "2026-12-31T08:47:04.661Z",
+            "fetchedAt": "2026-12-31T10:11:50.100Z",
             "status": "ready",
             "note": "读自当日股池存档 data-raw/em-pools/2026-12-31.json（与短线情绪、开盘啦页签同一份）"
           },
@@ -292,7 +308,7 @@
             "label": "腾讯主要指数与蓝筹批量行情",
             "url": "https://qt.gtimg.cn/q=sh000001,sz399001,sh000300,sh000016,sz399006,sh600519,sz300750,sh600036,sh601318,sh601398,sh601939,sh601288,sh601988,sh601857,sh600028,sh600900,sh601088,sh600030,sh601166,sh600276,sh600887,sz000858,sz000333,sz000651,sz002594",
             "date": "2026-12-31",
-            "fetchedAt": "2026-12-31T08:47:04.661Z",
+            "fetchedAt": "2026-12-31T10:11:50.100Z",
             "status": "ready",
             "note": ""
           },
@@ -301,7 +317,7 @@
             "label": "腾讯昨日涨停股今日行情",
             "url": "https://qt.gtimg.cn/q=sz000020,sz000151,sz000402,sz000590,sz000688,sz000695,sz000717,sz000839,sz001257,sz001306,sz002105,sz002116,sz002221,sz002378,sz002439,sz002474,sz002482,sz002543,sz002805,sz002812,sz002912,sz002972,sz003029,sz300374,sz300779,sz301292,sh600241,sh600654,sh600665,sh600850,sh600881,sh601068,sh601106,sh603026,sh603103,sh603458,sh603876,sh603906,sh605255,sh605318,sh605366",
             "date": "2026-12-31",
-            "fetchedAt": "2026-12-31T08:47:04.661Z",
+            "fetchedAt": "2026-12-31T10:11:50.100Z",
             "status": "ready",
             "note": ""
           }
@@ -783,12 +799,148 @@
         }
       ],
       "rankings": {
-        "amount": [],
-        "turnover": []
+        "amount": [
+          {
+            "symbol": "sh601899",
+            "code": "601899",
+            "name": "紫金矿业",
+            "date": "2026-12-31",
+            "price": 27.05,
+            "change": 8.9,
+            "amount": 130.1,
+            "turnover": 2.39
+          },
+          {
+            "symbol": "sz300308",
+            "code": "300308",
+            "name": "中际旭创",
+            "date": "2026-12-31",
+            "price": 364.79,
+            "change": -0.94,
+            "amount": 94.06,
+            "turnover": 2.35
+          },
+          {
+            "symbol": "sz300750",
+            "code": "300750",
+            "name": "宁德时代",
+            "date": "2026-12-31",
+            "price": 214.77,
+            "change": -0.5,
+            "amount": 91.75,
+            "turnover": 1.01
+          },
+          {
+            "symbol": "sz300502",
+            "code": "300502",
+            "name": "新易盛",
+            "date": "2026-12-31",
+            "price": 153.7,
+            "change": -1.1,
+            "amount": 74.1,
+            "turnover": 3.85
+          },
+          {
+            "symbol": "sz002439",
+            "code": "002439",
+            "name": "启明星辰",
+            "date": "2026-12-31",
+            "price": 22.82,
+            "change": 7.14,
+            "amount": 66.22,
+            "turnover": 41.14
+          }
+        ],
+        "turnover": [
+          {
+            "symbol": "bj920316",
+            "code": "920316",
+            "name": "N鑫巨宏",
+            "date": "2026-12-31",
+            "price": 185,
+            "change": 148.82,
+            "amount": 12.51,
+            "turnover": 95.29
+          },
+          {
+            "symbol": "sz301698",
+            "code": "301698",
+            "name": "N宇隆科技",
+            "date": "2026-12-31",
+            "price": 31.13,
+            "change": 330.57,
+            "amount": 23.49,
+            "turnover": 83.02
+          },
+          {
+            "symbol": "sz002439",
+            "code": "002439",
+            "name": "启明星辰",
+            "date": "2026-12-31",
+            "price": 22.82,
+            "change": 7.14,
+            "amount": 66.22,
+            "turnover": 41.14
+          },
+          {
+            "symbol": "sz002474",
+            "code": "002474",
+            "name": "榕基软件",
+            "date": "2026-12-31",
+            "price": 7.84,
+            "change": 3.16,
+            "amount": 17,
+            "turnover": 40.84
+          },
+          {
+            "symbol": "sh688651",
+            "code": "688651",
+            "name": "盛邦安全",
+            "date": "2026-12-31",
+            "price": 43.08,
+            "change": 20,
+            "amount": 7.15,
+            "turnover": 37.11
+          }
+        ]
       },
       "flows": {
-        "inflow": [],
-        "outflow": []
+        "inflow": [
+          {
+            "name": "电子信息",
+            "amount": 218.83
+          },
+          {
+            "name": "有色金属",
+            "amount": 62.2
+          },
+          {
+            "name": "电子器件",
+            "amount": 57.3
+          },
+          {
+            "name": "汽车制造",
+            "amount": 47.67
+          },
+          {
+            "name": "机械行业",
+            "amount": 37.35
+          }
+        ],
+        "outflow": [
+          {
+            "name": "农林牧渔",
+            "amount": -0.77
+          },
+          {
+            "name": "造纸行业",
+            "amount": -0.5
+          },
+          {
+            "name": "陶瓷行业",
+            "amount": -0.03
+          }
+        ]
       },
       "sources": [
         {
@@ -796,7 +948,7 @@
           "label": "腾讯指数行情",
           "url": "https://qt.gtimg.cn/q=sh000001,sz399001,sz399006",
           "date": "2026-12-31",
-          "fetchedAt": "2026-12-31T08:47:04.661Z",
+          "fetchedAt": "2026-12-31T10:11:50.100Z",
           "status": "ready",
           "note": ""
         },
@@ -805,7 +957,7 @@
           "label": "东方财富涨停股池",
           "url": "https://push2ex.eastmoney.com/getTopicZTPool?ut=7eea3edcaed734bea9cbfc24409ed989&dpt=wz.ztzt&Pageindex=0&pagesize=10000&sort=fbt%3Aasc&date=20261231",
           "date": "2026-12-31",
-          "fetchedAt": "2026-12-31T08:47:04.661Z",
+          "fetchedAt": "2026-12-31T10:11:50.100Z",
           "status": "ready",
           "note": "读自当日股池存档 data-raw/em-pools/2026-12-31.json（与短线情绪、开盘啦页签同一份）"
         },
@@ -814,7 +966,7 @@
           "label": "东方财富炸板股池",
           "url": "https://push2ex.eastmoney.com/getTopicZBPool?ut=7eea3edcaed734bea9cbfc24409ed989&dpt=wz.ztzt&Pageindex=0&pagesize=10000&sort=fbt%3Aasc&date=20261231",
           "date": "2026-12-31",
-          "fetchedAt": "2026-12-31T08:47:04.661Z",
+          "fetchedAt": "2026-12-31T10:11:50.100Z",
           "status": "ready",
           "note": "读自当日股池存档 data-raw/em-pools/2026-12-31.json（与短线情绪、开盘啦页签同一份）"
         },
@@ -823,7 +975,7 @@
           "label": "东方财富跌停股池",
           "url": "https://push2ex.eastmoney.com/getTopicDTPool?ut=7eea3edcaed734bea9cbfc24409ed989&dpt=wz.ztzt&Pageindex=0&pagesize=10000&sort=fund%3Aasc&date=20261231",
           "date": "2026-12-31",
-          "fetchedAt": "2026-12-31T08:47:04.661Z",
+          "fetchedAt": "2026-12-31T10:11:50.100Z",
           "status": "ready",
           "note": "读自当日股池存档 data-raw/em-pools/2026-12-31.json（与短线情绪、开盘啦页签同一份）"
         },
@@ -831,28 +983,28 @@
           "id": "amountRank",
           "label": "新浪成交额排名 / 腾讯报价",
           "url": "https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHQNodeData?node=hs_a&sort=amount&asc=0&num=5&page=1",
-          "date": null,
-          "fetchedAt": "2026-12-31T08:47:04.661Z",
-          "status": "unavailable",
-          "note": "The operation was aborted due to timeout"
+          "date": "2026-12-31",
+          "fetchedAt": "2026-12-31T10:11:50.100Z",
+          "status": "ready",
+          "note": ""
         },
         {
           "id": "turnoverRank",
           "label": "新浪换手率排名 / 腾讯报价",
           "url": "https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHQNodeData?node=hs_a&sort=turnoverratio&asc=0&num=5&page=1",
-          "date": null,
-          "fetchedAt": "2026-12-31T08:47:04.661Z",
-          "status": "unavailable",
-          "note": "The operation was aborted due to timeout"
+          "date": "2026-12-31",
+          "fetchedAt": "2026-12-31T10:11:50.100Z",
+          "status": "ready",
+          "note": ""
         },
         {
           "id": "flows",
           "label": "新浪行业资金流",
           "url": "https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/MoneyFlow.ssl_bkzj_bk?paixu=op%2Fturnover&fenlei=0",
-          "date": null,
-          "fetchedAt": "2026-12-31T08:47:04.661Z",
-          "status": "unavailable",
-          "note": "The operation was aborted due to timeout"
+          "date": "2026-12-31",
+          "fetchedAt": "2026-12-31T10:11:50.100Z",
+          "status": "ready",
+          "note": "交易日期按同一来源的逐日历史核对；非主力净流入口径"
         }
       ]
     },
