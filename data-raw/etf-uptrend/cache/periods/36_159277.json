@@ -1,14 +1,14 @@
 {
  "ths_code": "36:159277",
- "fetched_at": "2026-12-31T05:31:42+08:00",
+ "fetched_at": "2027-01-01T05:28:58+08:00",
  "periods": [
   {
    "start_day": "2026-12-18",
-   "end_day": "2026-12-30",
-   "period_rise": 5.51,
-   "period_change": 0.051,
+   "end_day": "2026-12-31",
+   "period_rise": 5.83,
+   "period_change": 0.054,
    "main_amount_in": -385762,
-   "duration": 9,
+   "duration": 10,
    "has_step_signal": false,
    "step_signal_count": 0,
    "step_signal_dates": [],
