@@ -5,10 +5,11 @@ import { companyPath } from '../data/siteMap'
 import { REVENUE_LINKED_KEYS, revenueUnverified } from '../features/screener/metrics'
 import { buildScreenerCsv, downloadCsv } from '../features/screener/csv'
 import { DEFAULT_COLS, PAGE_SIZE, parseScreenerQuery, writeScreenerQuery, type ScreenerQuery } from '../features/screener/query'
-import { METRIC_LABEL, expandRows, filterRows, formatMetric, missingReason, sortRows, type ScreenerRow } from '../features/screener/rows'
+import { METRIC_LABEL, compareMetric, expandRows, filterRows, formatMetric, missingReason, sortRows, type ScreenerRow, type ToUsd } from '../features/screener/rows'
 import { MVP_METRIC_KEYS, type FundamentalsFile, type MvpMetricKey } from '../features/screener/types'
 import { loadDataJson, loadDataset } from '../utils/dataJson'
 import type { DatasetFreshness } from '../utils/datasetEnvelope'
+import { fxRate, loadFxTable, type FxTablePayload } from '../utils/fx'
 import '../styles/screener.css'
 
 interface CompanyIndexFile { items?: Array<{ c: string; m: string }> }
@@ -36,6 +37,8 @@ export default function Screener(): JSX.Element {
   const [freshness, setFreshness] = useState<DatasetFreshness | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [research, setResearch] = useState<Set<string>>(new Set())
+  const [fx, setFx] = useState<FxTablePayload | null>(null)
+  const [fxReady, setFxReady] = useState(false)
   const [drawer, setDrawer] = useState(false)
   const moreRef = useRef<HTMLButtonElement>(null)
 
@@ -46,6 +49,9 @@ export default function Screener(): JSX.Element {
       setFile(result.data)
       setFreshness(result.freshness)
     }).catch(err => { if (live) setError(err instanceof Error ? err.message : '读取失败') })
+    loadFxTable().then(result => {
+      if (live) setFx(result.data)
+    }).catch(() => {}).finally(() => { if (live) setFxReady(true) })
     loadDataJson<CompanyIndexFile>('company-index.json').then(data => {
       if (!live) return
       setResearch(new Set((data.items ?? []).filter(i => i.m === 'us').map(i => i.c)))
@@ -53,11 +59,17 @@ export default function Screener(): JSX.Element {
     return () => { live = false }
   }, [])
 
+  const toUsd = useMemo<ToUsd>(() => ccy => {
+    if (ccy === 'USD') return 1
+    if (!fx) return null
+    return fxRate(fx, ccy, 'USD')?.rate ?? null
+  }, [fx])
+
   const commit = (next: ScreenerQuery | ((current: ScreenerQuery) => ScreenerQuery)) => {
     setParams(prev => writeScreenerQuery(typeof next === 'function' ? next(parseScreenerQuery(prev)) : next), { replace: true })
   }
 
-  const rows = useMemo(() => file ? sortRows(filterRows(expandRows(file), query), query.sort) : [], [file, query])
+  const rows = useMemo(() => file && fxReady ? sortRows(filterRows(expandRows(file), query, toUsd), query.sort, toUsd) : [], [file, fxReady, query, toUsd])
   const pageCount = Math.max(1, Math.ceil(rows.length / PAGE_SIZE))
   const page = Math.min(query.page, pageCount)
   const pageRows = rows.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
@@ -109,12 +121,12 @@ export default function Screener(): JSX.Element {
         <button ref={moreRef} type="button" className="screener-chip" onClick={() => setDrawer(true)}>更多条件</button>
       </div>
       {query.ignored.length > 0 && <Callout>该指标暂未开放：{query.ignored.join('、')}。其余条件仍生效。</Callout>}
-      <p className="screener-note">市值与估值倍数待行情数据许可确认后开放；规模可用营收或公众流通市值筛选。金额列按报告币种原值排序，不折成美元。</p>
+      <p className="screener-note">市值与估值倍数待行情数据许可确认后开放；规模可用营收或公众流通市值筛选。金额列仍显示报告币种；排序和金额门槛按站内汇率表折成美元后比较{fx?.date ? `（汇率表日期 ${fx.date}）` : ''}。各币种按表内该币种最新汇率，日期可以早于表日期。缺汇率的非美元行不进入金额筛选，排序靠后。</p>
       {error && <LoadError detail={error} onRetry={() => window.location.reload()} />}
-      {!error && !file && <p>正在读取全市场财报…</p>}
-      {file && query.view === 'compare' ? (
-        <CompareView rows={compared.length ? compared : pageRows.slice(0, 5)} cols={query.cols} research={research} />
-      ) : file && (
+      {!error && (!file || !fxReady) && <p>正在读取全市场财报…</p>}
+      {file && fxReady && query.view === 'compare' ? (
+        <CompareView rows={compared.length ? compared : pageRows.slice(0, 5)} cols={query.cols} research={research} toUsd={toUsd} />
+      ) : file && fxReady && (
         <>
           <p>{rows.length} 家 · 第 {page} / {pageCount} 页</p>
           {rows.length === 0 ? <EmptyState title="没有符合条件的公司" /> : (
@@ -170,7 +182,7 @@ export default function Screener(): JSX.Element {
         </div>
       )}
       <div className="screener-actions">
-        <button type="button" onClick={exportCsv} disabled={!file}>导出 CSV</button>
+        <button type="button" onClick={exportCsv} disabled={!file || !fxReady}>导出 CSV</button>
         <label>显示列
           <select multiple value={query.cols} onChange={e => {
             const cols = [...e.target.selectedOptions].map(o => o.value).filter((k): k is MvpMetricKey => (MVP_METRIC_KEYS as readonly string[]).includes(k))
@@ -180,7 +192,7 @@ export default function Screener(): JSX.Element {
           </select>
         </label>
       </div>
-      {drawer && file && (
+      {drawer && file && fxReady && (
         <div className="screener-drawer" role="dialog" aria-label="更多条件">
           <fieldset>
             <legend>行业</legend>
@@ -202,7 +214,7 @@ export default function Screener(): JSX.Element {
   )
 }
 
-function CompareView({ rows, cols, research }: { rows: ScreenerRow[]; cols: MvpMetricKey[]; research: Set<string> }): JSX.Element {
+function CompareView({ rows, cols, research, toUsd }: { rows: ScreenerRow[]; cols: MvpMetricKey[]; research: Set<string>; toUsd: ToUsd }): JSX.Element {
   const keys = cols.length ? cols : DEFAULT_COLS
   return (
     <div className="screener-compare">
@@ -215,7 +227,7 @@ function CompareView({ rows, cols, research }: { rows: ScreenerRow[]; cols: MvpM
         </thead>
         <tbody>
           {keys.map(key => {
-            const values = rows.map(r => r.v[key]).filter((v): v is number => v != null)
+            const values = rows.map(r => compareMetric(r, key, toUsd)).filter((v): v is number => v != null)
             const best = values.length ? Math.max(...values) : null
             const worst = values.length ? Math.min(...values) : null
             return (
@@ -223,7 +235,8 @@ function CompareView({ rows, cols, research }: { rows: ScreenerRow[]; cols: MvpM
                 <th>{METRIC_LABEL[key]}</th>
                 {rows.map(row => {
                   const v = row.v[key]
-                  const cls = v != null && best != null && worst != null && best !== worst ? (v === best ? 'screener-best' : v === worst ? 'screener-worst' : '') : ''
+                  const score = compareMetric(row, key, toUsd)
+                  const cls = score != null && best != null && worst != null && best !== worst ? (score === best ? 'screener-best' : score === worst ? 'screener-worst' : '') : ''
                   return (
                     <td key={row.id} className={cls}>
                       {formatMetric(key, v, row.reportCcy)}

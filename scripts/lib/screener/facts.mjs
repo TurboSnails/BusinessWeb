@@ -3,7 +3,7 @@
 // - 期间按天数分类（季度 / 半年累计 / 九个月累计 / 年度，含 52 / 53 周），fy / fp 只作提示；
 // - TTM = 上一财年年度值 + 本年累计 − 上年同期累计，三个分量同科目同单位；累计起点必须对齐财年起点（±7 天）；
 //   某科目凑不齐时整组换下一个优先科目，不跨科目拼；最近一期为年报时取年报值。
-import { FY_START_TOLERANCE_DAYS, PERIOD_DAYS, TRANSITION_FORMS, compareFactPriority, isReportForm } from './fields.mjs'
+import { ANNUAL_FORMS, FY_START_TOLERANCE_DAYS, PERIOD_DAYS, TRANSITION_FORMS, compareFactPriority, isReportForm } from './fields.mjs'
 
 const DAY = 864e5
 export const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / DAY)
@@ -29,31 +29,64 @@ const baseForm = form => String(form ?? '').replace(/\/A$/, '')
  * 一个命名空间（us-gaap / ifrs-full / dei）的事实索引：tag → unit → 去重后的事实（按结束日降序、同结束日按起始日降序）。
  * 每条附 cls（期间分类）。
  */
+const annualForm = form => {
+  const base = String(form ?? '').replace(/\/A$/, '')
+  return ANNUAL_FORMS.includes(base) || base === '10-KT'
+}
+const pickBetter = (prev, r) => {
+  // 定期报告（10-K / 10-Q / 20-F / 40-F / 6-K 及过渡期、修正）里的事实优先；委托书（DEF 14A 的薪酬与业绩表把净利润
+  // 四舍五入到亿）、注册说明书等只在没有定期报告值时补位（新上市公司的上年数只在 S-1 里）
+  const rank = x => (isReportForm(x.form) ? 0 : 1)
+  return !prev || rank(r) < rank(prev) || (rank(r) === rank(prev) && compareFactPriority(r, prev) < 0)
+}
+const sortFacts = best => [...best.values()].map(r => ({ ...r, cls: periodClass(r.start, r.end) }))
+  .sort((a, b) => (a.end === b.end ? String(b.start ?? '').localeCompare(String(a.start ?? '')) : a.end < b.end ? 1 : -1))
+
 export function indexNamespace(ns) {
   const out = new Map()
+  const annual = new Map()
+  const annualByPeriod = new Map()
   for (const [tag, fact] of Object.entries(ns ?? {})) {
     const units = new Map()
+    const annualUnits = new Map()
     for (const [unit, rows] of Object.entries(fact?.units ?? {})) {
       const best = new Map()
+      const bestAnnual = new Map()
       for (const r of rows ?? []) {
         if (!r || typeof r.end !== 'string' || !Number.isFinite(r.val) || typeof r.filed !== 'string') continue
         const key = `${r.start ?? ''}|${r.end}`
-        const prev = best.get(key)
-        // 定期报告（10-K / 10-Q / 20-F / 40-F / 6-K 及过渡期、修正）里的事实优先；委托书（DEF 14A 的薪酬与业绩表把净利润
-        // 四舍五入到亿）、注册说明书等只在没有定期报告值时补位（新上市公司的上年数只在 S-1 里）
-        const rank = x => (isReportForm(x.form) ? 0 : 1)
-        if (!prev || rank(r) < rank(prev) || (rank(r) === rank(prev) && compareFactPriority(r, prev) < 0)) best.set(key, r)
+        if (pickBetter(best.get(key), r)) best.set(key, r)
+        if (!annualForm(r.form)) continue
+        if (pickBetter(bestAnnual.get(key), r)) bestAnnual.set(key, r)
+        const pk = `${unit}|${key}`
+        const bucket = annualByPeriod.get(pk) ?? new Map()
+        const prev = bucket.get(tag)
+        if (!prev || compareFactPriority(r, prev) < 0) bucket.set(tag, { tag, unit, start: r.start ?? '', end: r.end, accn: r.accn ?? '', filed: r.filed, form: r.form ?? '' })
+        annualByPeriod.set(pk, bucket)
       }
-      const list = [...best.values()].map(r => ({ ...r, cls: periodClass(r.start, r.end) }))
-        .sort((a, b) => (a.end === b.end ? String(b.start ?? '').localeCompare(String(a.start ?? '')) : a.end < b.end ? 1 : -1))
-      units.set(unit, list)
+      units.set(unit, sortFacts(best))
+      annualUnits.set(unit, sortFacts(bestAnnual))
     }
     out.set(tag, units)
+    annual.set(tag, annualUnits)
   }
+  Object.defineProperty(out, 'annual', { value: annual })
+  Object.defineProperty(out, 'annualByPeriod', { value: annualByPeriod })
   return out
 }
 
 export const factsOf = (index, tag, unit) => index.get(tag)?.get(unit) ?? []
+export const annualFactsOf = (index, tag, unit) => index.annual?.get(tag)?.get(unit) ?? []
+/** 营收 TTM：该期已有年报营收时，年度分量只用年报表格事实；没有年报时（S-1、6-K）仍用最新事实。累计分量用最新事实。 */
+const ttmFacts = (index, tag, unit, check) => {
+  if (!check) return factsOf(index, tag, unit)
+  const latest = factsOf(index, tag, unit)
+  const yearly = annualFactsOf(index, tag, unit)
+  const covered = f => check.totals.some(t => annualFactsOf(index, t, unit).some(a => a.start === f.start && a.end === f.end))
+  const keys = new Set(yearly.map(f => `${f.start ?? ''}|${f.end}`))
+  return [...latest.filter(f => f.cls !== 'annual' || (!keys.has(`${f.start ?? ''}|${f.end}`) && !covered(f))), ...yearly]
+}
+const annualPart = f => f?.cls === 'annual' && annualForm(f?.form)
 
 /**
  * 财务事实（us-gaap、ifrs-full）里出现过的 accession：判断某次申报是否已入账 companyfacts。
@@ -100,8 +133,37 @@ export const TOTAL_TOLERANCE = 5e-4
 const differs = (a, b) => Math.abs(a - b) > Math.max(Math.abs(a), Math.abs(b)) * TOTAL_TOLERANCE
 
 const samePeriod = (index, tag, unit, f) => factsOf(index, tag, unit).find(x => x.start === f.start && x.end === f.end) ?? null
-/** 同期与 f 不一致的其他总额科目事实 */
-const conflicting = (index, totals, tag, unit, f) => totals.filter(t => t !== tag).map(t => samePeriod(index, t, unit, f)).filter(o => o && differs(o.val, f.val))
+const sameAnnualPeriod = (index, tag, unit, f) => annualFactsOf(index, tag, unit).find(x => x.start === f.start && x.end === f.end) ?? null
+const periodBucket = (index, unit, f) => index.annualByPeriod?.get(`${unit}|${f.start ?? ''}|${f.end}`)
+/** 该期总额科目里最晚的一份年报。后来的 10-Q 比较栏不改变年报范围。 */
+function latestAnnualTotal(index, totals, unit, f) {
+  const bucket = periodBucket(index, unit, f)
+  if (!bucket) return null
+  let best = null
+  for (const tag of totals) {
+    const row = bucket.get(tag)
+    if (row && (!best || compareFactPriority(row, best) < 0)) best = row
+  }
+  return best
+}
+/** 旧科目只有在更晚的年报重述了该期、且该年报不再包含这个科目时，才算离开同一次申报的范围。同日 /A 按 compareFactPriority 算更晚。 */
+const inScope = (index, totals, tag, unit, f) => {
+  if (f?.cls !== 'annual' && periodClass(f?.start, f?.end) !== 'annual') return true
+  const latest = latestAnnualTotal(index, totals, unit, f)
+  if (!latest || !f?.filed || compareFactPriority(f, latest) <= 0) return true
+  return periodBucket(index, unit, f)?.get(tag)?.accn === latest.accn
+}
+const scopedPeriod = (index, totals, tag, unit, f, annual = false) => {
+  const o = (annual ? sameAnnualPeriod : samePeriod)(index, tag, unit, f)
+  return o && inScope(index, totals, tag, unit, o) ? o : null
+}
+/** 总额科目先丢掉离开最新年报范围的事实，再做勾稽和取大。离开范围不等于被勾稽否决。年报序列用年报表格事实，不被后来的 10-Q 比较栏盖掉。 */
+const scopedFacts = (index, totals, tag, unit, annual = false) => {
+  const list = annual ? annualFactsOf(index, tag, unit) : factsOf(index, tag, unit)
+  return totals?.includes(tag) ? list.filter(f => inScope(index, totals, tag, unit, f)) : list
+}
+/** 同期与 f 不一致、且仍属于该期最新申报范围的其他总额科目事实 */
+const conflicting = (index, totals, tag, unit, f, annual = false) => totals.filter(t => t !== tag).map(t => scopedPeriod(index, totals, t, unit, f, annual)).filter(o => o && differs(o.val, f.val))
 
 /**
  * 同一期间损益表勾稽出的营收，返回 [{ value, strong }]。ties = { income, totalCosts, opex, gross, cost }。
@@ -115,9 +177,9 @@ const conflicting = (index, totals, tag, unit, f) => totals.filter(t => t !== ta
  *  - 有毛利却没有营业成本、或有毛利与营业成本但闭合不了：没有强证据。
  *  - 多组强证据指向不同的值时全部作废（证据冲突，按没有证据处理：取同期总额候选的最大值，见 totalStatus）。
  */
-export function tieValues(index, ties, unit, f) {
+export function tieValues(index, ties, unit, f, annual = false) {
   if (!ties || Array.isArray(ties)) return []
-  const at = tag => (tag ? samePeriod(index, tag, unit, f)?.val ?? null : null)
+  const at = tag => (tag ? (annual ? sameAnnualPeriod : samePeriod)(index, tag, unit, f)?.val ?? null : null)
   const gp = at(ties.gross), oi = at(ties.income)
   const costs = [...new Set((ties.cost ?? []).map(at).filter(v => v != null))]
   const out = gp == null ? [] : costs.map(c => ({ value: gp + c, strong: false }))
@@ -151,10 +213,11 @@ export function tieValues(index, ties, unit, f) {
  *    合并总额不会小于它的组成部分（合同收入、分部栏）；行置 REVENUE_UNVERIFIED（营收口径待核）。第 3 轮后只有局部营业
  *    费用的报表（资管、Kopin 式）按优先级会取到较窄的值，进了排序、筛选与增长率。
  */
-export function totalStatus(index, { totals, ties }, tag, unit, f) {
-  const others = conflicting(index, totals, tag, unit, f)
+export function totalStatus(index, { totals, ties }, tag, unit, f, annual = false) {
+  if (!inScope(index, totals, tag, unit, f)) return 'rejected'
+  const others = conflicting(index, totals, tag, unit, f, annual)
   if (!others.length) return 'ok'
-  const tv = tieValues(index, ties, unit, f)
+  const tv = tieValues(index, ties, unit, f, annual)
   const tied = (v, strong) => tv.some(t => (!strong || t.strong) && !differs(t.value, v))
   if (tied(f.val, true)) return 'ok'
   if (others.some(o => tied(o.val, true))) return 'rejected'
@@ -165,14 +228,14 @@ export function totalStatus(index, { totals, ties }, tag, unit, f) {
 }
 
 /** 这一期的总额冲突有没有被独立确认。后备科目发布时要把未确认的冲突带上，不能标 plain。 */
-function periodConflictCarried(index, check, unit, f) {
+function periodConflictCarried(index, check, unit, f, annual = false) {
   const found = []
   for (const tag of check.totals) {
-    const o = samePeriod(index, tag, unit, f)
+    const o = scopedPeriod(index, check.totals, tag, unit, f, annual)
     if (o) found.push({ tag, f: o })
   }
   if (found.length < 2 || !found.some((a, i) => found.slice(i + 1).some(b => differs(a.f.val, b.f.val)))) return false
-  const statuses = found.map(x => totalStatus(index, check, x.tag, unit, x.f))
+  const statuses = found.map(x => totalStatus(index, check, x.tag, unit, x.f, annual))
   if (statuses.includes('ambiguous')) return true
   const confirmed = found.filter((_, i) => statuses[i] === 'ok')
   return !(confirmed.length === 1 && !differs(confirmed[0].f.val, f.val))
@@ -195,17 +258,20 @@ export function ttmByPriority(index, tags, unit, end, { check = null } = {}) {
   for (const tag of tags) {
     const isTotal = !!check?.totals.includes(tag)
     if (rejected && !isTotal) continue
-    const r = ttmForTag(factsOf(index, tag, unit), end)
+    const r = ttmForTag(ttmFacts(index, tag, unit, check), end)
+    // 被排除的年度值仍用原来的日期判断累计起点是否对齐财年；只是不参加 TTM 计算。
+    if (check && r.misaligned && !ttmForTag(factsOf(index, tag, unit), end).misaligned) r.misaligned = false
+    if (isTotal && r.value != null && r.parts.some(p => !inScope(index, check.totals, tag, unit, p))) { misaligned ||= r.misaligned; continue }
     if (r.value != null) {
       if (isTotal) {
-        const status = r.parts.map(p => totalStatus(index, check, tag, unit, p))
+        const status = r.parts.map(p => totalStatus(index, check, tag, unit, p, annualPart(p)))
         if (status.includes('rejected')) { rejected = true; continue }
         if (rejected && status.some(x => x !== 'ok')) continue
         if (status.includes('ambiguous')) return { ...maxTotalTtm(index, check, unit, end), misaligned, basis: 'max', unverified: true }
-        const conflict = rejected || r.parts.some(p => conflicting(index, check.totals, tag, unit, p).length)
+        const conflict = rejected || r.parts.some(p => conflicting(index, check.totals, tag, unit, p, annualPart(p)).length)
         return { ...r, tag, basis: conflict ? 'evidence' : 'plain' }
       }
-      const carried = check && r.parts.some(p => periodConflictCarried(index, check, unit, p))
+      const carried = check && r.parts.some(p => periodConflictCarried(index, check, unit, p, annualPart(p)))
       return carried ? { ...r, tag, basis: 'max', unverified: true } : { ...r, tag, basis: 'plain' }
     }
     misaligned ||= r.misaligned
@@ -217,8 +283,8 @@ export function ttmByPriority(index, tags, unit, end, { check = null } = {}) {
 function maxTotalTtm(index, check, unit, end) {
   let best = null
   for (const tag of check.totals) {
-    const r = ttmForTag(factsOf(index, tag, unit), end)
-    if (r.value == null || r.parts.some(p => totalStatus(index, check, tag, unit, p) === 'rejected')) continue
+    const r = ttmForTag(ttmFacts(index, tag, unit, check), end)
+    if (r.value == null || r.parts.some(p => !inScope(index, check.totals, tag, unit, p) || totalStatus(index, check, tag, unit, p, annualPart(p)) === 'rejected')) continue
     if (!best || r.value > best.value) best = { ...r, tag }
   }
   return best
@@ -238,31 +304,31 @@ export function instantAt(index, tags, unit, end, tol = 0) {
  * check（营收的合并口径校验）：选中的 totals 科目被判 rejected 时改用同期勾稽得上的另一个总额科目（没有就这一年为空）。
  * 'ambiguous'（候选冲突、没有证据，复审第 4 轮）：取同期未被否决的年报类总额候选里的最大值，带 unverified: true。
  * 被否决又没有替代：留成占位 { end, val: null, unverified: true, stop: true }，连续财年到这一年为止（与此前把这一年从
- * 序列里去掉的结果相同）。序列里每项带 tag 与 basis（含义同 ttmByPriority）。
+ * 序列里去掉的结果相同）。离开最新年报范围的旧总额科目先排除，不走否决替代路径。序列里每项带 tag 与 basis（含义同 ttmByPriority）。
  */
 export function annualSeries(index, tags, unit, annualForms, { check = null } = {}) {
   const ok = f => f.cls === 'annual' && annualForms.includes(baseForm(f.form))
   const byEnd = new Map()
   for (const tag of tags) {
-    for (const f of factsOf(index, tag, unit)) if (ok(f) && !byEnd.has(f.end)) byEnd.set(f.end, { f, tag })
+    for (const f of (check ? scopedFacts(index, check.totals, tag, unit, true) : annualFactsOf(index, tag, unit))) if (ok(f) && !byEnd.has(f.end)) byEnd.set(f.end, { f, tag })
   }
   const out = []
   for (const { f, tag } of byEnd.values()) {
     if (!check?.totals.includes(tag)) {
-      const carried = !!check && periodConflictCarried(index, check, unit, f)
+      const carried = !!check && periodConflictCarried(index, check, unit, f, true)
       out.push(carried ? { ...f, tag, basis: 'max', unverified: true } : { ...f, tag, basis: 'plain' })
       continue
     }
-    const status = totalStatus(index, check, tag, unit, f)
-    if (status === 'ok') { out.push({ ...f, tag, basis: conflicting(index, check.totals, tag, unit, f).length ? 'evidence' : 'plain' }); continue }
+    const status = totalStatus(index, check, tag, unit, f, true)
+    if (status === 'ok') { out.push({ ...f, tag, basis: conflicting(index, check.totals, tag, unit, f, true).length ? 'evidence' : 'plain' }); continue }
     if (status === 'ambiguous') {
-      const [t, best] = check.totals.map(t => [t, t === tag ? f : samePeriod(index, t, unit, f)])
-        .filter(([t, o]) => o && ok(o) && totalStatus(index, check, t, unit, o) !== 'rejected')
+      const [t, best] = check.totals.map(t => [t, t === tag ? f : scopedPeriod(index, check.totals, t, unit, f, true)])
+        .filter(([t, o]) => o && ok(o) && totalStatus(index, check, t, unit, o, true) !== 'rejected')
         .reduce((a, b) => (b[1].val > a[1].val ? b : a))
       out.push({ ...best, tag: t, basis: 'max', unverified: true })
       continue
     }
-    const alt = check.totals.filter(t => t !== tag).map(t => [t, samePeriod(index, t, unit, f)]).find(([t, o]) => o && ok(o) && totalStatus(index, check, t, unit, o) === 'ok')
+    const alt = check.totals.filter(t => t !== tag).map(t => [t, scopedPeriod(index, check.totals, t, unit, f, true)]).find(([t, o]) => o && ok(o) && totalStatus(index, check, t, unit, o, true) === 'ok')
     out.push(alt ? { ...alt[1], tag: alt[0], basis: 'evidence' } : { start: f.start, end: f.end, cls: f.cls, val: null, unverified: true, stop: true })
   }
   return out.sort((a, b) => (a.end < b.end ? 1 : -1))

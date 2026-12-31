@@ -36,6 +36,18 @@ export const METRIC_LABEL: Record<MvpMetricKey, string> = {
 
 const RATIO = new Set<MvpMetricKey>(['grossMargin', 'opMargin', 'netMargin', 'roe', 'roa', 'debtRatio', 'revenueYoY', 'netIncomeYoY', 'epsYoY', 'revenueCagr3y', 'epsCagr3y'])
 const MONEY = new Set<MvpMetricKey>(['revenue', 'grossProfit', 'operatingIncome', 'netIncome', 'ocf', 'capex', 'dividendsPaid', 'buybacks', 'totalAssets', 'totalLiabilities', 'equity', 'cashAndSti', 'totalDebt', 'preferred', 'minority', 'equityPrior', 'totalAssetsPrior', 'publicFloat', 'fcf', 'revenueFy0', 'revenueFy1', 'revenueFy2', 'revenueFy3', 'netIncomeFy0', 'netIncomeFy1', 'netIncomeFy2', 'netIncomeFy3'])
+/** 报告币种金额和每股收益：排序、筛选前折成美元。公众流通市值本身已是美元。 */
+const REPORT_AMOUNT = new Set<MvpMetricKey>([...MONEY].filter(k => k !== 'publicFloat').concat('epsDilutedFy'))
+
+export type ToUsd = (ccy: string) => number | null
+
+/** 排序和筛选使用的可比值。展示仍用报告币种原值。缺汇率时非美元金额视为不可比。 */
+export function compareMetric(row: ScreenerRow, key: MvpMetricKey, toUsd?: ToUsd | null): number | null {
+  const value = row.v[key] ?? null
+  if (value == null || !REPORT_AMOUNT.has(key) || row.reportCcy === 'USD') return value
+  const rate = toUsd?.(row.reportCcy) ?? null
+  return rate != null && rate > 0 ? value * rate : null
+}
 
 export function expandRows(file: FundamentalsFile): ScreenerRow[] {
   const n = file.rows.id.length
@@ -67,7 +79,7 @@ export function expandRows(file: FundamentalsFile): ScreenerRow[] {
   return out
 }
 
-export function filterRows(rows: ScreenerRow[], query: ScreenerQuery): ScreenerRow[] {
+export function filterRows(rows: ScreenerRow[], query: ScreenerQuery, toUsd?: ToUsd | null): ScreenerRow[] {
   const q = query.q.toLowerCase()
   return rows.filter(row => {
     if (!query.shells && (row.flags & SCREENER_FLAG.SHELL)) return false
@@ -75,17 +87,17 @@ export function filterRows(rows: ScreenerRow[], query: ScreenerQuery): ScreenerR
     if (query.unverified === 'only' && !revenueUnverified(row.flags)) return false
     if (query.unverified === 'hide' && revenueUnverified(row.flags)) return false
     if (q && !row.name.toLowerCase().includes(q) && !row.tickers.some(t => t.toLowerCase().includes(q)) && !row.id.toLowerCase().includes(q)) return false
-    return query.filters.every(f => matchesFilter(row.v[f.key] ?? null, f))
+    return query.filters.every(f => matchesFilter(compareMetric(row, f.key, toUsd), f))
   })
 }
 
-export function sortRows(rows: ScreenerRow[], sort: string): ScreenerRow[] {
+export function sortRows(rows: ScreenerRow[], sort: string, toUsd?: ToUsd | null): ScreenerRow[] {
   const desc = sort.startsWith('-')
   const key = sort.replace(/^-/, '')
   const copy = [...rows]
   copy.sort((a, b) => {
-    const av = key === 'name' ? a.name : key === 'ticker' ? (a.tickers[0] ?? a.id) : a.v[key as MvpMetricKey] ?? null
-    const bv = key === 'name' ? b.name : key === 'ticker' ? (b.tickers[0] ?? b.id) : b.v[key as MvpMetricKey] ?? null
+    const av = key === 'name' ? a.name : key === 'ticker' ? (a.tickers[0] ?? a.id) : compareMetric(a, key as MvpMetricKey, toUsd)
+    const bv = key === 'name' ? b.name : key === 'ticker' ? (b.tickers[0] ?? b.id) : compareMetric(b, key as MvpMetricKey, toUsd)
     if (av == null && bv == null) return a.id < b.id ? -1 : 1
     if (av == null) return 1
     if (bv == null) return -1

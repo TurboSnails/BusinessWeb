@@ -75,7 +75,7 @@ export const MVP_FIELDS = Object.freeze([
     // 分部栏报在 Revenues 下，比合并营收小；Hasbro、Otter Tail 的 Revenues 与损益表合计不符），用同期损益表勾稽
     // （ties：营业利润 + 成本费用在确认覆盖全部营业成本时为强勾稽；毛利 + 营业成本为弱勾稽，只否决比它小的值）判断哪个是合并总额：
     // 优先科目被否决时继续找排在后面、每个分量都勾稽得上的总额科目；找不到时 TTM 留空，不落到后面的后备科目。都勾稽不上（没有证据）时
-    // 复审第 4 轮起取同期总额候选的最大值（合并总额不小于组成部分；「无证据即留空」会清空沃尔玛、雪佛龙等 245 家的正确值），
+    // 复审第 4 轮起取同期总额候选的最大值（合并总额不小于组成部分；「无证据即留空」会清空沃尔玛、雪佛龙等 245 家的正确值）。比较前看该期最晚一份年报：这份年报不再包含的旧总额科目先排除，再做勾稽和取大，避免把出售业务前的合同收入和重述后的持续经营收入放在一起。
     // 行置 REVENUE_UNVERIFIED；营收同比、CAGR 两端科目不同、或一端是这种最大值一端是证据确认值时为 null。年报序列逐年同样处理。
     totals: T(['Revenues', 'RevenueFromContractWithCustomerExcludingAssessedTax', 'SalesRevenueNet'], ['Revenue', 'RevenueFromContractsWithCustomers']),
     // ties（复审第 3 轮修订）：强证据只来自能独立闭合的报表关系，见 facts.mjs tieValues——毛利与营业成本都在时，营业利润 + 费用
