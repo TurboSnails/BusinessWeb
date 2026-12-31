@@ -47,6 +47,8 @@ export const WORKFLOWS = Object.freeze({
   'fx-rates.yml': { skipIfSucceededWithinMinutes: RECENT_MINUTES },
   // 财经热点：每天北京 07:30、19:30 两档（两条 Vercel Cron，各每天一次）；GitHub 兜底晚 40 分钟
   'finance-news.yml': { skipIfSucceededWithinMinutes: RECENT_MINUTES, ignoreScheduledRuns: true },
+  // 美股选股器财报：UTC 09:00 主跑，13:00 兜底看水位是否落后
+  'screener-us.yml': { skipIfSucceededWithinMinutes: RECENT_MINUTES, ignoreScheduledRuns: true },
 })
 
 const ACTIVE = new Set(['queued', 'in_progress', 'waiting', 'requested', 'pending'])

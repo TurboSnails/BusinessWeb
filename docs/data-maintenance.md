@@ -255,6 +255,7 @@ uv run pytest -q tests/test_fq_site.py
 | `daily-analysis-snapshot` | Vercel Cron 08:00、10:00 UTC＋GitHub 兜底 2 次 | 1 | 2 | 是；收盘后 |
 | `market-cycle`（`data(cycle)`） | 07:15、19:15 UTC＋push（路径较宽） | 5 | 9 | 是；日频 |
 | `dcf-prefill`（`data(dcf)`） | 22:30、09:30 UTC＋push | 2 | 7 | 是；日频 |
+| `screener-us`（`data(screener-us)`） | Vercel Cron 09:00、13:00 UTC＋GitHub 同两档；13:00 水位未落后则跳过 | 至多 1 | 至多 1 | 是；SEC 营业日，滞后 4 个日历日 |
 | `etf-technical` / `etf-timing-shadow` | 各 2 次排程＋Vercel Cron | 3 / 3 | 3 / 1 | 是；日频 |
 | 其余约 25 个（宏观、公司行情、财报、息差、前推记录、美股扫描等） | 多为每天 1 次 | 合计 10 | 合计 11 | 是；日频或更低 |
 | **合计** | | **67** | **74** | 周末 11-28 窗口 13 |
@@ -262,13 +263,14 @@ uv run pytest -q tests/test_fq_site.py
 - `turbulence-mf-forward`（`data(turbulence-mf-forward)`，L-138）：每月 1–15 日 UTC 23:45、2–16 日 UTC 14:00；只在上月收完且上月末正式定档后写一次（通常每月 1 次提交），其余运行没有变化不提交。
 - `l077k2-forward`（`data(l077k2-forward)`，L-141）：每月 1–15 日 UTC 23:50、2–16 日 UTC 14:05（排在 L-138 之后、同并发组）；只在上月收完且上月末正式定档后写一次（通常每月 1 次提交），其余运行没有变化不提交。
 - `finance-news`（`data(finance-news)`，2026-12-18 起，「财经热点」`/invest/news`；同一次运行还更新「宏观数据日历」`/invest/macro-calendar` 的 `macro-calendar.json`，日历失败不挡新闻）：Vercel Cron 北京 07:30、19:30 各一次准点派发（`cron-dispatch` 30 分钟去重），GitHub 排程晚 40 分钟兜底；每档至多 1 次提交与 1 次 Pages 派发，Vercel 按至多 2 个独立数据批次预算。见闻接口全失败时不写文件、工作流失败；单接口失败保留上一版（`carried`）。改分类规则后用 `node scripts/finance-news.mjs --reclassify` 离线重算，不请求源站；首抓或断档用 `--backfill`（快讯最多 45 页）。
+- `screener-us`（`data(screener-us)`，「全市场选股」`/invest/screener`）：Vercel Cron UTC 09:00 主跑、13:00 兜底；GitHub 同两档排程。兜底先跑 `node scripts/screener-us.mjs --check-behind`，水位已跟上最近已落地营业日就结束。提交白名单只有 `public/data/screener/us-fundamentals.json`、`us-securities.json` 和 `data-raw/screener-us/edgar-state.json`。失败不改这三份文件。`asOf` 是 `edgarCutoff`，允许滞后 4 个日历日。估值行情列等 LIC-USQ，本作业不取报价。Actions 需要密钥 `SEC_USER_AGENT`。当前快照（水位 2026-12-18）：`us-fundamentals.json` 2,587,059 字节（gzip 753,118），`us-securities.json` 1,006,326 字节（gzip 144,465）。CI 耗时等首次 Actions 跑完再补。
 - `erp-rsrs-forward`（`data(erp-rsrs-forward)`）：工作日北京 19:50、23:30 与次日 07:30 各一次，只在有新收盘行时提交（每个交易日约 1 次）；月末那天等 L-057 写入当月 ERP。
 - L-139 转债「模型价 + 双低」前推（`cbond-bsdl-forward.yml`，比 L-093 晚 5 分钟、同并发组）：月末排序要取 121 天的数据中心逐日转债、个股估值表正股收盘与 Shibor 3M，单次约 3–5 分钟；个股估值表当天没更新到 90% 正股就不排序、等下一次（成交日 13:35 是最后一次），证据留档在 `data-raw/cbond-bsdl-forward/raw/`。
 
 **浪费从哪来**：①只改了时间戳的提交 25 / 198（11-27 至 12-01，`cn-market` 7、`jixing` 7、`market-mood`/`ths-mood` 6）；②GitHub 排程实际迟到 10–13 小时（如 `daily-analysis` 07:35 的兜底在 20:28 UTC 才跑），迟到的每日分析兜底完成后又把 5 个页签工作流连带跑一遍，各提交一次（隔夜行情、时间戳）；③今天几星、同花顺各 4 次晚间兜底全挤到次日上午，几乎每次都提交；④开发日改脚本触发的 push 重跑（11-30 约 20 次）。
 
 **规则（2026-12-01 起）**：
-1. **时间戳闸门** `scripts/data-commit-gate.mjs`：11 个高频数据工作流（`daily-analysis-snapshot`、`jixing-tabs`、`ths-tabs`、`kpl-tabs`、`market-mood`、`ths-mood`、`cn-market`、`dcf-prefill`、`etf-technical`、`etf-timing-shadow`、`market-cycle`）在 `git add` 之后、`git commit` 之前调用：暂存区里只有 `generatedAt`／`updatedAt`／`fetchedAt`／`checkedAt`／`capturedAt` 字符串变化、且旧时间戳不到 20 小时 → 退出码 10，`git reset` 后不提交、不派发 Pages（工作区文件保留，末尾的产物检查照常读）。旧时间戳满 20 小时仍提交一次（心跳），页面「N 天未更新」与巡检不会误报；新增/删除文件、非 JSON、解析失败、任何实质变化一律提交。巡检（`data-freshness-check.mjs`）与产物检查只看观测日期，阈值不变。
+1. **时间戳闸门** `scripts/data-commit-gate.mjs`：12 个高频数据工作流（`daily-analysis-snapshot`、`jixing-tabs`、`ths-tabs`、`kpl-tabs`、`market-mood`、`ths-mood`、`cn-market`、`dcf-prefill`、`etf-technical`、`etf-timing-shadow`、`market-cycle`、`screener-us`）在 `git add` 之后、`git commit` 之前调用：暂存区里只有 `generatedAt`／`updatedAt`／`fetchedAt`／`checkedAt`／`capturedAt` 字符串变化、且旧时间戳不到 20 小时 → 退出码 10，`git reset` 后不提交、不派发 Pages（工作区文件保留，末尾的产物检查照常读）。旧时间戳满 20 小时仍提交一次（心跳），页面「N 天未更新」与巡检不会误报；新增/删除文件、非 JSON、解析失败、任何实质变化一律提交。巡检（`data-freshness-check.mjs`）与产物检查只看观测日期，阈值不变。
 2. **只接准点链路**：五个页签/情绪工作流的 `workflow_run` 只接 `workflow_dispatch`（Vercel Cron 准点派发，北京约 16:45、18:10）或手动触发的每日分析，不接它迟到的 GitHub 兜底排程（job `if:`）；`cn-market` 只接由准点链路或手动触发的短线情绪，短线情绪的兜底排程、push 运行、被跳过的运行都不再连带。各工作流自己的兜底排程不变；Vercel Cron 失灵时退化为只靠这些兜底（与此前迟到兜底的效果相同）。
 3. **兜底排程减半**：今天几星、同花顺页签删掉北京 20:30、22:30 两次，均保留北京 18:30 的兜底。同花顺末次为 23:30，今天几星末次为 23:55，各自与产物检查 `readyAfter` 对齐。按实际迟到，保留的两次多在次日早上与中午跑，仍能接国证凌晨后发布的估值。
 

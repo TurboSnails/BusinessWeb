@@ -73,6 +73,7 @@ const EXACT: Record<string, RouteSeo> = {
   '/invest/review': { title: '复盘：还要补什么｜改进清单做到哪了', description: '列过的 8 件改进做到哪了，再按复查日回头看自己写过的投资决定。不构成投资建议。', noindex: true },
   '/invest/cbond-double-low-guide': { title: '可转债双低 · 操作指南', description: '按 L-093 的月末名单换算整手和调仓差额，核对强赎与到期风险，下载调仓日历。' },
   '/invest/fundamental-quant': { title: '基本面量化｜A 股全市场选股器、因子证据与策略回测', description: '用事先写定的基本面规则给全 A 股打分：价值、质量、成长、盈余惊喜等 13 个因子的行业内位置，8 套规则的历史证据、扣成本回测、回撤与月度前推跟踪。' },
+  '/invest/screener': { title: '全市场选股｜美股 SEC 财务筛选', description: '按营收、利润率、增长、现金流和公众流通市值筛选美股。数据来自 SEC EDGAR。市值与估值倍数待行情许可确认后开放。不构成买卖建议。' },
   '/invest/bond-fund-report': { title: '债基研究报告｜1—3 年持有', description: '2026 年 10 月债券基金研究报告存档，整理中短债、纯债与二级债基的历史数据和风险。原文数据未逐条复核。', noindex: true },
   '/invest/national-team': { title: '国家队持仓｜汇金、证金、社保的 A 股持仓', description: '按报告期追踪中央汇金、证金公司、社保基金等持有的 A 股：机构、行业、个股持仓与季度变化。' },
   // 对他人公开视频的整理，含未核实的说法，不交给搜索引擎

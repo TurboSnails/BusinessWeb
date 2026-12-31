@@ -56,6 +56,8 @@
     { "path": "/api/market-data/candidate-alerts-digest?strategy=1", "schedule": "0 0 * * *" },
     { "path": "/api/market-data/cron-dispatch?workflow=earnings-calendar.yml", "schedule": "0 23 * * *" },
     { "path": "/api/market-data/cron-dispatch?workflow=dcf-prefill.yml", "schedule": "0 23 * * 1-5" },
+    { "path": "/api/market-data/cron-dispatch?workflow=screener-us.yml", "schedule": "0 9 * * *" },
+    { "path": "/api/market-data/cron-dispatch?workflow=screener-us.yml", "schedule": "0 13 * * *" },
     { "path": "/api/market-data/candidate-alerts-digest?weekly=1", "schedule": "0 0 * * 1" }
   ],
   "rewrites": [

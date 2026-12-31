@@ -75,7 +75,7 @@ const wf = name => readFileSync(join(REPO, '.github/workflows', `${name}.yml`), 
 const job = name => Object.values(YAML.parse(wf(name)).jobs)[0]
 
 test('高频数据工作流在 git commit 之前过闸门，跳过时 reset 暂存区且不派发 Pages', () => {
-  const gated = ['daily-analysis-snapshot', 'jixing-tabs', 'ths-tabs', 'kpl-tabs', 'market-mood', 'ths-mood', 'cn-market', 'dcf-prefill', 'etf-technical', 'etf-timing-shadow', 'market-cycle']
+  const gated = ['daily-analysis-snapshot', 'jixing-tabs', 'ths-tabs', 'kpl-tabs', 'market-mood', 'ths-mood', 'cn-market', 'dcf-prefill', 'etf-technical', 'etf-timing-shadow', 'market-cycle', 'screener-us']
   for (const name of gated) {
     const step = job(name).steps.find(s => typeof s.run === 'string' && /git commit -m/.test(s.run))
     assert.ok(step, `${name} 有提交步骤`)

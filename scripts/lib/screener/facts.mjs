@@ -144,7 +144,8 @@ export function tieValues(index, ties, unit, f) {
  * 合并口径校验（营收）：某总额科目在期间 f 的值，与同期其他总额科目（totals）不一致时，用损益表勾稽判断哪个是合并总额。
  * 强勾稽（见 tieValues：能独立闭合的报表关系）能确认合计；弱勾稽（毛利 + 营业成本）只能确认
  * 「算毛利用的那行」——它可能是不含其他收入的净销售额（Dollar Tree），所以只用来否决比它小的值（分部、口径更窄）。
- *  - 'ok'：同期没有不一致的总额科目，或本值强勾稽得上，或本值弱勾稽得上且没有别的强勾稽；
+ *  - 'ok'：同期没有不一致的总额科目，或本值强勾稽得上；弱勾稽只在本值等于勾稽值、且没有更大的冲突候选时，
+ *    才确认「更小的候选已被否决、本值是剩下的最大候选」（NetApp 式）。弱勾稽命中较小值时，更大候选仍在，不算确认；
  *  - 'rejected'：另一个不一致的总额科目强勾稽得上，或它弱勾稽得上且比本值大（本值是分部或口径更窄的值）；
  *  - 'ambiguous'：没有勾稽证据。复审第 4 轮起不再按冻结的科目优先级取值，改取同期总额候选（未被否决的）中的最大值——
  *    合并总额不会小于它的组成部分（合同收入、分部栏）；行置 REVENUE_UNVERIFIED（营收口径待核）。第 3 轮后只有局部营业
@@ -157,9 +158,24 @@ export function totalStatus(index, { totals, ties }, tag, unit, f) {
   const tied = (v, strong) => tv.some(t => (!strong || t.strong) && !differs(t.value, v))
   if (tied(f.val, true)) return 'ok'
   if (others.some(o => tied(o.val, true))) return 'rejected'
-  if (tied(f.val, false)) return 'ok'
   if (others.some(o => o.val > f.val && tied(o.val, false))) return 'rejected'
+  // 弱勾稽只否决更小的候选。本值对得上且没有更大冲突时，剩下的就是这一个最大候选。
+  if (tied(f.val, false) && !others.some(o => o.val > f.val)) return 'ok'
   return 'ambiguous'
+}
+
+/** 这一期的总额冲突有没有被独立确认。后备科目发布时要把未确认的冲突带上，不能标 plain。 */
+function periodConflictCarried(index, check, unit, f) {
+  const found = []
+  for (const tag of check.totals) {
+    const o = samePeriod(index, tag, unit, f)
+    if (o) found.push({ tag, f: o })
+  }
+  if (found.length < 2 || !found.some((a, i) => found.slice(i + 1).some(b => differs(a.f.val, b.f.val)))) return false
+  const statuses = found.map(x => totalStatus(index, check, x.tag, unit, x.f))
+  if (statuses.includes('ambiguous')) return true
+  const confirmed = found.filter((_, i) => statuses[i] === 'ok')
+  return !(confirmed.length === 1 && !differs(confirmed[0].f.val, f.val))
 }
 
 /**
@@ -189,7 +205,8 @@ export function ttmByPriority(index, tags, unit, end, { check = null } = {}) {
         const conflict = rejected || r.parts.some(p => conflicting(index, check.totals, tag, unit, p).length)
         return { ...r, tag, basis: conflict ? 'evidence' : 'plain' }
       }
-      return { ...r, tag, basis: 'plain' }
+      const carried = check && r.parts.some(p => periodConflictCarried(index, check, unit, p))
+      return carried ? { ...r, tag, basis: 'max', unverified: true } : { ...r, tag, basis: 'plain' }
     }
     misaligned ||= r.misaligned
   }
@@ -231,7 +248,11 @@ export function annualSeries(index, tags, unit, annualForms, { check = null } = 
   }
   const out = []
   for (const { f, tag } of byEnd.values()) {
-    if (!check?.totals.includes(tag)) { out.push({ ...f, tag, basis: 'plain' }); continue }
+    if (!check?.totals.includes(tag)) {
+      const carried = !!check && periodConflictCarried(index, check, unit, f)
+      out.push(carried ? { ...f, tag, basis: 'max', unverified: true } : { ...f, tag, basis: 'plain' })
+      continue
+    }
     const status = totalStatus(index, check, tag, unit, f)
     if (status === 'ok') { out.push({ ...f, tag, basis: conflicting(index, check.totals, tag, unit, f).length ? 'evidence' : 'plain' }); continue }
     if (status === 'ambiguous') {

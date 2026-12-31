@@ -1,0 +1,75 @@
+name: Update US screener
+
+# 全市场选股 /invest/screener 的美股 SEC 财报。主跑 UTC 09:00；UTC 13:00 只在水位落后最近已落地营业日时补跑。
+# Vercel Cron 经 cron-dispatch 准点派发。估值行情作业等 LIC-USQ，本工作流不取报价。
+
+on:
+  schedule:
+    - cron: '0 9 * * *'
+    - cron: '0 13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: screener-us
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - uses: actions/cache@v6
+        with:
+          path: .cache/screener-us-staging
+          key: screener-us-${{ github.run_id }}
+          restore-keys: screener-us-
+      - name: Skip backup when the watermark is current
+        id: backup
+        if: github.event_name == 'schedule' && github.event.schedule == '0 13 * * *'
+        run: |
+          set -euo pipefail
+          out=$(node scripts/screener-us.mjs --check-behind)
+          echo "$out"
+          if printf '%s\n' "$out" | grep -q 'behind=false'; then
+            echo 'skip=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Refresh SEC fundamentals
+        if: steps.backup.outputs.skip != 'true'
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: node scripts/screener-us.mjs --staging-dir .cache/screener-us-staging
+      - name: Commit if changed
+        id: commit
+        if: steps.backup.outputs.skip != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- public/data/screener/us-fundamentals.json public/data/screener/us-securities.json data-raw/screener-us/edgar-state.json
+          if git diff --cached --quiet; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          gate=0; node scripts/data-commit-gate.mjs || gate=$?
+          if [ "$gate" = 10 ]; then git reset -q; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "data(screener-us): 更新美股财报 $(TZ=Asia/Shanghai date '+%Y-%m-%d')"
+          GIT_PUSH_RETRY_STRATEGY=theirs bash scripts/git-push-retry.sh
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+      - name: Deploy GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

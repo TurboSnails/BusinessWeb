@@ -1,5 +1,6 @@
 import React from 'react'
 import { useSearchParams } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { Page, PageTabs } from '../components/ui'
 import { EvidenceTab } from '../features/fundamental-quant/evidence/EvidenceTab'
 import { ForwardTab } from '../features/fundamental-quant/forward/ForwardTab'
@@ -36,6 +37,7 @@ export default function FundamentalQuant(): JSX.Element {
   return (
     <Page className="fq-page">
       <h1 className="visually-hidden">基本面量化</h1>
+      <p>美股财务筛选见 <Link to="/invest/screener">全市场选股</Link>。</p>
       <PageTabs label="基本面量化栏目" value={tab} onChange={setTab} items={[...TABS]} />
 
       <div className="fq-tabpanel" role="tabpanel" aria-label={TABS.find(t => t.id === tab)?.label}>

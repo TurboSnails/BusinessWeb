@@ -1141,6 +1141,7 @@ const WORKFLOW_DATE_FILES = {
   'us-data-center-daily': US_DATA_CENTER_FILES.map(({ file }) => file.slice('public/data/'.length, -5)),
   'us-market-breadth': ['us-market-breadth'],
   'us-market-news': ['us-market-news'],
+  'screener-us': ['screener/us-fundamentals', 'screener/us-securities'],
 }
 
 function workflowDates(root, file, now) {

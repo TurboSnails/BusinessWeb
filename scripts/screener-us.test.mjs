@@ -504,6 +504,41 @@ test('营收口径待核（复审第 4 轮）：只有一个总额候选、候�
   assert.ok(!unverified(weak), '弱证据否决分部栏')
 })
 
+test('营收口径待核（2.7）：弱勾稽命中较小总额时，若更大候选未被否决，不得把弱勾稽当成独立确认；总额凑不齐 TTM 时后备科目要带上该期冲突', () => {
+  const row = tags => computeIssuerRow({ cik: '0000000001', companyfacts: gaap(tags), submissions: sub(7372, '1231') })
+  const Y = (y, val) => F(`${y}-01-01`, `${y}-12-31`, val, `A-${y}`, '10-K', `${y + 1}-02-20`)
+  const H = (y, val) => F(`${y}-01-01`, `${y}-06-30`, val, `Q-${y}`, '10-Q', `${y}-08-01`)
+  const R = 'Revenues', C = 'RevenueFromContractWithCustomerExcludingAssessedTax'
+  const I = 'RevenueFromContractWithCustomerIncludingAssessedTax'
+  const unverified = r => (r.flags & FLAG.REVENUE_UNVERIFIED) !== 0
+  const ratio = x => Number(x.toFixed(6))
+  // 路径一：年报 Revenues 1,000 等于毛利 600 + 成本 400，合同收入 1,200 更大且没有强证据。
+  // 弱勾稽只能否决更小的值，不能确认 1,000。发布值取同期最大值 1,200，同比两端同为合同收入，并置位。
+  const weakHit = row({
+    [R]: [Y(2025, 1000), Y(2024, 950)],
+    [C]: [Y(2025, 1200), Y(2024, 1140)],
+    GrossProfit: [Y(2025, 600), Y(2024, 570)],
+    CostOfGoodsAndServicesSold: [Y(2025, 400), Y(2024, 380)],
+    NetIncomeLoss: [Y(2025, 50), Y(2024, 40)],
+  })
+  assert.deepEqual([weakHit.v.revenue, weakHit.v.revenueFy0, weakHit.v.revenueYoY], [1200, 1200, ratio(1200 / 1140 - 1)])
+  assert.ok(unverified(weakHit), '弱勾稽命中较小总额不得绕开旗标')
+  assert.equal(weakHit.revenueSource.ttm.basis, 'max')
+  // 路径二：最近半年两个总额候选 400 与 550，都缺年度分量；IncludingAssessedTax 能凑出 TTM 1,200。
+  // 后备值可以发布，但该期冲突必须带上，旗标不能为 0。
+  const fallback = row({
+    [R]: [H(2026, 400), H(2025, 380)],
+    [C]: [H(2026, 550), H(2025, 520)],
+    [I]: [Y(2025, 1100), H(2026, 600), H(2025, 500), Y(2024, 1000), H(2024, 400)],
+    NetIncomeLoss: [Y(2025, 50), H(2026, 30), H(2025, 20)],
+  })
+  assert.equal(fallback.ttmEnd, '2026-06-30')
+  assert.deepEqual([fallback.v.revenue, fallback.v.revenueYoY], [1200, ratio(1200 / 1100 - 1)])
+  assert.ok(unverified(fallback), '后备科目发布时要带上总额冲突')
+  assert.equal(fallback.revenueSource.ttm.tag, I)
+  assert.notEqual(fallback.revenueSource.ttm.basis, 'plain')
+})
+
 test('契约：用零补缺（短期投资、商业票据、融资租赁）、负债分项按申报值相加（LongTermDebt 已含一年内到期不再加）、拆分长期债务缺一项置 PARTIAL', () => {
   const at = (tag, val) => ({ [tag]: [F(null, '2025-12-31', val, 'A-25', '10-K', '2026-02-20')] })
   const row = tags => computeIssuerRow({ cik: '0000000001', companyfacts: gaap({ ...at('Assets', 5000), ...tags }), submissions: sub(3571, '1231') })

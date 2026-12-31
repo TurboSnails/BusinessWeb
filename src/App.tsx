@@ -91,6 +91,7 @@ const Valuation = lazy(() => import('./pages/Valuation'))
 const ComprehensiveValuation = lazy(() => import('./pages/ComprehensiveValuation'))
 const AiTokenEconomics = lazy(() => import('./pages/AiTokenEconomics'))
 const FundamentalQuant = lazy(() => import('./pages/FundamentalQuant'))
+const Screener = lazy(() => import('./pages/Screener'))
 const MidTermTheme = lazy(() => import('./pages/MidTermTheme'))
 const ShortTermTheme = lazy(() => import('./pages/ShortTermTheme'))
 const Dcf = lazy(() => import('./pages/Dcf'))
@@ -237,6 +238,7 @@ const PAGES = (
     <Route path="/invest/macro-masters/:slug" element={<MacroMasterDetail />} />
     <Route path="/invest/ai-token-economics" element={<AiTokenEconomics />} />
     <Route path="/invest/fundamental-quant" element={<FundamentalQuant />} />
+    <Route path="/invest/screener" element={<Screener />} />
     <Route path="/invest/short-term-theme" element={<ShortTermTheme />} />
     <Route path="/invest/mid-term/ai" element={<MidTermTheme id="ai" />} />
     <Route path="/invest/mid-term/oncology" element={<MidTermTheme id="oncology" />} />

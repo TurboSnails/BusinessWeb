@@ -214,3 +214,11 @@ test('finance news registers both daily slots and a six-hour dispatch deduplicat
   assert.deepEqual(schedules, ['30 11 * * *', '30 23 * * *'])
   assert.deepEqual(WORKFLOWS['finance-news.yml'], { skipIfSucceededWithinMinutes: 30, ignoreScheduledRuns: true })
 })
+
+test('us screener registers the 09:00 run and the 13:00 backup', () => {
+  const { crons } = JSON.parse(readFileSync(new URL('../../vercel.json', import.meta.url), 'utf8'))
+  const schedules = crons.filter(cron => new URL(cron.path, 'https://x').searchParams.get('workflow') === 'screener-us.yml')
+    .map(cron => cron.schedule)
+  assert.deepEqual(schedules, ['0 9 * * *', '0 13 * * *'])
+  assert.deepEqual(WORKFLOWS['screener-us.yml'], { skipIfSucceededWithinMinutes: 30, ignoreScheduledRuns: true })
+})

@@ -1,0 +1,38 @@
+.screener-page { display: grid; gap: 1rem; }
+.screener-toolbar, .screener-chips, .screener-actions, .screener-pager, .screener-compare-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;
+}
+.screener-toolbar label { display: flex; gap: 0.4rem; align-items: center; }
+.screener-toolbar input { min-width: 12rem; flex: 1 1 12rem; padding: 0 0.7rem; }
+.screener-chips { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 0.25rem; }
+.screener-chip, .screener-page button, .screener-page select, .screener-page input {
+  min-height: 44px;
+}
+.screener-chip {
+  border: 1px solid var(--border, #d5dbe3); background: var(--bg-card, #fff); border-radius: 999px; padding: 0 0.9rem; white-space: nowrap;
+}
+.screener-chip[aria-pressed="true"] { border-color: #1d4f91; }
+.screener-note { color: var(--text-secondary, #536176); }
+.screener-table-wrap { overflow-x: auto; max-width: 100%; }
+.screener-table { border-collapse: separate; border-spacing: 0; min-width: 720px; width: 100%; }
+.screener-table th, .screener-table td { padding: 0.45rem 0.6rem; border-bottom: 1px solid #e4e8ee; text-align: right; white-space: nowrap; }
+.screener-table th:first-child, .screener-table td:first-child {
+  position: sticky; left: 0; background: var(--bg-card, #fff); text-align: left; z-index: 1;
+}
+.screener-table th button { min-height: 44px; background: none; border: 0; font: inherit; cursor: pointer; }
+.screener-flag { margin-left: 0.35rem; font-size: 0.8rem; color: #8a5a00; }
+.screener-drawer {
+  position: fixed; inset: auto 0 0 0; background: var(--bg-card, #fff); border-top: 1px solid #d5dbe3;
+  padding: 1rem 1rem 5.5rem; max-height: 80vh; overflow: auto; z-index: 120;
+}
+.screener-compare { overflow-x: auto; }
+.screener-compare table { border-collapse: collapse; }
+.screener-compare th, .screener-compare td { padding: 0.4rem 0.7rem; border-bottom: 1px solid #e4e8ee; }
+.screener-best { background: #e7f2ea; }
+.screener-worst { background: #f8ecec; }
+.screener-bars { display: flex; align-items: flex-end; gap: 3px; height: 48px; }
+.screener-bars span { display: block; width: 8px; background: #1d4f91; }
+@media (max-width: 639px) {
+  .screener-page { overflow-x: hidden; }
+  .screener-table { min-width: 640px; }
+}
