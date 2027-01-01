@@ -28,12 +28,12 @@
     },
     {
       "id": "quote",
-      "url": "research/data-refresh-2026-12-31/tencent-quotes.json",
+      "url": "research/data-refresh-2027-01-01/tencent-quotes.json",
       "fetchedAt": null
     },
     {
       "id": "yahoo-batch",
-      "url": "public/research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+      "url": "public/research/data-refresh-2027-01-01/yahoo-quote-batch.json",
       "fetchedAt": null
     },
     {
@@ -52,8 +52,8 @@
       "fetchedAt": null
     }
   ],
-  "asOf": "2026-12-31",
-  "generatedAt": "2026-12-31T22:30:23.567Z",
+  "asOf": "2027-01-01",
+  "generatedAt": "2027-01-01T22:30:24.286Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -72,7 +72,7 @@
       "market": "ndx",
       "code": "ALNY",
       "name": "Alnylam（罕见病药）",
-      "asOf": "2026-12-31",
+      "asOf": "2027-01-01",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -194,7 +194,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "url": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "asOf": "2026-12-31"
         }
       ],
@@ -209,7 +209,7 @@
       "market": "ndx",
       "code": "ALAB",
       "name": "Astera Labs（芯片）",
-      "asOf": "2026-12-31",
+      "asOf": "2027-01-01",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -324,7 +324,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "url": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "asOf": "2026-12-31"
         }
       ],
@@ -341,7 +341,7 @@
       "name": "可口可乐欧洲太平洋",
       "sector": "日常消费",
       "currency": "USD",
-      "asOf": "2026-12-31",
+      "asOf": "2027-01-01",
       "price": {
         "value": 114.22,
         "date": "2026-12-31",
@@ -397,7 +397,7 @@
             "priceUsed": 114.22,
             "researchBase": "原研究假设（未重估）：2026 指引兑现，2027 可比 EPS €4.76（+7%）× 20×",
             "researchMultiple": "20× PE",
-            "quoteAsOf": "2026-12-31",
+            "quoteAsOf": "2027-01-01",
             "forecastPeriod": null,
             "targetDate": null
           },
@@ -450,7 +450,7 @@
         }
       ],
       "quality": "原研究口径（未重核）：高（业务）/ 中（价格）：软饮需求稳定、现金流可预期，但历史倍数分位未取到 [MISSING]，且受汇率影响；业务稳：H1 日调整销量 +2.2%，FX 中性营收 +6.1%，可比营业利润 FX 中性 +8.1%；授权与规模：可口可乐系统的区域独家装瓶与分销权，规模优势使单位成本与渠道谈判占优",
-      "pricing": "2026-12-31 快照的前瞻每股收益为 5.5598617 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 94.52 / 111.2 / 122.32 USD，不计算年化回报。",
+      "pricing": "2027-01-01 快照的前瞻每股收益为 5.5598617 USD，未标明预测财年与财季范围。原研究的观察期不能确定该组价格的兑现日。仅作未定期限敏感性对照，三档为 94.52 / 111.2 / 122.32 USD，不计算年化回报。",
       "expectations": "原研究存档（验证节点可能已过）前瞻 EPS 一致预期 5.56（供应商口径）；验证节点：2026Q3 交易更新：待公告（按往年节奏约 10 月底至 11 月初）；验证销量、全年指引；持续期：现金流与回购可见度到 2027 年底；增速以中个位数为主，不是高增长",
       "risk": "H2 日调整销量转负（验证：2026Q3 交易更新，约 10 月底至 11 月初，待公告）；全年营业利润增速指引由 ~7% 下调（验证：Q3 更新）；杠杆偏高：2026-07-03 净债务 €102.84 亿；2025 年底净债务/可比 EBITDA 为 2.7×（公司口径，年报日期）；半年 EBITDA 不能直接年化出杠杆；压力：悲观价 94.52 相对现价 -17.2%，倍数压缩情景而非下限，另需检融资与股权稀释",
       "assumptions": [
@@ -470,8 +470,8 @@
         {
           "id": "yahoo-batch",
           "title": "Yahoo 批量报价（EPS、BVPS、前瞻 EPS 一致预期、价格交叉核对）",
-          "url": "public/research/data-refresh-2026-12-31/yahoo-quote-batch.json",
-          "asOf": "2026-12-31"
+          "url": "public/research/data-refresh-2027-01-01/yahoo-quote-batch.json",
+          "asOf": "2027-01-01"
         },
         {
           "id": "research-ndx",
@@ -499,7 +499,7 @@
       "market": "ndx",
       "code": "CRWV",
       "name": "CoreWeave（出租 AI 机房）",
-      "asOf": "2026-12-31",
+      "asOf": "2027-01-01",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -630,7 +630,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "url": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "asOf": "2026-12-31"
         }
       ],
@@ -645,7 +645,7 @@
       "market": "ndx",
       "code": "FER",
       "name": "Ferrovial（高速公路和机场）",
-      "asOf": "2026-12-31",
+      "asOf": "2027-01-01",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -781,7 +781,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "url": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "asOf": "2026-12-31"
         }
       ],
@@ -796,7 +796,7 @@
       "market": "ndx",
       "code": "MSTR",
       "name": "Strategy（买比特币的公司）",
-      "asOf": "2026-12-31",
+      "asOf": "2027-01-01",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -918,7 +918,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "url": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "asOf": "2026-12-31"
         }
       ],
@@ -933,7 +933,7 @@
       "market": "ndx",
       "code": "NBIS",
       "name": "Nebius（出租 AI 机房）",
-      "asOf": "2026-12-31",
+      "asOf": "2027-01-01",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -1064,7 +1064,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "url": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "asOf": "2026-12-31"
         }
       ],
@@ -1079,7 +1079,7 @@
       "market": "ndx",
       "code": "RKLB",
       "name": "Rocket Lab（火箭）",
-      "asOf": "2026-12-31",
+      "asOf": "2027-01-01",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -1203,7 +1203,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "url": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "asOf": "2026-12-31"
         }
       ],
@@ -1218,7 +1218,7 @@
       "market": "ndx",
       "code": "TRI",
       "name": "汤森路透",
-      "asOf": "2026-12-31",
+      "asOf": "2027-01-01",
       "currency": "USD",
       "status": "conditional",
       "price": {
@@ -1347,7 +1347,7 @@
         {
           "id": "quote",
           "title": "腾讯延迟行情，供应商最后报价",
-          "url": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "url": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "asOf": "2026-12-31"
         }
       ],

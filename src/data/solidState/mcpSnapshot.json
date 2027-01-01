@@ -52,7 +52,7 @@
           "price": 33.49,
           "marketTime": "2026-12-31T16:14:15+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:29:55.344929+00:00",
+          "retrievedAt": "2027-01-01T22:29:57.807745+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 10.631746,
           "marketCap": 70218301440,
@@ -88,10 +88,10 @@
             "checkedAt": "2026-11-28T18:14:50.947605+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-017.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:55.344929+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:57.807745+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:04:12+08:00"
         },
         {
@@ -103,7 +103,7 @@
           "price": 20.8,
           "marketTime": "2026-12-31T11:59:59+08:00",
           "timezone": "Asia/Hong_Kong",
-          "retrievedAt": "2026-12-31T22:29:56.339141+00:00",
+          "retrievedAt": "2027-01-01T22:29:58.734358+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 5.7617726,
           "marketCap": 43611242496,
@@ -139,10 +139,10 @@
             "checkedAt": "2026-11-28T18:15:26.342789+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-029.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:56.339141+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:58.734358+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T12:08:28+08:00"
         }
       ],
@@ -237,7 +237,7 @@
           "price": 45.98,
           "marketTime": "2026-12-31T16:14:41+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:30:01.113794+00:00",
+          "retrievedAt": "2027-01-01T22:30:02.912229+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": null,
           "marketCap": 8068574720,
@@ -273,10 +273,10 @@
             "checkedAt": "2026-11-28T18:17:42.003774+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-076.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:30:01.113794+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:30:02.912229+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:00:01+08:00"
         }
       ],
@@ -380,7 +380,7 @@
           "price": 13.5,
           "marketTime": "2026-12-31T16:14:30+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:29:58.129287+00:00",
+          "retrievedAt": "2027-01-01T22:30:00.309006+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 29.347826,
           "marketCap": 9899999232,
@@ -416,10 +416,10 @@
             "checkedAt": "2026-11-28T18:16:12.808448+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-045.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:58.129287+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:30:00.309006+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:04:31+08:00"
         }
       ],
@@ -514,7 +514,7 @@
           "price": 12.62,
           "marketTime": "2026-12-31T16:14:24+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:29:57.137089+00:00",
+          "retrievedAt": "2027-01-01T22:29:59.476654+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 24.745098,
           "marketCap": 9871981568,
@@ -550,10 +550,10 @@
             "checkedAt": "2026-11-28T18:15:53.309186+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-038.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:57.137089+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:59.476654+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:04:25+08:00"
         }
       ],
@@ -648,7 +648,7 @@
           "price": 35.35,
           "marketTime": "2026-12-31T16:14:18+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:29:57.135015+00:00",
+          "retrievedAt": "2027-01-01T22:29:59.377772+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 24.894365,
           "marketCap": 19240781824,
@@ -684,10 +684,10 @@
             "checkedAt": "2026-11-28T18:15:43.334073+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-035.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:57.135015+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:59.377772+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:04:19+08:00"
         }
       ],
@@ -814,7 +814,7 @@
           "price": 16.47,
           "marketTime": "2026-12-31T16:14:55+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:30:01.557719+00:00",
+          "retrievedAt": "2027-01-01T22:30:03.675027+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": null,
           "marketCap": 11769769984,
@@ -850,10 +850,10 @@
             "checkedAt": "2026-11-28T18:18:04.898396+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-083.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:30:01.557719+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:30:03.675027+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:00:01+08:00"
         }
       ],
@@ -957,9 +957,9 @@
           "price": 6.48,
           "marketTime": "2026-12-31T16:14:41+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:30:02.908277+00:00",
+          "retrievedAt": "2027-01-01T22:30:04.769376+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
-          "peTtm": 17.052631,
+          "peTtm": 17.513514,
           "marketCap": 12501347328,
           "businessSummary": "Minmetals New Energy Materials(Hunan)Co.,Ltd. is involved in the research, development, production, and sale of battery materials. The company offers ternary cathode materials, multi-material precursors, multi-material positive electrode materials, multi-component cathode materials, lithium iron phosphate, lithium cobalt oxide and other lithium battery cathode materials, spherical nickel and nickel-metal hydride battery cathode materials. It also offers processing services. The company was formerly known as Hunan Changyuan Lico Co.,Ltd. and changed its name to Minmetals New Energy Materials(Hunan)Co.,Ltd. in August 2025. The company was founded in 2002 and is based in Changsha, China.",
           "website": "https://www.cylico.com",
@@ -993,10 +993,10 @@
             "checkedAt": "2026-11-28T18:18:40.635856+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-095.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:30:02.908277+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:30:04.769376+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:00:02+08:00"
         }
       ],
@@ -1091,7 +1091,7 @@
           "price": 47.58,
           "marketTime": "2026-12-31T16:14:35+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:30:02.908277+00:00",
+          "retrievedAt": "2027-01-01T22:30:04.769376+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 25.308512,
           "marketCap": 24013201408,
@@ -1127,10 +1127,10 @@
             "checkedAt": "2026-11-28T18:18:40.635856+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-095.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:30:02.908277+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:30:04.769376+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:00:02+08:00"
         }
       ],
@@ -1257,7 +1257,7 @@
           "price": 16.64,
           "marketTime": "2026-12-31T15:33:32+08:00",
           "timezone": null,
-          "retrievedAt": "2026-12-31T22:30:02.908277+00:00",
+          "retrievedAt": "2027-01-01T22:30:04.769376+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": null,
           "marketCap": null,
@@ -1291,10 +1291,10 @@
             "cfo": null,
             "fcf": null
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:30:02.908277+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:30:04.769376+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": null
         },
         {
@@ -1342,7 +1342,7 @@
           },
           "source": "research/solid-state-core-review-2026-10-09/yfinance-info-835185.BJ.json",
           "issue": "旧北交所代码不作为当前证券；同日09:00占位行情未采纳",
-          "checkedAt": "2026-12-31T22:30:08.205251+00:00"
+          "checkedAt": "2027-01-01T22:30:09.836837+00:00"
         }
       ],
       "financials": {
@@ -1397,7 +1397,7 @@
           "price": 9.73,
           "marketTime": "2026-12-31T16:14:56+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:29:59.567879+00:00",
+          "retrievedAt": "2027-01-01T22:30:01.815670+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 14.742423,
           "marketCap": 21385601024,
@@ -1433,10 +1433,10 @@
             "checkedAt": "2026-11-28T18:17:01.953922+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-062.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:59.567879+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:30:01.815670+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:00:01+08:00"
         }
       ],
@@ -1540,9 +1540,9 @@
           "price": 18.8,
           "marketTime": "2026-12-31T16:14:41+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:30:01.115076+00:00",
+          "retrievedAt": "2027-01-01T22:30:03.195337+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
-          "peTtm": 13.428571,
+          "peTtm": 13.333333,
           "marketCap": 40130170880,
           "businessSummary": "Shanghai Putailai New Energy Technology Group Co.,Ltd., together with its subsidiaries, engages in the development and sale of materials of lithium-ion batteries and automation equipment in China and internationally. The company offers anode materials and graphitization; as well as ceramic and PVDF coating, fluoropolymer coating, ceramic and PVDF hybrid coated separators, ultra-thin ceramic coated separators, solvent-based coated separators, li-ion pouch cell packaging aluminum plastic films, lithium-ion battery electrode binders, nano alumina and boehmite, and PVDF resin. It also provides double deck high-speed coater-electrode coating machine, double layer gravure primer, separator coater, single layer extrusion coater, slitting machine, winding machine, filling machine, double head high speed stacking machine, and formation and grading equipment. The company was formerly known as Shanghai Putailai New Energy Technology Co.,Ltd. and changed its name to Shanghai Putailai New Energy Technology Group Co.,Ltd. in November 2025. Shanghai Putailai New Energy Technology Group Co.,Ltd. was founded in 2012 and is headquartered in Shanghai, China.",
           "website": "https://www.putailai.com",
@@ -1576,10 +1576,10 @@
             "checkedAt": "2026-11-28T18:17:53.682352+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-079.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:30:01.115076+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:30:03.195337+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:00:02+08:00"
         }
       ],
@@ -1697,7 +1697,7 @@
           "price": 43.38,
           "marketTime": "2026-12-31T16:15:00+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:29:55.970233+00:00",
+          "retrievedAt": "2027-01-01T22:29:58.457271+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 20.956522,
           "marketCap": 42556522496,
@@ -1733,10 +1733,10 @@
             "checkedAt": "2026-11-28T18:15:02.656490+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-021.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:55.970233+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:58.457271+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:04:00+08:00"
         }
       ],
@@ -1840,7 +1840,7 @@
           "price": 11.42,
           "marketTime": "2026-12-31T16:14:30+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:29:57.572877+00:00",
+          "retrievedAt": "2027-01-01T22:29:59.956950+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 60.105263,
           "marketCap": 17120048128,
@@ -1876,10 +1876,10 @@
             "checkedAt": "2026-11-28T18:15:59.129623+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-040.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:57.572877+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:59.956950+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:04:31+08:00"
         }
       ],
@@ -1983,9 +1983,9 @@
           "price": 29.17,
           "marketTime": "2026-12-31T16:14:47+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:30:01.914287+00:00",
+          "retrievedAt": "2027-01-01T22:30:03.842472+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
-          "peTtm": 41.67143,
+          "peTtm": 40.513885,
           "marketCap": 10691740672,
           "businessSummary": "Jiangsu Cnano Technology Co., Ltd. researches, develops, produces, and sells carbon nanotube materials and related products in China and internationally. The company offers carbon nanotube powder, carbon nanotube conductive paste, graphene composite conductive paste, carbon nanotube conductive masterbatch, etc. Its products are used in lithium batteries, conductive polymer composites, antistatic coatings, tire rubber reinforcement, and other applications. The company was founded in 2011 and is headquartered in Zhenjiang, China.",
           "website": "https://www.cnanotechnology.com/",
@@ -2019,10 +2019,10 @@
             "checkedAt": "2026-11-28T18:18:13.487649+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-086.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:30:01.914287+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:30:03.842472+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:00:00+08:00"
         }
       ],
@@ -2140,7 +2140,7 @@
           "price": 214.77,
           "marketTime": "2026-12-31T16:14:45+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:29:57.770937+00:00",
+          "retrievedAt": "2027-01-01T22:30:00.043271+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 11.23274,
           "marketCap": 993794457600,
@@ -2176,10 +2176,10 @@
             "checkedAt": "2026-11-28T18:16:04.762587+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-042.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:57.770937+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:30:00.043271+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:04:31+08:00"
         },
         {
@@ -2191,7 +2191,7 @@
           "price": 312.0,
           "marketTime": "2026-12-31T11:59:59+08:00",
           "timezone": "Asia/Hong_Kong",
-          "retrievedAt": "2026-12-31T22:29:58.129287+00:00",
+          "retrievedAt": "2027-01-01T22:30:00.309006+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 14.292258,
           "marketCap": 1443701850112,
@@ -2227,10 +2227,10 @@
             "checkedAt": "2026-11-28T18:16:15.905947+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-046.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:58.129287+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:30:00.309006+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T12:08:28+08:00"
         }
       ],
@@ -2348,9 +2348,9 @@
           "price": 78.59,
           "marketTime": "2026-12-31T16:14:33+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:29:55.344929+00:00",
+          "retrievedAt": "2027-01-01T22:29:57.807745+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
-          "peTtm": 22.648415,
+          "peTtm": 22.454285,
           "marketCap": 716520488960,
           "businessSummary": "BYD Company Limited, together with its subsidiaries, engages in automobiles and batteries business in the People's Republic of China, Hong Kong, Macau, Taiwan, and internationally. It operates in two segments, Mobile Handset Components, Assembly Service and Other Products; and Automobiles and Related Products and Other Products. The Mobile Handset Components, Assembly Service and Other Products segment manufactures and sells mobile handset components, such as housings and electronic components, and provides assembly services. Its Automobiles and Related Products and Other Products segment is involved in the manufacturing and sale of automobiles, and auto-related molds and components; provision of automobile leasing and after sales services, automobile power batteries, lithium-ion batteries, photovoltaic, and iron battery products; and rail transport and related business. The company develops urban rail transportation business. BYD Company Limited was founded in 1994 and is headquartered in Shenzhen, China.",
           "website": "https://www.bydglobal.com",
@@ -2384,10 +2384,10 @@
             "checkedAt": "2026-11-28T18:14:56.771466+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-019.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:55.344929+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:57.807745+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:04:33+08:00"
         },
         {
@@ -2399,7 +2399,7 @@
           "price": 59.9,
           "marketTime": "2026-12-31T11:59:59+08:00",
           "timezone": "Asia/Hong_Kong",
-          "retrievedAt": "2026-12-31T22:29:56.339141+00:00",
+          "retrievedAt": "2027-01-01T22:29:58.734358+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 15.203046,
           "marketCap": 546120138752,
@@ -2408,7 +2408,7 @@
           "industry": "Auto Manufacturers",
           "country": "China",
           "valuation": {
-            "forwardPE": 11.059749,
+            "forwardPE": 11.310297,
             "priceToBook": 2.4453437,
             "priceToSalesTrailing12Months": 0.8865088,
             "enterpriseValue": 672078823424,
@@ -2435,10 +2435,10 @@
             "checkedAt": "2026-11-28T18:15:25.197899+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-028.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:56.339141+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:58.734358+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T12:08:28+08:00"
         }
       ],
@@ -2533,7 +2533,7 @@
           "price": 21.76,
           "marketTime": "2026-12-31T16:14:42+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:29:55.167036+00:00",
+          "retrievedAt": "2027-01-01T22:29:57.703095+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 55.794876,
           "marketCap": 39488425984,
@@ -2569,10 +2569,10 @@
             "checkedAt": "2026-11-28T18:14:34.011473+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-011.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:55.167036+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:57.703095+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:04:42+08:00"
         }
       ],
@@ -2667,7 +2667,7 @@
           "price": 8.18,
           "marketTime": "2026-12-31T16:14:53+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:30:02.360663+00:00",
+          "retrievedAt": "2027-01-01T22:30:04.422737+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": null,
           "marketCap": 9996810240,
@@ -2703,10 +2703,10 @@
             "checkedAt": "2026-11-28T18:18:34.522034+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-093.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:30:02.360663+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:30:04.422737+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:00:02+08:00"
         }
       ],
@@ -2801,7 +2801,7 @@
           "price": 41.44,
           "marketTime": "2026-12-31T16:14:45+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:29:56.965081+00:00",
+          "retrievedAt": "2027-01-01T22:29:59.297325+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 13.367742,
           "marketCap": 91488501760,
@@ -2837,10 +2837,10 @@
             "checkedAt": "2026-11-28T18:15:41.989811+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-034.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:56.965081+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:59.297325+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:04:04+08:00"
         }
       ],
@@ -2944,7 +2944,7 @@
           "price": 15.56,
           "marketTime": "2026-12-31T16:14:45+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:29:57.135015+00:00",
+          "retrievedAt": "2027-01-01T22:29:59.377772+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 111.14286,
           "marketCap": 28746516480,
@@ -2980,10 +2980,10 @@
             "checkedAt": "2026-11-28T18:15:47.539116+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-036.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:57.135015+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:59.377772+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:04:43+08:00"
         }
       ],
@@ -3123,7 +3123,7 @@
           "price": 30.3,
           "marketTime": "2026-12-31T16:14:54+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:29:57.137089+00:00",
+          "retrievedAt": "2027-01-01T22:29:59.476654+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 25.249998,
           "marketCap": 50728906752,
@@ -3159,10 +3159,10 @@
             "checkedAt": "2026-11-28T18:15:54.730014+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-039.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:57.137089+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:59.476654+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:04:55+08:00"
         },
         {
@@ -3174,7 +3174,7 @@
           "price": 19.11,
           "marketTime": "2026-12-31T11:59:59+08:00",
           "timezone": "Asia/Hong_Kong",
-          "retrievedAt": "2026-12-31T22:29:56.333567+00:00",
+          "retrievedAt": "2027-01-01T22:29:58.624823+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 14.051471,
           "marketCap": 31994372096,
@@ -3210,10 +3210,10 @@
             "checkedAt": "2026-11-28T18:15:14.293839+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-025.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:56.333567+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:58.624823+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T12:08:28+08:00"
         }
       ],
@@ -3331,7 +3331,7 @@
           "price": 17.9,
           "marketTime": "2026-12-31T16:14:45+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:29:57.137089+00:00",
+          "retrievedAt": "2027-01-01T22:29:59.476654+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 16.728971,
           "marketCap": 11546696704,
@@ -3367,10 +3367,10 @@
             "checkedAt": "2026-11-28T18:15:54.730014+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-039.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:57.137089+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:59.476654+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:04:40+08:00"
         }
       ],
@@ -3497,7 +3497,7 @@
           "price": 32.35,
           "marketTime": "2026-12-31T16:14:45+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:30:02.360663+00:00",
+          "retrievedAt": "2027-01-01T22:30:04.422737+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 47.57353,
           "marketCap": 8015004672,
@@ -3533,10 +3533,10 @@
             "checkedAt": "2026-11-28T18:18:34.522034+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-093.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:30:02.360663+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:30:04.422737+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:00:01+08:00"
         }
       ],
@@ -3631,7 +3631,7 @@
           "price": 40.26,
           "marketTime": "2026-12-31T16:14:58+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:30:02.353661+00:00",
+          "retrievedAt": "2027-01-01T22:30:04.323608+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 118.41176,
           "marketCap": 6793009664,
@@ -3667,10 +3667,10 @@
             "checkedAt": "2026-11-28T18:18:33.260679+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-092.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:30:02.353661+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:30:04.323608+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:00:01+08:00"
         }
       ],
@@ -3765,7 +3765,7 @@
           "price": 2.53,
           "marketTime": "2026-12-31T16:04:41-05:00",
           "timezone": "America/New_York",
-          "retrievedAt": "2026-12-31T22:30:05.809355+00:00",
+          "retrievedAt": "2027-01-01T22:30:07.597364+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": null,
           "marketCap": 6339337728,
@@ -3801,10 +3801,10 @@
             "checkedAt": "2026-11-28T18:20:40.328103+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-134.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:30:05.809355+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:30:07.597364+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T16:02:24-05:00"
         },
         {
@@ -3816,7 +3816,7 @@
           "price": 20.1,
           "marketTime": "2026-12-31T11:59:59+08:00",
           "timezone": "Asia/Hong_Kong",
-          "retrievedAt": "2026-12-31T22:30:02.908277+00:00",
+          "retrievedAt": "2027-01-01T22:30:04.769376+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": null,
           "marketCap": 50635423744,
@@ -3852,10 +3852,10 @@
             "checkedAt": "2026-11-28T18:18:46.677724+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-097.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:30:02.908277+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:30:04.769376+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T12:08:29+08:00"
         }
       ],
@@ -3968,7 +3968,7 @@
           "price": 9.5,
           "marketTime": "2026-12-31T16:14:55+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:29:58.566633+00:00",
+          "retrievedAt": "2027-01-01T22:30:00.786328+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 14.179104,
           "marketCap": 109205135360,
@@ -4004,10 +4004,10 @@
             "checkedAt": "2026-11-28T18:16:27.499587+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-050.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:58.566633+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:30:00.786328+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:00:01+08:00"
         }
       ],
@@ -4111,7 +4111,7 @@
           "price": 3627,
           "marketTime": "2026-12-30T15:30:00+09:00",
           "timezone": "Asia/Tokyo",
-          "retrievedAt": "2026-12-31T22:29:51.604Z",
+          "retrievedAt": "2027-01-01T22:29:54.214Z",
           "quoteStatus": "供应商常规交易时段最后报价，非交易所认证收盘",
           "peTtm": 10.508474,
           "marketCap": 42555215446016,
@@ -4147,10 +4147,10 @@
             "checkedAt": "2026-11-28T18:18:48.342201+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-096.json"
           },
-          "source": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "source": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:51.604Z",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:54.214Z",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-30T15:30:00+09:00"
         }
       ],
@@ -4254,7 +4254,7 @@
           "price": 2.54,
           "marketTime": "2026-12-31T16:00:01-05:00",
           "timezone": "America/New_York",
-          "retrievedAt": "2026-12-31T22:30:06.103706+00:00",
+          "retrievedAt": "2027-01-01T22:30:07.872128+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": null,
           "marketCap": 1576919168,
@@ -4290,10 +4290,10 @@
             "checkedAt": "2026-11-28T18:21:04.945598+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-141.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:30:06.103706+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:30:07.872128+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T16:00:00-05:00"
         }
       ],
@@ -4397,7 +4397,7 @@
           "price": 6.82,
           "marketTime": "2026-12-31T16:14:30+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:29:55.970233+00:00",
+          "retrievedAt": "2027-01-01T22:29:58.457271+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 27.28,
           "marketCap": 4259766016,
@@ -4433,10 +4433,10 @@
             "checkedAt": "2026-11-28T18:15:01.997943+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-020.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:55.970233+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:58.457271+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:04:03+08:00"
         }
       ],
@@ -4531,7 +4531,7 @@
           "price": 17.65,
           "marketTime": "2026-12-31T16:14:55+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:30:02.353661+00:00",
+          "retrievedAt": "2027-01-01T22:30:04.323608+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 20.056818,
           "marketCap": 11647364096,
@@ -4567,10 +4567,10 @@
             "checkedAt": "2026-11-28T18:18:28.788299+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-091.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:30:02.353661+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:30:04.323608+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:00:01+08:00"
         }
       ],
@@ -4674,7 +4674,7 @@
           "price": 8.86,
           "marketTime": "2026-12-31T16:14:57+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:29:55.970233+00:00",
+          "retrievedAt": "2027-01-01T22:29:58.457271+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 88.6,
           "marketCap": 3721143552,
@@ -4710,10 +4710,10 @@
             "checkedAt": "2026-11-28T18:15:07.673480+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-022.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:55.970233+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:58.457271+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:04:57+08:00"
         }
       ],
@@ -4808,7 +4808,7 @@
           "price": 24.96,
           "marketTime": "2026-12-31T16:15:00+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:29:54.014379+00:00",
+          "retrievedAt": "2027-01-01T22:29:56.397032+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 10.229507,
           "marketCap": 132077649920,
@@ -4844,10 +4844,10 @@
             "checkedAt": "2026-11-28T18:14:22.231607+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-006.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:54.014379+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:56.397032+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:04:57+08:00"
         }
       ],
@@ -4951,7 +4951,7 @@
           "price": 70.2,
           "marketTime": "2026-12-31T16:14:21+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:29:54.013136+00:00",
+          "retrievedAt": "2027-01-01T22:29:56.395642+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 15.12931,
           "marketCap": 110137819136,
@@ -4987,10 +4987,10 @@
             "checkedAt": "2026-11-28T18:14:10.785185+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-002.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:54.013136+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:56.395642+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:04:21+08:00"
         }
       ],
@@ -5085,7 +5085,7 @@
           "price": 16.47,
           "marketTime": "2026-12-31T16:15:00+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:29:54.014379+00:00",
+          "retrievedAt": "2027-01-01T22:29:56.397032+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 137.25,
           "marketCap": 8577892352,
@@ -5121,10 +5121,10 @@
             "checkedAt": "2026-11-28T18:14:22.231607+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-006.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:54.014379+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:56.397032+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:05:00+08:00"
         }
       ],
@@ -5228,9 +5228,9 @@
           "price": 32.76,
           "marketTime": "2026-12-31T16:14:45+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:29:55.970233+00:00",
+          "retrievedAt": "2027-01-01T22:29:58.457271+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
-          "peTtm": 11.296551,
+          "peTtm": 11.535211,
           "marketCap": 17660966912,
           "businessSummary": "Yongxing Special Materials Technology Co.,Ltd engages in the development, production, and sale of stainless steel rods and wires, special alloy materials, and lithium battery materials in China and internationally. The company offers austentic, duplex, and ferritic stainless steel; iron nickel based alloy; lithium titanate batteries, as well as battery-grade lithium carbonate. Its products are used in petrochemical, energy and electricity, EADS, power battery, energy storage, computers, communications, consumer electronics, energy vehicles, electrochemical energy storage, and rail transit. The company was founded in 2000 and is based in Huzhou, China.",
           "website": "https://www.yongxingbxg.com",
@@ -5264,10 +5264,10 @@
             "checkedAt": "2026-11-28T18:15:02.656490+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-021.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:55.970233+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:58.457271+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:04:30+08:00"
         }
       ],
@@ -5362,7 +5362,7 @@
           "price": 31.92,
           "marketTime": "2026-12-31T16:14:30+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:29:55.344929+00:00",
+          "retrievedAt": "2027-01-01T22:29:57.807745+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 9.360703,
           "marketCap": 54682316800,
@@ -5398,10 +5398,10 @@
             "checkedAt": "2026-11-28T18:14:56.359488+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-018.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:55.344929+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:57.807745+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:04:06+08:00"
         },
         {
@@ -5413,7 +5413,7 @@
           "price": 20.7,
           "marketTime": "2026-12-31T11:59:59+08:00",
           "timezone": "Asia/Hong_Kong",
-          "retrievedAt": "2026-12-31T22:30:02.908277+00:00",
+          "retrievedAt": "2027-01-01T22:30:04.769376+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 5.3488374,
           "marketCap": 35463618560,
@@ -5449,10 +5449,10 @@
             "checkedAt": "2026-11-28T18:18:46.677724+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-097.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:30:02.908277+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:30:04.769376+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T12:08:29+08:00"
         }
       ],
@@ -5556,7 +5556,7 @@
           "price": 34.5,
           "marketTime": "2026-12-31T16:15:00+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:29:55.970233+00:00",
+          "retrievedAt": "2027-01-01T22:29:58.457271+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 13.11787,
           "marketCap": 25163778048,
@@ -5592,10 +5592,10 @@
             "checkedAt": "2026-11-28T18:15:02.656490+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-021.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:55.970233+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:58.457271+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:04:00+08:00"
         }
       ],
@@ -5690,7 +5690,7 @@
           "price": 42.52,
           "marketTime": "2026-12-31T16:14:30+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:29:55.167655+00:00",
+          "retrievedAt": "2027-01-01T22:29:57.703762+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 6.9590836,
           "marketCap": 11040539648,
@@ -5726,10 +5726,10 @@
             "checkedAt": "2026-11-28T18:14:39.818044+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-013.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:55.167655+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:57.703762+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:04:30+08:00"
         }
       ],
@@ -5833,9 +5833,9 @@
           "price": 11.72,
           "marketTime": "2026-12-31T16:14:45+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:29:55.344929+00:00",
+          "retrievedAt": "2027-01-01T22:29:57.807745+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
-          "peTtm": 7.2795033,
+          "peTtm": 7.464968,
           "marketCap": 13508033536,
           "businessSummary": "Sichuan Yahua Industrial Group Co., Ltd., together with its subsidiaries, engages in lithium and civil explosive businesses in China and internationally. The company offers industrial explosives, industrial detonators, and industrial detonating cords for various fields, including water conservancy and hydropower, transportation construction, urban renovation, geological exploration, and explosive processing. It is also involved in the provision of processing, blasting design, consulting, and supervision services, as well as integrated on-site mixed explosive blasting, integrated mining, and urban demolition services; transportation services for civil explosives, hazardous chemicals, hazardous waste, radioactive materials, and general cargo; and logistics, warehousing, and automobile repair services. In addition, the company engages in lithium mining and processing; research and development, production, sales, and trading of lithium salt products, such as battery-grade lithium hydroxide, battery-grade lithium carbonate, and lithium phosphate. The company was founded in 1952 and is based in Chengdu, China.",
           "website": "https://www.scyahua.com",
@@ -5869,10 +5869,10 @@
             "checkedAt": "2026-11-28T18:14:56.359488+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-018.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:55.344929+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:57.807745+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:04:30+08:00"
         }
       ],
@@ -5974,11 +5974,11 @@
           "currency": "CNY",
           "financialCurrency": "CNY",
           "price": 17.77,
-          "marketTime": "2026-12-31T16:15:00+08:00",
+          "marketTime": "2026-12-31T16:14:42+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:29:55.167655+00:00",
+          "retrievedAt": "2027-01-01T22:29:57.703762+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
-          "peTtm": 14.447155,
+          "peTtm": 14.808333,
           "marketCap": 16264772608,
           "businessSummary": "Chengxin Lithium Group Co., Ltd. engages in the mining, production, and sale of lithium salt and metal, and timber products in China and internationally. It operates through Timber planting and sales, and Lithium product processing and sales segments. The company offers lithium chloride, carbonate, hydroxide, spodumene, and other lithium metals. Its products are used in lithium-ion power batteries, energy storage, petrochemical, pharmaceutical, and other fields. The company was formerly known as Shenzhen Chengxin Lithium Group Co., Ltd. and changed its name to Chengxin Lithium Group Co., Ltd. in September 2021. Chengxin Lithium Group Co., Ltd. was incorporated in 1997 and is headquartered in Shenzhen, China.",
           "website": "https://en.cxlithium.com",
@@ -6012,10 +6012,10 @@
             "checkedAt": "2026-11-28T18:14:45.343363+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-014.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:55.167655+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:57.703762+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:04:42+08:00"
         }
       ],
@@ -6110,7 +6110,7 @@
           "price": 47.51,
           "marketTime": "2026-12-31T16:04:41-05:00",
           "timezone": "America/New_York",
-          "retrievedAt": "2026-12-31T22:30:06.607678+00:00",
+          "retrievedAt": "2027-01-01T22:30:08.345068+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 7.750407,
           "marketCap": 13570652160,
@@ -6146,10 +6146,10 @@
             "checkedAt": "2026-11-28T18:21:18.586343+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-146.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:30:06.607678+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:30:08.345068+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T16:00:02-05:00"
         }
       ],
@@ -6253,7 +6253,7 @@
           "price": 81.12,
           "marketTime": "2026-12-31T16:04:41-05:00",
           "timezone": "America/New_York",
-          "retrievedAt": "2026-12-31T22:30:02.909992+00:00",
+          "retrievedAt": "2027-01-01T22:30:04.873340+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 19.453238,
           "marketCap": 9572959232,
@@ -6289,10 +6289,10 @@
             "checkedAt": "2026-11-28T18:18:58.843867+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-100.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:30:02.909992+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:30:04.873340+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T16:00:03-05:00"
         }
       ],
@@ -6396,7 +6396,7 @@
           "price": 2.85,
           "marketTime": "2026-12-31T14:20:23+11:00",
           "timezone": "Australia/Sydney",
-          "retrievedAt": "2026-12-31T22:29:51.953Z",
+          "retrievedAt": "2027-01-01T22:29:54.525Z",
           "quoteStatus": "供应商常规交易时段最后报价，非交易所认证收盘",
           "peTtm": 17.8125,
           "marketCap": 9197373440,
@@ -6432,10 +6432,10 @@
             "checkedAt": "2026-11-28T18:20:59.586268+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-139.json"
           },
-          "source": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "source": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:51.953Z",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:54.525Z",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T14:20:23+11:00"
         }
       ],
@@ -6484,7 +6484,7 @@
           "price": 32.35,
           "marketTime": "2026-12-31T16:15:00+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:30:01.553089+00:00",
+          "retrievedAt": "2027-01-01T22:30:03.577398+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 10.368589,
           "marketCap": 61255614464,
@@ -6520,10 +6520,10 @@
             "checkedAt": "2026-11-28T18:17:53.296693+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-080.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:30:01.553089+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:30:03.577398+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:00:00+08:00"
         }
       ],
@@ -6618,7 +6618,7 @@
           "price": 5.35,
           "marketTime": "2026-12-31T16:14:51+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:29:55.339722+00:00",
+          "retrievedAt": "2027-01-01T22:29:57.801917+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 16.21212,
           "marketCap": 27297624064,
@@ -6654,10 +6654,10 @@
             "checkedAt": "2026-11-28T18:14:50.809298+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-016.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:55.339722+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:57.801917+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:04:51+08:00"
         }
       ],
@@ -6752,7 +6752,7 @@
           "price": 15.23,
           "marketTime": "2026-12-31T16:14:15+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:29:55.167036+00:00",
+          "retrievedAt": "2027-01-01T22:29:57.703095+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 138.45454,
           "marketCap": 6126011904,
@@ -6788,10 +6788,10 @@
             "checkedAt": "2026-11-28T18:14:33.826667+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-010.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:55.167036+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:57.703095+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:04:12+08:00"
         }
       ],
@@ -6813,7 +6813,7 @@
           "price": 37.52,
           "marketTime": "2026-12-31T16:14:46+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:30:00.117539+00:00",
+          "retrievedAt": "2027-01-01T22:30:01.988317+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 220.70589,
           "marketCap": 65359278080,
@@ -6849,10 +6849,10 @@
             "checkedAt": "2026-11-28T18:17:13.223583+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-066.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:30:00.117539+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:30:01.988317+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:00:01+08:00"
         }
       ],
@@ -6947,10 +6947,10 @@
           "price": 14.66,
           "marketTime": "2026-12-31T11:59:59+08:00",
           "timezone": "Asia/Hong_Kong",
-          "retrievedAt": "2026-12-31T22:29:56.161527+00:00",
+          "retrievedAt": "2027-01-01T22:29:58.551425+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 8.473989,
-          "marketCap": 158143496192,
+          "marketCap": 158153588736,
           "businessSummary": "Geely Automobile Holdings Limited, an investment holding company, operates as an automobile manufacturer primarily in the People's Republic of China. The company engages in the research and development, production, marketing, and sale of passenger vehicles; automobile parts; and related automobile components, including electric powertrain and battery systems, as well as provides related after-sales and technical services. It also offers electric mobility related products under the ZEEKR brand; automotive design, software systems development, modular development, intelligent electric vehicles virtual engineering, and mobility technology solutions; knockdown kits; export of vehicles; automotive-related integrated vehicle services; and provision of general logistic, packing, and storage services. It operates in Eastern Europe, the Netherlands, Sweden, France, the Asia Pacific, the Middle East, Latin America, Africa, and internationally. Geely Automobile Holdings Limited was incorporated in 1997 and is headquartered in Wan Chai, Hong Kong.",
           "website": "https://www.geelyauto.com.hk",
           "industry": "Auto Manufacturers",
@@ -6983,10 +6983,10 @@
             "checkedAt": "2026-11-28T18:15:13.512311+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-024.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:56.161527+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:58.551425+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T12:08:28+08:00"
         }
       ],
@@ -7054,7 +7054,7 @@
           "price": 4.2,
           "marketTime": "2026-12-31T16:14:49+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:30:00.120913+00:00",
+          "retrievedAt": "2027-01-01T22:30:02.270530+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": null,
           "marketCap": 42827673600,
@@ -7090,10 +7090,10 @@
             "checkedAt": "2026-11-28T18:17:18.755249+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-068.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:30:00.120913+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:30:02.270530+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:00:02+08:00"
         },
         {
@@ -7105,7 +7105,7 @@
           "price": 1.81,
           "marketTime": "2026-12-31T11:59:59+08:00",
           "timezone": "Asia/Hong_Kong",
-          "retrievedAt": "2026-12-31T22:29:56.774305+00:00",
+          "retrievedAt": "2027-01-01T22:29:59.202907+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": null,
           "marketCap": 18456688640,
@@ -7141,10 +7141,10 @@
             "checkedAt": "2026-11-28T18:15:32.044810+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-031.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:56.774305+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:59.202907+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T12:08:28+08:00"
         }
       ],
@@ -7239,7 +7239,7 @@
           "price": 39.9,
           "marketTime": "2026-12-30T14:06:29+01:00",
           "timezone": "Europe/Berlin",
-          "retrievedAt": "2026-12-31T22:29:51.849Z",
+          "retrievedAt": "2027-01-01T22:29:54.452Z",
           "quoteStatus": "供应商常规交易时段最后报价，非交易所认证收盘",
           "peTtm": 7.0000005,
           "marketCap": 37874372608,
@@ -7275,10 +7275,10 @@
             "checkedAt": "2026-11-28T18:20:27.091629+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-130.json"
           },
-          "source": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "source": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:51.849Z",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:54.452Z",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-30T14:06:29+01:00"
         }
       ],
@@ -7373,9 +7373,9 @@
           "price": 62.74,
           "marketTime": "2026-12-30T14:07:29+01:00",
           "timezone": "Europe/Berlin",
-          "retrievedAt": "2026-12-31T22:29:51.675Z",
+          "retrievedAt": "2027-01-01T22:29:54.281Z",
           "quoteStatus": "供应商常规交易时段最后报价，非交易所认证收盘",
-          "peTtm": 6.199605,
+          "peTtm": 6.205737,
           "marketCap": 34287550464,
           "businessSummary": "Bayerische Motoren Werke Aktiengesellschaft develops, manufactures, and sells automobiles and motorcycles, spare parts, and accessories worldwide. It operates through Automotive, Motorcycles, and Financial Services segments. The company offers automobiles under the BMW, MINI, and Rolls-Royce brands. It also develops, manufactures, and sells scooters, and motorcycles for private use and special-purpose vehicles for operational use under the BMW Motorrad brand. In addition, the company provides car rentals; credit financing; leasing that include insurance and service products; financing for dealership and customer deposits; vehicle fleet financing services for corporate car fleets under the Alphabet brand; and financial services for the automotive sector. It sells its products through retail outlet, agent, and independent dealerships. Bayerische Motoren Werke Aktiengesellschaft was founded in 1916 and is headquartered in Munich, Germany.",
           "website": "https://www.bmwgroup.com",
@@ -7409,10 +7409,10 @@
             "checkedAt": "2026-11-28T18:19:17.543038+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-106.json"
           },
-          "source": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "source": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:51.675Z",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:54.281Z",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-30T14:07:29+01:00"
         }
       ],
@@ -7507,7 +7507,7 @@
           "price": 63.66,
           "marketTime": "2026-12-31T16:14:30+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:29:57.135015+00:00",
+          "retrievedAt": "2027-01-01T22:29:59.377772+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 15.875311,
           "marketCap": 131980640256,
@@ -7543,10 +7543,10 @@
             "checkedAt": "2026-11-28T18:15:48.940886+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-037.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:57.135015+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:59.377772+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:04:19+08:00"
         }
       ],
@@ -7650,7 +7650,7 @@
           "price": 1.14,
           "marketTime": "2026-12-31T16:14:45+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:29:57.135015+00:00",
+          "retrievedAt": "2027-01-01T22:29:59.377772+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": null,
           "marketCap": 1024138688,
@@ -7686,10 +7686,10 @@
             "checkedAt": "2026-11-28T18:15:41.989811+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-034.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:57.135015+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:59.377772+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:04:40+08:00"
         }
       ],
@@ -7784,7 +7784,7 @@
           "price": 389.99,
           "marketTime": "2026-12-31T16:00:01-05:00",
           "timezone": "America/New_York",
-          "retrievedAt": "2026-12-31T22:30:06.902318+00:00",
+          "retrievedAt": "2027-01-01T22:30:08.619301+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 428.56042,
           "marketCap": 1541536088064,
@@ -7820,10 +7820,10 @@
             "checkedAt": "2026-11-28T18:36:45.839934+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/retry-info-002.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:30:06.902318+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:30:08.619301+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T16:00:01-05:00"
         }
       ],
@@ -7927,7 +7927,7 @@
           "price": 24.52,
           "marketTime": "2026-12-31T11:59:59+08:00",
           "timezone": "Asia/Hong_Kong",
-          "retrievedAt": "2026-12-31T22:29:56.774305+00:00",
+          "retrievedAt": "2027-01-01T22:29:59.202907+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 17.768116,
           "marketCap": 630336258048,
@@ -7963,10 +7963,10 @@
             "checkedAt": "2026-11-28T18:15:30.827096+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-030.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:56.774305+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:59.202907+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T12:08:28+08:00"
         }
       ],
@@ -8061,7 +8061,7 @@
           "price": 68.35,
           "marketTime": "2026-12-31T11:59:59+08:00",
           "timezone": "Asia/Hong_Kong",
-          "retrievedAt": "2026-12-31T22:30:02.908277+00:00",
+          "retrievedAt": "2027-01-01T22:30:04.769376+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": null,
           "marketCap": 34914140160,
@@ -8097,10 +8097,10 @@
             "checkedAt": "2026-11-28T18:18:46.677724+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-097.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:30:02.908277+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:30:04.769376+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T12:08:29+08:00"
         }
       ],
@@ -8122,7 +8122,7 @@
           "price": 1.45,
           "marketTime": "2026-12-31T16:00:01-05:00",
           "timezone": "America/New_York",
-          "retrievedAt": "2026-12-31T22:30:06.607678+00:00",
+          "retrievedAt": "2027-01-01T22:30:08.345068+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": null,
           "marketCap": 332323104,
@@ -8158,10 +8158,10 @@
             "checkedAt": "2026-11-28T18:21:12.599739+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-144.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:30:06.607678+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:30:08.345068+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T16:00:00-05:00"
         }
       ],
@@ -8265,7 +8265,7 @@
           "price": 50.13,
           "marketTime": "2026-12-31T16:14:45+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:29:56.965081+00:00",
+          "retrievedAt": "2027-01-01T22:29:59.297325+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 20.714876,
           "marketCap": 37792337920,
@@ -8301,10 +8301,10 @@
             "checkedAt": "2026-11-28T18:15:41.989811+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-034.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:56.965081+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:59.297325+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:04:16+08:00"
         }
       ],
@@ -8431,7 +8431,7 @@
           "price": 25.34,
           "marketTime": "2026-12-31T16:14:30+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:29:55.970233+00:00",
+          "retrievedAt": "2027-01-01T22:29:58.457271+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 10.514523,
           "marketCap": 51657154560,
@@ -8467,10 +8467,10 @@
             "checkedAt": "2026-11-28T18:15:02.656490+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-021.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:29:55.970233+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:29:58.457271+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:04:03+08:00"
         }
       ],
@@ -8574,7 +8574,7 @@
           "price": 25.91,
           "marketTime": "2026-12-31T16:14:48+08:00",
           "timezone": "Asia/Shanghai",
-          "retrievedAt": "2026-12-31T22:30:01.115076+00:00",
+          "retrievedAt": "2027-01-01T22:30:03.195337+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": 86.36666,
           "marketCap": 15379401728,
@@ -8610,10 +8610,10 @@
             "checkedAt": "2026-11-28T18:17:53.682352+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-079.json"
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:30:01.115076+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:30:03.195337+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": "2026-12-31T15:00:01+08:00"
         }
       ],
@@ -8708,7 +8708,7 @@
           "price": 18.98,
           "marketTime": "2026-12-31T15:33:32+08:00",
           "timezone": null,
-          "retrievedAt": "2026-12-31T22:30:02.908277+00:00",
+          "retrievedAt": "2027-01-01T22:30:04.769376+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": null,
           "marketCap": null,
@@ -8742,10 +8742,10 @@
             "cfo": null,
             "fcf": null
           },
-          "source": "research/data-refresh-2026-12-31/tencent-quotes.json",
+          "source": "research/data-refresh-2027-01-01/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-31T22:30:02.908277+00:00",
-          "valuationSource": "research/data-refresh-2026-12-31/yahoo-quote-batch.json",
+          "marketCheckedAt": "2027-01-01T22:30:04.769376+00:00",
+          "valuationSource": "research/data-refresh-2027-01-01/yahoo-quote-batch.json",
           "valuationMarketTime": null
         },
         {
@@ -8793,13 +8793,13 @@
           },
           "source": "research/solid-state-core-review-2026-10-09/yfinance-info-832522.BJ.json",
           "issue": "旧北交所代码不作为当前证券；同日09:00占位行情未采纳",
-          "checkedAt": "2026-12-31T22:30:08.205251+00:00"
+          "checkedAt": "2027-01-01T22:30:09.836837+00:00"
         }
       ],
       "financials": null,
       "latestFinancialTables": null
     }
   ],
-  "marketCheckedAt": "2026-12-31T22:29:52.060Z",
-  "priceAsOf": "2026-12-31"
+  "marketCheckedAt": "2027-01-01T22:29:54.629Z",
+  "priceAsOf": "2027-01-01"
 }
