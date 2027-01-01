@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2027-01-01T03:19:29.125Z",
+ "generatedAt": "2027-01-01T18:05:48.141Z",
  "asOf": "2027-01-01",
  "sources": {
   "prices": "组合行情已确认的拆股调整后收盘价，交易日见每只股票的 priceAsOf",
@@ -24,7 +24,7 @@
    "priceAsOf": "2026-12-31",
    "fundamentalsAsOf": "2027-01-01",
    "trailingEps": 1.6,
-   "forwardEps": 8.6533,
+   "forwardEps": 8.6659,
    "nextEarnings": "2027-03-04",
    "nextEarningsEstimate": true
   },
@@ -43,7 +43,7 @@
    "price": 339.09,
    "priceAsOf": "2026-12-31",
    "fundamentalsAsOf": "2027-01-01",
-   "trailingEps": 15.33,
+   "trailingEps": 15.43,
    "forwardEps": 23.3966,
    "nextEarnings": "2027-01-14",
    "nextEarningsEstimate": false
@@ -53,8 +53,8 @@
    "price": 307.75,
    "priceAsOf": "2026-12-31",
    "fundamentalsAsOf": "2027-01-01",
-   "trailingEps": -1.12,
-   "forwardEps": -0.4753,
+   "trailingEps": -1.06,
+   "forwardEps": -0.5444,
    "nextEarnings": "2027-02-25",
    "nextEarningsEstimate": true
   },
@@ -64,7 +64,7 @@
    "priceAsOf": "2026-12-31",
    "fundamentalsAsOf": "2027-01-01",
    "trailingEps": 17.75,
-   "forwardEps": 20.205,
+   "forwardEps": 20.211,
    "nextEarnings": "2027-01-29",
    "nextEarningsEstimate": false
   },
@@ -73,7 +73,7 @@
    "price": 277.68,
    "priceAsOf": "2026-12-31",
    "fundamentalsAsOf": "2027-01-01",
-   "trailingEps": 19.15,
+   "trailingEps": 19.16,
    "forwardEps": 15.4664,
    "nextEarnings": "2027-02-03",
    "nextEarningsEstimate": true
@@ -84,7 +84,7 @@
    "priceAsOf": "2026-12-31",
    "fundamentalsAsOf": "2027-01-01",
    "trailingEps": 19.16,
-   "forwardEps": 24.2278,
+   "forwardEps": 24.2758,
    "nextEarnings": "2027-01-27",
    "nextEarningsEstimate": true
   },
