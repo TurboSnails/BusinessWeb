@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T20:30:25Z",
+ "generatedAt": "2027-01-01T20:44:24Z",
  "mode": "enrich-only",
  "networkAllowed": false,
  "args": {
@@ -11,7 +11,7 @@
   "providers": "domestic,supplemental,original_eps,constituent_fin",
   "no_csi": false,
   "workers": 4,
-  "coverage_report": "/home/runner/work/BusinessWeb/BusinessWeb/tools/index-panorama/data/refresh-work/20261231T201154Z/app/reports/round2-coverage.json"
+  "coverage_report": "/home/runner/work/BusinessWeb/BusinessWeb/tools/index-panorama/data/refresh-work/20270101T202512Z/app/reports/round2-coverage.json"
  },
  "indices": {
   "000001.SH": {
@@ -15578,8 +15578,8 @@
    "included": true,
    "csiDroppedRows": 0,
    "warnings": [
-    "pb 为周频数据，517 个观测（2016-12-30~2026-12-30），分位只按实际观测",
-    "roe 为周频数据，371 个观测（2019-11-05~2026-12-30），分位只按实际观测"
+    "pb 为周频数据，516 个观测（2017-01-03~2026-12-31），分位只按实际观测",
+    "roe 为周频数据，371 个观测（2019-11-05~2026-12-31），分位只按实际观测"
    ],
    "coverage": {
     "price": {
@@ -15598,9 +15598,9 @@
      "last": "2026-12-31"
     },
     "pb": {
-     "count": 517,
-     "first": "2016-12-30",
-     "last": "2026-12-30"
+     "count": 516,
+     "first": "2017-01-03",
+     "last": "2026-12-31"
     },
     "dy": {
      "count": 63,
@@ -15630,7 +15630,7 @@
     "roe": {
      "count": 371,
      "first": "2019-11-05",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     },
     "bps": {
      "count": 0,
@@ -15665,9 +15665,9 @@
      "frequency": "weekly",
      "unit": "倍",
      "reason": "",
-     "count": 517,
-     "first": "2016-12-30",
-     "last": "2026-12-30"
+     "count": 516,
+     "first": "2017-01-03",
+     "last": "2026-12-31"
     },
     "dy": {
      "status": "ok",
@@ -15727,7 +15727,7 @@
      "reason": "",
      "count": 371,
      "first": "2019-11-05",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     },
     "bps": {
      "status": "unavailable",
@@ -16010,8 +16010,8 @@
    "included": true,
    "csiDroppedRows": 0,
    "warnings": [
-    "pb 为周频数据，517 个观测（2016-12-30~2026-12-30），分位只按实际观测",
-    "roe 为周频数据，372 个观测（2019-11-01~2026-12-30），分位只按实际观测"
+    "pb 为周频数据，516 个观测（2017-01-03~2026-12-31），分位只按实际观测",
+    "roe 为周频数据，372 个观测（2019-11-01~2026-12-31），分位只按实际观测"
    ],
    "coverage": {
     "price": {
@@ -16030,9 +16030,9 @@
      "last": "2026-12-31"
     },
     "pb": {
-     "count": 517,
-     "first": "2016-12-30",
-     "last": "2026-12-30"
+     "count": 516,
+     "first": "2017-01-03",
+     "last": "2026-12-31"
     },
     "dy": {
      "count": 63,
@@ -16062,7 +16062,7 @@
     "roe": {
      "count": 372,
      "first": "2019-11-01",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     },
     "bps": {
      "count": 0,
@@ -16097,9 +16097,9 @@
      "frequency": "weekly",
      "unit": "倍",
      "reason": "",
-     "count": 517,
-     "first": "2016-12-30",
-     "last": "2026-12-30"
+     "count": 516,
+     "first": "2017-01-03",
+     "last": "2026-12-31"
     },
     "dy": {
      "status": "ok",
@@ -16159,7 +16159,7 @@
      "reason": "",
      "count": 372,
      "first": "2019-11-01",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     },
     "bps": {
      "status": "unavailable",
@@ -16439,11 +16439,10 @@
    "included": true,
    "csiDroppedRows": 0,
    "warnings": [
-    "PE 最新 2026-12-30，点位最新 2026-12-31：估值来源（蛋卷基金指数估值）日期不同，不视为同日",
-    "pe 为周频数据，419 个观测（2018-11-21~2026-12-30），分位只按实际观测",
-    "pb 为周频数据，419 个观测（2018-11-21~2026-12-30），分位只按实际观测",
-    "dy 仅单期观测（2026-12-30，蛋卷基金指数估值），不能生成历史分位",
-    "roe 为周频数据，419 个观测（2018-11-21~2026-12-30），分位只按实际观测"
+    "pe 为周频数据，419 个观测（2018-11-21~2026-12-31），分位只按实际观测",
+    "pb 为周频数据，419 个观测（2018-11-21~2026-12-31），分位只按实际观测",
+    "dy 仅单期观测（2026-12-31，蛋卷基金指数估值），不能生成历史分位",
+    "roe 为周频数据，419 个观测（2018-11-21~2026-12-31），分位只按实际观测"
    ],
    "coverage": {
     "price": {
@@ -16459,17 +16458,17 @@
     "pe": {
      "count": 419,
      "first": "2018-11-21",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     },
     "pb": {
      "count": 419,
      "first": "2018-11-21",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     },
     "dy": {
-     "count": 11,
+     "count": 12,
      "first": "2026-12-14",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     },
     "mcap": {
      "count": 0,
@@ -16494,7 +16493,7 @@
     "roe": {
      "count": 419,
      "first": "2018-11-21",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     },
     "bps": {
      "count": 0,
@@ -16521,7 +16520,7 @@
      "reason": "",
      "count": 419,
      "first": "2018-11-21",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     },
     "pb": {
      "status": "ok",
@@ -16531,7 +16530,7 @@
      "reason": "",
      "count": 419,
      "first": "2018-11-21",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     },
     "dy": {
      "status": "ok",
@@ -16539,9 +16538,9 @@
      "frequency": "single",
      "unit": "%",
      "reason": "",
-     "count": 11,
+     "count": 12,
      "first": "2026-12-14",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     },
     "mcap": {
      "status": "unavailable",
@@ -16591,7 +16590,7 @@
      "reason": "",
      "count": 419,
      "first": "2018-11-21",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     },
     "bps": {
      "status": "unavailable",
@@ -19681,37 +19680,36 @@
    "included": true,
    "csiDroppedRows": 0,
    "warnings": [
-    "PE 最新 2026-12-24，点位最新 2026-12-30：估值来源（WSJ Market Data · P/Es & Yields on Major Indexes）日期不同，不视为同日",
-    "pe 仅单期观测（2026-12-24，WSJ Market Data · P/Es & Yields on Major Indexes），不能生成历史分位",
-    "pb 为周频数据，517 个观测（2016-12-30~2026-12-30），分位只按实际观测",
-    "dy 仅单期观测（2026-12-24，WSJ Market Data · P/Es & Yields on Major Indexes），不能生成历史分位",
-    "roe 为周频数据，422 个观测（2018-11-06~2026-12-30），分位只按实际观测"
+    "pe 仅单期观测（2026-12-31，WSJ Market Data · P/Es & Yields on Major Indexes），不能生成历史分位",
+    "pb 为周频数据，516 个观测（2017-01-03~2026-12-31），分位只按实际观测",
+    "dy 仅单期观测（2026-12-31，WSJ Market Data · P/Es & Yields on Major Indexes），不能生成历史分位",
+    "roe 为周频数据，422 个观测（2018-11-06~2026-12-31），分位只按实际观测"
    ],
    "coverage": {
     "price": {
-     "count": 5536,
+     "count": 5537,
      "first": "2005-01-03",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     },
     "chg": {
-     "count": 5535,
+     "count": 5536,
      "first": "2005-01-04",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     },
     "pe": {
-     "count": 7,
+     "count": 8,
      "first": "2026-11-13",
-     "last": "2026-12-24"
+     "last": "2026-12-31"
     },
     "pb": {
-     "count": 517,
-     "first": "2016-12-30",
-     "last": "2026-12-30"
+     "count": 516,
+     "first": "2017-01-03",
+     "last": "2026-12-31"
     },
     "dy": {
-     "count": 7,
+     "count": 8,
      "first": "2026-11-13",
-     "last": "2026-12-24"
+     "last": "2026-12-31"
     },
     "mcap": {
      "count": 0,
@@ -19736,7 +19734,7 @@
     "roe": {
      "count": 422,
      "first": "2018-11-06",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     },
     "bps": {
      "count": 0,
@@ -19761,9 +19759,9 @@
      "frequency": "single",
      "unit": "倍",
      "reason": "",
-     "count": 7,
+     "count": 8,
      "first": "2026-11-13",
-     "last": "2026-12-24"
+     "last": "2026-12-31"
     },
     "pb": {
      "status": "ok",
@@ -19771,9 +19769,9 @@
      "frequency": "weekly",
      "unit": "倍",
      "reason": "",
-     "count": 517,
-     "first": "2016-12-30",
-     "last": "2026-12-30"
+     "count": 516,
+     "first": "2017-01-03",
+     "last": "2026-12-31"
     },
     "dy": {
      "status": "ok",
@@ -19781,9 +19779,9 @@
      "frequency": "single",
      "unit": "%",
      "reason": "",
-     "count": 7,
+     "count": 8,
      "first": "2026-11-13",
-     "last": "2026-12-24"
+     "last": "2026-12-31"
     },
     "mcap": {
      "status": "unavailable",
@@ -19833,7 +19831,7 @@
      "reason": "",
      "count": 422,
      "first": "2018-11-06",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     },
     "bps": {
      "status": "unavailable",
@@ -19871,9 +19869,9 @@
      "frequency": "daily",
      "unit": "点",
      "reason": "",
-     "count": 5536,
+     "count": 5537,
      "first": "2005-01-03",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     },
     "chg": {
      "status": "ok",
@@ -19881,9 +19879,9 @@
      "frequency": "daily",
      "unit": "%",
      "reason": "",
-     "count": 5535,
+     "count": 5536,
      "first": "2005-01-04",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     },
     "componentNum": {
      "status": "unavailable",
@@ -19901,37 +19899,36 @@
    "included": true,
    "csiDroppedRows": 0,
    "warnings": [
-    "PE 最新 2026-12-24，点位最新 2026-12-30：估值来源（WSJ Market Data · P/Es & Yields on Major Indexes）日期不同，不视为同日",
-    "pe 仅单期观测（2026-12-24，WSJ Market Data · P/Es & Yields on Major Indexes），不能生成历史分位",
-    "pb 为周频数据，515 个观测（2016-12-30~2026-12-30），分位只按实际观测",
-    "dy 仅单期观测（2026-12-24，WSJ Market Data · P/Es & Yields on Major Indexes），不能生成历史分位",
-    "roe 为周频数据，515 个观测（2016-12-30~2026-12-30），分位只按实际观测"
+    "pe 仅单期观测（2026-12-31，WSJ Market Data · P/Es & Yields on Major Indexes），不能生成历史分位",
+    "pb 为周频数据，514 个观测（2017-01-03~2026-12-31），分位只按实际观测",
+    "dy 仅单期观测（2026-12-31，WSJ Market Data · P/Es & Yields on Major Indexes），不能生成历史分位",
+    "roe 为周频数据，514 个观测（2017-01-03~2026-12-31），分位只按实际观测"
    ],
    "coverage": {
     "price": {
-     "count": 5523,
+     "count": 5524,
      "first": "2005-01-03",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     },
     "chg": {
-     "count": 5522,
+     "count": 5523,
      "first": "2005-01-04",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     },
     "pe": {
-     "count": 7,
+     "count": 8,
      "first": "2026-11-13",
-     "last": "2026-12-24"
+     "last": "2026-12-31"
     },
     "pb": {
-     "count": 515,
-     "first": "2016-12-30",
-     "last": "2026-12-30"
+     "count": 514,
+     "first": "2017-01-03",
+     "last": "2026-12-31"
     },
     "dy": {
-     "count": 7,
+     "count": 8,
      "first": "2026-11-13",
-     "last": "2026-12-24"
+     "last": "2026-12-31"
     },
     "mcap": {
      "count": 0,
@@ -19954,9 +19951,9 @@
      "last": null
     },
     "roe": {
-     "count": 515,
-     "first": "2016-12-30",
-     "last": "2026-12-30"
+     "count": 514,
+     "first": "2017-01-03",
+     "last": "2026-12-31"
     },
     "bps": {
      "count": 0,
@@ -19981,9 +19978,9 @@
      "frequency": "single",
      "unit": "倍",
      "reason": "",
-     "count": 7,
+     "count": 8,
      "first": "2026-11-13",
-     "last": "2026-12-24"
+     "last": "2026-12-31"
     },
     "pb": {
      "status": "ok",
@@ -19991,9 +19988,9 @@
      "frequency": "weekly",
      "unit": "倍",
      "reason": "",
-     "count": 515,
-     "first": "2016-12-30",
-     "last": "2026-12-30"
+     "count": 514,
+     "first": "2017-01-03",
+     "last": "2026-12-31"
     },
     "dy": {
      "status": "ok",
@@ -20001,9 +19998,9 @@
      "frequency": "single",
      "unit": "%",
      "reason": "",
-     "count": 7,
+     "count": 8,
      "first": "2026-11-13",
-     "last": "2026-12-24"
+     "last": "2026-12-31"
     },
     "mcap": {
      "status": "unavailable",
@@ -20051,9 +20048,9 @@
      "frequency": "weekly",
      "unit": "%",
      "reason": "",
-     "count": 515,
-     "first": "2016-12-30",
-     "last": "2026-12-30"
+     "count": 514,
+     "first": "2017-01-03",
+     "last": "2026-12-31"
     },
     "bps": {
      "status": "unavailable",
@@ -20091,9 +20088,9 @@
      "frequency": "daily",
      "unit": "点",
      "reason": "",
-     "count": 5523,
+     "count": 5524,
      "first": "2005-01-03",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     },
     "chg": {
      "status": "ok",
@@ -20101,9 +20098,9 @@
      "frequency": "daily",
      "unit": "%",
      "reason": "",
-     "count": 5522,
+     "count": 5523,
      "first": "2005-01-04",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     },
     "componentNum": {
      "status": "ok",
@@ -20120,24 +20117,24 @@
    "csiDroppedRows": 0,
    "warnings": [
     "pb 暂无数据：domestic: 蛋卷估值列表（63 项）不含道琼斯工业指数，pb/roe 无公开匿名同指数来源。；supplemental: WSJ/Nasdaq 公开页不提供指数 PB；S&P DJI 官网与 eps 表 403（不绕过）",
-    "pe 仅单期观测（2026-12-30，WSJ Market Data · P/Es & Yields on Major Indexes），不能生成历史分位",
-    "dy 仅单期观测（2026-12-30，WSJ Market Data · P/Es & Yields on Major Indexes），不能生成历史分位"
+    "pe 仅单期观测（2026-12-31，WSJ Market Data · P/Es & Yields on Major Indexes），不能生成历史分位",
+    "dy 仅单期观测（2026-12-31，WSJ Market Data · P/Es & Yields on Major Indexes），不能生成历史分位"
    ],
    "coverage": {
     "price": {
-     "count": 5537,
+     "count": 5538,
      "first": "2005-01-03",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     },
     "chg": {
-     "count": 5536,
+     "count": 5537,
      "first": "2005-01-04",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     },
     "pe": {
-     "count": 27,
+     "count": 28,
      "first": "2026-11-13",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     },
     "pb": {
      "count": 0,
@@ -20145,9 +20142,9 @@
      "last": null
     },
     "dy": {
-     "count": 27,
+     "count": 28,
      "first": "2026-11-13",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     },
     "mcap": {
      "count": 0,
@@ -20197,9 +20194,9 @@
      "frequency": "single",
      "unit": "倍",
      "reason": "",
-     "count": 27,
+     "count": 28,
      "first": "2026-11-13",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     },
     "pb": {
      "status": "unavailable",
@@ -20217,9 +20214,9 @@
      "frequency": "single",
      "unit": "%",
      "reason": "",
-     "count": 27,
+     "count": 28,
      "first": "2026-11-13",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     },
     "mcap": {
      "status": "unavailable",
@@ -20307,9 +20304,9 @@
      "frequency": "daily",
      "unit": "点",
      "reason": "",
-     "count": 5537,
+     "count": 5538,
      "first": "2005-01-03",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     },
     "chg": {
      "status": "ok",
@@ -20317,9 +20314,9 @@
      "frequency": "daily",
      "unit": "%",
      "reason": "",
-     "count": 5536,
+     "count": 5537,
      "first": "2005-01-04",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     },
     "componentNum": {
      "status": "unavailable",
@@ -26972,13 +26969,19 @@
   "domestic": {
    "status": "ok",
    "path": "data/providers/domestic.json",
-   "retrievedAt": "2026-12-31T20:28:08Z",
+   "retrievedAt": "2027-01-01T20:42:26Z",
    "codes": 110,
    "okFields": 197,
    "errors": [
     "cnindex_daily_399303.json: https://hq.cnindex.com.cn/market/market/getIndexDailyDataWithDataFormat?indexCode=399303&startDate=2026-12-11&endDate=2026-12-31&frequency=day -> URLError: <urlopen error [Errno -5] No address associated with hostname>",
+    "399303.SZ 国证 pe：无法用收盘点位确定观测日，本次不入库",
+    "399303.SZ 国证 pb：无法用收盘点位确定观测日，本次不入库",
     "cnindex_daily_399673.json: https://hq.cnindex.com.cn/market/market/getIndexDailyDataWithDataFormat?indexCode=399673&startDate=2026-12-11&endDate=2026-12-31&frequency=day -> URLError: <urlopen error [Errno -5] No address associated with hostname>",
-    "cnindex_daily_399850.json: https://hq.cnindex.com.cn/market/market/getIndexDailyDataWithDataFormat?indexCode=399850&startDate=2026-12-11&endDate=2026-12-31&frequency=day -> URLError: <urlopen error [Errno -5] No address associated with hostname>"
+    "399673.SZ 国证 pe：无法用收盘点位确定观测日，本次不入库",
+    "399673.SZ 国证 pb：无法用收盘点位确定观测日，本次不入库",
+    "cnindex_daily_399850.json: https://hq.cnindex.com.cn/market/market/getIndexDailyDataWithDataFormat?indexCode=399850&startDate=2026-12-11&endDate=2026-12-31&frequency=day -> URLError: <urlopen error [Errno -5] No address associated with hostname>",
+    "399850.SZ 国证 pe：无法用收盘点位确定观测日，本次不入库",
+    "399850.SZ 国证 pb：无法用收盘点位确定观测日，本次不入库"
    ],
    "rejected": [],
    "unknownCodes": []
@@ -26986,7 +26989,7 @@
   "supplemental": {
    "status": "ok",
    "path": "data/providers/supplemental.json",
-   "retrievedAt": "2026-12-31T20:28:09Z",
+   "retrievedAt": "2027-01-01T20:42:27Z",
    "codes": 125,
    "okFields": 102,
    "errors": [
@@ -26998,23 +27001,23 @@
     "{\"source\": \"csi_feature\", \"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801110\", \"error\": \"响应无有效tradeDate/data（code=200，data.indexCode=None）\"}",
     "{\"source\": \"csi_feature\", \"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801120\", \"error\": \"响应无有效tradeDate/data（code=200，data.indexCode=None）\"}",
     "{\"source\": \"csi_feature\", \"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801130\", \"error\": \"响应无有效tradeDate/data（code=200，data.indexCode=None）\"}",
-    "{\"source\": \"csi_feature\", \"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801140\", \"error\": \"响应无有效tradeDate/data（code=200，data.indexCode=None）\"}",
-    "{\"source\": \"csi_feature\", \"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801150\", \"error\": \"响应无有效tradeDate/data（code=200，data.indexCode=None）\"}",
-    "{\"source\": \"csi_feature\", \"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801170\", \"error\": \"响应无有效tradeDate/data（code=200，data.indexCode=None）\"}",
-    "{\"source\": \"csi_feature\", \"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801180\", \"error\": \"响应无有效tradeDate/data（code=200，data.indexCode=None）\"}",
     "{\"source\": \"csi_feature\", \"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801160\", \"error\": \"响应无有效tradeDate/data（code=200，data.indexCode=None）\"}",
+    "{\"source\": \"csi_feature\", \"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801140\", \"error\": \"响应无有效tradeDate/data（code=200，data.indexCode=None）\"}",
+    "{\"source\": \"csi_feature\", \"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801170\", \"error\": \"响应无有效tradeDate/data（code=200，data.indexCode=None）\"}",
     "{\"source\": \"csi_feature\", \"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801200\", \"error\": \"响应无有效tradeDate/data（code=200，data.indexCode=None）\"}",
+    "{\"source\": \"csi_feature\", \"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801180\", \"error\": \"响应无有效tradeDate/data（code=200，data.indexCode=None）\"}",
     "{\"source\": \"csi_feature\", \"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801210\", \"error\": \"响应无有效tradeDate/data（code=200，data.indexCode=None）\"}",
-    "{\"source\": \"csi_feature\", \"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801230\", \"error\": \"响应无有效tradeDate/data（code=200，data.indexCode=None）\"}",
+    "{\"source\": \"csi_feature\", \"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801150\", \"error\": \"响应无有效tradeDate/data（code=200，data.indexCode=None）\"}",
     "{\"source\": \"csi_feature\", \"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801710\", \"error\": \"响应无有效tradeDate/data（code=200，data.indexCode=None）\"}",
+    "{\"source\": \"csi_feature\", \"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801230\", \"error\": \"响应无有效tradeDate/data（code=200，data.indexCode=None）\"}",
+    "{\"source\": \"csi_feature\", \"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801720\", \"error\": \"响应无有效tradeDate/data（code=200，data.indexCode=None）\"}",
     "{\"source\": \"csi_feature\", \"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801730\", \"error\": \"响应无有效tradeDate/data（code=200，data.indexCode=None）\"}",
     "{\"source\": \"csi_feature\", \"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801740\", \"error\": \"响应无有效tradeDate/data（code=200，data.indexCode=None）\"}",
     "{\"source\": \"csi_feature\", \"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801750\", \"error\": \"响应无有效tradeDate/data（code=200，data.indexCode=None）\"}",
-    "{\"source\": \"csi_feature\", \"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801720\", \"error\": \"响应无有效tradeDate/data（code=200，data.indexCode=None）\"}",
     "{\"source\": \"csi_feature\", \"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801760\", \"error\": \"响应无有效tradeDate/data（code=200，data.indexCode=None）\"}",
+    "{\"source\": \"csi_feature\", \"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801770\", \"error\": \"响应无有效tradeDate/data（code=200，data.indexCode=None）\"}",
     "{\"source\": \"csi_feature\", \"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801780\", \"error\": \"响应无有效tradeDate/data（code=200，data.indexCode=None）\"}",
     "{\"source\": \"csi_feature\", \"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801790\", \"error\": \"响应无有效tradeDate/data（code=200，data.indexCode=None）\"}",
-    "{\"source\": \"csi_feature\", \"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801770\", \"error\": \"响应无有效tradeDate/data（code=200，data.indexCode=None）\"}",
     "{\"source\": \"csi_feature\", \"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801880\", \"error\": \"响应无有效tradeDate/data（code=200，data.indexCode=None）\"}",
     "{\"source\": \"csi_feature\", \"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801890\", \"error\": \"响应无有效tradeDate/data（code=200，data.indexCode=None）\"}",
     "{\"source\": \"csi_feature\", \"url\": \"https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801950\", \"error\": \"响应无有效tradeDate/data（code=200，data.indexCode=None）\"}",
@@ -27050,7 +27053,7 @@
   "constituent_fin": {
    "status": "ok",
    "path": "data/providers/constituent_fin.json",
-   "retrievedAt": "2026-12-31T20:30:25Z",
+   "retrievedAt": "2027-01-01T20:44:24Z",
    "codes": 1,
    "okFields": 2,
    "errors": [],
@@ -27059,7 +27062,7 @@
   }
  },
  "asOf": "2026-12-31",
- "bundleBytes": 43931665,
+ "bundleBytes": 43931483,
  "globalWarnings": [
   "点位最新 2026-12-31（腾讯证券）；估值最新 PE 2026-12-31，PB 2026-12-31，DY 2026-12-31；各字段日期独立，不视为同日",
   "bps 尚无任何指数有可靠数据，为 null，可用 CSV 导入补充",
