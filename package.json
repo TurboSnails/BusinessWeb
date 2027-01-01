@@ -5,7 +5,10 @@
   "scripts": {
     "blog:import": "node scripts/import-blog.mjs",
     "predev": "node scripts/generate-blog-catalog.mjs && node scripts/build-company-index.mjs && node scripts/build-research-registry.mjs && node scripts/build-site-index.mjs",
-    "skills:package": "node scripts/generate-investment-method.mjs && node scripts/generate-future-trends-skill.mjs && python3 scripts/package-investment-skills.py",
+    "skills:generate": "python3 -I scripts/ha-skills.py --write",
+    "skills:check": "python3 -I scripts/ha-skills.py && python3 -I scripts/test_ha_skills.py && node --test scripts/sync-ha.test.mjs .agents/skills/sync-skills/scripts/sync-skills.test.mjs",
+    "skills:sync": "node scripts/sync-ha.mjs",
+    "skills:package": "node scripts/generate-investment-method.mjs && node scripts/generate-future-trends-skill.mjs && python3 scripts/package-investment-skills.py && python3 scripts/package-elemental-skills.py && python3 -I scripts/ha-skills.py --package",
     "future-trends:picks": "sh scripts/future-trends-picks/run.sh",
     "knowledge:app": "node scripts/knowledge-app.mjs",
     "knowledge:server": "node server/knowledge/index.mjs",

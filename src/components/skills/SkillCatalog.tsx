@@ -1,139 +1,138 @@
-import React from 'react'
-import { Download } from 'lucide-react'
-import { Details } from '../ui'
-import { INVESTMENT_SKILLS, INVESTMENT_SKILL_TAG, investmentSkillDownloadUrl } from '../../data/investmentSkills'
-import { WRITING_SKILLS } from '../../data/writingSkills'
-import DevTeamSkillCard from './DevTeamSkillCard'
-import MattWorkflowSkillCard from './MattWorkflowSkillCard'
-import DeepenTaskSkillCard from './DeepenTaskSkillCard'
-import KfDeeperSkillCard from './KfDeeperSkillCard'
-import FullstackWorkflowSkillCard from './FullstackWorkflowSkillCard'
-import SubagentRoutingSkillCard from './SubagentRoutingSkillCard'
-import PlainFold from '../PlainFold'
+import React, { useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import {
+  ArrowLeft, BookOpen, Download, LayoutGrid, Search, SearchX, Terminal, X, type LucideIcon,
+} from 'lucide-react'
+import { SearchInput } from '../ui/SearchInput'
+import { openFold } from '../PlainFold'
+import { searchCatalog } from './catalogSearch'
+import { suggestions } from './taskHints'
+import { haPackage } from './skillPackages'
+import HaCommands from './HaCommands'
+import SkillInstall, { useSkillPreferences } from './SkillInstall'
+import SkillTile, { GroupHeading } from './SkillTile'
+import '../../styles/skill-catalog.css'
+
+const all = 'skills'
+const ha = 'ha-commands'
 
 export default function SkillCatalog(): JSX.Element {
+  const { hash } = useLocation()
+  const [query, setQuery] = useState('')
+  const prefs = useSkillPreferences()
+  const input = useRef<HTMLInputElement>(null)
+  const status = useRef<HTMLSpanElement>(null)
+  const { sections, results, firstCommands: preferCommands, router, rows, total, searching } = searchCatalog(query)
+  const category = sections.find(section => hash === '#' + section.id)
+  const active = category?.id ?? (hash === '#' + ha ? ha : all)
+  const examples = suggestions[active] ?? []
+  const retry = examples[0]
+  const firstCommands = active === ha || preferCommands
+  const showCommands = active === ha || (searching && active === all && rows.length > 0)
+  const shown = active === ha ? [] : category ? [category] : results
+  const skillCount = shown.reduce((sum, group) => sum + group.items.length, 0)
+  const commandCount = showCommands ? rows.length : 0
+  const empty = !skillCount && !commandCount
+  const count = [skillCount && `${skillCount} 项技能`, commandCount && `${commandCount} 条命令`].filter(Boolean).join(' · ')
+  const commands = commandCount > 0 && (
+    <HaCommands rows={rows} searching={searching && !router} prefs={prefs} />
+  )
+
+  function clear() {
+    setQuery('')
+    input.current?.focus()
+  }
+
+  function filter(id: string, title: string, Icon: LucideIcon, amount: number) {
+    return (
+      <Link to={'#' + id} key={id} aria-label={title} aria-current={active === id ? 'true' : undefined}>
+        <Icon size={18} aria-hidden />
+        <span>{title}</span>
+        <span aria-hidden className="catalog-count">{amount}</span>
+      </Link>
+    )
+  }
+
   return (
     <>
-      <nav className="hub-jump-nav" aria-label="Skills 分类目录">
-        <a href="#thinking-skills">思考与提问</a>
-        <a href="#development-skills">开发协作</a>
-        <a href="#investment-skills">投资分析</a>
-        <a href="#video-skills">视频创作</a>
-        <a href="#writing-skills">小说与写作</a>
-        <a href="#skill-install">安装与使用</a>
-        <a href="#skill-experiment">实验记录</a>
-      </nav>
-
-      <PlainFold id="thinking-skills" title="思考与提问" plain="共 2 个：让 AI 把问题想得更深">
-        <div className="skill-grid">
-          <DeepenTaskSkillCard />
-          <KfDeeperSkillCard />
-        </div>
-      </PlainFold>
-
-      <PlainFold id="development-skills" title="开发协作" plain="共 4 个：让几个 AI 分工写程序">
-        <div className="skill-grid">
-          <FullstackWorkflowSkillCard />
-          <DevTeamSkillCard />
-          <MattWorkflowSkillCard />
-          <SubagentRoutingSkillCard />
-        </div>
-      </PlainFold>
-
-      <PlainFold id="investment-skills" title="投资分析" plain={`共 ${INVESTMENT_SKILLS.length} 个：让 AI 帮你查公司、看股票`}>
-        <div className="skill-download-actions">
-          <a className="skill-download" href={investmentSkillDownloadUrl('investment-analysis-skills.zip')} download="investment-analysis-skills.zip">
-            <Download size={16} aria-hidden="true" /> 下载投资分析合集（{INVESTMENT_SKILLS.length} 套 ZIP）
+      <div className="catalog-topline">
+        <Link to="/ai" className="catalog-action"><ArrowLeft size={16} aria-hidden />AI实验室</Link>
+        <div>
+          <a className="catalog-action" href="#skill-install" onClick={() => openFold('skill-install')}>
+            <BookOpen size={16} aria-hidden />安装指南
+          </a>
+          <a className="catalog-action catalog-primary" href={haPackage.href} download={haPackage.file}
+            onClick={() => prefs.setFile(haPackage.file)}>
+            <Download size={16} aria-hidden />下载 HA 通用包
           </a>
         </div>
-        <div className="skill-grid" aria-label="投资分析 Skill 专家">
-          {INVESTMENT_SKILLS.map(skill => (
-            <article className="skill-card" key={skill.id}>
-              <span className="tag">{INVESTMENT_SKILL_TAG}</span>
-              <h3>{skill.name}</h3>
-              <p className="skill-card__alias">{skill.alias}</p>
-              <p className="skill-card__focus">{skill.focus}</p>
-              <p>{skill.description}</p>
-              <p><strong>产出：</strong>{skill.outputs}</p>
-              <Details foldId={`try-${skill.id}`} className="skill-example">
-                <summary>试一句提示词</summary>
-                <p>{skill.example}</p>
-              </Details>
-              <a className="skill-download" href={investmentSkillDownloadUrl(`${skill.id}.zip`)} download={`${skill.id}.zip`} aria-label={`下载${skill.name}完整 ZIP`}>
-                <Download size={16} aria-hidden="true" /> 下载完整 ZIP
-              </a>
-            </article>
-          ))}
+      </div>
+      <header className="catalog-hero" data-scene="studio">
+        <h1>AI Skills 工具库</h1>
+        <p>说说你想做什么，先看示例再下载。</p>
+        <div className="catalog-search">
+          <Search size={20} aria-hidden />
+          <SearchInput ref={input} type="search" value={query} onQuery={setQuery} aria-label="搜索技能或命令"
+            enterKeyHint="search" onKeyDown={e => {
+              if (e.key === 'Enter' && status.current) {
+                status.current.focus({ preventScroll: true })
+                status.current.scrollIntoView?.({ block: 'start' })
+              }
+            }}
+            placeholder={category ? `在「${category.title}」中搜索` : active === ha ? '搜 HA 命令、任务或原技能名' : '搜索技能、任务或 HA 命令'} />
+          {query && <button type="button" aria-label="清空搜索" onClick={clear}><X size={18} aria-hidden /></button>}
         </div>
-      </PlainFold>
+        {examples.length > 0 && <div className="catalog-suggestions" role="group" aria-label="试试这些任务">
+          <span>试试</span>
+          {examples.map(task => (
+            <button type="button" key={task} aria-pressed={query === task}
+              onClick={() => setQuery(query === task ? '' : task)}>{task}</button>
+          ))}
+        </div>}
+      </header>
 
-      <PlainFold id="video-skills" title="视频创作" plain="共 1 个：把创意写成分镜提示词">
-        <div className="skill-grid">
-          <article className="skill-card">
-            <span className="tag">视频提示词 Skill</span>
-            <h3>视频提示词构建器</h3>
-            <p className="skill-card__alias">chatGPT_video_prompt_builder.skill</p>
-            <p className="skill-card__focus">Seedance 分镜 · 特效与节奏设计</p>
-            <p>把场景、产品或广告创意整理成逐镜头的视频生成提示词，细化运镜、转场、慢动作与视觉效果。原包面向 Seedance 2.0，适合视频概念、产品短片和品牌广告的分镜规划。</p>
-            <p><strong>产出：</strong>镜头特效时间线、特效总清单、特效密度图和整体节奏弧线。</p>
-            <Details foldId="try-video" className="skill-example">
-              <summary>试一句提示词</summary>
-              <p>用 video-prompt-builder 为一双越野跑鞋写 15 秒视频提示词：山地、日落、单人跑步，包含分镜、运镜、转场和节奏设计。</p>
-            </Details>
-            <div className="skill-download-actions">
-              <a className="skill-download" href={`${import.meta.env.BASE_URL}ai-skills/chatGPT_video_prompt_builder.skill`} download="chatGPT_video_prompt_builder.skill">
-                <Download size={16} aria-hidden="true" /> 下载原始 .skill
-              </a>
-              <a className="skill-download" href={`${import.meta.env.BASE_URL}ai-skills/video-prompt-builder.zip`} download="video-prompt-builder.zip">
-                <Download size={16} aria-hidden="true" /> 下载完整 ZIP
-              </a>
+      <div id="skills" className="catalog-layout">
+        <nav className="catalog-nav" aria-label="Skills 分类目录">
+          {filter(all, searching ? '全部结果' : '全部技能', LayoutGrid, searching ? total + rows.length : total)}
+          {filter(ha, 'HA 命令', Terminal, rows.length)}
+          {sections.map(group => filter(group.id, group.title, group.icon, group.items.length))}
+        </nav>
+        <div className="catalog-results">
+          {searching && (
+            <div className="catalog-status">
+              <span ref={status} tabIndex={-1} role="status" aria-atomic>{empty ? '没有找到匹配的结果' : count}</span>
+              {active !== all && total + rows.length > skillCount + commandCount &&
+                <Link to="#skills">查看全部结果（{total + rows.length}）</Link>}
             </div>
-          </article>
-        </div>
-      </PlainFold>
-
-      <PlainFold id="writing-skills" title="小说与写作" plain={`共 ${WRITING_SKILLS.length} 个：帮你构思和改稿`}>
-        <div className="skill-grid">
-          {WRITING_SKILLS.map(skill => (
-            <article className="skill-card" key={skill.id}>
-              <span className="tag">{skill.tag}</span>
-              <h3>{skill.name}</h3>
-              <p className="skill-card__alias">{skill.id}</p>
-              <p className="skill-card__focus">{skill.focus}</p>
-              <p>{skill.description}</p>
-              <p><strong>产出：</strong>{skill.outputs}</p>
-              {'note' in skill && <p>{skill.note}</p>}
-              <Details foldId={`try-${skill.id}`} className="skill-example">
-                <summary>试一句提示词</summary>
-                <p>{skill.example}</p>
-              </Details>
-              <a className="skill-download" href={`${import.meta.env.BASE_URL}ai-skills/${skill.id}.zip`} download={`${skill.id}.zip`} aria-label={`下载${skill.name}完整 ZIP`}>
-                <Download size={16} aria-hidden="true" /> 下载完整 ZIP
-              </a>
-            </article>
+          )}
+          {empty && <div className="catalog-empty" id={active === all ? undefined : active}>
+            <SearchX size={32} aria-hidden />
+            {active !== all && total + rows.length > 0
+              ? <p>其他分类有匹配，可以保留搜索词查看全部结果。</p>
+              : retry && <p>换个说法，或试试
+                <button className="catalog-action" type="button" onClick={() => {
+                  setQuery(retry)
+                  status.current?.focus()
+                }}>「{retry}」</button>
+              </p>}
+            <button type="button" className="catalog-action" onClick={clear}>重新搜索</button>
+          </div>}
+          {firstCommands && commands}
+          {shown.filter(group => group.items.length).map(group => (
+            <section key={group.id} id={group.id} className="catalog-group" aria-labelledby={`${group.id}-title`}>
+              <GroupHeading group={group} onDownload={prefs.setFile} />
+              <div className={`catalog-grid catalog-grid--${group.items.length}`}>
+                {group.items.map(skill => <SkillTile key={skill.id} skill={skill} group={group} prefs={prefs} />)}
+              </div>
+            </section>
           ))}
+          {!firstCommands && commands}
+          {!searching && active !== ha && <Link className="catalog-more" to="#ha-commands">
+            <Terminal size={18} aria-hidden />已安装 HA？查看全部 {rows.length} 个快捷命令
+          </Link>}
         </div>
-        <div className="skill-download-actions">
-          <a className="skill-download" href={`${import.meta.env.BASE_URL}ai-skills/writing-skills.zip`} download="writing-skills.zip">
-            <Download size={16} aria-hidden="true" /> 下载写作合集（3 套 ZIP）
-          </a>
-          <a className="skill-guide" href={`${import.meta.env.BASE_URL}ai-skills/writing-skills-README.md`} download="小说与写作Skills-使用说明.md">下载写作使用说明</a>
-        </div>
-      </PlainFold>
-
-      <PlainFold id="skill-install" note title="下载后怎么用" plain="解压后整个文件夹放进项目，重开对话再提需求">
-        <div className="skill-install">
-        <ol>
-          <li>解压 ZIP，保留每套 Skill 的整个文件夹，包括 SKILL.md 和 references。</li>
-          <li>放到项目的 <code>.agents/skills/</code>（Codex / Antigravity CLI）、<code>.claude/skills/</code>（Claude Code）、<code>.opencode/skills/</code>（OpenCode）或 <code>.codebuddy/skills/</code>（CodeBuddy Code）目录。</li>
-          <li>重新打开会话，在提问时写出 Skill 名称和任务背景：任务深挖提供原始提示词和范围约束；开发协作提供目标项目、平台和验收要求；投资研究提供代码、市场和问题；视频创作提供主体、场景、风格和时长；小说写作提供设定、稿件和创作目标。</li>
-        </ol>
-        <p>Skill 是供 AI 助手读取的任务流程。投资分析需准备公开数据查询能力；团队类 Skill 还需助手支持子代理编排。具体要求见包内说明。</p>
-        <p>dev-team 请使用卡片中的初始化命令安装，再通过 Orca 派工；各执行器的登录与额度需自行准备。</p>
-        <p>视频提示词构建器的 .skill 为原始打包文件；支持该格式的工具可导入，否则下载 ZIP 按上述目录方式安装。它用于编写提示词，生成视频需另用视频生成工具。</p>
-        <a className="skill-guide" href={investmentSkillDownloadUrl('README.md')} download="投资分析Skill-使用说明.md">下载使用说明</a>
-        </div>
-      </PlainFold>
+      </div>
+      <SkillInstall prefs={prefs} />
     </>
   )
 }

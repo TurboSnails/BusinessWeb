@@ -8,6 +8,7 @@ from collections.abc import Mapping, Sequence
 from .types import Check, CheckResult, Verdict
 
 PARTIAL = "部分成立"
+FAILURE_ORDER = ("样本不足", "不通过", PARTIAL)
 OPS = {">": float.__gt__, ">=": float.__ge__, "<": float.__lt__, "<=": float.__le__}
 ROBUST_LABELS = {"@late": "晚一期", "@cost2x": "成本翻倍", "@drop_best_year": "去掉最好一年",
                  "@half1": "前半段", "@half2": "后半段", "@from2015": "2015 年起"}
@@ -95,10 +96,17 @@ def _evaluate(check: Check, metrics: Mapping) -> CheckResult:
     return CheckResult(check, value, threshold, OPS[check.op](value, threshold))
 
 
+def validate_failure_grades(checks: Sequence[Check]) -> None:
+    for check in checks:
+        if check.on_fail not in FAILURE_ORDER:
+            raise ValueError(f"门槛 {check.id} 的 on_fail 只能是 {'、'.join(FAILURE_ORDER)}，收到 {check.on_fail!r}")
+
+
 def judge(metrics: Mapping, checks: Sequence[Check], *, exploratory: bool, seen_data: bool) -> Verdict:
     """样本不足优先于不通过，不通过优先于部分成立；探索项最高「线索」。"""
     if not checks:
         raise ValueError("没有任何门槛，不能出等级")
+    validate_failure_grades(checks)
     ids = [c.id for c in checks]
     dup = sorted({i for i in ids if ids.count(i) > 1})
     if dup:
@@ -106,7 +114,7 @@ def judge(metrics: Mapping, checks: Sequence[Check], *, exploratory: bool, seen_
     results = tuple(_evaluate(c, metrics) for c in checks)
     failed = [r for r in results if not r.passed]
     notes = tuple(f"{r.check.id} 未过：{r.check.label}" + (f"（{r.note}）" if r.note else "") for r in failed)
-    grade = next((g for g in ("样本不足", "不通过", PARTIAL) if any(r.check.on_fail == g for r in failed)), None)
+    grade = next((g for g in FAILURE_ORDER if any(r.check.on_fail == g for r in failed)), None)
     if grade is None:
         grade = "历史未证伪" if seen_data else "历史通过"
         if exploratory:

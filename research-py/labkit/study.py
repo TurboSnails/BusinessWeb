@@ -204,7 +204,8 @@ def new(lab: Lab, slug: str, *, title: str, market: str, kind: str, engine: str,
         raise LabError(f"{folder.name} 已存在；换个目录名，或直接在里面继续")
 
     rows, _ = registry.load(lab)
-    screening = registry.screen(rows, title=title, market=market, method=method, confirm=confirm if seen_data else 0, today=today)
+    screening = registry.screen(rows, title=title, market=market, method=method, confirm=confirm if seen_data else 0,
+                                today=today, lab=lab)
     _refuse_conflicts(screening, not_variant_of, exception, reason)
 
     id = f"L-{registry.next_number(lab, lab.ledger.read_text(encoding='utf-8')):03d}"
@@ -296,52 +297,69 @@ def _custom_settings(study: Study) -> dict[str, Any]:
     return {"output": c["output"], "gate": gate, "basis": basis, "tol": float(tol), "checks": checks}
 
 
+def _checked_grades(checks: tuple[Check, ...]) -> tuple[Check, ...]:
+    from . import gates
+
+    try:
+        gates.validate_failure_grades(checks)
+    except ValueError as err:
+        raise LabError(str(err)) from err
+    return checks
+
+
 def _gate_checks(study: Study, gate: str, extra: Sequence[Check]) -> tuple[Check, ...]:
     from . import gates
 
     options = study.meta.get("gate_options") or {}
+    metrics = options.get("holm_p_values")
+    placebo = options.get("placebo", "p.shift")
+    if _historical_confirmation(study) and isinstance(metrics, list) and metrics:
+        # 声明的首个候选承接内置 R3，不能再额外生成一个默认 p.shift。
+        if "placebo" in options and placebo not in metrics:
+            raise LabError("gate_options.placebo 必须包含在 holm_p_values 中")
+        placebo = options.get("placebo", metrics[0])
     if gate in ("offense", "defense") and "single_market" not in options:
         raise LabError(f"门槛 {gate} 要在 study.json 加 gate_options，至少写 single_market（单一市场 true，对现行策略 false）；"
                        "defense 还要写 drop_crisis（去掉最大危机后的回撤差指标名）")
     if gate == "objective":
         main = gates.objective_checks()
     elif gate == "offense":
-        main = gates.offense_checks(single_market=options["single_market"], placebo=options.get("placebo", "p.shift"))
+        main = gates.offense_checks(single_market=options["single_market"], placebo=placebo)
     elif gate == "defense":
         if not options.get("drop_crisis"):
             raise LabError("defense 门槛要在 gate_options 写 drop_crisis：去掉最大危机后的回撤差指标名，由 extra 算出")
-        main = gates.defense_checks(single_market=options["single_market"], placebo=options.get("placebo", "p.shift"),
+        main = gates.defense_checks(single_market=options["single_market"], placebo=placebo,
                                     d3=options.get("d3", "cagr"), drop_crisis=options["drop_crisis"])
     else:
         main = ()
     checks = (*main, *extra)
-    if not checks:
-        raise LabError("没有任何门槛；选一个 gate，或至少写一条 checks，否则判不出等级")
     if _historical_confirmation(study):
         tested = {check.lhs for check in checks if _r3(check) and isinstance(check.lhs, str)}
-        metrics = options.get("holm_p_values")
         if metrics is None and not tested and not study.custom and study.meta["confirm"] == 1:
-            metrics = [options.get("placebo", "p.shift")]
+            metrics = [placebo]
         if not tested and (not isinstance(metrics, list) or not metrics):
             raise LabError("历史确认需要预注册 R3 原始 p 值；请填写 gate_options.holm_p_values")
         if isinstance(metrics, list):
             checks += tuple(Check("R3" if not tested and len(metrics) == 1 else f"R3.Holm{i}", "安慰剂 p ≤ 0.10",
                                   name, "<=", 0.10, "部分成立")
                             for i, name in enumerate(metrics, 1) if isinstance(name, str) and name not in tested)
+    if not checks:
+        raise LabError("没有任何门槛；选一个 gate，或至少写一条 checks，否则判不出等级")
     for c in checks:
         if re.search(r"[|\n\r]", f"{c.id}{c.label}"):
             raise LabError(f"门槛 {c.label!r}（编号 {c.id!r}）不能含竖线或换行：会弄乱判定书和登记簿的表格；换个写法")
     ids = [c.id for c in checks]
     if len(ids) != len(set(ids)):
         raise LabError(f"门槛编号重复：{sorted({i for i in ids if ids.count(i) > 1})}；改名")
-    return checks
+    return _checked_grades(checks)
 
 
 def _definition(study: Study, frozen: Mapping[str, Any] | None = None) -> tuple[tuple[Check, ...], float]:
     """（全部门槛，复算阈值）。"""
     if frozen is not None and frozen.get("schema", 1) >= 2:
         saved = frozen["definition"]
-        return tuple(Check(**item) for item in saved["checks"]), saved["replicate_tol"]
+        checks = tuple(Check(**item) for item in saved["checks"])
+        return _checked_grades(checks), saved["replicate_tol"]
     if study.custom:
         c = _custom_settings(study)
         return _gate_checks(study, c["gate"], c["checks"]), c["tol"]
@@ -539,6 +557,10 @@ def _check_labkit(study: Study, kernel: Kernel, folder: Path, out: CheckReport) 
 
 
 # ---------------------------------------------------------------- 登记
+def _over_quota_allowed(study: Study) -> bool:
+    return "quota" in study.meta.get("exception", ()) and bool(study.meta.get("reason", "").strip())
+
+
 def register(study: Study) -> str:
     """取正式编号并写进登记簿，同步 study.json 与预注册里的编号。"""
     m = study.meta
@@ -548,8 +570,7 @@ def register(study: Study) -> str:
         entry = registry.Entry(study.dir.name, study.plan.name, day, m["title"], m["market"],
                                m["method"], m["data_note"], m["confirm"], m["explore"],
                                seen_data=m.get("seen_data", True))
-        allow_over_quota = "quota" in m.get("exception", ()) and bool(m.get("reason", "").strip())
-        id = registry.register(study.lab, entry, frozen=frozen, allow_over_quota=allow_over_quota)
+        id = registry.register(study.lab, entry, frozen=frozen, allow_over_quota=_over_quota_allowed(study))
         if id != m["id"] or not m["registered"]:
             text = study.plan.read_text(encoding="utf-8")
             write_atomic(study.plan, re.sub(r"(登记编号：)L-\d+", rf"\g<1>{id}", text, count=1))
@@ -606,6 +627,11 @@ def _inspect(study: Study, kernel: Kernel, revisions: list[dict], first_commit: 
     dirty = _uncommitted(study, [*protected, *public])
     if dirty:
         raise NotFrozen("；".join(dirty) + f"。先提交：git add {study.rel} && git commit，再冻结")
+    if first_commit is None:
+        if registry.own_row(study.lab, study.dir.name, committed=True) != registry.own_row(study.lab, study.dir.name):
+            raise Refused("本项登记簿记录尚未提交，请先提交研究目录和对应登记行")
+        if _historical_confirmation(study):
+            registry.check_rollover(study.lab, study.dir.name, allow_over_quota=_over_quota_allowed(study))
     report = _check(study, kernel)
     if report.problems:
         raise Refused("检查没过，不能冻结：\n" + report.text())
@@ -1227,49 +1253,99 @@ def _valid_p(value: Any) -> bool:
     return type(value) in (float, int) and 0 <= value <= 1
 
 
-def _public_replica_p(study: Study, n: int, record: dict, replica: dict, names: tuple[str, ...]) -> dict[str, float]:
-    # 核对同一份公开结果的字节，并只取独立复算已确认的原始 p 值。
-    raw = (study.dir / f"runs/{n}/results.json").read_bytes()
+def _public_replica_p(raw: bytes, record: dict, replica: dict, names: tuple[str, ...], tol: float) -> dict[str, float]:
+    """只取与本次主结果一致、且满足冻结容差的独立复算值。"""
     if hashlib.sha256(raw).hexdigest() != record["results_sha256"]:
-        raise FrozenViolation(f"{study.id} 的计算结果在读取期间变了")
+        raise FrozenViolation("计算结果与运行记录的哈希不一致")
+    if replica.get("tol") != tol:
+        raise Refused("复算容差与冻结记录不一致，请重新复算")
     metrics = json.loads(raw)["metrics"]
     found = {}
     for name in names:
         primary, comparison = metrics.get(name), replica["compared"].get(name, {})
         second = comparison.get("second")
         if (_valid_p(primary) and _valid_p(second) and comparison.get("main") == primary
-                and abs(primary - second) <= replica["tol"]):
+                and abs(primary - second) <= tol):
             found[name] = float(primary)
     return found
 
 
-def _peer_holm_source(lab: Lab, member: registry.Confirmation) -> tuple[tuple[str, ...], dict[str, float], dict]:
-    folder = lab.research / member.folder
-    if member.legacy or not (folder / "study.json").is_file():
+def _committed_replica_matches(lab: Lab, revision: str, folder: str, meta: dict, replica: dict) -> bool:
+    """从同一提交重建复算文件集合，复算后新加入的可选输入也能被发现。只解析文件，不执行脚本。"""
+    files = replica.get("replicate_files") or {}
+    if f"{folder}/replicate.py" not in files:
+        return False
+    tree = git(lab.root, "ls-tree", "-r", "-z", "--name-only", revision, "--", folder, *sorted(files))
+    with tempfile.TemporaryDirectory(prefix="labkit-peer-") as tmp:
+        root = Path(tmp).resolve()
+        for name in filter(None, tree.split("\0")):
+            rel = Path(name)
+            if rel.is_relative_to(folder) and rel.relative_to(folder).parts[0] in {*FLOW_DIRS, "inputs"}:
+                continue
+            path = root / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            if name in files or path.suffix == ".py":
+                raw = registry.committed_bytes(lab, revision, name)
+                if raw is None:
+                    return False
+                path.write_bytes(raw)
+            else:
+                path.touch()  # 未登记的文件只需要名字，若被脚本引用会触发新增依赖检查。
+        return not _replica_changed(Study(Lab(root), root / folder, meta), replica)
+
+
+def _committed_holm_source(lab: Lab, member: registry.Confirmation, revision: str) -> tuple[tuple[str, ...], dict[str, float], dict]:
+    """从同一个 Git 版本读取同批研究。主结果未提交或复算尚未完成时，该项仍然占位。"""
+    folder = f"docs/research/{member.folder}"
+
+    def read(name: str) -> bytes:
+        data = registry.committed_bytes(lab, revision, name)
+        if data is None:
+            raise FileNotFoundError(name)
+        return data
+
+    def matches(files: dict[str, str]) -> bool:
+        return all(hashlib.sha256(read(name)).hexdigest() == sha for name, sha in files.items())
+
+    meta = json.loads(read(f"{folder}/study.json"))
+    if (meta["id"] != member.id or meta["market"] != member.market or meta["confirm"] != member.count
+            or meta["kind"] != "confirm" or not meta.get("seen_data", True)):
         return (), {}, {}
-    try:
-        peer = open_study(lab, folder)
-        if peer.id != member.id or peer.meta["market"] != member.market or peer.meta["confirm"] != member.count or not _historical_confirmation(peer):
+    freeze_raw = read(f"{folder}/FREEZE.json")
+    frozen = json.loads(freeze_raw)
+    if frozen.get("schema", 1) < 2 or not matches(frozen["protected"]):
+        return (), {}, {}
+    digest = hashlib.sha256(freeze_raw).hexdigest()
+    definition = frozen["definition"]
+    names = tuple(definition["p_value_metrics"])
+    lines = read(f"{folder}/runs.jsonl").splitlines()
+    runs = (json.loads(line) for line in reversed(lines) if line.strip())
+    record = next((r for r in runs if r["status"] == "ok" and r["freeze"] == digest), None)
+    if not record or len(names) != member.count:
+        return names, {}, {}
+    run = f"{folder}/runs/{record['n']}"
+    evidence = read(f"{run}/replicate.json")
+    replica = json.loads(evidence)
+    if (replica.get("ok") is not True or replica.get("results_sha256") != record["results_sha256"]
+            or not _committed_replica_matches(lab, revision, folder, meta, replica)):
+        return names, {}, {}
+    values = _public_replica_p(read(f"{run}/results.json"), record, replica, names, definition["replicate_tol"])
+    return names, values, {"run": record["n"], "freeze": digest, "results_sha256": record["results_sha256"],
+                           "replicate_sha256": hashlib.sha256(evidence).hexdigest()}
+
+
+def _peer_holm_source(lab: Lab, member: registry.Confirmation, revision: str) -> tuple[tuple[str, ...], dict[str, float], dict]:
+    if member.legacy:
+        return (), {}, {}
+    # 已持有本研究的锁，不阻塞等待其他研究，以免两份 judge 互相等待。
+    with registry.file_lock(registry.lock_path(lab, f"study-{member.folder}"),
+                            busy=f"{member.id} 正在处理，等它结束后再运行 judge"):
+        try:
+            return _committed_holm_source(lab, member, revision)
+        except (FileNotFoundError, FrozenViolation, Refused):
             return (), {}, {}
-        freeze_path = folder / "FREEZE.json"
-        digest = sha256_file(freeze_path)
-        frozen = _require_frozen(peer)
-        if frozen.get("schema", 1) < 2:
-            return (), {}, {}              # 旧记录没有可直接读取的冻结门槛
-        names = _p_value_metrics(peer, _definition(peer, frozen)[0], frozen)
-        n, record, replica = _replicated_run(peer)
-        if record["freeze"] != digest:
-            return names, {}, {}
-        values = _public_replica_p(peer, n, record, replica, names)
-        if sha256_file(freeze_path) == digest:
-            return names, values, {"run": n, "freeze": digest, "results_sha256": record["results_sha256"],
-                                   "replicate_sha256": replica["evidence_sha256"]}
-    except (LabError, FileNotFoundError):
-        # 正在复算的研究可能暂时藏起 runs/。等它写完才能判断是否缺证据。
-        with registry.file_lock(registry.lock_path(lab, f"study-{member.folder}"),
-                                busy=f"{member.id} 正在处理，等它结束后再运行 judge"):
-            pass
-    return (), {}, {}
+        except (ValueError, KeyError, TypeError, AttributeError) as exc:
+            raise Refused(f"{member.id} 已提交的复算记录格式异常，请核对并重新提交") from exc
 
 
 def _quarterly_holm(study: Study, frozen: dict, checks: Sequence[Check], n: int, record: dict, replica: dict) -> dict | None:
@@ -1280,7 +1356,8 @@ def _quarterly_holm(study: Study, frozen: dict, checks: Sequence[Check], n: int,
         return None
     from .inference import holm
 
-    members = registry.confirmation_family(study.lab, study.dir.name)
+    revision = git(study.lab.root, "rev-parse", "HEAD").strip()
+    members = registry.confirmation_family(study.lab, study.dir.name, revision=revision)
     own = next((row for row in members if row.folder == study.dir.name), None)
     if own is None or own.id != study.id or own.count != study.meta["confirm"] or own.market != study.meta["market"]:
         raise Refused("当前研究的确认登记与冻结记录不一致，请核对登记簿")
@@ -1288,11 +1365,12 @@ def _quarterly_holm(study: Study, frozen: dict, checks: Sequence[Check], n: int,
     for member in members:
         if member == own:
             declared = names
-            values = _public_replica_p(study, n, record, replica, names)
+            raw = (study.dir / f"runs/{n}/results.json").read_bytes()
+            values = _public_replica_p(raw, record, replica, names, _definition(study, frozen)[1])
             source = {"run": n, "freeze": record["freeze"], "results_sha256": record["results_sha256"],
                       "replicate_sha256": replica["evidence_sha256"]}
         else:
-            declared, values, source = _peer_holm_source(study.lab, member)
+            declared, values, source = _peer_holm_source(study.lab, member, revision)
         for index in range(member.count):
             name = declared[index] if index < len(declared) else None
             candidates.append({"id": member.id, "candidate": index + 1, "metric": name,

@@ -27,6 +27,12 @@ def test_priority(m, expect):
     assert grade(m, THREE) == expect
 
 
+@pytest.mark.parametrize("value", [0.01, 0.20])
+def test_misspelled_failure_grade_is_never_treated_as_success(value):
+    with pytest.raises(ValueError, match="R3.*on_fail"):
+        grade({"p": value}, [check("R3", "p", "<=", 0.10, "部分通过")])
+
+
 def test_unseen_data_and_exploratory_cap():
     m = {"n": 5, "m": 1, "r": 1}
     assert grade(m, THREE, seen_data=False) == "历史通过"

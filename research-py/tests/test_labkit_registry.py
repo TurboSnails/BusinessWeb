@@ -156,6 +156,90 @@ def test_first_use_confirms_after_historical_quota_is_full(repo):
         R.register(lab, entry("used-c", confirm=1))
 
 
+def test_quota_uses_committed_prereg_across_worktrees_and_origin(repo, tmp_path, monkeypatch):
+    lab, other = R.Lab(repo), R.Lab(tmp_path / "other")
+    git(repo, "worktree", "add", "-q", str(other.root), "-b", "other")
+    candidate = entry("split", confirm=2, date="2027-03-31", plan="PREREG.md")
+    folder = other.research / candidate.folder
+    folder.mkdir()
+    (folder / "study.json").write_text('{"registered": false}')
+    (folder / "PREREG.md").write_text("- 登记编号：L-001")
+    monkeypatch.setenv("GIT_COMMITTER_DATE", "2027-03-30T09:00:00+04:00")
+    git(other.root, "add", "."), git(other.root, "commit", "-qm", "draft")
+    id = R.register(other, candidate)
+    (folder / "study.json").write_text('{"registered": true}')
+    monkeypatch.setenv("GIT_COMMITTER_DATE", "2027-03-31T09:00:00+04:00")
+    git(other.root, "commit", "-qam", "register")
+    git(other.root, "update-ref", "refs/remotes/origin/main", "HEAD")
+    (folder / "PREREG.md").write_text(f"- 登记编号：{id}")
+    monkeypatch.setenv("GIT_COMMITTER_DATE", "2027-04-01T09:00:00+04:00")
+    git(other.root, "add", "."), git(other.root, "commit", "-qm", "plan")
+    # 远端仍是预占，本地正式提交后不能冲突或重复占用上季名额。
+    assert [r.quarter for r in R.confirmation_family(other, candidate.folder)] == ["2027Q2"]
+    rows = [row(id, date=candidate.date, structured=True, confirm=2)]
+    assert screen(rows, lab=other, today=TODAY).used == 0
+    R.register(lab, entry("previous", confirm=2, date="2027-03-01"))
+    R.register(lab, entry("previous-two", confirm=2, date="2027-03-02"))
+    git(other.root, "update-ref", "refs/remotes/origin/main", "HEAD")
+    assert screen(rows, lab=other, today=TODAY).used == 4
+    assert screen(rows, lab=other, today=date(2027, 4, 2)).used == 2
+    R.register(lab, entry("fill", confirm=2, date="2027-04-02"))
+    with pytest.raises(Refused, match="已用 4"):
+        R.register(lab, entry("overflow", confirm=1, date="2027-04-02"))
+    git(repo, "worktree", "remove", str(other.root))
+    with pytest.raises(Refused, match="已用 4"):
+        R.register(lab, entry("overflow", confirm=1, date="2027-04-02"))
+
+
+def _commit_candidate(lab, slug, monkeypatch, *, when, registered="2027-03-31", confirm=1):
+    monkeypatch.setenv("GIT_COMMITTER_DATE", when)
+    candidate = entry(slug, date=registered, confirm=confirm)
+    folder = lab.research / candidate.folder
+    folder.mkdir()
+    number = R.register(lab, candidate)
+    (folder / "study.json").write_text('{"registered":true}')
+    (folder / candidate.plan).write_text(f"登记编号：{number}")
+    git(lab.root, "add", "."), git(lab.root, "commit", "-qm", slug)
+    return candidate
+
+
+def test_unsynced_submissions_block_a_partial_quarterly_judgment(repo, tmp_path, monkeypatch):
+    lab = R.Lab(repo)
+    first = _commit_candidate(lab, "first", monkeypatch, when="2027-03-31T11:00:00+04:00")
+    rev = git(repo, "rev-parse", "HEAD").strip()
+    other = R.Lab(tmp_path / "other")
+    git(repo, "worktree", "add", "-qb", "parallel", str(other.root))
+    _commit_candidate(other, "parallel", monkeypatch, when="2027-03-31T11:15:00+04:00")
+    with pytest.raises(Refused, match="先同步"):
+        R.confirmation_family(lab, first.folder, revision=rev)
+    git(other.root, "update-ref", "refs/remotes/origin/main", "HEAD")
+    git(repo, "worktree", "remove", str(other.root))
+    with pytest.raises(Refused, match="先同步"):
+        R.confirmation_family(lab, first.folder, revision=rev)
+    git(repo, "merge", "--ff-only", "origin/main")
+    assert len(R.confirmation_family(lab, first.folder, revision=git(repo, "rev-parse", "HEAD").strip())) == 2
+
+
+def test_cross_quarter_priority_uses_submission_time_before_id(repo, monkeypatch):
+    lab = R.Lab(repo)
+    # 低编号早登记，直到另一项已在 4 月 1 日确认后才提交计划。它不能夺走最后一个名额。
+    low = entry("lower", date="2027-03-31", confirm=1)
+    number = R.register(lab, low)
+    _commit_candidate(lab, "used-two", monkeypatch, registered="2027-04-01", confirm=2, when="2027-04-01T08:00:00+04:00")
+    _commit_candidate(lab, "used-one", monkeypatch, registered="2027-04-01", when="2027-04-01T08:05:00+04:00")
+    earlier = _commit_candidate(lab, "earlier", monkeypatch, when="2027-04-01T09:00:00+04:00")
+    R.check_rollover(lab, earlier.folder, allow_over_quota=False)
+    folder = lab.research / low.folder
+    folder.mkdir()
+    (folder / "study.json").write_text('{"registered":true}')
+    (folder / low.plan).write_text(f"登记编号：{number}")
+    monkeypatch.setenv("GIT_COMMITTER_DATE", "2027-04-01T10:00:00+04:00")
+    git(repo, "add", "."), git(repo, "commit", "-qm", "late")
+    R.check_rollover(lab, earlier.folder, allow_over_quota=False)
+    with pytest.raises(Refused, match="名额不足"):
+        R.check_rollover(lab, low.folder, allow_over_quota=False)
+
+
 def test_legacy_holm_family_preserves_audited_2026q4_members(repo):
     lab = R.Lab(repo)
     lab.ledger.write_bytes((REAL / R.LEDGER).read_bytes())

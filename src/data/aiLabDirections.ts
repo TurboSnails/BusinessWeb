@@ -4,7 +4,7 @@ export type LabDirectionSummary = Pick<LabDirection, 'slug' | 'title' | 'reason'
 
 /** 站点地图与搜索只需 slug / title / reason（aiLabDirections.test.ts 校验与 LAB_DIRECTIONS 一致） */
 export const LAB_DIRECTION_SUMMARIES: readonly LabDirectionSummary[] = [
-  { slug: 'ai-skills', title: 'AI Skills 工具库', reason: '开发团队与投资 Skill 已可下载，先自用再公开分享' },
+  { slug: 'ai-skills', title: 'AI Skills 工具库', reason: '按任务选技能，查看提示词和安装方法' },
   { slug: 'indie-dev', title: '独立产品开发', reason: '程序员本行，第一个产品从书里长出来' },
   { slug: 'free-tools', title: '免费在线工具', reason: '做一次长期获客，和书互相引流' },
   { slug: 'digital-goods', title: '数字商品', reason: '无库存、几乎不用客服' },

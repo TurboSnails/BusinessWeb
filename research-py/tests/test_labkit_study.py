@@ -581,6 +581,7 @@ def holm_clock(monkeypatch):
             return cls.current
 
     monkeypatch.setattr(S, "date", BatchDate)
+    monkeypatch.setenv("GIT_COMMITTER_DATE", f"{DAY}T12:00:00+04:00")
     return BatchDate
 
 
@@ -651,28 +652,185 @@ def test_holm_counts_missing_independent_p_and_pairs_multiple_candidates(study, 
     second = _holm_study(study, "second", {"p.shift": 0.02})
     _holm_replicate(first, "p.shift", "e.other_p")
     _holm_replicate(second)                     # 通过核心复算，但没有独立校对 p 值
+    commit(second, "仅复算核心指标")
     holm_clock.current = date(2027, 4, 1)
     result = S.judge(first, FakeKernel())
     values = [r.value for r in result.results if r.check.id.startswith("R3.")]
     assert values == pytest.approx([0.03, 0.12])
     assert _holm_report(first)["candidates"][-1]["raw_p"] is None
     _holm_replicate(second, "p.shift")
+    commit(second, "补交独立复算的原始指标")
     assert "重新运行 judge" in S.next_step(first)
     result = S.judge(first, FakeKernel())
     assert [r.value for r in result.results if r.check.id.startswith("R3.")] == pytest.approx([0.03, 0.06])
 
 
-def test_quarterly_holm_excludes_exploration_fresh_data_and_other_families(study, holm_clock):
+def test_quarterly_holm_excludes_exploration_fresh_data_and_other_families(study, holm_clock, monkeypatch):
     first = _holm_study(study, "in-batch", {"p.shift": 0.06})
     _holm_study(study, "explore", {"p.shift": 0.20}, kind="explore")
     _holm_study(study, "fresh-data", {"p.shift": 0.20}, seen_data=False)
     _holm_study(study, "other-market", {"p.shift": 0.20}, market="CN")
     _holm_replicate(first, "p.shift")
     holm_clock.current = date(2027, 4, 1)
+    monkeypatch.setenv("GIT_COMMITTER_DATE", "2027-04-01T10:00:00+04:00")
     _holm_study(study, "next-quarter", {"p.shift": 0.20})
     S.judge(first, FakeKernel())
     candidates = _holm_report(first)["candidates"]
     assert [(r["id"], r["adjusted_p"]) for r in candidates] == [(first.id, 0.06)]
+
+
+def test_holm_and_quota_follow_prereg_commit_across_quarters(study, holm_clock, monkeypatch):
+    holm_clock.current = date(2027, 3, 31)
+    # 登记在 Q1，提交已经是本地 Q2，UTC 仍是 3 月。后来的提交不能挪动已占的名额。
+    monkeypatch.setenv("GIT_COMMITTER_DATE", "2027-04-01T00:05:00+04:00")
+    first = _holm_study(study, "before-midnight", {"p.shift": 0.06}, explicit=False)
+    holm_clock.current = date(2027, 4, 1)
+    second = _holm_study(study, "after-midnight", {"p.shift": 0.20})
+    for item in (first, second):
+        _holm_replicate(item, "p.shift")
+    holm_clock.current = date(2027, 7, 1)
+    monkeypatch.setenv("GIT_COMMITTER_DATE", "2027-07-01T10:00:00+04:00")
+    commit(first, "补交复算")
+    verdict = S.judge(first, FakeKernel())
+    assert _holm_report(first)["quarter"] == "2027Q2"
+    r3 = next(r for r in verdict.results if r.check.id == "R3")
+    assert r3.value == pytest.approx(0.12) and not r3.passed
+    holm_clock.current = date(2027, 4, 2)
+    S.register(new(study.lab, slug="last-two", kind="confirm", confirm=2)[0])
+    sync_registry(study.lab)
+    with pytest.raises(S.Refused, match="已用 4"):
+        S.register(new(study.lab, slug="too-many", kind="confirm")[0])
+
+
+def test_cross_quarter_prereg_cannot_freeze_in_a_full_quarter(lab, tmp_path, holm_clock, monkeypatch):
+    holm_clock.current = date(2027, 3, 31)
+    late = make_study(lab, tmp_path, kind="confirm")
+    S.register(late)
+    sync_registry(lab)
+    # 新季度先预占完四个名额，再将上季的预注册一起提交。
+    holm_clock.current = date(2027, 4, 1)
+    monkeypatch.setenv("GIT_COMMITTER_DATE", "2027-04-01T12:00:00+04:00")
+    for slug in ("used-a", "used-b"):
+        item, _ = new(lab, slug=slug, kind="confirm", confirm=2, today=holm_clock.current)
+        S.register(item)
+        sync_registry(lab)
+    commit(late)
+    with pytest.raises(S.Refused, match="跨季.*名额"):
+        S.freeze(S.open_study(lab, late.dir), FakeKernel())
+    assert not (late.dir / "FREEZE.json").exists()
+    assert sum(r.count for r in R.confirmation_family(lab, item.dir.name)) == 4
+    late = set_meta(late, exception=["quota"], reason="用户要求")
+    S.register(late)
+    assert "超预算 · 用户要求" in lab.ledger.read_text()
+    commit(late)
+    S.freeze(late, FakeKernel())
+    assert sum(r.count for r in R.confirmation_family(lab, item.dir.name)) == 5
+
+
+@pytest.mark.parametrize("fresh", [False, True])
+def test_prereg_requires_its_own_ledger_row_in_head(lab, tmp_path, holm_clock, monkeypatch, fresh):
+    candidate = make_study(lab, tmp_path, kind="confirm")
+    if fresh:
+        candidate = set_meta(candidate, seen_data=False)
+    S.register(candidate)
+    git(lab.root, "add", candidate.rel)
+    git(lab.root, "commit", "-qm", "没有登记簿")
+    with pytest.raises(S.Refused, match="登记簿"):
+        S.freeze(S.open_study(lab, candidate.dir), FakeKernel())
+    if not fresh:
+        monkeypatch.setenv("GIT_COMMITTER_DATE", "2027-04-01T00:00:01+04:00")
+        commit(candidate, "跨季补交登记行")
+        assert R.confirmation_family(lab, candidate.dir.name)[0].quarter == "2027Q2"
+
+
+def test_uncommitted_reservation_is_not_a_submitted_holm_candidate(study, holm_clock):
+    first = _holm_study(study, "submitted", {"p.shift": 0.06})
+    _holm_replicate(first, "p.shift")
+    S.register(new(study.lab, slug="reserved", kind="confirm")[0])
+    holm_clock.current = date(2027, 4, 1)
+    S.judge(first, FakeKernel())
+    assert [r["adjusted_p"] for r in _holm_report(first)["candidates"]] == [0.06]
+
+
+def test_holm_peer_evidence_survives_clean_checkout(study, holm_clock, tmp_path):
+    first = _holm_study(study, "first", {"p.shift": 0.06}, explicit=False)
+    second = _holm_study(study, "second", {"p.shift": 0.02})
+    for item in (first, second):
+        _holm_replicate(item, "p.shift")
+    holm_clock.current = date(2027, 4, 1)
+    kernel = FakeKernel()
+    root = first.lab.root
+    # 暂存、只保存在本机的证据都不能改变另一份研究的正式结果。
+    git(root, "add", second.rel)
+    pending = S.judge(first, kernel)
+    assert pending.grade == "部分成立"
+    assert _holm_report(first)["candidates"][-1]["raw_p"] is None
+    git(root, "add", first.rel)
+    git(root, "commit", "-qm", "只提交第一项", "--", first.rel)
+    clean = tmp_path / "clean"
+    git(tmp_path, "clone", "-q", "--no-hardlinks", str(root), str(clean))
+    fresh = S.open_study(R.Lab(clean), first.dir.name)
+    assert S.judge(fresh, kernel).grade == pending.grade
+    assert _holm_report(fresh) == _holm_report(first)
+    git(root, "commit", "-qm", "提交第二项复算")
+    assert "重新运行 judge" in S.next_step(first)
+    assert S.judge(first, kernel).grade == "历史未证伪"
+    saved = _holm_report(first)
+    assert saved["candidates"][-1]["raw_p"] == 0.02
+    # 重新复算时，即使已有可用提交也不能在锁争用时写下一个新判定。
+    previous = (first.dir / "verdict.json").read_bytes()
+    with S.study_lock(second), S._hidden_results(second):
+        with pytest.raises(LabError, match="正在处理"):
+            S.judge(first, kernel)
+    assert (first.dir / "verdict.json").read_bytes() == previous
+    (second.dir / "runs/1/replicate.json").unlink()
+    (second.dir / "replicate.py").write_text("# 本地正在修订")
+    first.lab.ledger.write_text(first.lab.ledger.read_text().replace("2027-02-01", "2027-04-01"))
+    S.judge(first, kernel)
+    assert _holm_report(first) == saved
+
+
+def test_new_committed_replica_dependency_invalidates_peer_evidence(study, holm_clock):
+    first = _holm_study(study, "first", {"p.shift": 0.06}, explicit=False)
+    second = _holm_study(study, "second", {"p.shift": 0.02})
+    _holm_replicate(first, "p.shift")
+    _holm_replicate(second, "p.shift")
+    script = second.dir / "replicate.py"
+    script.write_text(script.read_text() +
+                      'config = Path(__file__).with_name("correction.txt")\n'
+                      'if config.exists():\n'
+                      '    output = Path(sys.argv[2])\n'
+                      '    output.write_text(json.dumps({**json.loads(output.read_text()), "p.shift": float(config.read_text())}))\n')
+    S.replicate(second)
+    commit(second, "提交复算")
+    holm_clock.current = date(2027, 4, 1)
+    assert S.judge(first, FakeKernel()).grade == "历史未证伪"
+    (second.dir / "correction.txt").write_text("0.20")
+    commit(second, "新增复算输入")
+    assert S.judge(first, FakeKernel()).grade == "部分成立"
+    assert _holm_report(first)["candidates"][-1]["raw_p"] is None
+
+
+def test_holm_rejects_a_relaxed_replica_tolerance(study, holm_clock):
+    item = _holm_study(study, "frozen-tol", {"p.shift": 0.02})
+    _holm_replicate(item, "p.shift")
+    path = item.dir / "runs/1/replicate.json"
+    replica = json.loads(path.read_text())
+    replica["tol"] = 0.5
+    replica["compared"]["p.shift"]["second"] = 0.35
+    I.write_json(path, replica)
+    with pytest.raises(S.Refused, match="容差"):
+        S.judge(item, FakeKernel())
+
+
+@pytest.mark.parametrize("gate", ["offense", "defense"])
+def test_builtin_r3_respects_explicit_p_names(lab, gate):
+    item, _ = new(lab, kind="confirm", confirm=2)
+    names = ["e.first", "e.second"]
+    item = set_meta(item, gate_options={"single_market": True, "drop_crisis": "e.drop", "holm_p_values": names})
+    checks = S._gate_checks(item, gate, ())
+    assert [c.lhs for c in checks if S._r3(c)] == names
+    assert S._p_value_metrics(item, checks) == tuple(names)
 
 
 def test_builtin_r3_also_checks_second_declared_candidate(lab):
@@ -781,6 +939,23 @@ def test_event_study_goes_through_same_flow(lab, tmp_path):
     assert "前视检查：未做" in text and "trades-late.csv" in text
 
 
+def test_invalid_grade_in_old_freeze_is_refused(frozen):
+    record = S.read_freeze(frozen)
+    record["definition"]["checks"][0]["on_fail"] = "部分通过"
+    with pytest.raises(LabError, match="on_fail"):
+        S._definition(frozen, record)
+
+
+def test_custom_invalid_failure_grade_cannot_be_frozen(lab, tmp_path, holm_clock):
+    item = make_study(lab, tmp_path, engine="custom", kind="confirm")
+    (item.dir / "run.py").write_text(TRADES)
+    item = set_meta(item, custom={"checks": [{"id": "R3", "label": "安慰剂", "lhs": "e.permutation",
+                                              "op": "<=", "rhs": 0.1, "on_fail": "部分通过"}]})
+    with pytest.raises(S.Refused, match="R3.*on_fail"):
+        freeze_all(item, FakeKernel())
+    assert not (item.dir / "FREEZE.json").exists()
+
+
 def test_custom_quarterly_holm_reads_declared_raw_p_values(lab, tmp_path, holm_clock):
     item = make_study(lab, tmp_path, engine="custom", kind="confirm")
     code = TRADES + '\n(Path(sys.argv[2]) / "p-values.json").write_text(\'{"e.permutation": 0.04}\')\n'
@@ -794,6 +969,21 @@ def test_custom_quarterly_holm_reads_declared_raw_p_values(lab, tmp_path, holm_c
     result = S.judge(item, FakeKernel())
     assert result.results[0].value == pytest.approx(0.04)
     assert result.results[0].passed
+
+
+def test_custom_holm_generates_all_declared_r3_without_extra_checks(lab, tmp_path, holm_clock):
+    item = make_study(lab, tmp_path, engine="custom", kind="confirm", confirm=2)
+    names = ["e.permutation.C1", "e.permutation.C2"]
+    item = set_meta(item, gate_options={"holm_p_values": names})
+    p_values = json.dumps(dict(zip(names, [0.06, 0.01])))
+    (item.dir / "run.py").write_text(TRADES + f'\n(Path(sys.argv[2]) / "p-values.json").write_text({p_values!r})\n')
+    item = freeze_all(item, FakeKernel())
+    S.run(item, FakeKernel())
+    _holm_replicate(item, *names)
+    holm_clock.current = date(2027, 4, 1)
+    result = S.judge(item, FakeKernel())
+    assert [r.check.lhs for r in result.results] == ["p.holm." + name for name in names]
+    assert [r.value for r in result.results] == pytest.approx([0.06, 0.02])
 
 
 def test_custom_nav(lab, tmp_path):

@@ -17,8 +17,22 @@ const at = (path: string) =>
   )
 
 describe('AiLabDirection', () => {
-  it('Skills 工具库合并全部分类、下载和实验记录，目录指向实际章节', () => {
+  it('项目决策按使用顺序列出三件套，可一起下载', () => {
     const { container } = at('/ai/ai-skills')
+    const section = within(container.querySelector<HTMLElement>('#decision-skills')!)
+    expect(section.getAllByRole('heading', { level: 3 }).map(h => h.textContent))
+      .toEqual(['设计原则', '项目目标', '实证研究'])
+    for (const id of ['design-principles', 'project-goals', 'empirical-research']) {
+      expect(section.getByText(id)).toBeTruthy()
+    }
+    const link = section.getByRole('link', { name: /下载项目决策三件套/ })
+    expect(link.getAttribute('download')).toBe('elemental-agent-skills.zip')
+    expect(link.getAttribute('href')).toBe(`${import.meta.env.BASE_URL}ai-skills/elemental-agent-skills.zip`)
+    expect(screen.getByRole('link', { name: '项目决策' }).getAttribute('href')).toBe('/ai/ai-skills#decision-skills')
+  })
+
+  it('Skills 工具库保留全部分类、下载和实验记录，命令有独立视图', () => {
+    const { container, unmount } = at('/ai/ai-skills')
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
     expect(screen.getByRole('heading', { level: 1, name: 'AI Skills 工具库' })).toBeTruthy()
     for (const name of ['开发协作', '投资分析', '视频创作', '小说与写作', '下载后怎么用', '实验日志']) {
@@ -27,13 +41,19 @@ describe('AiLabDirection', () => {
     for (const skill of [...INVESTMENT_SKILLS, ...WRITING_SKILLS]) {
       expect(screen.getByRole('link', { name: `下载${skill.name}完整 ZIP` }).getAttribute('href')).toContain(`${skill.id}.zip`)
     }
-    expect(screen.getAllByRole('link', { name: /下载 Orca 开发团队/ })).toHaveLength(1)
+    expect(screen.getByRole('link', { name: /下载\s*Orca 开发团队/ }).getAttribute('href')).toContain('dev-team.zip')
     expect(screen.getByRole('link', { name: '下载子 Agent 模型路由完整 ZIP' }).getAttribute('href')).toContain('subagent-routing.zip')
     expect(screen.getByRole('link', { name: '下载原始 .skill' }).getAttribute('href')).toContain('chatGPT_video_prompt_builder.skill')
     for (const link of within(screen.getByRole('navigation', { name: 'Skills 分类目录' })).getAllByRole('link')) {
-      expect(container.querySelector(link.getAttribute('href')!)).toBeTruthy()
+      const hash = (link as HTMLAnchorElement).hash
+      if (hash !== '#ha-commands') expect(container.querySelector(hash)).toBeTruthy()
     }
     expect(container.querySelector('a[href="/invest/ai-tools"]')).toBeNull()
+    const href = screen.getByRole('link', { name: 'HA 命令' }).getAttribute('href')
+    expect(href).toBe('/ai/ai-skills#ha-commands')
+    unmount()
+    at(href!)
+    expect(screen.getByRole('region', { name: 'HA 快捷命令' })).toBeTruthy()
   })
 
   it('推荐方向：标题、标记、为什么做、返回链接', () => {
@@ -96,18 +116,22 @@ describe('AiLabDirection', () => {
     expect(screen.getByText('还没开始。开始后会在这里公开记录。')).toBeTruthy()
   })
 
-  it('两个长页面先给结论，细节收起、点得开', () => {
-    for (const [path, id, text, fold] of [
-      ['/ai/dropshipping', 'dropshipping-card', '还没开始：先花小钱试 30 天，再决定做不做', 'dropshipping-section-1'],
-      ['/ai/ai-skills', 'ai-skills-card', '现成的 AI 做事说明书，免费下载就能用', 'development-skills'],
-    ]) {
-      const { container, unmount } = at(path)
-      expect(within(screen.getByTestId(id)).getByRole('heading', { name: text })).toBeTruthy()
-      for (const details of container.querySelectorAll<HTMLDetailsElement>('details.pf-fold')) expect(details.open).toBe(false)
-      openFold(fold)
-      expect(container.querySelector<HTMLDetailsElement>(`#${fold} > details`)!.open).toBe(true)
-      unmount()
-    }
+  it('无货源电商先给结论，细节收起、点得开', () => {
+    const { container } = at('/ai/dropshipping')
+    expect(within(screen.getByTestId('dropshipping-card')).getByRole('heading', { name: '还没开始：先花小钱试 30 天，再决定做不做' })).toBeTruthy()
+    for (const details of container.querySelectorAll<HTMLDetailsElement>('details.pf-fold')) expect(details.open).toBe(false)
+    openFold('dropshipping-section-1')
+    expect(container.querySelector<HTMLDetailsElement>('#dropshipping-section-1 > details')!.open).toBe(true)
+  })
+
+  it('技能页首先展示查找和下载，安装说明与日志按需打开', () => {
+    const { container } = at('/ai/ai-skills')
+    expect(screen.getByRole('searchbox')).toBeTruthy()
+    expect(screen.queryByText('强烈推荐')).toBeNull()
+    expect(screen.getByRole('link', { name: '安装指南' }).getAttribute('href')).toBe('#skill-install')
+    for (const details of container.querySelectorAll<HTMLDetailsElement>('details.pf-fold')) expect(details.open).toBe(false)
+    openFold('skill-install')
+    expect(container.querySelector<HTMLDetailsElement>('#skill-install > details')!.open).toBe(true)
   })
 
   it('其他方向不加收起块', () => {

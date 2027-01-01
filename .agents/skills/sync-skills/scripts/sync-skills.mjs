@@ -13,6 +13,27 @@ const DEFAULT_AGENT_DIRS = [
   '.config/opencode/skills', '.opencode/skills', '.gemini/antigravity/skills', '.gemini/skills', '.codebuddy/skills',
 ].map(p => path.join(HOME, p));
 
+// 只查找用户级安装入口，避开项目、插件缓存、内置技能与备份目录。
+function installedAgentDirs() {
+  const roots = [
+    '.adal', '.aider-desk', '.astrbot/data', '.augment', '.autohand', '.bob',
+    '.codeartsdoer', '.codeium/windsurf', '.codemaker', '.codestudio', '.commandcode',
+    '.config/crush', '.config/devin', '.config/goose', '.config/kimchi/harness',
+    '.continue', '.copilot', '.forge', '.gemini/antigravity-cli', '.gemini/antigravity-ide',
+    '.gemini/config', '.grok', '.hermes', '.iflow', '.inferencesh', '.jazz', '.junie',
+    '.kimi-code', '.kiro', '.kode', '.kun', '.lingma', '.mcpjam', '.minimax', '.moxby',
+    '.mux', '.neovate', '.ona', '.openclaw', '.openhands', '.pi/agent', '.pochi',
+    '.posit/assistant', '.qoder-cn', '.qoder', '.qwen', '.reasonix', '.roo', '.rovodev',
+    '.snowflake/cortex', '.tabnine/agent', '.terramind', '.tinycloud', '.trae-cn',
+    '.trae', '.vibe', '.workbuddy-ai', '.workbuddy', '.zcode', '.zencoder',
+  ];
+  const dirs = [...DEFAULT_AGENT_DIRS, ...roots.map(p => path.join(HOME, p, 'skills'))];
+  for (const root of [process.env.CODEX_HOME, process.env.CLAUDE_CONFIG_DIR]) {
+    if (root && path.isAbsolute(root)) dirs.push(path.join(root, 'skills'));
+  }
+  return dirs.filter(d => fs.existsSync(d) && fs.statSync(d).isDirectory());
+}
+
 const USAGE = `用法：node sync-skills.mjs [选项]
 
   --from DIR       源目录，默认本工具所在的 skills 目录（…/.agents/skills）
@@ -21,6 +42,7 @@ const USAGE = `用法：node sync-skills.mjs [选项]
   --exclude a,b    跳过这些 Skill
   --agents D1,D2   分发的目标目录，默认自动识别已存在的 agent 目录；
                    显式指定的目录不存在时会创建
+  --all-installed  扩展到已存在的其他全局 AI 目录和当前账号目录
   --no-link        只同步到中心库，不分发
   --force          目标已存在但不是指向中心库的链接时，备份后替换
   --apply          真正执行；不加则只预览
@@ -36,12 +58,14 @@ export function parseArgs(argv) {
     else if (a === '--only') o.only = val().split(',').filter(Boolean);
     else if (a === '--exclude') o.exclude = val().split(',').filter(Boolean);
     else if (a === '--agents') o.agents = val().split(',').filter(Boolean);
+    else if (a === '--all-installed') o.allInstalled = true;
     else if (a === '--no-link') o.noLink = true;
     else if (a === '--force') o.force = true;
     else if (a === '--apply') o.apply = true;
     else if (a === '-h' || a === '--help') o.help = true;
     else throw new Error(`未知参数：${a}`);
   }
+  if (o.allInstalled && o.agents) throw new Error('--all-installed 和 --agents 不能同时使用');
   return o;
 }
 
@@ -72,6 +96,27 @@ function copyDir(src, dest) {
   }
 }
 
+// Prepare each complete skill before moving the live copy. Keep its backup on success.
+function installSkill(src, dest, backup) {
+  const staging = fs.mkdtempSync(path.join(path.dirname(dest), '.sync-'));
+  try {
+    const next = path.join(staging, 'skill');
+    copyDir(src, next);
+    if (backup) {
+      fs.mkdirSync(path.dirname(backup), { recursive: true });
+      fs.renameSync(dest, backup);
+    }
+    try {
+      fs.renameSync(next, dest);
+    } catch (error) {
+      if (backup && !fs.lstatSync(dest, { throwIfNoEntry: false })) fs.renameSync(backup, dest);
+      throw error;
+    }
+  } finally {
+    fs.rmSync(staging, { recursive: true, force: true });
+  }
+}
+
 const stamp = () => new Date().toISOString().replace(/[:.]/g, '-');
 
 export function sync(opts) {
@@ -96,23 +141,18 @@ export function sync(opts) {
     const src = path.join(from, n), dest = path.join(hub, n);
     if (!fs.existsSync(dest)) {
       report.added.push(n);
-      if (apply) copyDir(src, dest);
+      if (apply) installSkill(src, dest);
     } else if (fingerprint(src) !== fingerprint(dest)) {
       report.updated.push(n);
-      if (apply) {
-        fs.mkdirSync(backupRoot, { recursive: true });
-        fs.cpSync(dest, path.join(backupRoot, n), { recursive: true });
-        fs.rmSync(dest, { recursive: true, force: true });
-        copyDir(src, dest);
-      }
+      if (apply) installSkill(src, dest, path.join(backupRoot, n));
     } else report.unchanged.push(n);
   }
   if (report.updated.length) report.backup = backupRoot;
 
   if (!opts.noLink) {
     const explicit = !!opts.agents?.length;
-    const candidates = (explicit ? opts.agents.map(p => path.resolve(p)) : DEFAULT_AGENT_DIRS)
-      .filter(d => explicit || fs.existsSync(d));
+    const candidates = explicit ? opts.agents.map(p => path.resolve(p))
+      : opts.allInstalled ? installedAgentDirs() : DEFAULT_AGENT_DIRS.filter(d => fs.existsSync(d));
     const seen = new Set(), dirs = [];
     for (const d of candidates) {
       const real = fs.existsSync(d) ? fs.realpathSync(d) : d;

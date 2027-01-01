@@ -156,32 +156,17 @@ function DropshippingCard({ d }: { d: LabDirection }): JSX.Element {
   )
 }
 
-function SkillsCard(): JSX.Element {
-  return (
-    <PlainCard
-      testId="ai-skills-card"
-      title="现成的 AI 做事说明书，免费下载就能用"
-      action="点开你要做的那一类，下载压缩包；装法看「下载后怎么用」。"
-      rows={[
-        { id: 'what', label: '里面是什么', word: '教 AI 按步骤干活的文件', tone: 'mid' },
-        { id: 'first', label: '可以先试', word: '开发团队、投资分析', tone: 'mid' },
-        { id: 'warn', label: '要留意', word: 'AI 说的要自己核对', tone: 'mid' },
-      ]}
-    />
-  )
-}
-
 /** 无货源电商、Skills 工具库两页很长：说明和日志收起来 */
 function Folded({ d, rows, logs }: { d: LabDirection; rows: Array<[string, string]>; logs: LabDirection['logs'] }): JSX.Element {
   const skills = d.slug === 'ai-skills'
   return (
     <>
       {skills ? <SkillCatalog /> : <DropshippingStrategy />}
-      <PlainFold id="lab-overview" title={skills ? '这个工具库是怎么来的' : '为什么做、花多少、何时停'}
+      <PlainFold id="lab-overview" note={skills} title={skills ? '这个工具库是怎么来的' : '为什么做、花多少、何时停'}
         plain={skills ? '把自己反复做的事写成说明书，自己先用再分享' : '货由供应商发，自己管卖和售后；能不能赚要靠真实订单'}>
         <Overview d={d} rows={rows} />
       </PlainFold>
-      <PlainFold id={skills ? 'skill-experiment' : 'lab-logs'} title="实验日志"
+      <PlainFold id={skills ? 'skill-experiment' : 'lab-logs'} note={skills} title="实验日志"
         plain={logs.length === 0 ? '还没开始，开始后记在这里' : `记了 ${logs.length} 条，最近一条是 ${logs[0].date}`}>
         <Logs logs={logs} bare />
       </PlainFold>
@@ -200,7 +185,14 @@ export default function AiLabDirection(): JSX.Element {
   const rows = avoid ? [] : limitRows(d)
   const logs = [...d.logs].sort((a, b) => b.date.localeCompare(a.date))
   const tone = statusTone(d.status)
-  const folded = d.slug === 'ai-skills' || d.slug === 'dropshipping'
+  if (d.slug === 'ai-skills') {
+    return (
+      <Page className="lab-page lab-dir gp-page skills-page">
+        <Folded d={d} rows={rows} logs={logs} />
+      </Page>
+    )
+  }
+  const folded = d.slug === 'dropshipping'
 
   return (
     <Page variant={d.slug === 'dropshipping' ? 'reading' : 'default'} className={`animate-fade-in lab-page lab-dir${avoid ? ' lab-dir--avoid' : ''}${folded ? ' gp-page' : ''}`}>
@@ -208,7 +200,6 @@ export default function AiLabDirection(): JSX.Element {
       <header className="page-head lab-dir__head">
         <h1 data-scene="studio">{d.title}</h1>
         <p className="lab-dir__reason">{d.reason}</p>
-        {d.slug === 'ai-skills' && <p className="lab-dir__note">思考与提问、开发协作、投资分析、视频创作与小说写作 Skills，按任务挑选。下载包包含 SKILL.md，部分附配套参考资料。</p>}
         {d.slug === 'dropshipping' && <p className="lab-dir__note">供应商一件代发 · 30 天低成本试验</p>}
         <div className="lab-dir__meta">
           <VerdictBadge verdict={d.verdict} />
@@ -218,7 +209,6 @@ export default function AiLabDirection(): JSX.Element {
         </div>
       </header>
       {d.slug === 'dropshipping' && <DropshippingCard d={d} />}
-      {d.slug === 'ai-skills' && <SkillsCard />}
 
       {avoid ? (
         <section className="lab-dir__avoid">

@@ -15,8 +15,8 @@ import shutil
 import subprocess
 from collections.abc import Iterator, Mapping, Sequence
 from contextlib import contextmanager
-from dataclasses import dataclass, field
-from datetime import date
+from dataclasses import dataclass, field, replace
+from datetime import date, datetime
 from pathlib import Path
 
 from .errors import LabError, Refused
@@ -31,8 +31,9 @@ MAX_CONFIRM = 2                    # LEDGER 规则 2：每份预注册最多 2 �
 SIMILAR = 0.5                      # 题目二字词重合度到这个比例就算「可能冲突」
 NEAREST = 5
 RETRIES = 20
+OVER_QUOTA_NOTE = "（超预算 · 用户要求）"
 _ROW = re.compile(r"^\| L-(\d+)", re.M)
-_READ_ONLY_GIT = {"rev-parse", "show", "ls-files", "diff", "status", "cat-file"}
+_READ_ONLY_GIT = {"rev-parse", "show", "log", "ls-files", "ls-tree", "diff", "status", "cat-file"}
 # 规则 7 首批人工登记，成员取自 full-rebacktest-2026-12-22/audit/repro/holm_2026q4.py 的 DEC。
 _LEGACY_CONFIRMATIONS = {"L-115": ("US", 1), "L-117": ("CROSS", 2), "L-118": ("US", 1),
                          "L-131": ("OTHER", 2), "L-135": ("CN", 2), "L-145": ("CN", 2),
@@ -82,6 +83,17 @@ def lock_path(lab: Lab, name: str) -> Path:
     """锁放 git 公共目录，同一仓库的所有 worktree 共用一把。"""
     common = git(lab.root, "rev-parse", "--path-format=absolute", "--git-common-dir").strip()
     return Path(common).resolve() / f"labkit-{name}.lock"
+
+
+def committed_bytes(lab: Lab, revision: str, path: str) -> bytes | None:
+    """读取同一次提交的原始字节。文本模式会转换换行，不能直接核对文件哈希。"""
+    obj = f"{revision}:{path}"
+    result = subprocess.run(["git", "cat-file", "blob", obj], cwd=lab.root, capture_output=True)
+    if result.returncode == 0:
+        return result.stdout
+    if git(lab.root, "cat-file", "-e", obj, check=False) is None:
+        return None
+    raise LabError(f"无法读取提交中登记的文件 {path}")
 
 
 @contextmanager
@@ -181,7 +193,8 @@ def similarity(a: str, b: str) -> float:
     return len(x & y) / min(len(x), len(y)) if x and y else 0.0
 
 
-def screen(rows: Sequence[Mapping], *, title: str, market: str, method: str, confirm: int, today: date) -> Screening:
+def screen(rows: Sequence[Mapping], *, title: str, market: str, method: str, confirm: int, today: date,
+           lab: Lab | None = None) -> Screening:
     label = MARKETS[market]
     quarter = _quarter(today)
 
@@ -199,6 +212,11 @@ def screen(rows: Sequence[Mapping], *, title: str, market: str, method: str, con
     scored = sorted(((similarity(title, r["title"]), r) for r in rows), key=lambda p: (p[0], p[1]["date"]), reverse=True)
     old = [r for r in rows if not r["structured"]]
     used = sum(r["confirm"] or 0 for r in rows if r["structured"] and r.get("seenData", True) and in_quarter(r))
+    if lab:
+        with file_lock(lock_path(lab, "ledger")):
+            claims = _claims(lab, lab.ledger.read_text(encoding="utf-8"))
+        if any(not r.legacy and r.market == market for r in claims):
+            used = _count_quota(claims, market, today, include_legacy=False)
     return Screening(
         blocking=[r for r in rows if r["structured"] and cooling(r) and r["market"] == label and r["method"] == method],
         possible=[r for s, r in scored if s >= SIMILAR and not r["structured"] and cooling(r)
@@ -238,7 +256,7 @@ class Entry:
     def row(self, id: str, *, over_quota: bool = False) -> str:
         fresh = "" if self.seen_data else "；已用数据=否"
         mark = f"〔市场={self.market}；方法={self.method}；确认={self.confirm}；探索={self.explore}{fresh}〕"
-        note = "（超预算 · 用户要求）" if over_quota else ""
+        note = OVER_QUOTA_NOTE if over_quota else ""
         return (f"| {id} | {self.date} | [{self.title}]({self.folder}/{self.plan}) | 待提交 | {self.data} {mark} "
                 f"| {self.confirm} 确认，{self.explore} 项探索{note} | 待算 |")
 
@@ -266,9 +284,10 @@ def next_number(lab: Lab, text: str) -> int:
     return max(*numbers, _issued(lab)) + 1
 
 
-def own_row(lab: Lab, folder: str) -> dict[str, str] | None:
+def own_row(lab: Lab, folder: str, *, committed: bool = False) -> dict[str, str] | None:
     """登记簿里链接指向这个研究目录的那一行：编号与机读标记的四项。没登记过返回 None。"""
-    for line in lab.ledger.read_text(encoding="utf-8").splitlines():
+    text = git(lab.root, "show", f"HEAD:{LEDGER}") if committed else lab.ledger.read_text(encoding="utf-8")
+    for line in text.splitlines():
         if (m := _ROW.match(line)) and f"]({folder}/" in line:
             return {"编号": f"L-{m.group(1)}", **_marker(line)}
     return None
@@ -279,15 +298,16 @@ def _marker(line: str) -> dict[str, str]:
     return dict(x.split("=", 1) for x in re.split("[；;]", mark.group(1)) if "=" in x) if mark else {}
 
 
-def _other_ledgers(lab: Lab) -> Iterator[str]:
-    yield _origin_ledger(lab)
+def _ledgers(lab: Lab, text: str) -> Iterator[tuple[Path, str, str]]:
+    yield lab.root, "HEAD", text
+    yield lab.root, "origin/main", _origin_ledger(lab)
     for item in git(lab.root, "worktree", "list", "--porcelain", "-z").split("\0"):
         if not item.startswith("worktree "):
             continue
         root = Path(item.removeprefix("worktree ")).resolve()
         path = root / LEDGER
         if root != lab.root.resolve() and path.is_file():
-            yield path.read_text(encoding="utf-8")
+            yield root, "HEAD", path.read_text(encoding="utf-8")
 
 
 @dataclass(frozen=True)
@@ -295,19 +315,29 @@ class Confirmation:
     id: str
     folder: str
     market: str
-    day: date
+    registered_on: date
     count: int
     seen_data: bool
     legacy: bool = False
+    submitted_at: datetime | None = None
+    over_quota: bool = False
+
+    @property
+    def quota_day(self) -> date:
+        return self.submitted_at.date() if self.submitted_at else self.registered_on
+
+    @property
+    def crossed_quarter(self) -> bool:
+        return _quarter(self.registered_on) != _quarter(self.quota_day)
 
     @property
     def quarter(self) -> str:
-        year, index = _quarter(self.day)
+        year, index = _quarter(self.quota_day)
         return f"{year}Q{index + 1}"
 
     @property
     def closes_on(self) -> date:
-        year, index = _quarter(self.day)
+        year, index = _quarter(self.quota_day)
         return date(year + (index == 3), (index + 1) * 3 % 12 + 1, 1)
 
 
@@ -330,53 +360,146 @@ def _confirmation(line: str) -> Confirmation | None:
     if folder is None or not market or not count.isdecimal() or int(count) == 0:
         return None
     code = next((key for key, label in MARKETS.items() if market in (key, label)), market)
-    return Confirmation(id, folder, code, date.fromisoformat(day), int(count), marker.get("已用数据") != "否")
+    return Confirmation(id, folder, code, date.fromisoformat(day), int(count), marker.get("已用数据") != "否",
+                        over_quota=OVER_QUOTA_NOTE in line.rsplit("|", 3)[1])
 
 
-def confirmation_family(lab: Lab, folder: str) -> tuple[Confirmation, ...]:
-    """登记锁内读取当前市场与季度的确认家族，合并同一研究的工作区副本。"""
+def _submission_dates(root: Path, ref: str, ids: dict[str, str]) -> dict[str, datetime]:
+    """以登记行、正式编号的计划和已登记的元数据三项首次齐备的时间归季。"""
+    paths = [f"docs/research/{folder}/{name}" for folder in sorted(ids) for name in ("study.json", "PLAN.md", "PREREG.md")]
+    pattern = r'登记编号：L-|"registered":[[:space:]]*true|\]\((' + "|".join(sorted(ids)) + ')/'
+    history = git(root, "log", "--format=commit %cI %P", "--topo-order", "--no-color", "--no-renames",
+                  "--no-prefix", "--unified=0", "-G" + pattern, ref, "--", LEDGER, *paths)
+    registered, plans, listed = {}, {}, {}
+    # Git 从新到旧，覆盖到第一次出现。%cI 的日期保留提交者时区。
+    for line in history.splitlines():
+        if line.startswith("commit "):
+            if len(line.split()) == 2 and git(root, "rev-parse", "--is-shallow-repository").strip() == "true":
+                raise Refused("浅克隆缺少首次预注册提交的历史，请先用 git fetch --unshallow 补全")
+            stamp = datetime.fromisoformat(line.split()[1])
+        elif line.startswith("+++ docs/research/"):
+            path = line.removeprefix("+++ ")
+            folder, name = path.split("/")[-2:]
+        elif line.startswith("+") and not line.startswith("+++ "):
+            if path == LEDGER:
+                row = _confirmation(line[1:])
+                if row and ids.get(row.folder) == row.id:
+                    listed[row.folder] = stamp
+            elif name == "study.json":
+                if re.search(r'"registered":\s*true', line):
+                    registered[folder] = stamp
+            elif (match := re.search(r"登记编号：(L-\d+)", line)) and match[1] == ids[folder]:
+                plans[folder] = stamp
+    return {folder: max(registered[folder], plans[folder], listed[folder])
+            for folder in registered.keys() & plans.keys() & listed.keys()}
+
+
+def _confirmations(root: Path, ref: str, text: str) -> list[Confirmation]:
+    rows = [row for line in text.splitlines() if (row := _confirmation(line))]
+    if not any(r.seen_data and not r.legacy for r in rows):
+        return rows
+    # 只核对各自的登记行，不要求别的研究也把工作区提交干净。
+    committed = git(root, "show", f"HEAD:{LEDGER}") if ref == "HEAD" else text
+    saved = {r for line in committed.splitlines() if (r := _confirmation(line))}
+    ids = {r.folder: r.id for r in rows if not r.legacy and r.seen_data and r in saved}
+    dates = _submission_dates(root, ref, ids) if ids else {}
+    return [replace(row, submitted_at=dates.get(row.folder)) for row in rows]
+
+
+def _claims(lab: Lab, text: str, *, new_folder: str | None = None) -> set[Confirmation]:
+    """调用者持有登记锁。同一行在其他工作区尚未提交时，以已提交的副本为准。"""
+    claims = set()
+    for root, ref, ledger in _ledgers(lab, text):
+        if new_folder and any(_ROW.match(line) and _research_folder(line) == new_folder for line in ledger.splitlines()):
+            raise Refused(f"{new_folder} 已在另一份登记簿登记；先同步原登记行，再用原编号继续")
+        claims.update(_confirmations(root, ref, ledger))
+    superseded = {replace(row, submitted_at=None) for row in claims if row.submitted_at}
+    # 超额授权补交后，尚未同步标记的同一登记也只能算一次。
+    for row in claims:
+        if row.submitted_at and row.over_quota:
+            superseded.update((replace(row, over_quota=False), replace(row, submitted_at=None, over_quota=False)))
+    return claims - superseded
+
+
+def _excess(rows: Sequence[Confirmation]) -> set[Confirmation]:
+    """同市场同季度，原有名额优先。跨季项按提交日、编号补位，未获授权的超额项不参加判定。"""
+    used = sum(r.count for r in rows if not r.crossed_quarter and not r.over_quota)
+    rejected = set()
+    for row in sorted((r for r in rows if r.crossed_quarter and not r.over_quota), key=lambda r: (r.submitted_at, int(r.id[2:]))):
+        if used + row.count > quarter_quota(row.quota_day):
+            rejected.add(row)
+        else:
+            used += row.count
+    return rejected
+
+
+def _family(claims: set[Confirmation], own: Confirmation) -> list[Confirmation]:
+    return [r for r in claims if r.seen_data and r.market == own.market and r.quarter == own.quarter]
+
+
+def _require_synced(lab: Lab, revision: str, own: Confirmation, members: list[Confirmation]) -> None:
+    """其他分支只用来发现漏项。证据仍只从当前提交读取，避免跨机器判级不同。"""
+    worktrees = git(lab.root, "worktree", "list", "--porcelain", "-z")
+    heads = {line[5:] for line in worktrees.split("\0") if line.startswith("HEAD ")}
+    remote = git(lab.root, "rev-parse", "--verify", "origin/main", check=False)
+    if remote:
+        heads.add(remote.strip())
+    for head in heads - {revision}:
+        ledger = git(lab.root, "show", f"{head}:{LEDGER}", check=False)
+        if not ledger:
+            continue
+        for row in _confirmations(lab.root, head, ledger):
+            if (row.submitted_at and row.market == own.market and row.quarter == own.quarter
+                    and row not in members and replace(row, over_quota=True) not in members):
+                raise Refused(f"{own.market} {own.quarter} 的 {row.id} 已在其他工作区或远端提交，请先同步登记簿和预注册再判定")
+
+
+def confirmation_family(lab: Lab, folder: str, *, revision: str | None = None) -> tuple[Confirmation, ...]:
+    """名额核对合并各工作区的预占。正式判定只用指定提交中已预注册的成员。"""
+    with file_lock(lock_path(lab, "ledger")):
+        if revision is None:
+            claims = _claims(lab, lab.ledger.read_text(encoding="utf-8"))
+        else:
+            text = git(lab.root, "show", f"{revision}:{LEDGER}")
+            claims = {r for r in _confirmations(lab.root, revision, text) if r.legacy or r.submitted_at}
+        own = next((r for r in claims if r.folder == folder), None)
+        if own is None or (revision is None and own_row(lab, folder) is None):
+            raise Refused(f"{folder} 缺少机读确认登记，请先核对登记簿")
+        members = _family(claims, own)
+        if revision is not None:
+            _require_synced(lab, revision, own, members)
+        for row in members:
+            if sum(r.folder == row.folder for r in claims) != 1:
+                raise Refused(f"{row.folder} 的季度登记在各工作区之间不一致，请先同步登记簿")
+    if len({row.id for row in members}) != len(members):
+        raise Refused(f"{own.market} {own.quarter} 季度确认登记有编号冲突，请先同步登记簿")
+    return tuple(sorted(set(members) - _excess(members), key=lambda row: (row.id, row.folder)))
+
+
+def check_rollover(lab: Lab, folder: str, *, allow_over_quota: bool) -> None:
+    """预注册跨季提交时，在出数前再核对实际季度。"""
     with file_lock(lock_path(lab, "ledger")):
         text = lab.ledger.read_text(encoding="utf-8")
-        own = next((row for line in text.splitlines()
-                    if (row := _confirmation(line)) and row.folder == folder), None)
-        if own is None:
-            raise Refused(f"{folder} 缺少机读确认登记，请先核对登记簿")
-        copies: dict[str, set[Confirmation]] = {}
-        for ledger in (text, *_other_ledgers(lab)):
-            for line in ledger.splitlines():
-                if row := _confirmation(line):
-                    copies.setdefault(row.folder, set()).add(row)
-        members = []
-        for versions in copies.values():
-            for row in versions:
-                if row.market == own.market and row.quarter == own.quarter:
-                    if len(versions) != 1:
-                        raise Refused(f"{row.folder} 的季度登记在各工作区之间不一致，请先同步登记簿")
-                    members.append(row)
-    eligible = sorted((row for row in members if row.seen_data), key=lambda row: (row.id, row.folder))
-    if len({row.id for row in eligible}) != len(eligible):
-        raise Refused(f"{own.market} {own.quarter} 季度确认登记有编号冲突，请先同步登记簿")
-    return tuple(eligible)
+        own = next((r for r in _confirmations(lab.root, "HEAD", text) if r.folder == folder), None)
+        if own is None or own.submitted_at is None:
+            raise Refused("找不到已提交的预注册，请核对计划中的登记编号，并一并提交研究目录和登记簿")
+        if own.crossed_quarter and own in _excess(_family(_claims(lab, text), own)):
+            hint = "重新运行 register 标明用户授权并提交登记簿" if allow_over_quota else "另立探索项，或记录用户授权的破例理由"
+            raise Refused(f"预注册跨季提交，{own.market} {own.quarter} 确认名额不足，请{hint}")
 
 
-def _confirmation_used(lab: Lab, entry: Entry, text: str) -> int:
-    """同一研究在多个工作区或远端出现时，只取一次。调用者持有登记锁。"""
-    quarter = _quarter(date.fromisoformat(entry.date))
+def _count_quota(claims: set[Confirmation], market: str, day: date, *, include_legacy: bool) -> int:
+    """筛查时旧项另列，正式登记在锁内连同已审计的旧项统一核对。"""
     counts: dict[str, int] = {}
-    for ledger in (text, *_other_ledgers(lab)):
-        for line in ledger.splitlines():
-            if not _ROW.match(line):
-                continue
-            if _research_folder(line) == entry.folder:
-                raise Refused(f"{entry.folder} 已在另一份登记簿登记；先同步原登记行，再用原编号继续")
-            row = _confirmation(line)
-            if row and row.seen_data and row.market == entry.market and _quarter(row.day) == quarter:
-                counts[row.folder] = max(counts.get(row.folder, 0), row.count)
+    rows = [r for r in claims if r.seen_data and r.market == market and _quarter(r.quota_day) == _quarter(day)]
+    for row in set(rows) - _excess(rows):
+        if include_legacy or not row.legacy:
+            counts[row.folder] = max(counts.get(row.folder, 0), row.count)
     return sum(counts.values())
 
 
 def _plan_insert(lab: Lab, entry: Entry, text: str, frozen: bool, allow_over_quota: bool) -> tuple[str, str]:
-    """（编号，新全文）。已登记过且没撞号时全文不变。"""
+    """（编号，新全文）。重复登记仅在撞号或补记跨季超额授权时改原行。"""
     lines = text.split("\n")
     rows = [i for i, line in enumerate(lines) if _ROW.match(line)]
     if not rows:
@@ -388,6 +511,14 @@ def _plan_insert(lab: Lab, entry: Entry, text: str, frozen: bool, allow_over_quo
         theirs = [x for x in (*(lines[i] for i in rows), *_origin_ledger(lab).split("\n"))
                   if (m := _ROW.match(x)) and int(m.group(1)) == int(number) and link not in x]
         if not theirs:
+            if not frozen and allow_over_quota and entry.confirm and entry.seen_data:
+                claims = _claims(lab, text)
+                own = next((r for r in claims if r.folder == entry.folder), None)
+                if own and own in _excess(_family(claims, own)):
+                    cells = lines[mine[0]].rsplit("|", 3)
+                    cells[1] = cells[1].rstrip() + OVER_QUOTA_NOTE + " "
+                    lines[mine[0]] = "|".join(cells)
+                    return f"L-{number}", "\n".join(lines)
             return f"L-{number}", text
         if frozen:
             raise LabError(f"L-{number} 与别的研究撞号，而本研究已冻结；请让没冻结的那一方改号")
@@ -396,7 +527,7 @@ def _plan_insert(lab: Lab, entry: Entry, text: str, frozen: bool, allow_over_quo
         return new, "\n".join(lines)
     over_quota = False
     if entry.confirm:
-        used = _confirmation_used(lab, entry, text)
+        used = _count_quota(_claims(lab, text, new_folder=entry.folder), entry.market, date.fromisoformat(entry.date), include_legacy=True)
         quota = quarter_quota(date.fromisoformat(entry.date))
         over_quota = entry.seen_data and used + entry.confirm > quota
         if over_quota and not allow_over_quota:
