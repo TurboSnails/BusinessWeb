@@ -13,7 +13,7 @@
     }
   ],
   "asOf": "2026-12-30",
-  "generatedAt": "2026-12-31T22:48:27.841Z",
+  "generatedAt": "2027-01-01T03:00:57.594Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -37,8 +37,8 @@
     "sigma": 0.2037,
     "sigmaStar": 0.1152,
     "k": 0.5659,
-    "tier": "lean-offense",
-    "equityShare": 0.481
+    "tier": "neutral",
+    "equityShare": 0.3961
   },
   "rows": [
     {
@@ -50,6 +50,16 @@
       "tier": "lean-offense",
       "equityShare": 0.3051,
       "frozenAt": "2026-12-01"
+    },
+    {
+      "month": "2026-12",
+      "lastDay": "2026-12-30",
+      "sigma": 0.2037,
+      "sigmaStar": 0.1152,
+      "k": 0.5659,
+      "tier": "neutral",
+      "equityShare": 0.3961,
+      "frozenAt": "2027-01-01"
     }
   ]
 }
