@@ -68,14 +68,13 @@ export default function Header(): JSX.Element {
     ], { duration: 240, easing: 'cubic-bezier(.22, 1, .36, 1)' })
   }, [pathname])
 
-  // 懒加载期间保留已展开的菜单，等目标页就绪再一起切换。
-  useLayoutEffect(() => { closeMega() }, [key, closeMega])
-
-  // 路由变化时关闭抽屉
-  useEffect(() => {
+  // 桌面菜单和手机抽屉等目标页就绪再收起，避免懒加载时露出旧页面。
+  useLayoutEffect(() => {
+    closeMega()
     setOpen(false)
-    setPinsOpen(false)
-  }, [pathname, search])
+  }, [key, closeMega])
+
+  useEffect(() => { setPinsOpen(false) }, [pathname, search])
 
   // 窄屏：搜索按钮 aria-label 不带快捷键
   useEffect(() => {
@@ -169,7 +168,7 @@ export default function Header(): JSX.Element {
   return <>
     <header className="site-header">
       <div className="site-header__bar">
-        <Link to="/" className="site-brand" onClick={() => setOpen(false)}>
+        <Link to="/" className="site-brand">
           <SkyFace night={theme === 'dark'} size={36} />
           <span className="site-brand__name">Live</span>
         </Link>
@@ -228,7 +227,6 @@ export default function Header(): JSX.Element {
                 to={item.path}
                 className={active ? 'site-drawer__link is-active' : 'site-drawer__link'}
                 aria-current={active ? 'page' : undefined}
-                onClick={() => setOpen(false)}
               >
                 <Icon size={22} aria-hidden="true" />
                 {item.label}

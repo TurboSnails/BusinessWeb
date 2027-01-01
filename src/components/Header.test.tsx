@@ -1,6 +1,6 @@
 import React from 'react'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { act } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import Header from './Header'
@@ -122,6 +122,37 @@ describe('Header', () => {
     fireEvent.click(within(drawer).getByRole('link', { name: '投资' }))
     expect(screen.queryByRole('navigation', { name: '移动导航' })).toBeNull()
     expect(document.body.style.overflow).toBe('')
+  })
+
+  it('抽屉：等新栏目加载完成再收起，选中底色同步切换', async () => {
+    let ready!: () => void
+    const loaded = new Promise<void>(resolve => { ready = resolve })
+    const Blog = React.lazy(async () => {
+      await loaded
+      return { default: () => <h1>博客文章</h1> }
+    })
+    render(
+      <MemoryRouter>
+        <Header />
+        <React.Suspense fallback={null}>
+          <Routes>
+            <Route path="/" element={<h1>首页内容</h1>} />
+            <Route path="/blog" element={<Blog />} />
+          </Routes>
+        </React.Suspense>
+      </MemoryRouter>
+    )
+    const nav = screen.getByRole('navigation', { name: '主导航' })
+    fireEvent.click(screen.getByRole('button', { name: '打开菜单' }))
+    const drawer = screen.getByRole('navigation', { name: '移动导航' })
+    fireEvent.click(within(drawer).getByRole('link', { name: '博客' }))
+    expect(drawer.isConnected).toBe(true)
+    expect(document.body.style.overflow).toBe('hidden')
+    await act(async () => { ready() })
+    expect(screen.getByRole('heading', { name: '博客文章' })).toBeTruthy()
+    expect(drawer.isConnected).toBe(false)
+    expect(document.body.style.overflow).toBe('')
+    expect(nav.querySelector('.site-nav__marker')?.parentElement?.textContent).toBe('博客')
   })
 
   it('抽屉：按 Esc 关闭并把焦点回到菜单按钮', () => {

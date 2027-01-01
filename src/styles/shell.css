@@ -1,5 +1,13 @@
 /* 外壳样式：Header / Footer / SectionChrome / 栏目页 / 首页 / 书稿阅读。后续任务追加。 */
 
+/* 栏目切换时，湖景和随页面出现的投资菜单一起入场。 */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .lake-mast, .ivs__rail, .ivs__bar { animation: section-enter var(--dur-2) var(--ease-out); }
+}
+@keyframes section-enter {
+  from { opacity: .82; transform: translateY(6px); }
+}
+
 /* ---------- 顶栏 ---------- */
 .site-header { position: sticky; top: 0; z-index: 1000; padding-top: var(--safe-top); border-bottom: 1px solid var(--border-subtle); background: var(--bg-card); }
 .site-header__bar { display: flex; align-items: center; gap: 12px; max-width: var(--page-max); min-height: var(--header-height); margin: 0 auto; padding: 0 16px; }
