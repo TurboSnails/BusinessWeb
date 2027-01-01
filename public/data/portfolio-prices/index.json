@@ -13,7 +13,7 @@
     }
   ],
   "asOf": "2026-12-31",
-  "generatedAt": "2026-12-31T23:47:15.851Z",
+  "generatedAt": "2027-01-01T03:19:29.068Z",
   "frequency": "daily",
   "expectedLagDays": 5,
   "calendar": "days",
@@ -281,7 +281,7 @@
       "last": "2026-12-31",
       "asOf": "2026-12-31",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "ok"
     },
     {
@@ -292,7 +292,7 @@
       "last": "2026-12-31",
       "asOf": "2026-12-31",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "ok"
     },
     {
@@ -570,7 +570,7 @@
       "last": "2026-12-31",
       "asOf": "2026-12-31",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "ok"
     },
     {
@@ -581,7 +581,7 @@
       "last": "2026-12-31",
       "asOf": "2026-12-31",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "ok"
     },
     {
@@ -702,7 +702,7 @@
       "last": "2026-12-31",
       "asOf": "2026-12-31",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "ok"
     },
     {
@@ -710,10 +710,10 @@
       "name": "舜宇光学（ADR）",
       "group": "growth",
       "first": "2018-07-23",
-      "last": "2026-12-30",
-      "asOf": "2026-12-30",
+      "last": "2026-12-31",
+      "asOf": "2026-12-31",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "ok"
     },
     {
