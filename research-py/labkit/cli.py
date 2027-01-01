@@ -44,7 +44,8 @@ def _parser() -> argparse.ArgumentParser:
     c.add_argument("slug", help="目录名，小写英文加横线；不写日期，会自动加")
     c.add_argument("--title", required=True, help="中文题目，一句话说清")
     c.add_argument("--market", required=True, choices=list(MARKETS))
-    c.add_argument("--kind", required=True, choices=["confirm", "explore"], help="确认占名额；探索不占，但结论最高只到线索")
+    c.add_argument("--kind", required=True, choices=["confirm", "explore"], help="已用数据上的确认占名额；探索最高只到线索")
+    c.add_argument("--fresh-data", action="store_true", help="标记首次计算的数据；请在预注册中说明依据")
     c.add_argument("--engine", required=True, choices=["labkit", "custom"], help="labkit = 目标权重策略；custom = 自带计算脚本")
     c.add_argument("--method", required=True, help="方法短名，例如 macro-timing；查冷却期用")
     c.add_argument("--data", required=True, help="标的与区间，写进登记簿")
@@ -144,7 +145,7 @@ def _new(args, lab, kernel) -> int:
 
     study, s = S.new(lab, args.slug, title=args.title, market=args.market, kind=args.kind, engine=args.engine, method=args.method,
                      data=args.data, confirm=args.confirm, explore=args.explore, not_variant_of=args.not_variant_of,
-                     exception=args.exception, reason=args.reason, factor_data=args.factor_data)
+                     exception=args.exception, reason=args.reason, factor_data=args.factor_data, seen_data=not args.fresh_data)
     print(f"已建 {study.rel}，暂定编号 {study.id}（register 时才定下来）")
     if s.nearest:
         print("最接近的旧研究：")
@@ -265,10 +266,12 @@ def _judge(args, lab, kernel) -> int:
 
     study = S.open_study(lab, args.study)
     verdict = S.judge(study, kernel)
-    print(f"等级：{verdict.grade}。{S.GRADE_MEANING[verdict.grade]}")
+    provisional = S.provisional_holm(verdict)
+    print(f"{'暂定等级' if provisional else '等级'}：{verdict.grade}。{S.GRADE_MEANING[verdict.grade]}")
     for r in verdict.results:
         if not r.passed:
-            print(f"  未过：{r.check.label}")
+            label = "待定" if S.pending_holm_check(r) else "未过"
+            print(f"  {label}：{r.check.label}" + (f"（{r.note}）" if r.note else ""))
     print(f"判定书 {study.rel}/RESULTS.md；把末尾「说明（人写）」补完")
     commit = S.prereg_commit(study)[:9]
     _next(f"把登记簿 {study.id} 行的「待提交」改成 `{commit}`，「待算」改成下面这句，再提交研究目录和登记簿\n"

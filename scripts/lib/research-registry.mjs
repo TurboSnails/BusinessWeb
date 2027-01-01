@@ -117,7 +117,8 @@ export function parseMarker(cell) {
   const f = Object.fromEntries(body.split(/[；;]/).map(pair => pair.split('=').map(s => s.trim())))
   const count = value => (/^\d+$/.test(value ?? '') ? Number(value) : null)
   const market = MARKER_MARKETS[f.市场?.toUpperCase()] ?? (MARKETS.includes(f.市场) ? f.市场 : '其他市场')
-  return { market, method: f.方法 || null, confirm: count(f.确认), explore: count(f.探索) }
+  return { market, method: f.方法 || null, confirm: count(f.确认), explore: count(f.探索),
+    ...(f.已用数据 === '否' ? { seenData: false } : {}) }
 }
 
 function countsOf(cell) {
@@ -212,6 +213,7 @@ export function buildRegistry(ledgerText, studiesCsv, { fileExists }) {
       market: marker?.market ?? inferMarket(`${title} ${fullData}`, study?.市场),
       method: marker?.method ?? null,
       ...(marker ? { confirm: marker.confirm, explore: marker.explore } : countsOf(candidates)),
+      ...(marker?.seenData === false ? { seenData: false } : {}),
       verdict: problems.length ? '未能归类' : classifyVerdict(rawConclusion, { group: study?.组别结论, noNewTest: NO_NEW_TEST.test(study?.登记口径 ?? '') }),
       conclusion: conclusion.length > EXCERPT ? `${conclusion.slice(0, EXCERPT - 1)}…` : conclusion,
       links: linksOf([study?.报告路径, study?.方案路径, ...linkPaths([rawConclusion, rawTitle, prereg])], fileExists),

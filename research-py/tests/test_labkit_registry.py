@@ -145,6 +145,29 @@ def test_worktrees_count_committed_and_uncommitted_confirmations_once(repo, tmp_
     assert R.register(other, pending) == id
 
 
+def test_first_use_confirms_after_historical_quota_is_full(repo):
+    lab = R.Lab(repo)
+    R.register(lab, entry("used-a", confirm=2))
+    R.register(lab, entry("used-b", confirm=2))
+    fresh = entry("fresh", confirm=2, seen_data=False)
+    R.register(lab, fresh)
+    assert R.own_row(lab, fresh.folder)["已用数据"] == "否"
+    with pytest.raises(Refused, match="已用 4"):
+        R.register(lab, entry("used-c", confirm=1))
+
+
+def test_legacy_holm_family_preserves_audited_2026q4_members(repo):
+    lab = R.Lab(repo)
+    lab.ledger.write_bytes((REAL / R.LEDGER).read_bytes())
+    candidate = entry("batch", confirm=1, date="2026-12-30", market="CN")
+    new_id = R.register(lab, candidate, allow_over_quota=True)
+    members = R.confirmation_family(lab, candidate.folder)
+    assert [(row.id, row.count) for row in members if row.legacy] == [
+        ("L-135", 2), ("L-145", 2), ("L-147", 2), ("L-150", 1),
+    ]
+    assert [(row.id, row.count) for row in members if not row.legacy] == [(new_id, 1)]
+
+
 @pytest.mark.parametrize("bad", [dict(title="a|b"), dict(title="a\nb"), dict(method="x；y"), dict(data="〔市场=CN〕"), dict(market="MARS")])
 def test_bad_fields_rejected(repo, bad):
     before = ledger(repo)

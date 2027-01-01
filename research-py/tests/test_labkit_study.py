@@ -12,6 +12,7 @@ import textwrap
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
+from datetime import date
 from threading import Barrier
 from pathlib import Path
 
@@ -21,7 +22,7 @@ from labkit import inputs as I
 from labkit import registry as R
 from labkit import study as S
 from labkit.errors import FrozenViolation, HashMismatch, LabError, NotFrozen, ReplicationMismatch
-from labkit_flow import DAY, FakeKernel, clone, commit, freeze_all, git, make_repo, make_study, set_meta, sync_registry
+from labkit_flow import DAY, FakeKernel, clone, commit, fill_plan, freeze_all, git, make_repo, make_study, set_meta, sync_registry
 
 RESEARCH_PY = Path(S.__file__).resolve().parents[1]
 
@@ -570,6 +571,117 @@ def test_judge_uses_the_checks_frozen_before_a_shared_gate_changes(frozen, monke
     assert not S.check(frozen, FakeKernel()).problems
 
 
+@pytest.fixture
+def holm_clock(monkeypatch):
+    class BatchDate(date):
+        current = DAY
+
+        @classmethod
+        def today(cls):
+            return cls.current
+
+    monkeypatch.setattr(S, "date", BatchDate)
+    return BatchDate
+
+
+def _holm_study(draft, slug, p_values, *, market="US", kind="confirm", seen_data=True, explicit=True):
+    lab = draft.lab
+    item, _ = new(lab, slug=slug, market=market, kind=kind,
+                  confirm=len(p_values) if kind == "confirm" else 0, method=slug)
+    for name in ("study_def.py", "helper.py", I.LOCK_NAME):
+        (item.dir / name).write_bytes((draft.dir / name).read_bytes())
+    (item.dir / "inputs").mkdir()
+    for src in (draft.dir / "inputs").iterdir():
+        (item.dir / "inputs" / src.name).write_bytes(src.read_bytes())
+    fill_plan(item)
+    item = set_meta(item, seen_data=seen_data, data=draft.meta["data"])
+    checks = ", ".join(
+        f'Check("R3.{i}", "候选 {i} 安慰剂", {name!r}, "<=", 0.10, "部分成立")'
+        for i, name in enumerate(p_values, 1)
+    )
+    path = item.dir / "study_def.py"
+    if explicit:
+        path.write_text(path.read_text().replace('gate="objective",', f'gate="objective", checks=({checks},),'))
+    item = freeze_all(item, FakeKernel())
+
+    class Trial(FakeKernel):
+        def robust_report(self, *args, **kw):
+            out = super().robust_report(*args, **kw)
+            out.metrics.update(p_values)
+            return out
+
+    S.run(item, Trial())
+    return item
+
+
+def _holm_replicate(study, *names):
+    metrics = json.loads((study.dir / "runs/1/results.json").read_text())["metrics"]
+    values = {key: metrics[key] for key in (*S.required_metrics(study), *names)}
+    (study.dir / "replicate.py").write_text(
+        f"import json, sys\nfrom pathlib import Path\nPath(sys.argv[2]).write_text(json.dumps({values!r}))\n")
+    S.replicate(study)
+
+
+def _holm_report(study):
+    return json.loads((study.dir / "verdict.json").read_text())["quarterly_holm"]
+
+
+def test_judge_applies_quarterly_holm_across_two_studies(study, holm_clock):
+    first = _holm_study(study, "first", {"p.shift": 0.06}, explicit=False)
+    second = _holm_study(study, "second", {"p.shift": 0.20})
+    for item in (first, second):
+        _holm_replicate(item, "p.shift")
+    result = S.judge(first, FakeKernel())
+    assert next(r for r in result.results if r.check.id == "R3").value is None
+    assert S.ledger_conclusion(first, result).startswith("待算")
+    assert S.provisional_holm(result)
+    assert all("缺指标" not in note for note in result.notes if note.startswith("R3"))
+    assert _holm_report(first)["open"]
+    holm_clock.current = date(2027, 4, 1)
+    assert "重新运行 judge" in S.next_step(first)
+    result = S.judge(first, FakeKernel())
+    r3 = next(r for r in result.results if r.check.id == "R3")
+    assert r3.value == pytest.approx(0.12) and not r3.passed
+    assert [m["id"] for m in _holm_report(first)["candidates"]] == [first.id, second.id]
+    assert "季度 Holm 校正" in (first.dir / "RESULTS.md").read_text()
+
+
+def test_holm_counts_missing_independent_p_and_pairs_multiple_candidates(study, holm_clock):
+    first = _holm_study(study, "first", {"p.shift": 0.01, "e.other_p": 0.06})
+    second = _holm_study(study, "second", {"p.shift": 0.02})
+    _holm_replicate(first, "p.shift", "e.other_p")
+    _holm_replicate(second)                     # 通过核心复算，但没有独立校对 p 值
+    holm_clock.current = date(2027, 4, 1)
+    result = S.judge(first, FakeKernel())
+    values = [r.value for r in result.results if r.check.id.startswith("R3.")]
+    assert values == pytest.approx([0.03, 0.12])
+    assert _holm_report(first)["candidates"][-1]["raw_p"] is None
+    _holm_replicate(second, "p.shift")
+    assert "重新运行 judge" in S.next_step(first)
+    result = S.judge(first, FakeKernel())
+    assert [r.value for r in result.results if r.check.id.startswith("R3.")] == pytest.approx([0.03, 0.06])
+
+
+def test_quarterly_holm_excludes_exploration_fresh_data_and_other_families(study, holm_clock):
+    first = _holm_study(study, "in-batch", {"p.shift": 0.06})
+    _holm_study(study, "explore", {"p.shift": 0.20}, kind="explore")
+    _holm_study(study, "fresh-data", {"p.shift": 0.20}, seen_data=False)
+    _holm_study(study, "other-market", {"p.shift": 0.20}, market="CN")
+    _holm_replicate(first, "p.shift")
+    holm_clock.current = date(2027, 4, 1)
+    _holm_study(study, "next-quarter", {"p.shift": 0.20})
+    S.judge(first, FakeKernel())
+    candidates = _holm_report(first)["candidates"]
+    assert [(r["id"], r["adjusted_p"]) for r in candidates] == [(first.id, 0.06)]
+
+
+def test_builtin_r3_also_checks_second_declared_candidate(lab):
+    item, _ = new(lab, kind="confirm", confirm=2)
+    item = set_meta(item, gate_options={"single_market": True, "holm_p_values": ["p.shift", "e.second"]})
+    checks = S._gate_checks(item, "offense", ())
+    assert [check.lhs for check in checks if check.id.startswith("R3")] == ["p.shift", "e.second"]
+
+
 def test_failed_gate_is_not_upgraded(frozen):
     _, verdict, text = judged(frozen, FakeKernel(edge=-0.001))
     alone = next(x for x in verdict["not_done"] if x.startswith("第二份计算没有覆盖"))
@@ -667,6 +779,21 @@ def test_event_study_goes_through_same_flow(lab, tmp_path):
     S.judge(study, FakeKernel())
     text = (study.dir / "RESULTS.md").read_text()
     assert "前视检查：未做" in text and "trades-late.csv" in text
+
+
+def test_custom_quarterly_holm_reads_declared_raw_p_values(lab, tmp_path, holm_clock):
+    item = make_study(lab, tmp_path, engine="custom", kind="confirm")
+    code = TRADES + '\n(Path(sys.argv[2]) / "p-values.json").write_text(\'{"e.permutation": 0.04}\')\n'
+    (item.dir / "run.py").write_text(code)
+    item = set_meta(item, custom={"checks": [{"id": "R3", "label": "安慰剂", "lhs": "e.permutation",
+                                              "op": "<=", "rhs": 0.1, "on_fail": "部分成立"}]})
+    item = freeze_all(item, FakeKernel())
+    S.run(item, FakeKernel())
+    _holm_replicate(item, "e.permutation")
+    holm_clock.current = date(2027, 4, 1)
+    result = S.judge(item, FakeKernel())
+    assert result.results[0].value == pytest.approx(0.04)
+    assert result.results[0].passed
 
 
 def test_custom_nav(lab, tmp_path):

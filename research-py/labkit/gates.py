@@ -29,7 +29,7 @@ def objective_checks() -> tuple[Check, ...]:
 
 
 def offense_checks(*, single_market: bool, placebo: str) -> tuple[Check, ...]:
-    """进攻型 O1–O3 与 R1–R6。placebo 是 R3 的 p 值指标名（多候选时传 Holm 校正后的那个）。"""
+    """进攻型 O1–O3 与 R1–R6。placebo 是 R3 的原始 p 值指标名。"""
     need = 2.0 if single_market else 1.0
 
     def main(prefix: str, suffix: str, on_fail: str) -> list[Check]:

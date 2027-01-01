@@ -33,6 +33,10 @@ NEAREST = 5
 RETRIES = 20
 _ROW = re.compile(r"^\| L-(\d+)", re.M)
 _READ_ONLY_GIT = {"rev-parse", "show", "ls-files", "diff", "status", "cat-file"}
+# 规则 7 首批人工登记，成员取自 full-rebacktest-2026-12-22/audit/repro/holm_2026q4.py 的 DEC。
+_LEGACY_CONFIRMATIONS = {"L-115": ("US", 1), "L-117": ("CROSS", 2), "L-118": ("US", 1),
+                         "L-131": ("OTHER", 2), "L-135": ("CN", 2), "L-145": ("CN", 2),
+                         "L-146": ("US", 2), "L-147": ("CN", 2), "L-150": ("CN", 1)}
 
 
 @dataclass(frozen=True)
@@ -194,7 +198,7 @@ def screen(rows: Sequence[Mapping], *, title: str, market: str, method: str, con
 
     scored = sorted(((similarity(title, r["title"]), r) for r in rows), key=lambda p: (p[0], p[1]["date"]), reverse=True)
     old = [r for r in rows if not r["structured"]]
-    used = sum(r["confirm"] or 0 for r in rows if r["structured"] and in_quarter(r))
+    used = sum(r["confirm"] or 0 for r in rows if r["structured"] and r.get("seenData", True) and in_quarter(r))
     return Screening(
         blocking=[r for r in rows if r["structured"] and cooling(r) and r["market"] == label and r["method"] == method],
         possible=[r for s, r in scored if s >= SIMILAR and not r["structured"] and cooling(r)
@@ -218,6 +222,7 @@ class Entry:
     data: str                          # 标的 / 数据一格的文字
     confirm: int
     explore: int
+    seen_data: bool = True
 
     def check(self) -> None:
         for label, text in (("题目", self.title), ("方法", self.method), ("数据说明", self.data)):
@@ -231,7 +236,8 @@ class Entry:
             raise LabError(f"市场只能是 {'、'.join(MARKETS)}，收到 {self.market!r}")
 
     def row(self, id: str, *, over_quota: bool = False) -> str:
-        mark = f"〔市场={self.market}；方法={self.method}；确认={self.confirm}；探索={self.explore}〕"
+        fresh = "" if self.seen_data else "；已用数据=否"
+        mark = f"〔市场={self.market}；方法={self.method}；确认={self.confirm}；探索={self.explore}{fresh}〕"
         note = "（超预算 · 用户要求）" if over_quota else ""
         return (f"| {id} | {self.date} | [{self.title}]({self.folder}/{self.plan}) | 待提交 | {self.data} {mark} "
                 f"| {self.confirm} 确认，{self.explore} 项探索{note} | 待算 |")
@@ -284,6 +290,75 @@ def _other_ledgers(lab: Lab) -> Iterator[str]:
             yield path.read_text(encoding="utf-8")
 
 
+@dataclass(frozen=True)
+class Confirmation:
+    id: str
+    folder: str
+    market: str
+    day: date
+    count: int
+    seen_data: bool
+    legacy: bool = False
+
+    @property
+    def quarter(self) -> str:
+        year, index = _quarter(self.day)
+        return f"{year}Q{index + 1}"
+
+    @property
+    def closes_on(self) -> date:
+        year, index = _quarter(self.day)
+        return date(year + (index == 3), (index + 1) * 3 % 12 + 1, 1)
+
+
+def _research_folder(line: str) -> str | None:
+    link = re.search(r"\]\(([a-z0-9][a-z0-9-]*)/[^)\s]+\)", line)
+    return link[1] if link else None
+
+
+def _confirmation(line: str) -> Confirmation | None:
+    match = _ROW.match(line)
+    if match is None:
+        return None
+    id = f"L-{match[1]}"
+    folder, marker = _research_folder(line), _marker(line)
+    market, count = marker.get("市场"), marker.get("确认", "")
+    day = line.split("|", 3)[2].strip()
+    if not marker and id in _LEGACY_CONFIRMATIONS and day.startswith("2026-12-"):
+        code, slots = _LEGACY_CONFIRMATIONS[id]
+        return Confirmation(id, id, code, date.fromisoformat(day), slots, True, legacy=True)
+    if folder is None or not market or not count.isdecimal() or int(count) == 0:
+        return None
+    code = next((key for key, label in MARKETS.items() if market in (key, label)), market)
+    return Confirmation(id, folder, code, date.fromisoformat(day), int(count), marker.get("已用数据") != "否")
+
+
+def confirmation_family(lab: Lab, folder: str) -> tuple[Confirmation, ...]:
+    """登记锁内读取当前市场与季度的确认家族，合并同一研究的工作区副本。"""
+    with file_lock(lock_path(lab, "ledger")):
+        text = lab.ledger.read_text(encoding="utf-8")
+        own = next((row for line in text.splitlines()
+                    if (row := _confirmation(line)) and row.folder == folder), None)
+        if own is None:
+            raise Refused(f"{folder} 缺少机读确认登记，请先核对登记簿")
+        copies: dict[str, set[Confirmation]] = {}
+        for ledger in (text, *_other_ledgers(lab)):
+            for line in ledger.splitlines():
+                if row := _confirmation(line):
+                    copies.setdefault(row.folder, set()).add(row)
+        members = []
+        for versions in copies.values():
+            for row in versions:
+                if row.market == own.market and row.quarter == own.quarter:
+                    if len(versions) != 1:
+                        raise Refused(f"{row.folder} 的季度登记在各工作区之间不一致，请先同步登记簿")
+                    members.append(row)
+    eligible = sorted((row for row in members if row.seen_data), key=lambda row: (row.id, row.folder))
+    if len({row.id for row in eligible}) != len(eligible):
+        raise Refused(f"{own.market} {own.quarter} 季度确认登记有编号冲突，请先同步登记簿")
+    return tuple(eligible)
+
+
 def _confirmation_used(lab: Lab, entry: Entry, text: str) -> int:
     """同一研究在多个工作区或远端出现时，只取一次。调用者持有登记锁。"""
     quarter = _quarter(date.fromisoformat(entry.date))
@@ -292,15 +367,11 @@ def _confirmation_used(lab: Lab, entry: Entry, text: str) -> int:
         for line in ledger.splitlines():
             if not _ROW.match(line):
                 continue
-            link = re.search(r"\]\(([^/)\s]+)/[^)\s]+\)", line)
-            if link and link[1] == entry.folder:
+            if _research_folder(line) == entry.folder:
                 raise Refused(f"{entry.folder} 已在另一份登记簿登记；先同步原登记行，再用原编号继续")
-            marker = _marker(line)
-            if marker.get("市场") not in (entry.market, MARKETS[entry.market]) or not marker.get("确认", "").isdigit():
-                continue
-            day = line.split("|", 3)[2].strip()
-            if link and day and _quarter(date.fromisoformat(day)) == quarter:
-                counts[link[1]] = max(counts.get(link[1], 0), int(marker["确认"]))
+            row = _confirmation(line)
+            if row and row.seen_data and row.market == entry.market and _quarter(row.day) == quarter:
+                counts[row.folder] = max(counts.get(row.folder, 0), row.count)
     return sum(counts.values())
 
 
@@ -327,7 +398,7 @@ def _plan_insert(lab: Lab, entry: Entry, text: str, frozen: bool, allow_over_quo
     if entry.confirm:
         used = _confirmation_used(lab, entry, text)
         quota = quarter_quota(date.fromisoformat(entry.date))
-        over_quota = used + entry.confirm > quota
+        over_quota = entry.seen_data and used + entry.confirm > quota
         if over_quota and not allow_over_quota:
             raise Refused(f"这个市场本季度确认名额已用 {used} 个，上限 {quota} 个；改成探索，或记录用户授权的破例理由")
     new = f"L-{next_number(lab, text):03d}"

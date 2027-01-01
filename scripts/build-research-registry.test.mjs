@@ -121,6 +121,13 @@ test('机读标记优先于推断', () => {
   assert.equal(parseMarker('美国 1973–2026'), null)
 })
 
+test('首次计算的机读标记保留在登记数据中', () => {
+  const text = ledger('| L-001 | 2027-01-01 | 新数据确认 | — | 美股 〔市场=US；方法=new-source；确认=1；探索=0；已用数据=否〕 | 1 | 待算 |')
+  const [row] = buildRegistry(text, '', { fileExists: () => true }).rows
+  assert.equal(row.confirm, 1)
+  assert.equal(row.seenData, false)
+})
+
 const HEAD = [
   '# 研究登记簿', '',
   '| 编号 | 数据 | 状态 | 说明 |', '|---|---|---|---|', '| B-1 | x | y | z |', '',
