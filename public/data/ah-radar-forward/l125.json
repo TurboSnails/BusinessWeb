@@ -27,8 +27,8 @@
       "fetchedAt": null
     }
   ],
-  "asOf": "2026-11-30",
-  "generatedAt": "2026-12-02T10:17:41.056Z",
+  "asOf": "2026-12-31",
+  "generatedAt": "2027-01-01T22:49:09.345Z",
   "frequency": "monthly",
   "expectedLagDays": 45,
   "calendar": "cn",
@@ -81,6 +81,232 @@
     "version": "cycle-observation-v1.3-us-indexes",
     "hash": "4e867a93b90158c1307bf60f85d78c75af14520e02a61e5d8e0dd606282b468f"
   },
-  "rows": [],
+  "rows": [
+    {
+      "month": "2026-12",
+      "market": "csi300",
+      "decidedAt": "2027-01-01T22:49:09.345Z",
+      "asOf": "2027-01-02",
+      "outcomeFrom": "2027-01-04",
+      "rule": {
+        "version": "cycle-observation-v1.3-us-indexes",
+        "hash": "4e867a93b90158c1307bf60f85d78c75af14520e02a61e5d8e0dd606282b468f"
+      },
+      "live": {
+        "version": "cycle-observation-v1.3-us-indexes",
+        "hash": "4e867a93b90158c1307bf60f85d78c75af14520e02a61e5d8e0dd606282b468f"
+      },
+      "state": "趋势防守",
+      "valid": 6,
+      "risk": 1,
+      "positive": 0,
+      "bottom": 0,
+      "technical": "risk",
+      "events": {
+        "topRisk": false,
+        "bottom": false
+      },
+      "votes": [
+        {
+          "id": "valuation",
+          "signal": "neutral",
+          "date": "2026-12-31",
+          "values": {
+            "erpZ": 0.3445
+          }
+        },
+        {
+          "id": "funding",
+          "signal": "neutral",
+          "date": "2026-12-25",
+          "values": {
+            "volumeRatio": 0.622626,
+            "financing": 6.712937
+          }
+        },
+        {
+          "id": "breadth",
+          "signal": "neutral",
+          "date": "2026-12-23",
+          "values": {
+            "breadth": 29.8,
+            "priorBreadth": 25.3
+          }
+        },
+        {
+          "id": "macro",
+          "signal": "neutral",
+          "date": "2026-11"
+        },
+        {
+          "id": "technical",
+          "signal": "risk",
+          "date": "2026-12-31 / 2026-12-31"
+        },
+        {
+          "id": "overseas",
+          "signal": "neutral",
+          "date": "2026-12-31 / 2026-12-30"
+        }
+      ],
+      "inputs": {
+        "market-cycle.json": "2027-01-01T15:50:59.684Z",
+        "market-cycle-auto.json": "2027-01-01T15:51:01.677Z",
+        "market-cycle-breadth.json": "2027-01-01T15:51:13.694Z",
+        "macro-cn.json": "2027-01-01T22:46:52.119Z",
+        "macro-us.json": "2027-01-01T22:46:52.119Z"
+      }
+    },
+    {
+      "month": "2026-12",
+      "market": "hsi",
+      "decidedAt": "2027-01-01T22:49:09.345Z",
+      "asOf": "2027-01-02",
+      "outcomeFrom": "2027-01-04",
+      "rule": {
+        "version": "cycle-observation-v1.3-us-indexes",
+        "hash": "4e867a93b90158c1307bf60f85d78c75af14520e02a61e5d8e0dd606282b468f"
+      },
+      "live": {
+        "version": "cycle-observation-v1.3-us-indexes",
+        "hash": "4e867a93b90158c1307bf60f85d78c75af14520e02a61e5d8e0dd606282b468f"
+      },
+      "state": "趋势防守",
+      "valid": 6,
+      "risk": 1,
+      "positive": 0,
+      "bottom": 0,
+      "technical": "risk",
+      "events": {
+        "topRisk": false,
+        "bottom": false
+      },
+      "votes": [
+        {
+          "id": "valuation",
+          "signal": "neutral",
+          "date": "2026-12-31",
+          "values": {
+            "pePercentile": 67.5
+          }
+        },
+        {
+          "id": "funding",
+          "signal": "neutral",
+          "date": "2026-12-24",
+          "values": {
+            "volumeRatio": 0.549175,
+            "south": 309.89
+          }
+        },
+        {
+          "id": "breadth",
+          "signal": "neutral",
+          "date": "2026-12-24",
+          "values": {
+            "breadth": 37.9,
+            "priorBreadth": 27.4
+          }
+        },
+        {
+          "id": "macro",
+          "signal": "neutral",
+          "date": "2026-11"
+        },
+        {
+          "id": "technical",
+          "signal": "risk",
+          "date": "2026-12-31 / 2026-12-31"
+        },
+        {
+          "id": "overseas",
+          "signal": "neutral",
+          "date": "2026-12-31 / 2026-12-30"
+        }
+      ],
+      "inputs": {
+        "market-cycle.json": "2027-01-01T15:50:59.684Z",
+        "market-cycle-auto.json": "2027-01-01T15:51:01.677Z",
+        "market-cycle-breadth.json": "2027-01-01T15:51:13.694Z",
+        "macro-cn.json": "2027-01-01T22:46:52.119Z",
+        "macro-us.json": "2027-01-01T22:46:52.119Z"
+      }
+    },
+    {
+      "month": "2026-12",
+      "market": "hstech",
+      "decidedAt": "2027-01-01T22:49:09.345Z",
+      "asOf": "2027-01-02",
+      "outcomeFrom": "2027-01-04",
+      "rule": {
+        "version": "cycle-observation-v1.3-us-indexes",
+        "hash": "4e867a93b90158c1307bf60f85d78c75af14520e02a61e5d8e0dd606282b468f"
+      },
+      "live": {
+        "version": "cycle-observation-v1.3-us-indexes",
+        "hash": "4e867a93b90158c1307bf60f85d78c75af14520e02a61e5d8e0dd606282b468f"
+      },
+      "state": "趋势防守",
+      "valid": 6,
+      "risk": 1,
+      "positive": 0,
+      "bottom": 1,
+      "technical": "risk",
+      "events": {
+        "topRisk": false,
+        "bottom": false
+      },
+      "votes": [
+        {
+          "id": "valuation",
+          "signal": "neutral",
+          "date": "2026-11-30",
+          "values": {
+            "pePercentile": 10.833333
+          }
+        },
+        {
+          "id": "funding",
+          "signal": "neutral",
+          "date": "2026-12-24",
+          "values": {
+            "volumeRatio": 0.833632,
+            "south": 309.89
+          }
+        },
+        {
+          "id": "breadth",
+          "signal": "bottom",
+          "date": "2026-12-29",
+          "values": {
+            "breadth": 8.9,
+            "priorBreadth": 8.9
+          }
+        },
+        {
+          "id": "macro",
+          "signal": "neutral",
+          "date": "2026-11"
+        },
+        {
+          "id": "technical",
+          "signal": "risk",
+          "date": "2026-12-31 / 2026-12-31"
+        },
+        {
+          "id": "overseas",
+          "signal": "neutral",
+          "date": "2026-12-31 / 2026-12-30"
+        }
+      ],
+      "inputs": {
+        "market-cycle.json": "2027-01-01T15:50:59.684Z",
+        "market-cycle-auto.json": "2027-01-01T15:51:01.677Z",
+        "market-cycle-breadth.json": "2027-01-01T15:51:13.694Z",
+        "macro-cn.json": "2027-01-01T22:46:52.119Z",
+        "macro-us.json": "2027-01-01T22:46:52.119Z"
+      }
+    }
+  ],
   "missing": []
 }
