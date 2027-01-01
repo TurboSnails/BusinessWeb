@@ -175,6 +175,27 @@ test('结论列表截到 160 字，全文另放且不带 Markdown 记号', () =>
   assert.ok(out.texts['L-009'].length > 160)
 })
 
+test('只有预注册指定的 L-093 前推可沿用历史编号，孤立、冒用和再次重复仍警告', () => {
+  const history = '| L-093 | 2026-11-30 | 双低 | `cbond-double-low-2026-11-30/SPEC.md` | A 股 | 2 | 部分成立 |'
+  const forward = '| L-093 前推 | 2026-11-30 | 双低前推记录 | `cbond-forward-2026-11-30/SPEC.md` | 前推 2026-11-30 起 | 1 | 前推中。满 36 个月判定 |'
+  const parse = (...lines) => buildRegistry(ledger(...lines), '', { fileExists: () => true })
+  const pair = parse(history, forward)
+  assert.deepEqual(pair.warnings, [])
+  assert.deepEqual(pair.rows.map(r => [r.key, r.verdict]), [['L-093', '部分成立'], ['L-093#2', '进行中']])
+  assert.equal(pair.texts['L-093#2'], '前推中。满 36 个月判定')
+  assert.deepEqual(parse(history.replace('cbond-', './cbond-'), forward.replace('cbond-', 'docs/research/cbond-')), pair)
+  assert.match(parse(forward).warnings[0], /缺少前置历史登记/)
+  for (const rows of [
+    [history, history], [history, forward, forward], [history, forward.replace(' 前推 |', ' |')],
+    [history, forward.replace('2026-11-30', '2026-12-01')],
+    [history.replace('cbond-double-low', 'other'), forward], [history, forward.replace('cbond-forward', 'other')],
+  ]) {
+    const last = parse(...rows).rows.at(-1)
+    assert.match(last.warnings.join(), /重复/)
+    assert.equal(last.verdict, '未能归类')
+  }
+})
+
 test('缺列只警告；不存在的链接不给出', () => {
   const out = buildRegistry(ledger('| L-010 | 2026-11-25 | 少一列 | — | 美国 | 不通过 |', '| L-011 | 2026-11-25 | 题 | `no/RESULTS.md` | 美国 | 1 | 不通过 |'), '', { fileExists: () => false })
   assert.equal(out.rows[0].verdict, '未能归类')
@@ -243,6 +264,13 @@ test('真实登记簿：行数对得上，列表压缩后低于 150 KB，且没�
   for (const r of out.rows) {
     if (r.verdict === '通过类') assert.ok(!/不通过|未通过|没有通过/.test(out.texts[r.key].split(/[：。]/)[0]), r.key)
   }
+  const byKey = new Map(out.rows.map(row => [row.key, row]))
+  for (const key of ['L-093#2', 'L-110', 'L-139', 'L-140']) {
+    assert.equal(byKey.get(key)?.verdict, '进行中', key)
+    assert.deepEqual(byKey.get(key).warnings, [], key)
+    assert.match(out.texts[key], /^前推中。满 36 个月.*判定/u, key)
+  }
+  assert.equal(byKey.get('L-093').verdict, '部分成立')
 })
 
 test('生成脚本能直接运行', () => {

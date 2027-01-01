@@ -146,10 +146,14 @@ const linkLabel = path => {
   return '说明'
 }
 
-function linksOf(paths, fileExists) {
-  const clean = paths.filter(Boolean)
+function localResearchPaths(paths) {
+  return paths.filter(Boolean)
     .map(p => p.replace(/^\.\//, '').replace(/^docs\/research\//, ''))
     .filter(p => !/^[a-z]+:/i.test(p) && !p.startsWith('..') && !p.startsWith('/'))
+}
+
+function linksOf(paths, fileExists) {
+  const clean = localResearchPaths(paths)
   const links = [...new Set(clean)].filter(p => fileExists(`docs/research/${p}`))
     .map(p => ({ label: linkLabel(p), path: `docs/research/${p}` }))
   // 报告排在方案前面
@@ -168,6 +172,16 @@ function parseCsv(text) {
 
 // ---------------------------------------------------------------- 组装
 
+// cbond-forward 的预注册明确沿用 L-093。仅允许这对方案各登记一次，保留原来的两个检索键。
+function isDoubleLowPair(history, followup) {
+  const specs = row => localResearchPaths(linkPaths([row[3]]))
+  return history.length === COLUMNS && followup.length === COLUMNS
+    && history[0] === 'L-093' && followup[0] === 'L-093 前推'
+    && history[1] === '2026-11-30' && followup[1] === history[1]
+    && specs(history).includes('cbond-double-low-2026-11-30/SPEC.md')
+    && specs(followup).includes('cbond-forward-2026-11-30/SPEC.md')
+}
+
 export function buildRegistry(ledgerText, studiesCsv, { fileExists }) {
   const studies = new Map(parseCsv(studiesCsv).map(s => [s.研究编号, s]))
   const rows = []
@@ -182,15 +196,18 @@ export function buildRegistry(ledgerText, studiesCsv, { fileExists }) {
     const cells = splitRow(line)
     const lineNo = index + 1
     const id = /^L-\d+/.exec(cells[0])?.[0] ?? cells[0]
-    const nth = (seen.get(id) ?? 0) + 1
-    seen.set(id, nth)
+    const previous = seen.get(id)
+    const nth = (previous?.count ?? 0) + 1
+    seen.set(id, { count: nth, cells })
     const key = nth > 1 ? `${id}#${nth}` : id
 
     const [, date = '', rawTitle = '', prereg = '', data = '', candidates = ''] = cells
-    const rawConclusion = cells.length > 6 ? cells.at(-1) : (cells.at(-1) ?? '')
+    const rawConclusion = cells.at(-1) ?? ''
+    const paired = nth === 2 && isDoubleLowPair(previous.cells, cells)
     const problems = []
     if (cells.length !== COLUMNS) problems.push(`第 ${lineNo} 行（${id}）有 ${cells.length} 列，应为 ${COLUMNS} 列`)
-    if (nth > 1) problems.push(`第 ${lineNo} 行编号 ${id} 重复（第 ${nth} 次出现）`)
+    if (cells[0] === 'L-093 前推' && nth === 1) problems.push(`第 ${lineNo} 行（${id} 前推）缺少前置历史登记`)
+    if (nth > 1 && !paired) problems.push(`第 ${lineNo} 行编号 ${id} 重复（第 ${nth} 次出现）`)
     warnings.push(...problems)
 
     // 「同上」「同 L-023」沿用被指向那一行的数据说明
