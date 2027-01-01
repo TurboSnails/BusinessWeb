@@ -1,7 +1,7 @@
 """输入锁与读行情的唯一通道。
 
 每项研究一份 inputs.lock.json（进 git）：记哈希、出处、许可。可再分发且不大的原文件放研究目录 inputs/，
-其余按内容命名放本机 research-py/.snapshots/，不进 git。factor-data 大行情只记 MANIFEST 哈希，不复制。
+其余按内容命名放本机 research-py/.snapshots/，不进 git。行情按文件保存快照，同一内容只存一份。
 """
 
 from __future__ import annotations
@@ -26,6 +26,19 @@ from .errors import HashMismatch, LabError
 LOCK_NAME = "inputs.lock.json"
 INLINE_MAX_BYTES = 2 * 1024 * 1024        # design 第 6 节：可再分发且 ≤ 2 MB 才进 git
 PRICE_MARKETS = ("cn", "hk", "us")
+# load_prices 的 explore 模式还可读取这些基本面输入。
+_MARKET_EXTRAS = {
+    "cn": ("cn/fin_pit.parquet", "cn/fin_pit.meta.json"),
+    "hk": ("hk/fin_pit.parquet", "hk/fin_pit.meta.json"),
+    "us": ("us/actions.parquet", "us_sec/raw/company_tickers.json", "us_sec/derived/events.parquet",
+           "us_sec/derived/MANIFEST.json", "us_sec/derived/surprise.parquet", "us_sec/derived/SURPRISE_MANIFEST.json"),
+}
+_EXTRA_MANIFESTS = {
+    "cn": (("cn/fin_pit.meta.json", "cn/fin_pit.parquet"),),
+    "hk": (("hk/fin_pit.meta.json", "hk/fin_pit.parquet"),),
+    "us": (("us_sec/derived/MANIFEST.json", "us_sec/derived/events.parquet"),
+           ("us_sec/derived/SURPRISE_MANIFEST.json", "us_sec/derived/surprise.parquet")),
+}
 _NAME = re.compile(r"[A-Za-z0-9_][A-Za-z0-9._-]*")
 _DATE_COLUMNS = ("date", "Date", "DATE", "trade_date", "observation_date")
 
@@ -62,6 +75,45 @@ def repo_root(path: Path) -> Path:
 
 def snapshots_dir(study: Path) -> Path:
     return repo_root(study) / "research-py/.snapshots"
+
+
+def snapshot_path(root: Path, sha: str) -> Path:
+    if not re.fullmatch(r"[0-9a-f]{64}", sha):
+        raise LabError(f"{LOCK_NAME} 中有无效的快照哈希")
+    return root / sha[:2] / sha
+
+
+def _require_hash(path: Path, sha: str, label: str) -> None:
+    if not path.is_file():
+        raise LabError(f"输入 {label} 在本机找不到；请从原数据包恢复相同哈希的文件")
+    if sha256_file(path) != sha:
+        raise HashMismatch(f"输入 {label} 与登记的哈希不符；请恢复原文件，或确认新版本后重新锁定")
+
+
+def _manifest_json(raw: bytes, label: str) -> dict:
+    try:
+        value = json.loads(raw)
+        if isinstance(value, dict):
+            return value
+    except (ValueError, UnicodeError):
+        pass
+    raise LabError(f"{label} 不是有效的行情清单")
+
+
+def _save_file(src: Path, target: Path, sha: str, label: str, *, mode: int = 0o444) -> None:
+    if target.exists():
+        _require_hash(target, sha, label)
+        return
+    target.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=target.parent, prefix=".lock-")
+    os.close(fd)
+    try:
+        shutil.copyfile(src, tmp)
+        _require_hash(Path(tmp), sha, label)
+        os.chmod(tmp, mode)
+        os.replace(tmp, target)
+    finally:
+        Path(tmp).unlink(missing_ok=True)
 
 
 def to_days(column: pd.Series, where: str) -> pd.Series:
@@ -146,21 +198,8 @@ def lock_file(study: Path, name: str, src: Path, *, source_url: str, fetched_at:
     if name in entries and entries[name]["sha256"] != sha:
         raise LabError(f"{name} 已锁定过不同内容；换个名字，或先从 {LOCK_NAME} 删掉这一项再锁")
     inline = redistributable is True and size <= INLINE_MAX_BYTES
-    target = study / "inputs" / name if inline else snapshots_dir(study) / sha[:2] / sha
-    if target.exists() and sha256_file(target) != sha:
-        raise LabError(f"{name} 的存放位置已有不同内容；先确认那份文件的来历，再移走它")
-    if not target.exists():
-        target.parent.mkdir(parents=True, exist_ok=True)
-        fd, tmp = tempfile.mkstemp(dir=target.parent, prefix=".lock-")
-        os.close(fd)
-        try:
-            shutil.copyfile(src, tmp)
-            if sha256_file(Path(tmp)) != sha:
-                raise HashMismatch(f"{name} 在复制期间变了；等下载完成后重新锁定")
-            os.chmod(tmp, 0o644 if inline else 0o444)      # 快照只读：脚本拿到的是指向它的链接
-            os.replace(tmp, target)
-        finally:
-            Path(tmp).unlink(missing_ok=True)
+    target = study / "inputs" / name if inline else snapshot_path(snapshots_dir(study), sha)
+    _save_file(src, target, sha, name, mode=0o644 if inline else 0o444)
     rows, date_range = _describe(name, target)
     entries[name] = {"sha256": sha, "bytes": size, "rows": rows, "date_range": date_range, "source_url": source_url,
                      "fetched_at": fetched_at, "license": license, "redistributable": redistributable,
@@ -170,47 +209,105 @@ def lock_file(study: Path, name: str, src: Path, *, source_url: str, fetched_at:
 
 
 def ref_market(study: Path, market: str) -> dict:
-    """引用 factor-data 的一个市场：只记 MANIFEST 哈希。数据更新后打开会报错，须重新引用并修订。"""
+    """校验行情清单，把当时的文件保存为可复用的只读快照。"""
     from factorlab import store
 
+    if market not in PRICE_MARKETS:
+        raise LabError(f"行情快照只支持 {PRICE_MARKETS}，收到 {market!r}")
+    source = store.root()
+    path = source / market / "MANIFEST.json"
     try:
-        manifest = store.read_manifest(market)
+        raw = path.read_bytes()
     except FileNotFoundError as e:
         raise LabError(f"本机没有 factor-data/{market} 的 MANIFEST.json；先在 research-py 里构建这份行情") from e
-    path = store.market_dir(market) / "MANIFEST.json"
+    manifest = _manifest_json(raw, f"{market}/MANIFEST.json")
+    sha = hashlib.sha256(raw).hexdigest()
+    root = snapshots_dir(study)
+    files = _declared_market_files(market, manifest)
+    for rel in _MARKET_EXTRAS[market]:
+        if rel not in files and (source / rel).is_file():
+            files[rel] = sha256_file(source / rel)
+    for meta, payload in _EXTRA_MANIFESTS[market]:
+        if meta not in files or payload not in files:
+            continue
+        raw_meta = (source / meta).read_bytes()
+        if hashlib.sha256(raw_meta).hexdigest() != files[meta]:
+            raise HashMismatch(f"{meta} 在锁定期间变了；等数据更新完成后重试")
+        expected = _manifest_json(raw_meta, meta).get("sha256")
+        if isinstance(expected, dict):
+            expected = expected.get(Path(payload).name)
+        if expected is not None and files[payload] != expected:
+            raise HashMismatch(f"{payload} 与 {meta} 登记的哈希不符；请先核对原始数据")
+    for rel, digest in files.items():
+        live = source / rel
+        if not live.is_file():
+            raise LabError(f"行情清单中的 {rel} 在本机找不到；请先补全数据")
+        target = snapshot_path(root, digest)
+        if target.exists():                       # 重用旧快照时也要核对这次引用的源文件
+            _require_hash(live, digest, rel)
+        _save_file(live, target, digest, rel)
+    _save_file(path, snapshot_path(root, sha), sha, f"{market}/MANIFEST.json")
+    _require_hash(path, sha, f"{market}/MANIFEST.json")
     name = f"market-{market}.json"
     entries = read_lock(study)
-    entries[name] = {"sha256": sha256_file(path), "bytes": path.stat().st_size, "rows": manifest.get("rows"),
+    entries[name] = {"sha256": sha, "bytes": len(raw), "rows": manifest.get("rows"),
                      "date_range": list(manifest.get("coverage") or []) or None, "source_url": manifest.get("source", ""),
                      "fetched_at": manifest.get("downloaded_at", ""), "license": "unknown", "redistributable": "unknown",
-                     "stored": "factor-data", "market": market, "survivorship": manifest.get("survivorship")}
+                     "stored": "factor-data", "market": market, "survivorship": manifest.get("survivorship"), "files": files}
     _write_lock(study, entries)
     return entries[name]
+
+
+def _declared_market_files(market: str, manifest: Mapping[str, Any]) -> dict[str, str]:
+    files = manifest.get("sha256")
+    if not isinstance(files, dict) or not {"prices.parquet", "securities.parquet"} <= files.keys():
+        raise LabError(f"factor-data/{market} 的 MANIFEST.json 须登记行情与证券文件的哈希")
+    if any(not _NAME.fullmatch(name) or name == "MANIFEST.json" for name in files):
+        raise LabError(f"factor-data/{market} 的 MANIFEST.json 含无效文件名")
+    return {f"{market}/{name}": sha for name, sha in files.items()}
 
 
 def _path_of(study: Path, name: str, entry: Mapping[str, Any]) -> Path:
     if entry["stored"] == "inputs":
         return Path(study) / "inputs" / name
-    if entry["stored"] == "snapshot":
-        return snapshots_dir(study) / entry["sha256"][:2] / entry["sha256"]
+    snapshot = snapshot_path(snapshots_dir(study), entry["sha256"])
+    if entry["stored"] == "snapshot" or "files" in entry or snapshot.is_file():
+        return snapshot
     from factorlab import store
 
-    return store.market_dir(entry["market"]) / "MANIFEST.json"
+    return store.root() / entry["market"] / "MANIFEST.json"
 
 
 def open_inputs(study: Path) -> dict[str, Path]:
     """名字 → 路径。逐个核对哈希，缺失或不符就报错。"""
-    out = {}
-    for name, entry in read_lock(study).items():
+    return _verified_inputs(study, read_lock(study))[0]
+
+
+def _verified_inputs(study: Path, entries: Mapping[str, dict]) -> tuple[dict[str, Path], dict[str, tuple[Path, str]]]:
+    from factorlab import store
+
+    paths, market_paths = {}, {}
+    for name, entry in entries.items():
         path = _path_of(study, name, entry)
-        if not path.exists():
-            raise LabError(f"输入 {name} 在本机找不到；从 {entry['source_url'] or '原出处'} 重新下载后再锁定一次（哈希须相同）")
-        if sha256_file(path) != entry["sha256"]:
-            if entry["stored"] == "factor-data":
-                raise HashMismatch(f"factor-data/{entry['market']} 在锁定之后更新过；重新引用这个市场，已冻结的研究要走 amend")
-            raise HashMismatch(f"输入 {name} 与锁定时的内容不同；用 git 找回原文件，或换个名字重新锁定")
-        out[name] = path
-    return out
+        if entry["stored"] != "factor-data" and not path.is_file():
+            raise LabError(f"输入 {name} 在本机找不到；请从数据包恢复，或从 {entry['source_url'] or '原出处'} 重新取得相同哈希的文件")
+        _require_hash(path, entry["sha256"], name)
+        paths[name] = path
+        if entry["stored"] != "factor-data":
+            continue
+        market = entry["market"]
+        declared = _declared_market_files(market, _manifest_json(path.read_bytes(), name))
+        files = entry.get("files", declared)
+        if any(files.get(rel) != sha for rel, sha in declared.items()) or files.keys() - declared.keys() - set(_MARKET_EXTRAS[market]):
+            raise LabError(f"{name} 的快照清单与行情清单不一致")
+        for rel, sha in files.items():
+            source = snapshot_path(snapshots_dir(study), sha)
+            if "files" not in entry and not source.is_file():
+                source = store.root() / rel      # 旧锁可核对哈希一致的活动文件
+            _require_hash(source, sha, rel)
+            market_paths[rel] = (source, sha)
+        market_paths[f"{market}/MANIFEST.json"] = (path, entry["sha256"])
+    return paths, market_paths
 
 
 @contextmanager
@@ -219,15 +316,53 @@ def linked_inputs(study: Path) -> Iterator[Path]:
 
     快照是只读文件，用链接；研究目录里的小文件可写，给副本，免得脚本误改原件。
     """
-    paths = open_inputs(study)
-    stored = {name: entry["stored"] for name, entry in read_lock(study).items()}
+    from factorlab import store
+
+    entries = read_lock(study)
+    paths, market_paths = _verified_inputs(study, entries)
     with tempfile.TemporaryDirectory(prefix="labkit-inputs-") as tmp:
+        folder = Path(tmp) / "inputs"
+        folder.mkdir()
         for name, path in paths.items():
-            if stored[name] == "snapshot":
-                (Path(tmp) / name).symlink_to(path.resolve())
+            if entries[name]["stored"] == "snapshot":
+                (folder / name).symlink_to(path.resolve())
             else:
-                shutil.copyfile(path, Path(tmp) / name)
-        yield Path(tmp)
+                shutil.copyfile(path, folder / name)
+        market_root = Path(tmp) / ".market-data"
+        for rel, (source, sha) in market_paths.items():
+            link = market_root / rel
+            link.parent.mkdir(parents=True, exist_ok=True)
+            if source.is_relative_to(snapshots_dir(study)):
+                link.symlink_to(source)
+            else:                             # 旧锁的活动文件可能在研究过程中被更新
+                _save_file(source, link, sha, rel)
+        with store.use_research_root(market_root):
+            yield folder
+
+
+def market_env() -> dict[str, str]:
+    """让独立复算与重放子进程使用父进程的行情快照。"""
+    from factorlab import store
+
+    root = store.research_root()
+    return {store.RESEARCH_ROOT_ENV: str(root)} if root is not None else {}
+
+
+def replay_market_env(env: Mapping[str, str], folder: Path) -> dict[str, str]:
+    """重放只链接原快照文件，每个进程在自己的目录生成派生缓存。"""
+    from factorlab.store import RESEARCH_ROOT_ENV
+
+    root = env.get(RESEARCH_ROOT_ENV)
+    if root is None:
+        return {}
+    source, target = Path(root), folder / ".market-data"
+    for path in source.rglob("*"):
+        rel = path.relative_to(source)
+        if path.is_file() and (path.is_symlink() or "derived" not in rel.parts):
+            link = target / rel
+            link.parent.mkdir(parents=True, exist_ok=True)
+            link.symlink_to(path.resolve())
+    return {RESEARCH_ROOT_ENV: str(target)}
 
 
 def is_private(study: Path) -> bool:
@@ -257,6 +392,8 @@ def load_prices(market: str, fields: list[str], *, universe: Literal["all", "exp
     cut = store.lockbox_start(market) if market in PRICE_MARKETS else None
     if cut is None:
         raise LabError(f"load_prices 只支持 {PRICE_MARKETS}，{market!r} 没有日线或没有锁箱配置")
+    if store.research_root() is not None and not (store.root() / market / "MANIFEST.json").is_file():
+        raise LabError(f"这项研究还没锁定 {market} 行情；先跑 lock <研究> --factor-market {market}")
     if universe == "explore":
         got = data.load_market(market, fields, "explore", start=start)
         panel, securities, frac = got.panel, got.securities, Lockbox().explore_frac

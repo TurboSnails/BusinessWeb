@@ -141,7 +141,10 @@ def missing_inputs(lab: Lab) -> dict[str, list[str]]:
     out: dict[str, list[str]] = {}
     for path in sorted(lab.research.glob(f"*/{inputs.LOCK_NAME}")):
         for name, e in inputs.read_lock(path.parent).items():
-            if e["stored"] == "snapshot" and not (lab.root / SNAPSHOTS / e["sha256"][:2] / e["sha256"]).exists():
+            if e["stored"] != "snapshot" and "files" not in e:
+                continue
+            hashes = {e["sha256"], *e.get("files", {}).values()}
+            if any(not inputs.snapshot_path(lab.root / SNAPSHOTS, sha).is_file() for sha in hashes):
                 out.setdefault(path.parent.name, []).append(name)
     return out
 
@@ -209,7 +212,11 @@ def unpack(lab: Lab, archive: Path, *, force: bool = False) -> dict:
         commit = str(man.get("git_commit"))
         if git(lab.root, "cat-file", "-e", f"{commit}^{{commit}}", check=False) is None:
             print(f"提醒：打包时的代码版本 {commit[:9]} 这里没有，先 git pull", file=sys.stderr)
-        return datapack.extract_archive(archive, lab.root, force, fmt=FORMAT)
+        result = datapack.extract_archive(archive, lab.root, force, fmt=FORMAT)
+        for entry in man["files"]:
+            if entry["path"].startswith(f"{SNAPSHOTS}/"):
+                (lab.root / entry["path"]).chmod(0o444)
+        return result
     except FileExistsError as e:
         raise LabError(str(e)) from e
     except (ValueError, KeyError, TypeError, tarfile.TarError) as e:

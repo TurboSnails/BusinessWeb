@@ -13,6 +13,11 @@ class LabError(Exception):
     exit_code = EXIT_ERROR
 
 
+class Refused(LabError):
+    """研究护栏拒绝继续。"""
+    exit_code = EXIT_REFUSED
+
+
 class CalendarUnknown(LabError):
     """不知道下一个交易日，无法判断今天是不是决策日。状态停在前一天。"""
 

@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 
 from labkit import registry as R
-from labkit.errors import LabError
+from labkit.errors import LabError, Refused
 
 REAL = Path(R.__file__).resolve().parents[2]
 HEAD = "# 研究登记簿\n\n| 编号 | 日期 | 候选 | 预注册 | 标的 / 数据 | 候选数 | 结论 |\n|---|---|---|---|---|---|---|\n"
@@ -125,6 +125,24 @@ def test_two_processes_never_share_a_number(repo):
 def test_worktrees_share_the_lock(repo, tmp_path):
     git(repo, "worktree", "add", "-q", str(tmp_path / "wt"), "-b", "b")
     assert R.lock_path(R.Lab(repo), "ledger") == R.lock_path(R.Lab(tmp_path / "wt"), "ledger")
+
+
+def test_worktrees_count_committed_and_uncommitted_confirmations_once(repo, tmp_path):
+    lab, other = R.Lab(repo), R.Lab(tmp_path / "work tree")
+    R.register(lab, entry("shared", confirm=2))
+    git(repo, "add", R.LEDGER)
+    git(repo, "commit", "-qm", "shared")
+    git(repo, "update-ref", "refs/remotes/origin/main", "HEAD")
+    git(repo, "worktree", "add", "-q", str(other.root), "-b", "b")
+    R.register(lab, entry("main-only", confirm=2))
+    with pytest.raises(Refused, match="已在另一份"):
+        R.register(other, entry("main-only", confirm=1, title="同目录的另一项研究"))
+    pending = entry("other-only", confirm=1)
+    with pytest.raises(Refused, match="已用 4"):
+        R.register(other, pending)
+    id = R.register(other, pending, allow_over_quota=True)
+    assert "超预算 · 用户要求" in ledger(other.root)
+    assert R.register(other, pending) == id
 
 
 @pytest.mark.parametrize("bad", [dict(title="a|b"), dict(title="a\nb"), dict(method="x；y"), dict(data="〔市场=CN〕"), dict(market="MARS")])

@@ -1,7 +1,7 @@
 """登记簿：查重、冷却、名额、取号登记。
 
-登记簿只有一个解析器（scripts/build-research-registry.mjs），这里读它的产物；过期就先叫它重新生成。
-写登记簿只做一件事：在最后一条登记行之后插入（或改号）本研究自己的那一行。
+检索读 scripts/build-research-registry.mjs 的产物。登记在锁内直接核对各工作区的机读名额，
+并在最后一条登记行之后插入（或改号）本研究自己的那一行。
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
-from .errors import LabError
+from .errors import LabError, Refused
 from .inputs import write_atomic
 
 LEDGER = "docs/research/LEDGER.md"
@@ -64,7 +64,7 @@ class Lab:
 
 def git(root: Path, *args: str, check: bool = True) -> str | None:
     """只读 git。check=False 时失败返回 None。本流程从不替用户暂存、提交或推送。"""
-    assert args[0] in _READ_ONLY_GIT, f"不允许的 git 命令 {args[0]}"
+    assert args[0] in _READ_ONLY_GIT or args == ("worktree", "list", "--porcelain", "-z"), f"不允许的 git 命令 {args[0]}"
     done = subprocess.run(["git", *args], cwd=root, capture_output=True, text=True,
                           env={**os.environ, "GIT_OPTIONAL_LOCKS": "0"})
     if done.returncode == 0:
@@ -162,6 +162,10 @@ def quarter_quota(day: date) -> int:
     return DEC_2026_QUOTA if (day.year, day.month) == (2026, 12) else QUARTER_QUOTA
 
 
+def _quarter(day: date) -> tuple[int, int]:
+    return day.year, (day.month - 1) // 3
+
+
 def _bigrams(text: str) -> set[str]:
     words = re.findall(r"[a-z0-9]+|[\u4e00-\u9fff]+", text.lower())
     return {w[i:i + 2] if "\u4e00" <= w[0] else w for w in words for i in range(max(len(w) - 1, 1) if "\u4e00" <= w[0] else 1)}
@@ -175,7 +179,7 @@ def similarity(a: str, b: str) -> float:
 
 def screen(rows: Sequence[Mapping], *, title: str, market: str, method: str, confirm: int, today: date) -> Screening:
     label = MARKETS[market]
-    quarter = (today.year, (today.month - 1) // 3)
+    quarter = _quarter(today)
 
     def day_of(r):
         return date.fromisoformat(r["date"]) if r["date"] else None
@@ -186,7 +190,7 @@ def screen(rows: Sequence[Mapping], *, title: str, market: str, method: str, con
 
     def in_quarter(r):
         d = day_of(r)
-        return d is not None and (d.year, (d.month - 1) // 3) == quarter and r["market"] == label
+        return d is not None and _quarter(d) == quarter and r["market"] == label
 
     scored = sorted(((similarity(title, r["title"]), r) for r in rows), key=lambda p: (p[0], p[1]["date"]), reverse=True)
     old = [r for r in rows if not r["structured"]]
@@ -226,10 +230,11 @@ class Entry:
         if self.market not in MARKETS:
             raise LabError(f"市场只能是 {'、'.join(MARKETS)}，收到 {self.market!r}")
 
-    def row(self, id: str) -> str:
+    def row(self, id: str, *, over_quota: bool = False) -> str:
         mark = f"〔市场={self.market}；方法={self.method}；确认={self.confirm}；探索={self.explore}〕"
+        note = "（超预算 · 用户要求）" if over_quota else ""
         return (f"| {id} | {self.date} | [{self.title}]({self.folder}/{self.plan}) | 待提交 | {self.data} {mark} "
-                f"| {self.confirm} 确认，{self.explore} 项探索 | 待算 |")
+                f"| {self.confirm} 确认，{self.explore} 项探索{note} | 待算 |")
 
 
 def _numbers(text: str) -> list[int]:
@@ -259,13 +264,47 @@ def own_row(lab: Lab, folder: str) -> dict[str, str] | None:
     """登记簿里链接指向这个研究目录的那一行：编号与机读标记的四项。没登记过返回 None。"""
     for line in lab.ledger.read_text(encoding="utf-8").splitlines():
         if (m := _ROW.match(line)) and f"]({folder}/" in line:
-            mark = re.search(r"〔(市场=[^〕]*)〕", line)
-            pairs = (x.split("=", 1) for x in mark.group(1).split("；") if "=" in x) if mark else ()
-            return {"编号": f"L-{m.group(1)}", **dict(pairs)}
+            return {"编号": f"L-{m.group(1)}", **_marker(line)}
     return None
 
 
-def _plan_insert(lab: Lab, entry: Entry, text: str, frozen: bool) -> tuple[str, str]:
+def _marker(line: str) -> dict[str, str]:
+    mark = re.search(r"〔(市场=[^〕]*)〕", line)
+    return dict(x.split("=", 1) for x in re.split("[；;]", mark.group(1)) if "=" in x) if mark else {}
+
+
+def _other_ledgers(lab: Lab) -> Iterator[str]:
+    yield _origin_ledger(lab)
+    for item in git(lab.root, "worktree", "list", "--porcelain", "-z").split("\0"):
+        if not item.startswith("worktree "):
+            continue
+        root = Path(item.removeprefix("worktree ")).resolve()
+        path = root / LEDGER
+        if root != lab.root.resolve() and path.is_file():
+            yield path.read_text(encoding="utf-8")
+
+
+def _confirmation_used(lab: Lab, entry: Entry, text: str) -> int:
+    """同一研究在多个工作区或远端出现时，只取一次。调用者持有登记锁。"""
+    quarter = _quarter(date.fromisoformat(entry.date))
+    counts: dict[str, int] = {}
+    for ledger in (text, *_other_ledgers(lab)):
+        for line in ledger.splitlines():
+            if not _ROW.match(line):
+                continue
+            link = re.search(r"\]\(([^/)\s]+)/[^)\s]+\)", line)
+            if link and link[1] == entry.folder:
+                raise Refused(f"{entry.folder} 已在另一份登记簿登记；先同步原登记行，再用原编号继续")
+            marker = _marker(line)
+            if marker.get("市场") not in (entry.market, MARKETS[entry.market]) or not marker.get("确认", "").isdigit():
+                continue
+            day = line.split("|", 3)[2].strip()
+            if link and day and _quarter(date.fromisoformat(day)) == quarter:
+                counts[link[1]] = max(counts.get(link[1], 0), int(marker["确认"]))
+    return sum(counts.values())
+
+
+def _plan_insert(lab: Lab, entry: Entry, text: str, frozen: bool, allow_over_quota: bool) -> tuple[str, str]:
     """（编号，新全文）。已登记过且没撞号时全文不变。"""
     lines = text.split("\n")
     rows = [i for i, line in enumerate(lines) if _ROW.match(line)]
@@ -284,19 +323,26 @@ def _plan_insert(lab: Lab, entry: Entry, text: str, frozen: bool) -> tuple[str, 
         new = f"L-{next_number(lab, text):03d}"
         lines[mine[0]] = lines[mine[0]].replace(f"| L-{number} |", f"| {new} |", 1)
         return new, "\n".join(lines)
+    over_quota = False
+    if entry.confirm:
+        used = _confirmation_used(lab, entry, text)
+        quota = quarter_quota(date.fromisoformat(entry.date))
+        over_quota = used + entry.confirm > quota
+        if over_quota and not allow_over_quota:
+            raise Refused(f"这个市场本季度确认名额已用 {used} 个，上限 {quota} 个；改成探索，或记录用户授权的破例理由")
     new = f"L-{next_number(lab, text):03d}"
     eol = "\r" if lines[rows[-1]].endswith("\r") else ""
-    lines.insert(rows[-1] + 1, entry.row(new) + eol)
+    lines.insert(rows[-1] + 1, entry.row(new, over_quota=over_quota) + eol)
     return new, "\n".join(lines)
 
 
-def register(lab: Lab, entry: Entry, *, frozen: bool = False) -> str:
+def register(lab: Lab, entry: Entry, *, frozen: bool = False, allow_over_quota: bool = False) -> str:
     """取号并写入登记簿，返回编号。重复调用返回原编号；撞号且未冻结时改自己的号。"""
     entry.check()
     with file_lock(lock_path(lab, "ledger")):
         for _ in range(RETRIES):
             before = lab.ledger.read_bytes()
-            id, after = _plan_insert(lab, entry, before.decode("utf-8"), frozen)
+            id, after = _plan_insert(lab, entry, before.decode("utf-8"), frozen, allow_over_quota)
             if after.encode("utf-8") == before:
                 return id
             if lab.ledger.read_bytes() != before:     # 别的会话不拿这把锁，写前再看一眼

@@ -134,8 +134,8 @@ def snapshot_hash(market: str) -> str | None:
 
 
 def repo_data() -> bool:
-    """store 是否指向仓库数据目录（research-py/factor-data/，而不是测试用的临时目录）。"""
-    return store.root().resolve() == store.DEFAULT_ROOT.resolve()
+    """仓库的活动数据和研究快照都须遵守包内锁箱日期。"""
+    return store.research_root() is not None or store.root().resolve() == store.DEFAULT_ROOT.resolve()
 
 
 @dataclass

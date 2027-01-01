@@ -10,6 +10,9 @@ import subprocess
 import sys
 import textwrap
 import time
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
+from threading import Barrier
 from pathlib import Path
 
 import pytest
@@ -127,6 +130,39 @@ def test_quota_full_only_allows_explore(lab):
     with pytest.raises(S.Refused, match="探索"):
         new(lab, kind="confirm")
     new(lab, kind="explore")
+
+
+def test_parallel_confirm_registrations_cannot_both_take_last_slot(lab, monkeypatch):
+    class FixedDate(type(DAY)):
+        @classmethod
+        def today(cls):
+            return DAY
+
+    monkeypatch.setattr(S, "date", FixedDate)
+    for slug, slots in (("used-a", 2), ("used-b", 1)):
+        candidate, _ = new(lab, slug=slug, kind="confirm", confirm=slots)
+        S.register(candidate)
+        sync_registry(lab)
+    drafts = [new(lab, slug=slug, kind="confirm")[0] for slug in ("candidate-a", "candidate-b")]
+    start = Barrier(2)
+    actual_register = R.register
+
+    def register_together(*args, **kwargs):
+        start.wait(timeout=10)
+        return actual_register(*args, **kwargs)
+
+    monkeypatch.setattr(R, "register", register_together)
+
+    def attempt(candidate):
+        try:
+            return S.register(candidate)
+        except S.Refused:
+            return None
+
+    with ThreadPoolExecutor(2) as pool:
+        ids = list(pool.map(attempt, drafts))
+    assert sum(id is not None for id in ids) == 1
+    assert sum(R.own_row(lab, candidate.dir.name) is not None for candidate in drafts) == 1
 
 
 @pytest.mark.parametrize("bad", [dict(kind="explore", confirm=1), dict(kind="confirm", confirm=3), dict(slug="Bad Slug"),
@@ -521,6 +557,17 @@ def test_judge_writes_everything(frozen):
     for word in ("线索", "不能据此采用", "年化差大于回撤加深", "成本翻倍", "晚一期", "去掉最好一年", "2015 年起", "2020 年起", "2023 年起",
                  "2008", "最坏回撤", "修订记录", "没做的检查", "复算"):
         assert word in text, word
+
+
+def test_judge_uses_the_checks_frozen_before_a_shared_gate_changes(frozen, monkeypatch):
+    from labkit import gates
+
+    original = gates.objective_checks()
+    monkeypatch.setattr(gates, "objective_checks", lambda: (replace(original[0], op=">="), *original[1:]))
+    _, verdict, _ = judged(frozen, FakeKernel())
+    assert verdict["results"][0]["op"] == original[0].op
+    monkeypatch.setattr(gates, "objective_checks", lambda: (original[0], original[0]))
+    assert not S.check(frozen, FakeKernel()).problems
 
 
 def test_failed_gate_is_not_upgraded(frozen):

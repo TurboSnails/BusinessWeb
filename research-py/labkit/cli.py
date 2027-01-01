@@ -164,8 +164,9 @@ def _lock(args, lab, kernel) -> int:
 
     study = S.open_study(lab, args.study)
     if args.factor_market:
-        inputs.ref_market(study.dir, args.factor_market)
-        print(f"已引用 factor-data/{args.factor_market}；代码里用 labkit.inputs.load_prices 读")
+        with S.study_lock(study):
+            inputs.ref_market(study.dir, args.factor_market)
+        print(f"已保存 factor-data/{args.factor_market} 快照；代码里用 labkit.inputs.load_prices 读")
     else:
         need = {"文件": args.file, "--source-url": args.source_url, "--fetched-at": args.fetched_at, "--license": args.license,
                 "--redistributable": args.redistributable}
@@ -174,8 +175,9 @@ def _lock(args, lab, kernel) -> int:
             raise LabError(f"还缺 {'、'.join(missing)}；每个输入都要写清出处、抓取时刻和许可")
         flag = {"yes": True, "no": False, "unknown": "unknown"}[args.redistributable]
         name = args.name or args.file.name
-        entry = inputs.lock_file(study.dir, name, args.file, source_url=args.source_url, fetched_at=args.fetched_at,
-                                 license=args.license, redistributable=flag)
+        with S.study_lock(study):
+            entry = inputs.lock_file(study.dir, name, args.file, source_url=args.source_url, fetched_at=args.fetched_at,
+                                     license=args.license, redistributable=flag)
         place = "研究目录 inputs/（会进 git）" if entry["stored"] == "inputs" else "本机快照（不进 git）"
         print(f"已锁定 {name}：{entry['bytes']} 字节，放在{place}")
         if study.private:

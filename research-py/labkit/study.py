@@ -29,7 +29,7 @@ import pandas as pd
 
 from . import doctor, inputs, registry
 from .closure import FLOW_DIRS, FLOW_FILES, KERNEL, PRICE_READER, changed_files, hashes, import_closure, protected_files
-from .errors import EXIT_REFUSED, FrozenViolation, LabError, NotFrozen, ReplicationMismatch
+from .errors import FrozenViolation, LabError, NotFrozen, Refused, ReplicationMismatch
 from .hygiene import crowded, hygiene, tracked_names
 from .inputs import sha256_file, to_days, write_atomic, write_json
 from .registry import Lab, git
@@ -52,11 +52,6 @@ MARKET_CLOCK = {"CN": ("Asia/Shanghai", 15), "HK": ("Asia/Hong_Kong", 16), "US":
 BOOTSTRAP_DRAWS = 2000
 BASIS_HINT = "填 price 或 total（含息），没有基准写 不适用"        # 不改就过不了体检
 RECOMPUTE_TOL = 1e-9             # 换电脑重算：不同处理器末位会有差，与 tests/test_labkit_parity.py 同一阈值
-
-
-class Refused(LabError):
-    """流程护栏拒绝。"""
-    exit_code = EXIT_REFUSED
 
 
 class Kernel:
@@ -330,8 +325,11 @@ def _gate_checks(study: Study, gate: str, extra: Sequence[Check]) -> tuple[Check
     return checks
 
 
-def _definition(study: Study) -> tuple[tuple[Check, ...], float]:
+def _definition(study: Study, frozen: Mapping[str, Any] | None = None) -> tuple[tuple[Check, ...], float]:
     """（全部门槛，复算阈值）。"""
+    if frozen is not None and frozen.get("schema", 1) >= 2:
+        saved = frozen["definition"]
+        return tuple(Check(**item) for item in saved["checks"]), saved["replicate_tol"]
     if study.custom:
         c = _custom_settings(study)
         return _gate_checks(study, c["gate"], c["checks"]), c["tol"]
@@ -351,6 +349,7 @@ class CheckReport:
     not_done: list[str] = field(default_factory=list)
     reminders: list[str] = field(default_factory=list)               # 不挡流程，但要让人看见
     doctor: dict[str, list[dict]] = field(default_factory=dict)      # 表名 → 体检项
+    definition: tuple[tuple[Check, ...], float] | None = None
 
     def text(self) -> str:
         """只有通过与否、第一个不一致的日期和要改的地方；不含任何收益、净值或信号次数。"""
@@ -410,11 +409,13 @@ def _doctor(study: Study, tables: Mapping[str, pd.DataFrame], panel=None) -> dic
 def check(study: Study, kernel: Kernel) -> CheckReport:
     """冻结前后都能跑。不输出、不落盘任何收益。"""
     with study_lock(study) as restored:
-        out = _check(study, kernel)
+        frozen = read_freeze(study) if (study.dir / "FREEZE.json").exists() else None
+        changed, added = changed_files(study, frozen["protected"]) if frozen is not None else ([], [])
+        # 检查待修订的工作区时仍要校验新定义。原版本只按已冻结的门槛检查。
+        out = _check(study, kernel, frozen if not changed else None)
         if restored:
             out.reminders.insert(0, "上次复算中途被终止，已把当时藏起来的结果搬回研究目录；要继续就重跑 replicate")
-        if (study.dir / "FREEZE.json").exists():
-            out.reminders += unfrozen_note(changed_files(study, read_freeze(study)["protected"])[1])
+        out.reminders += unfrozen_note(added)
         return out
 
 
@@ -424,7 +425,7 @@ def unfrozen_note(names: Sequence[str]) -> list[str]:
     return [f"这些文件不在冻结记录里，改了也不会被发现：{'、'.join(Path(n).name for n in names)}。计算要用到就提交它们再跑 amend --reason；用不到可以不管"]
 
 
-def _check(study: Study, kernel: Kernel) -> CheckReport:
+def _check(study: Study, kernel: Kernel, frozen: Mapping[str, Any] | None = None) -> CheckReport:
     out = CheckReport()
     if not study.plan.is_file() or not study.entry.is_file():
         out.problems.append(f"缺 {study.plan.name} 或 {study.entry.name}；照 new 生成的样子补上")
@@ -441,8 +442,8 @@ def _check(study: Study, kernel: Kernel) -> CheckReport:
     out.problems += import_closure(study.entry, study.lab.root).problems
     out.problems += hygiene(study)
     try:
-        _definition(study)
         with inputs.linked_inputs(study.dir) as folder:
+            out.definition = _definition(study, frozen)
             if study.custom:
                 out.doctor = _doctor(study, _tables_in(folder))
                 out.not_done.append("前视检查：未做（自带脚本的研究没有统一的决策入口可供重放）")
@@ -494,14 +495,11 @@ def register(study: Study) -> str:
     m = study.meta
     with study_lock(study):
         frozen = (study.dir / "FREEZE.json").exists()
-        own = registry.own_row(study.lab, study.dir.name)       # 上次登记到一半被中断：名额已经占着，不能再算一遍
-        if m["confirm"] and not m["registered"] and own is None:         # 立项之后别人可能用掉了名额
-            rows, _ = registry.load(study.lab)
-            s = registry.screen(rows, title=m["title"], market=m["market"], method=m["method"], confirm=m["confirm"], today=date.today())
-            if s.quota_full and "quota" not in m["exception"]:
-                raise Refused(f"立项之后确认名额被用完了（已用 {s.used}，上限 {s.quota}）；把 study.json 改成探索，或写明破例")
-        id = registry.register(study.lab, registry.Entry(study.dir.name, study.plan.name, m["date"], m["title"], m["market"],
-                                                         m["method"], m["data_note"], m["confirm"], m["explore"]), frozen=frozen)
+        day = date.today().isoformat() if m["confirm"] else m["date"]
+        entry = registry.Entry(study.dir.name, study.plan.name, day, m["title"], m["market"],
+                               m["method"], m["data_note"], m["confirm"], m["explore"])
+        allow_over_quota = "quota" in m.get("exception", ()) and bool(m.get("reason", "").strip())
+        id = registry.register(study.lab, entry, frozen=frozen, allow_over_quota=allow_over_quota)
         if id != m["id"] or not m["registered"]:
             text = study.plan.read_text(encoding="utf-8")
             write_atomic(study.plan, re.sub(r"(登记编号：)L-\d+", rf"\g<1>{id}", text, count=1))
@@ -559,9 +557,12 @@ def _inspect(study: Study, kernel: Kernel, revisions: list[dict], first_commit: 
     report = _check(study, kernel)
     if report.problems:
         raise Refused("检查没过，不能冻结：\n" + report.text())
+    assert report.definition is not None
+    checks, tol = report.definition
     head = git(study.lab.root, "rev-parse", "HEAD").strip()
-    return {"schema": 1, "id": study.id, "frozen_at": _now(), "commit": head, "first_commit": first_commit or head,
-            "protected": protected, "recorded": recorded, "revisions": revisions,
+    return {"schema": 2, "id": study.id, "frozen_at": _now(), "commit": head, "first_commit": first_commit or head,
+            "protected": protected, "recorded": recorded, "revisions": revisions, "versions": _versions(),
+            "definition": {"checks": [asdict(check) for check in checks], "replicate_tol": tol},
             "check": {"not_done": report.not_done, "doctor": report.doctor, "reminders": report.reminders}}
 
 
@@ -720,7 +721,8 @@ def _script(study: Study, script: Path, *args: Path, cwd: Path) -> None:
     """用同一个解释器跑研究自带的脚本。"""
     path = str(Path(__file__).resolve().parents[1])
     done = subprocess.run([sys.executable, str(script), *map(str, args)], cwd=cwd, capture_output=True, text=True,
-                          env={**os.environ, "PYTHONPATH": path, "PYTHONHASHSEED": "0", "PYTHONDONTWRITEBYTECODE": "1"})
+                          env={**os.environ, **inputs.market_env(), "PYTHONPATH": path,
+                               "PYTHONHASHSEED": "0", "PYTHONDONTWRITEBYTECODE": "1"})
     if done.returncode:
         tail = "\n".join(done.stderr.strip().splitlines()[-6:]).replace(str(study.dir), study.dir.name).replace(str(Path.home()), "~")
         raise LabError(f"{script.name} 没跑完（退出码 {done.returncode}）：\n{tail or '没有报错输出，可能被中断'}")
@@ -1008,17 +1010,17 @@ def replicate(study: Study) -> dict:
     """跑第二份计算并逐项比较，结果写进 runs/<n>/replicate.json。"""
     script = study.dir / "replicate.py"
     with study_lock(study):
-        _require_frozen(study)
+        frozen = _require_frozen(study)
         n, record = _latest_run(study)
         if not script.is_file():
             raise LabError("缺 replicate.py；照模板写第二份独立计算")
         _independent(study, script)
-        _, tol = _definition(study)
         main, hidden = _all_metrics(study, n)
         nav_path = _series_dir(study, n) / "nav.csv"
         main_nav = pd.read_csv(nav_path, parse_dates=["date"]).set_index("date")["nav"] if nav_path.exists() else None
         used = hashes(_replica_files(study), study.lab.root)
         with inputs.linked_inputs(study.dir) as folder, tempfile.TemporaryDirectory(prefix="labkit-replica-") as tmp:
+            _, tol = _definition(study, frozen)
             out = Path(tmp) / "replica.json"
             with _hidden_results(study):
                 _script(study, script, folder, out, cwd=Path(tmp))
@@ -1137,7 +1139,7 @@ def judge(study: Study, kernel: Kernel) -> Verdict:
             raise Refused(f"复算之后 {'、'.join(changed)} 又改过；重新跑 replicate")
         if not replica["ok"]:
             raise Refused("第二份计算与主结果对不上，复算没过就不能判定；先查清差异，再跑 replicate")
-        checks, _ = _definition(study)
+        checks, _ = _definition(study, frozen)
         metrics, hidden = _all_metrics(study, n)
         verdict = kernel.judge(metrics, checks, exploratory=study.meta["kind"] == "explore", seen_data=study.meta.get("seen_data", True))
         meta = _read_json(study.dir / f"runs/{n}/run-meta.json")

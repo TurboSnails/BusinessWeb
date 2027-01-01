@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
+import sys
 
 import numpy as np
 import pandas as pd
@@ -147,14 +149,78 @@ def test_load_prices_needs_universe(cn):
         inputs.load_prices("cn", ["pe"], universe="all")
 
 
-def test_ref_market_detects_update(study, cn):
+def test_market_snapshot_survives_live_update(study, cn, tmp_path):
     inputs.ref_market(study, "cn")
     assert inputs.uses_factor_data(study) and inputs.is_private(study)
-    inputs.open_inputs(study)
-    manifest = store.market_dir("cn") / "MANIFEST.json"
+    original, meta = inputs.load_prices("cn", ["close_adj"], universe="all")
+    live = store.market_dir("cn") / "prices.parquet"
+    pd.read_parquet(live).assign(close_adj=3.0).to_parquet(live, index=False)
+    manifest = live.with_name("MANIFEST.json")
     manifest.write_text(manifest.read_text().replace('"rows"', '"rows2"'))
-    with pytest.raises(HashMismatch, match="factor-data"):
+    with inputs.linked_inputs(study):
+        restored, restored_meta = inputs.load_prices("cn", ["close_adj"], universe="all")
+        replay_env = inputs.replay_market_env(inputs.market_env(), tmp_path / "replay")
+        replay_root = replay_env[store.RESEARCH_ROOT_ENV]
+        assert replay_root != str(store.root())
+        child = subprocess.run(
+            [sys.executable, "-c", 'from labkit.inputs import load_prices; '
+             'print(load_prices("cn", ["close_adj"], universe="all")[1]["snapshot"])'],
+            env={**os.environ, **replay_env}, check=True, capture_output=True, text=True,
+        )
+    pd.testing.assert_frame_equal(original["close_adj"], restored["close_adj"])
+    assert meta["snapshot"] == restored_meta["snapshot"]
+    assert child.stdout.strip() == meta["snapshot"]
+
+
+def test_market_lock_refuses_prices_mismatching_market_manifest(study, cn):
+    live = store.market_dir("cn") / "prices.parquet"
+    pd.read_parquet(live).assign(close_adj=3.0).to_parquet(live, index=False)
+    with pytest.raises(HashMismatch, match=r"prices\.parquet"):
+        inputs.ref_market(study, "cn")
+    assert not inputs.read_lock(study)
+
+
+def test_market_input_check_verifies_locked_payload_bytes(study, cn):
+    entry = inputs.ref_market(study, "cn")
+    sha = entry["files"]["cn/prices.parquet"]
+    blob = inputs.snapshots_dir(study) / sha[:2] / sha
+    blob.chmod(0o644)
+    blob.write_bytes(b"changed")
+    with pytest.raises(HashMismatch, match=r"prices\.parquet"):
         inputs.open_inputs(study)
+
+
+def test_market_access_requires_a_lock_during_research(study, cn):
+    with inputs.linked_inputs(study):
+        with pytest.raises(LabError, match="--factor-market cn"):
+            inputs.load_prices("cn", ["close_adj"], universe="all")
+
+
+def test_legacy_market_lock_also_checks_data_bytes(study, cn):
+    inputs.ref_market(study, "cn")
+    entries = inputs.read_lock(study)
+    files = entries["market-cn.json"].pop("files")
+    for sha in files.values():
+        inputs.snapshot_path(inputs.snapshots_dir(study), sha).unlink()
+    inputs.write_json(study / inputs.LOCK_NAME, {"schema": 1, "inputs": entries})
+    inputs.open_inputs(study)
+    live = store.market_dir("cn") / "prices.parquet"
+    pd.read_parquet(live).assign(close_adj=3.0).to_parquet(live, index=False)
+    with pytest.raises(HashMismatch, match=r"prices\.parquet"):
+        inputs.open_inputs(study)
+
+
+def test_market_lock_checks_separate_fundamentals_manifest(study, cn):
+    root = store.market_dir("cn")
+    fin = root / "fin_pit.parquet"
+    pd.DataFrame({"value": [1]}).to_parquet(fin, index=False)
+    (root / "fin_pit.meta.json").write_text(json.dumps({"sha256": inputs.sha256_file(fin)}))
+    entry = inputs.ref_market(study, "cn")
+    assert entry["files"]["cn/fin_pit.parquet"] == inputs.sha256_file(fin)
+    pd.DataFrame({"value": [2]}).to_parquet(fin, index=False)
+    with pytest.raises(HashMismatch, match=r"fin_pit\.parquet"):
+        inputs.ref_market(study, "cn")
+    assert inputs.read_lock(study)["market-cn.json"] == entry
 
 
 def test_direct_reads_only_scans_this_study(study):

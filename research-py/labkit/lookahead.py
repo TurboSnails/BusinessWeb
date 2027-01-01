@@ -26,6 +26,7 @@ import numpy as np
 import pandas as pd
 
 from .errors import LabError
+from .inputs import market_env, replay_market_env
 from .types import KnownAt
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -207,13 +208,15 @@ def _first_difference(base: dict, other: dict, cut: pd.Timestamp) -> tuple[pd.Ti
 
 
 # ---------------------------------------------------------------- 重放
-def _replay(study: Path, raw: Mapping[str, pd.DataFrame], until: pd.Timestamp | None, hash_seed: int) -> dict[str, Any]:
+def _replay(study: Path, raw: Mapping[str, pd.DataFrame], until: pd.Timestamp | None, hash_seed: int,
+            snapshot_env: Mapping[str, str]) -> dict[str, Any]:
     with tempfile.TemporaryDirectory(prefix="labkit-replay-") as folder:
         job, out = Path(folder) / "job.pkl", Path(folder) / "out.pkl"
         with job.open("wb") as f:              # 直接写文件：全市场的表有上 GB，不在内存里多留一份
             pickle.dump({"study": str(study), "raw": dict(raw), "until": until, "out": str(out)}, f)
         path = os.pathsep.join(p for p in (str(ROOT), os.environ.get("PYTHONPATH")) if p)
-        env = {**os.environ, "PYTHONPATH": path, "PYTHONHASHSEED": str(hash_seed), "PYTHONDONTWRITEBYTECODE": "1"}
+        env = {**os.environ, **replay_market_env(snapshot_env, Path(folder)), "PYTHONPATH": path,
+               "PYTHONHASHSEED": str(hash_seed), "PYTHONDONTWRITEBYTECODE": "1"}
         # 研究代码打印的内容可能含收益，一律丢弃
         done = subprocess.run([sys.executable, "-m", "labkit._replay", str(job)], cwd=folder, env=env,
                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -262,10 +265,11 @@ def check_study(study_def: Path, raw: Mapping[str, pd.DataFrame], *, cuts: int =
     if dates is not None and not (dates.shape[1] == 1 and pd.api.types.is_datetime64_any_dtype(dates.iloc[:, 0])):
         raise ValueError(f"原始表 {CALENDAR} 只许有一列日期，现有 {list(dates.columns)}；它不截断也不打乱，别的内容请另放一张表")
     notes = tuple(parse_notes(study))
+    snapshot_env = market_env()
     # 每个子进程都要重新导入 pandas，并行四个足够，再多只会抢内存
     workers = min(4, os.cpu_count() or 1, _fit_in_memory(raw))
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        first, second = pool.map(lambda seed: _replay(study, raw, None, seed), (1, 2))
+        first, second = pool.map(lambda seed: _replay(study, raw, None, seed, snapshot_env), (1, 2))
         for run in (first, second):
             if "lookahead" in run:
                 return LookaheadReport("lookahead", str(run["lookahead"].date()), "decision", "decide", notes=notes)
@@ -294,7 +298,7 @@ def check_study(study_def: Path, raw: Mapping[str, pd.DataFrame], *, cuts: int =
             i, cut, mode = job
             changed = (truncate(raw, raw_time, cut, close_time) if mode == "截断" else
                        poison(raw, raw_time, cut, close_time, seed=i, factor=2.0 if i % 2 else 0.5))
-            got = _replay(study, changed, cut, 1)
+            got = _replay(study, changed, cut, 1, snapshot_env)
             return got if "crash" in got or "lookahead" in got else {"diff": _first_difference(first, got, cut)}
         jobs = [(i, cut, mode) for i, cut in enumerate(points) for mode in ("截断", "毒化")]
         results = list(pool.map(one, jobs))

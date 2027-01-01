@@ -8,6 +8,8 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import asdict
 from pathlib import Path
 
@@ -19,10 +21,27 @@ import pyarrow.parquet as pq
 from .schema import KF_COLUMNS, PRICES_COLUMNS, SECURITIES_COLUMNS, Manifest, validate_frame
 
 DEFAULT_ROOT = Path(__file__).resolve().parents[1] / "factor-data"
+RESEARCH_ROOT_ENV = "LABKIT_MARKET_SNAPSHOT_ROOT"
+_research_root: ContextVar[Path | None] = ContextVar("research_market_root", default=None)
+
+
+def research_root() -> Path | None:
+    """Labkit 给这次研究单独准备的行情目录。"""
+    inherited = os.environ.get(RESEARCH_ROOT_ENV)
+    return _research_root.get() or (Path(inherited) if inherited else None)
+
+
+@contextmanager
+def use_research_root(path: Path):
+    token = _research_root.set(path)
+    try:
+        yield
+    finally:
+        _research_root.reset(token)
 
 
 def root() -> Path:
-    return Path(os.environ.get("FACTORLAB_DATA", DEFAULT_ROOT))
+    return research_root() or Path(os.environ.get("FACTORLAB_DATA", DEFAULT_ROOT))
 
 
 def market_dir(market: str) -> Path:
