@@ -1,11 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, writeFile, chmod, rm } from "node:fs/promises";
+import { access, mkdtemp, writeFile, chmod, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { buildArgs, extractOutput, runAnalysis, streamText } from "./cli/index.mjs";
 import { runProcess } from "./cli/process.mjs";
-import { BACKENDS } from "./cli/registry.mjs";
+import { BACKENDS, discoverBackends } from "./cli/registry.mjs";
 test("passes exact model IDs without a shell or fallback", () => {
   const args = buildArgs("codex", "gpt-6.1-sol", "/tmp/schema.json");
   assert.equal(args[args.indexOf("--model") + 1], "gpt-6.1-sol");
@@ -105,4 +105,64 @@ test("runAnalysis uses kimi plain stdout and reports quota failures", async () =
     process.env.PATH = oldPath;
     await rm(dir, { recursive: true, force: true });
   }
+});
+
+test("quick discovery detects a CLI without executing it, full lookup only queries the selected CLI", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "valuation-discovery-"));
+  const path = process.env.PATH;
+  try {
+    const executable = join(dir, "codex");
+    const flag = join(dir, "called");
+    await writeFile(executable, `#!/bin/sh
+[ "$1" = "--version" ] || exit 2
+echo called > "${flag}"
+echo version-test
+`, { mode: 0o755 });
+    process.env.PATH = dir;
+    const quick = await discoverBackends({ ids: ["codex"], versions: false });
+    assert.equal(quick[0].installed, true);
+    assert.equal(quick[0].cliVersion, "");
+    await assert.rejects(() => access(flag), { code: "ENOENT" });
+    const full = await discoverBackends({ ids: ["codex"] });
+    assert.deepEqual(full.map(b => b.cliVersion), ["version-test"]);
+  } finally {
+    process.env.PATH = path;
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("Claude partial output updates progress, only the final result supplies the report", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "valuation-claude-test-"));
+  const path = process.env.PATH;
+  try {
+    const partial = delta => ({ type: "stream_event", event: { type: "content_block_delta", delta } });
+    assert.equal(streamText(partial({ type: "text_delta", text: "输出" })), "输出");
+    assert.equal(streamText(partial({ type: "thinking_delta", thinking: "hidden" })), "");
+    const lines = [
+      { type: "system", model: "resolved-test" },
+      partial({ type: "input_json_delta", partial_json: '{"partial":' }),
+      { type: "result", structured_output: { complete: true } },
+    ];
+    await writeFile(join(dir, "claude"), `#!${process.execPath}
+if (process.argv.includes("--version")) console.log("cli-test");
+else if (!process.argv.includes("--include-partial-messages")) process.exit(2);
+else for (const record of ${JSON.stringify(lines)}) console.log(JSON.stringify(record));
+`, { mode: 0o755 });
+    process.env.PATH = dir;
+    const events = [];
+    const result = await runAnalysis({
+      backend: "claude", modelId: "sonnet", prompt: "测试", schema: {}, onEvent: e => events.push(e),
+    });
+    assert.equal(result.output, '{"complete":true}');
+    assert.equal(result.resolvedModelId, "resolved-test");
+    assert.equal(result.cliVersion, "cli-test");
+    assert.equal(events.at(-1).preview, '{"partial":');
+  } finally {
+    process.env.PATH = path;
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("missing final output preserves the original CLI failure", () => {
+  assert.throws(() => extractOutput("codex", [], new Error("CLI调用超时")), /CLI调用超时/);
 });

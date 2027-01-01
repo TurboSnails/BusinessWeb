@@ -48,3 +48,16 @@ it("labels financial PB-ROE and refuses DCF even when old assumptions enabled it
   expect(report.results.base.dcf).toMatchObject({ status: "notApplicable", price: null });
   expect(report.results.base.multistage).toMatchObject({ status: "notApplicable", price: null });
 });
+
+it("三种情景限制相同只解释一次，不同原因分别保留", () => {
+  const report = importReport(JSON.stringify(fixture));
+  const reason = "该口径缺少历史数据";
+  report.assumptions.methodSuitability.peg = { applicable: false, reason };
+  for (const k of ["bear", "base", "bull"] as const) {
+    report.results[k].peg = { status: "notApplicable", price: null, reason };
+    report.results[k].pb = { status: "missingData", price: null, reason: "缺少净资产 " + k };
+  }
+  render(<MemoryRouter><Results report={report} onChange={() => {}} /></MemoryRouter>);
+  expect(screen.getAllByText(reason)).toHaveLength(1);
+  expect(screen.getAllByText(/缺少净资产 /)).toHaveLength(3);
+});

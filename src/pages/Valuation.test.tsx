@@ -205,3 +205,134 @@ it("打开另一家公司时保留原任务，主动返回后才接上原任务"
     vi.unstubAllGlobals();
   }
 });
+
+const codex = { id: "codex", installed: true };
+const claude = { id: "claude", installed: true };
+const defaultModel = { modelId: "default", displayName: "CLI 默认", isDefault: true };
+function workspaceApi(models: (url: string) => unknown, backends = [codex, claude]) {
+  const api = vi.fn(async (url: string, _init?: RequestInit) => ({
+    ok: !url.endsWith("/jobs"),
+    json: async () => {
+      if (url.endsWith("/health")) return { ok: true, token: "test" };
+      if (url.endsWith("/backends?quick=1")) return backends;
+      if (url.includes("/models?")) return models(url);
+      if (url.endsWith("/companies?q=00700")) return [
+        { market: "cn", code: "00700", name: "不匹配" },
+        { market: "hk", code: "00700", name: "腾讯", quoteCurrency: "HKD" },
+      ];
+      return { error: "任务启动失败" };
+    },
+  }));
+  vi.stubGlobal("fetch", api);
+  return api;
+}
+
+it("港股链接限定市场，旧 CLI 的慢响应不能覆盖新选择，刷新后失效的模型需确认", async () => {
+  localStorage.clear();
+  sessionStorage.clear();
+  let resolve!: (items: unknown[]) => void;
+  const delayed = new Promise<unknown[]>(done => { resolve = done; });
+  const api = workspaceApi(url => url.includes("backend=codex") ? delayed :
+    url.includes("refresh=true") ? [defaultModel] : [defaultModel, { modelId: "sonnet", displayName: "Sonnet" }]);
+  try {
+    render(<MemoryRouter initialEntries={["/valuation?market=hk&code=00700"]}><Valuation /></MemoryRouter>);
+    await waitFor(() => expect(api.mock.calls.some(([url]) => url.includes("backend=codex"))).toBe(true));
+    fireEvent.click(screen.getByRole("button", { name: "查找公司" }));
+    await screen.findByText(/已选择 腾讯 · HK · 00700/);
+    const start = screen.getByRole("button", { name: "开始估值" }) as HTMLButtonElement;
+    expect(start.disabled).toBe(true);
+    fireEvent.change(screen.getByLabelText(/本地 CLI/), { target: { value: "claude" } });
+    await screen.findByRole("option", { name: "Sonnet" });
+    const model = screen.getByLabelText("模型版本") as HTMLSelectElement;
+    fireEvent.change(model, { target: { value: "sonnet" } });
+    await act(async () => resolve([{ modelId: "old", displayName: "Old model" }]));
+    expect(model.value).toBe("sonnet");
+    expect(start.disabled).toBe(false);
+    fireEvent.click(screen.getByLabelText("刷新模型版本"));
+    await screen.findByText(/未找到可沿用的模型/);
+    expect(start.disabled).toBe(true);
+    expect(model.value).toBe("");
+    fireEvent.change(model, { target: { value: "manual" } });
+    expect(start.disabled).toBe(true);
+    fireEvent.change(screen.getByLabelText("具体模型 ID"), { target: { value: "sonnet" } });
+    expect(start.disabled).toBe(false);
+    fireEvent.change(screen.getByLabelText(/本地 CLI/), { target: { value: "codex" } });
+    await screen.findByRole("option", { name: "Old model" });
+    expect(screen.queryByLabelText("具体模型 ID")).toBeNull();
+    expect(api.mock.calls.at(-1)?.[0]).toContain("refresh=false");
+  } finally {
+    vi.unstubAllGlobals();
+    localStorage.clear();
+  }
+});
+
+it("换模型重跑提交原财报和指定 ID，启动失败保留原报告，可立即重试", async () => {
+  sessionStorage.setItem("valuation-last", JSON.stringify(fixture));
+  const api = workspaceApi(() => [defaultModel, { modelId: "exact", displayName: "Exact" }]);
+  try {
+    render(<MemoryRouter><Valuation /></MemoryRouter>);
+    await screen.findByRole("option", { name: "Exact" });
+    fireEvent.change(screen.getByLabelText("模型版本"), { target: { value: "exact" } });
+    const retry = screen.getByRole("button", { name: /同一财报/ }) as HTMLButtonElement;
+    fireEvent.click(retry);
+    await screen.findByText("任务启动失败");
+    expect(JSON.parse(String(api.mock.calls.at(-1)?.[1]?.body))).toEqual({
+      security: fixture.snapshot.security, backend: "codex", modelId: "exact", snapshot: fixture.snapshot,
+    });
+    expect(retry.disabled).toBe(false);
+    expect(screen.getByText(/基准情景 ·/)).toBeTruthy();
+    expect(JSON.parse(sessionStorage.getItem("valuation-last")!)).toEqual(fixture);
+  } finally {
+    vi.unstubAllGlobals();
+    localStorage.clear();
+    sessionStorage.clear();
+  }
+});
+
+it("之前使用的 CLI 未安装时，不会自动切换到另一个账户执行", async () => {
+  localStorage.setItem("valuation-backend", "claude");
+  sessionStorage.setItem("valuation-last", JSON.stringify(fixture));
+  const api = workspaceApi(() => [defaultModel], [codex, { ...claude, installed: false }]);
+  try {
+    render(<MemoryRouter><Valuation /></MemoryRouter>);
+    await screen.findByText(/上次使用的 CLI 当前不可用/);
+    expect(api.mock.calls.some(([url]) => url.includes("/models?"))).toBe(false);
+    expect((screen.getByRole("button", { name: "开始估值" }) as HTMLButtonElement).disabled).toBe(true);
+  } finally {
+    vi.unstubAllGlobals();
+    localStorage.clear();
+    sessionStorage.clear();
+  }
+});
+
+it("断线后按任务 ID 恢复，不重复提交，和上一份报告自动对比", async () => {
+  sessionStorage.setItem("valuation-job", JSON.stringify({ id: "resume", security: fixture.snapshot.security, backend: "codex" }));
+  sessionStorage.setItem("valuation-last", JSON.stringify(fixture));
+  const next = { ...fixture, backend: "claude", createdAt: "2026-12-29T00:00:00Z" };
+  let reads = 0;
+  const api = vi.fn(async (url: string, _init?: RequestInit) => {
+    if (!url.endsWith("/jobs/resume")) return service({})(url);
+    reads++;
+    if (reads === 2) throw new Error("offline");
+    return { ok: true, json: async () => reads === 1 ? { state: "analyzing" } : { state: "completed", report: next } };
+  });
+  vi.stubGlobal("fetch", api);
+  vi.stubGlobal("EventSource", FakeEventSource);
+  try {
+    render(<MemoryRouter><Valuation /></MemoryRouter>);
+    await waitFor(() => expect(FakeEventSource.last?.url).toContain("/jobs/resume/events"));
+    act(() => FakeEventSource.last!.onerror?.());
+    fireEvent.click(screen.getByRole("button", { name: "恢复任务进度" }));
+    await screen.findByText(/暂时无法读取任务/);
+    expect(sessionStorage.getItem("valuation-job")).toContain("resume");
+    fireEvent.click(screen.getByRole("button", { name: "恢复任务进度" }));
+    await screen.findByText("两份报告使用同一财务快照");
+    expect(reads).toBe(3);
+    expect(api.mock.calls.some(([, options]) => options?.method === "POST")).toBe(false);
+    expect(sessionStorage.getItem("valuation-job")).toBeNull();
+    expect(JSON.parse(sessionStorage.getItem("valuation-last")!)).toEqual(next);
+  } finally {
+    sessionStorage.clear();
+    vi.unstubAllGlobals();
+  }
+});

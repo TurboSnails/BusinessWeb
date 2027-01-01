@@ -5,18 +5,24 @@ import { resolve } from 'node:path'
 import React from 'react'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
-import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import ResearchNotes from './ResearchNotes'
+import { buildCompanyListPayload } from '../data/companyListBuild'
 
-beforeAll(() => {
+beforeAll(async () => {
+  // 与构建产物一致，列表、全量公司和估值文档各有自己的格式。
+  const read = (name: string) => JSON.parse(readFileSync(resolve('public/data', name), 'utf8'))
+  const list = await buildCompanyListPayload('us', async name => read(name))
   vi.stubGlobal('scrollTo', () => {})
   vi.stubGlobal('fetch', async (url: string) => {
-    const u = String(url)
-    const name = u.includes('us.json') ? 'us.json' : u.includes('hk.json') ? 'hk.json' : u.includes('adr.json') ? 'adr.json' : u.includes('lynch.json') ? 'lynch.json' : 'cn.json'
-    return { ok: true, json: async () => JSON.parse(readFileSync(resolve('public/data', name), 'utf8')) } as Response
+    const name = new URL(url, 'http://localhost').pathname.split('/data/')[1]
+    if (name === 'list/us.json') return Response.json(list)
+    if (['lynch.json', 'us.json', 'company-valuations/us.json'].includes(name)) return Response.json(read(name))
+    return new Response(null, { status: 404 })
   })
 })
 afterEach(() => cleanup())
+afterAll(() => { vi.unstubAllGlobals() })
 
 describe('综合分类筛选（真实页面集成）', () => {
   it('切换行业/评级/林奇类型后表格行数确实变化', async () => {

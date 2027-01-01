@@ -15,22 +15,22 @@ export async function executablePath(id) {
   }
   return null;
 }
-export async function discoverBackends() {
+export async function discoverBackends({ versions = true, ids = BACKENDS } = {}) {
   return Promise.all(
-    BACKENDS.map(async (id) => {
+    ids.map(async (id) => {
       if (id === "pi") {
         const installed = await piAvailable();
         return {
           id,
           installed,
-          cliVersion: installed ? await piVersion() : "",
+          cliVersion: installed && versions ? await piVersion() : "",
           canListModels: true,
         };
       }
       const executable = await executablePath(id);
       let cliVersion = "",
         error;
-      if (executable)
+      if (executable && versions)
         try {
           cliVersion = (
             await runProcess(executable, ["--version"], { timeout: 10000 })

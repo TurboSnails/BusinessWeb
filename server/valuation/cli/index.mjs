@@ -25,6 +25,7 @@ export function buildArgs(backend, modelId, schemaPath, schema = {}, prompt = ""
       "--verbose",
       "--output-format",
       "stream-json",
+      "--include-partial-messages",
       "--tools",
       "",
       "--strict-mcp-config",
@@ -64,7 +65,7 @@ export function buildArgs(backend, modelId, schemaPath, schema = {}, prompt = ""
     return ["--prompt", prompt, "--output-format", "text", ...model];
   throw new Error("不支持的CLI");
 }
-export function extractOutput(backend, records) {
+export function extractOutput(backend, records, processError) {
   let text = "",
     resolvedModelId = null;
   for (const r of records) {
@@ -123,11 +124,17 @@ export function extractOutput(backend, records) {
       resolvedModelId = r.message.model || null;
     }
   }
-  if (!text) throw new Error("CLI未返回可解析的最终文本");
+  if (!text) throw processError ?? new Error("CLI未返回可解析的最终文本");
   return { text, resolvedModelId };
 }
 /** 从各 CLI 的流式记录里取出模型这一步产出的文字（取不到返回 ""） */
 export function streamText(r) {
+  if (r.type === "stream_event" && r.event?.type === "content_block_delta") {
+    const delta = r.event.delta;
+    if (delta?.type === "text_delta" && typeof delta.text === "string") return delta.text;
+    if (delta?.type === "input_json_delta" && typeof delta.partial_json === "string") return delta.partial_json;
+    return "";
+  }
   if (r.event === "step_update")
     return typeof r.text_delta === "string" ? r.text_delta : "";
   if (r.type === "item.completed" || r.type === "item.updated")
@@ -197,7 +204,7 @@ export async function runAnalysis({
         cliVersion: await piVersion(),
       };
     } catch (error) {
-      markModel(backend, modelId, "unavailable");
+      if (!signal?.aborted) markModel(backend, modelId, "unavailable");
       throw error;
     }
   const cwd = await mkdtemp(join(tmpdir(), "businessweb-valuation-")),
@@ -233,7 +240,8 @@ export async function runAnalysis({
           } catch {
             return;
           }
-          records.push(r);
+          // Claude 的增量只用于进度，最终报告始终取 result.structured_output。
+          if (backend !== "claude" || r.type !== "stream_event") records.push(r);
           if (r.type === "response" && r.success === false)
             throw new Error("Pi拒绝分析请求");
           if (r.type === "agent_settled" && backend === "pi") child.stdin.end();
@@ -257,7 +265,7 @@ export async function runAnalysis({
         /free tier/i.test(r.error?.data?.message || ""),
       );
       if (backend !== "opencode" || !rejected) {
-        extractOutput(backend, records);
+        extractOutput(backend, records, error);
         throw error;
       }
       records.length = 0;
@@ -265,7 +273,7 @@ export async function runAnalysis({
     }
     const output = extractOutput(backend, records);
     markModel(backend, modelId, "verified");
-    const info = (await discoverBackends()).find((b) => b.id === backend);
+    const [info] = await discoverBackends({ ids: [backend] });
     return {
       output: output.text,
       requestedModelId: modelId,
@@ -273,7 +281,7 @@ export async function runAnalysis({
       cliVersion: info?.cliVersion || "",
     };
   } catch (error) {
-    markModel(backend, modelId, "unavailable");
+    if (!signal?.aborted) markModel(backend, modelId, "unavailable");
     throw error;
   } finally {
     await rm(cwd, { recursive: true, force: true });

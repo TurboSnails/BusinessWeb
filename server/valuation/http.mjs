@@ -71,7 +71,7 @@ export function createValuationServer({
           return send(403, { error: "本地会话已失效，请刷新连接" });
       }
       if (path === "/backends" && req.method === "GET")
-        return send(200, await discoverBackends());
+        return send(200, await discoverBackends({ versions: url.searchParams.get("quick") !== "1" }));
       if (path === "/models" && req.method === "GET")
         return send(
           200,

@@ -20,13 +20,15 @@ const fmt = (v: number | null | undefined) =>
 export default function Results({
   report,
   onChange,
+  onReset,
 }: {
   report: ValuationReport;
+  onReset?: () => void;
   onChange: (report: ValuationReport) => void;
 }) {
   const [scenario, setScenario] = useState<ScenarioKey>("base"),
-    [notice, setNotice] = useState(""),
-    [adjusted, setAdjusted] = useState(false);
+    [notice, setNotice] = useState("");
+  const calculated = METHODS.filter(m => report.results.base[m].price != null);
   const current = report.assumptions.scenarios[scenario],
     price = report.snapshot.facts.price?.value,
     financial = report.snapshot.financial === true;
@@ -37,7 +39,6 @@ export default function Results({
     if (n !== null && !Number.isFinite(n)) return;
     (entry as unknown as Record<string, unknown>)[key] = n;
     onChange(calculateReport(report.snapshot, assumptions, report));
-    setAdjusted(true);
   }
   function download(format: "json" | "markdown") {
     const blob = new Blob([exportReport(report, format)], {
@@ -62,8 +63,8 @@ export default function Results({
             </h2>
             <p>
               {report.snapshot.asOf} · {report.snapshot.security.quoteCurrency}{" "}
-              · 现价 {fmt(price)} · {report.backend} / {report.requestedModelId}
-              {adjusted ? " · 用户调整" : ""}
+              · 现价 {fmt(price)} · {report.backend} / {report.resolvedModelId || (report.requestedModelId === "default" ? "CLI 默认模型" : report.requestedModelId)}
+              {onReset ? " · 用户调整" : ""}
             </p>
           </div>
           <div className="valuation-actions">
@@ -78,13 +79,18 @@ export default function Results({
             >
               保存报告
             </button>
+            {onReset && <button onClick={onReset}>恢复原始假设</button>}
             <button onClick={() => download("json")}>导出 JSON</button>
             <button onClick={() => download("markdown")}>导出 Markdown</button>
           </div>
         </div>
         {notice && <p role="status">{notice}</p>}
+        <p className="valuation-coverage">
+          <strong>基准情景 · {calculated.length}/{METHODS.length} 种方法可计算</strong>
+          {calculated.length ? calculated.map(m => METHOD_LABELS[m]).join("、") : "请查看下方各方法的限制，核对数据和假设。"}
+        </p>
         <div className="valuation-table-wrap">
-          <table>
+          <table className="valuation-scenarios">
             <thead>
               <tr>
                 <th>估值方法</th>
@@ -96,73 +102,87 @@ export default function Results({
               </tr>
             </thead>
             <tbody>
-              {METHODS.map((m) => (
-                <tr key={m}>
-                  <th>
-                    {financial && m === "pb" ? "PB-ROE（金融企业）" : METHOD_LABELS[m]}
-                    <label>
-                      <input
-                        type="checkbox"
-                        aria-label={(financial && m === "pb" ? "PB-ROE（金融企业）" : METHOD_LABELS[m]) + "适用"}
-                        disabled={financial && (m === "dcf" || m === "multistage")}
-                        checked={financial && (m === "dcf" || m === "multistage") ? false :
-                          report.assumptions.methodSuitability[m].applicable
-                        }
-                        onChange={(e) => {
-                          const assumptions = structuredClone(
-                            report.assumptions,
-                          );
-                          assumptions.methodSuitability[m] = {
-                            applicable: e.target.checked,
-                            reason:
-                              "用户调整适用性；原判断：" +
-                              report.assumptions.methodSuitability[
-                                m
-                              ].reason.replace(/^用户调整适用性；原判断：/, ""),
-                          };
-                          onChange(
-                            calculateReport(
-                              report.snapshot,
-                              assumptions,
-                              report,
-                            ),
-                          );
-                          setAdjusted(true);
-                        }}
-                      />
-                      参与计算
-                    </label>
-                    <small>
-                      {financial && (m === "dcf" || m === "multistage") ? "金融企业不适用；改用 PB-ROE，股息贴现作对照" :
-                        report.assumptions.methodSuitability[m].reason}
-                    </small>
-                  </th>
-                  {SCENARIOS.map((k) => {
-                    const r = report.results[k][m];
-                    return (
-                      <td key={k}>
-                        <strong>
-                          {r.price === null ? "不可计算" : fmt(r.price)}
-                        </strong>
-                        {r.price !== null && price != null && price > 0 && (
-                          <span>
-                            {((r.price / price - 1) * 100).toFixed(1)}% 相对现价
-                          </span>
-                        )}
-                        {r.presentPrice != null && (
-                          <span>折现至今日 {fmt(r.presentPrice)}</span>
-                        )}
-                        <small>{r.reason}</small>
-                        {r.terminalShare != null && (
-                          <small>
-                            终值占比 {(r.terminalShare * 100).toFixed(1)}%
-                          </small>
-                        )}
+              {METHODS.map((m) => {
+                const base = report.results.base[m];
+                const shared =
+                  base.price == null &&
+                  SCENARIOS.every((k) => {
+                    const result = report.results[k][m];
+                    return result.price == null && result.status === base.status && result.reason === base.reason;
+                  });
+                const reason =
+                  financial && (m === "dcf" || m === "multistage")
+                    ? "金融企业不适用，改用 PB-ROE，股息贴现作对照"
+                    : report.assumptions.methodSuitability[m].reason;
+                return (
+                  <tr key={m}>
+                    <th scope="row">
+                      {financial && m === "pb" ? "PB-ROE（金融企业）" : METHOD_LABELS[m]}
+                      <label>
+                        <input
+                          type="checkbox"
+                          aria-label={(financial && m === "pb" ? "PB-ROE（金融企业）" : METHOD_LABELS[m]) + "适用"}
+                          disabled={financial && (m === "dcf" || m === "multistage")}
+                          checked={
+                            financial && (m === "dcf" || m === "multistage")
+                              ? false
+                              : report.assumptions.methodSuitability[m].applicable
+                          }
+                          onChange={(e) => {
+                            const assumptions = structuredClone(report.assumptions);
+                            assumptions.methodSuitability[m] = {
+                              applicable: e.target.checked,
+                              reason:
+                                "用户调整适用性；原判断：" +
+                                report.assumptions.methodSuitability[m].reason.replace(/^用户调整适用性；原判断：/, ""),
+                            };
+                            onChange(calculateReport(report.snapshot, assumptions, report));
+                          }}
+                        />
+                        参与计算
+                      </label>
+                      {reason && (!shared || reason !== base.reason) && (
+                        <details>
+                          <summary>适用性依据</summary>
+                          <small>{reason}</small>
+                        </details>
+                      )}
+                    </th>
+                    {shared ? (
+                      <td colSpan={3}>
+                        <b>
+                          {base.status === "notApplicable"
+                            ? "不适用"
+                            : base.status === "missingData"
+                              ? "数据不足"
+                              : "不可计算"}
+                        </b>
+                        <small>{base.reason}</small>
                       </td>
-                    );
-                  })}
-                </tr>
-              ))}
+                    ) : (
+                      SCENARIOS.map((k) => {
+                        const r = report.results[k][m];
+                        return (
+                          <td key={k}>
+                            <span className="valuation-scenario-name">
+                              {scenarioNames[k]} · {report.assumptions.scenarios[k].year}
+                            </span>
+                            <strong>{r.price === null ? "不可计算" : fmt(r.price)}</strong>
+                            {r.price !== null && price != null && price > 0 && (
+                              <span>{((r.price / price - 1) * 100).toFixed(1)}% 相对现价</span>
+                            )}
+                            {r.presentPrice != null && r.presentPrice !== r.price && (
+                              <span>折现至今日 {fmt(r.presentPrice)}</span>
+                            )}
+                            <small>{r.reason}</small>
+                            {r.terminalShare != null && <small>终值占比 {(r.terminalShare * 100).toFixed(1)}%</small>}
+                          </td>
+                        );
+                      })
+                    )}
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
@@ -266,7 +286,6 @@ export default function Results({
                         onChange(
                           calculateReport(report.snapshot, assumptions, report),
                         );
-                        setAdjusted(true);
                       }}
                     />
                   </label>

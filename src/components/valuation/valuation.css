@@ -55,10 +55,54 @@
 }
 .valuation-form-grid {
   display: grid;
-  grid-template-columns: 1.7fr auto 1fr 1.4fr auto;
+  grid-template-columns: minmax(290px, 1.5fr) minmax(138px, .75fr) minmax(210px, 1.25fr);
   gap: 14px;
   align-items: end;
 }
+.valuation-form-grid #valuation-cli { margin-top: 8px; font-size: 13px; }
+.valuation-form-grid > *, .valuation-inline > * { min-width: 0; }
+.valuation-inline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: 8px;
+}
+.valuation-service, .valuation-examples, .valuation-cli-note {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.valuation-service {
+  justify-content: space-between;
+  margin: -8px 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.valuation-service p { margin: 0; }
+.valuation-setup .valuation-rescan, .valuation-setup .valuation-examples button {
+  background: transparent;
+  border-color: transparent;
+  color: var(--accent-ink);
+  padding: 4px 7px;
+  min-height: 36px;
+  font-size: 13px;
+}
+.valuation-examples { gap: 2px 6px; margin-top: 10px; }
+.valuation-setup .valuation-examples button { background: var(--accent-soft); }
+.valuation-cli-note { line-height: 1.6; margin: 16px 0; }
+.valuation-cli-note strong, .valuation-context {
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+.valuation-context { margin: 0 0 14px; }
+.valuation-setup .valuation-actions { margin-bottom: 0; }
+.valuation-candidates > span { width: 100%; font-size: 14px; }
+.valuation-form-grid .valuation-inline button { white-space: nowrap; }
 .valuation-page label {
   display: flex;
   flex-direction: column;
@@ -105,6 +149,10 @@
   background: var(--accent-ink);
   color: var(--on-accent);
   border-color: var(--accent-ink);
+}
+.valuation-page .valuation-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  color: var(--on-accent);
 }
 .valuation-actions {
   display: flex;
@@ -382,6 +430,11 @@
   }
 }
 @media (max-width: 640px) {
+  .valuation-page .valuation-card { padding: 16px; }
+  .valuation-page .valuation-service { margin: -4px 0 12px; }
+  .valuation-examples > span { display: none; }
+  .valuation-page .valuation-examples button { flex: auto; font-size: 12px; min-height: 40px; }
+  .valuation-setup .valuation-actions button { flex: auto; justify-content: center; }
   .valuation-form-grid {
     grid-template-columns: 1fr;
   }
@@ -410,3 +463,49 @@
 /* 没装服务的人先看这条：直接去能用的一键估算 */
 .valuation-page a.valuation-quick__go { margin-top: 10px; display: flex; width: fit-content; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: var(--accent-ink); color: var(--on-accent); font-weight: 600; text-decoration: none; }
 details.valuation-warning > summary { min-height: 32px; font-weight: 600; }
+
+.valuation-archive fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.valuation-coverage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 14px;
+}
+.valuation-scenarios { table-layout: fixed; overflow-wrap: anywhere; }
+.valuation-scenarios th label {
+  flex-direction: row;
+  align-items: center;
+  min-height: 40px;
+  cursor: pointer;
+}
+.valuation-scenarios input[type="checkbox"] {
+  width: 18px;
+  min-height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.valuation-scenarios td .valuation-scenario-name { display: none; }
+.valuation-scenarios summary { font-weight: 400; color: var(--accent-ink); }
+@media (max-width: 640px) {
+  .valuation-page .valuation-scenarios { display: block; min-width: 0; }
+  .valuation-scenarios thead { display: none; }
+  .valuation-scenarios tbody { display: block; }
+  .valuation-scenarios tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .valuation-scenarios tbody th, .valuation-scenarios td[colspan] {
+    grid-column: 1 / -1;
+    padding: 10px;
+  }
+  .valuation-scenarios tbody th { background: var(--bg-secondary); }
+  .valuation-scenarios th label { min-height: 44px; }
+  .valuation-scenarios tr td { padding: 10px 4px; font-size: 12px; }
+  .valuation-scenarios td .valuation-scenario-name { display: block; }
+  .valuation-scenarios tr td strong { font-size: 16px; margin-top: 4px; }
+}

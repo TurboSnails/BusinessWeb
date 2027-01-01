@@ -8,7 +8,7 @@ const repoDir = resolve(packageDir, "../..");
 
 // identity.mjs reads TS catalog files at runtime in the repository. Embed their
 // source text in the bundle so a package containing only dist can serve /companies.
-const catalogPaths = ["companies.ts", "hsi.ts"];
+const catalogPaths = ["companyCore.ts", "hsi.ts"];
 const embeddedCatalogs = Object.fromEntries(await Promise.all(
   catalogPaths.map(async (name) => [name, await readFile(join(repoDir, "src/data", name), "utf8")]),
 ));
