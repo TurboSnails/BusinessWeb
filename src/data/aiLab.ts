@@ -50,7 +50,7 @@ export const VERDICT_LABEL: Record<LabVerdict, string> = {
 
 // 只放已经做出来、能直接用的东西
 export const LAB_SHOWCASE: LabShowcaseItem[] = [
-  { title: 'AI Skills 工具库', desc: '任务深挖、开发团队、投资分析、视频与写作 Skills，含完整下载与使用说明', path: '/ai/ai-skills' },
+  { title: 'AI Skills 工具库', desc: '项目决策、思考与提问、开发协作、投资分析、视频与写作，含下载包和示例', path: '/ai/ai-skills' },
   { title: '公司估值', desc: '六种方法估值并导出报告，需本机服务', path: '/valuation' },
   { title: '网格交易', desc: 'ETF / 个股网格模拟、回测与记录', path: '/grid-trading' },
   { title: '这个网站', desc: '用 React 自己搭的个人站，本身就是第一个作品', path: '/about' },
@@ -64,12 +64,13 @@ export const LAB_DIRECTIONS: LabDirection[] = [
     verdict: 'strong',
     fit: 5,
     status: '进行中',
-    reason: '开发团队与投资 Skill 已可下载，先自用再公开分享',
+    reason: '按任务选技能，查看提示词和安装方法',
     why: '把自己反复做的事写成 Skill、Agent 或 MCP，先给自己用，再公开分享。程序员加投资作者的组合刚好能做出别人做不出的专业 Skill，而且这个领域还很新。',
     hoursPerWeek: 3,
     startCost: '¥0',
     firstStep: '试用可独立安装的 dev-team 开发团队和投资分析 Skills，整理使用反馈与实际交付记录。',
     logs: [
+      { date: '2027-01-01', did: '按任务重排技能库，增加 HA 快捷命令和 Frank Chu 的项目决策三件套', result: '一个搜索框可查技能与命令，按分类查看示例，切换 Codex 与 Claude Code 格式后复制或下载' },
       { date: '2026-12-05', did: '新增子 Agent 模型路由 subagent-routing Skill，Claude Code 与 Codex 共用一套按核对成本与判错代价选档的规则', result: '「AI Skills 工具库 › 开发协作」提供说明、安装步骤与独立 ZIP' },
       { date: '2026-10-28', did: '新增 kf-deeper Skill，用四问把任务改写得更深而不扩大范围，改写后等待确认', result: '「AI Skills 工具库 › 思考与提问」提供说明、示例与独立 ZIP' },
       { date: '2026-10-28', did: '新增全栈 AI 开发工作流 fullstack-workflow Skill，把 OpenSpec、Matt、Superpowers 与多 Agent 分工编排成七阶段、三种模式的流程', result: '「AI Skills 工具库 › 开发协作」提供说明、六份参考文档、五个模板与独立 ZIP' },

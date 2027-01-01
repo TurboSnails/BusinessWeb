@@ -56,7 +56,7 @@ describe('blog route SEO', () => {
   it('AI 实验方向详情页使用对应标题与理由，EXACT 覆盖页保留专属描述', () => {
     expect(resolveSeo('/ai/ai-skills')).toEqual({
       title: 'AI Skills 工具库｜AI实验室',
-      description: '可下载的 AI Skills：Orca 开发团队、投资分析、视频创作与小说写作，含安装方法和提示词示例。',
+      description: '下载项目决策三件套，跟着示例梳理设计原则、项目目标并验证想法。另有提问、开发协作、投资分析、视频创作与写作技能。',
       known: true,
     })
     for (const d of LAB_DIRECTIONS.filter(d => d.slug !== 'ai-skills')) {

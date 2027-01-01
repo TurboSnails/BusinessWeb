@@ -2,7 +2,71 @@
 
 本文收录项目内置的 AI 技能（Skill）与命令行工具的使用、打包和分发方式，以及 AI 实验室里个别页面的维护说明。原先写在仓库 README 里，2026-11-21 移到这里。
 
-网站入口：「AI 实验室 › AI 投研 Skills」（`/ai/ai-skills`）提供各技能的介绍、示例和下载包。
+从[项目技能目录](../.agents/skills/README.md)按任务查找。另有[通用技能归档](../agent-skills/README.md)，包含历史版本。网站「AI 实验室 › AI Skills 工具库」在 `/ai/ai-skills` 提供精选技能的示例和下载包。
+
+## HA 命令
+
+最简单的用法是直接描述任务。Codex 用 `$ha 这个功能值得做吗，先给我验证方案`，Claude Code 用 `/ha 这个功能值得做吗，先给我验证方案`。只输入 `$ha` 或 `/ha` 查看帮助。也可以直接指定[手册里的 23 个快捷命令](skills/README.md)。
+
+在网站工具库里输入想做的事，例如“两个方案怎么选”“帮我审查代码”。也能按技能名、旧名称或 HA 命令搜索。回车可跳到结果。分类链接仍可分享，例如 `/ai/ai-skills#development-skills` 和 `/ai/ai-skills#ha-commands`。
+
+- 只用一项技能时，在卡片点「示例与安装」，选助手和使用范围。复制的示例调用下载包里的原技能。比如项目目标用 `$project-goals` 或 `/project-goals`。
+- 想用短命令时，安装 HA 通用包，再到「HA 命令」复制示例。同一任务可用 `$ha-goals` 或 `/ha-goals`。标有「项目专用」的三条命令只在 BusinessWeb 里用。
+- 页顶「安装指南」会选中本页最近点过的 ZIP。切换下载包可查看对应的目录、检查方法和额外要求。助手、使用范围和所选 ZIP 只保留到离开页面。
+
+**维护网站工具库**时，在 [技能目录数据](../src/components/skills/catalogData.tsx) 维护示例正文，省略助手前缀和命令，示例入口与技能名不同时填 `invoke`。在[任务词表](../src/components/skills/taskHints.ts)按原技能名整理同义说法。搜索在浏览器本地完成。修改示例、打包结构或排序前，先看[本轮验收记录与复测命令](elemental/skills-page.md)。
+
+| 任务 | 如何选命令 |
+| --- | --- |
+| 项目决策 | `ha-principles` 明确取舍，`ha-goals` 定验收标准，`ha-verify` 用小实验验证假设。 |
+| 功能开发 | `ha-clarify` 澄清需求 → `ha-spec` 写规范 → `ha-tasks` 拆工单。一个任务用 `ha-code`，整份规范用 `ha-build`。只想审查时直接用 `ha-review`。 |
+| 投资研究 | `ha-stock` 分析公司，`ha-value` 独立估值，`ha-trade` 讨论交易风险。旧入口 `stock-research-expert` 和 `tencent-stock-research-team` 继续指向融合版股票分析。 |
+| 项目专用 | 在 BusinessWeb 用 `ha-business` 查重和验证商机，用 `ha-strategy` 登记和回测策略，用 `ha-weekly` 写行情周报。研究、数据和发布要求见 [AGENTS.md](../AGENTS.md)。 |
+
+**在其他项目使用**时，下载 [HA 通用包](../public/ai-skills/ha-skills.zip)，把解压后包含 `SKILL.md` 的各个目录并排放入助手的技能目录，保留同名定制，重新打开会话。包内包含总入口、20 个通用命令、原技能和辅助依赖。团队协作还需要 Orca。只想使用原命令时，可继续使用原有安装方式。
+
+**在本机同步**时，在仓库根目录运行以下命令。同步器把通用入口放到 `~/.agents/skills/`，为能识别的已有用户级技能目录建立相对链接。原技能和辅助依赖只补缺失项，已有差异会列出并保留。其他项目无需逐个改文件。
+
+```sh
+npm run skills:sync
+npm run skills:sync -- --apply
+```
+
+预览报告快捷命令有差异时，先对比项目与中心库的对应目录。确认要更新这些入口后可运行 `npm run skills:sync -- --apply --update-commands`，旧入口备份到 `~/.agents/skill-backups/`。其他助手目录中有同名冲突时先停止，避免覆盖。
+
+**单独升级原技能**时，只选要更新的那一项。例如，预览将项目里的 `code-review` 更新到中心库，核对差异后在命令末尾加 `--apply`。工具会先备份旧目录，其他定制保持原样。升级 `grilling`、`tdd` 或 `setup-matt-pocock-skills` 时还要指定 `--from agent-skills/skills`。
+
+```sh
+node .agents/skills/sync-skills/scripts/sync-skills.mjs --only code-review --no-link
+```
+
+**维护命令**时，编辑[命令清单](../src/data/haSkills.json)的分组、名称、意图和示例。流程本身改原技能，总入口的选择规则改 [ha/SKILL.md](../.agents/skills/ha/SKILL.md) 表格外的文字，个别命令的补充说明改[生成脚本](../scripts/ha-skills.py)。运行 `npm run skills:generate` 更新命令、链接、手册和下载包，再运行 `npm run skills:check`。网站直接读取清单。完整下载包构建命令是 `npm run skills:package`。
+
+## 项目决策三件套
+
+采用 Frank Chu 的 [Elemental Agent Skills](https://github.com/frankchu91/elemental-agent-skills/tree/668772f4c9a71d6e69d2764d34f6a0ced2f09ff5)（MIT）。用 `design-principles` 确认取舍，用 `project-goals` 确定目标与不能退步的指标，再用 `empirical-research` 验证提案。安装只提供技能，原则与目标由项目负责人确认。
+
+**在 BusinessWeb 使用**时，把 `docs/elemental/` 作为这套工具的文档根目录。例如「用 project-goals 对照现有项目，先给我验收指标草案。决策文档和校验都以 docs/elemental/ 为根目录。」工具会把其下 `docs/research/*.md` 和 `research/*.md` 都视为需要 Verdict 的决策笔记。直接对仓库根目录运行会误查已有的量化研究和登记簿。策略研究仍按 [AGENTS.md](../AGENTS.md) 的流程执行。
+
+**换电脑**时，在仓库根目录预览下列操作，核对后加 `--apply`。它会把三套技能复制到 `~/.agents/skills/`，再链接到已识别的用户级目录。新会话中可用 `$design-principles`（Codex）或 `/design-principles`（Claude Code）。
+
+```bash
+node .agents/skills/sync-skills/scripts/sync-skills.mjs --only design-principles,project-goals,empirical-research --all-installed
+```
+
+**维护和打包**时只编辑 `.agents/skills/` 下面的三套源文件。`.claude/skills/`、`.opencode/skills/`、`.codebuddy/skills/` 和 `agent-skills/skills/` 都通过相对链接读取同一份。升级时按上游 `scripts/install.sh` 的安装布局，把 `tools/elemental.py` 放进每个技能的 `scripts/elemental.py`，并保留各自的模板和 MIT 许可。上游仓库内原有的同名脚本依赖仓库外层目录，无法单独使用。
+
+用 `python3 scripts/package-elemental-skills.py` 生成[完整 ZIP](../public/ai-skills/elemental-agent-skills.zip)。解压后保留三个并列的技能目录，校验器会跨目录查找模板。下面的冒烟测试只写临时目录。
+
+```bash
+work=$(mktemp -d)
+unzip -q public/ai-skills/elemental-agent-skills.zip -d "$work/skills"
+checker="$work/skills/empirical-research/scripts/elemental.py"
+python3 "$checker" init "$work/demo"
+python3 "$checker" research new "首页要不要缓存" "$work/demo"
+```
+
+填好原则、目标和决策笔记后再执行 `python3 "$checker" check "$work/demo"`。未填写的模板会触发校验错误。
 
 ## AI 投研 skills
 
@@ -83,7 +147,7 @@ bash .agents/skills/install-dev-swarm.sh --allow-redirect
 
 ## Skills 同步工具
 
-[sync-skills](../.agents/skills/sync-skills/README.md) 不是 Skill，而是命令行工具：把 `.agents/skills/` 同步到全局中心库 `~/.agents/skills`，再用软链接分发给 Claude、Codex、Cursor、Kimi、OpenCode、Antigravity 等 agent，不必每个项目各装一份。默认只预览：`node .agents/skills/sync-skills/scripts/sync-skills.mjs`，加 `--apply` 执行，覆盖前自动备份。
+日常同步 [HA 命令](#ha-命令)用 `npm run skills:sync` 预览。需要单独升级原技能或指定目标时，使用 [sync-skills](../.agents/skills/sync-skills/README.md)。它能把选中的目录同步到全局中心库 `~/.agents/skills`，再用软链接分发给各助手。省略 `--only` 时范围包含项目专用技能，建议先指定名称再预览。
 
 ## 子 Agent 模型路由 subagent-routing
 

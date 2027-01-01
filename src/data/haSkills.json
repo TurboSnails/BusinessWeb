@@ -1,0 +1,30 @@
+[
+  {"command":"ha-principles","source":"design-principles","group":"项目决策","name":"设计原则","intent":"从已有决策提炼取舍规则，先给草案","example":"总结首页速度和数据时效冲突时的取舍"},
+  {"command":"ha-goals","source":"project-goals","group":"项目决策","name":"项目目标","intent":"建立基线、目标、验收方法和不能退步的指标","example":"给首页提速定验收目标，缺失的基线标为待测"},
+  {"command":"ha-verify","source":"empirical-research","group":"项目决策","name":"实证研究","intent":"验证技术提案值不值得做，设计能推翻假设的小实验","example":"验证首页加缓存是否值得，先定义放弃条件"},
+
+  {"command":"ha-deepen","source":"kf-deeper","group":"思考与需求","name":"任务深挖","intent":"改写提示词，补证据和方法，保持原范围","example":"把“分析竞品”改成一段可验证的研究请求"},
+  {"command":"ha-clarify","source":"grill-me","group":"思考与需求","name":"需求澄清","intent":"通过逐项追问澄清需求、边界和取舍","example":"帮我理清离线收藏功能，每次只问一个问题"},
+  {"command":"ha-spec","source":"to-spec","group":"思考与需求","name":"编写需求","intent":"把已有讨论整理成规范或 PRD","example":"把上面的讨论整理成需求草案，暂不发 Issue"},
+  {"command":"ha-tasks","source":"to-tickets","group":"思考与需求","name":"拆分任务","intent":"按依赖关系把规范拆成可验收的工单","example":"将这份规范拆成小任务，列出依赖和验收条件"},
+
+  {"command":"ha-workflow","source":"matt-workflow","group":"软件开发","name":"开发流程","intent":"判断从需求到 PR 的下一步，按阶段推进","example":"需求已确认，帮我选下一步"},
+  {"command":"ha-fullstack","source":"fullstack-workflow","group":"软件开发","name":"全栈开发","intent":"协调跨端、接口、数据库和交付流程","example":"设计收藏同步的接口、客户端和测试流程"},
+  {"command":"ha-code","source":"implement","group":"软件开发","name":"编码实现","intent":"实现或修复一个明确的小任务","example":"修复搜索框清空后结果未重置的问题并加测试"},
+  {"command":"ha-build","source":"implement-spec","group":"软件开发","name":"按规范开发","intent":"按整份规范和多张关联工单组织实现","example":"按这份规范和已拆好的工单完成实现"},
+  {"command":"ha-review","source":"code-review","group":"软件开发","name":"代码审查","intent":"审查代码差异是否符合规范和原始需求","example":"审查当前改动，按严重程度列出问题，不改文件"},
+  {"command":"ha-pr","source":"pr","group":"软件开发","name":"PR 说明","intent":"起草合并请求说明、证据和风险","example":"根据本分支的改动写 PR 正文，先不发布"},
+  {"command":"ha-retro","source":"retro","group":"软件开发","name":"开发复盘","intent":"复盘开发会话，找出返工原因和改进点","example":"复盘这次开发，列出最值得改的三件事"},
+
+  {"command":"ha-team","source":"dev-team","group":"团队协作","name":"开发团队","intent":"明确要求组织团队统一派工、协调交付","example":"组织团队评审前后端接口，先给出分工方案"},
+  {"command":"ha-swarm","source":"dev-swarm","group":"团队协作","name":"临时协作组","intent":"明确要求用 swarm 让多个助手直接协作","example":"用临时协作组并行排查两个独立问题"},
+  {"command":"ha-route","source":"subagent-routing","group":"团队协作","name":"模型调度","intent":"为子助手选择模型和推理强度","example":"为这次代码审查推荐模型和推理强度"},
+
+  {"command":"ha-stock","source":"stock-analysis","legacy":["stock-research-expert","tencent-stock-research-team"],"group":"投资研究","name":"股票分析","intent":"研究公司、股票基本面、持仓或专家圆桌","example":"分析腾讯的商业模式和核心假设，注明数据日期"},
+  {"command":"ha-value","source":"comprehensive-equity-valuation","group":"投资研究","name":"公司估值","intent":"估算合理价值、比较估值方法和现价","example":"用不同方法估值腾讯，说明数据来源和假设"},
+  {"command":"ha-trade","source":"trading-analysis-team","group":"投资研究","name":"交易分析","intent":"从多种视角评估交易情景和风险","example":"列出这笔交易的主要风险和假设失效条件"},
+  {"command":"ha-strategy","source":"strategy-mining","group":"投资研究","name":"策略研究","intent":"挖掘、登记或回测策略，调整参数或恢复研究环境","example":"检查这个回测想法是否已经研究过","local":true},
+  {"command":"ha-weekly","source":"weekly-market-review","group":"投资研究","name":"每周行情","intent":"整理一周市场行情，撰写市场周报","example":"整理本周市场复盘提纲，先不发布","local":true},
+
+  {"command":"ha-business","source":"opportunity-mining","group":"商业研究","name":"商机挖掘","intent":"找生意、验证付费意愿或跟进已有商业机会","example":"先查重，再判断这个副业点子是否值得小试","local":true}
+]

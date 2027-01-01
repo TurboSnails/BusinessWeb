@@ -1,5 +1,11 @@
 # BusinessWeb 协作约定
 
+## 项目技能
+
+用户输入 `ha` 时读[总入口](.agents/skills/ha/SKILL.md)，指定 `ha-*` 时按[命令手册](docs/skills/README.md)读取对应入口和原技能。原命令仍可用，商机和策略研究继续遵守下文的专用流程。
+
+按任务查找 [技能目录](.agents/skills/README.md)。使用 `design-principles`、`project-goals` 和 `empirical-research` 时，阅读本仓库代码，以 `docs/elemental/` 为决策文档和校验器的根目录，避免把已有的策略研究与登记簿当作决策笔记。见[使用说明](docs/ai-skills.md#项目决策三件套)。
+
 ## 商机研究
 
 - **挖商机、判断一个生意想法、更新自由之路「找生意」，或换电脑后接着做**：动手前先读 `.agents/skills/opportunity-mining/SKILL.md`。研究记录在私有仓库 BizLode，新机会先进 BizLode，再上网站。
