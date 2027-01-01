@@ -1,6 +1,6 @@
 {
   "baseline": "2026-12-18",
-  "day": "2027-01-01",
+  "day": "2027-01-02",
   "models": 67,
   "missing": [
     "6880.HK",
@@ -350,12 +350,56 @@
     }
   },
   "sources": {
-    "earnings": "2027-01-01",
+    "earnings": "2027-01-02",
     "disclosures": "2026-12-31",
-    "news": "2026-12-31",
+    "news": "2027-01-01",
     "actions": "2026-12-28"
   },
   "alerts": [
+    {
+      "id": "2026-12-18:adas:NVDA:risk:news:d72588ee-8149-3726-bbf3-6ea79ca66496",
+      "topic": "adas",
+      "code": "NVDA",
+      "kind": "risk",
+      "rule": "news",
+      "day": "2027-01-01",
+      "title": "新闻线索待核实",
+      "detail": "“Big Short” Steve Eisman Warned CoreWeave Could Go Bankrupt—Brad Gerstner Just Called It “Too Cheap to Ignore” · 24/7 Wall St.。核实是否涉及该公司。",
+      "source": "https://finance.yahoo.com/markets/stocks/articles/big-short-steve-eisman-warned-152825950.html"
+    },
+    {
+      "id": "2026-12-18:ai:CRWV:risk:news:d72588ee-8149-3726-bbf3-6ea79ca66496",
+      "topic": "ai",
+      "code": "CRWV",
+      "kind": "risk",
+      "rule": "news",
+      "day": "2027-01-01",
+      "title": "新闻线索待核实",
+      "detail": "“Big Short” Steve Eisman Warned CoreWeave Could Go Bankrupt—Brad Gerstner Just Called It “Too Cheap to Ignore” · 24/7 Wall St.。核实是否涉及该公司。",
+      "source": "https://finance.yahoo.com/markets/stocks/articles/big-short-steve-eisman-warned-152825950.html"
+    },
+    {
+      "id": "2026-12-18:ai:MSFT:risk:news:d72588ee-8149-3726-bbf3-6ea79ca66496",
+      "topic": "ai",
+      "code": "MSFT",
+      "kind": "risk",
+      "rule": "news",
+      "day": "2027-01-01",
+      "title": "新闻线索待核实",
+      "detail": "“Big Short” Steve Eisman Warned CoreWeave Could Go Bankrupt—Brad Gerstner Just Called It “Too Cheap to Ignore” · 24/7 Wall St.。核实是否涉及该公司。",
+      "source": "https://finance.yahoo.com/markets/stocks/articles/big-short-steve-eisman-warned-152825950.html"
+    },
+    {
+      "id": "2026-12-18:adas:NVDA:risk:news:240813e9-8bc6-3ebc-9713-b408722736a6",
+      "topic": "adas",
+      "code": "NVDA",
+      "kind": "risk",
+      "rule": "news",
+      "day": "2026-12-31",
+      "title": "新闻线索待核实",
+      "detail": "Stock Market Today, Dec. 31: Nvidia Ends 2026 Down Amid AI Chip Probe Fallout · Motley Fool。核实是否涉及该公司。",
+      "source": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-31-223921054.html"
+    },
     {
       "id": "2026-12-18:adas:NVDA:risk:news:25943dfd-c732-37be-88f7-8219ed59691c",
       "topic": "adas",
@@ -388,6 +432,17 @@
       "title": "新闻线索待核实",
       "detail": "‘Big Short’ Investor Steve Eisman Warned CoreWeave Could Go Bankrupt. Today the Stock Is Sliding 4%, Deepening Its 28% Loss for 2026 · 24/7 Wall St.。核实是否涉及该公司。",
       "source": "https://finance.yahoo.com/markets/stocks/articles/big-short-investor-steve-eisman-165154180.html"
+    },
+    {
+      "id": "2026-12-18:ai:INTC:risk:news:240813e9-8bc6-3ebc-9713-b408722736a6",
+      "topic": "ai",
+      "code": "INTC",
+      "kind": "risk",
+      "rule": "news",
+      "day": "2026-12-31",
+      "title": "新闻线索待核实",
+      "detail": "Stock Market Today, Dec. 31: Nvidia Ends 2026 Down Amid AI Chip Probe Fallout · Motley Fool。核实是否涉及该公司。",
+      "source": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-31-223921054.html"
     },
     {
       "id": "2026-12-18:ai:INTC:risk:news:4f1098a7-ec94-3677-8741-502b14d2d2aa",
