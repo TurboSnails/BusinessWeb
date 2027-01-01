@@ -114,7 +114,7 @@
 }
 .catalog-layout, .catalog-results > [id] { scroll-margin-top: calc(var(--header-offset) + min(42vh, 320px)); }
 .catalog-nav { display: grid; gap: 4px; }
-@media (min-width: 961px) and (min-height: 550px) {
+@media (min-width: 1024px) and (min-height: 550px) {
   .catalog-nav { position: sticky; top: calc(var(--header-offset) + 18px); }
 }
 .catalog-nav a {
@@ -249,13 +249,13 @@
   .skills-page .catalog-action:hover, .catalog-more:hover { text-decoration: underline; text-underline-offset: 4px; }
   .skills-page .catalog-primary:hover, .catalog-dialog .catalog-download:hover { background: var(--accent-hover); text-decoration: none; }
 }
-@media (max-width: 1110px) {
+@media (max-width: 1279px) {
   .catalog-layout { grid-template-columns: 168px minmax(0, 1fr); gap: 20px; }
   .catalog-tile { padding: 16px 14px 6px; }
   .catalog-tile-actions { gap: 0 6px; }
   .catalog-tile-actions .catalog-action { font-size: .86rem; }
 }
-@media (max-width: 960px) {
+@media (max-width: 1023px) {
   .catalog-layout { display: block; margin-top: 16px; }
   .catalog-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 12px; gap: 6px; }
   .catalog-nav a { justify-content: center; min-height: 44px; padding: 4px 6px; gap: 6px; background: var(--bg-card); border: 1px solid var(--border-subtle); font-size: .9rem; }
@@ -264,9 +264,10 @@
   .catalog-count { margin-left: 2px; }
   .catalog-results > [id] { scroll-margin-top: calc(var(--header-offset) + min(48vh, 388px)); }
 }
-@media (min-width: 641px) and (max-width: 815px) {
+@media (max-width: 900px) {
+  .catalog-hero::before { mask-image: linear-gradient(to right, transparent 22%, black 62%); }
   .catalog-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .catalog-grid--3 .catalog-tile:last-child { grid-column: span 2; }
+  .catalog-grid--3 .catalog-tile:last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) {
   .skills-page { padding-top: 6px; }
@@ -304,9 +305,10 @@
   .catalog-command-group .catalog-copy { grid-row: 1; grid-column: 2; }
   .catalog-ha-intro { padding: 12px; }
 }
-@media (max-width: 360px) {
+@media (max-width: 480px) {
   .catalog-topline .catalog-primary svg { display: none; }
-  .catalog-hero h1 { font-size: 1.2rem; }
+  .catalog-hero h1 { font-size: clamp(1.2rem, 5.8vw, 1.36rem); }
+  .catalog-suggestions { justify-content: space-between; }
   .catalog-suggestions span { display: none; }
   .catalog-suggestions button { padding: 0 3px; }
 }
