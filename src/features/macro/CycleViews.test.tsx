@@ -73,16 +73,41 @@ describe('周期位置页', () => {
     await screen.findByText(/南向成交（/)
     expect(screen.getAllByText('不是买卖信号').length).toBe(6)
     expect(screen.getByText(/本站没有康波的读数/)).toBeTruthy()
-    for (const label of ['保证金债务 ÷ GDP', '融资余额 ÷ GDP', '恒指 PE（官方月末）', 'HIBOR 1 个月', '美国高收益债利差（HY OAS）']) {
+    for (const label of ['保证金债务 ÷ GDP', '融资余额 ÷ GDP', '恒指 PE（官方月末）', '美国高收益债利差（HY OAS）']) {
       const li = screen.getByText(label, { selector: '.macro-cycle__rlabel' }).closest('li')!
       expect(li.textContent).toMatch(/数据日期 \d{4}-\d{2}/)
       expect(li.textContent).toMatch(/来源：/)
     }
     expect(screen.getByText(/中国社融增量/)).toBeTruthy()
     // 「近 10 年分位口径」一行只在三市场投票的恒指 PE 有值时出现（数据抓取失败时为 null，页面不画这一行）
-    const hkPe = parseVotes(read('three-market-votes.json'))?.H?.inputs.pe.value
+    const inputs = parseVotes(read('three-market-votes.json'))?.H?.inputs
+    const hkPe = inputs?.pe.value
     if (hkPe != null) expect(screen.getByText(/亿牛网长史（1973 年起）已停更/)).toBeTruthy()
     else expect(screen.queryByText(/亿牛网长史（1973 年起）已停更/)).toBeNull()
+    const hibor = screen.getByText('HIBOR 1 个月', { selector: '.macro-cycle__rlabel' }).closest('li')!
+    expect(hibor.textContent).toContain('来源：香港金管局')
+    expect(hibor.textContent).toMatch(inputs?.rate.value == null ? /暂缺.*数据日期未知/ : /数据日期 \d{4}-\d{2}/)
+  })
+
+  it.each([
+    { month: '2026-12', rate: { date: '2026-12-31', value: 3.82405 }, expected: /3\.82%.*数据日期 2026-12-31/ },
+    { month: '2027-01', rate: { date: null, value: null }, expected: /暂缺.*数据日期未知/ },
+  ])('HIBOR 使用 $month 当月读数，缺失时不沿用上月日期', async ({ month, rate, expected }) => {
+    const snapshot = (month: string, rate: { date: string | null; value: number | null }) =>
+      ({ month, markets: { H: { votes: {}, inputs: { rate } } } })
+    const votes = {
+      current: snapshot(month, rate),
+      rows: [snapshot('2026-12', { date: '2026-12-31', value: 3.82405 })],
+    }
+    const fetchFile = globalThis.fetch
+    vi.stubGlobal('fetch', (url: string) => String(url).includes('three-market-votes.json')
+      ? Promise.resolve(Response.json(votes))
+      : fetchFile(url))
+    render(<MemoryRouter><CyclesView us={us} cn={cn} hk={hk} /></MemoryRouter>)
+    await screen.findByText(/南向成交（/)
+    const li = screen.getByText('HIBOR 1 个月', { selector: '.macro-cycle__rlabel' }).closest('li')!
+    expect(li.textContent).toMatch(expected)
+    expect(li.textContent).toContain('来源：香港金管局')
   })
 
   it('点选阶段按钮显示该阶段说明', async () => {
