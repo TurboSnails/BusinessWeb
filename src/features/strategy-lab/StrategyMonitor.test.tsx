@@ -39,8 +39,8 @@ function stubFetch(override?: Override): void {
 }
 
 /**
- * 宏观攻守每天更新「当月预估」：真实文件的读数日期会晚于固定的「今天」（2026-11-28），被判成「日期晚于应到交易日」。
- * 这里把当月预估日期冻结成 NOW 前一个交易日，并去掉 NOW 所在月之后的月度行，其余字段沿用真实文件（各用例都适用）。
+ * 日期和最终档位一起取自 NOW 前一个交易日的快照（17d5d7060），避免每日更新把新档位套在旧日期上。
+ * 月度行只保留到 NOW 所在月，其余字段沿用真实文件。
  */
 function frozenMacroPosture(path: string): Response | null {
   if (path !== 'data/macro-posture.json') return null
@@ -48,7 +48,8 @@ function frozenMacroPosture(path: string): Response | null {
   const month = NOW.toISOString().slice(0, 7)
   const live = body.backtest?.live
   const backtest = live ? { ...body.backtest, live: { ...live, rows: (live.rows ?? []).filter(r => !r.d || r.d <= month) } } : body.backtest
-  return new Response(JSON.stringify({ ...body, current: { ...body.current, asOf: '2026-11-27' }, backtest }), { status: 200, headers: { 'content-type': 'application/json' } })
+  const current = { ...body.current, asOf: '2026-11-27', final: { tier: 'lean-offense', equityShare: 0.85 } }
+  return new Response(JSON.stringify({ ...body, current, backtest }), { status: 200, headers: { 'content-type': 'application/json' } })
 }
 
 /** VT3 影子读数同理：当月读数日期冻结成 NOW 前一个交易日 */
@@ -110,7 +111,7 @@ describe('策略监控页签', () => {
     expect(statusOf('macro-posture')).toBe('ok')
     expect(statusOf('vol-target')).toBe('ok')
     expect(statusOf('etf-timing')).toBe('ok')
-    expect(screen.getByTestId('mon-latest-macro-posture').textContent).toContain('偏进攻')
+    expect(screen.getByTestId('mon-latest-macro-posture').textContent).toContain('2026-11-27：偏进攻，股票仓位为上限的 85%')
     // 2026-12 才开始的记录：未开始，不算滞后
     expect(statusOf('crypto-l039')).toBe('pending')
     expect(statusOf('erp-l057')).toBe('pending')
