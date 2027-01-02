@@ -73,7 +73,7 @@ describe('InvestHub', () => {
   it('首屏是今天的事与持仓概况，接着市场、个人工具、仓位规则，作者示例放在我的持仓，搜索不加载市场区', () => {
     const { container } = open()
     const market = container.querySelector('#invest-mandate')!
-    const personal = container.querySelector('#invest-overview')!
+    const personal = container.querySelector<HTMLElement>('#invest-overview')!
     expect(container.querySelector('#invest-portfolio')).toBeNull()
     const order = [screen.getByRole('navigation', { name: '投资分类' }), container.querySelector('.rf-hero')!,
       container.querySelector('.hm-panel')!, personal, container.querySelector('#invest-position-rules')!]
@@ -82,10 +82,16 @@ describe('InvestHub', () => {
     expect(screen.getByRole('link', { name: '打开每日决策' }).getAttribute('href')).toBe('/invest/daily')
     expect(market.querySelector('a[href="/invest/dashboard"]')).toBeTruthy()
     expect(market.querySelector('a[href="/invest/strategy"]')).toBeTruthy()
-    expect(personal.querySelector('details')).toBeNull()
+    for (const title of ['我的持仓账本', '收益归因', '个人决策质量', '财报验证']) {
+      expect(within(personal).getByText(title).closest('details')).toBeNull()
+    }
+    const tools = within(personal).getByText('组合风险、计划、测算与策略').closest('details')!
+    if (!tools.open) fireEvent.click(tools.querySelector('summary')!)
+    expect(tools.open).toBe(true)
+    expect(within(tools).getByRole('link', { name: '我的策略' }).getAttribute('href')).toBe('/invest/my-rules')
     expect(screen.getByText('我的持仓账本').closest('a')?.getAttribute('href')).toBe('/invest/returns')
     expect(screen.getByText('策略失效监测').closest('a')?.getAttribute('href')).toBe('/invest/strategy-health')
-    expect(screen.getByText('组合底层风险').closest('a')?.getAttribute('href')).toBe('/invest/portfolio-risk')
+    expect(within(tools).getByRole('link', { name: '组合底层风险' }).getAttribute('href')).toBe('/invest/portfolio-risk')
     expect(screen.getByText('财报验证').closest('a')?.getAttribute('href')).toBe('/invest/decision-quality')
     expect(screen.queryByText('因子实验室')).toBeNull()
     fireEvent.change(screen.getByRole('searchbox'), {target:{value:'财报验证'}})
