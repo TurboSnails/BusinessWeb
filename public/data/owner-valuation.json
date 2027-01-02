@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2027-01-02T03:09:01.413Z",
+ "generatedAt": "2027-01-02T16:59:37.339Z",
  "asOf": "2027-01-02",
  "sources": {
   "prices": "组合行情已确认的拆股调整后收盘价，交易日见每只股票的 priceAsOf",
@@ -84,7 +84,7 @@
    "priceAsOf": "2026-12-31",
    "fundamentalsAsOf": "2027-01-02",
    "trailingEps": 19.16,
-   "forwardEps": 24.2758,
+   "forwardEps": 24.2745,
    "nextEarnings": "2027-01-27",
    "nextEarningsEstimate": true
   },
