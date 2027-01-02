@@ -1,3 +1,4 @@
+import { isReport } from "./storage";
 import type { Backend, SecurityIdentity, ValuationReport } from "./types";
 
 // 估值页的会话状态：离开页面再回来时恢复「正在运行的任务」和「最近一次结果」。
@@ -24,8 +25,9 @@ function write(key: string, value: string | null) {
   try {
     if (value === null) sessionStorage.removeItem(key);
     else sessionStorage.setItem(key, value);
+    return true;
   } catch {
-    /* 隐私模式或存储已满：恢复功能可选，不影响估值本身 */
+    return false; // 隐私模式或存储已满：恢复功能可选，不影响估值本身
   }
 }
 
@@ -49,7 +51,7 @@ export function loadRunning(): RunningJob | null {
 export const clearRunning = () => write(RUNNING, null);
 
 export function saveLast(report: ValuationReport) {
-  write(LAST, JSON.stringify(report));
+  return write(LAST, JSON.stringify(report));
 }
 
 export function loadLast(): ValuationReport | null {
@@ -57,7 +59,7 @@ export function loadLast(): ValuationReport | null {
   if (!raw) return null;
   try {
     const value = JSON.parse(raw);
-    return value?.snapshot?.security?.code ? (value as ValuationReport) : null;
+    return isReport(value) ? value : null;
   } catch {
     return null;
   }

@@ -11,7 +11,7 @@
 import { resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { parseAnalystData } from '../server/stockLookup.mjs'
-import { writeJsonIfChanged } from './lib/json-io.mjs'
+import { readJson, writeJsonIfChanged } from './lib/json-io.mjs'
 import { envelopeFor } from './lib/dataset-specs.mjs'
 import { daysBetween, loadLibrary, mapPool, nyDate, yahooJson, yahooSession } from './lib/us-daily-common.mjs'
 
@@ -102,6 +102,14 @@ export const tooManyFailures = (failed, universe) => universe === 0 || failed / 
 /** 覆盖很多只却一条评级都没有：源站对云端 IP 返回空历史时会这样（2026-11-29 GitHub 运行即如此），不能覆盖原文件 */
 export const suspiciousEmpty = (rowCount, universe) => rowCount === 0 && universe >= 50
 
+// 单只没有历史可能是新上市或无人覆盖；全库统计时，与网络失败合并检查可用覆盖率。
+export const missingCoverage = (empty, failed, total) => total >= 50 && tooManyFailures(empty + failed, total)
+
+export function checkObservation(asOf, previous, today) {
+  if (!asOf || asOf > today || (previous && asOf < previous))
+    throw new Error(`评级观测日 ${asOf} 无效、超前或倒退，保留原文件（${previous ?? '无'}）`)
+}
+
 async function main() {
   const args = process.argv.slice(2)
   const out = args.includes('--out') ? resolve(args[args.indexOf('--out') + 1]) : OUT
@@ -113,11 +121,13 @@ async function main() {
   const session = await yahooSession()
   const failedSymbols = []
   const failures = []
+  let emptyHistory = 0
   const perTicker = await mapPool(library, 4, async ([code]) => {
     try {
       const json = await yahooJson(session, `https://query2.finance.yahoo.com/v10/finance/quoteSummary/${encodeURIComponent(yahooSymbol(code))}?modules=upgradeDowngradeHistory`, { timeoutMs: 15_000, retries: 2 })
       const result = json?.quoteSummary?.result?.[0]
       if (!result) throw new Error('无结果')
+      if (!result.upgradeDowngradeHistory?.history?.length) emptyHistory++
       return ratingRows(code, result, { since })
     } catch (error) {
       failedSymbols.push(code)
@@ -127,16 +137,20 @@ async function main() {
   })
   const failed = failedSymbols.length
   const rows = perTicker.flat()
-  console.log(`覆盖 ${library.length} 只，失败 ${failed} 只，窗口内 ${rows.length} 条（自 ${since}）`)
+  console.log(`覆盖 ${library.length} 只，失败 ${failed} 只，空历史 ${emptyHistory} 只，窗口内 ${rows.length} 条（自 ${since}）`)
   if (failures.length) console.error(failures.join('\n'))
   if (tooManyFailures(failed, library.length)) { console.error('失败占比过高，保留原文件'); process.exit(1) }
-  if (suspiciousEmpty(rows.length, library.length)) {
+  const missing = missingCoverage(emptyHistory, failed, library.length)
+  if (missing || suspiciousEmpty(rows.length, library.length)) {
     // Yahoo 对云端机房 IP 返回空评级历史（2026-11-19 起 GitHub 运行器每次如此；本机家用网络正常，由 szse-local-refresh.sh 每日补跑）。
     // 云端设 ANALYST_RATINGS_EMPTY_OK=1：只打警告、不判失败，避免工作流天天标红；数据是否过期由 data-freshness 巡检兜底。
-    if (process.env.ANALYST_RATINGS_EMPTY_OK === '1') { console.log('::warning::窗口内一条评级都没有（Yahoo 对云端 IP 返回空历史），保留原文件，等本机刷新'); return }
-    console.error('窗口内一条评级都没有，疑似源站返回空历史，保留原文件'); process.exit(1)
+    const reason = missing ? '评级历史缺失过多，疑似源站异常' : '窗口内没有评级变动'
+    const warning = `${now.toISOString()} ${reason}（空历史 ${emptyHistory} 只，失败 ${failed} 只），保留原文件`
+    if (process.env.ANALYST_RATINGS_EMPTY_OK === '1') { console.log(`::warning::${warning}，等本机刷新`); return }
+    throw new Error(warning)
   }
   const snapshot = buildSnapshot({ rows, library: libraryMap, universe: library.length, failed, failedSymbols, requested: library.map(([code]) => code), fetchedAt: now.toISOString() })
+  checkObservation(snapshot.asOf, readJson(out, null)?.asOf, nyDate(now))
   if (daysBetween(snapshot.asOf ?? since, nyDate(now)) > 7) console.error(`警告：最新评级日期 ${snapshot.asOf} 偏旧`)
   // 加统一外壳（规则见 scripts/lib/dataset-specs/us.mjs）；除时间戳外没变不写
   console.log(writeJsonIfChanged(out, envelopeFor('us-analyst-ratings.json', snapshot)) ? `已写入 ${out}（观测日 ${snapshot.asOf}）` : '内容未变')

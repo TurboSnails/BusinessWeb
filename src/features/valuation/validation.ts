@@ -11,7 +11,9 @@ export function validateSnapshot(
     typeof v.security.code !== "string" ||
     typeof v.security.name !== "string" ||
     typeof v.security.exchange !== "string" ||
+    typeof v.security.quoteCurrency !== "string" ||
     !v.security.quoteCurrency ||
+    typeof v.asOf !== "string" ||
     !v.asOf ||
     !v.facts ||
     !Array.isArray(v.sources) ||
@@ -29,12 +31,18 @@ export function validateSnapshot(
     return { ok: false, errors: ["财务快照结构无效"] };
   const ids = new Set(v.sources.map((s) => s.id));
   const errors = Object.entries(v.facts).flatMap(([key, f]) =>
-    !f ||
+    !f || typeof f !== "object" ||
     (f.value !== null && !Number.isFinite(f.value)) ||
     !ids.has(f.sourceId) ||
+    (f.currency != null && typeof f.currency !== "string") ||
+    ("note" in f && f.note != null && typeof f.note !== "string") ||
+    typeof f.unit !== "string" ||
     !f.unit ||
+    typeof f.basis !== "string" ||
     !f.basis ||
+    typeof f.periodEnd !== "string" ||
     !f.periodEnd ||
+    typeof f.retrievedAt !== "string" ||
     !f.retrievedAt
       ? [`${key}: 指标或来源无效`]
       : [],

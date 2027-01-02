@@ -1,7 +1,9 @@
 import React, { useRef, useState } from 'react'
+import { recordExport } from './reminder'
 import { labelForKey } from './keys'
 import {
   applyRestore,
+  collectPersonalItems,
   backupFilename,
   buildLocalBackup,
   downloadJson,
@@ -27,37 +29,50 @@ export default function LocalBackupPanel(): JSX.Element {
   const fileRef = useRef<HTMLInputElement>(null)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
-  const [pending, setPending] = useState<{ backup: LocalBackupFile; rows: RestoreRow[] } | null>(null)
+  const [pending, setPending] = useState<{ backup: LocalBackupFile; rows: RestoreRow[]; before: Record<string, string> } | null>(null)
 
   const exportNow = (): void => {
     setError(''); setNotice('')
     const storage = safeStorage()
     if (!storage) { setError('本机存储不可用'); return }
-    const backup = buildLocalBackup(storage, window.location.origin)
-    downloadJson(backupFilename(), serializeLocalBackup(backup))
-    setNotice(`已导出 ${Object.keys(backup.items).length} 个键`)
+    try {
+      const backup = buildLocalBackup(storage, window.location.origin)
+      downloadJson(backupFilename(), serializeLocalBackup(backup))
+      recordExport(storage, backup.exportedAt)
+      setNotice(`已请求下载 ${Object.keys(backup.items).length} 项记录，请确认文件已保存。备份含个人记录，请妥善保管。`)
+    } catch { setError('无法导出本机记录，请检查浏览器存储及下载权限。') }
   }
 
   const onPick = async (file: File | undefined): Promise<void> => {
     setError(''); setNotice(''); setPending(null)
     if (!file) return
-    const parsed = parseLocalBackup(await file.text())
-    if (!parsed.ok) { setError(parsed.message); return }
-    const storage = safeStorage()
-    if (!storage) { setError('本机存储不可用'); return }
-    setPending({ backup: parsed.backup, rows: planRestore(parsed.backup, storage) })
+    try {
+      const parsed = parseLocalBackup(await file.text())
+      if (!parsed.ok) { setError(parsed.message); return }
+      const storage = safeStorage()
+      if (!storage) { setError('本机存储不可用'); return }
+      setPending({ backup: parsed.backup, rows: planRestore(parsed.backup, storage), before: collectPersonalItems(storage) })
+    } catch { setError('无法读取备份文件或本机记录。') }
   }
 
   const confirmRestore = (): void => {
     if (!pending) return
     const storage = safeStorage()
     if (!storage) { setError('本机存储不可用'); return }
-    const snapshot = buildLocalBackup(storage, window.location.origin)
-    downloadJson(backupFilename(), serializeLocalBackup(snapshot))
-    const { failed } = applyRestore(storage, pending.backup)
     setPending(null)
-    if (failed.length) setError(`以下键写入失败：${failed.join('、')}`)
-    else setNotice('已按备份恢复。本机多出来的键未删除。')
+    setError(''); setNotice('')
+    try {
+      const snapshot = buildLocalBackup(storage, window.location.origin)
+      if (Object.keys(pending.backup.items).some(key => snapshot.items[key] !== pending.before[key])) {
+        setError('预览后本机记录发生变化，未恢复。请重新选择备份核对。')
+        return
+      }
+      downloadJson('before-restore-' + backupFilename(), serializeLocalBackup(snapshot))
+      const { failed, rollbackFailed } = applyRestore(storage, pending.backup)
+      if (rollbackFailed.length) setError('恢复中断，以下记录未能还原，请核对恢复前快照：' + rollbackFailed.join('、'))
+      else if (failed.length) setError('恢复失败，已撤销本次写入。请检查存储空间和权限：' + failed.join('、'))
+      else setNotice('已按备份恢复。本机多出来的键未删除。请刷新已打开的页面。')
+    } catch { setError('无法生成恢复前快照，已停止恢复。') }
   }
 
   return (
@@ -72,7 +87,7 @@ export default function LocalBackupPanel(): JSX.Element {
       </div>
       {pending && (
         <div className="local-backup__preview">
-          <p>恢复前会先自动下载当前快照。请核对每个键：</p>
+          <p>确认恢复时会请求下载当前快照。若有重要记录，请先单独导出并确认文件已保存。</p>
           <ul>
             {pending.rows.map(row => (
               <li key={`${row.action}:${row.key}`}>

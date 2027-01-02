@@ -136,3 +136,20 @@ it('浏览器返回后按新 URL 同步，不留旧条件', async () => {
   expect(screen.getByRole('button', { name: /^全部 / }).getAttribute('aria-pressed')).toBe('true')
   expect(screen.queryByRole('button', { name: '清除筛选' })).toBeNull()
 })
+
+it('从首页直达重复错误，切换筛选清除标签，保留其他参数', () => {
+  const router = mount('/?from=home&mistake=evidence')
+  expect(screen.getByRole('heading', {name: '忽略反面证据 · 2 条决策'})).toBeTruthy()
+  expect(screen.getAllByRole('article')).toHaveLength(2)
+  fireEvent.click(screen.getByRole('button',{ name:/^偏离计划 / }))
+  expect(router.state.location.search).toBe('?from=home&filter=deviated')
+  expect(screen.getAllByRole('article')).toHaveLength(1)
+})
+
+it('错误标签只读白名单，财报验证优先', () => {
+  const router = mount('/?mistake=constructor')
+  expect(router.state.location.search).toBe('')
+  cleanup()
+  const both = mount('/?mistake=evidence&check=all')
+  expect(both.state.location.search).toBe('?check=all')
+})

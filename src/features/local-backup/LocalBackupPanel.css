@@ -5,5 +5,5 @@
 .local-backup__preview { margin: var(--space-3) 0; padding: 12px 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-card); }
 .local-backup__preview ul { margin: 8px 0 12px; padding: 0; list-style: none; }
 .local-backup__preview li { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border-subtle); }
-.local-backup__preview code { color: var(--text-secondary); font-size: 0.85rem; }
+.local-backup__preview code { overflow-wrap: anywhere; color: var(--text-secondary); font-size: 0.85rem; }
 .local-backup__error { color: var(--up-ink); }

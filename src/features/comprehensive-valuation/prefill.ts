@@ -28,7 +28,7 @@ export function parseCompanyPrefill(marketRaw: string | null, codeRaw: string | 
     ok: true,
     market: m,
     code: canonical,
-    company: `${MARKET_LABEL[m]} ${canonical}`,
+    company: `${m === 'us' ? '美股' : MARKET_LABEL[m]} ${canonical}`,
     currency: CURRENCY[venueOf(m)],
   }
 }

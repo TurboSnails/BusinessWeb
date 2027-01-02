@@ -222,9 +222,11 @@ async function main() {
       if (!universeOk(n, ref)) { log(`⚠ ${ex} ${d} 只有 ${n} 条（参照 ${ref ?? '无'}），视为不完整`); delete got[d] }
     }
   }
-  if (!sse[asOf]) { log(`上交所 ${asOf} ETF 份额尚未公布或不完整，不写文件`); return }
+  // 本机采集器需要区分“沿用旧文件”和“取得目标日数据”。不改变云端的延迟发布策略。
+  const pending = () => { if (process.env.SZSE_TEMP_TREE) process.exitCode = 2 }
+  if (!sse[asOf]) { pending(); log(`上交所 ${asOf} ETF 份额尚未公布或不完整，不写文件`); return }
   // 深交所可达但目标日未公布/不完整：照旧等下次；不可达：降级发布（沪市当日 + 深市缺席说明）
-  if (!szse[asOf] && !szseErr) { log(`深交所 ${asOf} ETF 份额尚未公布或不完整，不写文件`); return }
+  if (!szse[asOf] && !szseErr) { pending(); log(`深交所 ${asOf} ETF 份额尚未公布或不完整，不写文件`); return }
   // 同日存档里已有深交所数据（如境内先跑过）时照常使用
   const szseOk = !!szse[asOf] || !!days[asOf]?.src?.szse
   if (!szseOk) {
@@ -307,7 +309,7 @@ async function main() {
   const keep = new Set(tradingDaysBack(asOf, KEEP))
   for (const f of fs.existsSync(DAYS_DIR) ? fs.readdirSync(DAYS_DIR) : []) if (!keepArchive(f.replace(/\.json$/, ''), asOf, keep)) fs.unlinkSync(path.join(DAYS_DIR, f))
   writeJson(META, meta)
-  if (!shouldReplace(published, { asOf, quality })) { log(`保留已发布的 ${published.asOf}（${JSON.stringify(published.quality ?? null)}），本次 ${asOf}（${JSON.stringify(quality)}）不替换公开文件`); return }
+  if (!shouldReplace(published, { asOf, quality })) { if (published.asOf < asOf) pending(); log(`保留已发布的 ${published.asOf}（${JSON.stringify(published.quality ?? null)}），本次 ${asOf}（${JSON.stringify(quality)}）不替换公开文件`); return }
   writeDatasetFile(OUT, data) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
   log(`写盘完成 ${asOf}：宽基当日 ${broad.total.flow1 === null ? '—' : (broad.total.flow1 / 1e8).toFixed(2)} 亿，全市场 ${market.n} 只`)
 }

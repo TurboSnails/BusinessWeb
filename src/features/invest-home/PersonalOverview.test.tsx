@@ -100,3 +100,12 @@ it('持仓占总资产，期末与基准同窗，不泄露金额，过期提示�
   expect(summary).toMatch(/2026-12-01.*估值待更新.*[+]11.11%.*80.0%.*20.0%/)
   expect(summary).not.toMatch(/PRIVATE|8000|9000|10,000/)
 })
+
+it('反复出现的问题直达原始决策，有记录才提示备份，次要工具可展开',()=>{
+  const {items,book}=example()
+  saveBook(book,null)
+  mount({status:'ok',items})
+  expect(link('忽略反面证据 · 2 条决策')).toBe('/invest/decision-quality?mistake=evidence')
+  expect(link('备份本机记录')).toBe('/about#local-backup')
+  expect(screen.getByText('组合风险、计划、测算与策略').closest('details')?.open).toBe(false)
+})

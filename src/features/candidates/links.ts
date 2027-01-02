@@ -25,9 +25,7 @@ export const valuationLink = (market: CandidateMarket, code: string): string =>
 export const dcfLink = (market: CandidateMarket, code: string, name: string, price?: number | null): string =>
   buildDcfLink({ company: name, code, researchMarket: market, price })
 
-/** 综合估值保留研究池分组（含 adr / ndx），页面按主键识别同一证券 */
-export const comprehensiveValuationLink = (market: CandidateMarket, code: string): string =>
-  `/invest/comprehensive-valuation?${new URLSearchParams({ market, code })}`
+export { comprehensiveValuationLink } from '../comprehensive-valuation/links'
 
 /** 网格只支持沪深 6 位代码（个股与场内 ETF） */
 export const gridSupported = (market: CandidateMarket, code: string): boolean => market === 'cn' && /^\d{6}$/.test(code.trim())

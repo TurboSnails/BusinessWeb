@@ -52,7 +52,7 @@ import { buildDcfLink, dcfMarketOf } from '../features/dcf'
 import QuickDcf from '../components/QuickDcf'
 import { CompanyValuationDetail } from '../features/company-valuation/CompanyValuation'
 import { STATUS_LABEL, valuationReliability } from '../features/company-valuation/model'
-import { loadDraft } from '../features/comprehensive-valuation/draft'
+import { companyDraft } from '../features/comprehensive-valuation/draft'
 import { companyValuationSources } from '../features/valuation-reconcile/sources'
 import { GRADE_LABEL, reconcileValuations } from '../features/valuation-reconcile/reconcile'
 import ReconcileCard from '../features/valuation-reconcile/ReconcileCard'
@@ -363,7 +363,7 @@ export default function CompanyDetail(): JSX.Element {
   const progress = toolProgress(company.market, company.code, tools)
   const refreshedQuote = company.marketRefresh?.tradability === 'unverified' ? undefined : company.marketRefresh
   const reliability = company.valuation ? valuationReliability(company.valuation, refreshedQuote) : null
-  const draft = typeof window !== 'undefined' ? loadDraft() : null
+  const draft = typeof window !== 'undefined' ? companyDraft(company.market, company.code) : null
   // 与信号汇总同一条规则：自动 DCF 不参与、或研究三情景早于财报时，对账表仍列出但不计权、不算方向
   const dcfExcluded = autoDcfExclusion(dcfSummary)
   const valuationReconcile = reconcileValuations(

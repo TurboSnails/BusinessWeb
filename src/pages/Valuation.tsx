@@ -7,7 +7,8 @@ import type { BridgeState } from "../services/localBridge";
 import { Page } from '../components/ui'
 import PlainCard from '../components/PlainCard'
 import PlainFold from '../components/PlainFold'
-import { useCallback, useEffect, useRef, useState } from "react";
+import { laterPeriod, presentValue } from "../features/valuation/compareValues";
+import { useCallback, useMemo, useEffect, useRef, useState } from "react";
 import { PageTitle } from "../components/ui/PageTabs";
 import { Link, useSearchParams } from "react-router-dom";
 import { dcfLinkFromValuationQuery } from "../features/dcf/prefill";
@@ -31,7 +32,9 @@ import {
   hostedPage,
 } from "../services/valuationApi";
 import {
-  loadReports,
+  loadReportArchive,
+  reportIdentity,
+  removeStandaloneReport,
   METHODS,
   METHOD_LABELS,
   importReport,
@@ -44,6 +47,7 @@ import type {
   ValuationReport,
   FinancialSnapshot,
 } from "../features/valuation";
+import { ReportDifferences } from "../components/valuation/ReportReview";
 import Results from "../components/valuation/Results";
 import {
   STEPS,
@@ -118,22 +122,32 @@ function ValuationWorkspace({ market, code }: { market: string; code: string }) 
     [snapshot, setSnapshot] = useState<FinancialSnapshot | null>(
       restored.last?.snapshot ?? null,
     ),
-    [saved, setSaved] = useState(loadReports),
+    [archive, setArchive] = useState(loadReportArchive),
+    [archiveQuery, setArchiveQuery] = useState(""),
+    [limit, setLimit] = useState(10),
+    [archiveMessage, setArchiveMessage] = useState(""),
     [searching, setSearching] = useState(false),
     [importing, setImporting] = useState(false),
     [draft, setDraft] = useState(""),
     [previousRun, setPreviousRun] = useState<ValuationReport | null>(null),
-    [compare, setCompare] = useState<ValuationReport | null>(null);
+    [selected, setCompare] = useState<ValuationReport | null>(null);
   const mounted = useRef(false),
     stop = useRef<(() => void) | null>(null),
     connection = useRef(0);
   const installed = backends.some(b => b.id === backend && b.installed);
   const options = useModelOptions(backend, connected && installed && !scanning);
   const { model, models, manual, modelId } = options;
-  const history = previousRun ? [previousRun, ...saved.filter(r => r.createdAt !== previousRun.createdAt)] : saved;
+  const saved = archive.reports;
+  const refreshArchive = () => setArchive(loadReportArchive());
+  const filtered = useMemo(() => saved.filter(r =>
+    [r.snapshot.security.name, r.snapshot.security.code, r.backend, r.requestedModelId, r.resolvedModelId, r.createdAt, new Date(r.createdAt).toLocaleString("zh-CN")]
+      .join(" ").toLowerCase().includes(archiveQuery.trim().toLowerCase())), [archiveQuery, saved]);
+  const history = previousRun ? [previousRun, ...saved.filter(r => reportIdentity(r) !== reportIdentity(previousRun))] : saved;
   const comparable = report ? history.filter(r => r.createdAt !== report.createdAt &&
     r.snapshot.security.code === report.snapshot.security.code &&
     r.snapshot.security.market === report.snapshot.security.market) : [];
+  const newer = report ? laterPeriod(report, comparable) : null;
+  const compare = comparable.find(r => r.createdAt === selected?.createdAt);
   const canStart = connected && installed && !!modelId && !!security && !restored.otherJob && !busy && !searching && !importing;
 
   useEffect(() => {
@@ -767,11 +781,15 @@ function ValuationWorkspace({ market, code }: { market: string; code: string }) 
           </section>
         )}
         <section className="valuation-card valuation-archive">
+          {(archive.unavailable || archive.corrupt > 0) && <p role="alert">
+            {archive.unavailable ? "本机存储读取受限，历史可能不完整。" : `有 ${archive.corrupt} 项记录损坏或冲突，已保留原文。`}
+            <Link to="/about#local-backup">备份本机记录</Link>
+          </p>}
           <details>
             <summary>历史报告与补充数据</summary>
             <fieldset disabled={busy || searching || importing}>
               <div className="valuation-actions">
-                <button onClick={() => setSaved(loadReports())}>刷新历史报告</button>
+                <button onClick={refreshArchive}>刷新历史报告</button>
                 <label>
                   导入报告
                   <input
@@ -794,11 +812,26 @@ function ValuationWorkspace({ market, code }: { market: string; code: string }) 
                   />
                 </label>
               </div>
-              {saved.map((r, i) => (
-                <button key={i} onClick={() => showReport(r)}>
-                  {r.snapshot.security.name} · {r.requestedModelId} · {r.createdAt.slice(0, 10)}
-                </button>
+              {saved.length > 0 && <label>搜索本机报告（{filtered.length} / {saved.length}）
+                <input type="search" placeholder="名称、代码、模型或日期" value={archiveQuery}
+                  onChange={e => { setArchiveQuery(e.target.value); setLimit(10); }} />
+              </label>}
+              {saved.length > 0 && <small>报告正文共约 {Math.ceil(archive.characters / 1024)} 千字符。
+                <Link to="/about#local-backup">清理前请先备份</Link></small>}
+              {archiveMessage && <p role="status">{archiveMessage}</p>}
+              {filtered.slice(0, limit).map(r => (
+                <div className="valuation-history-row" key={reportIdentity(r)}>
+                  <button onClick={() => showReport(r)}>
+                    {r.snapshot.security.name} · {r.backend} / {r.resolvedModelId || r.requestedModelId} · {new Date(r.createdAt).toLocaleString("zh-CN")}
+                  </button>
+                  {archive.standalone.has(reportIdentity(r)) && <button onClick={() => {
+                    if (!window.confirm(`确认已备份并移除「${r.snapshot.security.name}」${new Date(r.createdAt).toLocaleString("zh-CN")} 的本机历史报告？此操作无法撤销。`)) return;
+                    setArchiveMessage(removeStandaloneReport(r) ?? "已移除本机历史报告。");
+                    refreshArchive();
+                  }}>移除</button>}
+                </div>
               ))}
+              {filtered.length > limit && <button onClick={() => setLimit(limit + 10)}>再显示 10 份报告</button>}
               <p>自动数据不足时，可补充带来源的财务快照 JSON。金额使用基础货币单位，并保留字段期间与来源。</p>
               <textarea
                 aria-label="补充财务快照"
@@ -846,6 +879,10 @@ function ValuationWorkspace({ market, code }: { market: string; code: string }) 
             {comparable.length > 0 && (
               <section className="valuation-card">
                 <h2>模型结果对比</h2>
+                {newer && <p>
+                  本机另一份报告的营收期末已更新至 {newer.snapshot.facts.revenue.periodEnd}，当前为 {report.snapshot.facts.revenue.periodEnd}。
+                  <button onClick={() => setCompare(newer)}>对比更新期数据</button>
+                </p>}
                 <select
                   aria-label="对比历史报告"
                   value={compare?.createdAt || ""}
@@ -854,47 +891,55 @@ function ValuationWorkspace({ market, code }: { market: string; code: string }) 
                   <option value="">选择同一家公司的报告</option>
                   {comparable.map((r) => (
                     <option key={r.createdAt} value={r.createdAt}>
-                      {r.backend} / {r.requestedModelId} · {r.createdAt}
+                      {r.backend} / {r.resolvedModelId || r.requestedModelId} · {new Date(r.createdAt).toLocaleString("zh-CN")}
                     </option>
                   ))}
                 </select>
-                {compare && comparable.includes(compare) && (
+                {compare && (
                   <>
                     <p>
                       {JSON.stringify(compare.snapshot) === JSON.stringify(report.snapshot)
-                        ? "两份报告使用同一财务快照"
-                        : "财务快照有差异，请结合数据日期与口径比较"}
+                        ? compare.assumptions.scenarios.base.year === report.assumptions.scenarios.base.year
+                          ? "两份报告使用同一财务快照"
+                          : "基准情景预测年份不同，未判断估值分歧。"
+                        : "财务快照有差异，未判断估值分歧。请核对数据日期与口径。"}
                     </p>
-                    <div className="valuation-table-wrap">
-                      <table>
-                        <thead>
-                          <tr>
-                            <th>基准情景</th>
-                            <th>
-                              {report.backend} / {report.requestedModelId}
-                            </th>
-                            <th>
-                              {compare.backend} / {compare.requestedModelId}
-                            </th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {METHODS.map((m) => (
-                            <tr key={m}>
-                              <th>{METHOD_LABELS[m]}</th>
-                              <td>{report.results.base[m].price?.toFixed(2) ?? "不可计算"}</td>
-                              <td>{compare.results.base[m].price?.toFixed(2) ?? "不可计算"}</td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
+                    <ReportDifferences previous={compare} current={report} adjusted={!!original && original !== report} />
+                    {compare.snapshot.security.quoteCurrency === report.snapshot.security.quoteCurrency &&
+                      compare.assumptions.scenarios.base.year === report.assumptions.scenarios.base.year && (
+                        <div className="valuation-table-wrap">
+                          <table>
+                            <thead>
+                              <tr>
+                                <th>基准情景现值（{report.snapshot.security.quoteCurrency}）</th>
+                                <th>
+                                  {report.backend} / {report.resolvedModelId || report.requestedModelId} · {report.snapshot.asOf}
+                                </th>
+                                <th>
+                                  {compare.backend} / {compare.resolvedModelId || compare.requestedModelId} · {compare.snapshot.asOf}
+                                </th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {METHODS.map((m) => (
+                                <tr key={m}>
+                                  <th>{METHOD_LABELS[m]}</th>
+                                  <td>{presentValue(report, m)?.toFixed(2) ?? "无可用现值"}</td>
+                                  <td>{presentValue(compare, m)?.toFixed(2) ?? "无可用现值"}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      )}
                   </>
                 )}
               </section>
             )}
             <Results
-              key={original?.createdAt}
+              key={original && reportIdentity(original)}
+              onSaved={refreshArchive}
+              originalCreatedAt={original?.createdAt}
               report={report}
               onReset={original && original !== report ? () => showReport(original) : undefined}
               onChange={(value) => {

@@ -161,6 +161,12 @@ it("估值完成后离开再回来，仍显示刚才的结果", async () => {
   render(<MemoryRouter><Valuation /></MemoryRouter>);
   expect(screen.getByText(/已选择 AAPL/)).toBeTruthy();
   expect((screen.getByLabelText("公司名称或代码") as HTMLInputElement).value).toBe("AAPL");
+  const link = screen.getByRole('link', { name: /到综合估值比较/ })
+  expect(link.getAttribute('href')).toBe('/invest/comprehensive-valuation?market=us&code=AAPL')
+  const denied = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('quota') })
+  fireEvent.click(link)
+  expect(screen.getByText(/无法暂存报告/)).toBeTruthy()
+  denied.mockRestore()
   expect(screen.queryByText("已取得的财务资料")).toBeNull(); // 有结果时显示结果而不是中间资料
   vi.unstubAllGlobals();
   sessionStorage.clear();

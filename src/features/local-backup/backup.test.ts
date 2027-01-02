@@ -64,7 +64,31 @@ describe('export / parse / restore', () => {
     const original = storage.setItem.bind(storage)
     storage.setItem = (key, value) => { if (key === 'rn-decision-quality-v1') throw new Error('quota'); original(key, value) }
     expect(applyRestore(storage, parsed.backup).failed).toEqual(['rn-decision-quality-v1'])
-    expect(storage.getItem('rn-candidates')).toBe('[{"x":1}]')
+    expect(storage.getItem('rn-candidates')).toBe('[]')
     expect(storage.getItem('life-weekly-review-v1')).toBe('{"version":1,"weeks":{}}')
   })
+})
+
+it('中途失败移除新增项，回滚被阻止时列出受影响的记录', () => {
+  const storage = memoryStorage()
+  const backup = buildLocalBackup(memoryStorage({ 'rn-candidates': '[1]', 'life-weekly-review-v1': '{}' }), 'origin')
+  const set = storage.setItem.bind(storage)
+  storage.setItem = (k, v) => { if (k === 'life-weekly-review-v1') throw Error(); set(k,v) }
+  expect(applyRestore(storage, backup)).toEqual({ failed: ['life-weekly-review-v1'], rollbackFailed: [] })
+  expect(storage.length).toBe(0)
+  storage.removeItem = () => { throw Error() }
+  expect(applyRestore(storage, backup).rollbackFailed).toEqual(['rn-candidates'])
+})
+
+import { backupReminder, recordExport } from './reminder'
+it('仅有记录才提醒，手动导出后 30 天再提示，导出时间不随备份迁移', () => {
+  localStorage.clear()
+  expect(backupReminder(false)).toBeNull()
+  localStorage.setItem('businessweb.valuation.report.v2:one', '{}')
+  expect(backupReminder(false)).toBeTruthy()
+  recordExport(localStorage, '2026-01-01T00:00:00Z')
+  expect(backupReminder(true, Date.parse('2026-01-30'))).toBeNull()
+  expect(backupReminder(true, Date.parse('2026-01-31'))).toMatch(/30 天/)
+  expect(Object.keys(buildLocalBackup(localStorage, '').items)).toEqual(['businessweb.valuation.report.v2:one'])
+  localStorage.clear()
 })

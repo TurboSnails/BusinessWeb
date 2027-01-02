@@ -1,4 +1,9 @@
+import { useWide } from '../../hooks/useWide';
+import { comparableQuote, methodRange, presentValue, snapshotPrice } from '../../features/valuation/compareValues';
+import { ReviewNote } from "./ReportReview";
 import { useState } from "react";
+import { comprehensiveValuationLink } from '../../features/comprehensive-valuation/links';
+import { saveLast } from '../../features/valuation/session';
 import { Link } from 'react-router-dom';
 import {
   METHODS,
@@ -19,18 +24,28 @@ const fmt = (v: number | null | undefined) =>
   v == null ? "—" : v.toLocaleString("zh-CN", { maximumFractionDigits: 2 });
 export default function Results({
   report,
+  originalCreatedAt = report.createdAt,
   onChange,
   onReset,
+  onSaved,
 }: {
   report: ValuationReport;
+  /** 切换历史报告时重读笔记，调整同一份报告的假设时保留未保存的文字。 */
+  originalCreatedAt?: string;
+  onSaved?: () => void;
   onReset?: () => void;
   onChange: (report: ValuationReport) => void;
 }) {
   const [scenario, setScenario] = useState<ScenarioKey>("base"),
     [notice, setNotice] = useState("");
-  const calculated = METHODS.filter(m => report.results.base[m].price != null);
+  const wide = useWide();
+  const { market, code } = report.snapshot.security;
+  const conflicts = Object.keys(report.snapshot.facts).filter(key => report.snapshot.facts[key].status === 'conflict');
+  const calculated = METHODS.filter(m => report.assumptions.methodSuitability[m].applicable && report.results.base[m].status === "calculated" && report.results.base[m].price != null);
+  const range = methodRange(report);
+  const quote = comparableQuote(report);
   const current = report.assumptions.scenarios[scenario],
-    price = report.snapshot.facts.price?.value,
+    price = snapshotPrice(report),
     financial = report.snapshot.financial === true;
   function edit(key: keyof ScenarioAssumptions, value: string) {
     const assumptions = structuredClone(report.assumptions);
@@ -63,15 +78,21 @@ export default function Results({
             </h2>
             <p>
               {report.snapshot.asOf} · {report.snapshot.security.quoteCurrency}{" "}
-              · 现价 {fmt(price)} · {report.backend} / {report.resolvedModelId || (report.requestedModelId === "default" ? "CLI 默认模型" : report.requestedModelId)}
+              · 快照报价 {fmt(price)}{price !== null && "（" + report.snapshot.facts.price.periodEnd + "）"} · {report.backend} / {report.resolvedModelId || (report.requestedModelId === "default" ? "CLI 默认模型" : report.requestedModelId)}
               {onReset ? " · 用户调整" : ""}
             </p>
           </div>
           <div className="valuation-actions">
-            <Link to="/invest/comprehensive-valuation">到综合估值比较 PE / PEG / PB</Link>
+            <Link to={comprehensiveValuationLink(market, code)} onClick={event => {
+              if (!saveLast(report)) {
+                event.preventDefault();
+                setNotice("浏览器暂时无法暂存报告。请先导出 JSON，再到综合估值页导入。");
+              }
+            }}>到综合估值比较 PE / PEG / PB</Link>
             <button
               onClick={() => {
                 const r = saveReport(report);
+                if (r.ok) onSaved?.();
                 setNotice(
                   r.ok ? "报告已保存到本机浏览器" : r.error || "保存失败",
                 );
@@ -89,6 +110,18 @@ export default function Results({
           <strong>基准情景 · {calculated.length}/{METHODS.length} 种方法可计算</strong>
           {calculated.length ? calculated.map(m => METHOD_LABELS[m]).join("、") : "请查看下方各方法的限制，核对数据和假设。"}
         </p>
+        {quote === null && <p className="valuation-muted">{price === null
+          ? "缺少可核对的同币种报价或日期，已跳过报价比较。"
+          : "报价早于估值基准日超过 7 天，已跳过报价比较。"}</p>}
+        {range && <p className="valuation-muted">
+          基准情景下，正现值从 {METHOD_LABELS[range.low.method]} 的 {fmt(range.low.price)} 到 {METHOD_LABELS[range.high.method]} 的 {fmt(range.high.price)} {report.snapshot.security.quoteCurrency}。
+          多种方法可能共用假设，请核对下方输入。
+        </p>}
+        <nav className="valuation-actions" aria-label="复核本次估值">
+          <a href="#valuation-evidence">核对数据来源{report.snapshot.missing.length ? `（缺 ${report.snapshot.missing.length} 项）` : ""}</a>
+          <a href="#valuation-challenge">查看证伪条件</a>
+          <a href="#valuation-assumptions">调整假设</a>
+        </nav>
         <div className="valuation-table-wrap">
           <table className="valuation-scenarios">
             <thead>
@@ -162,17 +195,21 @@ export default function Results({
                     ) : (
                       SCENARIOS.map((k) => {
                         const r = report.results[k][m];
+                        const present = presentValue(report, m, k);
                         return (
                           <td key={k}>
                             <span className="valuation-scenario-name">
                               {scenarioNames[k]} · {report.assumptions.scenarios[k].year}
                             </span>
+                            {r.price !== null && m !== "dcf" && m !== "multistage" &&
+                              report.assumptions.scenarios[k].year > Number(report.snapshot.asOf.slice(0, 4)) &&
+                              <span>预测年价格（未折现）</span>}
                             <strong>{r.price === null ? "不可计算" : fmt(r.price)}</strong>
-                            {r.price !== null && price != null && price > 0 && (
-                              <span>{((r.price / price - 1) * 100).toFixed(1)}% 相对现价</span>
+                            {present !== null && present !== r.price && (
+                              <span>折现至基准日 {fmt(present)}</span>
                             )}
-                            {r.presentPrice != null && r.presentPrice !== r.price && (
-                              <span>折现至今日 {fmt(r.presentPrice)}</span>
+                            {present !== null && quote !== null && (
+                              <span>现值相对快照报价 {((present / quote - 1) * 100).toFixed(1)}%</span>
                             )}
                             <small>{r.reason}</small>
                             {r.terminalShare != null && <small>终值占比 {(r.terminalShare * 100).toFixed(1)}%</small>}
@@ -198,7 +235,7 @@ export default function Results({
       </section>
       <section className="valuation-card">
         <div className="valuation-section-head">
-          <h2>假设与敏感性</h2>
+          <h2 id="valuation-assumptions">假设与敏感性</h2>
           <select
             aria-label="编辑情景"
             value={scenario}
@@ -334,62 +371,77 @@ export default function Results({
         })}
       </section>
       <section className="valuation-card">
-        <h2>多维度分析</h2>
+        <h2 id="valuation-challenge">多维度分析</h2>
         <div className="valuation-analysis-grid">
           {report.assumptions.analysis.map((a, i) => (
             <article key={i}>
               <h3>{a.dimension}</h3>
               <p>{a.conclusion}</p>
-              <small>{a.evidence.join("；")}</small>
+              {a.evidence.length > 0 && <details className="valuation-evidence" open={wide}>
+                <summary>查看证据 · {a.evidence.length} 条</summary>
+                <ul>{a.evidence.map((entry, j) => <li key={j}>{entry}</li>)}</ul>
+              </details>}
+              <div className="valuation-actions">
+                {a.sourceIds.length ? [...new Set(a.sourceIds)].map(id => {
+                  const index = report.snapshot.sources.findIndex(s => s.id === id);
+                  return index < 0 ? <span key={id}>未找到来源 {id}</span> :
+                    <a key={id} href={`#valuation-source-${index}`}>来源 · {id}</a>;
+                }) : <span>未关联来源</span>}
+              </div>
               <p className="valuation-muted">证伪条件：{a.falsification}</p>
             </article>
           ))}
         </div>
+        <ReviewNote onSaved={onSaved} key={JSON.stringify([market, code, originalCreatedAt])} report={report} />
       </section>
       <section className="valuation-card">
-        <h2>数据、口径与来源</h2>
+        <h2 id="valuation-evidence">数据、口径与来源</h2>
         {report.snapshot.missing.length > 0 && (
           <div className="valuation-warning">
             数据缺口：{report.snapshot.missing.join("；")}
           </div>
         )}
-        <div className="valuation-table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>字段</th>
-                <th>值 / 单位</th>
-                <th>币种</th>
-                <th>期间 / 口径</th>
-                <th>来源</th>
-              </tr>
-            </thead>
-            <tbody>
-              {Object.entries(report.snapshot.facts).map(([key, f]) => (
-                <tr key={key}>
-                  <td>{key}</td>
-                  <td>
-                    {fmt(f.value)} / {f.unit}
-                  </td>
-                  <td>{f.currency || "—"}</td>
-                  <td>
-                    {f.periodEnd} / {f.basis}
-                    {(f as { note?: string }).note && (
-                      <div className="valuation-muted">
-                        {(f as { note?: string }).note}
-                      </div>
-                    )}
-                  </td>
-                  <td>{f.sourceId}</td>
+        {conflicts.length > 0 && <p className="valuation-warning">来源冲突，需复核：{conflicts.join('、')}</p>}
+        <details className="valuation-evidence" open={wide}>
+          <summary>财务明细 · {Object.keys(report.snapshot.facts).length} 个字段</summary>
+          <div className="valuation-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>字段</th>
+                  <th>值 / 单位</th>
+                  <th>币种</th>
+                  <th>期间 / 口径</th>
+                  <th>来源</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {Object.entries(report.snapshot.facts).map(([key, f]) => (
+                  <tr key={key}>
+                    <td>{key}</td>
+                    <td>
+                      {fmt(f.value)} / {f.unit}
+                    </td>
+                    <td>{f.currency || "—"}</td>
+                    <td>
+                      {f.periodEnd} / {f.basis}
+                      {(f as { note?: string }).note && (
+                        <div className="valuation-muted">
+                          {(f as { note?: string }).note}
+                        </div>
+                      )}
+                    </td>
+                    <td>{f.sourceId}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
         <ul>
-          {report.snapshot.sources.map((s) => (
-            <li key={s.id}>
-              {s.url ? (
+          {report.snapshot.sources.map((s, i) => (
+            <li key={s.id} id={`valuation-source-${i}`} tabIndex={-1}>
+              {/^https?:\/\//i.test(s.url) ? (
                 <a href={s.url} target="_blank" rel="noopener noreferrer">
                   {s.id} · {s.title}
                 </a>

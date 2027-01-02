@@ -46,3 +46,20 @@ describe('LocalBackupPanel', () => {
     await waitFor(async () => expect((await Promise.all(blobs.map(b => b.text()))).some(text => text.includes('"rn-candidates": "[]"'))).toBe(true))
   })
 })
+
+it('预览后别处已改动的键不被覆盖', async () => {
+  localStorage.clear()
+  render(<LocalBackupPanel />)
+  const file = new File([serializeLocalBackup({
+    app: 'businessweb', kind: 'local-backup', version: 1, exportedAt: 't', origin: 'o',
+    items: { 'rn-candidates': '[]' },
+  })], 'test.json')
+  fireEvent.change(screen.getByLabelText('选择本机备份文件'), { target: { files: [file] } })
+  const button = await screen.findByRole('button', { name: '确认恢复' })
+  localStorage.setItem('rn-candidates', '[1]')
+  fireEvent.click(button)
+  expect(screen.getByRole('alert').textContent).toMatch(/发生变化/)
+  expect(localStorage.getItem('rn-candidates')).toBe('[1]')
+  cleanup()
+  localStorage.clear()
+})

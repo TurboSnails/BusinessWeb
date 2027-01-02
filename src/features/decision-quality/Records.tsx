@@ -71,18 +71,20 @@ const CHECK_VALUES = new Set<string>(['met','miss','waiting','retro','all'])
 const ratio = (n:number,total:number) => total ? n+' / '+total : '—'
 const hasTarget = (row:Row) => row.targets.length > 0 || writtenTargets(row.subject).length > 0
 
-function readLink(params: URLSearchParams): {filter:Filter; check?:CheckFilter} {
+function readLink(params: URLSearchParams): {filter:Filter; check?:CheckFilter; mistake?:Mistake} {
   const rawCheck = params.get('check')
   const check = rawCheck && CHECK_VALUES.has(rawCheck) ? rawCheck as CheckFilter : undefined
   if (check) return { filter:'all', check }
   const rawFilter = params.get('filter')
   if (rawFilter && rawFilter !== 'all' && Object.hasOwn(labels, rawFilter)) return { filter: rawFilter as Filter }
-  return { filter:'all' }
+  const mistake = params.get('mistake')
+  return mistake && Object.hasOwn(MISTAKES, mistake) ? { filter:'all', mistake:mistake as Mistake } : { filter:'all' }
 }
 
 function linkDirty(params: URLSearchParams) {
   const rawCheck = params.get('check')
   const rawFilter = params.get('filter')
+  if (params.has('mistake') && !readLink(params).mistake) return true
   if (rawCheck !== null && !CHECK_VALUES.has(rawCheck)) return true
   if (rawFilter !== null && (rawFilter === 'all' || !Object.hasOwn(labels, rawFilter))) return true
   if (rawCheck && CHECK_VALUES.has(rawCheck) && rawFilter !== null) return true
@@ -95,7 +97,8 @@ export function Records({rows,today,onEdit,onRemove,demo,onGoal,ledgerEpoch=0}:{
   const [params, setParams] = useSearchParams()
   const {reports,loading,problem,retry} = useReports(rows,today,demo)
   const [draft, setDraft] = useState<{filter:Filter; check?:CheckFilter}>({filter:'all'})
-  const [tag,setTag] = useState<Mistake>()
+  const [demoTag,setDemoTag] = useState<Mistake>()
+  const recordsRef = useRef<HTMLElement>(null)
   const [action,setAction] = useState('')
   const [strategy,setStrategy] = useState('')
   const [query,setQuery] = useState('')
@@ -114,6 +117,7 @@ export function Records({rows,today,onEdit,onRemove,demo,onGoal,ledgerEpoch=0}:{
     return () => window.removeEventListener('storage', changed)
   }, [demo, ledgerEpoch])
   const linked = readLink(params)
+  const tag = demo ? demoTag : linked.mistake
   const filter = demo ? draft.filter : linked.filter
   const check = demo ? draft.check : linked.check
   const code = query.trim().toUpperCase()
@@ -147,6 +151,7 @@ export function Records({rows,today,onEdit,onRemove,demo,onGoal,ledgerEpoch=0}:{
       const rawFilter = next.get('filter')
       if (rawFilter !== null && (rawFilter === 'all' || !Object.hasOwn(labels, rawFilter))) next.delete('filter')
     }
+    if (!readLink(next).mistake) next.delete('mistake')
     setParams(next, { replace: true })
   }, [params, demo, setParams])
 
@@ -155,8 +160,13 @@ export function Records({rows,today,onEdit,onRemove,demo,onGoal,ledgerEpoch=0}:{
     reportRef.current?.scrollIntoView?.({ block: 'start' })
   }, [check, demo])
 
-  function syncLink(nextFilter:Filter, nextCheck?:CheckFilter) {
+  useEffect(() => {
+    if (!demo && tag) recordsRef.current?.scrollIntoView?.({block:'start'})
+  }, [tag,demo])
+
+  function syncLink(nextFilter:Filter, nextCheck?:CheckFilter, mistake?:Mistake) {
     if (demo) {
+      setDemoTag(mistake)
       setDraft({ filter: nextFilter, check: nextCheck })
       return
     }
@@ -164,18 +174,18 @@ export function Records({rows,today,onEdit,onRemove,demo,onGoal,ledgerEpoch=0}:{
       const next = new URLSearchParams(prev)
       next.delete('filter')
       next.delete('check')
-      if (nextCheck) next.set('check', nextCheck)
+      next.delete('mistake')
+      if (mistake) next.set('mistake', mistake)
+      else if (nextCheck) next.set('check', nextCheck)
       else if (nextFilter !== 'all') next.set('filter', nextFilter)
       return next
     }, { replace: true })
   }
   function select(key:Filter, mistake?:Mistake) {
-    setTag(mistake)
     setLimit(12)
-    syncLink(key, undefined)
+    syncLink(key, undefined, mistake)
   }
   function selectCheck(state:CheckFilter) {
-    setTag(undefined)
     setLimit(12)
     syncLink('all', check === state ? undefined : state)
   }
@@ -238,7 +248,7 @@ export function Records({rows,today,onEdit,onRemove,demo,onGoal,ledgerEpoch=0}:{
             </button><p>{p.code}　{p.lesson}</p>
           </div>)}</>}
     </section>
-    <section className="dq-records">
+    <section className="dq-records" ref={recordsRef}>
       <div className="dq-line"><h2>{check?CHECK_FILTER_LABEL[check]:tag?MISTAKES[tag]:labels[filter]} · {visible.length} 条决策</h2>
         {(check || tag || filter!=='all' || action || strategy || query) && <button className="tool-btn" onClick={clear}>清除筛选</button>}</div>
       {!visible.length && <p className="dq-note">没有符合条件的决策。</p>}

@@ -1,3 +1,4 @@
+import { candidateSecurityId } from '../candidates/identity'
 import { calculateMultiple, importReport, SCENARIOS } from '../valuation'
 import type { MethodResult } from '../valuation'
 import type { ValuationInputs } from './model'
@@ -38,8 +39,11 @@ export function calculateMultiples(research: MultipleResearch, years: string): R
   })) as Record<MultipleMethod, MethodResult>)
 }
 
-export function researchFromReport(text: string) {
+export function researchFromReport(text: string, securityId?: string) {
   const report = importReport(text)
+  const { market, code } = report.snapshot.security
+  if (securityId && candidateSecurityId(market, code) !== securityId)
+    throw new Error('报告与当前公司不一致，请核对市场和代码。当前草稿未更改。')
   const { snapshot, assumptions } = report
   const date = new Date(snapshot.asOf)
   if (!/^\d{4}-\d{2}-\d{2}$/.test(snapshot.asOf) || !Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== snapshot.asOf) {

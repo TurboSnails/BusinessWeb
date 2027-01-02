@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { buildSnapshot, isChange, ratingRows, sortRows, summarize, tooManyFailures, yahooSymbol } from './us-analyst-ratings.mjs'
+import { missingCoverage, checkObservation, buildSnapshot, isChange, ratingRows, sortRows, summarize, tooManyFailures, yahooSymbol } from './us-analyst-ratings.mjs'
 
 globalThis.fetch = async () => { throw new Error('Network forbidden in offline tests') }
 
@@ -97,4 +97,18 @@ test('requestedSymbols 记录本次实际请求的代码（limit 后），含失
   assert.equal(snapshot.universe.requestedSymbols.includes('CCC'), false)
   assert.deepEqual(Object.keys(snapshot.symbols), ['AAA'])
   assert.equal('requestedSymbols' in buildSnapshot({ rows: [], library: full, universe: 3, failed: 0, fetchedAt: 'x' }).universe, false)
+})
+
+test('评级不能用旧观测、未来日期或空快照覆盖已有文件', () => {
+  for (const date of [null, '2026-12-22', '2027-01-02'])
+    assert.throws(() => checkObservation(date, '2026-12-23', '2027-01-01'), /保留原文件/)
+  checkObservation('2026-12-23', '2026-12-23', '2027-01-01')
+  checkObservation('2026-12-31', null, '2027-01-01')
+})
+
+test('即使有少量新评级，历史大面积缺失也不得覆盖上次快照', () => {
+  assert.equal(missingCoverage(490, 0, 500), true)
+  assert.equal(missingCoverage(98, 3, 500), true)
+  assert.equal(missingCoverage(98, 2, 500), false)
+  assert.equal(missingCoverage(1, 0, 2), false)
 })

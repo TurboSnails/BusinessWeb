@@ -35,3 +35,6 @@
 }
 /* 行内链接加高可点范围，不撑开行距 */
 .iph-grid p a { padding-block: 11px; }
+.iph-tools { margin-top: 12px; }
+.iph-tools summary { cursor: pointer; padding: 12px 0; font-size: .9rem; color: var(--rf-pine); font-weight: 600; }
+.iph-grid .iph-pattern { display: inline-block; }

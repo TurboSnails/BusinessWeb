@@ -53,6 +53,9 @@ export const PERSONAL_DATA_KEYS: readonly PersonalKey[] = [
 
 /** 动态键前缀：决策台快照、博客草稿、主题监控已读、组合上限。 */
 export const PERSONAL_DATA_PREFIXES: readonly { prefix: string; label: string }[] = [
+  { prefix: 'businessweb.valuation.report.v2:', label: '估值报告' },
+  { prefix: 'businessweb.valuation.review.v1:', label: '估值复查笔记' },
+  { prefix: 'businessweb.comprehensive-valuation.v1:', label: '公司估值草稿' },
   { prefix: 'businessweb:decision-desk:v1:', label: '决策台复盘' },
   { prefix: 'blog-draft:', label: '博客草稿' },
   { prefix: 'theme-monitor:reviewed:', label: '主题监控已读' },

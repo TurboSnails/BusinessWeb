@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowUpRight, Download, RotateCcw } from 'lucide-react'
 import PlainCard from '../components/PlainCard'
@@ -8,7 +8,9 @@ import { calculateScenarios, exampleInputs, SCENARIO_NAMES, type ValuationInputs
 import MultiplesAnalysis from '../features/comprehensive-valuation/MultiplesAnalysis'
 import { exportMultiples } from '../features/comprehensive-valuation/multiples'
 import { emptyDraft, loadDraft, saveDraft } from '../features/comprehensive-valuation/draft'
-import { parseCompanyPrefill } from '../features/comprehensive-valuation/prefill'
+import { candidateSecurityId } from '../features/candidates/identity'
+import { venueOf } from '../features/candidates/markets'
+import { parseCompanyPrefill, type CompanyPrefill } from '../features/comprehensive-valuation/prefill'
 import '../styles/comprehensive-valuation.css'
 
 const percent = (value: number) => `${value >= 0 ? '+' : ''}${(value * 100).toFixed(2)}%`
@@ -93,15 +95,22 @@ function ScenarioCalculator({ inputs, setInputs, currency, setCurrency }: {
 
 export default function ComprehensiveValuation(): JSX.Element {
   const [params] = useSearchParams()
-  const prefill = useMemo(() => parseCompanyPrefill(params.get('market'), params.get('code')), [params])
-  const [draft, setDraft] = useState(loadDraft)
+  const prefill = parseCompanyPrefill(params.get('market'), params.get('code'))
+  const securityId = prefill?.ok ? candidateSecurityId(prefill.market, prefill.code) ?? undefined : undefined
+  return <ResearchWorkspace key={securityId ?? 'general'} securityId={securityId} prefill={prefill} />
+}
+
+function ResearchWorkspace({ prefill, securityId }: { prefill: CompanyPrefill | null; securityId?: string }) {
+  const [initial] = useState(() => loadDraft(securityId))
+  const freshDraft = () => prefill?.ok ? { ...emptyDraft(), company: prefill.company, currency: prefill.currency } : emptyDraft()
+  const restored = JSON.stringify(initial) !== JSON.stringify(emptyDraft()) && JSON.stringify(initial) !== JSON.stringify(freshDraft())
+  const [startingDraft] = useState(() => restored ? initial : freshDraft())
+  const [draft, setDraft] = useState(startingDraft)
   const [confirmNew, setConfirmNew] = useState(false)
-  const appliedPrefill = useRef(false)
-  useEffect(() => {
-    if (appliedPrefill.current || !prefill?.ok) return
-    appliedPrefill.current = true
-    setDraft(d => ({ ...d, company: prefill.company, currency: prefill.currency, multiples: { ...d.multiples, adopted: null } }))
-  }, [prefill])
+  const changed = JSON.stringify(draft) !== JSON.stringify(freshDraft())
+  const workbench = prefill?.ok
+    ? '/valuation?' + new URLSearchParams({ market: venueOf(prefill.market), code: prefill.code })
+    : '/valuation'
   const { inputs, currency, company, notes, checked, multiples } = draft
   const setInputs = (value: ValuationInputs) => setDraft(d => ({ ...d, inputs: value, multiples: { ...d.multiples, adopted: null } }))
   const setCurrency = (value: string) => setDraft(d => ({ ...d, currency: value, multiples: { ...d.multiples, adopted: null } }))
@@ -109,7 +118,9 @@ export default function ComprehensiveValuation(): JSX.Element {
   const setNotes = (value: string[]) => setDraft(d => ({ ...d, notes: value }))
   const setChecked = (value: boolean[]) => setDraft(d => ({ ...d, checked: value }))
   const [saved, setSaved] = useState(true)
-  useEffect(() => { setSaved(saveDraft(draft)) }, [draft])
+  useEffect(() => {
+    if (draft !== startingDraft) setSaved(saveDraft(draft, securityId))
+  }, [draft, securityId, startingDraft])
   const [exportError, setExportError] = useState('')
   const download = () => {
     const result = calculateScenarios(inputs)
@@ -150,18 +161,18 @@ export default function ComprehensiveValuation(): JSX.Element {
             { id: 'quick', label: <Link to="/dcf">去一键估算</Link>, word: '电脑帮你算', tone: 'mid' },
             { id: 'library', label: <Link to="/research-notes">看公司库</Link>, word: '结论已经写好', tone: 'mid' },
           ]} />
-        <div className="cv-links"><a href="#multiples">按倍数估价 ↓</a><a href="#scenario">三种情景试算 ↓</a><Link to="/valuation">估值工作台 <ArrowUpRight size={15} aria-hidden="true" /></Link><Link to="/dcf">DCF 计算器 <ArrowUpRight size={15} aria-hidden="true" /></Link></div>
+        <div className="cv-links"><a href="#multiples">按倍数估价 ↓</a><a href="#scenario">三种情景试算 ↓</a><Link to={workbench}>估值工作台 <ArrowUpRight size={15} aria-hidden="true" /></Link><Link to="/dcf">DCF 计算器 <ArrowUpRight size={15} aria-hidden="true" /></Link></div>
         {prefill && !prefill.ok && <p role="status" className="cv-error">{prefill.notice}</p>}
-        {prefill?.ok && <p role="status" className="cv-note">已按链接预填 {prefill.company}（币种 {prefill.currency}）；下方假设仍是示例，请按该公司核实后改。</p>}
+        {prefill?.ok && <p role="status" className="cv-note">{restored ? `已恢复 ${prefill.company} 的独立草稿。` : `已按链接预填 ${prefill.company}（币种 ${prefill.currency}）。下方仍是示例，请核实后修改。`} <a href="#multiples">选择同一公司的报告</a> · <Link to="/invest/comprehensive-valuation">打开通用草稿</Link></p>}
         <p className={saved ? 'cv-note' : 'cv-error'} role="status">{saved ? '研究草稿自动保存在当前浏览器，可离开页面后继续；导出可另存一份。' : '浏览器存储不可用，草稿未能自动保存；离开前请下载研究卡。'}</p>
         {confirmNew ? <div role="group" aria-labelledby="cv-new-prompt">
           <p id="cv-new-prompt" className="cv-note">新建会清空当前草稿。要保留这份研究，请先下载研究卡。</p>
           <div className="cv-links">
             <button type="button" className="cv-button" onClick={() => setConfirmNew(false)}>保留草稿</button>
-            <button type="button" className="cv-button" onClick={() => { setDraft(emptyDraft()); setConfirmNew(false) }}>清空并新建</button>
+            <button type="button" className="cv-button" onClick={() => { setDraft(freshDraft()); setConfirmNew(false) }}>清空并新建</button>
           </div>
         </div> : <button type="button" className="cv-button" onClick={() => {
-          if (JSON.stringify(draft) !== JSON.stringify(emptyDraft())) setConfirmNew(true)
+          if (changed) setConfirmNew(true)
         }}>新建研究（清空本页草稿）</button>}
       </header>
       <nav className="cv-overview" aria-label="综合估值四维导航">{QUESTIONS.map((q, i) => <a key={q.id} href={`#${q.id}`}><span>{i + 1}</span><strong>{q.name}</strong><small>{q.plain}</small></a>)}</nav>
@@ -173,9 +184,9 @@ export default function ComprehensiveValuation(): JSX.Element {
         <p className="cv-note">交叉估值：先还原财务，再交叉验证。</p>
         <p>选择适用的主锚与辅锚，解释共同假设和分歧。今日内在价值是折现到今天的现金流价值；未来情景价是某个兑现时点的假设交易价格，两者分列。</p>
         <div className="cv-table-wrap ui-table-wrap" role="region" aria-label="估值方法与使用边界，可横向滚动" tabIndex={0}><table className="cv-method-table"><thead><tr><th scope="col">工具</th><th scope="col">怎样用</th><th scope="col">必须核对</th></tr></thead><tbody>{METHODS.map(([name, use, limit]) => <tr key={name}><th scope="row">{name}</th><td>{use}</td><td>{limit}</td></tr>)}</tbody></table></div>
-        <p className="cv-note">现金流折现与财报自动采集可进入 <Link to="/dcf">DCF 计算器</Link> / <Link to="/valuation">估值工作台</Link>。下方测算用于比较你已建立的未来情景，不自动生成财报或目标价。</p>
+        <p className="cv-note">现金流折现与财报自动采集可进入 <Link to="/dcf">DCF 计算器</Link> / <Link to={workbench}>估值工作台</Link>。下方测算用于比较你已建立的未来情景，不自动生成财报或目标价。</p>
       </PlainFold>
-      <MultiplesAnalysis research={multiples} setResearch={value => setDraft(d => ({ ...d, multiples: value }))} inputs={inputs} currency={currency}
+      <MultiplesAnalysis changed={changed} securityId={securityId} workbench={workbench} research={multiples} setResearch={value => setDraft(d => ({ ...d, multiples: value }))} inputs={inputs} currency={currency}
         onImport={value => setDraft(d => ({ ...d, company: value.company, currency: value.currency, multiples: value.research,
           notes: ['', '', '', ''], checked: CHECKS.map(() => false),
           inputs: { current: value.current, years: value.years, scenarios: SCENARIO_NAMES.map(() => ({ price: '', dividend: '0', probability: '' })) },
@@ -194,7 +205,7 @@ export default function ComprehensiveValuation(): JSX.Element {
       </PlainFold>
       <PlainFold id="research-card" className="cv-section" title="留下一张可复核的研究卡" plain="把想法写下来，以后好对答案。">
         <div className="cv-section-heading"><div><p>写事实与来源，再写假设、最大反证和下次验证日期。草稿保存在当前浏览器，下载可保存含乘数假设与来源的完整研究卡。</p></div><button type="button" className="cv-button" onClick={download}><Download size={16} aria-hidden="true" />下载研究卡</button></div>
-        <label className="cv-company">公司名称 / 代码<input value={company} onChange={e => setCompany(e.target.value)} placeholder="填写你正在研究的公司" /></label>
+        <label className="cv-company">公司名称 / 代码<input value={company} readOnly={!!securityId} onChange={e => setCompany(e.target.value)} placeholder="填写你正在研究的公司" /></label>
         <div className="cv-notes">{QUESTIONS.map((q, i) => <label key={q.id}>{q.name}<textarea rows={4} value={notes[i]} onChange={e => setNotes(notes.map((note, j) => i === j ? e.target.value : note))} placeholder="证据与来源日期 / 核心假设 / 最大反证 / 验证阈值与日期" /></label>)}</div>
         <fieldset className="cv-checklist"><legend>导出前自查 · {checked.filter(Boolean).length} / {CHECKS.length}</legend>{CHECKS.map((label, i) => <label key={label}><input type="checkbox" checked={checked[i]} onChange={e => setChecked(checked.map((value, j) => i === j ? e.target.checked : value))} /><span>{label}</span></label>)}</fieldset>
         {exportError && <p role="alert" className="cv-error">{exportError}</p>}

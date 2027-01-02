@@ -134,35 +134,87 @@ export function isReport(value: unknown): value is ValuationReport {
     return false;
   }
 }
-export function loadReports(): ValuationReport[] {
-  try {
-    const value = JSON.parse(localStorage.getItem(KEY) || "[]");
-    return Array.isArray(value) ? value.filter(isReport) : [];
-  } catch {
-    return [];
-  }
+const REPORT_PREFIX = "businessweb.valuation.report.v2:";
+export function reportIdentity(report: ValuationReport) {
+  const { market, code } = report.snapshot.security;
+  return `${market}:${code}:${report.createdAt}`;
 }
-export function saveReport(report: ValuationReport): {
-  ok: boolean;
-  error?: string;
-} {
+
+// 保留 v1 原文。新报告逐份写入，避免写入失败或损坏的旧条目影响其他版本。
+export function loadReportArchive() {
+  const entries = new Map<string, ValuationReport>();
+  let characters = 0;
+  let corrupt = 0;
+  const standalone = new Set<string>();
+  let unavailable = false;
+  function accept(value: unknown, key?: string) {
+    if (!isReport(value)) { corrupt++; return; }
+    const id = reportIdentity(value);
+    if (key && key !== REPORT_PREFIX + id) { corrupt++; return; }
+    if (key && !entries.has(id)) standalone.add(id);
+    if (!entries.has(id)) entries.set(id, value);
+    else if (JSON.stringify(entries.get(id)) !== JSON.stringify(value)) corrupt++;
+  }
   try {
-    if (!isReport(report)) throw new Error("报告结构无效");
-    localStorage.setItem(
-      KEY,
-      JSON.stringify(
-        [
-          report,
-          ...loadReports().filter((r) => r.createdAt !== report.createdAt),
-        ].slice(0, 20),
-      ),
-    );
+    const raw = localStorage.getItem(KEY);
+    if (raw !== null) {
+      characters += raw.length;
+      try {
+        const legacy: unknown = JSON.parse(raw);
+        if (Array.isArray(legacy)) legacy.forEach(item => accept(item));
+        else corrupt++;
+      } catch { corrupt++; }
+    }
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (!key?.startsWith(REPORT_PREFIX)) continue;
+      const text = localStorage.getItem(key);
+      if (text === null) continue;
+      characters += text.length;
+      try { accept(JSON.parse(text), key); } catch { corrupt++; }
+    }
+  } catch { unavailable = true; }
+  const reports = [...entries.values()].sort((a,b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
+  return { reports, corrupt, unavailable, standalone, characters };
+}
+
+export function removeStandaloneReport(report: ValuationReport): string | null {
+  try {
+    const id = reportIdentity(report);
+    const key = REPORT_PREFIX + id;
+    if (localStorage.getItem("businessweb.valuation.review.v1:" + id) !== null)
+      return "这份报告有复查笔记。请先备份并清空笔记。";
+    const raw = localStorage.getItem(key);
+    if (raw === null || JSON.stringify(JSON.parse(raw)) !== JSON.stringify(report))
+      return "记录已变化，请刷新历史报告。";
+    localStorage.removeItem(key);
+    return null;
+  } catch { return "本机记录无法删除，请检查存储权限。"; }
+}
+
+export function loadReports(): ValuationReport[] {
+  return loadReportArchive().reports;
+}
+
+export function saveReport(report: ValuationReport): { ok: boolean; error?: string } {
+  if (!isReport(report)) return { ok: false, error: "报告格式无效，无法保存" };
+  try {
+    const id = reportIdentity(report);
+    const key = REPORT_PREFIX + id;
+    const text = JSON.stringify(report);
+    const current = localStorage.getItem(key);
+    let legacy: unknown;
+    try { legacy = JSON.parse(localStorage.getItem(KEY) ?? "[]"); }
+    catch (error) { if (!(error instanceof SyntaxError)) throw error; }
+    const old = Array.isArray(legacy) && legacy.find(r => isReport(r) && reportIdentity(r) === id);
+    if ((current !== null && current !== text) || (old && JSON.stringify(old) !== text))
+      return { ok: false, error: "同一时刻已有不同内容，未覆盖。请导出当前报告。" };
+    if (!old && current === null) localStorage.setItem(key, text);
     return { ok: true };
-  } catch {
-    return {
-      ok: false,
-      error: "报告未保存：存储不可用或报告格式无效，仍可导出当前结果",
-    };
+  } catch (error) {
+    const reason = (error as { name?: string } | null)?.name === "QuotaExceededError"
+      ? "本机空间不足" : "本机存储不可用";
+    return { ok: false, error: reason + "，未保存。请导出当前报告。" };
   }
 }
 export function importReport(text: string): ValuationReport {

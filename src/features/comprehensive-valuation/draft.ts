@@ -1,3 +1,4 @@
+import { candidateSecurityId } from '../candidates/identity'
 import { emptyMultiples, MULTIPLE_METHODS, type MultipleResearch } from './multiples'
 import { exampleInputs, type ValuationInputs } from './model'
 
@@ -12,9 +13,10 @@ export interface ResearchDraft {
   multiples: MultipleResearch
 }
 export const emptyDraft = (): ResearchDraft => ({ version: 1, inputs: exampleInputs(), company: '', currency: 'CNY', notes: ['', '', '', ''], checked: Array(8).fill(false), multiples: emptyMultiples() })
-export function loadDraft(): ResearchDraft {
+const keyFor = (securityId?: string) => securityId ? KEY + ':' + securityId : KEY
+export function loadDraft(securityId?: string): ResearchDraft {
   try {
-    const value: ResearchDraft = JSON.parse(localStorage.getItem(KEY) || 'null')
+    const value: ResearchDraft = JSON.parse(localStorage.getItem(keyFor(securityId)) || 'null')
     const strings = (v: unknown) => Array.isArray(v) && v.every(s => typeof s === 'string')
     const r = value?.multiples
     if (value?.version !== 1 || typeof value.company !== 'string' || typeof value.currency !== 'string'
@@ -29,6 +31,21 @@ export function loadDraft(): ResearchDraft {
     return value
   } catch { return emptyDraft() }
 }
-export function saveDraft(draft: ResearchDraft): boolean {
-  try { localStorage.setItem(KEY, JSON.stringify(draft)); return true } catch { return false }
+export function saveDraft(draft: ResearchDraft, securityId?: string): boolean {
+  try { localStorage.setItem(keyFor(securityId), JSON.stringify(draft)); return true } catch { return false }
+}
+
+/** 公司页只引用明确采用过的倍数情景，不能把练习表的示例价当成本人估值。 */
+export function companyDraft(market: string, code: string): ResearchDraft | null {
+  const id = candidateSecurityId(market, code)
+  if (id) {
+    try {
+      if (localStorage.getItem(keyFor(id)) !== null) {
+        const draft = loadDraft(id)
+        return draft.company.trim() && draft.multiples.adopted ? { ...draft, company: code } : null
+      }
+    } catch { return null }
+  }
+  const general = loadDraft()
+  return general.multiples.adopted ? general : null
 }

@@ -122,11 +122,37 @@ export function planRestore(backup: LocalBackupFile, storage: Storage): RestoreR
   return rows
 }
 
-export function applyRestore(storage: Storage, backup: LocalBackupFile): { failed: string[] } {
+// localStorage 没有事务。先检查全部键，写入失败后逆序补偿，避免悄悄留下半份账本。
+export function applyRestore(storage: Storage, backup: LocalBackupFile) {
   const failed: string[] = []
-  for (const [key, raw] of Object.entries(backup.items)) {
+  const rollbackFailed: string[] = []
+  const before = new Map<string, string | null>()
+  for (const key of Object.keys(backup.items)) {
     if (!isPersonalDataKey(key)) { failed.push(key); continue }
-    try { storage.setItem(key, raw) } catch { failed.push(key) }
+    try { before.set(key, storage.getItem(key)) } catch { failed.push(key) }
   }
-  return { failed }
+  if (failed.length) return { failed, rollbackFailed }
+
+  const written: string[] = []
+  for (const [key, old] of before) {
+    const raw = backup.items[key]
+    try {
+      if (storage.getItem(key) !== old) throw new Error('本机数据有变化')
+      if (raw === old) continue
+      storage.setItem(key, raw)
+      written.push(key)
+    } catch {
+      failed.push(key)
+      for (const changed of written.reverse()) {
+        try {
+          if (storage.getItem(changed) !== backup.items[changed]) { rollbackFailed.push(changed); continue }
+          const original = before.get(changed)
+          if (original == null) storage.removeItem(changed)
+          else storage.setItem(changed, original)
+        } catch { rollbackFailed.push(changed) }
+      }
+      break
+    }
+  }
+  return { failed, rollbackFailed }
 }

@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import { useWideOpen } from '../../hooks/useWideOpen'
+import { backupReminder } from '../local-backup/reminder'
 import { useNearViewport } from '../../hooks/useNearViewport'
 import { Calculator, CalendarDays, ChartNoAxesCombined, ClipboardCheck, FileCheck2, ListChecks, PieChart, ShieldCheck, Wallet, type LucideIcon } from 'lucide-react'
 import { localDay } from '../../utils/date'
@@ -83,6 +85,7 @@ export function AccountSummary() {
 
 export function PersonalOverview({candidates, enabled = true}:{candidates:ReadResult; enabled?:boolean}) {
   const marker = useRef<HTMLElement>(null)
+  const tools = useWideOpen('personal-tools')
   const near = useNearViewport(marker)
   const { hash } = useLocation()
   const activeSection = enabled && (near || hash === '#invest-overview' || hash === '#iph-title')
@@ -104,8 +107,11 @@ export function PersonalOverview({candidates, enabled = true}:{candidates:ReadRe
   const {reports,loading,problem,retry} = useReports(targets,today,false,activeSection)
   const checks = [...reports.values()].flatMap(r=>r.results)
   const count = (key:string) => checks.filter(r=>r.check.state===key).length
-  const repeated = stats?.patterns.filter(p=>p.count>1 && p.key!=='other').length
-  const showTasks = broken || !!rows.length || !!active.length || risk.status==='unvalued' || risk.status==='broken' || (risk.status==='ok' && risk.stale)
+  const repeated = stats?.patterns.filter(p=>p.count>1 && p.key!=='other') ?? []
+  const top = repeated[0]
+  const backup = useMemo(() => backupReminder(!!data.rows.length || data.risk.status === 'ok' ||
+    data.risk.status === 'unvalued' || (candidates.status === 'ok' && candidates.items.length > 0)), [data,candidates])
+  const showTasks = !!backup || broken || !!rows.length || !!active.length || risk.status==='unvalued' || risk.status==='broken' || (risk.status==='ok' && risk.stale)
   return <section ref={marker} id="invest-overview" aria-labelledby="iph-title" className="rf-section iph-personal">
       <header className="rf-head"><h2 id="iph-title" className="rf-h2">我的投资</h2><small className="rf-sub">仅本机 · 隐藏金额</small></header>
     {showTasks && <nav aria-label="今日关注" className="rf-panel iph-tasks">
@@ -117,6 +123,7 @@ export function PersonalOverview({candidates, enabled = true}:{candidates:ReadRe
       {!!active.length && <Link to="/candidates?earnings=7">候选池 7 日内财报 {upcoming.loading?'核对中':upcoming.count===null?'待核实':<><b>{upcoming.count}</b> 家</>}</Link>}
       {risk.status==='ok' && risk.stale && <Link data-flag="watch" to={returns}>更新估值</Link>}
       {(risk.status==='unvalued' || risk.status==='broken') && <Link data-flag="risk" to={returns}>检查账本</Link>}
+      {backup && <Link to="/about#local-backup">{backup}</Link>}
     </nav>}
       <div className="iph-grid">
         <Portfolio risk={risk} enabled={activeSection}/>
@@ -124,7 +131,8 @@ export function PersonalOverview({candidates, enabled = true}:{candidates:ReadRe
           <Heading icon={ClipboardCheck} to={quality}>个人决策质量</Heading>
           {broken || !stats ? <p>本机决策或评估无法读取。</p> : !rows.length ? <p>在<Link to="/candidates">候选池</Link>记录判断和复查日，跟踪执行情况。</p> : <>
             <p><Link to={quality+'?filter=unreviewed'}>未评估 {stats.unreviewed} 条</Link> · <Link data-flag={stats.deviated ? 'watch' : undefined} to={quality+'?filter=deviated'}>偏离计划 {stats.deviated} 条</Link></p>
-            <small className="rf-sub">共 {rows.length} 条决策 · 反复出现的错误 {repeated} 类</small>
+            <small className="rf-sub">共 {rows.length} 条决策 · 反复出现的错误 {repeated.length} 类</small>
+            {top && <p><Link className="iph-pattern" to={quality+'?mistake='+top.key}>{top.label} · {top.count} 条决策</Link></p>}
           </>}
         </article>
         <article className="rf-panel" data-kind="reports">
@@ -134,10 +142,15 @@ export function PersonalOverview({candidates, enabled = true}:{candidates:ReadRe
             <div className="iph-results">{([['miss','未达标'],['met','达标'],['waiting','待核'],['retro','仅回看']] as const).map(([key,label])=>
               <Link key={key} data-flag={count(key) ? key : undefined} to={quality+'?check='+key}>{label} {count(key)} 项</Link>)}</div>}
         </article>
-        <Tile to="/invest/portfolio-risk" icon={ShieldCheck} title="组合底层风险" note="持仓重合与行业集中"/>
-        <Tile to="/invest/my-plan?view=local" icon={ListChecks} title="本机计划" note="预算、配置与检查日"/>
-        <Tile to="/money-freedom" icon={Calculator} title="财富自由计算器" note="估算所需本金"/>
-        <Tile to="/invest/my-rules" icon={PieChart} title="我的策略" note="作者每月检查的四条规则"/>
       </div>
+      <details className="iph-tools" {...tools}>
+        <summary>组合风险、计划、测算与策略</summary>
+        <div className="iph-grid">
+          <Tile to="/invest/portfolio-risk" icon={ShieldCheck} title="组合底层风险" note="持仓重合与行业集中"/>
+          <Tile to="/invest/my-plan?view=local" icon={ListChecks} title="本机计划" note="预算、配置与检查日"/>
+          <Tile to="/money-freedom" icon={Calculator} title="财富自由计算器" note="估算所需本金"/>
+          <Tile to="/invest/my-rules" icon={PieChart} title="我的策略" note="作者每月检查的四条规则"/>
+        </div>
+      </details>
     </section>
 }

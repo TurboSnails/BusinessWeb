@@ -509,3 +509,16 @@ details.valuation-warning > summary { min-height: 32px; font-weight: 600; }
   .valuation-scenarios td .valuation-scenario-name { display: block; }
   .valuation-scenarios tr td strong { font-size: 16px; margin-top: 4px; }
 }
+
+.valuation-review { margin-block: 18px; overflow-wrap: anywhere; }
+.valuation-review textarea { font: inherit; font-size: 16px; color: inherit; background: transparent; border: 1px solid var(--border-subtle); border-radius: 8px; padding: 12px; resize: vertical; }
+.valuation-review summary { padding-block: 8px; cursor: pointer; }
+.valuation-card :is(h2, li)[id] { scroll-margin-top: 100px; }
+.valuation-card li:target { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+.valuation-evidence > summary { min-height: 44px; cursor: pointer; color: var(--accent); font-size: 14px; line-height: 1.5; padding: 11px 0; }
+.valuation-evidence ul { padding-inline-start: 18px; line-height: 1.7; font-size: 14px; }
+.valuation-evidence li + li { margin-top: 8px; }
+
+.valuation-history-row { display: flex; gap: 8px; margin-top: 8px; align-items: center; }
+.valuation-history-row button:first-child { flex: 1; min-width: 0; text-align: left; overflow-wrap: anywhere; }
+.valuation-history-row button:last-child:not(:first-child) { flex: none; }

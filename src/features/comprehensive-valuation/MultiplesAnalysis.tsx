@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import PlainFold from '../../components/PlainFold'
 import { isReport, loadReports, type ValuationReport } from '../valuation'
+import { candidateSecurityId } from '../candidates/identity'
 import { loadLast } from '../valuation/session'
 import { applyMultiple, calculateMultiples, MULTIPLE_LABELS, MULTIPLE_METHODS, researchFromReport, type MultipleMethod, type MultipleRow, type MultipleResearch } from './multiples'
 import type { ValuationInputs } from './model'
@@ -9,7 +10,19 @@ import type { ValuationInputs } from './model'
 const names = ['悲观', '基准', '乐观']
 const fields: [keyof MultipleRow, string][] = [['eps', '预测 EPS'], ['growth', 'EPS 增长率 %'], ['bvps', '预测每股净资产'], ['pe', '目标 PE'], ['peg', '目标 PEG'], ['pb', '目标 PB']]
 const display = (value: number) => value.toLocaleString('zh-CN', { maximumFractionDigits: 2 })
-export default function MultiplesAnalysis({ research, setResearch, inputs, currency, onImport, onApply }: {
+function availableReports(securityId?: string) {
+  const last = loadLast()
+  return [...(isReport(last) ? [last] : []), ...loadReports()].filter((r, i, all) => {
+    const { market, code } = r.snapshot.security
+    return (!securityId || candidateSecurityId(market, code) === securityId)
+      && all.findIndex(x => x.createdAt === r.createdAt && x.snapshot.security.code === code && x.snapshot.security.market === market) === i
+  })
+}
+
+export default function MultiplesAnalysis({ changed, securityId, workbench = '/valuation', research, setResearch, inputs, currency, onImport, onApply }: {
+  changed?: boolean
+  securityId?: string
+  workbench?: string
   research: MultipleResearch
   setResearch(value: MultipleResearch): void
   inputs: ValuationInputs
@@ -17,10 +30,8 @@ export default function MultiplesAnalysis({ research, setResearch, inputs, curre
   onImport(value: ReturnType<typeof researchFromReport>): void
   onApply(value: ValuationInputs, method: MultipleMethod): void
 }) {
-  const [reports, setReports] = useState<ValuationReport[]>(() => {
-    const last = loadLast()
-    return [...(isReport(last) ? [last] : []), ...loadReports()].filter((r, i, all) => all.findIndex(x => x.createdAt === r.createdAt && x.snapshot.security.code === r.snapshot.security.code && x.snapshot.security.market === r.snapshot.security.market) === i)
-  })
+  const [reports, setReports] = useState<ValuationReport[]>(() => availableReports(securityId))
+  const [pending, setPending] = useState<ReturnType<typeof researchFromReport> | null>(null)
   const [selected, setSelected] = useState('0')
   const [notice, setNotice] = useState('')
   const [error, setError] = useState('')
@@ -29,8 +40,22 @@ export default function MultiplesAnalysis({ research, setResearch, inputs, curre
   const basisChanged = research.source !== null && (research.source.years !== inputs.years || research.source.currency !== currency)
   const results = calculateMultiples(research, inputs.years)
   const update = (i: number, key: keyof MultipleRow, value: string) => setResearch({ ...research, adopted: null, rows: research.rows.map((row, index) => index === i ? { ...row, [key]: value } : row) })
+  const applyReport = (value: ReturnType<typeof researchFromReport>) => {
+    onImport(value)
+    setPending(null)
+    setReviewedBasis('')
+    setError('')
+    setNotice('已导入财务假设与来源。尚未采用任何方法；核对期限、倍数依据后再带入情景。')
+  }
   const importText = (text: string) => {
-    try { onImport(researchFromReport(text)); setReviewedBasis(''); setError(''); setNotice('已导入财务假设与来源。尚未采用任何方法；核对期限、倍数依据后再带入情景。') }
+    setPending(null)
+    setError('')
+    setNotice('')
+    try {
+      const value = researchFromReport(text, securityId)
+      if (changed) setPending(value)
+      else applyReport(value)
+    }
     catch (e) { setError(e instanceof Error ? e.message : '报告导入失败。'); setNotice('') }
   }
   const adopt = (method: MultipleMethod) => {
@@ -40,12 +65,12 @@ export default function MultiplesAnalysis({ research, setResearch, inputs, curre
       setError(''); setNotice(`已采用 ${MULTIPLE_LABELS[method]} 三情景价格；分红归零、概率留空，请重新核实。后续修改假设须再次采用。`)
     } catch (e) { setError(e instanceof Error ? e.message : '未能带入情景。'); setNotice('') }
   }
-  return <PlainFold id="multiples" className="cv-section" title="PE、PEG、PB 估值分析" plain="用市盈率、市净率算算大概值多少钱。">
+  return <PlainFold id="multiples" defaultOpen={!!securityId} className="cv-section" title="PE、PEG、PB 估值分析" plain="用市盈率、市净率算算大概值多少钱。">
     <p>先解释盈利、增长与净资产，再选择合理倍数。三种方法分别判断，不自动平均；PE 与 PEG 共享 EPS 和增长假设，不算独立证据。</p>
     <div className="cv-import">
       <label>工作台报告<select value={reports.length ? selected : ''} onChange={e => setSelected(e.target.value)}><option value="" disabled>选择本机报告</option>{reports.map((r, i) => <option key={i} value={String(i)}>{r.snapshot.security.name} · {r.snapshot.security.code} · {r.snapshot.asOf}</option>)}</select></label>
       <button type="button" className="cv-button" disabled={!reports[Number(selected)]} onClick={() => importText(JSON.stringify(reports[Number(selected)]))}>导入所选工作台报告</button>
-      <button type="button" className="cv-button" onClick={() => { const last = loadLast(); setReports([...(isReport(last) ? [last] : []), ...loadReports()].filter((r, i, all) => all.findIndex(x => x.createdAt === r.createdAt && x.snapshot.security.code === r.snapshot.security.code && x.snapshot.security.market === r.snapshot.security.market) === i)); setSelected('0') }}>刷新报告列表</button>
+      <button type="button" className="cv-button" onClick={() => { setReports(availableReports(securityId)); setSelected('0') }}>刷新报告列表</button>
       <label className="cv-file">导入报告 JSON<input type="file" accept=".json,application/json" onChange={async e => {
         const file = e.target.files?.[0]
         e.target.value = ''
@@ -54,7 +79,12 @@ export default function MultiplesAnalysis({ research, setResearch, inputs, curre
         try { importText(await file.text()) } catch { setError('文件读取失败，请重试。') }
       }} /></label>
     </div>
-    <p className="cv-note">导入会替换本区假设、公司、币种、现价和期限，并清空旧收益情景、四维笔记与自查；保留旧研究请先下载。没有报告时可直接手填，也可前往 <Link to="/valuation">估值工作台</Link> 生成并保存报告。数据只在本机读取。</p>
+    {pending && <div role="group" aria-label="确认替换研究">
+      <p className="cv-error">导入 {pending.company} 会清空当前假设、情景、笔记与自查。需要保留时请先下载研究卡。</p>
+      <button type="button" className="cv-button" onClick={() => setPending(null)}>保留当前研究</button>
+      <button type="button" className="cv-button" onClick={() => applyReport(pending)}>确认替换并导入</button>
+    </div>}
+    <p className="cv-note">导入会替换本区假设、公司、币种、现价和期限，并清空旧收益情景、四维笔记与自查；保留旧研究请先下载。没有报告时可直接手填，也可前往 <Link to={workbench}>估值工作台</Link> 生成并保存报告。数据只在本机读取。</p>
     {research.source && <details className="cv-source" open><summary>已导入：{research.source.label} · {research.source.asOf} · {research.source.currency}</summary>
       <p>报告按预测年度与估值年份之差计期限（原值 {research.source.years} 年），并非精确卖出日期。导入后的编辑属于新的研究假设。</p>
       {research.source.rationales.map((r, i) => <p key={i}>{names[i]}：{r}</p>)}
