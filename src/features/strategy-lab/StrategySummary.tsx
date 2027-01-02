@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from 'react'
-import { comparisonText } from './data/evaluation'
+import { comparisonGroup, comparisons, comparisonText, type ComparisonFilter as FilteredComparison } from './data/evaluation'
 import { Link } from 'react-router-dom'
+import { candidateReviews } from '../research-registry/candidateReviews'
+import { registryLink } from './researchTriage'
 import {
   IDEAS,
   LESSONS,
@@ -41,12 +43,12 @@ const LEDGER_MAX = STRATEGY_SUMMARY.reduce((max, e) => {
 export const VERDICT_ORDER: Verdict[] = ['adopted', 'works', 'conditional', 'pending', 'audit', 'unreliable', 'withdrawn']
 const FOLDED: Verdict[] = ['audit', 'withdrawn']
 const VERDICT_HINT: Record<Verdict, string> = {
-  adopted: '已经写进现行规则，按综合策略与说明书执行。',
+  adopted: '曾纳入研究时的规则，当前适用性需另核对。',
   works: '通过了事先写定的门槛，只做影子跟踪或可选配置，没有写进规则。',
   conditional: '有一部分成立，或只在特定情形下有用；不改规则。',
   pending: '还没有结论：等锁箱、等前推记录，或正在做。',
   audit: '不是新策略，是对现行规则的复核、显著性检验或过拟合审计。',
-  unreliable: '没有明确通过事先门槛，一律归「不通过」；理由里写了是哪一关没过。',
+  unreliable: '归在「不通过」的研究可能包含不同候选的判定，具体结果和适用范围见各条目。',
   withdrawn: '撤回或预留未用，不占试验次数。',
 }
 const STATUS_ATTR: Record<Verdict, string> = { adopted: 'pass', works: 'pass', conditional: 'partial', audit: 'muted', pending: 'pending', unreliable: 'fail', withdrawn: 'muted' }
@@ -65,7 +67,7 @@ export const TIER_OF: Record<Verdict, Tier> = {
 }
 export const TIER_LABEL: Record<Tier, string> = { use: '能用', watch: '观察', skip: '不用', checkup: '体检记录' }
 const TIER_HINT: Record<Tier, string> = {
-  use: '已经写进正在执行的规则，照着做就行。',
+  use: '曾纳入规则。实际使用前需核对现行说明和数据状态。',
   watch: '有希望，但证据还不够；可以关注，先别据此加仓或改规则。',
   skip: '没过事先定好的门槛，或已撤回；不要照着做。',
   checkup: '不是策略，是给研究本身做的检查。',
@@ -101,12 +103,11 @@ const OBJ_ATTR: Record<ObjStatus, string> = { pass: 'pass', guard: 'partial', fa
 type ObjFilter = ObjStatus | 'none' | 'all'
 const objOf = (e: StrategyEntry): ObjStatus | 'none' => OBJ_BY_ID.get(e.id)?.best.status ?? 'none'
 
-type ComparisonFilter = 'all' | 'both' | 'holdOnly' | 'unknown'
+type ComparisonFilter = 'all' | FilteredComparison
 
 function matchingCandidate(id: string, filter: ComparisonFilter) {
   if (filter === 'all') return OBJ_BY_ID.get(id)?.best
-  return bestOf(candidatesFor(id).filter(c => c.status === 'pass' &&
-    (filter === 'unknown' ? !c.comparison : c.comparison?.pass === (filter === 'both'))))
+  return bestOf(candidatesFor(id).filter(c => comparisonGroup(c) === filter))
 }
 
 function ObjectiveMark({ o, filter }: { o: EntryObjective; filter: ComparisonFilter }): JSX.Element {
@@ -120,9 +121,15 @@ function ObjectiveMark({ o, filter }: { o: EntryObjective; filter: ComparisonFil
         {several ? `${filter === 'all' ? '最好的' : '符合筛选的'} ${c.key}：` : ''}对{c.hold.label} Δ年化 {pp(c.dR)}、Δ回撤 {pp(c.dD)} 个百分点（{c.window[0]} 至 {c.window[1]}）；{worst2008Text(c)}
         {several ? `；共 ${o.total} 个写法，${o.passCount} 个过线` : ''}。
         <br />增量价值 · {comparisonText(c)}。
+        {c.controlNote && <span> {c.controlNote}</span>}
         {several && <details className="lab-candidates">
           <summary>逐个比较 {o.total} 个写法</summary>
-          {candidatesFor(c.study).map(x => <span key={x.key}>{x.key} · 对持有{OBJ_STATUS_LABEL[x.status]}（年化 {pp(x.dR)}、回撤 {pp(x.dD)}） · {comparisonText(x)}</span>)}
+          {candidatesFor(c.study).map(x => (
+            <span key={x.key}>{x.key} · 对{x.hold.label}{OBJ_STATUS_LABEL[x.retestStatus ?? x.status]}（年化 {pp(x.dR)}、回撤 {pp(x.dD)}） · {comparisonText(x)}
+              {x.retestStatus && `。保留标签「${OBJ_STATUS_LABEL[x.status]}」`}
+              {x.controlNote && x.key !== c.key && `。${x.controlNote}`}
+            </span>
+          ))}
         </details>}
       </div>
     </div>
@@ -160,7 +167,10 @@ function EntryRow({ e, simple = false, filter }: { e: StrategyEntry; simple?: bo
       </h4>
       <dl className="sm-entry__body">
         {e.when && e.when !== '—' ? <div><dt>{e.verdict === 'pending' ? '何时有结论' : '什么时候可行'}</dt><dd>{e.when}</dd></div> : null}
-        <div><dt>理由</dt><dd>{e.why}</dd></div>
+        <div><dt>{RECHECK_NOTES[e.id] ? '原检验理由' : '理由'}</dt><dd>{e.why}</dd></div>
+        {candidateReviews[e.id] ? (
+          <div><dt>登记复核</dt><dd><Link to={registryLink(e.id)}>核对原判与适用范围</Link></dd></div>
+        ) : null}
         {RECHECK_NOTES[e.id] ? <div data-testid="sm-recheck"><dt>更正</dt><dd>{RECHECK_AS_OF}：{RECHECK_NOTES[e.id]}</dd></div> : null}
         {e.next ? <div><dt>下一步</dt><dd>{e.next}</dd></div> : null}
       </dl>
@@ -207,7 +217,12 @@ function ObjectiveBlock(): JSX.Element {
         各研究里能和一直持有比的候选共 {n.scorable} 个：<strong>{n.pass} 个过线</strong>（{n.passMoreAndShallower} 个年化更高且回撤更浅，{n.passSlightlyLessButShallower} 个年化少不到 1 个百分点但回撤浅得多，{n.passDeeperButMore} 个回撤略深但年化多得更多）；
         {n.guard} 个被护栏挡（回撤浅，但年化少了 1 个百分点以上）；{n.fail} 个不过线。另有 {n.unscorable} 个没法这样比（事件研究、审计、只报夏普的）。
       </p>
-      <p className="sm-objective__sub">值得看的过线项（数字对持有基准）：</p>
+      <p data-testid="sm-comparison-counts">
+        按保留标签统计，在 {n.pass} 个过线写法中，{comparisons.both} 个也通过第二对照，{comparisons.holdOnly} 个未通过第二对照，{comparisons.unknown} 个缺少第二对照。
+        池内等权、同仓位和市场对照用于分辨收益来源。替换现行规则还需直接比较该规则，并核对独立证据和执行成本。
+        L-117 C2 的重测对固定组合字面过线，对同仓位未过线，按 L-157 仍归入不过线。
+      </p>
+      <p className="sm-objective__sub">过线项中的研究线索（数字对持有基准）</p>
       <ul className="sm-notes" data-testid="sm-objective-notable">
         {NOTABLE_PASSES.map(x => <li key={x.study}><span><strong>{candLine(x.study, x.key)}。</strong>{x.note}</span><Refs ids={[x.study]} /></li>)}
       </ul>
@@ -231,7 +246,7 @@ function ObjectiveBlock(): JSX.Element {
         })}
       </ul>
       <p className="sm-objective__note" data-testid="sm-objective-v22">
-        现行宏观攻守 v2.2 正好压在护栏上：按日净值对标普 Δ年化 {pp(v22.dR)}、Δ回撤 {pp(v22.dD)}（按月口径的研究里约少 1.2，越过护栏）。
+        现行宏观攻守 v2.2 在次月第 3 个交易日收盘成交，扣单边 0.10% 成本。按日净值对标普 Δ年化 {pp(v22.dR)}、Δ回撤 {pp(v22.dD)}，年化护栏只剩约 0.10 个百分点余量。
         这一节只是拿已经看过的数据对新目标做描述：原来的结论一条不改；新过线的写法要用，必须另写预注册、用前推或锁箱里没见过的数据检验。
       </p>
     </section>

@@ -79,11 +79,16 @@ describe('策略预警推送',()=>{
   })
   it('从 L110 原始账本生成两种预警，预览无写入，合并发送，收复后分别解除',async()=>{
     const dates=['2026-11-30','2026-12-01','2026-12-02','2026-12-03','2026-12-04']
-    async function assets(last:number, time=now) {
+    async function assets(last:number, time=now, state:{shadow:number}|null={shadow:0}) {
       const raw={study:'L-110',since:dates[1],asOf:dates[4],basePoint:dates[0],status:'complete',
+        ...(state && {state}),
         days:dates.map(d=>[d]),nav:{dates,LVF2:[1,1.1,.91,.92,last],HOLD300:dates.map(()=>1)}}
       return buildHealthAssets(async path=>{if(path===SOURCES.lvTiming.path)return JSON.stringify(raw);throw Error()},null,time)
     }
+    // 净值已触线，但缺少可核对的影子仓位时，不能向推送端提供有效预警。
+    const incomplete=await assets(.94,now,null)
+    expect(incomplete.summary.alerts).toBeNull()
+    expect(incomplete.alerts.events).toEqual([])
     const a=await assets(.94)
     expect(a.summary.alerts).toBe(1)
     expect(a.alerts.events).toHaveLength(2)

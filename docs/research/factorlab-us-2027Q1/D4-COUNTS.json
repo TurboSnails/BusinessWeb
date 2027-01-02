@@ -1,0 +1,170 @@
+{
+  "stage": "draft",
+  "unseal_authorized": false,
+  "rolling_power_done": true,
+  "method_sha256": "922497029fbc68b17ed1f53aab75685131bccdc1bf2840ff6b3efd8c165e4712",
+  "parquet_sha256": "767b1b9666a307e42edc02f4f16ebf470c9ee6382075b20d4ee80f1cd8839c10",
+  "calibration": {
+    "from": "1963-07",
+    "through": "2023-10",
+    "months": 724
+  },
+  "candidates": [
+    "L044_COMBO4",
+    "L044_RESVAR",
+    "L044_EP",
+    "L044_NI"
+  ],
+  "scenario": "D1-post_D2-a",
+  "r9_matches": true,
+  "independent_counts_match": true,
+  "counts": {
+    "35": {
+      "windows": 690,
+      "null": {
+        "magnitude": [
+          184,
+          240,
+          284,
+          265
+        ],
+        "holm": [
+          38,
+          13,
+          32,
+          66
+        ],
+        "both": [
+          38,
+          13,
+          32,
+          66
+        ],
+        "any_holm": 80,
+        "any_both": 80,
+        "all_both": 6
+      },
+      "effect": {
+        "magnitude": [
+          466,
+          484,
+          389,
+          357
+        ],
+        "holm": [
+          147,
+          151,
+          112,
+          108
+        ],
+        "both": [
+          147,
+          151,
+          112,
+          108
+        ],
+        "any_holm": 249,
+        "any_both": 249,
+        "all_both": 39
+      }
+    },
+    "36": {
+      "windows": 689,
+      "null": {
+        "magnitude": [
+          184,
+          238,
+          277,
+          269
+        ],
+        "holm": [
+          37,
+          14,
+          28,
+          68
+        ],
+        "both": [
+          37,
+          14,
+          28,
+          68
+        ],
+        "any_holm": 78,
+        "any_both": 78,
+        "all_both": 5
+      },
+      "effect": {
+        "magnitude": [
+          469,
+          489,
+          385,
+          357
+        ],
+        "holm": [
+          142,
+          148,
+          113,
+          105
+        ],
+        "both": [
+          142,
+          148,
+          113,
+          105
+        ],
+        "any_holm": 242,
+        "any_both": 242,
+        "all_both": 40
+      }
+    },
+    "37": {
+      "windows": 688,
+      "null": {
+        "magnitude": [
+          182,
+          245,
+          275,
+          264
+        ],
+        "holm": [
+          35,
+          15,
+          24,
+          63
+        ],
+        "both": [
+          35,
+          15,
+          24,
+          63
+        ],
+        "any_holm": 76,
+        "any_both": 76,
+        "all_both": 3
+      },
+      "effect": {
+        "magnitude": [
+          468,
+          482,
+          389,
+          354
+        ],
+        "holm": [
+          145,
+          150,
+          110,
+          103
+        ],
+        "both": [
+          145,
+          150,
+          110,
+          103
+        ],
+        "any_holm": 240,
+        "any_both": 240,
+        "all_both": 41
+      }
+    }
+  }
+}

@@ -26,7 +26,8 @@ describe('因子证据页签', () => {
     render(<EvidenceTab />)
     expect(screen.queryByRole('button', { name: '惊喜 + 换手稳定 + 价值' })).toBeNull()
     expect(screen.getAllByText('—').length).toBeGreaterThan(0)
-    expect(screen.getByText(/以下是探索区/).textContent).toContain('不是确认结果')
+    expect(screen.getByText(/探索区（2005/).textContent).toContain('确认结论见判定栏')
+    expect(screen.getByText(/不足整年的区间/).textContent).toContain('未做年化')
     expect(screen.getByText('判定徽标是什么意思')).toBeTruthy()
     expect(screen.getByText('无增量')).toBeTruthy()
     expect(document.querySelector('.fq-ev-intro')?.textContent).toMatch(/70%/)
@@ -35,6 +36,23 @@ describe('因子证据页签', () => {
     const rows = document.querySelectorAll('.fq-ev-table tbody tr')
     expect(rows).toHaveLength(1)
     expect(rows[0].textContent).toContain('盈余惊喜')
+    expect(screen.getByRole('heading', { name: '盈余惊喜：历史序列' })).toBeTruthy()
+  })
+
+  it('组合通过不计入单因子总数，同时保留待确认和证据不足两种状态', () => {
+    const items = evidenceFixture.items.map(item => {
+      if (item.kind === 'preset') return { ...item, verdict: 'lockbox_passed' as const }
+      if (item.key === 'cn_ep_ttm') return { ...item, verdict: 'lockbox_weak' as const }
+      return item
+    })
+    mockedUseEvidence.mockReturnValue({ state: 'ok', data: { ...evidenceFixture, items } })
+    render(<EvidenceTab />)
+    const card = screen.getByTestId('fq-ev-verdict')
+    expect(card.textContent).toContain('尚无单因子通过锁箱检验')
+    expect(card.textContent).toContain('方向对，证据不够')
+    expect(card.textContent).toContain('锁箱待确认')
+    expect(card.textContent).not.toContain('换手稳定')
+    expect(card.textContent).toContain('3 个')
   })
 
   it('行业中性对照与原因子同键时仍打开自己的详情', () => {

@@ -109,6 +109,38 @@ test('备用日线：北京时间 15:00 前剔除当天未收盘的那根，收�
   assert.deepEqual(dropUnsettledBar([], new Date('2026-12-04T03:00:00Z')), [])
 })
 
+test('盘中与未来日线全部剔除，末行是未来日期时也不漏掉今天的盘中条目', () => {
+  const bars = [['2026-11-27', 1], ['2026-11-30', 2], ['2026-12-01', 3]]
+  assert.deepEqual(dropUnsettledBar(bars, new Date('2026-11-30T06:59:59Z')), bars.slice(0, 1))
+  assert.deepEqual(dropUnsettledBar(bars, new Date('2026-11-30T07:00:00Z')), bars.slice(0, 2))
+})
+
+test('腾讯盘中日线缺报价、报价滞后或时间错误时，不能覆盖上一交易日收盘和历史', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'qdii-intraday-'))
+  const universe = QDII_UNIVERSE.filter(f => f.code === '513500')
+  try {
+    for (const time of [null, '20261127160100', '', '20261130160100']) {
+      const out = join(dir, 'qdii-funds.json')
+      const fallback = fakeFetch()
+      const fetchImpl = async url => {
+        if (!String(url).includes('param=sh513500')) return fallback(url)
+        const data = { sh513500: {
+          day: [['2026-11-27', '1', '2.543'], ['2026-11-30', '1', '2.558']],
+          qt: time === null ? {} : { sh513500: qtFields({ time }) },
+        } }
+        return { ok: true, status: 200, text: async () => JSON.stringify({ data }) }
+      }
+      const result = await run({ out, fetchImpl, universe, now: () => new Date('2026-11-30T06:59:59Z'),
+        log: () => {}, sleep: async () => {} })
+      assert.equal(result.ok, true)
+      const env = JSON.parse(readFileSync(out, 'utf8'))
+      assert.equal(env.asOf, '2026-11-27', String(time))
+      assert.equal(env.funds[0].latest.date, '2026-11-27')
+      assert.equal(env.funds[0].history.some(row => row[0] === '2026-11-30'), false)
+    }
+  } finally { rmSync(dir, { recursive: true, force: true }) }
+})
+
 test('新浪基金净值解析：fbrq 取前 10 位、升序；status 非 0 或格式不对抛错', () => {
   const body = { result: { status: { code: 0 }, data: { data: [
     { fbrq: '2026-12-03 00:00:00', jjjz: '2.348', ljjz: '4.696' },

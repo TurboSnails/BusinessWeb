@@ -20,7 +20,7 @@ import sys
 from collections import Counter
 
 from . import registry
-from .guard import Lockbox, TrialLedger, effective_trials, unseal
+from .guard import Lockbox, TrialLedger, effective_trials, monthly_exploration, unseal
 
 
 def main(argv=None) -> int:
@@ -70,8 +70,16 @@ def main(argv=None) -> int:
     if a.cmd == "ledger":
         led, lb = TrialLedger(), Lockbox()
         rs = led.trials(a.market)
-        print(f"{a.market}：评估 {len(rs)} 次，不同写法 {led.count_trials(a.market, distinct=True)} 个，"
-              f"有效试验数（|相关| > 0.7 聚类）{effective_trials(a.market, led)['n_effective']}")
+        print(f"{a.market}：评估 {len(rs)} 次，不同写法 {led.count_trials(a.market, distinct=True)} 个。")
+        scope = monthly_exploration(a.market, led)
+        missing = len(scope.records) - len(scope.frames)
+        if missing:
+            print(f"月度选股探索有 {missing} 项序列待核对，暂停计算有效试验数。")
+        elif scope.records:
+            n_eff = effective_trials(matrix=scope.matrix())["n_effective"]
+            print(f"月度选股探索 {len(scope.records)} 种写法，有效试验数 {n_eff}。")
+        else:
+            print("没有月度选股探索记录。")
         for m, n in sorted(Counter(r.get("mode") for r in rs).items()):
             print(f"  {m}: {n}")
         for f, n in Counter(r.get("factor") for r in rs).most_common():

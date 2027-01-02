@@ -59,6 +59,8 @@ SPEC = StudySpec(
     benchmark=benchmark,
     late_fill=FillRule(lag_bars=2),        # 「晚一期」
     start="2000-01-03",                    # 【待填：首个可以成交的日期】
+    expected_first_decision="1999-12-31",  # 【待填：按 PLAN 首次给出目标的日期，可早于 start。空仓 {} 也算，None 不算】
+    lookahead_mode="auto",                 # 小样本逐日重放，大样本抽查。要查每个决策日和估值日就填 "full"
     end="2026-11-30",
     basis=Basis(years="calendar", periods_per_year=252, excess_over="cash"),
     gate="objective",                      # objective / offense / defense / none

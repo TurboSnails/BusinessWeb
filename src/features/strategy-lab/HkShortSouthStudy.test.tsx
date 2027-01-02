@@ -39,5 +39,8 @@ describe('研究中 · L-058 港股卖空持仓急升时降仓', () => {
     expect(article.textContent).toContain('不改仓位规则')
     expect(article.textContent).toContain('2027-02-26 前不在同一份淡仓数据上试')
     expect(article.textContent).toContain('不构成买卖建议')
+    const f2 = screen.getByTestId('lab-hk-south-holdings').textContent
+    expect(f2).toMatch(/只适用于 C1。F2.*每日持股全表.*首次实时写入/)
+    expect(f2).toMatch(/两所名单及生效公告.*缺失比例不能按零.*另行预注册判定/)
   })
 })

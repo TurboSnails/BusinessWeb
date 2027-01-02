@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import { TableWrap } from '../../components/ui'
-import { DataJsonError, loadDataText } from '../../utils/dataJson'
+import { isMissingDataError, loadDataText } from '../../utils/dataJson'
+import { readMonitorJsonl } from './monitorReading'
 import { fmtNum, fmtPct } from './LabTable'
+import { isCryptoArchiveDay, timelyK1Signal } from '../../../scripts/lib/crypto-forward-evidence.mjs'
 import data from './data/crypto-l039.json'
 import RecheckNote from './RecheckNote'
 
@@ -18,13 +20,14 @@ type ArchiveRow = {
   date: string
   marketDate?: string | null
   k1Signal?: 'btc' | 'cash' | null
+  k1OnTime?: boolean
   close?: number | null
   ma200?: number | null
   mvrv?: number | null
   mvrvDate?: string | null
 }
 
-type Archive = { latest: ArchiveRow; days: number; gaps: number }
+type Archive = { latest: ArchiveRow; latestTimely?: ArchiveRow; days: number; gaps: number; unavailable: number }
 type ArchiveState = Archive | 'loading' | 'empty' | 'unavailable'
 const dayMs = 86_400_000
 
@@ -36,17 +39,18 @@ function isDate(value: unknown): value is string {
 
 function readArchive(body: string): ArchiveState {
   if (!body.trim()) return 'empty'
-  const rows = new Map<string, ArchiveRow>()
+  const today = new Date().toISOString().slice(0, 10)
+  const rows: ArchiveRow[] = []
   for (const line of body.split('\n').filter(line => line.trim())) {
     const row = JSON.parse(line) as ArchiveRow | null
-    if (!isDate(row?.date)) throw new Error('Invalid observation date')
-    if (row.date >= forward.start && row.date <= forward.end) rows.set(row.date, row)
+    if (!row || !isCryptoArchiveDay(row.date, today, rows.at(-1)?.date)) throw new Error('Invalid observation date or order')
+    rows.push(row)
   }
-  const latestDate = [...rows.keys()].sort().at(-1)
-  if (!latestDate) return 'empty'
-  const latest = rows.get(latestDate)!
+  const latest = rows.at(-1)
+  if (!latest) return 'empty'
+  const timely = rows.filter(timelyK1Signal)
   const elapsedDays = (Date.parse(latest.date) - Date.parse(forward.start)) / dayMs + 1
-  return { latest, days: rows.size, gaps: elapsedDays - rows.size }
+  return { latest, latestTimely: timely.at(-1), days: rows.length, gaps: elapsedDays - rows.length, unavailable: rows.length - timely.length }
 }
 
 function ForwardArchive(): JSX.Element {
@@ -57,11 +61,12 @@ function ForwardArchive(): JSX.Element {
       try {
         // 与策略监控页签共享请求与会话缓存；文件尚不存在（404，或站点回退成网页）时当作空留档
         const text = await loadDataText('crypto-forward/l039.jsonl', { signal: controller.signal })
-        const next = text.trimStart().startsWith('<') ? 'empty' : readArchive(text)
+        const checked = readMonitorJsonl(text)
+        const next = checked.error ? 'unavailable' : readArchive(checked.text ?? '')
         if (!controller.signal.aborted) setArchive(next)
       } catch (error) {
         if (controller.signal.aborted) return
-        setArchive(error instanceof DataJsonError && error.status === 404 ? 'empty' : 'unavailable')
+        setArchive(isMissingDataError(error) ? 'empty' : 'unavailable')
       }
     }
     void load()
@@ -69,24 +74,23 @@ function ForwardArchive(): JSX.Element {
   }, [])
 
   const latest = typeof archive === 'object' ? archive.latest : null
-  const trend = latest ? latest.k1Signal === 'btc' : asOf.trend
-  const trendText = latest && latest.k1Signal !== 'btc' && latest.k1Signal !== 'cash' ? '信号缺失' : trend ? '趋势开' : '趋势关'
-  const close = latest ? latest.close ?? null : asOf.close
-  const ma200 = latest ? latest.ma200 ?? null : asOf.ma200
-  const marketDate = latest ? latest.marketDate : asOf.marketDate
-  const mvrv = latest ? latest.mvrv : asOf.mvrv
-  const mvrvDate = latest ? latest.mvrvDate : asOf.mvrvDate
+  const latestTimely = typeof archive === 'object' ? archive.latestTimely : undefined
+  const trendText = !latestTimely ? '信号缺失' : latestTimely.k1Signal === 'btc' ? '趋势开' : '趋势关'
+  const marketDate = latestTimely?.marketDate
+  const mvrvDate = latest?.mvrvDate
+  const showMvrv = latest && isDate(mvrvDate) && mvrvDate < latest.date && typeof latest.mvrv === 'number' && Number.isFinite(latest.mvrv)
 
   return (
     <section aria-labelledby="lab-crypto-l039-forward">
       <h3 className="ss-h3" id="lab-crypto-l039-forward">三年前推</h3>
-      <ul className="ss-list">
-        <li><strong>{trendText}</strong>（{asOf.marketSource}{isDate(marketDate) ? `，${marketDate}` : ''}） · 收盘 {price(close)} · 200 日均线 {price(ma200)}</li>
-        <li>MVRV {fmtNum(mvrv)}（{asOf.mvrvSource}{isDate(mvrvDate) ? `，${mvrvDate}` : ''}）</li>
-      </ul>
+      {latest && <ul className="ss-list">
+        <li><strong>{trendText}</strong>（{asOf.marketSource}{isDate(marketDate) ? `，${marketDate}` : ''}） · 收盘 {price(latestTimely?.close ?? null)} · 200 日均线 {price(latestTimely?.ma200 ?? null)}
+          {latest && latest !== latestTimely && ` · 最近一行没有可用的按时读数${latestTimely ? '，沿用上次状态' : ''}`}</li>
+        <li>MVRV {showMvrv ? fmtNum(latest.mvrv ?? null) : '—'}（{asOf.mvrvSource}{showMvrv ? `，${mvrvDate}` : ''}）</li>
+      </ul>}
       <p className="ss-p" aria-live="polite">
         {typeof archive === 'object'
-          ? `已留档 ${archive.days} 天 · 最近一天 ${archive.latest.date} · 断档 ${archive.gaps} 天`
+          ? `已留档 ${archive.days} 天 · 最近一天 ${archive.latest.date} · 断档 ${archive.gaps} 天${archive.unavailable ? ` · ${archive.unavailable} 天没有可用的按时读数` : ''}`
           : { loading: '正在读取留档', empty: `${forward.start} 起每日留档`, unavailable: '留档暂时加载不了' }[archive]}
       </p>
       <p className="ss-p">满三年（{forward.end}）后一次揭盲。</p>

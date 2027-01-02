@@ -284,7 +284,61 @@
         "used": 2,
         "batches": 1
       }
-    }
+    },
+    "confirmations": [
+      {
+        "market": "hk",
+        "batchId": "2026Q4-hk",
+        "factor": "hk_vqs52",
+        "sourceHash": "7663e476652b",
+        "paramsHash": "7a42a11f2fa5",
+        "configHash": "14a984b84f02",
+        "status": "confirmed"
+      },
+      {
+        "market": "cn",
+        "batchId": "2026Q4-cn",
+        "factor": "cn_sue",
+        "sourceHash": "5e60044b630a",
+        "paramsHash": "2f0d6888b739",
+        "configHash": "efc06e526d76",
+        "status": "confirmed"
+      },
+      {
+        "market": "cn",
+        "batchId": "2026Q4-cn",
+        "factor": "cn_sur",
+        "sourceHash": "e4013d23f458",
+        "paramsHash": "8f32cce74a31",
+        "configHash": "efc06e526d76",
+        "status": "confirmed"
+      },
+      {
+        "market": "cn",
+        "batchId": "2026Q4-cn",
+        "factor": "turnover_vol_20d",
+        "sourceHash": "864ea3375908",
+        "paramsHash": "ba71e90221ca",
+        "configHash": "97643c4fdcb6",
+        "status": "confirmed"
+      },
+      {
+        "market": "cn",
+        "batchId": "2026Q4-cn",
+        "factor": "cn_multi4",
+        "sourceHash": "005c85c7cbcc",
+        "paramsHash": "8181f7de3f67",
+        "configHash": "efc06e526d76",
+        "status": "confirmed"
+      }
+    ],
+    "customBatches": [
+      {
+        "market": "us_kf",
+        "batchId": "L042-2026Q4"
+      }
+    ],
+    "confirmationsUnavailable": false
   },
   "rounds": [
     {

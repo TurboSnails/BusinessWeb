@@ -13,6 +13,7 @@
   font-variant-numeric: tabular-nums;
 }
 .sr-board [data-level="观察中"] { --mark: var(--tone-good-mark, var(--down)); --ink: var(--down-ink); --wash: var(--bg-secondary); }
+.sr-board [data-level="待核查"],
 .sr-board [data-level="有收益但未过线"] { --mark: var(--sun); --ink: var(--warm-ink); --wash: var(--tone-warn-soft); }
 .sr-board [data-level="亏损或落后"] { --mark: var(--system-gray2); --ink: var(--text-secondary); --wash: var(--bg-secondary); }
 .sr-board :is(a, button, select, summary):focus-visible {
@@ -38,7 +39,8 @@
 .sr-ticks { display: flex; gap: 3px; height: 28px; margin: 0 2px 10px; }
 .sr-ticks i { flex: 1; background: var(--mark); border-radius: 2px; }
 .sr-ticks [data-lit=false] { background: var(--border-subtle); }
-.sr-levels { display: flex; justify-content: space-between; align-items: stretch; gap: 2px; }
+.sr-retry { color: var(--accent-ink); font: inherit; padding: 0; margin-right: 10px; background: none; border: 0; text-decoration: underline; cursor: pointer; }
+.sr-levels { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 2px; }
 .sr-levels button {
   color: var(--accent-ink); background: transparent; border: 1px solid transparent; border-radius: 9px;
   font: 500 .84rem/1.4 var(--font-sans); cursor: pointer; padding: 5px 7px;

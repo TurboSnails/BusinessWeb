@@ -61,6 +61,7 @@ const mockedRadar = vi.mocked(useMarketRadarSummary)
 afterEach(() => {
   cleanup()
   vi.clearAllMocks()
+  vi.useRealTimers()
 })
 
 function renderPage(
@@ -82,6 +83,17 @@ function renderPage(
 }
 
 describe('CombinedStrategy 页面', () => {
+  it('月末盘中生成的档位不会出现在当前执行说明里', () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2026-12-31T15:55:00-05:00'))
+    const data = combinedStrategyFixture({ generatedAt: '2026-12-31T20:45:00Z' })
+    data.current.official = { month: '2026-12', tier: 'lean-offense', previousTier: 'neutral' }
+    renderPage({ status: 'ready', data })
+    const instruction = screen.getByTestId('cs-instruction').textContent
+    expect(instruction).toContain('等待2026 年 12 月底正式定档')
+    expect(instruction).not.toContain('85%')
+  })
+
   it('页头与免责声明', () => {
     renderPage()
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('综合策略')

@@ -1,4 +1,7 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import { useRegistryList } from '../research-registry/useRegistry'
+import { registryProblem } from '../research-registry/model'
+import { observationStatus } from '../strategy-guide/observations'
 import { ChevronDown, Search } from 'lucide-react'
 import { catalog, levels, markets, report, selectStrategies, type StrategyGroup } from './strategyCatalog'
 import './strategy-ranking.css'
@@ -6,8 +9,9 @@ import './strategy-ranking.css'
 const base = import.meta.env.BASE_URL + 'research/short-term/'
 const limit = catalog.filter(group => group.level === '观察中').length
 
-function Entry({ group, rank, scale }: { group: StrategyGroup; rank?: number; scale: number }) {
-  const { title, metric, level, market, finding, sources } = group
+function Entry({ group, rank, scale, issue }: { group: StrategyGroup; rank?: number; scale: number; issue?: string }) {
+  const { title, metric, market, finding, sources } = group
+  const level = issue ? '待核查' : group.level
   const label = 'days' in metric ? `${metric.days} 日平均净收益` : metric.label
   const value = 'net' in metric ? `${metric.net > 0 ? '+' : '−'}${Math.abs(metric.net)}%` : metric.value
   const end = scale > 0 && 'net' in metric ? 50 + 50 * metric.net / scale : null
@@ -28,7 +32,7 @@ function Entry({ group, rank, scale }: { group: StrategyGroup; rank?: number; sc
           </svg>
         )}
       </div>
-      <p>{finding}</p>
+      <p>{issue ? issue + '。暂停模拟观察，仅保留原报告和历史数据。' : finding}</p>
       <details>
         <summary className="summary-plain"><ChevronDown size={15} aria-hidden="true" />查看回测依据 · {sources.length} 份报告</summary>
         <ul>
@@ -55,13 +59,18 @@ export default function StrategyRanking() {
   const [order, setOrder] = useState('evidence')
   const [query, setQuery] = useState('')
   const [expanded, setExpanded] = useState(false)
+  const { data, loading, error, retry } = useRegistryList()
+  const issue = loading ? '正在核对登记' : error ? '研究登记读取失败' : data ? registryProblem(data) : '正在核对登记'
+  const { active, blocked } = useMemo(() => observationStatus(data?.rows ?? [], issue), [data, issue])
+  const grade = (group: StrategyGroup) => blocked.has(group.sources[0]) ? '待核查' : group.level
   const available = selectStrategies(market, query, order)
-  const rows = available.filter(row => !level || row.level === level)
+  const filter = level === '待核查' && !blocked.size ? '' : level
+  const rows = available.filter(row => !filter || grade(row) === filter)
   const byNet = order === '5' || order === '10'
   // 色带始终按完整目录分配一格一组。净收益条只在同期限排名中显示，切换分类时保留相同刻度。
-  const cohorts = levels.map(key => ({
-    key, total: catalog.filter(entry => entry.level === key).length,
-    count: available.filter(entry => entry.level === key).length,
+  const cohorts = (blocked.size ? [...levels, '待核查'] : levels).map(key => ({
+    key, total: catalog.filter(entry => grade(entry) === key).length,
+    count: available.filter(entry => grade(entry) === key).length,
   }))
   const scale = byNet ? Math.max(0, ...catalog.map(({ metric }) =>
     'days' in metric && metric.days === Number(order) ? Math.abs(metric.net) : 0)) : 0
@@ -78,19 +87,20 @@ export default function StrategyRanking() {
         <header>
           <h2 id="st-ranking-title">短线策略回测排名</h2>
           <time dateTime="2026-12-29">截至 2026 年 12 月 29 日</time>
-          <p className="sr-intro">共 {catalog.length} 组，{cohorts[0].total} 组仅作模拟观察，尚无新增策略通过独立验证。{' '}
+          <p className="sr-intro">共 {catalog.length} 组，{active} 组仅作模拟观察{blocked.size ? `，${blocked.size} 组待核查` : ''}。尚无新增策略通过独立验证。{' '}
+            {issue && !loading && <button type="button" className="sr-retry" onClick={retry}>重新核对登记</button>}
             <a href={import.meta.env.BASE_URL + 'invest/strategies/'}>策略总览</a> · <a href={base + 'short-term-index.html'}>分类总览与下载</a> · <a href={import.meta.env.BASE_URL + 'invest/strategy-lab/?tab=long'}>中长线策略</a>
           </p>
         </header>
         <div className="sr-distribution">
           <div className="sr-ticks" aria-hidden="true">
             {cohorts.map(({ key, count, total }) => Array.from({ length: total }, (_, index) =>
-              <i key={key + index} data-level={key} data-lit={index < count && (!level || level === key)} />
+              <i key={key + index} data-level={key} data-lit={index < count && (!filter || filter === key)} />
             ))}
           </div>
           <div className="sr-levels" role="group" aria-label="按回测结论筛选">
             {[{ key: '', count: available.length }, ...cohorts].map(({ key, count }) =>
-              <button key={key} data-level={key} type="button" aria-pressed={key === level}
+              <button key={key} data-level={key} type="button" aria-pressed={key === filter}
                 onClick={() => { setLevel(key); setExpanded(false) }}>
                 {key || '全部'} <b>{count}</b>
               </button>
@@ -118,7 +128,7 @@ export default function StrategyRanking() {
           : '每个亮格代表一组。按回测结论分档，同档不分高低。'}</p>
       {rows.length > 0 ? <>
         <ol className="sr-rows">
-          {(expanded ? rows : rows.slice(0, limit)).map((row, i) => <Entry key={row.sources[0]} group={row} rank={byNet ? i + 1 : undefined} scale={scale} />)}
+          {(expanded ? rows : rows.slice(0, limit)).map((row, i) => <Entry key={row.sources[0]} group={row} issue={blocked.get(row.sources[0])} rank={byNet ? i + 1 : undefined} scale={scale} />)}
         </ol>
         {rows.length > limit && <button className="sr-more" type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
           {expanded ? '收起列表' : `展开其余 ${rows.length - limit} 组`}
@@ -127,7 +137,7 @@ export default function StrategyRanking() {
       <details className="sr-method">
         <summary>如何看排名和回测数字</summary>
         <p>顶部每格代表一组策略，亮起的部分符合当前筛选。短线研究最新编号 L-414。L-168 起累计 972 项探索，含交易变体、现金基准和分段回撤检验。相近规则、成交检查和风险复核合并展示，数字来自每组第一份报告，后续报告用来说明局限。</p>
-        <p>观察中包括交易、避损、持仓调整、现金管理、新股和新券申购。其余两档都没达到观察线。有的策略扣费后盈利，但没能稳定跑赢对照，或依赖少数交易。1 基点是 0.01 个百分点。</p>
+        <p>观察中包括交易、避损、持仓调整、现金管理、新股和新券申购。登记或执行复核有变化的组暂停观察，仍可查原报告。其余两档都没达到观察线。有的策略扣费后盈利，但没能稳定跑赢对照，或依赖少数交易。1 基点是 0.01 个百分点。</p>
         <p>五日和十日排名只比较所列规则在对应持有期内的平均净收益，排除年化、相对差额和金额。历史数据有重复使用，成交按模拟估算。</p>
       </details>
     </section>

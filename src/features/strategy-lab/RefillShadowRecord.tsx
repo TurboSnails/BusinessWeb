@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { TableWrap } from '../../components/ui'
 import { DataJsonError, isAbortError, loadDataJson } from '../../utils/dataJson'
+import { decisionIssueForDisplay } from '../strategy-health/decisions'
 
 // L-086：L-078 R2「谷底回补 + 管理期货补位」的前推影子记录（docs/research/refill-shadow-2026-11-30/SPEC.md）。
 // 数据由 scripts/refill-shadow-record.mjs 每月初写入 public/data/refill-shadow/l086.json，本组件只读、不计算判定。
@@ -55,7 +56,7 @@ export interface ShadowFile {
     refill: { segments: Segment[]; complete: number; verdict: Verdict }
   }
 }
-type State = 'loading' | 'unavailable' | ShadowFile
+type State = 'loading' | 'unavailable' | { decisionIssue: string } | ShadowFile
 
 const pct = (v: number | null | undefined, digits = 2): string => (v == null ? '—' : `${(v * 100).toFixed(digits)}%`)
 const signed = (v: number | null | undefined): string => (v == null ? '—' : `${v > 0 ? '+' : ''}${(v * 100).toFixed(2)}%`)
@@ -90,7 +91,8 @@ export default function RefillShadowRecord(): JSX.Element {
     loadDataJson<ShadowFile>('refill-shadow/l086.json', { signal: controller.signal })
       .then(data => {
         if (controller.signal.aborted) return
-        setState({ readings: data.readings ?? [], months: data.months ?? [], summary: data.summary })
+        const decisionIssue = decisionIssueForDisplay('refill', data)
+        setState(decisionIssue ? { decisionIssue } : { readings: data.readings ?? [], months: data.months ?? [], summary: data.summary })
       })
       .catch(error => {
         if (controller.signal.aborted || isAbortError(error)) return
@@ -102,6 +104,7 @@ export default function RefillShadowRecord(): JSX.Element {
   const body = (): JSX.Element => {
     if (state === 'loading') return <p className="ss-p">影子记录读取中…</p>
     if (state === 'unavailable') return <p className="ss-p" role="alert">影子记录暂时取不到，请稍后再试。</p>
+    if ('decisionIssue' in state) return <p className="ss-p" role="alert">前推判定待核对。{state.decisionIssue}。</p>
     const latest = state.readings.filter(r => r.phase !== 'pre').at(-1)
     const pre = state.readings.filter(r => r.phase === 'pre')
     const s = state.summary

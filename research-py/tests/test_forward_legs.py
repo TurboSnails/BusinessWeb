@@ -2,11 +2,13 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime, timezone
 
 import numpy as np
 import pandas as pd
 import pytest
 
+from factorlab_synth import tmp_ledger  # noqa: F401
 from factorlab import forward
 from factorlab.forward import build_rows_from_series, frozen_violations, legs_for_metric
 
@@ -91,11 +93,12 @@ def test_run_forward_writes_legs_from_fake_evaluate(monkeypatch, tmp_path):
         return _res()
     monkeypatch.setattr(forward, "evaluate_factor", fake)
     out = tmp_path / "f.json"
-    doc = forward.run_forward("hk", out=out)
+    now = datetime(2027, 3, 1, tzinfo=timezone.utc)
+    doc = forward.run_forward("hk", out=out, now=now)
     rows = doc["candidates"]["hk_vqs52"]["rows"]
     assert [r["month"] for r in rows] == ["2026-12", "2027-01", "2027-02"]
     assert rows[0]["top_ret"] == pytest.approx(0.04)
     assert json.loads(out.read_text())["candidates"]["hk_vqs52"]["rows"][2]["univ_ret"] == pytest.approx(0.01)
     # 再跑一次：旧行不动
-    doc2 = forward.run_forward("hk", out=out)
+    doc2 = forward.run_forward("hk", out=out, now=now)
     assert doc2["candidates"]["hk_vqs52"]["rows"] == rows

@@ -38,7 +38,7 @@ function out(meta: Meta, mode: Mode, note: string, error: string): Forward {
 
 type Frozen = { id: string; metric: string; source: string; params: string; config: string; prereg?: string }
 type Spec = {
-  market: string
+  market: 'cn' | 'hk'
   prereg: string
   lockboxEnd: string
   meta: Meta
@@ -79,10 +79,16 @@ const HK: Spec = {
   },
 }
 
+/** 默认净值和候选切换沿用预注册顺序，不另维护一份候选名单。 */
+export function factorOrder(key: string) {
+  const spec = key === 'factorlab-cn' ? CN : key === 'factorlab-hk' ? HK : null
+  return spec && Object.entries(spec.candidates).map(([name, { id, metric }]) => ({ name, id, metric }))
+}
+
 const RESTRICTED_FACTOR =
   '原冻结记账只写判定口径的月超额（前 20% 减股票池），没有写前 20% 组合与股票池各自的月收益，无法还原配对净值。不能另设组合或基准，也不能用回测代替'
 
-type Row = { month: string; ret: number }
+type Row = { month: string; ret: number; n_periods: number; nw_t: number | null }
 
 /** 校验一个候选的冻结行，返回行列表或错误。 */
 function readRows(name: string, rows: unknown, spec: Spec, today: string): { rows: Row[] } | { error: string } {
@@ -101,6 +107,7 @@ function readRows(name: string, rows: unknown, spec: Spec, today: string): { row
     if (end > today) return { error: `${at}含未来期末日：${end}` }
     if (month >= today.slice(0, 7)) return { error: `${at}月份 ${month} 尚未结束` }
     if (end <= spec.lockboxEnd) return { error: `${at}期末日 ${end} 不晚于锁箱结束 ${spec.lockboxEnd}` }
+    if (i === 0 && month !== spec.firstDue) return { error: `${name} 缺行：首月应为 ${spec.firstDue}` }
     if (i > 0 && month !== monthAdd(read[i - 1].month, 1)) {
       return { error: `${name} 缺行：${read[i - 1].month} 之后应为 ${monthAdd(read[i - 1].month, 1)}，实际 ${month}` }
     }
@@ -110,18 +117,49 @@ function readRows(name: string, rows: unknown, spec: Spec, today: string): { row
     sum += ret
     const cum = num(r.cum_mean)
     if (cum == null || Math.abs(cum - sum / (i + 1)) > 1e-9) return { error: `${at}累计均值与逐月超额不符` }
-    const t = r.nw_t
-    if (t !== null && num(t) == null) return { error: `${at}NW t 非法` }
+    const t = num(r.nw_t)
+    if (r.nw_t !== null && t == null) return { error: `${at}NW t 非法` }
     if (typeof r.withdraw_trigger !== 'boolean') return { error: `${at}缺撤下标记` }
-    if (r.withdraw_trigger !== (i + 1 >= 24 && t !== null && (t as number) < -1)) return { error: `${at}撤下标记与规则不符` }
-    read.push({ month, ret })
+    if (r.withdraw_trigger !== (i + 1 >= 24 && t !== null && t < -1)) return { error: `${at}撤下标记与规则不符` }
+    read.push({ month, ret, n_periods: i + 1, nw_t: t })
   }
   return { rows: read }
 }
 
-function readFactor(spec: Spec, raw: unknown, today: string): Forward {
-  const { meta } = spec
-  const fail = (error: string) => out(meta, 'invalid', RESTRICTED_FACTOR, error)
+type FactorRead = { name: string; error: string } | {
+  name: string; id: string; metric: string; withdrawn: boolean; rows: Row[]
+}
+
+function readCandidate(name: string, want: Frozen, raw: unknown, spec: Spec, today: string): FactorRead {
+  const fail = (error: string) => ({ name, error })
+  const c = obj(raw)
+  if (!c) return fail(`缺候选 ${name}`)
+  if (c.id !== want.id) return fail(`${name} 编号不符：期望 ${want.id}，实际 ${String(c.id)}`)
+  if (c.metric !== want.metric) return fail(`${name} 判定口径不符：期望 ${want.metric}，实际 ${String(c.metric)}`)
+  if (c.source_hash !== want.source || c.params_hash !== want.params || c.config_hash !== want.config) {
+    return fail(`${name} 源码或参数哈希与冻结值不一致`)
+  }
+  // 首版 A 股前三个候选共用文件头的提交，追加的四合一与港股必须逐项注明。
+  const prereg = want.prereg ? c.prereg : c.prereg ?? spec.prereg
+  if (prereg !== (want.prereg ?? spec.prereg)) return fail(`${name} 预注册提交不符：期望 ${want.prereg ?? spec.prereg}，实际 ${String(c.prereg)}`)
+  if (typeof c.withdrawn !== 'boolean') return fail(`${name} 缺撤下状态`)
+  const res = readRows(name, c.rows, spec, today)
+  if ('error' in res) return fail(res.error)
+  const rows = res.rows
+  const last = (c.rows as Obj[])[rows.length - 1]
+  if (c.withdrawn !== (rows.length > 0 && last.withdraw_trigger === true)) return fail(`${name} 撤下状态与末行标记不一致`)
+  // 前推程序会保留上次成功的行。错误原文可能含本机路径，不能直接展示。
+  if (c.last_error && !(rows.length === 0 && c.last_error === '前推区尚无已完成调仓期')) {
+    return fail(`${name} 最近一次记账失败，请核对前推记录`)
+  }
+  return { name, id: want.id, metric: want.metric, withdrawn: c.withdrawn, rows }
+}
+
+/** 监控和净值展示使用同一份冻结清单。整份原件的错误与单一候选的错误分开返回。 */
+export function inspectFactorLedger(market: Spec['market'], raw: unknown, today: string):
+  { error: string } | { firstDue: string; candidates: FactorRead[] } {
+  const spec = market === 'cn' ? CN : HK
+  const fail = (error: string) => ({ error })
   const doc = obj(raw)
   if (!doc) return fail('原件不是对象')
   if (doc.market !== spec.market) return fail(`市场不符：期望 ${spec.market}，实际 ${String(doc.market)}`)
@@ -132,39 +170,36 @@ function readFactor(spec: Spec, raw: unknown, today: string): Forward {
   if (gen > today) return fail(`generated_at 晚于今日：${gen}`)
   const cands = obj(doc.candidates)
   if (!cands) return fail('缺 candidates')
-  for (const k of Object.keys(cands)) if (!(k in spec.candidates)) return fail(`出现未冻结的候选：${k}`)
+  for (const k of Object.keys(cands)) if (!Object.hasOwn(spec.candidates, k)) return fail(`出现未冻结的候选：${k}`)
 
+  const candidates = Object.entries(spec.candidates).map(([name, want]) =>
+    readCandidate(name, want, cands[name], spec, today))
+  return { firstDue: spec.firstDue, candidates }
+}
+
+function readFactor(spec: Spec, raw: unknown, today: string): Forward {
+  const { meta } = spec
+  const fail = (error: string) => out(meta, 'invalid', RESTRICTED_FACTOR, error)
+  const ledger = inspectFactorLedger(spec.market, raw, today)
+  if ('error' in ledger) return fail(ledger.error)
   const parts: string[] = []
   let total = 0
-  let lagging = false
-  let latest = ''
-  for (const [name, want] of Object.entries(spec.candidates)) {
-    const c = obj(cands[name])
-    if (!c) return fail(`缺候选 ${name}`)
-    if (c.id !== want.id) return fail(`${name} 编号不符：期望 ${want.id}，实际 ${String(c.id)}`)
-    if (c.metric !== want.metric) return fail(`${name} 判定口径不符：期望 ${want.metric}，实际 ${String(c.metric)}`)
-    if (c.source_hash !== want.source || c.params_hash !== want.params || c.config_hash !== want.config) {
-      return fail(`${name} 源码或参数哈希与冻结值不一致`)
-    }
-    if (want.prereg && c.prereg !== want.prereg) return fail(`${name} 预注册提交不符：期望 ${want.prereg}，实际 ${String(c.prereg)}`)
-    if (typeof c.withdrawn !== 'boolean') return fail(`${name} 缺撤下状态`)
-    const res = readRows(name, c.rows, spec, today)
-    if ('error' in res) return fail(res.error)
-    const rows = res.rows
-    const last = (c.rows as Obj[])[rows.length - 1]
-    if (c.withdrawn !== (rows.length > 0 && last.withdraw_trigger === true)) return fail(`${name} 撤下状态与末行标记不一致`)
-    if (rows.length) {
-      latest = rows[rows.length - 1].month > latest ? rows[rows.length - 1].month : latest
+  for (const candidate of ledger.candidates) {
+    if ('error' in candidate) return fail(candidate.error)
+    const { name, id, metric, withdrawn, rows } = candidate
+    const last = rows.at(-1)
+    if (last) {
       const mean = rows.reduce((s, r) => s + r.ret, 0) / rows.length
-      const t = last.nw_t as number | null
+      const t = last.nw_t
+      const tText = t != null ? t.toFixed(2) : rows.length < 3 ? '暂缺（不足 3 期）' : '暂缺'
+      const decision = rows.length < 24 ? '未满 24 期' : t == null ? '无法判定' : withdrawn ? '已触发撤下' : '未触发前推撤下条件'
       parts.push(
-        `${want.id} ${name}（${want.metric}）已记 ${rows.length} 期，末期 ${rows[rows.length - 1].month} 月末，` +
-          `逐月复算累计均值 ${pct(mean)}，记账文件 NW t ${t == null ? '暂缺（不足 3 期）' : t.toFixed(2)}，${c.withdrawn ? '已触发撤下' : '未撤下'}`,
+        `${id} ${name}（${metric}）已记 ${rows.length} 期，末期 ${last.month} 月末，` +
+          `逐月复算累计均值 ${pct(mean)}，记账文件 NW t ${tText}，${decision}`,
       )
     } else {
-      parts.push(`${want.id} ${name} 尚无记账行`)
+      parts.push(`${id} ${name} 尚无记账行`)
     }
-    if (typeof c.last_error === 'string' && c.last_error) lagging = true
     total += rows.length
   }
 
@@ -177,13 +212,13 @@ function readFactor(spec: Spec, raw: unknown, today: string): Forward {
       `锁箱结束于 ${spec.lockboxEnd}，前推只记结束后已完成的调仓期，月份按月末标签记账。${RESTRICTED_FACTOR}。有记账行后也只能给出原记录的描述。${rule}`,
       late
         ? `尚无前推月份记账，已晚于预计首次记账月 ${spec.firstDue}，请核对记账脚本是否已运行`
-        : `尚无前推月份：需行情补到锁箱后第一个交易日并至少跑完一期调仓，预计 ${spec.firstDue} 月末之后首次记账`,
+        : `尚无前推月份：需补齐 ${spec.firstDue} 月末之后首个交易日的行情，才能冻结首期`,
     )
   }
   return out(
     meta,
     'restricted',
-    `以下取自原记账文件：${parts.join('，')}。${lagging ? '有候选带未更新提示，下月补跑时一并补记。' : ''}${rule}。月份只含已结束的月份`,
+    `以下取自原记账文件：${parts.join('，')}。${rule}。月份只含已结束的月份`,
     `${RESTRICTED_FACTOR}。独立可核的只有上述按原行复算的累计均值`,
   )
 }

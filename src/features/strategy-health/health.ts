@@ -1,16 +1,37 @@
 import { episodes } from './episodes'
 import { rotationEstimate } from './rotations'
 import { additional } from './extraPaths'
-import type { Forward } from './forward'
-import { isCalendarDate } from '../../utils/datasetEnvelope'
+import { empty, type Forward } from './forward'
+import { ENVELOPE_MARKER_KEYS, isCalendarDate, isMarketTimestamp } from '../../utils/datasetEnvelope'
 import { MONITOR_RECORDS, type Evaluation, type LoadedMap, type MonitorRecord, type SourceKey } from '../strategy-lab/monitor/records'
+import { evaluateMonitorRecord } from '../strategy-lab/monitorReading'
+import { isTradingDay, latestReadySession, marketDate } from '../../../scripts/lib/trading-calendar.mjs'
 import { FRESHNESS, monthEnd, readingStatus, todayOf } from '../strategy-lab/monitor/freshness'
-import { arr, obj, str } from '../strategy-lab/monitor/shadowChecks'
+import { obj, str } from '../strategy-lab/monitor/shadowChecks'
 import { measure, type Metrics } from './metrics'
 import { readPath } from './paths'
 import { v3Path } from './v3Path'
 
 const paired = new Set<SourceKey>(['cbond','cbondBsdl','lvTiming','erpRsrs','limitdown'])
+// 五种日频对照均在 A 股收盘后结算。巡检的 18:00 是到货期限，不是收盘时间。
+const closedThrough = (at:Date) => latestReadySession('cn',at,'15:00')
+
+function pairedBookIssue(raw:unknown, through:string, now:Date):string {
+  const data=obj(raw)
+  if (!data) return '前推账本读取失败'
+  const {asOf, generatedAt}=data
+  if (data.status!=='complete' || !isCalendarDate(asOf) || !isTradingDay('cn',asOf) || asOf>through)
+    return '前推账本未完整更新或日期不是已收盘的交易日'
+  // 旧账本可无时间戳。已有外壳的账本不能靠删除时间戳跳过检查。
+  if (!('generatedAt' in data) && !ENVELOPE_MARKER_KEYS.every(k=>k==='generatedAt' || k in data)) return ''
+  if (!isMarketTimestamp(generatedAt))
+    return '前推账本缺少有效的生成时间'
+  const written=new Date(generatedAt)
+  if (written>now || asOf>closedThrough(written))
+    return '前推账本生成时间早于最新日线收盘或晚于当前时间'
+  return ''
+}
+
 const missed = (s:string) => s==='broken' || s==='lagging'
 const endOf = (s:string) => s.length===7 ? monthEnd(s) : s
 const days = (start:string,end:string) => (Date.parse(end)-Date.parse(start))/86400000
@@ -24,52 +45,7 @@ export function behind(m:Metrics) {
   return {start, days:days(start,last.date), observations:m.trail.length-index-1}
 }
 
-type Finding = {label:string; failed:boolean; date:string}
-const labels:Record<string,string> = {
-  confirmed:'前推确认', rejected:'前推不成立', partial:'前推部分成立', uncertain:'不确定',
-}
-const decisionIds:Partial<Record<SourceKey,string>>={cbond:'L-093',cbondBsdl:'L-139',erpRsrs:'L-140',limitdown:'L-087'}
-const firstDates:Partial<Record<SourceKey,string>>={
-  cbond:'2029-12-03', cbondBsdl:'2030-01-02', erpRsrs:'2029-12-07',
-}
-// 只认已冻结的判定。不能用 current 试算、旧研究结论或当前跑输替代正式结果。
-export function findings(key:SourceKey, raw:unknown, through:string):Finding[] {
-  const data=obj(raw)
-  const asOf=str(data?.asOf)
-  if (!asOf || !isCalendarDate(asOf) || asOf>through || data?.status!=='complete') return []
-  if (decisionIds[key]) {
-    if ((key==='erpRsrs' ? data.study : data.ledger)!==decisionIds[key]) return []
-    const since=str(data.since)
-    if (!since || !isCalendarDate(since)) return []
-    const decision=obj(data.decision)
-    const date=str(decision?.date), verdict=str(decision?.verdict)
-    if (!date || !isCalendarDate(date) || date>asOf || date<since || !verdict || !['first','final'].includes(String(decision?.kind))) return []
-    if (key==='limitdown') {
-      const restored=arr(data.events).filter(e=>{
-        const day=str(obj(e)?.restored)
-        return obj(e)?.status==='closed' && day && isCalendarDate(day) && day<=date && day>=since
-      })
-      if (restored.length<10) return []
-    } else if (date<firstDates[key]!) return []
-    return [{date,label:verdict,failed:verdict==='前推不成立'}]
-  }
-  const summary=obj(data?.summary)
-  const results:Finding[]=[]
-  const add=(part:unknown,prefix:string)=>{
-    const v=str(obj(part)?.verdict)
-    if (v && Object.hasOwn(labels,v)) results.push({date:asOf,label:prefix+labels[v],failed:v==='rejected'})
-  }
-  if (key==='refill' && data?.ledger==='L-086') {
-    if (arr(data.months).length>=36) add(summary?.mf,'管理期货 · ')
-    const refill=obj(summary?.refill)
-    const done=arr(refill?.segments).filter(s=>obj(s)?.complete===true)
-    if (done.length>=3 || (done.length && refill?.verdict==='rejected')) add(refill,'谷底回补 · ')
-  }
-  if ((key==='turbMf' && data?.ledger==='L-138') || (key==='l077k2' && data?.ledger==='L-141')) {
-    if (arr(data.months).length>=36) add(summary?.judgement,'')
-  }
-  return results
-}
+export { findings } from './decisions'
 
 const broken:Evaluation={status:'broken',checks:[],accumulated:'无法核对',latest:'记录暂不可用',gauges:[]}
 
@@ -90,24 +66,27 @@ function stressStatus(raw:unknown,now:Date):Evaluation {
 
 export type Inputs = LoadedMap & {stress?:unknown;etfArchive?:unknown}
 export function assess(record:MonitorRecord, loaded:Inputs, now:Date) {
-  const today=todayOf(now)
   const key=record.sources[0]
+  const today=key==='threeMarket' ? marketDate('cn',now) : todayOf(now)
   const isV3=record===stress
   const raw=isV3 ? loaded.stress : loaded[key]?.data
-  let evaluation:Evaluation
-  try { evaluation=isV3 ? stressStatus(raw,now) : record.evaluate(loaded,now) } catch { evaluation=broken }
+  const isPaired=paired.has(key)
+  const through=isPaired ? closedThrough(now) : today
+  let issue=''
+  let evaluation:Evaluation=broken
   let path:Forward|undefined
   let metrics:Metrics|null=null
-  let issue=''
   try {
-    if (isV3 || paired.has(key)) {
-      const p=isV3 ? v3Path(raw,today) : readPath(key,raw,today)
+    if (isPaired) issue=loaded[key]?.error ? '前推账本读取失败' : pairedBookIssue(raw,through,now)
+    if (!issue) {
+      evaluation=isV3 ? stressStatus(raw,now) : evaluateMonitorRecord(record,loaded,now)
+      issue=evaluation.decisions?.issue ?? ''
+    }
+    if (issue && isPaired) path=empty('invalid',record.name,'',issue,'','daily')
+    else if (isV3 || isPaired) {
+      const p=isV3 ? v3Path(raw,today) : readPath(key,raw,through)
       path={...p,basis:record.name,cadence:'daily',mode:p.waiting?'waiting':p.error?'invalid':'ready'}
-      const data=obj(raw)
-      const asOf=str(data?.asOf)
-      if (!raw || (!isV3 && loaded[key]?.error)) issue='前推账本读取失败'
-      else if (!isV3 && (data?.status!=='complete' || !asOf || !isCalendarDate(asOf) || asOf>today))
-        issue='前推账本未完整更新或日期异常'
+      if (!raw) issue='前推账本读取失败'
       else if (p.waiting && !isV3 && evaluation.status!=='pending') issue=p.error??'前推账本缺失'
     } else path=additional(record,loaded,today)
     if (!issue && path.mode==='invalid') issue=path.error||'前推数据异常'
@@ -122,11 +101,11 @@ export function assess(record:MonitorRecord, loaded:Inputs, now:Date) {
   const stale=last && path?.cadence!=='event' && readingStatus({observed:last,
     threshold:path?.cadence==='monthly'?FRESHNESS.monthly:FRESHNESS.dailyQuote,now,market:us?'us':'cn'})
   const problem=missed(evaluation.status) || !!issue || (!!stale && missed(stale.status))
-  const results=!isV3 && !issue && (!paired.has(key) || metrics) ? findings(key,raw,paired.has(key)?last??today:today) : []
+  const decisions = !issue && (!isPaired || metrics) ? evaluation.decisions : undefined
+  const results=decisions?.results ?? []
   const failed=results.some(r=>r.failed)
-  const settled=paired.has(key) && results.some(r=>r.failed || r.label==='前推确认')
-  const reviews=settled ? [] : record.reviews.filter(r=>!r.done)
-  const due=reviews.find(r=>endOf(r.date)<=today && !results.some(s=>s.date>=endOf(r.date)))
+  const reviews=(decisions?.remaining ?? record.reviews).filter(r=>!r.done)
+  const due=reviews.find(r=>endOf(r.date)<=today)
   const next=reviews.find(r=>endOf(r.date)>today)
   const under=metrics ? behind(metrics) : null
   const estimate=!problem && path?.mode==='waiting' ? rotationEstimate(key,raw,today) : undefined

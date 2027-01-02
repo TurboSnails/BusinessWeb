@@ -48,6 +48,13 @@ const SAMPLE: CbondBsdlForwardFile = {
 }
 
 describe('L-139 转债「模型价 + 双低」前推记录', () => {
+  it('没有冻结证据的判词不能在详情页展示', async () => {
+    stub([() => json({ ...SAMPLE, latestRanking: R1, rankings: [R1], missedRankings: ['2027-02-26'], decision: { ...SAMPLE.current!, O3: true, sharpeDiff: 0.2, kind: 'first', date: '2030-01-02', months: 36, missed: 1, strategy: SAMPLE.summary!.strategy, hold: SAMPLE.summary!.hold, verdict: '不确定' } })])
+    render(<CbondBsdlForwardRecord />)
+    expect((await screen.findByRole('alert')).textContent).toContain('前推判定与冻结记录不符')
+    expect(screen.queryByTestId('lab-cbond-bsdl-forward-decision')).toBeNull()
+  })
+
   it('初始文件：还没有名单，写明起点与判定时点', async () => {
     stub([() => json(INITIAL)])
     render(<CbondBsdlForwardRecord />)
@@ -79,17 +86,16 @@ describe('L-139 转债「模型价 + 双低」前推记录', () => {
     expect(vs).toContain('+5.00')
   })
 
-  it('已买入：持仓带上排序日的模型价；漏记月份与判定', async () => {
-    stub([() => json({ ...SAMPLE, latestRanking: R1, rankings: [R1], missedRankings: ['2027-02-26'], decision: { ...SAMPLE.current!, O3: true, sharpeDiff: 0.2, kind: 'first', date: '2030-01-02', months: 36, missed: 1, strategy: SAMPLE.summary!.strategy, hold: SAMPLE.summary!.hold, verdict: '不确定' } })])
+  it('已买入：持仓带上排序日的模型价；漏记月份', async () => {
+    stub([() => json({ ...SAMPLE, latestRanking: R1, rankings: [R1], missedRankings: ['2027-02-26'] })])
     render(<CbondBsdlForwardRecord />)
-    await waitFor(() => expect(screen.getByTestId('lab-cbond-bsdl-forward-decision')).toBeTruthy())
+    await waitFor(() => expect(screen.getByTestId('lab-cbond-bsdl-forward-picks')).toBeTruthy())
     expect(screen.getByTestId('lab-cbond-bsdl-forward-latest').textContent).toContain('已于 2027-01-04 收盘买入')
     const picks = screen.getByTestId('lab-cbond-bsdl-forward-picks')
     expect(picks.querySelectorAll('tbody tr').length).toBe(2)
     expect(picks.textContent).toContain('110.20')
     expect(picks.textContent).toContain('+2.54%')
     expect(screen.getByTestId('lab-cbond-bsdl-forward-missing').textContent).toContain('2027-02-26')
-    expect(screen.getByTestId('lab-cbond-bsdl-forward-decision').textContent).toContain('第一次判定（2030-01-02，满 36 个月）：不确定')
   })
 
   it('加载失败有提示，重试后恢复', async () => {

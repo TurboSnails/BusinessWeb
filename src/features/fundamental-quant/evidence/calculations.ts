@@ -1,3 +1,4 @@
+import { confirmationSummary } from '../verdict'
 import type { EvidenceItem } from '../types'
 
 export interface DatedValue {
@@ -7,6 +8,9 @@ export interface DatedValue {
 
 export interface YearlyExcess {
   year: string
+  firstMonth: string
+  lastMonth: string
+  months: number
   top: number
   universe: number
   excess: number
@@ -52,17 +56,20 @@ export function annualExcess(
   topReturns: number[],
   universeReturns: number[],
 ): YearlyExcess[] {
-  const years = new Map<string, { top: number; universe: number }>()
+  const years = new Map<string, { top: number; universe: number; firstMonth: string; lastMonth: string; months: number }>()
   const count = Math.min(dates.length, topReturns.length, universeReturns.length)
   for (let index = 0; index < count; index += 1) {
     const year = dates[index].slice(0, 4)
-    const current = years.get(year) ?? { top: 1, universe: 1 }
+    const period = dates[index].slice(0, 7)
+    const current = years.get(year) ?? { top: 1, universe: 1, firstMonth: period, lastMonth: period, months: 0 }
+    current.lastMonth = period
+    current.months++
     current.top *= 1 + topReturns[index]
     current.universe *= 1 + universeReturns[index]
     years.set(year, current)
   }
   return [...years.entries()].map(([year, value]) => ({
-    year,
+    year, firstMonth: value.firstMonth, lastMonth: value.lastMonth, months: value.months,
     top: value.top - 1,
     universe: value.universe - 1,
     excess: value.top - value.universe,
@@ -75,32 +82,19 @@ export function evidenceConclusion(items: EvidenceItem[]): string {
     .filter(item => item.group === '价值')
     .map(item => item.explore.rankIcT)
     .filter((value): value is number => value !== null)
-  const significant = factors.some(item => (item.explore.rankIcT ?? -Infinity) >= 2)
-  const capSignificant = factors.filter(item => Math.abs(item.explore.tmuCapT ?? 0) >= 2)
-  const watched = (verdict: EvidenceItem['verdict']) => items.filter(item => item.verdict === verdict && (
-    item.kind === 'preset' || item.group === '盈余惊喜'
-  ))
-  const candidates = watched('lockbox_pending')
-  const weak = watched('lockbox_weak')
-
-  const parts: string[] = []
-  if (significant) {
-    const range = valueTs.length > 0
-      ? `价值类 RankIC 的 t 值约为 ${Math.min(...valueTs).toFixed(1)}–${Math.max(...valueTs).toFixed(1)}`
-      : '具体强度见总表'
-    parts.push(`部分单个基本面因子有显著排序能力（${range}）`)
-  } else {
-    parts.push('现有单因子记录没有显示一致的显著排序能力')
+  const measured = factors.filter(item => item.explore.tmuCapT !== null)
+  const positive = measured.filter(item => item.explore.tmuCapT! >= 2)
+  const negative = measured.filter(item => item.explore.tmuCapT! <= -2)
+  const below = measured.length - positive.length - negative.length
+  const parts = ['探索区的 t 值只描述样本表现，不能替代独立确认。']
+  if (valueTs.length) parts.push(`价值类 RankIC 的 t 值范围为 ${Math.min(...valueTs).toFixed(1)}–${Math.max(...valueTs).toFixed(1)}。`)
+  if (positive.length) parts.push(`主口径月超额 t ≥ 2 的有${positive.map(item => item.label).join('、')}。`)
+  if (negative.length) parts.push(`${negative.map(item => item.label).join('、')}的 t ≤ −2，方向与预期相反。`)
+  parts.push(`${below} 个单因子的 |t| < 2，另有 ${factors.length - measured.length} 个缺少 t 值。`)
+  for (const [kind, name] of [['factor', '单因子'], ['preset', '选股规则']] as const) {
+    const group = items.filter(item => item.kind === kind)
+    const summary = confirmationSummary(group)
+    if (summary.rows.length) parts.push(`${name}中，${summary.rows.map(row => row.word + '（' + row.label + '）').join('，')}。`)
   }
-  parts.push(capSignificant.length > 0
-    ? `主口径月超额 |t| ≥ 2 的只有${capSignificant.map(item => item.label).join('、')}，共 ${capSignificant.length} 个；其余 ${factors.length - capSignificant.length} 个未达到`
-    : `没有因子达到主口径月超额 |t| ≥ 2，${factors.length} 个均未达到`)
-  if (candidates.length > 0) {
-    parts.push(`${candidates.map(item => item.label).join('、')}仍处于锁箱待确认，是下一步重点，不代表已确认收益`)
-  } else if (weak.length > 0) {
-    parts.push(`${weak.map(item => item.label).join('、')}在没看过的数据上方向一致、但证据不足，继续记账，不代表已确认收益`)
-  } else {
-    parts.push('目前没有可称为锁箱待确认的方向，不能把探索区结果当成已确认收益')
-  }
-  return `${parts.join('；')}。`
+  return parts.join('')
 }

@@ -1,0 +1,21 @@
+{
+  "seed": 4401,
+  "trials": 50000,
+  "null_any_holm": {
+    "35": {
+      "hac_normal": 4962,
+      "hac_t": 4143,
+      "ols_t": 2166
+    },
+    "36": {
+      "hac_normal": 4834,
+      "hac_t": 4093,
+      "ols_t": 2172
+    },
+    "37": {
+      "hac_normal": 4762,
+      "hac_t": 4086,
+      "ols_t": 2145
+    }
+  }
+}

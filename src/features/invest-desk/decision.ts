@@ -88,11 +88,12 @@ export function dailyFocus(board: Board, qqq?: QqqRiskState | null) {
 }
 
 // 只用综合策略的正式档定目标，日线用于交叉核对。月中诊断与全球压力均不改仓位。
-export function officialPlan(file: CombinedStrategyFile, posture: PostureSnapshot, today: string, cap: number) {
+export function officialPlan(file: CombinedStrategyFile, posture: PostureSnapshot, now: string | Date, cap: number) {
   const { official, nextReview, heat, macroTier, steps } = file.current
+  const today = typeof now === 'string' ? now : nyClock(now).date
   const generated = new Date(file.generatedAt)
   const prior = posture.lastOfficial
-  const month = confirmedOfficialMonth(official, today)
+  const month = confirmedOfficialMonth(official, now, file.generatedAt)
   if (!month || !official?.tier || !Object.hasOwn(TIER_EQUITY_SHARE, official.tier) ||
       posture.stale || posture.partial || posture.date > today || !prior || prior.date > posture.date ||
       prior.date.slice(0,7) !== month || prior.final !== official.tier ||

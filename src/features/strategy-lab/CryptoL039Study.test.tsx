@@ -1,10 +1,14 @@
 import React from 'react'
 import { render, screen, within } from '@testing-library/react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import CryptoL039Study from './CryptoL039Study'
 import data from './data/crypto-l039.json'
 
-afterEach(() => vi.unstubAllGlobals())
+beforeEach(() => vi.setSystemTime(new Date('2026-12-05T12:00:00Z')))
+afterEach(() => {
+  vi.useRealTimers()
+  vi.unstubAllGlobals()
+})
 
 function mockArchive(response: Response): void {
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response))
@@ -33,6 +37,15 @@ describe('BTC 单币择时研究（L-039）', () => {
     render(<CryptoL039Study />)
 
     expect(await screen.findByText('2026-12-01 起每日留档')).toBeTruthy()
+    expect(within(screen.getByRole('region', { name: '三年前推' })).queryByText(/趋势开|趋势关/)).toBeNull()
+  })
+
+  it.each(['<broken>', '{'])('损坏的留档不回退到历史快照的趋势和估值（%s）', async body => {
+    mockArchive(new Response(body))
+    render(<CryptoL039Study />)
+    const section = within(screen.getByRole('region', { name: '三年前推' }))
+    expect(await section.findByText('留档暂时加载不了')).toBeTruthy()
+    expect(section.queryByText(/趋势开|趋势关|MVRV/)).toBeNull()
   })
 
   it('静态站点找不到留档而返回页面时显示开始日期', async () => {
@@ -45,7 +58,7 @@ describe('BTC 单币择时研究（L-039）', () => {
   it('有留档时展示覆盖天数和最新信号，忽略前推绩效字段', async () => {
     const latest = {
       date: '2026-12-04', marketDate: '2026-12-03', k1Signal: 'btc',
-      close: 80000, ma200: 71000, mvrv: 1.2, mvrvDate: '2026-12-02',
+      close: 80000, ma200: 71000, k1OnTime: true, mvrv: 1.2, mvrvDate: '2026-12-02',
       return: 0.423, mdd: 0.246,
     }
     const rows = [{ date: '2026-12-02' }, latest]
@@ -53,11 +66,26 @@ describe('BTC 单币择时研究（L-039）', () => {
     render(<CryptoL039Study />)
 
     const section = within(screen.getByRole('region', { name: '三年前推' }))
-    expect(await section.findByText('已留档 2 天 · 最近一天 2026-12-04 · 断档 2 天')).toBeTruthy()
+    expect(await section.findByText('已留档 2 天 · 最近一天 2026-12-04 · 断档 2 天 · 1 天没有可用的按时读数')).toBeTruthy()
     expect(section.getByText('趋势开')).toBeTruthy()
     expect(section.getByText(/收盘 \$80,000\.00 · 200 日均线 \$71,000\.00/)).toBeTruthy()
     expect(section.getByText(/MVRV 1\.200.*2026-12-02/)).toBeTruthy()
     expect(section.getByText('满三年（2029-12-01）后一次揭盲。')).toBeTruthy()
     expect(section.queryByText(/收益|回撤|42\.3|24\.6/)).toBeNull()
+  })
+
+  it('缺收盘或迟到时保留上次有效状态及其日期', async () => {
+    const rows = [
+      { date: '2026-12-01', marketDate: '2026-11-30', k1Signal: 'btc', close: 120, ma200: 100, k1OnTime: true },
+      { date: '2026-12-02', marketDate: '2026-12-01', k1Signal: 'cash', close: 80, ma200: 100, k1OnTime: false },
+      { date: '2026-12-03', marketDate: '2026-12-02', k1Signal: 'cash', close: null, ma200: 100, k1OnTime: true },
+    ]
+    mockArchive(new Response(rows.map(row => JSON.stringify(row)).join('\n')))
+    render(<CryptoL039Study />)
+
+    const section = within(screen.getByRole('region', { name: '三年前推' }))
+    expect(await section.findByText(/沿用上次状态/)).toBeTruthy()
+    expect(section.getByText('趋势开').parentElement?.textContent).toContain('2026-11-30')
+    expect(section.getByText(/2 天没有可用的按时读数/)).toBeTruthy()
   })
 })

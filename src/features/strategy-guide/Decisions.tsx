@@ -1,52 +1,74 @@
 import { useState } from 'react'
+import { observationStatus } from './observations'
+import { allowSimulation, reviewMessage, type ForwardMap } from './forwardEvidence'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
-import { OWNER_PLAN, PLAN_WINDOWS } from '../investment-plan/ownerPlan'
+import { PortfolioEvidence } from './PortfolioEvidence'
 import { catalog } from '../short-term-theme/strategyCatalog'
+import { reportBase } from '../research-registry/candidateReviews'
+import type { RegistryRow } from '../research-registry/model'
+import { decisionEvidence, recheckDirectory } from './decisionEvidence'
+import { decisionSources, evidenceIssues, requiredKeys } from './evidence'
+
+const recheckReports = reportBase + recheckDirectory
 
 // L-157 总报告第 3 节采用重测裁定，不能与原研究的月末回撤混用。
 const choices = [
   {
-    label: '长期积累', title: '先用低成本宽基做底仓，按年检查比例',
-    logic: '靠一篮子企业的盈利与分红参与增长。把近期要用的钱单独留出，再决定股票比例。每年固定一天比对目标，先用新资金补低配部分。',
-    risk: '宽基也可能腰斩。若这样的下跌会迫使你卖出，先降低股票预算。标普 500 只代表美国大盘股。',
-    sample: '1987.01–2026.05', result: '标普 500 持有', numbers: '11.42% / −55.3%',
+    sources: decisionSources.baseline, evidence: decisionEvidence.baseline, status: '历史基准',
+    label: '长期积累', title: '先按用钱期限划分资金，再比较宽基',
+    logic: '先留出近期要用的钱。对长期资金，可以按年核对目标比例，优先用新增资金补低配部分。年度复核是管理安排，这组数据只展示持续持有的历史。',
+    risk: '标普 500 只覆盖美国大盘股。历史最大回撤超过一半，具体基金还会受到费用和跟踪误差影响。',
+    sample: '1987.01–2026.05 · 美元含息', result: '标普 500 持有', numbers: '11.42% / −55.3%',
     benchmark: '市场基准', contrast: '不含择时', path: '/invest/etf', link: '比较基金风险',
+    report: { label: 'L-157 美股复核原文', href: recheckReports + 'us/RESULTS.md' },
   },
   {
-    label: '担心长熊', title: '优先比较谷底回补与管理期货补位',
-    logic: '每月用宏观攻守定美股比例，减仓时把部分闲置资金用于管理期货，满足谷底条件再补股票。与简单降低股票比例一起比较。',
-    risk: 'L-078 的主要价值在长熊市少跌。急跌可能来不及，2010 年起未过线，早期管理期货用模拟数据。L-086 仍在前推。',
-    sample: '1987.01–2026.05', result: 'L-078 R2', numbers: '12.28% / −32.8%',
+    sources: decisionSources.bear, evidence: decisionEvidence.bear, status: '历史比较 · 仅模拟', forwardKey: 'refill' as const,
+    label: '担心长熊', title: '谷底回补与管理期货要分开验证',
+    logic: '原规则在减仓后用部分现金配置管理期货，满足条件再补股票。L-086 的管理期货部分满 36 个月判定，回补部分要等满 3 段。任一段结束时，相对不回补的财富比低于 0.95，回补即判失败。',
+    risk: '早期管理期货用模拟数据，续持条件在看过 2002 年行情后追加。2010 年起，R2 年化落后标普 2.23 个百分点。下列固定仓位按全期回撤事后匹配，不能事先选出。',
+    sample: '1987.01–2026.05 · 美元', result: 'L-078 R2', numbers: '12.28% / −32.8%',
+    comparison: { label: '53% 标普，其余国库券', numbers: '7.79% / −32.8%' },
     benchmark: '标普 500 持有', contrast: '11.42% / −55.3%', path: '/invest/strategy-health?strategy=refill-l086', link: '核对前推',
+    report: { label: 'L-157 美股复核原文', href: recheckReports + 'us/RESULTS.md' },
   },
   {
-    label: '转债增强', title: '可转债双低只作小比例增强',
-    logic: '在主动策略中优先研究这一项。每月把转债价格与转股溢价率的百分数相加，选合计最低的 20 只。两套独立实现复现了历史优势，但最大回撤略深于指数。',
-    risk: 'L-093 历史只部分成立，2022 年后收益明显走低，未覆盖 2008 年。不能跟踪信用风险、强赎和实际成交就跳过。前推满 36 个月才作首次判定。',
-    sample: '2018.01–2026.11', result: 'L-093 双低', numbers: '12.22% / −22.6%',
+    sources: decisionSources.bonds, evidence: decisionEvidence.bonds, status: '历史部分成立 · 只观察', forwardKey: 'cbond' as const,
+    label: '转债增强', title: '双低轮动的历史结果与前推判定',
+    logic: '原规则按价格加转股溢价率的百分数排序，月末选最低 20 只，次日收盘等权。前推满 36 个月首判，不确定才延至 60 个月。漏记超过六分之一时只描述。',
+    risk: '原检验前半段回撤比指数深 8.42 个百分点。2022 年后收益走低，样本未覆盖 2008 年。还要核对信用、强赎和实际成交成本。',
+    sample: '2018.01–2026.11 · 人民币', result: 'L-093 双低', numbers: '12.22% / −22.6%',
     benchmark: '中证转债', contrast: '4.78% / −21.9%', path: '/invest/cbond-double-low-guide', link: '查看规则与成本',
+    report: { label: 'L-157 更正后汇总', href: recheckReports + 'RESULTS.md' },
   },
   {
+    sources: decisionSources.hk, evidence: decisionEvidence.hk, status: '历史未证伪 · 仅作对照',
     label: '已有港股', title: '在已有港股额度内比较高股息与恒指',
     logic: '比较含息指数后，再核对实际基金的费用、跟踪差距和行业集中度。已有 A 股红利仓时，把两边的风格风险合并计算。',
-    risk: '优势主要来自 2021–2023 年，2024 年 9 月以来基本打平。高分红也可能伴随大幅亏损，不据此增加港股总额。',
-    sample: '2014.11–2026.11', result: 'L-098 港股高股息', numbers: '10.83% / −41.0%',
+    risk: '2016 年 11 月前含发布前回填。2017 年和 2021–2023 年对指数超额贡献很大。L-157 复核的四只境内跟踪 ETF 自 2024 年 9 月以来，对人民币计恒指全收益的年化基本打平。',
+    sample: '2014.11–2026.11 · 港元 · 指数每年扣 0.60%', result: 'L-098 港股高股息指数', numbers: '10.83% / −41.0%',
     benchmark: '恒指含息', contrast: '2.81% / −49.8%', path: '/invest/verified?tab=hk-dividend', link: '看基金与指数差异',
+    report: { label: 'L-157 港股复核原文', href: recheckReports + 'alt/RESULTS.md' },
   },
   {
-    label: 'A 股组合', title: '红利低波配四宽基，先跟踪样本外表现',
-    logic: '用一半红利低波持有、一半四宽基择时做历史对照。两部分风险不同，分别核对持有和择时的贡献。',
-    risk: 'L-152 样本仅约七年，剔除打新影响后年化降至 8.05%。2008 年代理情景回撤约 42%–52%，不能按七年的低回撤安排资金。',
-    sample: '2020 年起 · 同分母', result: 'L-152 各半', numbers: '10.88% / −12.2%',
-    benchmark: '沪深 300', contrast: '2.29% / −41.6%', path: '/invest/strategy-lab?tab=all#lab-rank-l152', link: '复查假设',
+    sources: decisionSources.cn, evidence: decisionEvidence.cn, status: '探索 · 只观察',
+    label: 'A 股组合', title: '红利低波配四宽基，尚未登记专属前推',
+    logic: '红利低波持有和四宽基择时各半。L-152 原登记为「探索，不判定」。L-157 重测以中证红利指数为分母，站点采用的红利 ETF 分母在冻结后才追加。',
+    risk: '研究主版本在 9 项策略合并做 Holm 校正后，p 值为 0.181。将红利基金换成扣费指数后，历史年化降至 8.05%。约七年的基金样本没有覆盖 2008 年，含这次危机的代理组合回撤约 42%–52%。',
+    sample: '2020 年起 · 每年恢复各半，空仓按年化 1.5% 计息',
+    result: '研究主版本（000300 ÷ 000922）', numbers: '9.02% / −12.12%',
+    comparison: { label: '站点口径（510300 ÷ 510880）', numbers: '10.88% / −12.21%' },
+    benchmark: '沪深 300 全收益', contrast: '2.29% / −41.6%', path: '/invest/strategy-lab?tab=all#lab-rank-l152', link: '复查假设',
+    report: { label: 'L-157 A 股复核原文', href: recheckReports + 'cn/RESULTS.md' },
   },
   {
-    label: '短线机会', title: '短线暂不选实盘主策略',
-    logic: '优先检查原本就要下的订单。先对齐 ETF 报价与净值时间，遇到异常溢价再核对公告。逆回购只研究确定闲置且到期日合适的现金。',
-    risk: '春节期指配对只有 11 次，错开成交后收益明显缩水。L-159 至 L-161 的早期打法均未完整通过。模拟观察不等于可成交。',
+    sources: decisionSources.short, evidence: decisionEvidence.short, status: '模拟观察',
+    label: '短线机会', title: '只核对执行条件，暂不选实盘主策略',
+    logic: '先对齐 ETF 报价、净值和公告时间，跳过溢价交易的效果随产品变化。逆回购只研究确定闲置且到期日合适的现金。',
+    risk: '春节期指配对只有 11 次，错开成交后模拟收益明显缩水。两边能否按假设同时成交仍待验证。',
     sample: '短线分组', result: '已整理', numbers: catalog.length + ' 组',
-    benchmark: '模拟观察', contrast: catalog.filter(g => g.level === '观察中').length + ' 组', path: '/invest/short-term-theme#st-ranking', link: '看扣费后结果',
+    benchmark: '模拟观察', contrast: '', path: '/invest/short-term-theme#st-ranking', link: '看扣费后结果',
   },
 ]
 const rules = [
@@ -58,11 +80,15 @@ const rules = [
   ['定退出', '入场前写明推翻条件和复查日。触发条件或数据过期就暂停新增，核对原规则和基准。短线失败不临时改成长线。'],
 ]
 
-export function Decisions() {
+export function Decisions({ rows, registryIssue, forward = {} }: { rows: RegistryRow[]; registryIssue?: string; forward?: ForwardMap }) {
   const [chosen, setChosen] = useState(0)
   const c = choices[chosen]
-  const recent = PLAN_WINDOWS.at(-1)!
-  const [annual, drawdown] = recent.realCost
+  const short = c.sources === decisionSources.short ? observationStatus(rows, registryIssue) : null
+  const related = short && Array.from(short.blocked).find(([id]) => decisionSources.short.some(source => source === id))
+  const problem = registryIssue || (related && related[1]) || evidenceIssues(rows, c.sources).join('，')
+  const keys = c.sources.flatMap(requiredKeys)
+  const review = c.forwardKey && forward[c.forwardKey]
+  const paused = problem || (c.forwardKey && !allowSimulation(review))
   return (
     <section aria-label="按目标看建议" className="rf-panel sg-decisions">
       <div className="rf-seg" role="group" aria-label="选择投资目标">
@@ -70,16 +96,42 @@ export function Decisions() {
       </div>
       <div className="sg-choice" aria-live="polite">
         <div>
-          <h2 className="rf-h2">{c.title}</h2>
-          <p>{c.logic}</p><p className="sg-risk"><b>主要风险　</b>{c.risk}</p>
+          <div className="rf-sub">{paused ? '仅展示历史资料' : c.status}</div>
+          <h2 className="rf-h2">{paused ? c.label + ' · 暂停建议' : c.title}</h2>
+          {c.forwardKey && !problem && <p><b>前推核对　</b>{reviewMessage(review)}
+            {c.forwardKey === 'cbond' && <>　<Link className="rf-link" to="/invest/strategy-health?strategy=cbond-l093">查看前推</Link></>}
+          </p>}
+          <p>{problem ? problem + '。请先核对登记和原报告。' : c.logic}</p>
+          <p className="sg-risk"><b>主要风险　</b>{c.risk}</p>
+          <div className="sg-links" aria-label="关联登记" role="group">
+            {keys.map(key => <Link key={key} className="rf-link" to={'/invest/strategy-lab?tab=search&q=' + encodeURIComponent('=' + key)}>
+              {key === 'L-093' ? 'L-093 历史' : key === 'L-093#2' ? 'L-093 前推' : key}
+            </Link>)}
+          </div>
         </div>
         <div className="sg-compare">
           <div className="rf-sub">{c.sample}{chosen !== choices.length - 1 && ' · 年化 / 最大回撤'}</div>
           <div><span>{c.result}</span><strong>{c.numbers}</strong></div>
-          <div><span>{c.benchmark}</span><b>{c.contrast}</b></div>
-          <Link to={c.path} className="rf-link">{c.link}<ArrowUpRight size={15} /></Link>
+          {c.comparison && <div><span>{c.comparison.label}</span><b>{c.comparison.numbers}</b></div>}
+          <div><span>{c.benchmark}</span><b>{short ? short.active + ' 组' + (short.blocked.size ? '，' + short.blocked.size + ' 组待核查' : '') : c.contrast}</b></div>
+          <div className="sg-links">
+            <Link to={c.path} className="rf-link">{c.link}<ArrowUpRight size={15} /></Link>
+            {c.report && <a href={c.report.href} className="rf-link">{c.report.label}<ArrowUpRight size={15} /></a>}
+          </div>
         </div>
       </div>
+      {!problem && <details className="rf-row" key={c.label}>
+        <summary>复算与执行</summary>
+        <ul>
+          <li><b>复算范围　</b>{c.evidence.reproduction}</li>
+          <li><b>成本与成交　</b>{c.evidence.trading}</li>
+          <li><b>组合贡献　</b>{c.evidence.contribution}</li>
+          <li><b>待验证　</b>{c.evidence.nextCheck}</li>
+        </ul>
+        <div className="sg-links" role="group" aria-label="复算与执行报告">
+          {c.evidence.reports.map(({ label, path }) => <a href={reportBase + path} key={path}>{label}</a>)}
+        </div>
+      </details>}
       <details className="rf-row">
         <summary>通用投资逻辑 · 买前和复盘时核对六件事</summary>
         <ol>{rules.map(([title, text]) => <li key={title}><b>{title}</b>　{text}</li>)}</ol>
@@ -90,13 +142,7 @@ export function Decisions() {
           <a href="https://www.szse.cn/lawrules/rule/memberty/t20250327_612574.html">深交所转债适当性</a>
         </div>
       </details>
-      <details className="rf-row">
-        <summary>作者模拟组合与重测依据 · 为什么不按收益排名选</summary>
-        <p>示例仅覆盖按策略管理的资金。{OWNER_PLAN.map(p => p.name + ' ' + p.pct + '%').join('，')}。宏观攻守只决定月调部分的股票比例，不再额外加一份。</p>
-        <p>{recent.from}起，按人民币日净值，考虑换仓等实际成本后，示例组合比同市场同比例持有年化{annual > 0 ? '多' : '少'} {Math.abs(annual)} 个百分点，最大回撤{drawdown > 0 ? '深' : '浅'} {Math.abs(drawdown)} 个百分点。未计税和换汇等费用。2008 年代理压力情景仍约跌 37%。</p>
-        <p>优先看新样本能否复现、下跌时的损失和实际成交难度。上方中长线历史对比取自 L-157 逐日重测，短线分组来自短线策略页。各策略窗口与基准不同。原始登记另列，避免把早期月末回撤当作逐日回撤。</p>
-        <div className="sg-links"><Link to="/invest/my-rules">作者的模拟规则</Link><Link to="/invest/strategy/spec">现行说明书</Link><Link to="/invest/strategy-lab?tab=search&q=%3DL-157">L-157 重测报告</Link></div>
-      </details>
+      <PortfolioEvidence rows={rows} registryIssue={registryIssue} />
     </section>
   )
 }

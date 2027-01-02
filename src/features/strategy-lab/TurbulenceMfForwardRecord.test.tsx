@@ -3,7 +3,12 @@ import { render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import TurbulenceMfForwardRecord, { type TurbFile } from './TurbulenceMfForwardRecord'
 
-afterEach(() => vi.unstubAllGlobals())
+import { monthly, through } from '../strategy-health/managedDecisions.fixtures'
+
+afterEach(() => {
+  vi.useRealTimers()
+  vi.unstubAllGlobals()
+})
 
 function mockFile(response: Response): void {
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response))
@@ -51,7 +56,20 @@ describe('湍流减半放管理期货前推记录（L-138）', () => {
     expect(row.textContent).toContain('-2.51%')
   })
 
-  it('满 36 个月后显示第一次判定的三条读数', async () => {
+  it('展示有完整月度证据的正式判词', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date(through + 'T18:00:00Z'))
+    mockFile(new Response(JSON.stringify(monthly('turbMf', 36, () => 0.001))))
+    render(<TurbulenceMfForwardRecord />)
+
+    const progress = await screen.findByTestId('turb-mf-progress')
+    expect(progress.textContent).toContain('不确定（继续到 60 个月）')
+    expect(progress.textContent).toContain('至 2029-12：回撤比现行浅 0.00 个百分点（D1 不过）')
+    expect(progress.textContent).toContain('D2 过')
+    expect(progress.textContent).toContain('D3 过')
+  })
+
+  it('月度收益缺行时隐藏正式判词', async () => {
     const judged: TurbFile = {
       ...file,
       summary: {
@@ -60,11 +78,13 @@ describe('湍流减半放管理期货前推记录（L-138）', () => {
         judgement: { verdict: 'uncertain', first: { through: '2029-12', D1: false, D2: true, D3: true, verdict: 'uncertain', dCagr: 0.004, dMdd: 0.012 }, final: null },
       },
     }
-    mockFile(new Response(JSON.stringify(judged)))
+    const complete = monthly('turbMf', 36, () => 0.001)
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date(through + 'T18:00:00Z'))
+    mockFile(new Response(JSON.stringify({ ...complete, ...judged })))
     render(<TurbulenceMfForwardRecord />)
-    const progress = await screen.findByTestId('turb-mf-progress')
-    expect(progress.textContent).toContain('不确定（继续到 60 个月）')
-    expect(progress.textContent).toContain('至 2029-12：回撤比现行浅 1.20 个百分点（D1 不过）')
+    expect((await screen.findByRole('alert')).textContent).toContain('前推判定待核对')
+    expect(screen.queryByTestId('turb-mf-progress')).toBeNull()
   })
 
   it('还没有起点读数时说明何时写入', async () => {

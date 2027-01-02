@@ -3,7 +3,12 @@ import { render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import SectorMfForwardRecord, { type K2File } from './SectorMfForwardRecord'
 
-afterEach(() => vi.unstubAllGlobals())
+import { monthly, through } from '../strategy-health/managedDecisions.fixtures'
+
+afterEach(() => {
+  vi.useRealTimers()
+  vi.unstubAllGlobals()
+})
 
 function mockFile(response: Response): void {
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response))
@@ -56,7 +61,21 @@ describe('板块轮动 + 管理期货前推记录（L-141）', () => {
     expect(row.textContent).toContain('-3.00%')
   })
 
-  it('满 36 个月后显示第一次判定的三条读数', async () => {
+  it('展示有完整月度证据的正式判词', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date(through + 'T18:00:00Z'))
+    mockFile(new Response(JSON.stringify(monthly('l077k2', 36, () => -0.01))))
+    render(<SectorMfForwardRecord />)
+
+    const progress = await screen.findByTestId('l141-progress')
+    expect(progress.textContent).toContain('前推不成立')
+    expect(progress.textContent).toContain('至 2029-12：对持有 SPY 年化差 -11.36 个百分点')
+    expect(progress.textContent).toContain('主检验 不过')
+    expect(progress.textContent).toContain('年化护栏 不过')
+    expect(progress.textContent).toContain('次检验 不过')
+  })
+
+  it('月度收益缺行时隐藏正式判词', async () => {
     const judged: K2File = {
       ...file,
       summary: {
@@ -69,14 +88,13 @@ describe('板块轮动 + 管理期货前推记录（L-141）', () => {
         },
       },
     }
-    mockFile(new Response(JSON.stringify(judged)))
+    const complete = monthly('l077k2', 36, () => -0.01)
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date(through + 'T18:00:00Z'))
+    mockFile(new Response(JSON.stringify({ ...complete, ...judged })))
     render(<SectorMfForwardRecord />)
-    const progress = await screen.findByTestId('l141-progress')
-    expect(progress.textContent).toContain('前推不成立')
-    expect(progress.textContent).toContain('至 2029-12：对持有 SPY 年化差 -2.50 个百分点')
-    expect(progress.textContent).toContain('主检验 过')
-    expect(progress.textContent).toContain('年化护栏 不过')
-    expect(progress.textContent).toContain('次检验 不过')
+    expect((await screen.findByRole('alert')).textContent).toContain('前推判定待核对')
+    expect(screen.queryByTestId('l141-progress')).toBeNull()
   })
 
   it('还没有起点读数时说明何时写入', async () => {

@@ -9,7 +9,7 @@ import { pct, usd } from '../investment-plan/components/profitFormat'
 import type { Profit } from '../investment-plan/ownerProfit'
 import { riskUrl } from '../portfolio-risk/healthModel'
 import { useDailyTasks } from './DailyTasks'
-import { dailyHero, TASK_LABEL, type DailyHero, type Task } from './dailyHero'
+import { taskSummary, dailyHero, TASK_LABEL, type DailyHero, type Task } from './dailyHero'
 import type { OwnerBook } from './ownerModel'
 import { NextDates } from './NextDates'
 import { useDailyOwner } from './useDailyOwner'
@@ -103,7 +103,7 @@ function Today({ day, onDecisionReady }: { day: string; onDecisionReady?: () => 
         <summary>
           <Bell className="rf-icon" aria-hidden="true"/>
           <span><strong>另外留意</strong>
-            <small className="rf-sub">{rest.length ? rest.map(t => t.title).join('；') : checking ? '正在核对今天的事项…' : '没有其他事项'}</small></span>
+            <small className="rf-sub">{rest.length ? taskSummary(rest) : checking ? '正在核对今天的事项…' : '没有其他事项'}</small></span>
           <ChevronRight className="rf-chevron" size={16} aria-hidden="true"/>
         </summary>
         {rest.length > 0 && <ul>{rest.map(task => <li key={task.title}><Link className="rf-row hh-item" to={task.to}>

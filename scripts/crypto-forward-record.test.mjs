@@ -5,9 +5,22 @@ import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { recordDay } from './crypto-forward-record.mjs';
+import { buildForward, forwardTrack } from './strategy-kline/lib/l039.mjs';
+import { timelyK1Signal } from './lib/crypto-forward-evidence.mjs';
 
 const DAY = 86_400_000;
 const clockAt = (day) => () => new Date(`${day}T01:30:00.000Z`);
+
+test('K1 留档日、收盘日和生效日按 UTC 顺延，迟到标记不能盖过来源时间', () => {
+  const good = { date: '2027-01-01', marketDate: '2026-12-31', effectiveDate: '2027-01-02',
+    close: 90, ma200: 90, k1Signal: 'btc', k1OnTime: true };
+  const withClock = readAt => ({ ...good, sources: { bitstamp: { readAt, error: null } } });
+  assert.equal(timelyK1Signal(withClock('2027-01-01T23:59:59.999Z')), 'btc');
+  for (const bad of ['2027-01-02T00:00:00.000Z', '2026-12-31T23:59:59.999Z', null, 'unknown'])
+    assert.equal(timelyK1Signal(withClock(bad)), null);
+  assert.equal(timelyK1Signal({ ...good, marketDate: good.date }), null);
+  assert.equal(timelyK1Signal({ ...good, effectiveDate: good.date }), null);
+});
 
 function candle(day, close, volume = 2) {
   return { timestamp: String(Date.parse(day) / 1000), open: String(close + 1),
@@ -116,6 +129,7 @@ test('keeps the MA state through a missing candle, resets the streak on missing 
     assert.equal(rows[3].close, null);
     assert.equal(rows[3].ma200, rows[2].ma200);
     assert.equal(rows[3].k1Signal, rows[2].k1Signal);
+    assert.equal(rows[3].k1OnTime, false);
   });
 
 test('keeps a timestamped partial record when a provider fails', async (t) => {
@@ -131,6 +145,12 @@ test('keeps a timestamped partial record when a provider fails', async (t) => {
   assert.equal(row.mvrv, 1.139);
   assert.equal(row.sources.bitstamp.error, 'HTTP 503');
   assert.equal(row.sources.coinMetrics.error, null);
+
+  await recordDay({ path, clock: clockAt('2026-12-02'),
+    fetchImpl: makeFetch([...warmup, candle('2026-12-01', 120)], []) });
+  const recovered = buildForward((await ledgerRows(path)).rows, new Map(), '2026-12-02');
+  assert.equal(recovered.onTime, 1);
+  assert.deepEqual(recovered.gaps, ['2026-11-30']);
 });
 
 test('records a request that crosses midnight as late for the next-open decision', async (t) => {
@@ -146,4 +166,41 @@ test('records a request that crosses midnight as late for the next-open decision
   assert.equal(row.k1OnTime, false);
   assert.equal(row.mvrv, 0.9);
   assert.equal(row.k2Report.mvrv, null);
+});
+
+test('keeps the last timely state when a late reversal is followed by missing data', async (t) => {
+  const path = await useLedger(t);
+  await recordDay({ path, clock: clockAt('2026-12-01'),
+    fetchImpl: makeFetch([...warmup, candle('2026-11-30', 120)], []) });
+  let calls = 0;
+  const lateClock = () => new Date(calls++ === 0 ? '2026-12-02T23:59:00Z' : '2026-12-03T00:00:15Z');
+  await recordDay({ path, clock: lateClock, fetchImpl: makeFetch([candle('2026-12-01', 80)], []) });
+  await recordDay({ path, clock: clockAt('2026-12-04'), fetchImpl: makeFetch([], []) });
+  const { rows } = await ledgerRows(path);
+  assert.deepEqual(rows.map(({ k1Signal, k1OnTime }) => [k1Signal, k1OnTime]), [
+    ['btc', true], ['cash', false], ['btc', false],
+  ]);
+
+  // 出现在早先格式中的真假混淆不能升级为已取得的读数。
+  const legacyRows = rows.map((row) => row.close === null ? { ...row, k1OnTime: true } : row);
+  const fwd = buildForward(legacyRows, new Map(), '2026-12-04');
+  const track = forwardTrack({ fwd, shardId: 'synthetic' });
+  assert.equal(fwd.onTime, 1);
+  assert.deepEqual(fwd.gaps, ['2026-12-02', '2026-12-03']);
+  assert.deepEqual(track.trades, []);
+  assert.deepEqual(track.positions, [['2026-12-02', 1]]);
+  assert.match(track.summary.current, /沿用 2026-11-30 的持有状态/);
+  assert.equal(track.overlays[0].points.length, 2);
+  assert.equal(track.summary.strategy.cagr, null);
+
+  await recordDay({ path, clock: clockAt('2026-12-05'), fetchImpl: makeFetch([candle('2026-12-04', 80)], []) });
+  const next = buildForward((await ledgerRows(path)).rows, new Map(), '2026-12-05');
+  const recovered = forwardTrack({ fwd: next, shardId: 'synthetic' });
+  assert.deepEqual(recovered.trades.map(({ signal, side }) => [signal, side]), [['2026-12-04', 'sell']]);
+
+  assert.throws(() => buildForward([rows[0], rows[0]], new Map(), '2026-12-04'), /日期/);
+  assert.throws(() => buildForward([rows[1], rows[0]], new Map(), '2026-12-04'), /日期/);
+  assert.throws(() => buildForward([{ ...rows[0], date: '2027-02-30' }], new Map(), '2027-03-01'), /日期/);
+  assert.throws(() => buildForward(rows, new Map(), '2026-12-03'), /日期/);
+  assert.throws(() => buildForward([{ ...rows[0], k1Signal: 'cash' }], new Map(), '2026-12-04'), /读数核对失败/);
 });

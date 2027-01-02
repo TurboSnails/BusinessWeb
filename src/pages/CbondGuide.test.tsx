@@ -1,14 +1,45 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { ALERTS, alertsEnvelope, BACKTEST, FORWARD, NEXT } from '../features/cbond-guide/fixtures'
+import { existsSync, readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+// @ts-expect-error 登记簿使用 Node 解析器
+import { buildRegistry } from '../../scripts/lib/research-registry.mjs'
+import { derive } from '../../scripts/lib/cbond-forward.mjs'
+import { ALERTS, alertsEnvelope, BACKTEST, FORWARD, NEXT, OLD } from '../features/cbond-guide/fixtures'
+import { bondLedger, bondRecord } from '../features/strategy-health/cbondDecision.fixtures'
 import { resetDataJsonCache } from '../utils/dataJson'
 import CbondGuide from './CbondGuide'
 
 const FAIL = () => new Response(null, { status: 404 })
 const JSON_RESPONSE = (data: unknown) => new Response(JSON.stringify(data), { headers: { 'content-type': 'application/json' } })
-const CYCLE = { ...FORWARD, rankings: [...FORWARD.rankings, NEXT] }
+const envelope = <T extends { asOf: string }>(data: T) => ({
+  ...data, schemaVersion: 1, source: [{ id: 'test', url: null, fetchedAt: null }],
+  calendar: 'cn', frequency: 'daily', expectedLagDays: 3, units: {}, currency: null,
+  generatedAt: `${data.asOf}T09:00:00Z`,
+})
+function guideLedger(asOf: string, includesNext = asOf >= NEXT.rankDate) {
+  const base = bondLedger('cbond', asOf)
+  const picks = [...OLD.picks, ...NEXT.picks]
+  const ledger = {
+    ...base,
+    rankings: includesNext ? [OLD, NEXT] : [OLD],
+    bonds: Object.fromEntries(picks.map(([code, name]) => [code, { name, rates: [] }])),
+    prices: base.prices.map(([day]) => [day, Object.fromEntries(picks.map(([code, , price]) => [code, price]))]),
+  }
+  return envelope({ ...ledger, ...derive(ledger) })
+}
+const CYCLE = guideLedger('2026-12-31')
 const CYCLE_ALERTS = alertsEnvelope({ ...ALERTS, asOf: NEXT.rankDate, checkedAt: NEXT.recordedAt, generatedAt: NEXT.recordedAt })
+const readResearch = (file: string) => readFileSync(`docs/research/${file}`, 'utf8')
+const digest = (source: string) => createHash('sha256').update(source).digest('hex')
+const ledgerText = readResearch('LEDGER.md')
+const studiesText = readResearch('short-term-studies.csv')
+const registered = buildRegistry(ledgerText, studiesText, { fileExists: existsSync })
+const registry = {
+  registryVersion: 3, ledgerSha256: digest(ledgerText), studiesSha256: digest(studiesText), status: 'complete',
+  rows: registered.rows.filter(({ id }: { id: string }) => ['L-093', 'L-157'].includes(id)),
+}
 
 function marketResponse(expensive: boolean) {
   const date = '2026-12-04'
@@ -24,12 +55,13 @@ function marketResponse(expensive: boolean) {
   })
 }
 
-function mockData(overrides: { forward?: () => Response; alerts?: () => Response; backtest?: () => Response; market?: () => Response } = {}) {
+function mockData(overrides: { forward?: () => Response; alerts?: () => Response; backtest?: () => Response; market?: () => Response; registry?: () => Response | Promise<Response> } = {}) {
   const fetch = vi.fn(async (url: string) => {
-    if (url.includes('cbond-forward/l093.json')) return overrides.forward?.() ?? JSON_RESPONSE(FORWARD)
+    if (url.includes('cbond-forward/l093.json')) return overrides.forward?.() ?? JSON_RESPONSE(guideLedger('2026-12-04'))
     if (url.includes('cbond-guide/alerts.json')) return overrides.alerts?.() ?? JSON_RESPONSE(alertsEnvelope())
     if (url.includes('cbond-guide/backtest.json')) return overrides.backtest?.() ?? JSON_RESPONSE(BACKTEST)
     if (url.includes('cbond-guide/market.json')) return overrides.market?.() ?? marketResponse(true)
+    if (url.includes('research-registry.json')) return overrides.registry?.() ?? JSON_RESPONSE(registry)
     throw new Error('Unexpected request')
   })
   vi.stubGlobal('fetch', fetch)
@@ -62,22 +94,90 @@ describe('操作指南', () => {
     mockData({ forward: FAIL })
     open()
     expect(await screen.findByText(/名单数据尚未发布/)).toBeTruthy()
-    expect(await screen.findByText('小资金照着做，能拿到多少')).toBeTruthy()
+    expect(await screen.findByText('小资金整手回测')).toBeTruthy()
     expect(screen.getByText('10.00%')).toBeTruthy()
     expect(screen.getByText('+5.22 个百分点')).toBeTruthy()
     expect(screen.getByText('只换不调（偏离规则的做法）').closest('details')?.open).toBe(false)
-    expect(screen.queryByText('目标张数表')).toBeNull()
+    expect(screen.queryByText(/模拟目标张数表/)).toBeNull()
   })
 
   it('提醒 404 时保留有效名单预览，整表停用数量', async () => {
     vi.setSystemTime(new Date('2027-01-04T06:00:00Z'))
     mockData({ forward: () => JSON_RESPONSE(CYCLE), alerts: FAIL })
     open()
-    expect(await screen.findByText(/开始换仓，最晚 1 月 6 日/)).toBeTruthy()
+    expect(await screen.findByText(/开始模拟换仓，窗口到 1 月 6 日/)).toBeTruthy()
     expect(await screen.findByText(/赎回核查数据尚未发布/)).toBeTruthy()
     expect(screen.getByText('甲转债')).toBeTruthy()
-    expect(screen.queryByText('目标张数表')).toBeNull()
+    expect(screen.queryByText(/模拟目标张数表/)).toBeNull()
     expect(screen.queryByText(/^\d+ 张$/)).toBeNull()
+  })
+
+  it.each([
+    { asOf: '2027-01-05' },
+    { generatedAt: '2027-01-04T06:01:00Z' },
+  ])('公告时间异常 %j 时停用张数并保留已发布公告', async overrides => {
+    vi.setSystemTime(new Date('2027-01-04T06:00:00Z'))
+    mockData({ forward: () => JSON_RESPONSE(CYCLE), alerts: () => JSON_RESPONSE(alertsEnvelope({ ...CYCLE_ALERTS.data, ...overrides })) })
+    open()
+    expect(await screen.findByText(/相关转债暂停张数试算/)).toBeTruthy()
+    expect(screen.getByRole('link', { name: '看公告提醒' })).toBeTruthy()
+    expect(screen.getByText('甲转债')).toBeTruthy()
+    expect(screen.queryByText(/模拟目标张数表/)).toBeNull()
+  })
+
+  it.each([
+    ['名单结构可读但未通过前推复核', { ...CYCLE, params: { ...CYCLE.params, cashAnnual: 0 } }, registry, /现金利率不符/],
+    ['持仓投影被改写', { ...CYCLE, holdings: [] }, registry, /模型持仓或分期与前推账本不一致/],
+    ['缺少第二条 L-093 登记', CYCLE, { ...registry, rows: registry.rows.filter(({ key }: { key: string }) => key !== 'L-093#2') }, /缺少登记 L-093#2/],
+    ['登记来源不完整', CYCLE, { ...registry, studiesSha256: null }, /来源标记不完整/],
+  ])('%s 时仅保留名单与风险提示', async (_, forward, registration, reason) => {
+    vi.setSystemTime(new Date('2027-01-04T06:00:00Z'))
+    mockData({ forward: () => JSON_RESPONSE(forward), alerts: () => JSON_RESPONSE(CYCLE_ALERTS), registry: () => JSON_RESPONSE(registration) })
+    open()
+
+    expect(await screen.findByText(reason)).toBeTruthy()
+    expect(screen.getByText('甲转债')).toBeTruthy()
+    expect(screen.getByRole('link', { name: '看公告提醒' })).toBeTruthy()
+    expect(screen.getByRole('link', { name: '看每月名单和模拟账' })).toBeTruthy()
+    expect(screen.queryByText(/模拟目标张数表|开始模拟换仓/)).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: '我已经有仓位' }))
+    expect(screen.queryByText(/模拟买入 \/ 新入名单|模拟卖出 \/ 退出名单/)).toBeNull()
+  })
+
+  it('重新核对登记时立即撤下旧试算，登记读取失败后继续停用', async () => {
+    vi.setSystemTime(new Date('2027-01-04T06:00:00Z'))
+    let conclude: (response: Response) => void = () => {}
+    const recheck = new Promise<Response>(resolve => { conclude = resolve })
+    const registration = vi.fn<() => Response | Promise<Response>>()
+      .mockReturnValueOnce(JSON_RESPONSE(registry))
+      .mockReturnValue(recheck)
+    mockData({ forward: () => JSON_RESPONSE(CYCLE), alerts: () => JSON_RESPONSE(CYCLE_ALERTS), registry: registration })
+    open()
+
+    expect(await screen.findByText(/模拟目标张数表/)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: '刷新' }))
+    expect(screen.queryByText(/模拟目标张数表/)).toBeNull()
+    expect(screen.getByRole('region', { name: '先看这里：有转债发了公告' })).toBeTruthy()
+    expect(await screen.findByText(/正在核对前推记录/)).toBeTruthy()
+    expect(await screen.findByRole('link', { name: '看公告提醒' })).toBeTruthy()
+
+    await act(async () => conclude(FAIL()))
+    expect(await screen.findByText(/登记簿暂时无法读取/)).toBeTruthy()
+    expect(screen.queryByText(/模拟目标张数表/)).toBeNull()
+    expect(screen.getByRole('link', { name: '看公告提醒' })).toBeTruthy()
+  })
+
+  it.each([
+    ['前推不成立', { poor: true }, /前推不成立.*暂停新增指导/],
+    ['漏记过多，只描述不判定', { misses: 8 }, /漏记过多，只描述不判定.*暂停新增指导/],
+    ['前推确认', {}, /前推确认.*仅供模拟/],
+  ])('展示已复核的判定「%s」及对应边界', async (_, options, message) => {
+    const date = '2029-12-03'
+    vi.setSystemTime(new Date(date + 'T10:00:00Z'))
+    mockData({ forward: () => JSON_RESPONSE(envelope({ ...bondRecord('cbond', date, options), asOf: date })) })
+    open()
+    expect(await screen.findByText(message)).toBeTruthy()
+    expect(screen.getByRole('link', { name: '看每月名单和模拟账' })).toBeTruthy()
   })
 
   it.each([
@@ -92,7 +192,7 @@ describe('操作指南', () => {
   it('讲清原理与规则：月中「你在这里」在第一步，问答直接回答「双低时才买吗」，逐年成绩领先 6 年', async () => {
     mockData()
     open()
-    await screen.findByText(/这个月不用换仓/)
+    await screen.findByText(/模型当前不用换仓/)
     const steps = within(screen.getByRole('region', { name: '今天要做什么' })).getByRole('list', { name: '每个月的节奏' })
     const current = within(steps).getAllByRole('listitem').find(li => li.getAttribute('aria-current') === 'step')
     expect(current?.textContent).toContain('平时')
@@ -102,7 +202,7 @@ describe('操作指南', () => {
     expect(screen.getByRole('heading', { name: '双低想挑什么样的转债' })).toBeTruthy()
     expect(screen.getByRole('heading', { name: '买卖规则，就这几条' })).toBeTruthy()
     expect(screen.getByText('是等到「双低」的时候才买吗？')).toBeTruthy()
-    expect(screen.getByText(/双低不是买入时机，是挑选标准/)).toBeTruthy()
+    expect(screen.getByText(/双低是模型的选债标准/)).toBeTruthy()
     expect(screen.getByText('2018–2026 逐年回测：明显领先 6 年、落后 2 年、接近 1 年')).toBeTruthy()
     expect(screen.getByText(/的名单里，.+收盘 .+ ≈ /)).toBeTruthy()
     expect(screen.getByRole('link', { name: '看公告提醒' }).getAttribute('href')).toBe('#cg-urgent')
@@ -123,7 +223,7 @@ describe('操作指南', () => {
     fireEvent.click(market.getByRole('button', { name: '价格' }))
     expect(market.getByRole('img', { name: /价格中位数走势/ })).toBeTruthy()
     fireEvent.click(screen.getByText('现在是好时候开始吗？'))
-    expect(screen.getByText(/分两三个月慢慢建仓/)).toBeTruthy()
+    expect(screen.getByText(/名单里的转债也可能一起跌/)).toBeTruthy()
   })
 
   it('市场行情缺失时保留操作指南，并说明稍后再看', async () => {
@@ -131,24 +231,24 @@ describe('操作指南', () => {
     open()
     const market = within(screen.getByRole('region', { name: '转债市场现在在什么位置' }))
     expect(await market.findByText(/市场行情暂时看不到/)).toBeTruthy()
-    expect(await screen.findByText(/这个月不用换仓/)).toBeTruthy()
+    expect(await screen.findByText(/模型当前不用换仓/)).toBeTruthy()
   })
 
-  it('月末收盘前点亮第二步，并提示下一个交易日换仓', async () => {
+  it('月末收盘前点亮第二步，并提示下一个交易日模拟换仓', async () => {
     vi.setSystemTime(new Date('2026-12-31T06:00:00Z'))
-    mockData()
+    mockData({ forward: () => JSON_RESPONSE(guideLedger('2026-12-30')) })
     open()
     await screen.findByText(/是月末最后一个交易日/)
     const card = within(screen.getByRole('region', { name: '今天要做什么' }))
     expect(card.getByText('你在这里').closest('li')?.textContent).toContain('月末出名单')
-    expect(card.getByText('离换仓还有 1 个交易日。')).toBeTruthy()
+    expect(card.getByText('离模拟换仓还有 1 个交易日。')).toBeTruthy()
   })
 
   it('换仓日「你在这里」移到第三步', async () => {
     vi.setSystemTime(new Date('2027-01-04T06:00:00Z'))
     mockData({ forward: () => JSON_RESPONSE(CYCLE), alerts: () => JSON_RESPONSE(CYCLE_ALERTS) })
     open()
-    await screen.findByText(/开始换仓，最晚 1 月 6 日/)
+    await screen.findByText(/开始模拟换仓，窗口到 1 月 6 日/)
     const steps = screen.getByRole('list', { name: '每个月的节奏' })
     const current = within(steps).getAllByRole('listitem').find(li => li.getAttribute('aria-current') === 'step')
     expect(current?.textContent).toContain('下一个交易日')
@@ -156,10 +256,10 @@ describe('操作指南', () => {
 
   it('成交日中午还在等名单：讲清到点没出就不换，且不点亮任何一步', async () => {
     vi.setSystemTime(new Date('2027-01-04T05:15:00Z'))
-    mockData()
+    mockData({ forward: () => JSON_RESPONSE(guideLedger('2026-12-31', false)) })
     open()
-    await screen.findByText(/新名单还没出来，先等/)
-    expect(screen.getByText(/到点还没有，这个月就不换/)).toBeTruthy()
+    await screen.findByText(/新名单还没出来/)
+    expect(screen.getByText(/模型本期沿用上期名单/)).toBeTruthy()
     const steps = screen.getByRole('list', { name: '每个月的节奏' })
     expect(within(steps).queryByText('你在这里')).toBeNull()
   })
@@ -167,8 +267,8 @@ describe('操作指南', () => {
   it('小资金回测缺失时省略该段，其他内容照常显示', async () => {
     mockData({ backtest: FAIL })
     open()
-    expect(await screen.findByText(/这个月不用换仓/)).toBeTruthy()
-    expect(screen.queryByText('小资金照着做，能拿到多少')).toBeNull()
+    expect(await screen.findByText(/模型当前不用换仓/)).toBeTruthy()
+    expect(screen.queryByText('小资金整手回测')).toBeNull()
     expect(screen.getByText('这套方法靠谱吗')).toBeTruthy()
   })
 
@@ -204,8 +304,8 @@ describe('操作指南', () => {
     mockData({ alerts: () => JSON_RESPONSE(alertsEnvelope(clear)) })
     open()
     const card = await screen.findByTestId('cg-plain')
-    expect(within(card).getByRole('heading', { name: '现在不用换仓' })).toBeTruthy()
-    expect(card.textContent).toContain('这个月不用换仓')
+    expect(within(card).getByRole('heading', { name: '模型处于持有期' })).toBeTruthy()
+    expect(card.textContent).toContain('模型当前不用换仓')
     expect(within(card).queryByRole('link', { name: '看公告提醒' })).toBeNull()
   })
 
@@ -213,7 +313,7 @@ describe('操作指南', () => {
     mockData()
     open()
     const card = await screen.findByTestId('cg-plain')
-    expect(card.textContent).toContain('2027-01-04（周一） 开始换，最晚 1 月 6 日收盘（15:00）前换完。')
+    expect(card.textContent).toContain('2027-01-04（周一） 开始模拟换仓，窗口到 1 月 6 日收盘（15:00）结束。')
   })
 
   it('广核红条列出确切日期、最后转股日期、原公告与赎回价；长海到期兑付排在后面、不告急', async () => {
@@ -262,7 +362,7 @@ describe('操作指南', () => {
     expect(screen.getByText(/卖出 \/ 退出名单/)).toBeTruthy()
     expect(screen.getByText(/买入 \/ 新入名单/)).toBeTruthy()
     expect(screen.queryByText(/^\d+ 张$/)).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: '第一次买' }))
+    fireEvent.click(screen.getByRole('button', { name: '模拟从零开始' }))
     const capital = screen.getByLabelText('专项资金（元）')
     expect(capital).toBeTruthy()
     fireEvent.change(capital, { target: { value: '30000' } })
@@ -274,28 +374,28 @@ describe('操作指南', () => {
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('storage unavailable') })
     mockData()
     open()
-    await screen.findByText(/这个月不用换仓/)
+    await screen.findByText(/模型当前不用换仓/)
     fireEvent.click(screen.getByRole('button', { name: '我已经有仓位' }))
     const cash = screen.getByLabelText('可用现金（元）') as HTMLInputElement
     fireEvent.change(cash, { target: { value: '2000' } })
     expect(cash.value).toBe('2000')
   })
 
-  it('手动刷新与回前台都重新请求四份数据', async () => {
+  it('手动刷新与回前台都重新请求五份数据', async () => {
     const fetch = mockData()
     open()
-    await screen.findByText(/这个月不用换仓/)
-    expect(fetch).toHaveBeenCalledTimes(4)
+    await screen.findByText(/模型当前不用换仓/)
+    expect(fetch).toHaveBeenCalledTimes(5)
     fireEvent.click(screen.getByRole('button', { name: '刷新' }))
-    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(8))
-    await screen.findByText(/这个月不用换仓/)
+    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(10))
+    await screen.findByText(/模型当前不用换仓/)
     const visibility = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible')
     act(() => { document.dispatchEvent(new Event('visibilitychange')) })
-    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(12))
+    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(15))
     visibility.mockRestore()
   })
 
-  it('到点不用刷新就改成「没换完的接着换」，个人清单保留', async () => {
+  it('到点不用刷新就改成「模拟换仓窗口内」，个人清单保留', async () => {
     mockData({ forward: () => JSON_RESPONSE(CYCLE), alerts: () => JSON_RESPONSE(CYCLE_ALERTS) })
     // 控制系统钟和定时器，保留真实计时以完成异步数据读取。
     vi.useRealTimers()
@@ -305,7 +405,7 @@ describe('操作指南', () => {
     await act(async () => { await vi.advanceTimersByTimeAsync(0) })
     expect(screen.getByText('目标张数表', { exact: false })).toBeTruthy()
     await act(async () => { await vi.advanceTimersByTimeAsync(50) })
-    expect(screen.getByText(/还没换完的，最晚 1 月 6 日/)).toBeTruthy()
+    expect(screen.getByText(/模拟窗口到 1 月 6 日/)).toBeTruthy()
     expect(screen.getByText('甲转债').closest('li')?.textContent).toMatch(/\d+ 张/)
   })
 
@@ -356,12 +456,10 @@ describe('换仓窗口（1 月 4 日开始，最晚 1 月 6 日收盘）', () =>
     coverage: { ...ALERTS.coverage, failed: [] },
   })
   // 成交日收盘数据到了以后：holdings 已换成新名单，旧持仓只能从上一期名单取
-  const AFTER = {
-    ...CYCLE,
-    holdings: NEXT.picks.map(([code, name, rankClose]) => ({ code, name, rankClose, last: rankClose, ended: null })),
-    periods: [...FORWARD.periods, { rankDate: NEXT.rankDate, execDate: '2027-01-04' }],
-  }
-  const at = (time: string, forward: unknown = AFTER, alerts: unknown = { ...clear, data: { ...clear.data, checkedAt: time, asOf: time.slice(0, 10) }, asOf: time.slice(0, 10) }) => {
+  const AFTER = guideLedger('2027-01-04')
+  const at = (time: string, forward: unknown = AFTER, alerts: unknown = alertsEnvelope({
+    ...clear.data, checkedAt: time, generatedAt: time, asOf: time.slice(0, 10),
+  })) => {
     vi.setSystemTime(new Date(time))
     mockData({ forward: () => JSON_RESPONSE(forward), alerts: () => JSON_RESPONSE(alerts) })
     open()
@@ -369,11 +467,11 @@ describe('换仓窗口（1 月 4 日开始，最晚 1 月 6 日收盘）', () =>
   }
 
   it.each([
-    ['2027-01-04T11:00:00+08:00', CYCLE, '今天要换仓', '最晚 1 月 6 日收盘（15:00）前换完'],
-    ['2027-01-04T15:01:00+08:00', CYCLE, '没换完的接着换', '还没换完的，最晚 1 月 6 日收盘（15:00）前换完；已经换完就不用动。'],
-    ['2027-01-05T11:00:00+08:00', AFTER, '没换完的接着换', '还没换完的，最晚 1 月 6 日收盘（15:00）前换完'],
-    ['2027-01-06T14:59:00+08:00', AFTER, '没换完的接着换', '还没换完的，最晚 1 月 6 日收盘（15:00）前换完'],
-    ['2027-01-06T15:01:00+08:00', AFTER, '现在不用换仓', '这个月不用换仓'],
+    ['2027-01-04T11:00:00+08:00', CYCLE, '今天是模拟换仓日', '窗口到 1 月 6 日收盘（15:00）结束'],
+    ['2027-01-04T15:01:00+08:00', CYCLE, '模拟换仓窗口内', '模拟窗口到 1 月 6 日收盘（15:00）结束。'],
+    ['2027-01-05T11:00:00+08:00', AFTER, '模拟换仓窗口内', '模拟窗口到 1 月 6 日收盘（15:00）结束'],
+    ['2027-01-06T14:59:00+08:00', AFTER, '模拟换仓窗口内', '模拟窗口到 1 月 6 日收盘（15:00）结束'],
+    ['2027-01-06T15:01:00+08:00', AFTER, '模型处于持有期', '模型当前不用换仓'],
   ])('%s', async (time, forward, title, text) => {
     const card = await at(time, forward)
     expect(within(card).getByRole('heading', { name: title })).toBeTruthy()
@@ -415,9 +513,10 @@ describe('换仓窗口（1 月 4 日开始，最晚 1 月 6 日收盘）', () =>
 
 describe('默认资金跟着「我的策略」的总本金', () => {
   const input = async () => {
-    mockData()
+    const clear = { ...ALERTS, bonds: Object.fromEntries(Object.entries(ALERTS.bonds).map(([code, bond]) => [code, { ...bond, status: 'clear' as const }])) }
+    mockData({ alerts: () => JSON_RESPONSE(alertsEnvelope(clear)) })
     open()
-    await screen.findByTestId('cg-plain')
+    await screen.findByText(/模型当前不用换仓/)
     return (screen.getByLabelText('专项资金（元）') as HTMLInputElement).value
   }
 
@@ -430,7 +529,7 @@ describe('默认资金跟着「我的策略」的总本金', () => {
     localStorage.setItem('owner-plan-domestic-wan', '5')
     expect(await input()).toBe('5000')
     expect(screen.getByText('按你填的总本金 5 万的 10% 算。')).toBeTruthy()
-    expect(screen.queryByText(/这笔钱凑不齐/)).toBeNull()
+    expect(screen.queryByText(/模拟资金凑不齐/)).toBeNull()
   })
 
   it('填了 100 万：按 10 万元算', async () => {
@@ -453,9 +552,9 @@ describe('默认资金跟着「我的策略」的总本金', () => {
     expect(await input()).toBe('80000')
   })
 
-  it('钱凑不齐时写明先不买和最少要多少', async () => {
+  it('模拟资金不足时写明最少要多少', async () => {
     localStorage.setItem('owner-plan-domestic-wan', '1')
     expect(await input()).toBe('1000')
-    expect(screen.getByText(/^这笔钱凑不齐 2 只，先不买，放货币基金。最少约要 [\d,]+ 元。$/)).toBeTruthy()
+    expect(screen.getByText(/^模拟资金凑不齐 2 只，最少约要 [\d,]+ 元。$/)).toBeTruthy()
   })
 })

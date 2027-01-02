@@ -5,6 +5,7 @@
 // 载荷里的字符串 source（说明文字）改名 sourceNote，与外壳 source 数组区分；读取方读 sourceNote。
 import { beijingDay, WSCN_HOSTS } from '../finance-news/wscn.mjs'
 import { serializeDailyFile } from '../cboe-putcall.mjs'
+import { isCalendarDate } from '../dataset-envelope.mjs'
 import { isoDay, maxIsoDate, src } from './common.mjs'
 
 /** 失败 / 缺失占比超过它算 partial（与 ../dataset-specs.mjs 的 PARTIAL_SHARE、巡检 staleShare 一致；不反向引用以免循环导入） */
@@ -272,16 +273,30 @@ const sp500MembersSpec = {
 }
 
 const factorlabSpec = {
-  // 研究导出（research-py/factorlab/export_site.py，本机手动跑）；数据日取各数据集的下载日
+  // 研究导出（research-py/factorlab/export_site.py，本机手动跑）；数据日取本机数据集的下载日
   shape: 'inline', schemaVersion: 1, frequency: 'irregular', calendar: 'days', expectedLagDays: 45, currency: null, indent: 2,
   // 数据集清单原来叫 data（与 wrapped 外壳的载荷键同名），改名 datasets
   rename: { data: 'datasets' },
   units: {},
-  derive: body => ({
-    asOf: maxIsoDate((Array.isArray(body?.datasets) ? body.datasets : []).map(d => d?.downloadedAt)),
-    source: [src('factorlab', 'research-py/factorlab/export_site.py', null)],
-    status: 'complete',
-  }),
+  derive(body) {
+    const datasets = Array.isArray(body?.datasets) ? body.datasets : []
+    const asOf = maxIsoDate(datasets.filter(d => !d?.retained).map(d => d?.downloadedAt))
+    const confirmations = body?.guard?.confirmations
+    const current = Array.isArray(body?.missingDatasets) || Array.isArray(confirmations)
+    const multiple = body?.multipleTesting
+    const partial = datasets.some(d => d?.retained)
+      || body?.missingDatasets?.length > 0
+      || body?.guard?.confirmationsUnavailable === true
+      || (Array.isArray(confirmations) && confirmations.some(row => row?.status === 'invalid'))
+      || multiple?.unavailable === true || multiple?.partial === true
+      || (current && (!asOf || datasets.some(d => !isCalendarDate(d?.downloadedAt))
+        || !Array.isArray(confirmations) || !multiple))
+    return {
+      asOf,
+      source: [src('factorlab', 'research-py/factorlab/export_site.py', null)],
+      status: partial ? 'partial' : 'complete',
+    }
+  },
 }
 
 // ---------------------------------------------------------------- Cboe 看跌 / 看涨比长历史（us-data-center-daily.yml）

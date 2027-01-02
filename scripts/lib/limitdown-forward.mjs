@@ -502,7 +502,7 @@ export function derive({ readings, missing, closes }) {
   const now = periodStats(daily)
   const summary = now ? { ...roundStats(now), from: cal[base], closedEvents: closedEvents.length } : null
 
-  // 判定：第 10 个窗口恢复满仓那天按截至当天的数据判一次；未确认也未否定的，2036-11-30 再按全期判最后一次
+  // 判定：终期内第 10 个窗口恢复满仓时判一次。未确认也未否定、或不足 10 个窗口时，按终期截面判定或描述。
   let decision = null
   const evalAt = (day, kind) => {
     const upto = daily.findLastIndex((r) => r[0] <= day) + 1
@@ -511,7 +511,8 @@ export function derive({ readings, missing, closes }) {
     const evs = closedEvents.filter((e) => e.restored <= st.through)
     return { kind, date: st.through, stats: roundStats(st), ...gates(st, evs) }
   }
-  if (closedEvents.length >= DECISION_EVENTS) decision = evalAt(closedEvents[DECISION_EVENTS - 1].restored, 'first')
+  const firstDay = closedEvents[DECISION_EVENTS - 1]?.restored
+  if (firstDay && firstDay <= FINAL) decision = evalAt(firstDay, 'first')
   const pastFinal = daily.length && daily.at(-1)[0] >= FINAL
   if (pastFinal && (!decision || !['前推确认', '前推不成立'].includes(decision.verdict))) {
     const fin = evalAt(FINAL, 'final')

@@ -1,6 +1,8 @@
 // 按新目标复算（L-142）的站内数据：和审计输出一致、判定规则可从数字重算、持仓结果与 RESULTS.md 一致。
+import { execFileSync } from 'node:child_process'
 import { describe, expect, it } from 'vitest'
 import scored from '../../../../docs/research/objective-rescore-2026-12-06/outputs/scored.json'
+import daily from './verified-daily.json'
 import { RECHECKS, RECHECK_NOTES } from './rebacktest'
 import us from '../../../../docs/research/full-rebacktest-2026-12-22/us/results.json'
 import cn from '../../../../docs/research/full-rebacktest-2026-12-22/cn/results.json'
@@ -21,6 +23,10 @@ const recheckedFromReport = RECHECKS.filter(r => {
 const judge = (dR: number, dD: number): 'pass' | 'guard' | 'fail' => (dR > dD && dR >= -1 ? 'pass' : dR > dD ? 'guard' : 'fail')
 
 describe('按新目标复算 · 数据文件', () => {
+  it('日频与跨研究对照摘录均和已发布的报告同步', () => {
+    execFileSync(process.execPath, ['scripts/build-verified-daily.mjs', '--check'])
+  })
+
   it('计数：157 行 → 103 能打分，59 过线 / 31 被护栏挡 / 13 不过线，54 没法打分；与审计输出 scored.json 一致', () => {
     const c = OBJECTIVE_RAW.counts
     expect(c).toMatchObject({ rows: 157, scorable: 103, pass: 59, guard: 31, fail: 13, unscorable: 54, passMoreAndShallower: 35, passSlightlyLessButShallower: 21, passDeeperButMore: 3 })
@@ -49,11 +55,53 @@ describe('按新目标复算 · 数据文件', () => {
     expect(recheckedFromReport).toEqual([])
   })
 
+  it('通过检验页的日频指标、分段与危机数据逐项对上 L-157 同一候选原报告', () => {
+    const reports = [...us, ...cn, ...alt]
+    for (const [id, record] of Object.entries(daily)) {
+      const matches = reports.filter(x => x.id === id)
+      expect(matches, id).toHaveLength(1)
+      const { window, strategy, benchmark, d_cagr, d_mdd, pass, crisis2008 } = record
+      const source = matches[0]
+      expect(source, id).toMatchObject({ freq: 'D', window, strategy, benchmark, d_cagr, d_mdd, pass })
+      expect(source.crisis?.['2008']?.strategy_mdd ?? null, id).toBe(crisis2008)
+      if ('since2010' in record) expect(source.segments).toMatchObject({ '2010+': { cagr: record.since2010.cagr, bench_cagr: record.since2010.benchmark } })
+      if ('since2015' in record) expect(source.segments).toMatchObject({ '2015+': { cagr: record.since2015.cagr, bench_cagr: record.since2015.benchmark, d_cagr: record.since2015.d_cagr } })
+      if ('since2020' in record) expect(source.segments).toMatchObject({ '2020+': { cagr: record.since2020.cagr, b_cagr: record.since2020.benchmark } })
+      if ('v22' in record) {
+        expect(source).toMatchObject({ alt_benchmarks: expect.arrayContaining([expect.objectContaining(record.v22)]) })
+        expect(record.v22).toMatchObject(daily['L-078/B'].strategy)
+      }
+      if ('sameExposure' in record) expect(source).toMatchObject({ same_exposure: record.sameExposure })
+      if ('equalWeight' in record) expect(source).toMatchObject({ alt_benchmarks: expect.arrayContaining([expect.objectContaining(record.equalWeight)]) })
+      const [study, key] = id === 'SPEC-CAP80' ? [id, 'cap80'] : id === 'L-007/v2.2' ? ['L-007', 'v22'] : id.split('/')
+      if (key === 'B' || key === 'R2-nosustain') continue
+      const scored = findCandidate(study, key)
+      const second = 'v22' in record ? record.v22 : 'sameExposure' in record ? record.sameExposure : 'equalWeight' in record ? record.equalWeight : null
+      if (second) {
+        expect(scored.comparison?.dR, id).toBeCloseTo(second.d_cagr * 100, 2)
+        expect(scored.comparison?.dD, id).toBeCloseTo(second.d_mdd * 100, 2)
+        expect(scored.comparison?.pass, id).toBe(second.pass)
+      }
+      expect(scored.dR).toBeCloseTo(d_cagr * 100, 2)
+      expect(scored.dD).toBeCloseTo(d_mdd * 100, 2)
+      if (crisis2008 !== null) {
+        expect(scored.worstDd2008Basis).toBe('crisis')
+        expect(scored.worstDd2008).toBeCloseTo(crisis2008 * 100, 2)
+      }
+    }
+    expect(worst2008Text(findCandidate('L-117', 'C1'))).toBe('2008 段最深 −45.3%')
+    expect(findCandidate('L-117', 'C2')).toMatchObject({
+      cagr: 6.2, mdd: -60.02, dR: -0.54, dD: -0.84, status: 'fail', retestStatus: 'pass',
+      comparison: { kind: 'exposure', dR: -0.53, dD: -0.39, pass: false },
+    })
+    expect(OBJECTIVE.candidates.filter(c => c.retestStatus).map(c => [c.study, c.key])).toEqual([['L-117', 'C2']])
+  })
+
   it('每个候选的状态都能从年化 / 回撤重算；Δ回撤 = |候选| − |基准|', () => {
     for (const x of OBJECTIVE.candidates) {
       expect(x.dR).toBeCloseTo(x.cagr - x.hold.cagr, 1)
       expect(x.dD).toBeCloseTo(Math.abs(x.mdd) - Math.abs(x.hold.mdd), 1)
-      expect(x.status, `${x.study} ${x.key}`).toBe(judge(x.dR, x.dD))
+      expect(x.retestStatus ?? x.status, `${x.study} ${x.key}`).toBe(judge(x.dR, x.dD))
     }
   })
 
@@ -82,12 +130,15 @@ describe('按新目标复算 · 数据文件', () => {
 
   it('关键数字：v2.2 压在护栏上，80% 上限被挡，L-077 K2 过线并写出 2008 读数', () => {
     const v22 = findCandidate('L-007', 'v22')
-    expect([v22.dR, v22.dD, v22.status]).toEqual([-0.8, -22.3, 'pass'])
-    expect(findCandidate('SPEC-CAP80', 'cap80').status).toBe('guard')
+    expect([v22.dR, v22.dD, v22.status]).toEqual([-0.9, -22.25, 'pass'])
+    expect(findCandidate('SPEC-CAP80', 'cap80')).toMatchObject({ status: 'guard', cagr: 9.08, mdd: -26.69, dR: -1.94, dD: -28.56 })
+    expect(v22).toMatchObject({ cagr: 10.12, mdd: -33, worstDd2008: -21.15, before: { dR: -0.8 } })
+    expect(v22.comparison?.kind).toBe('exposure')
+    expect(findCandidate('L-078', 'R2').comparison).toMatchObject({ kind: 'rule', cagr: 10.18 })
     const k2 = findCandidate('L-077', 'K2')
     expect(pp(k2.dR)).toBe('+1.44')
     expect(pp(k2.dD)).toBe('−18.17')
-    expect(worst2008Text(k2)).toBe('含 2008 的整段最深 −37.1%')
+    expect(worst2008Text(k2)).toBe('2008 段最深 −13.4%')
     expect(worst2008Text(findCandidate('L-096', 'C1'))).toBe('2008 段最深 −55.2%')
     expect(worst2008Text(findCandidate('L-098', 'C2'))).toBe('窗口不含 2008')
   })

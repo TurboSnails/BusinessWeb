@@ -4,7 +4,7 @@
 .fq-st h4 { margin: 0; color: var(--text-primary); }
 .fq-st p { line-height: 1.7; }
 .fq-st-reality .pf-body > p { margin: .45rem 0; }
-.fq-st-reality-note { color: var(--tone-bad); font-weight: 650; }
+.fq-st-reality-note { font-weight: 650; }
 .fq-st-table-wrap { width: 100%; overflow-x: auto; margin-top: 1rem; border: 1px solid var(--border-subtle); border-radius: 9px; }
 .fq-st-table { width: 100%; min-width: 850px; border-collapse: collapse; font-size: .86rem; font-variant-numeric: tabular-nums; }
 .fq-st-table th, .fq-st-table td { padding: .6rem .55rem; border-bottom: 1px solid var(--border-subtle); text-align: right; white-space: nowrap; }
@@ -28,6 +28,7 @@
 .fq-st-card-link:hover { text-decoration: underline; }
 .fq-st-verdict-note { color: var(--text-secondary); font-size: .86rem; }
 .fq-st-picker { display: flex; flex-wrap: wrap; gap: .55rem .9rem; margin: .8rem 0 1rem; }
+.fq-st-comparison + .fq-st-comparison { margin-top: 1.25rem; }
 .fq-st-picker label { display: inline-flex; align-items: center; gap: .35rem; padding: .4rem .55rem; border: 1px solid var(--border-subtle); border-radius: 7px; }
 .fq-st-picker input { width: 16px; height: 16px; }
 .fq-st-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }

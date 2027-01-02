@@ -49,6 +49,8 @@ async function fetchNavs(fetchImpl, code, pages, sleep) {
 }
 
 export async function run({ fetchImpl = fetch, out = DEFAULT_OUT, log = console.log, sleep = ms => new Promise(r => setTimeout(r, ms)), universe = QDII_UNIVERSE, now = () => new Date() } = {}) {
+  // 整批按采集开始时能确认的收盘日取值。即使抓取跨过 15:00，也不能补认盘中的日线。
+  const started = now()
   let previous = null
   try { previous = readDataset(out, null).data } catch (e) { log(`旧文件读不了，按首跑处理：${e.message}`) }
   const prevByCode = new Map((previous?.funds ?? []).map(f => [f.code, f]))
@@ -70,7 +72,7 @@ export async function run({ fetchImpl = fetch, out = DEFAULT_OUT, log = console.
         let tencentError = null
         try {
           const parsed = parseTencentKline(await getJson(fetchImpl, `${KLINE}?param=${symbol},day,,,80,`, {}, { sleep }), symbol)
-          daily = parsed.daily
+          daily = dropUnsettledBar(parsed.daily, started)
           quote = parsed.quote
           klineAt = new Date().toISOString()
           if (!daily.length) tencentError = new Error('腾讯日线为空')
@@ -81,7 +83,7 @@ export async function run({ fetchImpl = fetch, out = DEFAULT_OUT, log = console.
         if (tencentError) {
           // 备用：新浪日线（没有 IOPV，quote 置空，收盘取日线）
           try {
-            const bars = dropUnsettledBar(parseSinaKline(await getJson(fetchImpl, `${SINA_KLINE}?symbol=${symbol}&scale=240&ma=no&datalen=80`, {}, { sleep })), now())
+            const bars = dropUnsettledBar(parseSinaKline(await getJson(fetchImpl, `${SINA_KLINE}?symbol=${symbol}&scale=240&ma=no&datalen=80`, {}, { sleep })), started)
             if (!bars.length) throw new Error('新浪日线为空')
             daily = bars
             quote = null
@@ -99,7 +101,9 @@ export async function run({ fetchImpl = fetch, out = DEFAULT_OUT, log = console.
       if (!navs.length) throw new Error('天天基金没有净值')
       navAt = new Date().toISOString()
       // 先推一遍拿 asOf 候选；整份 expectedAsOf 在循环后取全体最新收盘日
-      const built = buildFundEntry(spec, { daily, navs, quote, previous: prev })
+      const previous = spec.kind !== 'otc' && prev?.history
+        ? { ...prev, history: dropUnsettledBar(prev.history, started) } : prev
+      const built = buildFundEntry(spec, { daily, navs, quote, previous })
       const entry = closeSource ? { ...built, closeSource } : built
       funds.push(entry)
       // 第二读数：新浪基金净值只核对，取不到或没有共同估值日只记日志（核对源本身不可靠时不告警）

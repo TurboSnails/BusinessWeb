@@ -10,6 +10,7 @@ import { change, deltaText, headings, number, regions } from './marketMetrics'
 import type { Board } from './model'
 import { loadMarketBoards } from './loadMarketBoards'
 import { useDeskPosture } from './posture'
+import { useDeskEvidence } from './useDeskEvidence'
 import { marketFocus, signalOf, toneNames, type Tone } from './decision'
 import { stressPhase } from '../us-market/stressPhase'
 import { describeStress } from './stress'
@@ -42,6 +43,7 @@ export function HomeMarket({ children, enabled = true }: { children?: ReactNode;
   const [attempt, setAttempt] = useState(0)
   const [slots, setSlots] = useState<Record<string, Slot>>({})
   const posture = useDeskPosture(active, day, 0)
+  const evidence = useDeskEvidence(active)
   const key = market + '|' + day
   // 换市场或换日后，之前打开的详情不再适用
   const [opened, setOpened] = useState<{ key: string; detail: DetailKey }>()
@@ -136,8 +138,10 @@ export function HomeMarket({ children, enabled = true }: { children?: ReactNode;
         <div className="rf-panel rf-panel--pad hm-card" role="group" aria-label="宏观攻守">
           <div className="rf-panel__head"><ShieldCheck className="rf-icon" aria-hidden="true" />
             <Link to="/invest/macro-posture?market=us">宏观攻守 · 美国</Link>
-            {summary && <time className="rf-sub">{summary.date}</time>}</div>
-          {summary ? <p><Dot tone={tierTone} /><strong>{tierLabel(summary.final)}</strong>
+            {summary && !evidence.postureIssue && <time className="rf-sub">{summary.date}</time>}</div>
+          {summary && evidence.postureIssue ? <p role="status"><span className="rf-sub">暂停档位建议。{evidence.postureIssue}。</span>
+              {!evidence.loading && <button type="button" aria-label="重试研究登记" onClick={evidence.retry}>重试</button>}</p>
+          : summary ? <p><Dot tone={tierTone} /><strong>{tierLabel(summary.final)}</strong>
             <span className="rf-sub">{summary.official ? '月末正式' : '月中预估，月底可能变'}
               {summary.stale && ' · 待更新'}{summary.partial && ' · 部分缺失'}</span></p>
           : posture.data === null ? <p role="status"><span className="rf-sub">日线暂不可用。</span>

@@ -6,6 +6,7 @@
 // 用法：node scripts/sector-rotation-shadow.mjs
 import { fileURLToPath } from 'node:url'
 import { readJson, writeJsonIfChanged } from './lib/json-io.mjs'
+import { commonClose } from './lib/etf-common-close.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import { mergeAdjusted } from './lib/defensive-tilt-shadow.mjs'
 import { monthAfter } from './lib/late-cycle-shadow.mjs'
@@ -58,6 +59,7 @@ async function main() {
   const prices = Object.fromEntries(SYMBOLS.map(s => [s, symbols[s]?.rows ?? []]))
   const previous = readJson(OUT, null)
   const next = buildShadow({ previous, prices, today, generatedAt: now.toISOString() })
+  next.latestCommonClose = commonClose(prices, SYMBOLS, now, previous?.latestCommonClose)
   const broken = frozenViolations(previous, next)
   if (broken.length) {
     console.error(`已冻结的板块轮动影子行被改写：${broken.join('、')}，停止`)

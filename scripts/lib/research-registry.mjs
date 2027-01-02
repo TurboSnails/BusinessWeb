@@ -1,10 +1,12 @@
 // 研究登记簿 docs/research/LEDGER.md 的唯一解析器（网站和研究命令都读它的产物）。纯函数。
 // 归类只是给列表筛选用的标签，原文并列展示；拿不准就「未能归类」，不猜，也不往好的方向归。
+import { createHash } from 'node:crypto'
 
 export const VERDICTS = ['通过类', '部分成立', '不通过', '样本不足', '线索', '进行中', '未能归类']
 export const MARKETS = ['A股', '美股', '港股', '其他市场', '跨市场', '未注明']
 const EXCERPT = 160
 const COLUMNS = 7
+const DATE_CELL = /^\d{4}-\d{2}-\d{2}$/
 
 const plain = text => text
   .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
@@ -25,7 +27,7 @@ const FAIL = /不通过|未通过|没有通过|没通过|未能通过|没能通�
 const PARTIAL = /部分成立|部分通过|部分确认/g
 const PASS = /历史通过|历史未证伪|「通过[」（]|通过（(?:历史|等级)|(?:^|都)「?通过(?!检验|页|率)|(?<![不部分能])成立(?=[；;。]|$)/g
 const SAMPLE = /样本不足|证据不足|数据不足|检验力不足|无法判定|无法判断/g
-const CLUE = /只(?:留|当|作)线索|待确认/g
+const CLUE = /只(?:留|当|作)线索|待确认|^「?(?:防守|历史)?线索」?$/g
 const UNSTABLE = /不稳定/g
 
 /** 原文里写结论的那一段：有加粗取加粗，否则到第一个句号 / 冒号 / 日期括号为止（后面多是单项读数） */
@@ -64,8 +66,11 @@ function fromLedger(text) {
   return found.has('部分成立') || found.has('通过类') ? '部分成立' : '未能归类'
 }
 
-// 登记口径写明「0 确认，0 新探索」的是复核 / 审计，没有检验新规则
-const NO_NEW_TEST = /0 ?(?:个)?确认(?:候选)?，0 ?(?:项|个)?(?:新增|新)?(?:交易)?(?:探索|候选)/
+// 零确认、零新探索 / 候选 / 规则的短线明细只复核旧规则。
+const NO_NEW_TEST = /^0 ?(?:个)?确认(?:候选)?，0 ?(?:项|个)?(?:新增|新)?(?:交易)?(?:探索|候选|规则)/
+// 描述审计可另设事后对照。仅在两份登记都明确这一口径时，不继承策略组判定。
+const DESCRIPTIVE_AUDIT = /^描述(?:性)?审计[，,]\s*0\s*(?:个\s*)?确认(?:候选)?(?:[，,]\s*另\s*\d+\s*格\s*事后(?:(?!探索|候选|规则)[^，,；;。])*对照)?$/
+const COMPARISON_GROUP = /(?:未过线|未通过|不通过)组/g
 // 「观察中」是组别口径；这一条自己在任何地方写了没过 / 没复现 / 没采用 / 扣成本后亏，就不能再记成线索
 const FELL_SHORT = /未过|未复现|未采用|不采用|后均亏|后模拟净亏/
 // 同一条里另有几项进了观察的，是好坏混合
@@ -79,7 +84,8 @@ export function classifyVerdict(conclusion, { group, noNewTest } = {}) {
   const text = conclusion.trim()
   if (FINAL_FAIL.test(text)) return '不通过'
   if (IN_PROGRESS.test(text)) return '进行中'
-  const own = fromLedger(text)
+  // 「未过线组」等是归因审计里的分组名。审计自身的明确失败仍按原文归类。
+  const own = fromLedger(noNewTest ? text.replace(COMPARISON_GROUP, '对照组') : text)
   if (group && noNewTest) return own === '不通过' ? own : '未能归类'
   if (group === '观察中') {
     if (own === '不通过') return own
@@ -93,17 +99,19 @@ export function classifyVerdict(conclusion, { group, noNewTest } = {}) {
 // ---------------------------------------------------------------- 市场
 
 const MARKET_WORDS = {
-  A股: /A ?股|沪深(?!港)|中证|上证|深证|创业板|科创板|沪市|深市|两所|转债|内地|境内|factorlab cn|申万|中金所|上期所|金交所|逆回购|GC001|LOF|QDII|跨境 ?ETF|000300|000922|H00\d{3}|H30269/,
-  美股: /美股|美国|标普|纳指|纳斯达克|道指|SPY|QQQ|Ken French|CRSP|\bTLT\b|\bIEF\b|VIX|FRED|\bKF /,
+  // 「中证官网」是来源，「中证港股通」的投资标的是港股。FRED 也可提供非美股研究的参考数据。
+  A股: /A ?股|沪深(?!港)|中证(?!\s*(?:官网|港股通))|上证|深证|创业板|科创板|沪市|深市|两所|转债|内地|境内|factorlab cn|申万|中金所|上期所|金交所|逆回购|GC001|LOF|QDII|跨境 ?ETF|000300|000922|H00\d{3}|H30269|\b512890\b/,
+  美股: /美股|美国|标普|纳指|纳斯达克|道指|SPY|QQQ|Ken French|CRSP|\bTLT\b|\bIEF\b|VIX|\bKF /,
   港股: /港股|恒生|恒指|\^HSI|香港|盈富|factorlab hk|(?<!沪)港交所/,
   其他市场: /印度|台湾|台股|韩国|日经|日本|巴西|欧洲|欧元区|新兴市场|BTC|ETH|比特币|永续|Binance|OKX|Bybit|加密|\d+ ?[国地](?!债)|海外/,
 }
 const CN_CATEGORIES = new Set(['A 股选股', '可转债', '现金管理'])
+const MULTIPLE_REGIONS = /(?:\b(?:[2-9]|[1-9]\d+)|[二两三四五六七八九十])\s*(?:个\s*)?区域/
 
 export function inferMarket(text, category) {
-  if (CN_CATEGORIES.has(category)) return 'A股'
   const hit = Object.keys(MARKET_WORDS).filter(market => MARKET_WORDS[market].test(text))
-  if (hit.length > 1) return '跨市场'
+  if (hit.length > 1 || (hit.includes('其他市场') && MULTIPLE_REGIONS.test(text))) return '跨市场'
+  if (CN_CATEGORIES.has(category)) return 'A股'
   if (hit.length === 1) return hit[0]
   return category === '海外市场' ? '其他市场' : '未注明'
 }
@@ -172,6 +180,22 @@ function parseCsv(text) {
 
 // ---------------------------------------------------------------- 组装
 
+function validDate(value) {
+  if (!DATE_CELL.test(value)) return false
+  const date = new Date(`${value}T00:00:00Z`)
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value
+}
+
+// 旧前推记录分两格写判定规则和状态。L-093 的前推另在编号后写了「前推」。
+function forwardCriteria(cells, id) {
+  if (cells.length !== COLUMNS + 1 || (cells[0] !== id && cells[0] !== 'L-093 前推')) return ''
+  const [, date, title, , data, candidates, criteria, status] = cells
+  const start = /^前推 (\d{4}-\d{2}-\d{2}) 起/.exec(data)?.[1] ?? ''
+  if (!validDate(date) || !validDate(start) || !/前推记录/.test(title)) return ''
+  if (!/^满\s*[1-9]\d*\s*个月(?:（[^。]{1,80}）)?判定(?:一次|：|$)/.test(criteria) || !/^[1-9]\d*$/.test(candidates) || status !== '前推中') return ''
+  return criteria
+}
+
 // cbond-forward 的预注册明确沿用 L-093。仅允许这对方案各登记一次，保留原来的两个检索键。
 function isDoubleLowPair(history, followup) {
   const specs = row => localResearchPaths(linkPaths([row[3]]))
@@ -193,9 +217,12 @@ export function buildRegistry(ledgerText, studiesCsv, { fileExists }) {
 
   ledgerText.split('\n').forEach((line, index) => {
     if (!line.startsWith('| L-')) return
-    const cells = splitRow(line)
+    const raw = splitRow(line)
     const lineNo = index + 1
-    const id = /^L-\d+/.exec(cells[0])?.[0] ?? cells[0]
+    const id = /^L-\d+/.exec(raw[0])?.[0] ?? raw[0]
+    // 先归一化历史格式，再统一核对前推与历史预注册，旧格式不豁免重号检查。
+    const criteria = forwardCriteria(raw, id)
+    const cells = criteria ? [...raw.slice(0, -2), `${raw.at(-1)}。${criteria}`] : raw
     const previous = seen.get(id)
     const nth = (previous?.count ?? 0) + 1
     seen.set(id, { count: nth, cells })
@@ -217,23 +244,36 @@ export function buildRegistry(ledgerText, studiesCsv, { fileExists }) {
     dataById.set(id, fullData)
 
     const study = studies.get(id)
+    const shortGroup = study?.策略组?.trim()
     const marker = parseMarker(data)
     const title = plain(rawTitle)
     const conclusion = plain(rawConclusion)
+    // 列表只展示摘要。单独核对完整登记（含沿用的数据）和对应短线明细，避免追加无关登记使旧审核失效。
+    // 方案的相对路径有三种等价写法，与 localResearchPaths 对齐。
+    const plan = prereg.replace(/(^|[\x60(])(?:\.\/|docs\/research\/)(?=[\w./-]+\.md)/g, '$1')
+    const sourceSha256 = createHash('sha256').update(JSON.stringify([
+      cells[0], date, rawTitle, plan, fullData, candidates, rawConclusion, study ?? null,
+    ])).digest('hex')
+    const scope = study?.登记口径 ?? candidates
+    const noNewTest = NO_NEW_TEST.test(scope) || (DESCRIPTIVE_AUDIT.test(scope) && DESCRIPTIVE_AUDIT.test(candidates))
+    let verdict = problems.length ? '未能归类' : classifyVerdict(rawConclusion, { group: study?.组别结论, noNewTest })
+    if (marker?.confirm === 0 && marker.explore > 0 && (verdict === '通过类' || verdict === '部分成立')) verdict = '线索'
     texts[key] = conclusion
     rows.push({
       key,
       id,
+      sourceSha256,
       line: lineNo,
-      date: /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : '',
+      date: DATE_CELL.test(date) ? date : '',
       title,
       market: marker?.market ?? inferMarket(`${title} ${fullData}`, study?.市场),
+      ...(shortGroup ? { shortGroup } : {}),
       method: marker?.method ?? null,
       ...(marker ? { confirm: marker.confirm, explore: marker.explore } : countsOf(candidates)),
       ...(marker?.seenData === false ? { seenData: false } : {}),
-      verdict: problems.length ? '未能归类' : classifyVerdict(rawConclusion, { group: study?.组别结论, noNewTest: NO_NEW_TEST.test(study?.登记口径 ?? '') }),
+      verdict,
       conclusion: conclusion.length > EXCERPT ? `${conclusion.slice(0, EXCERPT - 1)}…` : conclusion,
-      links: linksOf([study?.报告路径, study?.方案路径, ...linkPaths([rawConclusion, rawTitle, prereg])], fileExists),
+      links: linksOf([study?.报告路径, study?.方案路径, ...linkPaths([rawConclusion, criteria, rawTitle, prereg])], fileExists),
       structured: Boolean(marker),
       warnings: problems,
     })

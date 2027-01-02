@@ -2,7 +2,7 @@
 // 前推记录月度小结：每月初把策略监控页的全部前推 / 影子记录读一遍，写成一份存档，监控页顶部显示。
 //
 // 判断规则不在这里另写：用 esbuild 把 src/features/strategy-lab/monitor/records.ts 打包一次，
-// 直接调用每条记录的 evaluate(loaded, now)（与监控页浏览器里同一份代码、同一组阈值）。
+// 调用每条记录的 evaluate(loaded, now)，并与监控页共用读取和解析异常处理。
 // 这里只做三件事：从本地 public/ 读各数据文件（读法对齐 StrategyMonitor.tsx 的 loadSource）、
 // 把 evaluate 的结果按「需要注意」规则整理、写 public/data/forward-digest/YYYY-MM.json 与 index.json。
 //
@@ -20,6 +20,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { evaluateMonitorRecord, readMonitorJson, readMonitorJsonl } from '../src/features/strategy-lab/monitorReading.ts'
 import { writeDataset } from './lib/dataset-envelope.mjs'
 import { envelopeFor, serializeDataset } from './lib/dataset-specs.mjs'
 
@@ -63,7 +64,7 @@ export async function loadMonitorModule(root = REPO_ROOT) {
 
 /**
  * 从本地 public/ 读数据文件，结果形状与监控页 loadSource 相同：
- * json → { data } 或 { error }；jsonl / csv → { text }（逐行留档还不存在时为空串，与站点 404 时的处理一致）。
+ * json → { data }；jsonl → { text }（缺少留档时为空串）；其他读取或解析失败 → { error }。
  */
 export function loadSourcesFromDir(publicDir, sources, keys) {
   const out = {}
@@ -71,15 +72,12 @@ export function loadSourcesFromDir(publicDir, sources, keys) {
     const spec = sources[key]
     if (!spec) { out[key] = { error: '未登记的数据来源' }; continue }
     const file = join(publicDir, spec.path)
-    if (!existsSync(file)) {
-      out[key] = spec.kind === 'json' ? { error: '文件不存在' } : { text: '' }
-      continue
-    }
-    const raw = readFileSync(file, 'utf8')
-    if (spec.kind === 'json') {
-      try { out[key] = { data: JSON.parse(raw) } } catch { out[key] = { error: '格式异常' } }
-    } else {
-      out[key] = { text: raw.trimStart().startsWith('<') ? '' : raw }
+    try {
+      const raw = readFileSync(file, 'utf8')
+      out[key] = spec.kind === 'json' ? readMonitorJson(JSON.parse(raw)) : readMonitorJsonl(raw)
+    } catch (error) {
+      if (error.code === 'ENOENT') out[key] = spec.kind === 'jsonl' ? { text: '' } : { error: '文件不存在' }
+      else out[key] = { error: error instanceof SyntaxError ? '格式异常' : '文件读取失败' }
     }
   }
   return out
@@ -147,22 +145,23 @@ export function buildDigest({ mod, loaded, now, month }) {
   const push = (level, kind, record, text) => attention.push({ level, kind, recordId: record.id, record: record.name, text })
 
   const records = MONITOR_RECORDS.map(record => {
-    const ev = record.evaluate(loaded, now)
+    const ev = evaluateMonitorRecord(record, loaded, now)
     const failedSources = record.sources.filter(k => loaded[k]?.error)
 
     if (failedSources.length) {
       const why = [...new Set(failedSources.map(k => loaded[k].error))].join('、')
-      push('alert', 'fetch-failed', record, `数据读取失败（${why}），本月读数缺失，需要查对应的记录任务。`)
-    } else {
-      for (const c of ev.checks) {
-        if (c.status === 'broken') push('alert', 'broken', record, `${c.label}已中断：${c.detail}。`)
-        else if (c.status === 'lagging') push('warn', 'stale', record, `${c.label}已过期：${c.detail}。`)
-      }
+      push('alert', 'fetch-failed', record, `数据读取失败（${why}），受影响的读数缺失，需要查对应的记录任务。`)
+    }
+    for (const c of ev.checks) {
+      if (failedSources.length && c.label === '读取') continue // 已按接口失败提醒
+      if (c.status === 'broken') push('alert', 'broken', record, `${c.label}已中断：${c.detail}。`)
+      else if (c.status === 'lagging') push('warn', 'stale', record, `${c.label}已过期：${c.detail}。`)
     }
     for (const n of ev.notes ?? []) {
       if (/漏记/.test(n)) push('warn', 'missed', record, n)
     }
-    for (const r of record.reviews) {
+    const reviews = ev.decisions?.remaining ?? record.reviews
+    for (const r of reviews) {
       if (r.done) continue // 判定已经做完，不再催
       const rMonth = r.date.slice(0, 7)
       const recentlyPassed = r.date.length === 10 && r.date <= today && dayDiff(r.date, today) <= 31
@@ -176,7 +175,7 @@ export function buildDigest({ mod, loaded, now, month }) {
       }
     }
 
-    const nr = nextReview(record.reviews, now)
+    const nr = nextReview(reviews, now)
     return {
       id: record.id,
       name: record.name,
@@ -193,7 +192,7 @@ export function buildDigest({ mod, loaded, now, month }) {
       nextReview: nr ? { date: nr.date, label: nr.label, until: timeUntil(nr.date, today) } : null,
       reviewText: nr
         ? `${timeUntil(nr.date, today)}（${nr.date}）`
-        : record.reviews.length ? '已过全部写定的判定时点' : '未事先写定',
+        : !reviews.length && ev.decisions ? '已完成登记的复核' : record.reviews.length ? '已过全部写定的判定时点' : '未事先写定',
     }
   })
 

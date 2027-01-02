@@ -78,7 +78,8 @@ export function buildPanel(days, meta) {
 }
 
 export function dailyMood(panel) {
-  let lastPrem = null // 昨天没有涨停股：沿用上一个有效读数
+  // 评分按原口径沿用上一个有效值，展示当日涨幅时必须另核对今天是否有样本。
+  let lastPrem = null, premDate = null
   return panel.map((day, i) => {
     let n = 0, lu = 0, ld = 0, height = 0
     const prem = []
@@ -89,8 +90,11 @@ export function dailyMood(panel) {
       if (s.lu) { lu++; height = Math.max(height, s.boards) }
       if (s.ld) ld++
     }
-    lastPrem = mean(prem) ?? lastPrem
-    return { date: day.date, n, lu, ld, height, prem: i === 0 ? null : lastPrem }
+    if (prem.length) {
+      lastPrem = mean(prem)
+      premDate = day.date
+    }
+    return { date: day.date, n, lu, ld, height, prem: lastPrem, premCount: prem.length, premDate }
   })
 }
 
@@ -245,7 +249,9 @@ export function buildReading(days, meta) {
       score: round(m.score === null ? null : m.score * 100, 1), itemDays: m.itemDays,
       scoreRank: round(m.scoreRank === null ? null : m.scoreRank * 100, 1), scoreDays: m.scoreDays,
       low: m.low, ice: m.ice, iceFirst: m.iceFirst, nearIce: m.ice === null ? null : m.nearIce, lastIceDate: lastIce?.date ?? null,
-      limitUp: m.lu, limitDown: m.ld, stocks: m.n, prevLimitUpToday: round(m.prem === null ? null : m.prem * 100), height: m.height,
+      limitUp: m.lu, limitDown: m.ld, stocks: m.n, height: m.height,
+      prevLimitUpToday: m.premCount ? round(m.prem * 100) : null,
+      prevLimitUpCount: m.premCount, prevLimitUpSourceDate: m.premDate,
       history: mood.filter((x) => x.score !== null).map((x) => [x.date, round(x.score * 100, 1), x.ice ? 1 : 0]),
     },
     leaders: leadersAt(panel, cycleLeaders(panel, mood), i, meta),

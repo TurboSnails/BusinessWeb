@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
 import json
 import os
 import shutil
@@ -472,6 +471,19 @@ def test_I8_old_replica_record_without_file_list_still_counts(at, go):
     old.pop("replicate_files")
     old["replicate_sha256"] = I.sha256_file(s.dir / "replicate.py")
     I.write_json(path, old)
+    assert go(s, "judge")[0] == EXIT_REFUSED  # 修改新记录不能伪装成旧格式绕过摘要
+    # 旧版流水没有复算事件，也未声明要核对摘要。
+    log = s.dir / "runs.jsonl"
+    entries = [json.loads(line) for line in log.read_text().splitlines()]
+    for entry in entries:
+        entry.pop("replication_log", None)
+        entry.pop("series_sha256", None)
+    log.write_text("".join(json.dumps(e) + "\n" for e in entries if e["status"] in ("started", "ok")))
+    # 旧版的运行元数据同样没有时序摘要。
+    meta_path = s.dir / "runs/1/run-meta.json"
+    meta = json.loads(meta_path.read_text())
+    meta.pop("series_sha256", None)
+    I.write_json(meta_path, meta)
     assert go(s, "judge")[0] == EXIT_OK
 
 
@@ -651,21 +663,22 @@ def test_M9_judge_names_the_first_freeze_commit(at, go):
 
 def test_M10_changed_study_table_makes_the_product_stale(tmp_path, monkeypatch):
     lab = make_repo(tmp_path)
-    csv = lab.research / "short-term-studies.csv"
+    csv = lab.studies
     csv.write_text("编号,组别\nL-406,观察中\n")
-    data = json.loads(lab.registry.read_text())
-    lab.registry.write_text(json.dumps({**data, "studiesSha256": hashlib.sha256(csv.read_bytes()).hexdigest()}))
+    sync_registry(lab)
     monkeypatch.setattr(shutil, "which", lambda _: None)
     R.load(lab)
     csv.write_text("编号,组别\nL-406,亏损或落后\n")
     with pytest.raises(LabError, match="Node"):
         R.load(lab)
-    lab.registry.write_text(json.dumps(data | {"studiesSha256": None}))
+    for path in (lab.registry, lab.texts):
+        product = json.loads(path.read_text())
+        path.write_text(json.dumps({**product, "studiesSha256": None}))
     with pytest.raises(LabError, match="Node"):
         R.load(lab)
 
 
-def test_M10_real_product_loads_even_before_the_site_writes_the_field(real_product):
+def test_M10_real_product_is_rebuilt_when_one_file_is_missing(real_product):
     real_product.registry.unlink(missing_ok=True)
     rows, _ = R.load(real_product)
     assert len(rows) > 400
@@ -719,8 +732,8 @@ def test_X3_X4_replica_cannot_shell_out_or_look_into_git(at, go, code, word):
 # ---------------------------------------------------------------- 经理补充：前视提醒与模板
 def test_notes_of_the_lookahead_check_are_printed_and_kept(at, go):
     class Noted(FakeKernel):
-        def check_study(self, *a):
-            r = super().check_study(*a)
+        def check_study(self, *a, **kwargs):
+            r = super().check_study(*a, **kwargs)
             r.notes = ("parse 里有跨行计算 shift，第 9 行",)
             return r
 
@@ -736,6 +749,8 @@ def test_verdict_always_says_what_the_lookahead_check_cannot_see(at, go):
     assert go(s, "judge")[0] == EXIT_OK
     text = (s.dir / "RESULTS.md").read_text()
     assert "跨行计算" in text and "极少数决策日" in text
+    assert "extra" in text and "rerun" in text
+    assert any("extra" in msg for msg in json.loads((s.dir / "verdict.json").read_text())["not_done"])
 
 
 def test_template_states_when_a_table_is_known():

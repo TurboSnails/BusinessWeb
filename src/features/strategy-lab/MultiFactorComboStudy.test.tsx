@@ -10,7 +10,7 @@ import { CN_COMBO, MultiFactorComboCnStudy, MultiFactorComboUsStudy, US_COMBO, g
 const p2 = (v: number): string => pct(Math.round(v * 10000) / 100)
 
 describe('研究中 · L-146 / L-147 三维组合', () => {
-  it('执行对照与原预注册结果分列，延后卖出并补漂移成本后两个候选仍不过线', () => {
+  it('执行对照与原方案分列，延后卖出并补漂移成本后两个候选仍不过线', () => {
     render(<MultiFactorComboCnStudy />)
     const table = screen.getByTestId('cn-execution')
     expect(table.textContent).toContain('10.15%')
@@ -41,25 +41,35 @@ describe('研究中 · L-146 / L-147 三维组合', () => {
     render(<MultiFactorComboUsStudy />)
     const card = screen.getByTestId('lab-multi-factor-combo-us')
     expect(card.textContent).toContain('超预算 · 用户要求')
-    expect(card.textContent).toContain('不改仓位规则')
+    expect(card.textContent).toContain('未做独立复算')
     const answer = screen.getByTestId('lab-multi-factor-combo-us-answer').textContent ?? ''
+    expect(answer).toContain('对持有基准均过线，对现行 R2 均未过线')
+    expect(answer).toContain('Ken French 美国大盘含息')
     for (const k of ['C1', 'C2', 'R2', 'H']) {
       expect(answer).toContain(p2((usRaw.main as Record<string, { cagr: number }>)[k].cagr))
+    }
+    for (const kind of ['main', 'later']) {
+      expect(within(screen.getByTestId(`lab-multi-factor-combo-us-${kind}`)).getByRole('rowheader', {
+        name: '持有 Ken French 美国大盘含息',
+      })).toBeTruthy()
     }
     expect(within(screen.getByTestId('lab-multi-factor-combo-us-gates')).getAllByRole('row')).toHaveLength(7)
     expect(within(screen.getByTestId('lab-multi-factor-combo-us-marginal')).getAllByRole('row')).toHaveLength(US_COMBO.marginal.length + 1)
     expect(US_COMBO.grid.cells).toBe(30)
     expect(screen.getByTestId('lab-multi-factor-combo-us-notes').textContent).toContain(`+${gain(US_COMBO, 'V', 'VR').toFixed(2)}`)
-    // 2010 年起全部跑不赢标普
+    expect(within(card).getByRole('heading', { name: /C1、C2 的年化均低于持有基准/ })).toBeTruthy()
     const later = US_COMBO.later.rows
     const h = later.find(r => r.key === 'H')!
-    for (const r of later) if (r.key !== 'H') expect(r.cagr).toBeLessThan(h.cagr)
+    for (const key of ['C1', 'C2']) expect(later.find(r => r.key === key)!.cagr).toBeLessThan(h.cagr)
     expect(within(screen.getByTestId('lab-multi-factor-combo-us-crisis')).getAllByRole('row')).toHaveLength(US_COMBO.crisis.rows.length + 1)
   })
 
   it('A 股卡：结论、门槛、信号与红利低波打架、可转债段', () => {
     render(<MultiFactorComboCnStudy />)
     const answer = screen.getByTestId('lab-multi-factor-combo-cn-answer').textContent ?? ''
+    expect(answer).toContain('对持有沪深 300 全收益均过线，对规则④的沪深 300 单指数代理均未过线')
+    expect(answer).toContain('实际规则④使用四只宽基')
+    expect(screen.getByTestId('lab-multi-factor-combo-cn').textContent).toContain('未做独立复算')
     for (const k of ['C1', 'C2', 'R4', 'H']) expect(answer).toContain(pct(rowOf(CN_COMBO, k).cagr))
     expect(within(screen.getByTestId('lab-multi-factor-combo-cn-gates')).getAllByRole('row')).toHaveLength(8)
     const clash = screen.getByTestId('lab-multi-factor-combo-cn-clash').textContent ?? ''
@@ -74,10 +84,17 @@ describe('研究中 · L-146 / L-147 三维组合', () => {
     expect([us.tab, cn.tab]).toEqual(['vol', 'cn'])
     for (const s of [us, cn]) expect(s.status).toBe('fail')
     expect(us.summary).toContain(pct(rowOf(US_COMBO, 'C1').cagr))
+    expect(us.summary).toContain('2010 年起 C1、C2 的年化均低于持有基准')
     expect(cn.summary).toContain(pct(rowOf(CN_COMBO, 'C2').cagr))
-    for (const id of ['L-146', 'L-147']) {
+    for (const [id, study, current] of [['L-146', us, '现行 R2'], ['L-147', cn, '规则④的沪深 300 单指数代理']] as const) {
       const e = STRATEGY_SUMMARY.find(x => x.id === id)!
       expect(e.link?.hash).toBe(id === 'L-146' ? 'lab-multi-factor-combo-us' : 'lab-multi-factor-combo-cn')
+      for (const text of [study.summary, e.why]) {
+        expect(text).toContain(current)
+        expect(text).toContain('均过线')
+        expect(text).toContain('均未过线')
+        expect(text).toContain('未做独立复算')
+      }
     }
   })
 })

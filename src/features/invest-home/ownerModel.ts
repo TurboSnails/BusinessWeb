@@ -13,13 +13,16 @@ import { daysUntil, type OwnerValuationFile } from '../investment-plan/ownerValu
 import { THESIS_CHECKS_AS_OF, thesisConcerns } from '../investment-plan/thesisChecks'
 import { buildHoldingRows, computeTracking, trackInputs } from '../investment-plan/tracking'
 import type { EarningsTrackFile } from '../research-hub/earningsTrack'
-import { beijingDate, beijingTime, modelHoldings, nextBuyDay, nextDomesticWindow, urgentAlerts, urgentName } from '../cbond-guide/model'
-import type { Alerts, Forward } from '../cbond-guide/types'
-import { broadAction, broadExecution, broadWhen, type BroadFile, type BroadItem } from '../investment-plan/broadSignals'
+import { allowSimulation, reviewMessage, type ForwardEvidence } from '../strategy-guide/forwardEvidence'
+import { bondAdvice, currentBondWindow } from '../cbond-guide/decision'
+import { beijingDate, beijingTime, covered, GUIDE_CLOSE, guideState, modelHoldings, nextBuyDay, urgentAlerts, urgentName } from '../cbond-guide/model'
+import type { Alerts, BondAlert, Forward } from '../cbond-guide/types'
+import { broadAction, broadExecution, broadWhen, currentBroadReading, type BroadItem } from '../investment-plan/broadSignals'
 import type { MonthlyShares } from '../investment-plan/components/refillReading'
 import { DOMESTIC_TABLE, PURCHASES, type Purchase } from '../investment-plan/domesticProgress'
 import { ASSET_CAP_PCT } from '../plan/decisionLines'
-import { CBOND_COUNT, CBOND_LOT, FALLBACK, PREMIUM_LINE, fallbackOpen, cautiousShare, domesticAmounts, limitText, premiumDate, premiumState, sharesReadyDay, wan, type PremiumReading } from '../investment-plan/ownerPlanDomestic'
+import { CBOND_LOT, DOMESTIC_CAPITAL, FALLBACK, FALLBACK_REVIEW_NOTE, cautiousShare, domesticAmounts, holdQuote, limitText,
+  longHoldProgress, premiumDate, premiumState, sharesReadyDay, wan, withinPremium, type HoldProgress, type PremiumReading } from '../investment-plan/ownerPlanDomestic'
 import { NOT_STARTED, type DailyRules, type Task } from './dailyHero'
 
 /** 偏离目标多少个百分点算要复核，与持仓表的提示线一致 */
@@ -138,6 +141,7 @@ export function holdOffTask(): Task | null {
     ...(noExit.length ? [`${names(noExit)}：先定好什么时候卖。`] : []),
   ]
   return {
+    source: 'simulation',
     title: hit.length ? `${names(hit)}先减一半` : `作者模拟组合 · ${count} 只先不加仓`,
     note: summary.join('\n'),
     details: [...lines.map(line => line + '。'), `${monthDay(THESIS_CHECKS_AS_OF)}核对财报时，${hit.length ? '其他的不用卖。' : '都不用卖。'}公司突然出大事，先别加仓，看公告再说。每只个股最多占全部资产的 ${ASSET_CAP_PCT}%。`],
@@ -153,7 +157,7 @@ export function swingExitTasks(marks: OwnerMarks | undefined, day: string): Task
   return OWNER_LINES.flatMap(({ code, name }): Task[] => {
     const exit = OWNER_THESES[code]?.exit
     if (!exit) return []
-    const task = (title: string, note: string, tone: Task['tone']): Task[] => [{ title: `模拟组合 · ${title}`, note, to: BOOKS, tone }]
+    const task = (title: string, note: string, tone: Task['tone']): Task[] => [{ source: 'simulation', title: `模拟组合 · ${title}`, note, to: BOOKS, tone }]
     const series = marks?.hasMark ? marks.book[code] : undefined
     const intraday = !!marks && marks.asOf.length > 10 && marks.asOf.slice(11) < '16:00:00'
     const closes = series ? series.dates.map((date, i) => ({ date, close: series.adjClose[i] })).slice(0, intraday ? -1 : undefined) : []
@@ -165,37 +169,52 @@ export function swingExitTasks(marks: OwnerMarks | undefined, day: string): Task
   })
 }
 
-/** 方案里八成的钱在等标普基金变便宜：降到溢价线以内就提醒，旧价提示等更新 */
-export function premiumTask(list: readonly PremiumReading[], now: Date, { careful = null, capital = null, holdBought = false }: {
-  /** 月底可能降档时，按月那份先按较低的比例买 */
-  careful?: ReturnType<typeof cautiousShare>; capital?: number | null; holdBought?: boolean
+export function remainingHoldParts(bought: boolean, progress?: HoldProgress) {
+  if (bought || (progress && progress.state !== 'waiting' && progress.state !== 'eligible')) return 0
+  return progress?.remaining ?? FALLBACK.parts
+}
+
+/** 低溢价时提醒核对尚可买入的长期份额；按月份额只作独立模拟。 */
+export function premiumTask(list: readonly PremiumReading[], now: Date, { careful = null, capital = null, holdBought = false, holdProgress, monthlySimulation = false }: {
+  careful?: ReturnType<typeof cautiousShare>; capital?: number | null; holdBought?: boolean; holdProgress?: HoldProgress; monthlySimulation?: boolean
 } = {}): Task | null {
+  const day = beijingDate(now)
+  const progress = holdProgress ?? longHoldProgress(day, holdBought, capital ?? DOMESTIC_CAPITAL, [])
+  const remaining = remainingHoldParts(holdBought, progress)
+  if (!remaining && !monthlySimulation) return null
   const { pick, old, reference } = premiumState(list, now)
-  if (old && reference) return { title: '标普基金的价格旧了，等更新', note: '先别照旧价买。' + premiumDate(reference), to: DOMESTIC_TABLE, tone: 'unknown' }
-  // 等到 3 月底还没等到：长期那份可以按月买一小份，贵 5% 以内才买
-  if (pick && pick.premium > PREMIUM_LINE && pick.premium <= FALLBACK.line && fallbackOpen(beijingDate(now), holdBought)) return {
-    title: '标普 500 基金：这个月可以买一小份', to: DOMESTIC_TABLE, tone: 'info',
-    note: [`${pick.name}（${pick.code}）比净值贵 ${(pick.premium * 100).toFixed(1)}%。只买长期那份的 ${FALLBACK.parts} 分之一${capital ? `，约 ${wan(domesticAmounts(1, capital).hold / FALLBACK.parts)}` : ''}，这个月买过了就不用管。`, limitText(pick, FALLBACK.line), premiumDate(pick)].filter(Boolean).join('\n'),
+  if (old && reference) return { title: '标普基金的价格旧了，等更新', note: '等最新报价再核对。' + premiumDate(reference), to: DOMESTIC_TABLE, tone: 'unknown' }
+  const quote = remaining ? holdQuote(pick, day, progress) : null
+  if (pick && quote === 'installment') return {
+    title: '标普 500 基金 · 核对本月分批条件', to: DOMESTIC_TABLE, tone: 'info',
+    note: [FALLBACK_REVIEW_NOTE, `${pick.name}（${pick.code}）比净值贵 ${(pick.premium * 100).toFixed(1)}%。`,
+      `确认可以继续且本月还未成交时，最多分配长期那份的 ${FALLBACK.parts} 分之一${capital ? `，约 ${wan(domesticAmounts(1, capital).hold / FALLBACK.parts)}` : ''}。`,
+      limitText(pick, FALLBACK.line), premiumDate(pick)].filter(Boolean).join('\n'),
   }
-  if (!pick || pick.premium > PREMIUM_LINE) return null
-  const less = careful && `按月那份先按较低的 ${Math.round(careful.share * 100)}% 买${capital ? `，约 ${wan(domesticAmounts(careful.share, capital).refillStock)}` : ''}：月底可能降，${careful.ready}看结果再补。`
+  if (!pick || !withinPremium(pick.premium) || (quote !== 'regular' && !monthlySimulation)) return null
+  const monthly = monthlySimulation && (careful
+    ? `按月那份只作模拟：月底可能降档，可试算较低的 ${Math.round(careful.share * 100)}%${capital ? `，约 ${wan(domesticAmounts(careful.share, capital).refillStock)}` : ''}。${careful.ready}核对正式档位。`
+    : '按月那份只作模拟核对。')
+  const regular = quote === 'regular'
+  const partial = regular && remaining < FALLBACK.parts
   return {
-    title: '标普 500 基金不贵了，可以按方案买', to: DOMESTIC_TABLE, tone: 'watch',
-    note: [`${pick.name}（${pick.code}）比净值贵 ${(pick.premium * 100).toFixed(1)}%。`, limitText(pick), less, premiumDate(pick)].filter(Boolean).join('\n'),
+    title: partial ? '标普 500 基金不贵了，核对长期余下份额'
+      : regular ? '标普 500 基金不贵了，可以买长期那份' : '标普 500 基金溢价已到模拟核对范围',
+    to: DOMESTIC_TABLE, tone: regular ? 'watch' : 'info',
+    note: [`${pick.name}（${pick.code}）比净值贵 ${(pick.premium * 100).toFixed(1)}%。`,
+      partial && `长期那份只核对余下 ${remaining} 份${capital ? `，约 ${wan(domesticAmounts(1, capital).hold * remaining / FALLBACK.parts)}` : ''}。`,
+      regular && limitText(pick), monthly, premiumDate(pick)].filter(Boolean).join('\n'),
   }
 }
 
 export function tierAction(bought: readonly Purchase[], capital: number | null, shares: MonthlyShares | null, officialDay: string) {
   if (!bought.includes('refill')) return '每月调一次的那份标普还没买，没有东西要卖。'
-  if (!shares) return `先别动，要调多少 ${monthDay(sharesReadyDay(officialDay))}前后出来。`
-  if (shares.previous === shares.current) return '按月那份标普不用调。'
-  const down = shares.current < shares.previous
-  const move = (amount: string) => down ? `卖掉${amount}标普基金，钱转到货币基金。`
-    : `从货币基金转${amount}买标普基金，溢价在 ${PREMIUM_LINE * 100}% 以内才买。`
-  if (!capital) return `按月那份标普从 ${Math.round(shares.previous * 100)}% 调到 ${Math.round(shares.current * 100)}%：${move('一部分')}`
+  if (!shares) return `按月那份暂停调整，${monthDay(sharesReadyDay(officialDay))}前后可复核本月配置及前推证据。`
+  if (shares.previous === shares.current) return '按月那份的模拟比例不变。'
+  if (!capital) return `按月那份仅作模拟：标普比例从 ${Math.round(shares.previous * 100)}% 变为 ${Math.round(shares.current * 100)}%。`
   const from = domesticAmounts(shares.previous, capital).refillStock
   const to = domesticAmounts(shares.current, capital).refillStock
-  return `按月那份标普从 ${wan(from)}调到 ${wan(to)}：${move(`约 ${wan(Math.abs(to - from))}`)}`
+  return `按月那份仅作模拟：标普从 ${wan(from)}变为 ${wan(to)}，相差约 ${wan(Math.abs(to - from))}。`
 }
 
 /** 货币基金和红利低波不用等信号：还差哪样、最近哪天能买 */
@@ -204,52 +223,97 @@ export function startDay(bought: readonly Purchase[], now: Date) {
   const day = nextBuyDay(now)
   return left.length && day ? { left, day } : null
 }
-export function startTask(bought: readonly Purchase[], now: Date): Task | null {
+export function startTask(bought: readonly Purchase[], now: Date, started = bought.length > 0): Task | null {
   const start = startDay(bought, now)
   if (!start) return null
   const { left, day } = start
   const today = day === beijingDate(now)
   return {
-    title: `${bought.length ? '' : NOT_STARTED}${today ? '今天' : monthDay(day)}可以先买${left.map(id => PURCHASES[id]).join('和')}`,
+    title: `${started ? '' : NOT_STARTED}${today ? '今天' : monthDay(day)}可以先买${left.map(id => PURCHASES[id]).join('和')}`,
     note: '不用等信号，也不用等月底结果。买多少看金额表。', to: DOMESTIC_TABLE, tone: 'info', kind: today ? 'start-now' : 'start',
   }
 }
 
 const CBOND_PAGE = '/invest/cbond-double-low-guide'
-/** 规则②：换仓那几天提醒；手里的转债出了公告，平时也提醒 */
-export function cbondTasks({ bought, started, capital, now, forward, alerts }: {
-  bought: readonly Purchase[]; started: boolean; capital: number | null; now: Date; forward?: Forward | null; alerts?: Alerts | null
+
+function bondNoticeDeadline(alert: BondAlert, now: Date): string | null {
+  const { kind, lastTradeDate, lastConvertDate, dateSource } = alert
+  if (kind === 'maturity') return null
+  const trade = dateSource !== 'rule' && lastTradeDate && covered(lastTradeDate) ? lastTradeDate : null
+  const convert = kind === 'redeem' && dateSource !== 'rule' && lastConvertDate && covered(lastConvertDate) ? lastConvertDate : null
+  const tradePassed = trade !== null && now.getTime() >= beijingTime(trade, GUIDE_CLOSE)
+  const convertPassed = convert !== null && now.getTime() >= beijingTime(convert, GUIDE_CLOSE)
+  if (tradePassed && (kind !== 'redeem' || convertPassed)) return null
+  const trading = tradePassed ? '交易已截止' : trade ? `最后交易日是 ${monthDay(trade)}` : '最后交易日待确认'
+  if (kind !== 'redeem') return trading
+  const conversion = convertPassed ? '转股已截止' : convert ? `最后转股日是 ${monthDay(convert)}（北京时间 ${GUIDE_CLOSE} 截止）` : '最后转股日待确认'
+  return `${trading}，${conversion}`
+}
+
+/** 规则②：月末提醒核对换仓，平时提醒核对模拟名单内的公告。 */
+export function cbondTasks({ bought, started, capital, now, forward, alerts, market, review }: {
+  bought: readonly Purchase[]; started: boolean; capital: number | null; now: Date; forward?: Forward | null; alerts?: Alerts | null; market?: unknown; review?: ForwardEvidence
 }): Task[] {
   const mine = bought.includes('cbond')
   const tasks: Task[] = []
-  const urgent = mine && alerts && forward ? urgentAlerts(alerts, modelHoldings(forward).bonds).filter(([, a]) => a.kind !== 'maturity' && (!a.lastTradeDate || a.lastTradeDate >= beijingDate(now))) : []
-  if (urgent.length) tasks.push({
-    title: `可转债有公告：${urgent.map(([, a]) => a.name).join('、')}`, to: CBOND_PAGE, tone: 'watch',
-    note: `${urgent.map(([, a]) => `${a.name}${urgentName(a)}${a.lastTradeDate ? `，最晚 ${monthDay(a.lastTradeDate)}收盘前卖` : ''}`).join('；')}。手里有就马上处理，拖过会亏很多。`,
+  const urgent = mine && alerts && forward ? urgentAlerts(alerts, modelHoldings(forward).bonds).flatMap(([code, alert]) => {
+    const deadline = bondNoticeDeadline(alert, now)
+    return deadline ? [{ name: alert.name, note: `${alert.name}（${code}）${urgentName(alert)}，${deadline}` }] : []
+  }) : []
+  const window = currentBondWindow(now)
+  const verifiedList = !!review && review.state !== 'checking' && review.state !== 'invalid'
+  if (urgent.length && verifiedList) tasks.push({
+    title: `可转债有公告：${urgent.map(a => a.name).join('、')}`, to: CBOND_PAGE, tone: 'watch',
+    note: `模拟名单中，${urgent.map(a => a.note).join('。')}。若券商账户仍持有相关可转债，请查看公告，并向券商确认可办理的事项及截止时间。`,
   })
-  const window = nextDomesticWindow(now)
-  if (window && now.getTime() >= beijingTime(window.rankDate, '15:00')) {
-    if (mine) tasks.push({ title: `可转债这几天要换，最晚 ${monthDay(window.end)}收盘`, note: `${monthDay(window.start)}开始：卖掉不在新名单里的，买进新的。换完就不用管。`, to: CBOND_PAGE, tone: 'watch' })
-    else if (started && capital && domesticAmounts(1, capital).cbondEach >= CBOND_LOT) tasks.push({
-      title: `可转债可以买了，最晚 ${monthDay(window.end)}收盘`, note: `按新名单买 ${CBOND_COUNT} 只，${monthDay(window.start)}开始。没有交易权限就留在货币基金。`, to: CBOND_PAGE, tone: 'info',
-    })
+  if (urgent.length && !verifiedList && !window) tasks.push({
+    title: '核对已有可转债的公告', to: CBOND_PAGE, tone: 'watch',
+    note: '请按券商账户实际持仓核对强赎、信用风险和办理截止时间。',
+  })
+  if (window) {
+    const rankingReady = allowSimulation(review) && !!guideState(forward ?? null, now).pending
+    if (mine) {
+      const comparison = rankingReady ? '新名单只作模拟比较。' : allowSimulation(review)
+        ? '本期新名单待核实，暂停按名单换仓。' : reviewMessage(review) + '。暂停按名单换仓。'
+      tasks.push({
+        title: '核对已有可转债的公告',
+        note: '在券商核对实际持仓的强赎与信用风险。' + comparison,
+        to: CBOND_PAGE, tone: 'watch',
+      })
+    }
+    else if (started && capital && domesticAmounts(1, capital).cbondEach >= CBOND_LOT) {
+      const entry = bondAdvice(market, now, review)
+      const waitingList = entry.state === '模拟' && !rankingReady
+      tasks.push({
+        title: waitingList ? '可转债：本期名单待核实' : entry.state === '模拟' ? '可转债：模拟核对估值和新名单' : entry.state === '暂缓' ? '可转债：暂缓新开仓'
+          : entry.latest ? '可转债：前推待核对' : '可转债：估值待更新',
+        note: `${waitingList ? '本期名单待核实。核实后：' : ''}${entry.action}名单核对时间为 ${monthDay(window.start)}至 ${monthDay(window.end)}收盘。`,
+        to: CBOND_PAGE, tone: waitingList || entry.state === '待更新' ? 'unknown' : 'info',
+      })
+    }
   }
   return tasks
 }
 
 /** 规则④：拿着的该卖就提醒；开始按方案买的人，出现买入信号也提醒 */
-export function broadTasks({ file, stale, held, started, capital, now }: {
+export function broadTasks({ file: raw, held, started, capital, now, issue, simulationOnly = false }: {
   /** undefined 还在读，null 读不到 */
-  file: BroadFile | null | undefined; stale: boolean; held: readonly string[]; started: boolean; capital: number | null; now: Date
+  file: unknown; held: readonly string[]; started: boolean; capital: number | null; now: Date; issue?: string | null; simulationOnly?: boolean
 }): Task[] {
-  if (file === undefined || (!held.length && !started)) return []
+  if (!held.length && !started) return []
   const task = (title: string, note: string, tone: Task['tone'] = 'watch'): Task => ({ title, note, to: '/invest/my-rules#rule-broad', tone })
-  if (!file || stale || typeof file.hs300Bull !== 'boolean' || file.items.some(i => i.date !== file.asOf))
-    return held.length ? [task('A 股基金的信号待更新', '拿着的先不动，等新信号。', 'unknown')] : []
+  if (issue) return [task('暂停引用四宽基择时信号', issue + '。' + (held.length ? '请按本机计划核对已有持仓。' : ''), 'unknown')]
+  if (raw === undefined) return []
+  const file = currentBroadReading(raw, now)
+  if (!file) return held.length ? [task('A 股基金的信号待更新', '拿着的先不动，等新信号。', 'unknown')] : []
   const names = (list: BroadItem[]) => list.map(i => i.index).join('、')
-  const each = capital ? domesticAmounts(1, capital).broadEach : null
+  const each = !simulationOnly && capital ? domesticAmounts(1, capital).broadEach : null
   const sells = file.items.filter(i => broadAction(i, held.includes(i.code), now) === 'sell')
   const buys = file.items.filter(i => broadAction(i, held.includes(i.code), now) === 'buy' && (each === null || !i.close || each >= i.close * 100))
+  if (simulationOnly) return [
+    ...(sells.length ? [task(`核对已有 A 股基金：${names(sells)}`, '择时模拟出现退出信号，请对照本机计划与实际持仓。')] : []),
+    ...(buys.length ? [task(`A 股基金模拟入场：${names(buys)}`, '仅核对择时信号，组合配置暂停。', 'info')] : []),
+  ]
   return [
     ...(sells.length ? [task(`A 股基金要卖：${names(sells)}`, `${[...new Set(sells.map(i => broadWhen(i, now)))].join('；')}卖，钱转回货币基金。卖完在金额表里去掉勾。`)] : []),
     ...(buys.length ? [task(`A 股基金可以买：${names(buys)}`, `${monthDay(broadExecution(buys[0], now)!.day)}开盘买${each ? `，每只约 ${Math.round(each).toLocaleString('zh-CN')} 元` : ''}，从货币基金转出。`)] : []),
@@ -260,13 +324,13 @@ export function broadTasks({ file, stale, held, started, capital, now }: {
 export function yearlyTask(started: boolean, now: Date): Task | null {
   const today = beijingDate(now)
   if (!started || today < '2028' || today.slice(5) > '01-10') return null
-  return { title: '一年一次：把各部分的比例调回原样', note: '在金额表里填现在的总金额。比表里多的卖掉，少的补上。', to: DOMESTIC_TABLE, tone: 'watch' }
+  return { title: '一年一次：核对各部分的比例', note: '在金额表里填现在的总金额做对照。按月调整的标普和可转债先核对前推证据，只做模拟比较。', to: DOMESTIC_TABLE, tone: 'info' }
 }
 
 /** 标普或纳指跌超过 10% 时加在最后一条 */
 export const BIG_DROP_TASK: Task = { title: '跌得多，也照规则来', note: '不借钱、不提前补，等每月定档。', to: '/invest/strategy', tone: 'info' }
 
-export function ownerTasks({ book, calendar, reports, monthEnd, cap = 100, trackFailed = false, noPlan = false, plan = null, day, holdOff = null, exits = [], premium = null, domestic = [], bought = [], capital = null, shares = null }: {
+export function ownerTasks({ book, calendar, reports, monthEnd, cap = 100, trackFailed = false, noPlan = false, planIssue, plan = null, day, holdOff = null, exits = [], premium = null, domestic = [], bought = [], capital = null, shares = null }: {
   bought?: readonly Purchase[]; capital?: number | null; shares?: MonthlyShares | null
   /** 境内方案各条规则的事：cbondTasks、broadTasks、yearlyTask、startTask 的结果 */
   domestic?: Task[]
@@ -275,6 +339,7 @@ export function ownerTasks({ book, calendar, reports, monthEnd, cap = 100, track
   trackFailed?: boolean
   /** 正式档位缺失或过期 */
   noPlan?: boolean
+  planIssue?: string | null
   /** 当前正式档位与今天的日期，用来提示刚换过档 */
   plan?: DailyRules['plan']; day?: string
   /** holdOffTask() 的结果 */
@@ -299,50 +364,52 @@ export function ownerTasks({ book, calendar, reports, monthEnd, cap = 100, track
     const note = tierAction(bought, capital, shares, plan.date)
     if (!plan.unchanged && plan.previous !== null) tasks.push({
       title: `计划里的股票比例已从 ${plan.previous}% 改为 ${plan.target}%`, note: `${plan.date} 正式定档。${note}`,
-      to: DOMESTIC_TABLE, tone: moves ? 'watch' : 'info', kind: 'tier-change',
+      to: DOMESTIC_TABLE, tone: 'info', kind: 'tier-change',
     })
     // 档位没变，补仓开始或结束也要调
     else if (moves) tasks.push({
-      title: shares.refill && !shares.refillBefore ? '大跌后的补仓开始了' : !shares.refill && shares.refillBefore ? '补仓结束了' : '按月那份标普要调', note, to: DOMESTIC_TABLE, tone: 'watch',
+      title: shares.refill && !shares.refillBefore ? '模拟补仓信号开始' : !shares.refill && shares.refillBefore ? '模拟补仓信号结束' : '按月那份的模拟比例有变', note, to: DOMESTIC_TABLE, tone: 'info',
     })
   }
   // 正式档位本身缺失时只列下面那一条
   if (monthEnd?.status === 'unknown' && !noPlan) tasks.push({
     title: '月底股票要不要少放，数据还没到', note: `${monthEnd.reason}。等数据到了再看。`, to: '/invest/strategy', tone: 'unknown', kind: 'month-gap',
   })
-  if (noPlan) tasks.push({ title: '股票比例先不变，等结果', note: '拿到最新结果以前，不用操作。', to: '/invest/strategy', tone: 'unknown', kind: 'no-plan' })
-  if (book.status === 'missing') tasks.push({ title: '模拟组合的价格还没拿到', note: '先不算赚亏。', to: seats, tone: 'unknown' })
-  if (book.status === 'stale') tasks.push({ title: '模拟组合的价格旧了，等更新', note: book.label + '。', to: seats, tone: 'unknown' })
+  if (noPlan) tasks.push({ title: planIssue ? '暂停提供股票比例' : '股票比例先不变，等结果',
+    note: planIssue ? planIssue + '。' : '拿到最新结果以前，不用操作。', to: '/invest/strategy', tone: 'unknown', kind: 'no-plan' })
+  const simulation: Task[] = []
+  if (book.status === 'missing') simulation.push({ title: '模拟组合的价格还没拿到', note: '先不算赚亏。', to: seats, tone: 'unknown' })
+  if (book.status === 'stale') simulation.push({ title: '模拟组合的价格旧了，等更新', note: book.label + '。', to: seats, tone: 'unknown' })
   if (book.status === 'ready') {
     // 第一档目标就是上限，价格稍涨便会超过：偏离没到提示线的只作关注，不算待复核
     const list = (rows: Seat[]) => rows.map(s => `${s.label} ${s.actual.toFixed(2)}%（${s.codes.join('、')}）`).join('、')
     const breached = book.over.filter(s => s.drift >= DRIFT_ALERT)
     const slight = book.over.filter(s => s.drift < DRIFT_ALERT)
-    if (breached.length) tasks.push({
+    if (breached.length) simulation.push({
       title: `模拟组合 · ${breached.length} 个仓位超过 ${SEAT_CAP_PCT}% 上限`, note: list(breached), to: seats, tone: 'watch',
     })
-    if (slight.length) tasks.push({
+    if (slight.length) simulation.push({
       title: `模拟组合 · ${slight.length === 1 ? slight[0].label : `${slight.length} 个仓位`}略高于 ${SEAT_CAP_PCT}% 上限`,
       note: `${slight.length === 1 ? `现为 ${slight[0].actual.toFixed(2)}%（${slight[0].codes.join('、')}）` : list(slight)}，属价格波动，加仓前先核对。`, to: seats, tone: 'info',
     })
     const drifted = book.seats.filter(s => Math.abs(s.drift) >= DRIFT_ALERT && !book.over.includes(s))
-    if (drifted.length) tasks.push({
+    if (drifted.length) simulation.push({
       title: `模拟组合 · ${drifted.length} 个仓位偏离目标较多`, note: `${drifted[0].label} ${driftText(drifted[0])}`, to: seats, tone: 'watch',
     })
     const together = comoveOver(book.seats)
-    if (together) tasks.push({
+    if (together) simulation.push({
       title: `${together.label}合计约 ${Math.round(together.total)}%，先不再加`, note: `这两类会一起跌，合计超过 ${together.limit}% 就不再加，不用因此卖出。`, to: '/invest/my-plan#ip-themes-title', tone: 'info',
     })
   }
-  if (holdOff) tasks.push(holdOff)
+  if (holdOff) simulation.push(holdOff)
   const due = reports.filter(r => r.days <= REVIEW_DAYS)
-  if (reports.length) tasks.push({
+  if (reports.length) simulation.push({
     title: `财报后核对 · ${reports.length} 家`, note: `${reports.map(r => `${r.name} ${r.date}`).join('、')} 已披露，对照「什么情况说明我错了」。`, to: basis, tone: due.length ? 'watch' : 'info',
   })
-  if (trackFailed) tasks.push({ title: '已出的财报没读到', note: '过一会儿再刷新看看。', to: basis, tone: 'unknown' })
-  if (calendar.status === 'missing') tasks.push({ title: '接下来哪天出财报，还没读到', note: '过一会儿再刷新看看。', to: basis, tone: 'unknown' })
-  if (calendar.status === 'ready' && calendar.soon.length) tasks.push({
+  if (trackFailed) simulation.push({ title: '已出的财报没读到', note: '过一会儿再刷新看看。', to: basis, tone: 'unknown' })
+  if (calendar.status === 'missing') simulation.push({ title: '接下来哪天出财报，还没读到', note: '过一会儿再刷新看看。', to: basis, tone: 'unknown' })
+  if (calendar.status === 'ready' && calendar.soon.length) simulation.push({
     title: `未来 14 天财报 · ${calendar.soon.length} 只持仓`, note: calendar.soon.map(r => `${r.name} ${r.date}`).join('、'), to: basis, tone: 'info', kind: 'calendar',
   })
-  return tasks
+  return [...tasks, ...simulation.map((task): Task => task.source ? task : { ...task, source: 'simulation' })]
 }

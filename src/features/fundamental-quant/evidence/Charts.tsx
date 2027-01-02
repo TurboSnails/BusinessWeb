@@ -87,7 +87,8 @@ export function AnnualExcessChart({ data, weighting }: { data: YearlyExcess[]; w
   const slot = (W - LEFT - RIGHT) / data.length
   return (
     <figure className="fq-ev-chart" ref={boxRef}>
-      <figcaption>按年超额收益（{weighting}，全年复利差）</figcaption>
+      <figcaption>按年超额收益（{weighting}，按实际覆盖月份计算复利差）</figcaption>
+      {data.some(item => item.months < 12) && <p>不足整年的区间为 {data.filter(item => item.months < 12).map(item => item.firstMonth + ' 至 ' + item.lastMonth).join('、')}，未做年化。</p>}
       <svg viewBox={`0 0 ${W} ${HEIGHT}`} role="img" aria-label="按年超额收益柱状图" preserveAspectRatio="xMidYMid meet">
         <line x1={LEFT} x2={W - RIGHT} y1={y(0)} y2={y(0)} className="fq-ev-zero" />
         <text x={LEFT - 7} y={y(max) + 4} textAnchor="end">{(max * 100).toFixed(1)}%</text>
@@ -100,7 +101,7 @@ export function AnnualExcessChart({ data, weighting }: { data: YearlyExcess[]; w
           return (
             <g key={item.year}>
               <rect x={xPos} y={yPos} width={barWidth} height={height} className={item.excess >= 0 ? 'fq-ev-bar-positive' : 'fq-ev-bar-negative'}>
-                <title>{item.year} 年：{(item.excess * 100).toFixed(2)}%</title>
+                <title>{item.firstMonth} 至 {item.lastMonth}，{item.months} 个月，超额 {(item.excess * 100).toFixed(2)}%</title>
               </rect>
               {(data.length <= 10 || index % Math.ceil(data.length / 10) === 0) && (
                 <text x={LEFT + index * slot + slot / 2} y={HEIGHT - 12} textAnchor="middle">{item.year}</text>

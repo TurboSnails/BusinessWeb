@@ -169,6 +169,9 @@ def test_view_refuses_future_and_undeclared():
     close = random_close(30, 2)
     panel = make_panel(close, extra={"vol": close, "fwd_ret": close})
     v = grab(panel, str(close.index[9].date()), lookback=5)
+    with pytest.raises(ValueError, match="不在交易日历里"):
+        v.history("close", 2, end=v.date - pd.offsets.Week(weekday=6))
+    assert v.violation is None
     with pytest.raises(LookaheadError):
         v.history("close", 2, end=close.index[10])
     with pytest.raises(LookaheadError):
@@ -829,14 +832,16 @@ def test_termination_dates_must_not_be_empty_R1(last_bar, known):
 
 
 @pytest.mark.parametrize("then_crash", [False, True])
-def test_swallowed_lookahead_still_stops_the_run_R1(then_crash):
+@pytest.mark.parametrize("future", ["2024-01-02", "2024-01-06", "2024-01-09"],
+                         ids=["交易日", "周末", "日历之外"])
+def test_swallowed_lookahead_still_stops_the_run_R1(then_crash, future):
     d = bdays("2024-01-01", 6)
     panel = make_panel(flat_close(d, A=10))
 
     def decide(view, state):
         try:
-            view.history("close", 1, end=view.date + pd.offsets.BDay())
-        except LookaheadError:
+            view.history("close", 1, end=future)
+        except (LookaheadError, ValueError):
             if then_crash:
                 raise KeyError("x") from None
         return Decision({"A": 1.0})

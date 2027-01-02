@@ -135,10 +135,81 @@ def test_multiple_testing_helpers():
     h, hr = holm(p, 0.05)
     assert np.allclose(h, multipletests(p, 0.05, "holm")[1])
     assert hr.tolist() == multipletests(p, 0.05, "holm")[0].tolist()
+    assert holm([0.025, 1.0], 0.05)[1].tolist() == [True, False]
     # DSR：一次试验 = PSR(0)；试验越多 DSR 越低
     assert deflated_sharpe(0.2, 1, 0.01, 120) == pytest.approx(probabilistic_sharpe(0.2, 0.0, 120))
     assert deflated_sharpe(0.2, 100, 0.01, 120) < deflated_sharpe(0.2, 10, 0.01, 120) < deflated_sharpe(0.2, 1, 0.01, 120)
     assert expected_max_sharpe(1, 0.01) == 0.0 and expected_max_sharpe(50, 0.01) > 0.2
+
+
+@pytest.fixture
+def batch(tmp_ledger):
+    """只在临时目录构造批次清单和确认记录。"""
+    tmp_ledger.mkdir()
+    candidates = [dict(factor=n, source_hash="src", params_hash="params", config_hash="cfg") for n in "ABCD"]
+    manifest = {"market": "cn", "batch_id": "B1", "candidates": candidates}
+    (tmp_ledger / "unseals.json").write_text(json.dumps([manifest]))
+    rows = [dict(c, market="cn", mode="confirm", batch_id="B1", status="ok", stats={"p_tmu": p})
+            for c, p in zip(candidates, [0.02, 0.01, 0, 1])]
+
+    def write(*records):
+        (tmp_ledger / "cn.jsonl").write_text("".join(json.dumps(r) + "\n" for r in records))
+
+    return rows, write
+
+
+def test_holm_batch_keeps_missing_candidates(batch):
+    (a, b, c, d), write = batch
+    assert holm_batch("cn", "B1") == dict.fromkeys("ABCD")
+    write(a, dict(b, stats={"p_tmu": None}), dict(c, stats={}), dict(d, status="error"))
+    assert holm_batch("cn", "B1") == {"A": 0.08, "B": None, "C": None, "D": None}
+    write(a, b, dict(c, stats=None), dict(d, status="refused"))
+    assert holm_batch("cn", "B1") == {"A": 0.06, "B": 0.04, "C": None, "D": None}
+
+
+def test_holm_batch_uses_given_ledger_and_key(batch, tmp_path):
+    rows, write = batch
+    ledger = TrialLedger()
+    guard.set_test_overrides(ledger_root=tmp_path / "different")
+    write(*reversed(rows), dict(rows[0], mode="forward"), dict(rows[0], batch_id="B2"),
+          dict(rows[0], status="error"), dict(rows[0], status="refused"))
+    assert holm_batch("cn", "B1", ledger) == {"A": 0.04, "B": 0.03, "C": 0.0, "D": 1.0}
+    write(dict(rows[0], stats={"other": 0.01}), rows[1])
+    assert holm_batch("cn", "B1", ledger, "other") == {"A": 0.04, "B": None, "C": None, "D": None}
+    with pytest.raises(ValueError):
+        holm_batch("cn", "B1")  # 当前目录没有清单
+
+
+@pytest.mark.parametrize("p", [-0.01, 1.01, float("nan"), float("inf"), -float("inf"), True, "0.01", []])
+def test_holm_batch_rejects_invalid_p(batch, p):
+    rows, write = batch
+    write(dict(rows[0], stats={"p_tmu": p}))
+    with pytest.raises(ValueError, match="p_tmu"):
+        holm_batch("cn", "B1")
+
+
+def test_holm_batch_rejects_duplicate_and_mismatched_confirmations(batch):
+    rows, write = batch
+    a = rows[0]
+    write(dict(a, stats={}), a)
+    with pytest.raises(ValueError, match="重复"):
+        holm_batch("cn", "B1")
+    for field in (*guard.CANDIDATE_FIELDS, "market", "status", "stats"):
+        write(dict(a, **{field: "invalid"}))
+        with pytest.raises(ValueError):
+            holm_batch("cn", "B1")
+
+
+def test_holm_batch_requires_unique_batch_and_candidates(batch, tmp_ledger):
+    path = tmp_ledger / "unseals.json"
+    entry, = json.loads(path.read_text())
+    a = entry["candidates"][0]
+    for entries in ([dict(entry, market="hk")], [dict(entry, batch_id="B2")], [entry, entry],
+                    [dict(entry, candidates=[])], [dict(entry, candidates=[a, dict(a, config_hash="other")])],
+                    [dict(entry, candidates=[dict(a, params_hash=None)])]):
+        path.write_text(json.dumps(entries))
+        with pytest.raises(ValueError):
+            holm_batch("cn", "B1")
 
 
 def test_effective_trials_and_pbo():

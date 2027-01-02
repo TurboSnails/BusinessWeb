@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { TableWrap } from '../../components/ui'
 import { DataJsonError, isAbortError, loadDataJson } from '../../utils/dataJson'
+import { decisionIssueForDisplay } from '../strategy-health/decisions'
 
 // L-138：L-132 探索格 X4「现行 v2.2 + 金融湍流时股票减半、减下来的放管理期货」前推记录
 // （docs/research/turbulence-mf-forward-2026-12-06/SPEC.md）。
@@ -52,7 +53,7 @@ export interface TurbFile {
     judgement: { verdict: Verdict; first: Judged | null; final: Judged | null }
   }
 }
-type State = 'loading' | 'unavailable' | TurbFile
+type State = 'loading' | 'unavailable' | { decisionIssue: string } | TurbFile
 
 const pct = (v: number | null | undefined, digits = 2): string => (v == null ? '—' : `${(v * 100).toFixed(digits)}%`)
 const signed = (v: number | null | undefined): string => (v == null ? '—' : `${v > 0 ? '+' : ''}${(v * 100).toFixed(2)}%`)
@@ -91,7 +92,8 @@ export default function TurbulenceMfForwardRecord(): JSX.Element {
     loadDataJson<TurbFile>('turbulence-mf-forward/l138.json', { signal: controller.signal })
       .then(data => {
         if (controller.signal.aborted) return
-        setState({ readings: data.readings ?? [], months: data.months ?? [], summary: data.summary })
+        const decisionIssue = decisionIssueForDisplay('turbMf', data)
+        setState(decisionIssue ? { decisionIssue } : { readings: data.readings ?? [], months: data.months ?? [], summary: data.summary })
       })
       .catch(error => {
         if (controller.signal.aborted || isAbortError(error)) return
@@ -103,6 +105,7 @@ export default function TurbulenceMfForwardRecord(): JSX.Element {
   const body = (): JSX.Element => {
     if (state === 'loading') return <p className="ss-p">前推记录读取中…</p>
     if (state === 'unavailable') return <p className="ss-p" role="alert">前推记录暂时取不到，请稍后再试。</p>
+    if ('decisionIssue' in state) return <p className="ss-p" role="alert">前推判定待核对。{state.decisionIssue}。</p>
     const latest = state.readings.at(-1)
     const s = state.summary
     const j = s?.judgement

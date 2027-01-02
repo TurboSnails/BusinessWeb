@@ -2,9 +2,8 @@ import { createHash } from 'node:crypto';
 import { appendFile, mkdir, open, readFile, unlink } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { CRYPTO_END as END, CRYPTO_START as START, isCryptoArchiveDay, timelyK1Signal, validSignalDates } from './lib/crypto-forward-evidence.mjs';
 
-const START = '2026-12-01';
-const END = '2029-12-01';
 const DAY_MS = 86_400_000;
 const MA_LENGTH = 200;
 const WARMUP_LIMIT = 1000;
@@ -24,7 +23,7 @@ function sha256(line) {
   return createHash('sha256').update(line, 'utf8').digest('hex');
 }
 
-async function readLedger(path) {
+async function readLedger(path, today) {
   const contents = await readFile(path, 'utf8').catch((error) => {
     if (error.code === 'ENOENT') return '';
     throw error;
@@ -36,9 +35,9 @@ async function readLedger(path) {
   let previousSha256 = null;
   for (const line of contents.slice(0, -1).split('\n')) {
     const row = JSON.parse(line);
-    if (row.previousSha256 !== previousSha256 || row.date < START || row.date > END
-        || (records.length && row.date <= records.at(-1).date)) {
-      throw new Error(`Invalid L-039 ledger chain or order at ${row.date}`);
+    if (!row || row.previousSha256 !== previousSha256 || !isCryptoArchiveDay(row.date, today, records.at(-1)?.date)
+        || !validSignalDates(row)) {
+      throw new Error(`Invalid L-039 ledger chain or order at ${row?.date}`);
     }
     records.push(row);
     previousSha256 = sha256(line);
@@ -147,7 +146,11 @@ async function collect(date, records, fetchImpl, clock) {
     ? window.reduce((total, row) => total + row.close, 0) / MA_LENGTH
     : null;
   const close = candle?.close ?? null;
-  const isOn = ma200 === null ? null : window.at(-1).close >= ma200;
+  const carriedSignal = candle === null
+    ? records.findLast(timelyK1Signal)?.k1Signal ?? null
+    : null;
+  const isOn = candle === null ? (carriedSignal === null ? null : carriedSignal === 'btc')
+    : ma200 === null ? null : close >= ma200;
   const ma200State = isOn === null ? null : isOn ? 'at-or-above' : 'below';
   const latest = coinMetrics.value.findLast((row) => row.mvrv !== null);
   const exact = coinMetrics.value.find((row) => row.date === marketDate);
@@ -162,7 +165,8 @@ async function collect(date, records, fetchImpl, clock) {
     ma200,
     ma200State,
     k1Signal: isOn === null ? null : isOn ? 'btc' : 'cash',
-    k1OnTime: isOn !== null && bitstamp.readAt < `${effectiveDate}T00:00:00.000Z`,
+    // 缺收盘时沿用旧均线状态，不能把它算作当日按时取得的读数。
+    k1OnTime: candle !== null && isOn !== null && dateOf(bitstamp.readAt) === date,
     mvrv: latest?.mvrv ?? null,
     mvrvDate: latest?.date ?? null,
     openingUsd: bitstamp.value.find((row) => row.date === date)?.open ?? null,
@@ -191,9 +195,8 @@ export async function recordDay({ path = OUTPUT, clock = () => new Date(), fetch
   const lockPath = `${path}.lock`;
   const lock = await open(lockPath, 'wx');
   try {
-    const { records, previousSha256 } = await readLedger(path);
+    const { records, previousSha256 } = await readLedger(path, date);
     if (records.some((row) => row.date === date)) return 'already-recorded';
-    if (records.at(-1)?.date > date) throw new Error('Cannot backdate L-039 ledger');
     const row = await collect(date, records, fetchImpl, clock);
     await appendFile(path, `${JSON.stringify({ ...row, previousSha256 })}\n`, 'utf8');
     return 'recorded';

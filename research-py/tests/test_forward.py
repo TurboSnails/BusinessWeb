@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime, timedelta, timezone
 
 import numpy as np
 import pandas as pd
@@ -17,6 +18,11 @@ from factorlab.guard import Lockbox, truncate_panel
 from factorlab_synth import make_prereg_repo, market, tmp_ledger, use_lockbox  # noqa: F401
 
 
+@pytest.fixture(autouse=True)
+def freeze_forward_clock(monkeypatch):
+    monkeypatch.setattr(forward, "_now_utc", lambda: datetime(2027, 3, 1, tzinfo=timezone.utc))
+
+
 @pytest.fixture
 def lockbox_file(tmp_path, tmp_ledger):
     p = tmp_path / "lockbox.json"
@@ -26,6 +32,14 @@ def lockbox_file(tmp_path, tmp_ledger):
     }))
     use_lockbox(p)
     return p
+
+
+@pytest.fixture
+def lockbox_with_first_period(lockbox_file):
+    config = json.loads(lockbox_file.read_text())
+    # A weekend lockbox keeps Dec 29's synthetic signal available for the January period.
+    config["markets"]["cn"]["start"] = "2017-12-30"
+    lockbox_file.write_text(json.dumps(config))
 
 
 @pytest.fixture
@@ -76,6 +90,90 @@ def test_build_rows_and_withdraw_after_24_negative_months():
     assert last["withdraw_trigger"] is True
     # 与引擎 nw_tstat 一致
     assert last["nw_t"] == pytest.approx(nw_tstat(rets), rel=1e-9)
+
+
+def test_append_cumulative_stats_use_frozen_returns_after_revision_or_truncation():
+    dates = pd.date_range("2027-01-31", periods=25, freq="ME")
+    original = pd.Series(np.linspace(-0.02, -0.01, 25), index=dates)
+    old = build_rows_from_series(original.iloc[:23])
+    old_copy = json.loads(json.dumps(old))
+    # The new snapshot drops the first 22 months and revises the last frozen month.
+    retrieved = original.iloc[22:].copy()
+    retrieved.iloc[0] = 0.50
+    rows = build_rows_from_series(retrieved.iloc[::-1], old)
+    assert rows[:23] == old == old_copy
+    for n, row in enumerate(rows[23:], start=24):
+        assert row["month"] == dates[n - 1].strftime("%Y-%m")
+        assert row["n_periods"] == n
+        assert row["cum_mean"] == pytest.approx(original.iloc[:n].mean())
+        assert row["nw_t"] == pytest.approx(nw_tstat(original.iloc[:n]))
+        assert row["withdraw_trigger"] is True
+    assert build_rows_from_series(original.iloc[-2:], rows) == rows
+
+
+@pytest.mark.parametrize("duplicate", [0.02, np.nan])
+def test_monthly_records_reject_another_observation_for_a_frozen_month(duplicate):
+    old = build_rows_from_series(pd.Series([0.01], index=pd.to_datetime(["2027-01-29"])))
+    retrieved = pd.Series([0.01, duplicate, 0.02], index=pd.to_datetime([
+        "2027-01-28", "2027-01-29", "2027-02-26",
+    ]))
+    with pytest.raises(ValueError, match="重复月份 2027-01"):
+        build_rows_from_series(retrieved, old)
+
+
+def test_multiple_contiguous_months_can_be_appended_at_once():
+    dates = pd.to_datetime(["2027-01-29", "2027-02-26", "2027-03-31", "2027-04-30"])
+    rets = pd.Series([0.01, 0.02, 0.03, 0.04], index=dates)
+    old = build_rows_from_series(rets.iloc[:1])
+    catchup = build_rows_from_series(rets.iloc[1:3], old)
+    assert [r["n_periods"] for r in catchup] == [1, 2, 3]
+
+
+@pytest.mark.parametrize("missing", ["omitted", "nan"])
+def test_gap_in_incoming_months_refuses_to_append(missing):
+    dates = pd.to_datetime(["2027-01-29", "2027-02-26", "2027-03-31", "2027-04-30"])
+    rets = pd.Series([0.01, np.nan, 0.03, 0.04], index=dates)
+    old = build_rows_from_series(rets.iloc[:1])
+    assert build_rows_from_series(rets.iloc[1:2], old) == old
+    incoming = rets.dropna() if missing == "omitted" else rets
+    with pytest.raises(ValueError, match="不连续.*2027-02.*2027-03"):
+        build_rows_from_series(incoming, old)
+
+
+def test_gap_in_frozen_history_refuses_to_append_even_if_missing_month_is_available():
+    rets = pd.Series([0.01, 0.02, 0.03, 0.04], index=pd.date_range("2027-01-31", periods=4, freq="ME"))
+    old_with_gap = build_rows_from_series(rets.iloc[:2])
+    old_with_gap[1].update(month="2027-03", period_end="2027-03-31")
+    with pytest.raises(ValueError, match="冻结历史月份不连续.*2027-02.*2027-03"):
+        build_rows_from_series(rets, old_with_gap)
+
+
+@pytest.mark.parametrize(("fault", "message"), [
+    ("duplicate", "重复月份"),
+    ("reverse", "顺序错误"),
+    ("period_end", "期末不一致"),
+    ("ret", "ret 无效"),
+    ("n_periods", "累计期数"),
+    ("cum_mean", "累计均值"),
+    ("nw_t", "累计 NW t"),
+    ("withdraw_trigger", "撤下标志"),
+])
+def test_invalid_frozen_history_refuses_to_append(fault, message):
+    dates = pd.date_range("2027-01-31", periods=4, freq="ME")
+    rets = pd.Series([0.01, 0.03, -0.02, 0.02], index=dates)
+    old = build_rows_from_series(rets.iloc[:3])
+    if fault == "duplicate":
+        old.insert(1, old[0])
+    elif fault == "reverse":
+        old[1].update(month="2026-12", period_end="2026-12-31")
+    else:
+        invalid = {
+            "period_end": "2027-04-30", "ret": float("inf"), "n_periods": 4,
+            "cum_mean": 0.4, "nw_t": None, "withdraw_trigger": True,
+        }
+        old[-1][fault] = invalid[fault]
+    with pytest.raises(ValueError, match=message):
+        build_rows_from_series(rets.iloc[-1:], old)
 
 
 def test_frozen_violations_detect_rewrite_and_delete():
@@ -151,9 +249,11 @@ def test_forward_zone_only_no_lockbox_rows(tmp_ledger, lockbox_file, repo):
                           prereg=h[0], repo=d, run_backtest=False)
     assert (res.series.index > hi).all()
     assert pd.Timestamp(res.summary["first_period"]) >= hi - pd.Timedelta(days=7)
+    # Hiding the entire last lockbox month removes the signal for the required first period.
+    assert res.series.index[0].strftime("%Y-%m") == "2018-02"
 
 
-def test_run_forward_appends_and_freezes(tmp_path, tmp_ledger, lockbox_file, repo, monkeypatch):
+def test_run_forward_appends_and_freezes(tmp_path, tmp_ledger, lockbox_with_first_period, repo, monkeypatch):
     d, h = repo
     panel, sec = market()
     spec = candidate_spec("cn", "size")
@@ -415,13 +515,62 @@ def test_run_cn_keeps_frozen_k1_rows_when_adding_k4(monkeypatch, tmp_path):
     assert len(doc["candidates"]["cn_multi4"]["rows"]) == 3
 
 
+def test_run_cn_reports_rejected_candidate_and_still_appends_others(monkeypatch, tmp_path):
+    out = tmp_path / "forward.json"
+    dates = pd.to_datetime(["2026-12-31", "2027-01-29"])
+    frozen = build_rows_from_series(pd.Series([0.01, 0.02], index=dates))
+    frozen[1].update(month="2027-02", period_end="2027-02-26")
+    prev = empty_doc("cn", "init")
+    prev["candidates"]["cn_sue"]["rows"] = frozen
+    out.write_text(json.dumps(prev))
+    monkeypatch.setattr(forward, "evaluate_factor", _fake_evaluate([]))
+
+    doc = run_forward("cn", out=out)
+    saved = json.loads(out.read_text())
+    assert saved == doc
+    assert saved["candidates"]["cn_sue"]["rows"] == frozen
+    assert "冻结历史月份不连续" in saved["candidates"]["cn_sue"]["last_error"]
+    assert len(saved["candidates"]["cn_sur"]["rows"]) == 3
+
+
+@pytest.mark.parametrize("market_name", ["cn", "hk"])
+def test_run_requires_the_first_month_after_lockbox(monkeypatch, tmp_path, market_name):
+    def fake(market, name, **kw):
+        metric = {c["factor"]: c["metric"] for c in forward.forward_candidates(market)}[name]
+        return _FakeRes(pd.to_datetime(["2027-01-29", "2027-02-26"]), metric)
+
+    monkeypatch.setattr(forward, "evaluate_factor", fake)
+    doc = run_forward(market_name, out=tmp_path / "forward.json")
+    assert all(not c["rows"] for c in doc["candidates"].values())
+    assert all("应为 2026-12，实际 2027-01" in c["last_error"] for c in doc["candidates"].values())
+
+
+@pytest.mark.parametrize("market_name", ["cn", "hk"])
+def test_run_waits_for_utc_calendar_month_end(monkeypatch, tmp_path, market_name):
+    monkeypatch.setattr(forward, "evaluate_factor", _fake_evaluate([]))
+    out = tmp_path / "forward.json"
+    asia_time = timezone(timedelta(hours=8))
+    before_utc_month_end = datetime(2027, 3, 1, 7, 59, tzinfo=asia_time)
+    after_utc_month_end = datetime(2027, 3, 1, 8, 0, tzinfo=asia_time)
+
+    before = run_forward(market_name, out=out, now=before_utc_month_end)["candidates"]
+    after = run_forward(market_name, out=out, now=after_utc_month_end)["candidates"]
+    for name, candidate in before.items():
+        assert [row["month"] for row in candidate["rows"]] == ["2026-12", "2027-01"]
+        rows = after[name]["rows"]
+        assert rows[:-1] == candidate["rows"]
+        assert rows[-1]["month"] == "2027-02"
+        assert rows[-1]["frozen_at"] == "2027-03-01T00:00:00+00:00"
+
+
 def test_run_forward_hk_synthetic_panel_forward_zone_only(tmp_path, tmp_ledger, repo, monkeypatch, capsys):
     """港股前推在合成面板上：只记锁箱 end 之后、dry-run 不写文件、正式写入后冻结。"""
     d, h = repo
     p = tmp_path / "lb-hk.json"
     p.write_text(json.dumps({
         "embargo_months": 1, "budget_candidates": 24, "explore_frac": 0.7,
-        "markets": {"hk": {"start": "2016-01-01", "end": "2017-12-31"}},
+        # Leave the Dec 29 synthetic signal available so January has a completed period.
+        "markets": {"hk": {"start": "2017-12-30", "end": "2017-12-31"}},
     }))
     use_lockbox(p)
     panel, sec = market()
@@ -443,7 +592,7 @@ def test_run_forward_hk_synthetic_panel_forward_zone_only(tmp_path, tmp_ledger, 
     assert saved["market"] == "hk" and saved["candidates"]["size"]["prereg"] == h[0]
 
 
-def test_run_forward_cn_per_candidate_prereg(tmp_path, tmp_ledger, lockbox_file, monkeypatch):
+def test_run_forward_cn_per_candidate_prereg(tmp_path, tmp_ledger, lockbox_with_first_period, monkeypatch):
     """不给 --prereg 时每个候选用自己的预注册提交；提交里没列该因子则该候选记错误、不出行。"""
     d = tmp_path / "repo2"
     h = make_prereg_repo(d, [
@@ -456,9 +605,30 @@ def test_run_forward_cn_per_candidate_prereg(tmp_path, tmp_ledger, lockbox_file,
                              "half_m_star": 0.001, "m_star": 0.002}
     monkeypatch.setattr(forward, "CANDIDATES", [mk("T1", "size", h[0])])
     monkeypatch.setattr(forward, "CN_FORWARD_EXTRA", [mk("T4", "mom_12_1", h[0])])   # 错配：a 里没有 mom_12_1
-    doc = run_forward("cn", dry_run=True, panel=panel, securities=sec, repo=d)
+    out = tmp_path / "forward.json"
+    doc = run_forward("cn", dry_run=True, out=out, panel=panel, securities=sec, repo=d)
     assert doc["candidates"]["size"]["rows"] and not doc["candidates"]["mom_12_1"]["rows"]
     assert "没有列出候选" in doc["candidates"]["mom_12_1"]["last_error"]
     monkeypatch.setattr(forward, "CN_FORWARD_EXTRA", [mk("T4", "mom_12_1", h[1])])
-    doc = run_forward("cn", dry_run=True, panel=panel, securities=sec, repo=d)
+    doc = run_forward("cn", dry_run=True, out=out, panel=panel, securities=sec, repo=d)
     assert doc["candidates"]["mom_12_1"]["rows"] and doc["candidates"]["mom_12_1"]["prereg"] == h[1]
+
+
+def test_run_reports_missing_last_return_while_preserving_complete_months(monkeypatch, tmp_path):
+    fake = _fake_evaluate([])
+
+    def trailing_nan(*args, **kw):
+        result = fake(*args, **kw)
+        result.series.iloc[-1] = np.nan
+        return result
+
+    out = tmp_path / "forward-hk.json"
+    monkeypatch.setattr(forward, "evaluate_factor", trailing_nan)
+    candidate = run_forward("hk", out=out)["candidates"]["hk_vqs52"]
+    assert "缺少判定口径收益" in candidate["last_error"]
+    assert [r["month"] for r in candidate["rows"]] == ["2026-12", "2027-01"]
+    monkeypatch.setattr(forward, "evaluate_factor", fake)
+    recovered = run_forward("hk", out=out)["candidates"]["hk_vqs52"]
+    assert "last_error" not in recovered
+    assert recovered["rows"][:-1] == candidate["rows"]
+    assert recovered["rows"][-1]["month"] == "2027-02"

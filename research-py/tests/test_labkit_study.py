@@ -79,6 +79,60 @@ def new(lab, **kw):
                                 data="美股", today=DAY), **kw})
 
 
+def test_plan_decision_matches_first_target_and_is_optional_for_legacy_studies(tmp_path):
+    plan = tmp_path / "PREREG.md"
+    plan.write_text("首次成交日：2006-01-03\n")
+    S._check_plan_decision(plan, None)
+    plan.write_text("- 首次决策日：2005-12-30\n首次成交日：2006-01-03\n")
+    S._check_plan_decision(plan, "2005-12-30")
+    with pytest.raises(S.Refused, match="未声明"):
+        S._check_plan_decision(plan, None)
+    plan.write_text("* 首次决策日: 2025-02-29\n")
+    with pytest.raises(S.Refused, match="真实日期"):
+        S._check_plan_decision(plan, "2025-02-28")
+    plan.write_text("- 首次决策日：2005-12-30\n" * 2)
+    with pytest.raises(S.Refused, match="重复"):
+        S._check_plan_decision(plan, "2005-12-30")
+
+
+@pytest.mark.parametrize("declaration", [
+    "- **首次决策日**：`2005-12-30`",
+    "+ **首次决策日：** 2005-12-30",
+    "1. 首次决策日: **2005-12-30**",
+    "  * __首次决策日__：2005-12-30",
+    "| **首次决策日** | `2005-12-30` |",
+    "首次决策日 | 2005-12-30 | 预备期收盘",
+    "- *首次决策日*：2005-12-30",
+])
+def test_markdown_cannot_hide_or_duplicate_first_decision(tmp_path, declaration):
+    plan = tmp_path / "PLAN.md"
+    plan.write_text(declaration + "\n首次成交日：2006-01-03\n")
+    S._check_plan_decision(plan, "2005-12-30")
+    with pytest.raises(S.Refused, match="首次决策日.*2005-12-30.*2006-01-03"):
+        S._check_plan_decision(plan, "2006-01-03")
+    plan.write_text(declaration + "\n- 首次决策日：2005-12-30\n")
+    with pytest.raises(S.Refused, match="重复"):
+        S._check_plan_decision(plan, "2005-12-30")
+
+
+def test_plan_date_table_rejects_an_empty_or_invalid_value_but_ignores_trade_day(tmp_path):
+    plan = tmp_path / "PLAN.md"
+    plan.write_text("| 首次成交日 | 2006-01-03 |\n| 备注 | 首次决策日按月末确定 |\n")
+    S._check_plan_decision(plan, None)
+    for value in ("", "2005-02-29", "下一交易日"):
+        plan.write_text(f"| 首次决策日 | {value} |\n")
+        with pytest.raises(S.Refused, match="真实日期"):
+            S._check_plan_decision(plan, None)
+
+
+def test_first_target_can_precede_start_but_cannot_follow_end(study):
+    spec = S.load_spec(study.entry)
+    replace(spec, expected_first_decision="2005-12-30")
+    replace(spec, expected_first_decision=spec.end)
+    with pytest.raises(ValueError, match="首次决策日.*研究结束日"):
+        replace(spec, expected_first_decision="2099-01-01")
+
+
 def test_new_makes_skeleton_without_touching_ledger(lab):
     before = lab.ledger.read_bytes()
     study, screening = new(lab)
@@ -116,6 +170,37 @@ def test_recently_rejected_idea_stops_until_reason_given(lab):
         new(lab, exception=["L-300"])
     study, _ = new(lab, exception=["L-300"], reason="用户点名要重做")
     assert study.meta["exception"] == ["L-300"] and study.meta["reason"] == "用户点名要重做"
+
+
+@pytest.mark.parametrize("structured", [False, True])
+def test_register_rechecks_cooldown_after_draft_and_honours_only_documented_exceptions(lab, monkeypatch, structured):
+    class FixedDate(date):
+        @classmethod
+        def today(cls):
+            return DAY
+
+    monkeypatch.setattr(S, "date", FixedDate)
+    draft, _ = new(lab, today=date(2026, 10, 1))
+    mark = "〔市场=US；方法=ma；确认=0；探索=1〕" if structured else ""
+    failure = f"| L-407 | 2027-01-31 | 均线持有 | x | 美股 {mark} | 1 | 不通过 |\n"
+    lab.ledger.write_text(lab.ledger.read_text().replace("合计", failure + "合计"))
+    files = [lab.ledger, draft.dir / "study.json", draft.plan]
+    before = [p.read_bytes() for p in files]
+    with pytest.raises(S.Refused, match="L-407"):
+        S.register(draft)
+    assert [p.read_bytes() for p in files] == before
+    with pytest.raises(LabError, match="exception"):
+        S.register(set_meta(draft, exception="L-4070", reason="草稿误填了字符串"))
+    with pytest.raises(S.Refused, match="reason"):
+        S.register(set_meta(draft, exception=["L-407"], reason=" "))
+    reviewed = set_meta(draft, not_variant_of=["L-407"], exception=[], reason="同题，但样本不同")
+    if structured:
+        with pytest.raises(S.Refused, match="L-407"):
+            S.register(reviewed)
+        reviewed = set_meta(draft, not_variant_of=[], exception=["L-407"], reason="用户要求独立复核")
+    assert S.register(reviewed) == "L-408"
+    assert "| L-408 | 2027-02-01 |" in lab.ledger.read_text()
+    assert S.open_study(lab, draft.dir).meta["date"] == "2026-10-01"
 
 
 def test_old_similar_rows_need_not_variant_of(lab):
@@ -181,6 +266,32 @@ def test_check_passes_and_leaks_nothing(study):
     report = S.check(study, FakeKernel())
     assert report.problems == [] and not LEAK.search(report.text())
     assert not list(study.dir.glob("runs*")) and "通过" in report.text()
+    assert any("extra" in msg and "rerun" in msg for msg in report.not_done)
+
+
+def test_study_check_declines_cross_file_parse_before_loading_the_spec(study, monkeypatch):
+    (study.lab.root / "shared_parser.py").write_text("def read(c):\n    return c.shift(-1)\n")
+    source = study.entry.read_text().replace("parse=parse,", "parse=read,")
+    study.entry.write_text("from shared_parser import read\n" + source)
+    monkeypatch.setattr(S, "load_spec", lambda _: pytest.fail("先静态检查再读研究定义"))
+    report = S.check(study, S.Kernel())
+    assert any("shared_parser.py 第 2 行" in issue and "shift" in issue for issue in report.problems)
+    assert not list(study.dir.glob("runs*")) and not LEAK.search(report.text())
+
+
+def test_panel_builder_cannot_preprocess_the_replay_inputs_in_place(study):
+    study.entry.write_text(study.entry.read_text().replace(
+        'def build_panel(raw):', '''def build_panel(raw):
+    raw["prices"]["future"] = raw["prices"]["close"].shift(-1)'''))
+
+    class Capture(FakeKernel):
+        def check_study(self, study_def, raw, *, parse_paths=None):
+            self.columns = list(raw["prices"])
+            return super().check_study(study_def, raw, parse_paths=parse_paths)
+
+    kernel = Capture()
+    assert not S.check(study, kernel).problems
+    assert "future" not in kernel.columns
 
 
 def test_check_reports_first_bad_date(study):
@@ -349,6 +460,35 @@ def test_changed_input_file_stops_run(frozen):
 
 
 # ---------------------------------------------------------------- 运行
+def test_main_run_rechecks_the_frozen_first_target_before_writing_results(study):
+    study.entry.write_text(study.entry.read_text().replace(
+        "SPEC = StudySpec(", 'SPEC = StudySpec(expected_first_decision="2005-12-30",'))
+    # 替身检查通过，但替身主计算到 1 月末才给出目标。
+    study = freeze_all(study, FakeKernel())
+    with pytest.raises(S.Refused, match="首次决策日.*2005-12-30.*2006-01-31"):
+        S.run(study, FakeKernel())
+    assert not (study.dir / "runs/1/results.json").exists()
+
+
+@pytest.mark.parametrize("call,target,reason", [
+    ("2005-12-30", "2006-01-31", "首次调用"),
+    ("2006-01-31", "2006-02-28", "首次目标"),
+    ("2006-01-31", None, "首次目标"),
+])
+def test_run_checks_first_call_and_target_even_without_explicit_date(study, call, target, reason):
+    class Timed(FakeKernel):
+        def check_study(self, study_def, raw, *, parse_paths=None):
+            report = super().check_study(study_def, raw, parse_paths=parse_paths)
+            report.decision_dates = {"first_call": call, "first_target": target}
+            return report
+
+    study = freeze_all(study, Timed())
+    assert S.read_freeze(study)["definition"]["decision_dates"] == {"first_call": call, "first_target": target}
+    with pytest.raises(S.Refused, match=reason):
+        S.run(study, FakeKernel())
+    assert not (study.dir / "runs/1/results.json").exists()
+
+
 def test_rerun_is_byte_identical_and_logged(done):
     study = done
     S.run(study, FakeKernel())
@@ -585,7 +725,7 @@ def holm_clock(monkeypatch):
     return BatchDate
 
 
-def _holm_study(draft, slug, p_values, *, market="US", kind="confirm", seen_data=True, explicit=True):
+def _holm_study(draft, slug, p_values, *, market="US", kind="confirm", seen_data=True, explicit=True, private=False):
     lab = draft.lab
     item, _ = new(lab, slug=slug, market=market, kind=kind,
                   confirm=len(p_values) if kind == "confirm" else 0, method=slug)
@@ -594,6 +734,12 @@ def _holm_study(draft, slug, p_values, *, market="US", kind="confirm", seen_data
     (item.dir / "inputs").mkdir()
     for src in (draft.dir / "inputs").iterdir():
         (item.dir / "inputs" / src.name).write_bytes(src.read_bytes())
+    if private:
+        prices = item.dir / "inputs/prices.csv"
+        entry = I.read_lock(item.dir)["prices.csv"]
+        I.lock_file(item.dir, "prices.csv", prices, source_url=entry["source_url"], fetched_at=entry["fetched_at"],
+                    license="禁止转发", redistributable=False)
+        prices.unlink()
     fill_plan(item)
     item = set_meta(item, seen_data=seen_data, data=draft.meta["data"])
     checks = ", ".join(
@@ -618,8 +764,20 @@ def _holm_study(draft, slug, p_values, *, market="US", kind="confirm", seen_data
 def _holm_replicate(study, *names):
     metrics = json.loads((study.dir / "runs/1/results.json").read_text())["metrics"]
     values = {key: metrics[key] for key in (*S.required_metrics(study), *names)}
+    # Holm 测试用独立公式还原 FakeKernel 合成路径，并提供所有非 p 值门槛。
+    nav_code = ""
+    if not study.custom:
+        values.update({key: value for key, value in metrics.items() if key.startswith("x.")})
+        nav_code = """
+import pandas as pd
+p = pd.read_csv(Path(sys.argv[1]) / "prices.csv", parse_dates=["date"]).set_index("date")
+px = p.loc["2006-01-03":"2024-12-30", "close"]
+bench = px / px.iloc[0]
+strategy = (px.pct_change() + 1.0002).fillna(1).cumprod()
+pd.DataFrame({"nav": strategy, "bench_nav": bench}).to_csv(Path(sys.argv[2]).parent / "nav.csv")
+"""
     (study.dir / "replicate.py").write_text(
-        f"import json, sys\nfrom pathlib import Path\nPath(sys.argv[2]).write_text(json.dumps({values!r}))\n")
+        f"import json, sys\nfrom pathlib import Path\nPath(sys.argv[2]).write_text(json.dumps({values!r}))\n" + nav_code)
     S.replicate(study)
 
 
@@ -784,6 +942,7 @@ def test_holm_peer_evidence_survives_clean_checkout(study, holm_clock, tmp_path)
             S.judge(first, kernel)
     assert (first.dir / "verdict.json").read_bytes() == previous
     (second.dir / "runs/1/replicate.json").unlink()
+    (second.dir / "runs/1/decisions.csv").unlink()
     (second.dir / "replicate.py").write_text("# 本地正在修订")
     first.lab.ledger.write_text(first.lab.ledger.read_text().replace("2027-02-01", "2027-04-01"))
     S.judge(first, kernel)
@@ -1012,14 +1171,18 @@ def test_forward_refuses_factor_data(frozen, tmp_path, monkeypatch):
 
 
 def test_forward_passes_fresh_data(frozen, tmp_path):
+    assert S.read_freeze(frozen)["definition"]["market_clock"] == {
+        "tz": "America/New_York", "close_time_ns": 57_600_000_000_000}
     seen = {}
 
     class K(FakeKernel):
-        def advance(self, dir, strategy, panel, cfg, *, start, now):
-            seen.update(dir=dir, start=start, last=panel.close.index[-1])
+        def advance(self, dir, strategy, panel, cfg, *, start, now, freeze_sha256, at):
+            seen.update(dir=dir, start=start, last=panel.close.index[-1], digest=freeze_sha256, at=at)
             return "推进"
 
-        def replay_check(self, dir, strategy, panel, cfg):
+        def replay_check(self, dir, strategy, panel, cfg, *, freeze_sha256, at):
+            assert freeze_sha256 == seen["digest"] == I.sha256_file(frozen.dir / "FREEZE.json")
+            assert at is seen["at"]
             return "核对"
 
     study = frozen
@@ -1045,7 +1208,10 @@ def test_nothing_in_the_flow_writes_to_git(study, monkeypatch):
     k = FakeKernel()
     study, _, _ = judged(study, k)
     mine = [c for c in seen if c[0] == "git" and "user.name=t" not in c]
-    assert mine and {c[1] for c in mine} <= R._READ_ONLY_GIT
+    # 探索登记也要查其他工作区的冷却记录。只允许原样列出工作区，不能放行整个 worktree 子命令。
+    listing = ["git", "worktree", "list", "--porcelain", "-z"]
+    assert listing in mine
+    assert all(c[1] in R._READ_ONLY_GIT or c == listing for c in mine)
 
 
 @pytest.mark.parametrize("name, value, text", [
@@ -1060,3 +1226,248 @@ def test_nothing_in_the_flow_writes_to_git(study, monkeypatch):
 ])
 def test_numbers_in_the_report_are_readable(name, value, text):
     assert S._fmt(name, value) == text
+
+
+@pytest.mark.parametrize("bad", [float("inf"), float("nan"), True, -0.1])
+def test_tolerance_must_be_a_finite_nonnegative_number(study, bad):
+    with pytest.raises(ValueError, match="replicate_tol"):
+        replace(S.load_spec(study.entry), replicate_tol=bad)
+    custom_meta = {"custom": {"output": "trades", "gate": "none", "replicate_tol": bad}}
+    with pytest.raises(LabError, match="replicate_tol"):
+        S._custom_settings(replace(study, meta=custom_meta))
+
+
+def test_new_confirmation_requires_both_daily_paths_and_frozen_gate_inputs(study, holm_clock):
+    item = _holm_study(study, "confirm-evidence", {"p.shift": 0.04}, seen_data=False)
+    agree(item)
+    S.replicate(item)
+    with pytest.raises(S.Refused, match="复算.*cost2x.*bench_nav"):
+        S.judge(item, FakeKernel())
+    assert not (item.dir / "verdict.json").exists()
+    _holm_replicate(item, "p.shift")
+    assert S.judge(item, FakeKernel()).grade == "历史通过"
+    summary = json.loads((item.dir / "verdict.json").read_text())["replication"]
+    assert not summary["missing_metrics"]
+    assert summary["nav_columns"] == ["nav", "bench_nav"]
+    assert "策略与基准" in (item.dir / "RESULTS.md").read_text()
+    p = item.dir / "replicate.py"
+    p.write_text(p.read_text().replace('"bench_nav": bench', '"wrong": bench'))
+    S.replicate(item)
+    with pytest.raises(S.Refused, match="bench_nav"):
+        S.judge(item, FakeKernel())
+
+
+def test_replicate_rejects_a_changed_benchmark_curve(study, holm_clock):
+    item = _holm_study(study, "bad-benchmark", {"p.shift": 0.04}, seen_data=False)
+    _holm_replicate(item, "p.shift")
+    script = item.dir / "replicate.py"
+    script.write_text(script.read_text().replace('"bench_nav": bench', '"bench_nav": bench * 1.1'))
+    with pytest.raises(ReplicationMismatch, match="bench_nav"):
+        S.replicate(item)
+    with pytest.raises(S.Refused, match="复算"):
+        S.judge(item, FakeKernel())
+
+
+def test_judge_rechecks_evidence_even_if_record_claims_ok(done):
+    agree(done)
+    S.replicate(done)
+    path = done.dir / "runs/1/replicate.json"
+    evidence = json.loads(path.read_text())
+    del evidence["compared"]["s.cagr"]
+    I.write_json(path, evidence)
+    with pytest.raises(S.Refused, match="复算"):
+        S.judge(done, FakeKernel())
+    assert S.next_step(done).startswith("replicate")
+
+
+def test_replication_protects_main_daily_data(done):
+    agree(done)
+    file = done.dir / "runs/1/nav.csv"
+    file.write_text(file.read_text().replace(",1.0,1.0", ",1.0,2.0", 1))
+    with pytest.raises(FrozenViolation, match="nav.csv"):
+        S.replicate(done)
+
+
+@pytest.mark.parametrize("name,remove", [("decisions.csv", False), ("decisions.csv", True), ("trades-ledger.csv", True)])
+def test_recorded_decisions_and_trades_are_checked_before_judgment(done, name, remove):
+    agree(done)
+    S.replicate(done)
+    path = done.dir / "runs/1" / name
+    if remove:
+        path.unlink()
+    else:
+        content = path.read_text()
+        assert "2006-01-31" in content
+        path.write_text(content.replace("2006-01-31", "2006-02-01", 1))
+    with pytest.raises(FrozenViolation, match=name):
+        S.judge(done, FakeKernel())
+
+
+@pytest.mark.parametrize("remove_from", ["log", "meta", "both"])
+def test_first_decision_cannot_be_dropped_from_series_manifest(done, remove_from):
+    agree(done)
+    S.replicate(done)
+    if remove_from in ("log", "both"):
+        log = done.dir / "runs.jsonl"
+        rows = [json.loads(line) for line in log.read_text().splitlines()]
+        for row in rows:
+            if row["status"] == "ok":
+                row["series_sha256"].pop("decisions.csv")
+        log.write_text("".join(json.dumps(row) + "\n" for row in rows))
+    if remove_from in ("meta", "both"):
+        path = done.dir / "runs/1/run-meta.json"
+        meta = json.loads(path.read_text())
+        meta["series_sha256"].pop("decisions.csv")
+        I.write_json(path, meta)
+    with pytest.raises(FrozenViolation, match="时序清单"):
+        S.judge(done, FakeKernel())
+    assert not (done.dir / "verdict.json").exists()
+
+
+def test_replica_derived_pp_gap_is_compared_in_percentage_points(done):
+    agree(done)
+    script = done.dir / "replicate.py"
+    script.write_text(script.read_text().replace("'s.cagr': ", "'s.cagr': 5e-10 + "))
+    with pytest.raises(ReplicationMismatch, match="x.cagr_pp"):
+        S.replicate(done)
+
+
+def test_holm_adjustment_cannot_hide_disagreement_across_the_gate(study, holm_clock):
+    item = _holm_study(study, "near-limit", {"p.shift": 0.05})
+    _holm_study(study, "peer", {"p.shift": 0.2})
+    _holm_replicate(item, "p.shift")
+    script = item.dir / "replicate.py"
+    script.write_text(script.read_text().replace("'p.shift': 0.05", "'p.shift': 0.0500000001"))
+    S.replicate(item)
+    holm_clock.current = date(2027, 4, 1)
+    with pytest.raises(ReplicationMismatch, match="Holm.*R3"):
+        S.judge(item, FakeKernel())
+    assert not (item.dir / "verdict.json").exists()
+
+
+def test_custom_cannot_omit_loss_dates_in_cost_stress(lab, tmp_path):
+    code = NAV + """
+p = Path(sys.argv[2])
+pd.read_csv(p / 'nav.csv').iloc[:-1].to_csv(p / 'nav-cost2x.csv', index=False)
+"""
+    basis = {"years": "calendar", "periods_per_year": 252, "excess_over": "zero"}
+    item = freeze_all(custom(lab, tmp_path, code, output="nav", gate="objective", basis=basis), FakeKernel())
+    with pytest.raises(LabError, match="nav-cost2x.*日期"):
+        S.run(item, FakeKernel())
+    assert not (item.dir / "runs/1/results.json").exists()
+
+
+def test_interrupted_replica_invalidates_previous_success_even_with_identical_code(done, monkeypatch):
+    agree(done)
+    S.replicate(done)
+    S.judge(done, FakeKernel())
+    with monkeypatch.context() as patch:
+        def crash(*args, **kwargs):
+            raise LabError("复算进程异常")
+        patch.setattr(S, "_script", crash)
+        with pytest.raises(LabError, match="复算进程异常"):
+            S.replicate(done)
+    assert S.next_step(done).startswith("replicate")
+    with pytest.raises(S.Refused, match="中断"):
+        S.judge(done, FakeKernel())
+    S.replicate(done)
+    assert S.next_step(done).startswith("judge")
+    S.judge(done, FakeKernel())
+    assert "已经判定" in S.next_step(done)
+
+
+@pytest.mark.parametrize("filename", ["replicate.json", "decisions.csv", "trades-ledger.csv", "runs.jsonl"])
+def test_tampered_committed_peer_cannot_improve_holm_rank(study, holm_clock, filename):
+    first = _holm_study(study, "first", {"p.shift": 0.06})
+    peer = _holm_study(study, "second", {"p.shift": 0.02})
+    for item in (first, peer):
+        _holm_replicate(item, "p.shift")
+    commit(peer, "合法复算")
+    holm_clock.current = date(2027, 4, 1)
+    assert S.judge(first, FakeKernel()).grade == "历史未证伪"
+    path = peer.dir / "runs/1" / filename
+    if filename == "trades-ledger.csv":
+        path.unlink()
+    elif filename == "runs.jsonl":
+        path = peer.dir / filename
+        records = [json.loads(line) for line in path.read_text().splitlines()]
+        for record in records:
+            if "series_sha256" in record:
+                record["series_sha256"].pop("decisions.csv")
+        path.write_text("".join(json.dumps(record) + "\n" for record in records))
+    else:
+        path.write_text(path.read_text() + "\n")
+    commit(peer, "改动已登记的运行产物")
+    assert S.judge(first, FakeKernel()).grade == "部分成立"
+    slot = _holm_report(first)["candidates"][-1]
+    assert slot["raw_p"] is slot["replica_raw_p"] is None
+    if filename != "replicate.json":
+        assert slot["metric"] == "p.shift"
+
+
+def test_holm_does_not_read_invalid_manifest_paths(study, holm_clock, monkeypatch):
+    first = _holm_study(study, "first", {"p.shift": 0.06})
+    peer = _holm_study(study, "second", {"p.shift": 0.02})
+    for item in (first, peer):
+        _holm_replicate(item, "p.shift")
+    path = peer.dir / "runs.jsonl"
+    records = [json.loads(line) for line in path.read_text().splitlines()]
+    filename = "../../outside.csv"
+    sha = "0" * 64
+    for record in records:
+        if "series_sha256" in record:
+            record["series_sha256"][filename] = sha
+    path.write_text("".join(json.dumps(record) + "\n" for record in records))
+    meta_path = peer.dir / "runs/1/run-meta.json"
+    meta = json.loads(meta_path.read_text())
+    meta["series_sha256"][filename] = sha
+    I.write_json(meta_path, meta)
+    commit(peer, "非法时序清单")
+    committed = R.committed_bytes
+
+    def read(lab, revision, path):
+        assert "outside.csv" not in path
+        return committed(lab, revision, path)
+
+    monkeypatch.setattr(R, "committed_bytes", read)
+    holm_clock.current = date(2027, 4, 1)
+    assert S.judge(first, FakeKernel()).grade == "部分成立"
+    slot = _holm_report(first)["candidates"][-1]
+    assert slot["metric"] == "p.shift" and slot["raw_p"] is None
+
+
+@pytest.mark.parametrize("private", [True, False])
+def test_holm_uses_private_peer_and_legacy_peer_without_public_series(study, holm_clock, private):
+    first = _holm_study(study, "first", {"p.shift": 0.06})
+    peer = _holm_study(study, "second", {"p.shift": 0.02}, private=private)
+    for item in (first, peer):
+        _holm_replicate(item, "p.shift")
+    if not private:
+        path = peer.dir / "runs.jsonl"
+        records = [json.loads(line) for line in path.read_text().splitlines()]
+        for record in records:
+            record.pop("series_sha256", None)
+        path.write_text("".join(json.dumps(record) + "\n" for record in records))
+        meta_path = peer.dir / "runs/1/run-meta.json"
+        meta = json.loads(meta_path.read_text())
+        meta.pop("series_sha256")
+        I.write_json(meta_path, meta)
+        (peer.dir / "runs/1/decisions.csv").unlink()
+    else:
+        assert not (peer.dir / "runs/1/decisions.csv").exists()
+        assert (peer.dir / "local/runs/1/decisions.csv").is_file()
+    commit(peer, "提交可公开的复算证据")
+    holm_clock.current = date(2027, 4, 1)
+    assert S.judge(first, FakeKernel()).grade == "历史未证伪"
+    assert _holm_report(first)["candidates"][-1]["raw_p"] == 0.02
+
+
+@pytest.mark.parametrize("filename", ["nav.csv", "decisions.csv", "trades-ledger.csv"])
+def test_recompute_needs_only_locked_inputs_and_public_summary(lab, tmp_path, filename):
+    k = FakeKernel()
+    item = freeze_all(make_study(lab, tmp_path, private=True), k)
+    S.run(item, k)
+    (item.dir / "local/runs/1" / filename).unlink()
+    assert S.recompute(item, k)[1] == []
+    with pytest.raises(FrozenViolation, match=filename):
+        S.replicate(item)

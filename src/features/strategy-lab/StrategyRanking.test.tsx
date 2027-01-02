@@ -10,7 +10,7 @@ import StrategyRanking from './StrategyRanking'
 describe('策略实验室 · 综合排名', () => {
   it('权重合计 100%，每档行数与数据一致', () => {
     expect(WEIGHTS.reduce((s, w) => s + w.weight, 0)).toBe(100)
-    render(<StrategyRanking />)
+    render(<StrategyRanking issueFor={() => null} />)
     for (const tier of ['base', 'A', 'B', 'C', 'D'] as const) {
       const block = screen.getByTestId(`lab-ranking-tier-${tier}`)
       expect(within(block).getAllByRole('listitem')).toHaveLength(RANKING.filter(r => r.tier === tier).length)
@@ -28,7 +28,7 @@ describe('策略实验室 · 综合排名', () => {
   })
 
   it('写明基准、同一赌注、示例组合与不是个人建议', () => {
-    render(<StrategyRanking />)
+    render(<StrategyRanking issueFor={() => null} />)
     expect(screen.getByTestId('lab-ranking-row-benchmark').textContent).toContain('L-106')
     expect(screen.getByTestId('lab-ranking-bets').textContent).toContain('只保留一层')
     expect(within(screen.getByTestId('lab-ranking-plan')).getAllByRole('row').length).toBeGreaterThan(3)
@@ -87,7 +87,7 @@ describe('策略实验室 · 综合排名', () => {
   })
 
   it('页面写出分档规则、按新目标一列与调档说明', () => {
-    render(<StrategyRanking />)
+    render(<StrategyRanking issueFor={() => null} />)
     expect(screen.getByTestId('lab-ranking-rule').textContent).toBe(TIER_RULE)
     expect(TIER_RULE).toContain('年化最多少 1 个百分点')
     expect(screen.getByTestId('lab-ranking-obj-cap80').textContent).toContain('由 A 档调到 D 档')

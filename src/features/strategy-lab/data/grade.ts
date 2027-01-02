@@ -34,8 +34,8 @@ export function hasMinus(r: RankEntry): boolean {
   const e = r.evidence
   if (!e || !r.objRef || e.candidate !== `${r.objRef.study}/${r.objRef.key}`) return true
   if (e.conflict) return true
-  if (e.confirmed) return false
-  return e.dsr == null || e.dsr < DSR_BAR
+  if (typeof e.confirmed === 'string' && e.confirmed.trim()) return false
+  return e.dsr == null || !Number.isFinite(e.dsr) || e.dsr < DSR_BAR || e.dsr > 1
 }
 
 /** 页面上显示的档位：A、A−、B− …；基准写「基准」 */

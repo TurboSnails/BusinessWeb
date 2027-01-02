@@ -256,7 +256,15 @@ def _replicate(args, lab, kernel) -> int:
 
     study = S.open_study(lab, args.study)
     r = S.replicate(study)
-    print(f"两份计算一致：比了 {len(r['compared'])} 个数{'和逐日净值' if r['nav'] else ''}，最大差 {r['max_diff']:.3g}，允许 {r['tol']:g}")
+    coverage = r["coverage"]
+    columns = "、".join(coverage["nav_columns"])
+    scope = f"和逐日净值（{columns}）" if columns else ""
+    print(f"已核对 {len(r['compared'])} 个汇总数{scope}，最大差 {r['max_diff']:.3g}，允许 {r['tol']:g}")
+    missing = [*coverage["missing_metrics"], *coverage["missing_columns"]]
+    if missing:
+        print("  未核对 " + "、".join(missing))
+        if coverage["required_for_pass"]:
+            print("  通过类判定前须补齐上述复算并重新运行 replicate。")
     _next(f"judge {study.dir.name}")
     return EXIT_OK
 

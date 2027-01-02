@@ -4,8 +4,10 @@
 输入目录由 replicate 命令备好，文件名同 inputs.lock.json。写的时候要先看数据：stored 是 inputs 的在本目录 inputs/，
 是 snapshot 的在 research-py/.snapshots/<sha256 前两位>/<sha256>。
 stored 是 factor-data 的（行情库）只许这样读：from labkit.inputs import load_prices
-输出的名字与 results.json 相同（小数，不是百分数），至少要有：{{required}}
-可在输出 json 旁边另写 nav.csv（date, nav），命令会逐日比较。
+按预注册里的名字输出指标，至少要有 {{required}}。收益率和回撤用小数，_pp 用百分点。
+新增确认研究要取得通过类等级，须复算门槛两侧的指标，包括分段、压力情景和原始 p 值。
+净值研究还须在输出 json 旁写 nav.csv（date, nav, bench_nav），逐日比较策略与基准。
+逐笔研究按笔计算 e.mean，先按进场日平均再计算 e.t 和 e.p。
 """
 
 import json

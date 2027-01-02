@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import real from '../../../public/data/combined-strategy.json'
 import { compositeFixture } from '../macro-posture/composite/fixture'
 import { CAP_ROWS, SPX_HOLD, WORST_DRAWDOWN } from '../macro-posture/composite/capComparison'
-import { findCandidate } from '../strategy-lab/data/objective-rescore'
+import { findCandidate, OBJECTIVE_RAW } from '../strategy-lab/data/objective-rescore'
 import { OWNER_RESCORE } from '../investment-plan/ownerRescore'
 import { AUTHOR_VIEW, AUTHOR_VIEW_DATE, authorItemText } from './authorView'
 import ChangePanel from './ChangePanel'
@@ -37,21 +37,28 @@ const withCaliber = (): CombinedStrategyFile => ({
 })
 
 describe('EvidencePanel（靠不靠得住）', () => {
-  it('回测、最坏一次、可信度、局限：数字读上限对照与复核数据，和按新目标复算一致', () => {
+  it('主结论采用 L-157 扣成本重测，四档上限沿用 L-142 当时引用的实验', () => {
     const full = CAP_ROWS.find(r => r.cap === 100)!
-    const v22 = findCandidate('L-007', 'v22')
-    // 两份数据对同一件事给出同一数字
+    const v22 = OBJECTIVE_RAW.candidates.find(c => c.study === 'L-007' && c.key === 'v22')!
+    const current = findCandidate('L-007', 'v22')
+    expect(current.before?.cagr).toBe(v22.cagr)
+    expect(current.cagr).toBe(10.12)
     expect((full.cagr * 100).toFixed(1)).toBe(v22.cagr.toFixed(1))
     expect((full.maxDd * 100).toFixed(1)).toBe(v22.mdd.toFixed(1))
     expect((SPX_HOLD.maxDd * 100).toFixed(1)).toBe(v22.hold.mdd.toFixed(1))
     expect(WORST_DRAWDOWN.trough.slice(0, 4)).toBe('2020')
 
     render(<MemoryRouter><EvidencePanel data={withCaliber()} /></MemoryRouter>)
-    expect(screen.getByTestId('cs-evidence-summary').textContent).toContain('照这条规则做，最惨时跌 33.0%；一直拿着标普，最惨时跌 55.3%')
+    expect(screen.getByTestId('cs-evidence-summary').textContent).toContain('照这条规则做，最惨时跌 33.0%，一直拿着标普，最惨时跌 55.3%')
     const backtest = screen.getByTestId('cs-evidence-backtest').textContent ?? ''
-    expect(backtest).toContain('1973–2026 年，按日净值，年化 10.3%、最大回撤 −33.0%')
-    expect(backtest).toContain('一直持有标普 11.1% / −55.3%')
-    expect(backtest).toContain('年化少 0.8 个百分点，回撤浅 22.3 个百分点')
+    expect(backtest).toContain('L-157 重测')
+    expect(backtest).toContain('扣单边 0.10% 成本')
+    expect(backtest).toContain('按日净值，年化 10.1%、最大回撤 −33.0%')
+    expect(backtest).toContain('一直持有标普 11.0% / −55.3%')
+    expect(backtest).toContain('年化少 0.90 个百分点，回撤浅 22.25 个百分点')
+    expect(backtest).toContain('2008 年危机段最大回撤 −21.1%')
+    expect(screen.getByText(/四档上限沿用 L-020 原实验/)).toBeTruthy()
+    expect(screen.getByTestId('cap-compare').textContent).toContain('10.3%')
     const worst = screen.getByTestId('cs-evidence-worst').textContent ?? ''
     expect(worst).toContain('−33.0%（按日，2020 年 2–3 月）')
     expect(worst).toContain('2008 年那一轮比这浅')
@@ -61,6 +68,7 @@ describe('EvidencePanel（靠不靠得住）', () => {
     expect(rel).toContain('历史 6 次熊市里有效 4 次')
     expect(rel).toContain('L-128')
     expect(screen.getByTestId('cs-evidence-limit').textContent).toContain('2000、2008 两次大熊市')
+    expect(screen.getByTestId('cs-evidence-limit').textContent).toContain('2015 年起每年比标普少赚约 3.66 个百分点')
     expect(screen.getByTestId('cs-evidence-caps').textContent).toContain('及格线是每年最多少赚 1 个百分点，只有 100% 及格')
     expect(screen.getByTestId('cap-compare')).toBeTruthy()
     // 回撤口径表收在折叠里，旧锚点 #cs-caliber 仍在
@@ -92,6 +100,7 @@ describe('ChangePanel（什么时候会变）', () => {
     expect(screen.getByTestId('cs-change-L-141').textContent).toContain('2030 年 1 月')
     expect(screen.getByTestId('cs-change-L-141').textContent).toContain('板块轮动 + 管理期货')
     expect(screen.getByTestId('cs-change-L-044').textContent).toContain('2027 年 1 月')
+    expect(screen.getByTestId('cs-change-L-044').textContent).toMatch(/短样本误报风险.*预注册与冻结前不解封/)
     expect(screen.getByTestId('cs-change-downgrade').querySelectorAll('li')).toHaveLength(3)
   })
 })

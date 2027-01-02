@@ -23,6 +23,14 @@ describe('screen filters', () => {
     expect(out.some(r => r.mcap == null)).toBe(true)
   })
 
+  it('同分保留研究引擎的名次，不按代码重排名单', () => {
+    const tied = applyScreenFilters(rows, DEFAULT_FILTERS).map(row => ({
+      ...row, scores: { ...row.scores, cn_multi4: 99 }, ranks: { ...row.ranks, cn_multi4: row.code === '600519' ? 1 : 2 },
+    }))
+    expect(applyScreenFilters(tied, DEFAULT_FILTERS).map(r => r.code)).toEqual(['600519', '300750'])
+    expect(applyScreenFilters(tied, { ...DEFAULT_FILTERS, dir: 'asc' }).map(r => r.code)).toEqual(['300750', '600519'])
+  })
+
   it('parse / write 往返', () => {
     const params = new URLSearchParams('preset=cn_vqs&list=all&out=1&sq=茅台&exFin=1&f8=5&researched=1')
     const filters = parseScreenFilters(params, SCREEN_MINI.presets.map(p => p.key))

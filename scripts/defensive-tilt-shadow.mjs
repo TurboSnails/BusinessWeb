@@ -6,6 +6,7 @@
 // 用法：node scripts/defensive-tilt-shadow.mjs
 import { fileURLToPath } from 'node:url'
 import { readJson, writeJsonIfChanged } from './lib/json-io.mjs'
+import { commonClose } from './lib/etf-common-close.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import { SYMBOLS, SHADOW_SINCE, buildShadow, frozenViolations, mergeAdjusted } from './lib/defensive-tilt-shadow.mjs'
 import { monthAfter } from './lib/late-cycle-shadow.mjs'
@@ -62,6 +63,7 @@ async function main() {
   const industry = new Map(readJson(root('data-raw/market-radar/industry-returns.json'), []).map(([d, r]) => [d.slice(0, 7), r]))
   const previous = readJson(OUT, null)
   const next = buildShadow({ previous, prices, industry, today, generatedAt: now.toISOString() })
+  next.latestCommonClose = commonClose(prices, SYMBOLS, now, previous?.latestCommonClose)
   const broken = frozenViolations(previous, next)
   if (broken.length) {
     console.error(`已冻结的防守倾斜影子行被改写：${broken.join('、')}，停止`)

@@ -20,7 +20,7 @@ export function guideCalendar(now: Date): string {
   const stamp = icsInstant(now.getTime())
   const events = calendarEvents(now).flatMap(({ rankDate, execDate }) => [
     { date: rankDate, time: '17:00', label: '转债名单今天收盘后更新' },
-    { date: execDate, time: '09:30', label: `转债开始换仓，最晚第 ${CBOND_SWITCH_DAYS} 个交易日收盘前换完` },
+    { date: execDate, time: '09:30', label: `核对转债模拟账，窗口到第 ${CBOND_SWITCH_DAYS} 个交易日收盘` },
   ]).flatMap(({ date, time, label }) => [
     'BEGIN:VEVENT', `UID:cbond-guide-${date}-${time.replace(':', '')}@u1s1.biz`,
     `DTSTAMP:${stamp}`, `DTSTART:${icsInstant(beijingTime(date, time))}`, `SUMMARY:${label}`, 'END:VEVENT',

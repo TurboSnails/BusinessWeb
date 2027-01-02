@@ -1,5 +1,8 @@
 // 策略健康度：把前推原始 JSON 读成与 measure() 对齐的净值路径。不做交易决策；陈旧由外层处理。
 
+import { addDays, isTradingDay } from '../../../scripts/lib/trading-calendar.mjs'
+import { monthCutoff } from '../../../scripts/lib/cbond-forward.mjs'
+
 export type PathPoint = { date: string; nav: number; benchmark: number }
 
 export type PathResult = {
@@ -78,6 +81,7 @@ function finish(
     const d = dayNumber(p.date)
     if (d === null) return fail(benchmark, note, `日期非法：${p.date}`)
     if (d > todayN) return fail(benchmark, note, `含未来日期：${p.date}`)
+    if (!isTradingDay('cn', p.date)) return fail(benchmark, note, `含非交易日净值：${p.date}`)
     if (!(p.nav > 0) || !(p.benchmark > 0)) return fail(benchmark, note, `净值非正：${p.date}`)
   }
   for (let i = 1; i < points.length; i++) {
@@ -147,6 +151,19 @@ function indexCloseOn(index: unknown[], date: string): number | null {
   return null
 }
 
+// 首月错过名单时按登记顺延，起算前每个月必须有唯一的月末漏记。
+function validRankStart(since: string, first: string, missed: unknown[]): boolean {
+  if (first < since || !isTradingDay('cn', first)) return false
+  const prior = missed.filter(d => isDate(d) && d <= first)
+  let month = since
+  for (const date of prior) {
+    if (!isDate(date) || date !== month || month >= first) return false
+    month = monthCutoff(month, 1)
+    while (!isTradingDay('cn', month)) month = addDays(month, -1)
+  }
+  return first === month
+}
+
 function readCbondLike(
   data: Obj,
   opts: { ledger: string; since: string; benchmark: string; note: string },
@@ -189,11 +206,11 @@ function readCbondLike(
   const rankings = arr(data.rankings).map(obj).filter((r): r is Obj => !!r)
   if (!rankings.length) return fail(opts.benchmark, opts.note, '缺排名名单，无法核对首笔')
   const firstRank = str(rankings[0].rankDate)
-  if (firstRank !== opts.since) {
+  if (!isDate(firstRank) || firstRank >= exec.date || !validRankStart(opts.since, firstRank, arr(data.missedRankings))) {
     return fail(opts.benchmark, opts.note, `首份名单日 ${firstRank ?? '缺'} 与 since ${opts.since} 不符`)
   }
   const firstPeriod = obj(arr(data.periods)[0])
-  if (firstPeriod?.rankDate !== opts.since || firstPeriod.execDate !== exec.date) {
+  if (firstPeriod?.rankDate !== firstRank || firstPeriod.execDate !== exec.date) {
     return fail(opts.benchmark, opts.note, '首期排序日或成交日与日净值不符')
   }
   const turnover = num(firstPeriod.turnover)
@@ -202,10 +219,10 @@ function readCbondLike(
   }
 
   const index = arr(data.index)
-  const ixSince = indexCloseOn(index, opts.since)
+  const ixSince = indexCloseOn(index, firstRank)
   const ixExec = indexCloseOn(index, exec.date)
   if (ixSince == null || !(ixSince > 0)) {
-    return fail(opts.benchmark, opts.note, `指数缺 since 日收盘：${opts.since}`)
+    return fail(opts.benchmark, opts.note, `指数缺首份名单日收盘：${firstRank}`)
   }
   if (ixExec == null || !(ixExec > 0)) {
     return fail(opts.benchmark, opts.note, `指数缺成交日收盘：${exec.date}`)
@@ -220,12 +237,12 @@ function readCbondLike(
     return close == null || close <= 0 || Math.abs(close / ixExec - p.benchmark) > 1e-6
   })) return fail(opts.benchmark, opts.note, '基准净值与指数逐日收盘不一致')
 
-  // since 日插入未扣费双 1 资金基点（入场前资金，不代表该日有交易）
-  const points: PathPoint[] = [{ date: opts.since, nav: 1, benchmark: 1 }, ...ledger]
+  // 首份按时写下的名单日插入未扣费双 1 资金基点（入场前资金，不代表该日有交易）
+  const points: PathPoint[] = [{ date: firstRank, nav: 1, benchmark: 1 }, ...ledger]
   const last = points[points.length - 1].date
   const cut = truncationError(data, last)
   if (cut) return fail(opts.benchmark, opts.note, cut)
-  return finish(points, opts.benchmark, opts.note, todayN)
+  return finish(points, opts.benchmark, opts.note.replace(opts.since, firstRank), todayN)
 }
 
 function readAlignedNav(

@@ -7,9 +7,14 @@
 // 尚未开始记录（起点之前、还没有第一笔读数）的台账，asOf 取「起点前一天」（起点之前没有要记的，不晚于生成日）：
 // 起点过后迟迟没有第一笔读数，巡检会按 expectedLagDays 判过期，与面板「第一笔记录应在 … 前后出现」一致。
 // 只有生产脚本自己知道本次有来源失败（行情抓取失败、沿用缓存）时才写 partial，由脚本经 overrides 传入。
+import { isCalendarDate } from '../dataset-envelope.mjs'
 import { isoDay, maxIsoDate, src } from './common.mjs'
 
-const isMonth = v => typeof v === 'string' && /^\d{4}-\d{2}$/.test(v)
+function isMonth(v) {
+  if (v == null) return false
+  if (typeof v !== 'string' || !/^\d{4}-(0[1-9]|1[0-2])$/.test(v)) throw new Error('前推记录月份无效')
+  return true
+}
 const dayBefore = d => new Date(Date.parse(`${d}T00:00:00Z`) - 864e5).toISOString().slice(0, 10)
 /** 月末日（YYYY-MM → YYYY-MM-DD） */
 const monthEnd = ym => new Date(Date.UTC(Number(ym.slice(0, 4)), Number(ym.slice(5, 7)), 0)).toISOString().slice(0, 10)
@@ -20,7 +25,8 @@ const rowsOf = v => (Array.isArray(v) ? v : [])
 /** 尚无读数时的数据日：起点（since，YYYY-MM 或 YYYY-MM-DD）前一天，不晚于生成日 */
 export function notStartedAsOf(body) {
   const since = body?.since
-  const start = isMonth(since) ? `${since}-01` : isoDay(since)
+  const start = isCalendarDate(since) ? since : typeof since === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(since) ? `${since}-01` : null
+  if (since != null && !start) throw new Error('前推记录起点无效')
   const before = start ? dayBefore(start) : null
   const generated = isoDay(body?.generatedAt)
   if (!before) return generated
@@ -57,7 +63,7 @@ const volTargetSpec = ledgerSpec({
 })
 
 const periodEnd = r => (Array.isArray(r?.period) ? r.period[1] : null)
-const etfPeriodAsOf = b => maxIsoDate([periodEnd(b?.current), ...rowsOf(b?.rows).map(periodEnd)])
+const etfPeriodAsOf = b => isoDay(b?.latestCommonClose) ?? maxIsoDate([periodEnd(b?.current), ...rowsOf(b?.rows).map(periodEnd)])
 
 const defensiveTiltSpec = ledgerSpec({
   ...usDaily,

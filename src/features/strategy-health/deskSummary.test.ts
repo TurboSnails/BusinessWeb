@@ -108,7 +108,7 @@ describe('summarizeHealth',()=>{
 describe('真实 assess：缺失、未来、错配',()=>{
   const record=MONITOR_RECORDS.find(r=>r.id==='lv-timing-l110')!
   const dates=['2026-11-30','2026-12-01','2026-12-02','2026-12-03','2026-12-04']
-  const ok={study:'L-110',since:dates[1],asOf:dates[4],basePoint:dates[0],status:'complete',
+  const ok={study:'L-110',since:dates[1],asOf:dates[4],basePoint:dates[0],status:'complete',state:{shadow:0},
     days:dates.map(d=>[d]),nav:{dates,LVF2:[1,1.1,1,0.98,0.99],HOLD300:dates.map(()=>1)}}
   const run=(data:unknown)=>summarizeHealth([assess(record,{lvTiming:{data}},now)],now)
   it('已触发的回撤优先于普通落后，累计落后计数仍保留',()=>{

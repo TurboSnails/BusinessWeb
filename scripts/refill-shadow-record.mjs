@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { readJson } from './lib/json-io.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import { parseCloses } from './lib/gsr-silver-forward.mjs'
-import { buildRecord, frozenViolations } from './lib/refill-shadow.mjs'
+import { addMonth, buildRecord, frozenViolations } from './lib/refill-shadow.mjs'
 
 const OUT = fileURLToPath(new URL('../public/data/refill-shadow/l086.json', import.meta.url))
 const MACRO = fileURLToPath(new URL('../public/data/macro-posture.json', import.meta.url))
@@ -35,6 +35,21 @@ async function chart(symbol, now) {
 
 const pct = v => (v == null ? '—' : `${(v * 100).toFixed(2)}%`)
 
+/** 返回第一个缺失的收益月。有缺口时保留上一份已发布账本。 */
+export function writeRefillRecord(file, next) {
+  let month = next.since
+  for (const row of next.months) {
+    if (row.t !== month) return month
+    month = addMonth(month, 1)
+  }
+  // 已冻结的月末读数必有同月收益，起点月除外。档位待确认时可以先结算收益。
+  const latestReading = next.readings.at(-1)?.m
+  if (latestReading && month <= latestReading) return month
+  // 统一外壳只加顶层字段，已冻结的读数和收益原样保留。
+  writeDatasetFile(file, next, {}, { key: 'refill-shadow/l086.json' })
+  return null
+}
+
 async function main() {
   const now = new Date()
   const closes = {}
@@ -52,8 +67,11 @@ async function main() {
     console.error(`L-086 已冻结内容被改写：${broken.join('、')}，停止`)
     process.exit(2)
   }
-  // 统一外壳（规则见 scripts/lib/dataset-specs/forward.mjs）：只在顶层加字段，冻结的读数 / 行原样
-  writeDatasetFile(OUT, next)
+  const missing = writeRefillRecord(OUT, next)
+  if (missing) {
+    console.log(`L-086 缺少 ${missing} 月度收益，本轮不写账本，下次重试。`)
+    return
+  }
   const l = next.latest
   const s = next.summary
   console.log(`L-086：${next.readings.length} 个月末读数，${next.months.length} 个前推收益月；`
@@ -63,4 +81,4 @@ async function main() {
     + (s.months ? `；累计 R2 ${pct(s.stats.R2.cum)}、B ${pct(s.stats.B.cum)}、E1 ${pct(s.stats.E1.cum)}、SPY ${pct(s.stats.H.cum)}` : ''))
 }
 
-await main().catch(error => { console.error(error.message); process.exit(1) })
+if (import.meta.main) await main().catch(error => { console.error(error.message); process.exit(1) })

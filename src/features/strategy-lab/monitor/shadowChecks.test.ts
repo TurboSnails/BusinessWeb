@@ -41,6 +41,17 @@ describe('影子记录检查：面板与数据新鲜度巡检共用一份规则'
     expect(frozen.status).toBe('lagging') // 08-31 起 89 天未冻结下一行
   })
 
+  it.each([['style', 'radar'], ['late', 'current']] as const)(
+    '%s 只把有效且已经开始的读数月份换算为上月底',
+    (key, field) => {
+      const read = (month: string, at: string) => shadowChecks(key, { [field]: { month } }, new Date(at))[0]
+      expect(read('2026-13', '2027-01-01T00:00:00Z')).toMatchObject({ observed: null, status: 'broken' })
+      expect(read('2027-00', '2027-01-01T00:00:00Z')).toMatchObject({ observed: null, status: 'broken' })
+      expect(read('2027-01', '2026-12-31T23:59:59Z')).toMatchObject({ observed: null, status: 'broken' })
+      expect(read('2027-01', '2027-01-01T00:00:00Z')).toMatchObject({ observed: '2026-12-31', status: 'ok', lag: 1 })
+    },
+  )
+
   it('A 股 ETF：最新快照不完整算中断，面板状态随之变差', () => {
     const checks = shadowChecks('etf', FIXTURES.etf, NOW)
     expect(checks.map(c => c.label)).toEqual(['每日快照', '快照完整'])

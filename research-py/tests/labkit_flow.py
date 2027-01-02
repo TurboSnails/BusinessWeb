@@ -48,9 +48,14 @@ def make_repo(tmp_path) -> R.Lab:
 
 def sync_registry(lab, rows=()):
     lab.registry.parent.mkdir(parents=True, exist_ok=True)
-    lab.registry.write_text(json.dumps({"ledgerSha256": hashlib.sha256(lab.ledger.read_bytes()).hexdigest(),
-                                        "studiesSha256": hashlib.sha256(b"").hexdigest(), "rows": list(rows)}))
-    lab.texts.write_text(json.dumps({"data": {}}))                       # 与生成脚本一样带外壳
+    rows = list(rows)
+    metadata = {
+        "registryVersion": 3,
+        "ledgerSha256": hashlib.sha256(lab.ledger.read_bytes()).hexdigest(),
+        "studiesSha256": hashlib.sha256(lab.studies.read_bytes()).hexdigest() if lab.studies.exists() else None,
+    }
+    lab.registry.write_text(json.dumps({**metadata, "rows": rows}))
+    lab.texts.write_text(json.dumps({**metadata, "data": {r["key"]: r["conclusion"] for r in rows}}))
 
 
 def prices() -> pd.DataFrame:
@@ -185,7 +190,7 @@ class FakeKernel(S.Kernel):
             metrics |= {f"{k}@{v}": x for k, x in got.items()}
         return SimpleNamespace(metrics=metrics, missing={}, series={"s@late": main.nav}, notes=[])
 
-    def check_study(self, study_def, raw):
+    def check_study(self, study_def, raw, *, parse_paths=None):
         return SimpleNamespace(status=self.status, first_bad_date="2010-06-30" if self.status != "pass" else None, what="decision", name="decide")
 
     def check_strategy_source(self, path):

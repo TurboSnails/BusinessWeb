@@ -3,14 +3,20 @@
 // 原先没有判定规则的 7 张卡片（宏观、波动率目标、防守倾斜、板块、风格、牛市后期、A 股 ETF 含红利低波并行）
 // 按 docs/research/forward-review-2026-11-30/SPEC.md（L-107，2026-11-30 冻结）补写。
 // 逐条出处（含文件与行号）见 docs/research/MONITOR-INVENTORY-2026-11-28.md。
+import { withDecisionReview, type DecisionReview } from '../../strategy-health/decisions'
+import { factorForward } from './factorForward'
+import { threeMarketIssue } from '../../../../scripts/lib/three-market-votes.mjs'
+import { marketDate } from '../../../../scripts/lib/trading-calendar.mjs'
 import forwardCn from '../../../../docs/research/factorlab-confirm-2026Q4/forward.json'
 import forwardHk from '../../../../docs/research/factorlab-confirm-2026Q4/forward-hk.json'
+import { parseDatasetMeta } from '../../../utils/datasetEnvelope'
 import { summarizeL057 } from '../../erp-forward/l057Ledger'
+import { CRYPTO_END, CRYPTO_START, isCryptoArchiveDay, timelyK1Signal } from '../../../../scripts/lib/crypto-forward-evidence.mjs'
 import {
   FRESHNESS, frozenStatus, monthEnd, monthsBetween, readingStatus, todayOf, worstStatus,
   type MonitorStatus,
 } from './freshness'
-import { arr, lastMonthOf, num, obj, shadowChecks, str, type Check } from './shadowChecks'
+import { arr, lastMonthOf, num, obj, observedForMonth, shadowChecks, str, type Check } from './shadowChecks'
 
 export type SourceKey = 'macro' | 'vt3' | 'defensive' | 'sector' | 'style' | 'late' | 'etf' | 'crypto' | 'erp' | 'gsrSilver' | 'refill' | 'limitdown' | 'cbond' | 'lvTiming' | 'threeMarket' | 'turbMf' | 'erpRsrs' | 'cbondBsdl' | 'l077k2'
 
@@ -43,11 +49,13 @@ export type LoadedMap = Partial<Record<SourceKey, Loaded>>
 
 export type Quote = { text: string; source: string }
 /** done：判定已经做完，只留作记录，不再当成「下一个要看的日子」 */
-export type Review = { date: string; label: string; done?: true }
+export type Review = { date: string; label: string; done?: true; phase?: 'final' | 'refill' }
 export type Gauge = { label: string; value: string; target: string; distance: string; progress?: number }
 export type { Check }
+export { factorGauges } from './factorForward'
 
 export interface Evaluation {
+  decisions?: DecisionReview
   status: MonitorStatus
   checks: Check[]
   accumulated: string
@@ -127,6 +135,28 @@ function combine(checks: Check[], rest: Omit<Evaluation, 'status' | 'checks'>): 
 
 const monthsCount = (n: number): string => `${n} 个月`
 
+/** 月中影子读数只作参考，不能代替月末收盘和熊市事件记录。 */
+function lateDrawdownGauge(source: Loaded | undefined, now: Date): Gauge {
+  const label = '放弃条件的前提：标普下跌 25% 以上'
+  const target = '−25%'
+  const unknown = { label, target, value: '—', distance: '月中参考读数缺失或待更新' }
+  const meta = parseDatasetMeta(source?.data)
+  if (source?.error || !meta.success || meta.data.status !== 'complete' || Date.parse(meta.data.generatedAt) > now.getTime()) return unknown
+  const current = obj(obj(source?.data)?.current)
+  const month = str(current?.month)
+  if (!month || !/^\d{4}-(0[1-9]|1[0-2])$/.test(month) || month > todayOf(now).slice(0, 7)) return unknown
+  const observed = observedForMonth(month)
+  if (meta.data.asOf !== observed || readingStatus({ observed, threshold: FRESHNESS.monthly, now }).status !== 'ok') return unknown
+  const nearHigh = num(obj(current?.values)?.nearHigh)
+  if (nearHigh === null || nearHigh <= 0 || nearHigh > 1) return unknown
+  const dd = 1 - nearHigh
+  return {
+    label, target, value: `${month} 月中，距近 12 个月高点 −${(dd * 100).toFixed(1)}%`,
+    distance: dd >= 0.25 ? '参考跌幅达到 25%，需用月末收盘复核' : `参考跌幅还差 ${((0.25 - dd) * 100).toFixed(1)} 个百分点`,
+    progress: Math.min(1, dd / 0.25),
+  }
+}
+
 /** jsonl：逐行解析 JSON 对象；非 JSON 行（例如站点回退的网页）忽略 */
 export function parseJsonl(text: string | undefined): Obj[] {
   const out: Obj[] = []
@@ -194,16 +224,8 @@ const macro: MonitorRecord = {
       { label: '当月预估', ...readingStatus({ observed: asOf, threshold: FRESHNESS.dailyQuote, now, market: 'us' }) },
       { label: '月末冻结', ...frozenStatus({ lastFrozen, since: '2026-11', now }) },
     ]
-    const nearHigh = num(obj(obj(obj(loaded.late?.data)?.current)?.values)?.nearHigh)
-    const dd = nearHigh == null ? null : 1 - nearHigh
     const gauges: Gauge[] = [
-      {
-        label: '放弃条件的前提：标普下跌 25% 以上',
-        value: dd == null ? '—' : `距近 12 个月高点 −${(dd * 100).toFixed(1)}%`,
-        target: '−25%',
-        distance: dd == null ? '读数缺失' : dd >= 0.25 ? '已达到，需看谷底前仓位' : `还差 ${((0.25 - dd) * 100).toFixed(1)} 个百分点（条件原文没写从哪个高点算，这里用近 12 个月高点作参考）`,
-        progress: dd == null ? undefined : Math.min(1, dd / 0.25),
-      },
+      lateDrawdownGauge(loaded.late, now),
       {
         label: '谷底前仓位应降到 50% 或以下',
         value: share == null ? '—' : `当前为上限的 ${pct(share)}`,
@@ -290,7 +312,7 @@ const defensive: MonitorRecord = {
     const period = arr(c?.period)
     const checks = shadowChecks('defensive', d, now)
     const etf = obj(c?.etf)
-    const latest = c
+    const latest = c && !period[1] ? checks[0].detail : c
       ? `${str(c.month)}（截至 ${str(period[1]) ?? '—'}，月中预估）：防守三行业倾斜 ${signedPct(num(c.S1))}，低波倾斜 ${signedPct(num(c.S2))}，标普 500 ${signedPct(num(etf?.SPY))}`
       : '—'
     const missing = arr(c?.missing).map(String)
@@ -478,8 +500,6 @@ const etf: MonitorRecord = {
   },
 }
 
-const CRYPTO_START = '2026-12-01'
-const CRYPTO_END = '2029-12-01'
 const crypto: MonitorRecord = {
   id: 'crypto-l039',
   name: 'BTC 单币择时三年前推',
@@ -502,37 +522,57 @@ const crypto: MonitorRecord = {
   evaluate(loaded, now) {
     const fail = failed(loaded, ['crypto'])
     if (fail) return fail
-    const rows = parseJsonl(loaded.crypto?.text).filter(r => {
-      const date = str(r.date)
-      return !!date && date >= CRYPTO_START && date <= CRYPTO_END
-    })
+    const today = todayOf(now)
+    const rows = parseJsonl(loaded.crypto?.text)
+    let previous = ''
+    for (const row of rows) {
+      if (!isCryptoArchiveDay(row.date, today, previous)) return combine([
+        { label: '逐日留档', status: 'broken', lag: null, detail: '留档日期无效、重复、倒序或尚未到达。' },
+      ], { accumulated: '无法核对留档天数', latest: '留档日期异常，无法核对信号', gauges: [] })
+      previous = row.date
+    }
     const last = rows.at(-1)
     const lastDate = str(last?.date)
+    const timely = rows.flatMap(row => {
+      const signal = timelyK1Signal(row)
+      return signal ? [{ row, signal }] : []
+    })
+    const latestTimely = timely.at(-1)
     const checks: Check[] = [
       { label: '逐日留档', ...readingStatus({ observed: lastDate, threshold: { unit: 'days', max: FRESHNESS.dailyQuote.max }, now, notBefore: '2026-12-02' }) },
     ]
+    if (last && latestTimely?.row !== last) {
+      const observed = str(latestTimely?.row.date)
+      const result = readingStatus({ observed, threshold: { unit: 'days', max: FRESHNESS.dailyQuote.max }, now })
+      checks.push({ label: '按时取得的均线信号', observed, ...result, status: result.status === 'ok' ? 'lagging' : result.status,
+        detail: `最近一行缺少可用的按时读数。${result.detail}` })
+    }
     const totalDays = Math.round((Date.parse(CRYPTO_END) - Date.parse(CRYPTO_START)) / 86_400_000) + 1
     const elapsed = lastDate ? Math.round((Date.parse(lastDate) - Date.parse(CRYPTO_START)) / 86_400_000) + 1 : 0
     const gaps = Math.max(0, elapsed - rows.length)
+    const unavailable = rows.length - timely.length
     let downs = 0
-    rows.forEach((r, i) => { if (i > 0 && rows[i - 1].k1Signal === 'btc' && r.k1Signal === 'cash') downs++ })
-    const signal = last?.k1Signal === 'btc' ? '趋势开（持有 BTC）' : last?.k1Signal === 'cash' ? '趋势关（现金）' : '信号缺失'
+    timely.forEach(({ signal }, i) => { if (i > 0 && timely[i - 1].signal === 'btc' && signal === 'cash') downs++ })
+    const signal = latestTimely?.signal === 'btc' ? '趋势开（持有 BTC）' : '趋势关（现金）'
+    const latest = latestTimely?.row === last && latestTimely ? signal
+      : `缺少可用的按时读数${latestTimely ? `，沿用 ${str(latestTimely.row.date)} ${signal}` : ''}`
     return combine(checks, {
-      accumulated: rows.length ? `${rows.length} 天留档${gaps ? `，缺 ${gaps} 天` : ''}` : '尚无记录',
-      latest: lastDate ? `${lastDate}：${signal}` : `尚无记录（${CRYPTO_START} 起每天一行）`,
+      accumulated: rows.length ? `${rows.length} 天留档${gaps ? `，缺 ${gaps} 天` : ''}${unavailable ? `，其中 ${unavailable} 天没有可用的按时读数` : ''}` : '尚无记录',
+      latest: lastDate ? `${lastDate}：${latest}` : `尚无记录（${CRYPTO_START} 起每天一行）`,
+      notes: gaps ? [`日历留档漏记 ${gaps} 天，原样保留断点。`] : undefined,
       gauges: [
         {
-          label: '留档覆盖：完整三年',
-          value: `${rows.length} 天`,
+          label: '均线信号覆盖：按时取得的天数',
+          value: `${timely.length} 天`,
           target: `${totalDays} 天`,
-          distance: `还差 ${Math.max(0, totalDays - rows.length)} 天`,
-          progress: rows.length / totalDays,
+          distance: `${Math.max(0, totalDays - timely.length)} 天没有按时读数（含尚未到期）`,
+          progress: timely.length / totalDays,
         },
         {
-          label: '覆盖条件：至少 5 次可执行的 200 日线下穿',
+          label: '200 日线下穿：按时取得的信号估算',
           value: `${downs} 次`,
           target: '≥ 5 次',
-          distance: downs >= 5 ? '已满足（判定时按真实减仓核对）' : `还差 ${5 - downs} 次（按信号由持有转现金的次数估算，判定时按真实减仓核对）`,
+          distance: downs >= 5 ? '已记录至少 5 次信号切换，判定时按真实减仓核对' : `按信号切换还差 ${5 - downs} 次，判定时按真实减仓核对`,
           progress: Math.min(1, downs / 5),
         },
       ],
@@ -650,51 +690,11 @@ const erp: MonitorRecord = {
   },
 }
 
-type ForwardRow = { month?: string; n_periods?: number; nw_t?: number | null; withdraw_trigger?: boolean }
-type ForwardCandidate = { id?: string; withdrawn?: boolean; rows?: ForwardRow[] }
-const FACTOR_NAMES: Record<string, string> = {
-  cn_sue: '盈余惊喜', cn_sur: '营收惊喜', turnover_vol_20d: '换手波动（20 日）', cn_multi4: '四因子组合',
-  hk_vqs52: '港股四因子组合',
-}
-
-/** 因子前推记账文件（构建时打包）：最近记账月、撤下数与撤下进度 */
-function factorForward(doc: unknown, now: Date, emptyLatest: string): Omit<Evaluation, 'status' | 'checks'> & { checks: Check[] } {
-  const candidates = (obj(doc)?.candidates ?? {}) as Record<string, ForwardCandidate>
-  const allRows = Object.values(candidates).flatMap(c => c.rows ?? [])
-  const lastFrozen = lastMonthOf(allRows)
-  const withdrawn = Object.values(candidates).filter(c => c.withdrawn).length
-  const n = Object.keys(candidates).length
-  return {
-    checks: [{ label: '月度记账', ...frozenStatus({ lastFrozen, since: '2026-12', now }) }],
-    accumulated: lastFrozen ? `最近记账 ${lastFrozen}` : '尚无记账月份',
-    latest: lastFrozen ? `${n} 个候选，已撤下 ${withdrawn} 个` : `${emptyLatest}（${n} 个候选）`,
-    gauges: factorGauges(candidates),
-  }
-}
-
-/** 因子前推的撤下进度：已记期数 / 24，累计 t 对 −1 */
-export function factorGauges(candidates: Record<string, ForwardCandidate>): Gauge[] {
-  return Object.entries(candidates).map(([factor, c]) => {
-    const rows = c.rows ?? []
-    const last = rows.at(-1)
-    const n = last?.n_periods ?? rows.length
-    const t = last?.nw_t ?? null
-    const name = FACTOR_NAMES[factor] ?? factor
-    const tText = t == null ? '累计 t 值尚无' : `累计 t 值 ${t.toFixed(2)}`
-    const distance = c.withdrawn
-      ? '已撤下'
-      : n < 24
-        ? `还差 ${24 - n} 期才进入撤下判断${t == null ? '' : t < -1 ? '；当前 t 值已低于 −1' : `；当前 t 值高于 −1 线 ${(t + 1).toFixed(2)}`}`
-        : t != null && t < -1 ? '已满 24 期且 t 值低于 −1，应撤下' : `已满 24 期，t 值高于 −1 线${t == null ? '' : ` ${(t + 1).toFixed(2)}`}`
-    return { label: `${name}：撤下条件`, value: `${n} 期 · ${tText}`, target: '满 24 期且 t 值 < −1', distance, progress: Math.min(1, n / 24) }
-  })
-}
-
 const factorCn: MonitorRecord = {
   id: 'factorlab-cn',
   name: 'A 股因子锁箱候选前推记账',
   ledger: 'L-038（L-043 同批）',
-  verdict: { kind: 'pending', text: '2026-12-24 打开锁箱各确认一次（2023-11 至 2026-11，37 期）：盈余惊喜 +0.450% / 月、营收惊喜 +0.504%、四合一组合 +0.606%，都超过门槛但校正后 p 0.31–0.37，判「方向一致、证据不足」；换手稳定 +0.101%（门槛 0.226%），判「不通过」。都不进任何组合，继续前推。' },
+  verdict: { kind: 'pending', text: '2026-12-24 打开锁箱各确认一次（2023-11 至 2026-11，37 期）：盈余惊喜 +0.450% / 月、营收惊喜 +0.504%、四合一组合 +0.606%，都超过门槛，Holm 校正后 p 分别为 0.375、0.375、0.306，判「方向一致、证据不足」；换手稳定 +0.101%（门槛 0.226%），判「不通过」并撤下。四项均不进组合，按原约定保留前推记账。' },
   market: 'A 股',
   start: '2026-12 起，每月一行（锁箱 2026-11-30 结束后）',
   cadence: '每月补行情后手动运行前推记账；已写月份冻结',
@@ -704,14 +704,13 @@ const factorCn: MonitorRecord = {
     { date: '2027-12', label: '「方向一致、证据不足」的三个候选用锁箱 + 前推合计 48 期重新判定一次' },
   ],
   rules: [
-    { text: '「方向一致、证据不足」的放「研究中」并继续前推，2027-12 用锁箱 + 前推合计 48 期按同一门槛重判一次；「不通过」的撤下。不论结论，三个候选都从 2026-12 起按月前推记账，连续 24 个月 t < −1 撤下。', source: 'L-038 预注册「去向」' },
-    { text: '不论结论，都从 2026-12 起按月前推记账，连续 24 个月 t < −1 撤下。', source: 'L-043 预注册（K4 四因子组合）' },
+    { text: '「方向一致、证据不足」的放「研究中」并继续前推，2027-12 用锁箱 + 前推合计 48 期按同一门槛重判一次；「不通过」的撤下。不论结论，三个候选都从 2026-12 起按月前推记账，前推累计满 24 期后每月复核，累计 t 值 < −1 时撤下。', source: 'L-038 预注册「去向」' },
+    { text: '不论结论，都从 2026-12 起按月前推记账，前推累计满 24 期后每月复核，累计 t 值 < −1 时撤下。', source: 'L-043 预注册（K4 四因子组合）' },
   ],
   expected: { text: '功效：真实有效时「通过」概率仅 11%–17%（指锁箱确认，不是前推）。', source: 'L-038 登记' },
-  remark: '记账文件含 L-038 的三个候选与 L-043 的 K4，各按自己的预注册记账。「连续 24 个月 t < −1」已由 manager 裁定为「前推累计满 24 期且累计 t 值 < −1」（CLARIFY-1），程序按此执行。',
+  remark: '换手稳定已在锁箱确认时撤下。下方进度只统计前推期的撤下条件，按 CLARIFY-1 执行。',
   evaluate(_loaded, now) {
-    const { checks, ...rest } = factorForward(forwardCn, now, '尚无记账月份：锁箱 2026-11-30 结束，约 2026-12 月末起记第一期')
-    return combine(checks, rest)
+    return factorForward(forwardCn, 'cn', now)
   },
 }
 
@@ -726,17 +725,15 @@ const factorHk: MonitorRecord = {
   sources: [],
   reviews: [
     { date: '2026-12', label: '已解封锁箱并确认：通过（2026-12-06）', done: true },
-    { date: '2027-12', label: '「方向一致、证据不足」时用锁箱加前推合计 48 期重判一次' },
   ],
   rules: [
-    { text: '不论结论，都从 2026-12 起按月前推记账，连续 24 个月 t < −1 撤下。', source: 'L-045 预注册' },
-    { text: '方向一致、证据不足：放进「研究中」继续前推，2027-12 用锁箱加前推合计 48 期重判一次。', source: 'L-045 预注册' },
+    { text: '不论结论，都从 2026-12 起按月前推记账，前推累计满 24 期后每月复核，累计 t 值 < −1 时撤下。', source: 'L-045 预注册' },
+    { text: '本项锁箱确认通过，仍只列为研究中（等级 B）。须另行预注册并通过 A 股对照检验，才可列入「通过检验」。', source: 'L-045 预注册' },
   ],
   expected: null,
   remark: '港股没有增量行情，每月全量重下日线后手动运行前推记账（forward run --market hk）；撤下口径同 A 股（CLARIFY-1）。港股数据只含当前上市股，等级 B。',
   evaluate(_loaded, now) {
-    const { checks, ...rest } = factorForward(forwardHk, now, '尚无记账月份：港股锁箱 2026-11-30 结束，约 2026-12 月末起记第一期')
-    return combine(checks, rest)
+    return factorForward(forwardHk, 'hk', now)
   },
 }
 
@@ -775,7 +772,7 @@ const refill: MonitorRecord = {
     { date: '2027-12', label: '满 12 个月：只描述，不判定' },
     { date: '2028-12', label: '满 24 个月：只描述，不判定' },
     { date: '2029-12', label: '管理期货部分满 36 个月（2026-12 至 2029-11）判定' },
-    { date: '2036-11-30', label: '回补不满 3 段时最迟描述一次（不判定）' },
+    { phase: 'refill', date: '2036-11-30', label: '回补不满 3 段时最迟描述一次（不判定）' },
   ],
   rules: [
     { text: '管理期货部分：2026-12 至 2029-11 共 36 个月，「现行 + 管理期货（不回补）」年化 > 现行、最大回撤不比现行深超过 1 个百分点、夏普 ≥ 现行 → 前推确认；任何一条不满足 → 前推不成立。', source: 'L-086 SPEC 第 4.1 节' },
@@ -840,7 +837,7 @@ const limitdown: MonitorRecord = {
   start: '2026-12-01 起，每个 A 股交易日一行',
   cadence: '收盘后用东财全市场快照算跌停占比；≥ 5% 次日收盘降到半仓，持续 20 个交易日；标的沪深 300 全收益；只追加',
   sources: ['limitdown'],
-  reviews: [{ date: '2036-11-30', label: '第一次判定未确认也未否定、或不满 10 个窗口时，最迟判定 / 描述一次' }],
+  reviews: [{ phase: 'final', date: '2036-11-30', label: '第一次判定未确认也未否定、或不满 10 个窗口时，最迟判定 / 描述一次' }],
   rules: [
     { text: '第 10 个半仓窗口结束时判定：遇到 20% 以上大跌，窗口合计相对满仓为正，最大回撤浅 ≥ 3 个百分点，年化比持有少不超过 1 个百分点，胜过同平均仓位 → 前推确认。', source: 'L-087 SPEC 第 5 节' },
     { text: '窗口合计为负且不胜过同平均仓位；或遇到大跌但回撤没浅 3 个百分点、窗口合计也为负 → 前推不成立。漏记交易日按未触发处理，不补录；已写入内容只追加。', source: 'L-087 SPEC 第 4、5 节' },
@@ -891,7 +888,7 @@ const cbond: MonitorRecord = {
   sources: ['cbond'],
   reviews: [
     { date: '2029-12-03', label: '满 36 个月第一次判定（起点月 + 36 个月之后的第一个交易日）' },
-    { date: '2031-12-01', label: '第一次「不确定」时，满 60 个月最后一次判定' },
+    { phase: 'final', date: '2031-12-01', label: '第一次「不确定」时，满 60 个月最后一次判定' },
   ],
   rules: [
     { text: '年化至少比中证转债多 2 个百分点、最大回撤不深 3 个百分点以上、夏普不低于指数，三条都过 → 前推确认；没跑赢指数，或多赚不到 2 个百分点且夏普也更低 → 前推不成立；其余第一次判「不确定」，满 60 个月仍不满足的记「前推部分成立」。', source: 'L-093 前推 SPEC 第 5 节' },
@@ -945,7 +942,7 @@ const cbondBsdl: MonitorRecord = {
   sources: ['cbondBsdl'],
   reviews: [
     { date: '2030-01-02', label: '满 36 个月第一次判定（起点月 + 36 个月之后的第一个交易日）' },
-    { date: '2032-01-02', label: '第一次「不确定」时，满 60 个月最后一次判定' },
+    { phase: 'final', date: '2032-01-02', label: '第一次「不确定」时，满 60 个月最后一次判定' },
   ],
   rules: [
     { text: '年化至少比中证转债多 2 个百分点、最大回撤不深 3 个百分点以上、夏普不低于指数，三条都过 → 前推确认；没跑赢指数，或多赚不到 2 个百分点且夏普也更低 → 前推不成立；其余第一次判「不确定」，满 60 个月仍不满足的记「前推部分成立」。同期 L-093 双低只报告。', source: 'L-139 SPEC 第 5 节' },
@@ -1028,9 +1025,13 @@ const lvTiming: MonitorRecord = {
     const execution = obj(obj(d?.execution)?.summary)
     const corrected = num(obj(obj(execution?.strategies)?.LVF2)?.total)
     const comparison = corrected == null ? '' : `。改成第二天成交来算，累计 ${signedPct(corrected, 2)}`
-    const stateText = state
-      ? `影子${num(state.shadow) ? '持有沪深 300' : '空仓'}，息差 z ${num(state.z)?.toFixed(2) ?? '—'}，C1 下一交易日红利低波 ${pct(num(nextF2?.lv))}、沪深 300 ${pct(num(nextF2?.hs))}（不含当天可能的死叉）`
-      : ''
+    let stateText = ''
+    if (state && (state.shadow === 0 || state.shadow === 1)) {
+      stateText = `影子${state.shadow === 1 ? '持有沪深 300' : '空仓'}，息差 z ${num(state.z)?.toFixed(2) ?? '—'}，C1 下一交易日红利低波 ${pct(num(nextF2?.lv))}、沪深 300 ${pct(num(nextF2?.hs))}（不含当天可能的死叉）`
+    } else if (d?.state != null || last || summary) {
+      stateText = '影子仓位无法核对'
+      checks.push({ label: '影子信号', status: 'broken', lag: null, detail: stateText })
+    }
     return combine(checks, {
       accumulated: days.length ? `${days.length} 个交易日记账${missing.length ? `，漏记 ${missing.length} 天` : ''}` : '尚无记录',
       latest: summary
@@ -1074,7 +1075,7 @@ const turbMf: MonitorRecord = {
     { date: '2027-12', label: '满 12 个月：只描述，不判定' },
     { date: '2028-12', label: '满 24 个月：只描述，不判定' },
     { date: '2030-01', label: '满 36 个月（2027-01 至 2029-12）第一次判定' },
-    { date: '2032-01', label: '第一次「不确定」时满 60 个月（至 2031-12）最后一次判定' },
+    { phase: 'final', date: '2032-01', label: '第一次「不确定」时满 60 个月（至 2031-12）最后一次判定' },
   ],
   rules: [
     { text: '防守型：最大回撤比现行浅 ≥ 3 个百分点、年化不低于现行 − 0.5 个百分点、年化胜过同平均比例恒定缩小的现行，三条全过 → 前推确认。', source: 'L-138 SPEC 第 5.3、5.4 节' },
@@ -1135,7 +1136,7 @@ const l077k2: MonitorRecord = {
     { date: '2027-12', label: '满 12 个月：只描述，不判定' },
     { date: '2028-12', label: '满 24 个月：只描述，不判定' },
     { date: '2030-01', label: '满 36 个月（2027-01 至 2029-12）第一次判定' },
-    { date: '2032-01', label: '第一次「不确定」时满 60 个月（至 2031-12）最后一次判定' },
+    { phase: 'final', date: '2032-01', label: '第一次「不确定」时满 60 个月（至 2031-12）最后一次判定' },
   ],
   rules: [
     { text: '对持有 SPY：年化多出的百分点 − 最大回撤多出的百分点 > 0（回撤按正数量级，比 SPY 浅记负），且年化不比 SPY 少超过 1 个百分点；对现行：年化多出 − 回撤多出 > 0。三条全过 → 前推确认。', source: 'L-141 SPEC 第 5.1、5.2、5.4 节' },
@@ -1192,7 +1193,7 @@ const erpRsrs: MonitorRecord = {
   sources: ['erpRsrs'],
   reviews: [
     { date: '2029-12-07', label: '满 36 个月第一次判定（第一条不早于 2029-12-07 的记录）' },
-    { date: '2031-12-08', label: '「暂未证伪」或「不确定」时，满 60 个月最后一次判定' },
+    { phase: 'final', date: '2031-12-08', label: '「暂未证伪」或「不确定」时，满 60 个月最后一次判定' },
   ],
   rules: [
     { text: '持有遇到过 ≥ 20% 回撤，且最大回撤比持有浅 ≥ 10 个百分点、年化不比持有少 1 个百分点以上、年化胜过同平均仓位 → 前推确认；年化落后持有或同平均仓位 1 个百分点以上、或回撤比持有深 → 前推不成立；没遇到大跌的「暂未证伪」，其余「不确定」，满 60 个月再判一次。', source: 'L-140 SPEC 第 5 节' },
@@ -1215,9 +1216,13 @@ const erpRsrs: MonitorRecord = {
     const e9 = obj(strategies?.E9), rs = obj(strategies?.RSRS), h = obj(strategies?.HOLD)
     const months = num(summary?.months) ?? 0
     const late = arr(d?.days).filter(r => Array.isArray(r) && Array.isArray(r[13]) && (r[13] as unknown[]).includes('late')).length
-    const stateText = state
-      ? `RSRS ${num(state.score)?.toFixed(2) ?? '—'}（${num(state.rsrs) ? '持有' : '空仓'}），${str(state.erpMonth) ?? '—'} 股债性价比 z ${num(state.erpZ)?.toFixed(2) ?? '—'}（${num(state.cheap) ? '便宜' : '不便宜'}），目标仓位 ${num(state.signal) ? '满仓' : '空仓'}`
-      : ''
+    let stateText = ''
+    if (state && [state.rsrs, state.cheap, state.signal].every(value => value === 0 || value === 1)) {
+      stateText = `RSRS ${num(state.score)?.toFixed(2) ?? '—'}（${state.rsrs === 1 ? '持有' : '空仓'}），${str(state.erpMonth) ?? '—'} 股债性价比 z ${num(state.erpZ)?.toFixed(2) ?? '—'}（${state.cheap === 1 ? '便宜' : '不便宜'}），目标仓位 ${state.signal === 1 ? '满仓' : '空仓'}`
+    } else if (d?.state != null || last || summary) {
+      stateText = '目标仓位无法核对'
+      checks.push({ label: '仓位信号', status: 'broken', lag: null, detail: stateText })
+    }
     return combine(checks, {
       accumulated: days.length ? `${days.length} 个交易日记账${late ? `，迟写 ${late} 天` : ''}` : '尚无记录',
       latest: summary
@@ -1272,6 +1277,11 @@ export const threeMarket: MonitorRecord = {
     const fail = failed(loaded, ['threeMarket'])
     if (fail) return fail
     const d = obj(loaded.threeMarket?.data)
+    const issue = threeMarketIssue(d, marketDate('cn', now))
+    if (issue) return combine([{ label: '冻结账本', status: 'broken', detail: issue, lag: null }], {
+      accumulated: '有效月份无法核对', latest: '请核对冻结账本，暂不展示仓位', gauges: [],
+    })
+    const missing = arr(d?.missing).map(r => str(obj(r)?.month))
     const rows = arr(d?.rows).map(obj).filter((r): r is Obj => !!r)
     const current = obj(d?.current)
     const last = rows.at(-1)
@@ -1284,6 +1294,7 @@ export const threeMarket: MonitorRecord = {
     const curA = obj(obj(current?.markets)?.A)
     const curH = obj(obj(current?.markets)?.H)
     return combine(checks, {
+      notes: missing.length ? [`缺失信号月 ${missing.join('、')}，次月沿用既定仓位，不计入有效冻结月。`] : [],
       accumulated: rows.length
         ? `${rows.length} 个有效冻结月（目标 ${THREE_MARKET_MONTHS}；名义至 ${str(d?.decisionThrough) ?? '2029-11'}，顺延最晚 ${str(d?.latestSignalThrough) ?? '2031-11'}；判定 ${str(d?.firstJudge) ?? '2030-01'}～${str(d?.latestFirstJudge) ?? '2032-01'}）`
         : `尚无冻结行（${THREE_MARKET_START} 月末起写入）`,
@@ -1304,7 +1315,9 @@ export const threeMarket: MonitorRecord = {
 }
 
 export const MONITOR_RECORDS: MonitorRecord[] = [
-  macro, vt3, defensive, sector, style, late, etf, crypto, erp, gsrSilver, refill, turbMf, l077k2, limitdown, cbond, cbondBsdl, lvTiming, erpRsrs, threeMarket, factorCn, factorHk, factorUs,
+  macro, vt3, defensive, sector, style, late, etf, crypto, erp, gsrSilver,
+  ...[refill, turbMf, l077k2, limitdown, cbond, cbondBsdl].map(withDecisionReview),
+  lvTiming, withDecisionReview(erpRsrs), threeMarket, factorCn, factorHk, factorUs,
 ]
 
 /** 下一个复核日：今天及以后最早的一个（年月按当月计） */

@@ -2,6 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { Card } from '../../../components/ui'
 import { useScreen } from '../data'
+import { VERDICT_LABEL } from '../verdict'
 import {
   flagLabels, formatMcapYi, formatPeDisplay, formatRaw, SIZE_TIER_LABEL,
 } from '../screen/format'
@@ -84,7 +85,8 @@ function TopRules({ data, index }: { data: ScreenFile; index: number }): JSX.Ele
               <span>{preset.label}</span>
               <strong>
                 第 {data.rows.rank[preset.key]?.[index] ?? '—'} 名
-                <small> / 池内 {data.universe.afterSizeCut.toLocaleString('zh-CN')} 只</small>
+                <small> / 有效排名 {data.rows.rank[preset.key].filter(r => r !== null).length.toLocaleString('zh-CN')} 只</small>
+                <small> · {VERDICT_LABEL[preset.verdict]}{preset.posthoc && ' · 事后选取'}</small>
               </strong>
             </li>
           ))}
@@ -104,7 +106,7 @@ function ProfileContent({ code }: { code: string }): JSX.Element {
       <ProfileCardFrame>
         <div className="fq-pf-status" role="alert">
           <h3>基本面量化数据暂不可用</h3>
-          <p>快照还没就绪或读取失败，请稍后重试；本页其他内容不受影响。</p>
+          <p>{screen.message ?? '快照还没就绪或读取失败，请稍后重试。本页其他内容不受影响。'}</p>
         </div>
       </ProfileCardFrame>
     )
@@ -132,6 +134,7 @@ function ProfileContent({ code }: { code: string }): JSX.Element {
 
   return (
     <ProfileCardFrame description={`数据日期 ${data.asof}`}>
+      {screen.notice && <p role="status" className="fq-pf-status">{screen.notice}</p>}
       <p className="fq-pf-stock"><strong>{data.rows.name[index]}</strong><span>{code}</span></p>
       <dl className="fq-pf-summary">
         <div><dt>行业</dt><dd>{industry}</dd></div>
@@ -147,7 +150,7 @@ function ProfileContent({ code }: { code: string }): JSX.Element {
       <TopRules data={data} index={index} />
       <footer className="fq-pf-footer">
         <Link to={`/invest/fundamental-quant?sq=${encodeURIComponent(code)}&list=all&min30=1&out=1`}>在选股器查看</Link>
-        <p>规则排序用于缩小研究范围，不是买入建议；百分位是行业内位置，只作展示。</p>
+        <p>入选仅反映当期排名。研究判定可能晚于选股截面，不能作为当时的买入依据。</p>
         <p>百分位按方向处理，越高越好；行业内有效样本不足时改用全市场百分位。</p>
       </footer>
     </ProfileCardFrame>

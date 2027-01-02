@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 from typing import Literal
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import pandas as pd
 
@@ -22,36 +23,92 @@ def _times(values: pd.Series, label: str) -> pd.Series:
     return values
 
 
-def next_session(known_at: pd.Series, calendar: pd.DatetimeIndex, *, close_time: pd.Timedelta,
-                 date_only: Literal["next", "same"] = "next") -> pd.Series:
-    """这条消息最早在哪个交易日的收盘时能用。返回交易日（零点），索引不变。
+def market_time(stamps: pd.Series, *, source_tz: str, market_tz: str) -> pd.Series:
+    """将来源当地时间转成目标市场当地时间，供 parse 声明 raw_time 与构建特征使用。
 
-    零点时间戳当作「只有日期」：默认算下一交易日；date_only="same" 只在确知当天收盘前公布时用。
-    收盘那一刻及以后公布的算下一交易日。close_time 必填：各市场收盘不同，猜错就是前视。
+    只有日期的消息按来源地该日结束处理。目标地零点再由日频接口保守处理。
+    无法唯一对应一个时刻的当地时间须先核对来源。
     """
+    local = _times(stamps, "来源时间")
+    local = local.mask(local == local.dt.normalize(), local + pd.Timedelta(1, unit="D"))
+    try:
+        source, market = ZoneInfo(source_tz), ZoneInfo(market_tz)
+    except (ZoneInfoNotFoundError, ValueError, TypeError) as exc:
+        raise LabError("时区须为有效的 IANA 名称") from exc
+    zoned = local.dt.tz_localize(source, ambiguous="NaT", nonexistent="NaT")
+    if zoned.isna().any():
+        raise LabError("来源时间落在夏令时切换的重复或不存在时段，请核对时间和偏移量")
+    converted = zoned.dt.tz_convert(market).dt.tz_localize(None)
+    # 去掉目标时区后，两次重复的当地时刻将无法区分，不能用于比较先后。
+    if converted.dt.tz_localize(market, ambiguous="NaT", nonexistent="NaT").isna().any():
+        raise LabError("目标市场时间落在夏令时切换的重复时段，请先核对时间")
+    return converted
+
+
+def _cutoffs(calendar: pd.DatetimeIndex, close_time: pd.Timedelta | pd.Series) -> pd.DatetimeIndex:
+    if (not isinstance(calendar, pd.DatetimeIndex) or not len(calendar) or calendar.tz is not None
+            or calendar.hasnans or not calendar.is_unique or not calendar.is_monotonic_increasing
+            or not calendar.equals(calendar.normalize())):
+        raise LabError("交易日历须为不带时区、严格递增、无空值的非空日期序列")
+    if isinstance(close_time, pd.Series):
+        if not close_time.index.equals(calendar) or not pd.api.types.is_timedelta64_dtype(close_time):
+            raise LabError("逐日收盘时间须为以交易日历为索引的 Timedelta 序列")
+        offsets = pd.TimedeltaIndex(close_time)
+    elif isinstance(close_time, pd.Timedelta):
+        offsets = pd.TimedeltaIndex([close_time])
+    else:
+        raise LabError("收盘时间须为 Timedelta 或按交易日给出的序列")
+    if offsets.hasnans or offsets.min() <= pd.Timedelta(0) or offsets.max() >= pd.Timedelta(1, unit="D"):
+        raise LabError("收盘时间须在当天零点之后、次日零点之前")
+    return calendar + (offsets[0] if len(offsets) == 1 else offsets)
+
+
+def next_session(known_at: pd.Series, calendar: pd.DatetimeIndex, *, close_time: pd.Timedelta | pd.Series,
+                 date_only: Literal["next", "same"] = "next", funds_at: pd.Series | None = None) -> pd.Series:
+    """最早可用交易日。消息和可选的资金可用时刻都须严格早于当日收盘。
+
+    零点按只有日期处理。date_only="same" 仅在确知当天收盘前公布时用于消息，
+    不放宽到账限制。提前收市时可传入逐日收盘时间。
+    """
+    if date_only not in ("next", "same"):
+        raise LabError("date_only 只能是 next 或 same")
+    cutoffs = _cutoffs(calendar, close_time)
     known = _times(known_at, "known_at")
-    day = known.dt.normalize()
-    clock = known - day
-    late = clock >= close_time
-    if date_only == "next":
-        late |= clock == pd.Timedelta(0)
-    pos = calendar.searchsorted(day.to_numpy(), side="left")
-    is_session = day.isin(calendar).to_numpy()
-    pos = pos + (late.to_numpy() & is_session)
+
+    def earliest(stamps: pd.Series, defer_dates: bool) -> pd.Series:
+        if not defer_dates:
+            return stamps
+        return stamps.mask(stamps == stamps.dt.normalize(), stamps + pd.Timedelta(1, unit="D"))
+
+    ready = earliest(known, date_only == "next")
+    if funds_at is not None:
+        if not funds_at.index.equals(known_at.index):
+            raise LabError("资金可用时间索引须与消息逐行一致")
+        funds = earliest(_times(funds_at, "资金可用时间"), True)
+        ready = ready.where(ready >= funds, funds)
+    pos = cutoffs.searchsorted(ready.to_numpy(), side="right")
     beyond = pos >= len(calendar)
     if beyond.any():
-        raise CalendarUnknown(f"{day[beyond].min().date()} 之后的交易日不在日历里（日历止于 {calendar[-1].date()}）；"
-                              "补长日历，或先去掉这些行")
+        raise CalendarUnknown(f"{ready[beyond].min().date()} 起没有可用交易日（日历止于 {calendar[-1].date()}），请补长日历")
     return pd.Series(calendar[pos], index=known_at.index, name=known_at.name)
 
 
-def available_at(known_at: pd.Series, calendar: pd.DatetimeIndex, *, close_time: pd.Timedelta,
+def available_at(known_at: pd.Series, calendar: pd.DatetimeIndex, *, close_time: pd.Timedelta | pd.Series,
                  date_only: Literal["next", "same"] = "next") -> pd.Series:
-    """同 next_session，但返回可直接填进特征表 available_at 列的时刻。
+    """返回特征表可知时间。保留日内发布时间，不能把当天下午才发布的数值提前到凌晨。
 
-    视图把零点当作「只有日期」再顺延一天，所以这里给出当天 00:01，避免多晚一天。
+    零点按只有日期处理。为避免视图再顺延一日，可用日最早标为 00:01。
     """
-    return next_session(known_at, calendar, close_time=close_time, date_only=date_only) + pd.Timedelta(1, unit="min")
+    day = next_session(known_at, calendar, close_time=close_time, date_only=date_only)
+    floor = day + pd.Timedelta(1, unit="min")
+    # 极早收市时也不能把发布记录顺延到该日收市之后。
+    if isinstance(close_time, pd.Series):
+        close = day + close_time.reindex(pd.DatetimeIndex(day)).to_numpy()
+    else:
+        close = day + close_time
+    floor = floor.where(floor < close, day + pd.Timedelta(1, unit="ns"))
+    timed = (known_at > day) & (known_at.dt.normalize() == day)
+    return floor.where(~timed, known_at)
 
 
 def asof_join(left: pd.DataFrame, right: pd.DataFrame, *, on: str, right_on: str, by: list[str] | None = None,

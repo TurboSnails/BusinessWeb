@@ -3,7 +3,12 @@ import { render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import RefillShadowRecord, { type ShadowFile } from './RefillShadowRecord'
 
-afterEach(() => vi.unstubAllGlobals())
+import { refill, through } from '../strategy-health/managedDecisions.fixtures'
+
+afterEach(() => {
+  vi.useRealTimers()
+  vi.unstubAllGlobals()
+})
 
 function mockFile(response: Response): void {
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response))
@@ -62,6 +67,29 @@ describe('谷底回补 + 管理期货前推影子记录（L-086）', () => {
     expect(row.textContent).toContain('+1.55%')
     expect(row.textContent).toContain('-1.00%')
     expect(within(table).getByText('累计（最大回撤）')).toBeTruthy()
+  })
+
+  it('展示有完整月度证据的正式判词', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date(through + 'T18:00:00Z'))
+    mockFile(new Response(JSON.stringify(refill([0, 2, 4], [], 36))))
+    render(<RefillShadowRecord />)
+
+    const progress = await screen.findByTestId('refill-shadow-progress')
+    expect(progress.textContent).toContain('管理期货部分：36 / 36 个月（前推确认）')
+    expect(progress.textContent).toContain('回补部分：已结束 3 / 3 段（前推确认）')
+  })
+
+  it('月度收益缺行时隐藏正式判词', async () => {
+    const complete = refill([0, 2, 4], [], 36)
+    const bad = { ...complete, months: complete.months.slice(0, 1) }
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date(through + 'T18:00:00Z'))
+    mockFile(new Response(JSON.stringify(bad)))
+    render(<RefillShadowRecord />)
+
+    expect((await screen.findByRole('alert')).textContent).toContain('前推判定待核对')
+    expect(screen.queryByTestId('refill-shadow-progress')).toBeNull()
   })
 
   it('只有起点前读数时说明起点读数何时写入', async () => {

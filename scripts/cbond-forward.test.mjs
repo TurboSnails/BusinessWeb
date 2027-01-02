@@ -250,3 +250,37 @@ test('推导：满 36 个月第一次判定（未到时只给读数）', () => {
   assert.equal(early.current.verdict, undefined)
   assert.ok(early.periods.length > 10)
 })
+
+test('推导：首判不确定才进入终判，两个窗口分别执行漏记门槛', () => {
+  const cal = weekdays('2026-11-30', 1320)
+  const ends = monthEnds(cal, cal.at(-1)).slice(0, 61)
+  const prices = cal.slice(1).map((day, i) => [day, {
+    A: 100 * Math.exp(i * 0.0005 + 0.002 * Math.sin(i / 7)) * (i >= 250 && i <= 265 ? 0.8 : 1),
+  }])
+  const index = cal.map((day, i) => [day, 100 * Math.exp(i * 0.0001 + 0.007 * Math.sin(i / 9))])
+  function judge(missedRankings) {
+    const rankings = ends.filter(d => !missedRankings.includes(d)).map(rankDate => ({
+      rankDate, recordedAt: `${rankDate}T09:00:00Z`, picks: [['A', '', 100, 0, 100]],
+    }))
+    return derive({ ...emptyRecord(), rankings, prices, index, missedRankings }).decision
+  }
+
+  const stopped = judge(ends.slice(1, 8))
+  assert.equal(stopped.kind, 'first')
+  assert.equal(stopped.missed, 7)
+  assert.equal(stopped.verdict, '漏记过多，只描述不判定')
+  assert.equal(stopped.first, undefined)
+
+  const firstSix = ends.slice(1, 7)
+  const atLimit = judge([...firstSix, ...ends.slice(37, 41)])
+  assert.equal(atLimit.first.verdict, '不确定')
+  assert.equal(atLimit.kind, 'final')
+  assert.equal(atLimit.missed, 10)
+  assert.equal(atLimit.verdict, '前推部分成立')
+
+  const overLimit = judge([...firstSix, ...ends.slice(37, 42)])
+  assert.equal(overLimit.first.verdict, '不确定')
+  assert.equal(overLimit.kind, 'final')
+  assert.equal(overLimit.missed, 11)
+  assert.equal(overLimit.verdict, '漏记过多，只描述不判定')
+})

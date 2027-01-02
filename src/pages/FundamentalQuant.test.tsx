@@ -77,12 +77,23 @@ describe('基本面量化工作台外壳', () => {
   it('最上面先说这些规则有没有用，通过了才会说通过', () => {
     renderPage()
     const card = screen.getByTestId('fq-verdict')
-    expect(card.textContent).toContain('还没有一套能证明赚钱')
+    expect(card.textContent).toContain('尚无选股规则通过锁箱检验')
     cleanup()
     const presets = SCREEN_MINI.presets.map((p, i) => i === 0 ? { ...p, verdict: 'lockbox_passed' as const } : p)
     mockedScreen.mockReturnValue({ state: 'ok', data: { ...SCREEN_MINI, presets } })
     renderPage()
-    expect(screen.getByTestId('fq-verdict').textContent).toContain('有 1 套选股规则通过了检验')
+    expect(screen.getByTestId('fq-verdict').textContent).toContain('有 1 套选股规则通过了锁箱检验')
+  })
+
+  it('受限截面置顶提示，待确认的预设不冒充已经过确认的方向', () => {
+    const notice = '上月末的名单尚未更新。名单仅供历史研究。'
+    mockedScreen.mockReturnValue({ state: 'ok', data: SCREEN_MINI, notice })
+    renderPage()
+    expect(screen.getByText(notice)).toBeTruthy()
+    const card = screen.getByTestId('fq-verdict')
+    expect(card.textContent).toContain('锁箱待确认')
+    expect(card.textContent).not.toContain('方向对，证据不够')
+    expect(screen.getAllByText(/事后选取/).length).toBeGreaterThan(0)
   })
 
   it('旧 q/category 深链落到方法手册并保持筛选', () => {

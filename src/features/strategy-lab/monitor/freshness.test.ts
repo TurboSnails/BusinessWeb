@@ -63,6 +63,22 @@ describe('单个读数的状态', () => {
     expect(daily('2026-12-15').status).toBe('broken')
   })
 
+  it('拒绝不可能的观测日，已有坏记录也不能当作未开始', () => {
+    expect(daily('2026-11-31', '2026-12-07')).toMatchObject({ status: 'broken', lag: null })
+    expect(daily('2026-00-10')).toMatchObject({ status: 'broken', lag: null })
+    expect(daily('坏日期', '2026-12-07')).toMatchObject({ status: 'broken', lag: null })
+    expect(daily(null, '2026-13-01')).toMatchObject({ status: 'broken', lag: null })
+    expect(judgeLag('2026-02-29', FRESHNESS.monthly, NOW)).toMatchObject({ stale: true, lag: null })
+    expect(judgeLag('2028-02-29', FRESHNESS.monthly, new Date('2028-03-01T12:00:00Z'))).toMatchObject({ stale: false, lag: 1 })
+  })
+
+  it('交易日观测按市场当地今天判断未来，仍接受提前于采集截止落地的当天数据', () => {
+    const now = new Date('2026-11-27T01:00:00Z')
+    expect(judgeLag('2026-11-27', FRESHNESS.dailyQuote, now, 'us')).toMatchObject({ stale: true, lag: null })
+    expect(judgeLag('2026-11-27', FRESHNESS.dailyQuote, now, 'cn')).toMatchObject({ stale: false, lag: 0 })
+    expect(daily('2026-11-29')).toMatchObject({ status: 'broken', lag: null })
+  })
+
   it('月度读数按 45 天计', () => {
     const monthly = (observed: string) => readingStatus({ observed, threshold: FRESHNESS.monthly, now: NOW }).status
     expect(monthly('2026-10-31')).toBe('ok')
@@ -70,6 +86,7 @@ describe('单个读数的状态', () => {
     expect(monthly('2026-10-13')).toBe('lagging')
     expect(monthly('2026-08-30')).toBe('lagging') // 正好 90 天
     expect(monthly('2026-08-28')).toBe('broken')
+    expect(monthly('2026-11-29')).toBe('broken')
   })
 })
 
@@ -85,6 +102,26 @@ describe('按月冻结的记录', () => {
     expect(frozenStatus({ lastFrozen: '2026-12', since: '2026-12', now: new Date('2027-02-10T00:00:00Z') }).status).toBe('ok')
     expect(frozenStatus({ lastFrozen: '2026-12', since: '2026-12', now: new Date('2027-02-20T00:00:00Z') }).status).toBe('lagging')
     expect(frozenStatus({ lastFrozen: '2027-11', since: '2026-12', until: '2027-11', now: new Date('2028-06-01T00:00:00Z') }).status).toBe('ok')
+  })
+
+  it('以 UTC 月界线确认冻结，最后一期也必须等到月末过后', () => {
+    const period = { lastFrozen: '2026-12', since: '2026-12', until: '2026-12' }
+    expect(frozenStatus({ ...period, now: NOW })).toMatchObject({ status: 'broken', lag: null })
+    expect(frozenStatus({ ...period, now: new Date('2027-01-01T03:59:59+04:00') })).toMatchObject({ status: 'broken', lag: null })
+    expect(frozenStatus({ ...period, now: new Date('2027-01-01T04:00:00+04:00') })).toMatchObject({ status: 'ok', lag: null })
+    expect(frozenStatus({ ...period, until: undefined, now: NOW })).toMatchObject({ status: 'broken', lag: null })
+    expect(frozenStatus({ ...period, lastFrozen: null, now: NOW })).toMatchObject({ status: 'pending', lag: null })
+  })
+
+  it('拒绝无效月份及超出登记区间的冻结行', () => {
+    const period = { lastFrozen: '2026-10', since: '2026-10', until: '2026-11', now: NOW }
+    const badMonths = [
+      { lastFrozen: '无效月份' }, { lastFrozen: '2026-13' }, { lastFrozen: '2026-09' },
+      { lastFrozen: '2026-12', until: '2026-10' }, { since: '2026-00' }, { until: '2026-09' },
+    ]
+    for (const fields of badMonths) {
+      expect(frozenStatus({ ...period, ...fields })).toMatchObject({ status: 'broken', lag: null })
+    }
   })
 
   it('研究数据晚到的记录按写定的「3 个月仍缺则带缺项冻结」放宽', () => {

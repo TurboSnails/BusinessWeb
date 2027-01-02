@@ -53,3 +53,16 @@ it('来源读取失败只标数据待核',async()=>{
   expect(s.counts.recovery).toBeNull()
   expect(s.failed).toBe(0)
 })
+
+it('摘要与监控共用逐行校验，最新一行损坏时不把上一次信号算作正常',async()=>{
+  const now=new Date('2026-12-04T12:00Z')
+  const line=JSON.stringify({date:'2026-12-03',marketDate:'2026-12-02',close:100,ma200:90,k1Signal:'btc',k1OnTime:true})
+  const snapshot=async text=>(await builder.buildHealthAssets(async path=>{
+    if(path===SOURCES.crypto.path) return text
+    throw Error('offline')
+  },null,now)).summary
+  const clean=await snapshot(line)
+  const damaged=await snapshot(line+'\n{')
+  expect(damaged.counts.data).toBe(clean.counts.data+1)
+  expect(damaged.counts.restricted).toBe(clean.counts.restricted-1)
+})

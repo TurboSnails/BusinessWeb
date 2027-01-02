@@ -520,13 +520,12 @@ def build(market: str = MARKET) -> dict:
 
 def load_fin_pit(market: str = MARKET, items: list[str] | None = None, *, raw: bool = False) -> pd.DataFrame:
     """读点时财报长表。默认（raw=False）截掉 avail_date ≥ 锁箱起点的行（与 store.read_prices 一致）。"""
+    cut = store.lockbox_start(market)
     df = pd.read_parquet(fin_path(market))
     if items is not None:
         df = df[df["item"].isin(items)]
-    if not raw:
-        cut = store.lockbox_start(market)
-        if cut is not None:
-            df = df[df["avail_date"] < cut]
+    if not raw and cut is not None:
+        df = df[df["avail_date"] < cut]
     return df.reset_index(drop=True)
 
 

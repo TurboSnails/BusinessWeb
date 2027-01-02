@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation, useNavigate, useNavigationType, useSearchP
 import { LeadText, Page } from '../components/ui'
 import { PageTabs } from '../components/ui/PageTabs'
 import PlainCard from '../components/PlainCard'
+import { useRankingReview } from '../features/strategy-lab/useRankingReview'
 import { IN_PLAN } from '../features/strategy-lab/data/plan-use'
 import EffectiveStrategies from '../features/strategy-lab/EffectiveStrategies'
 import ResearchMap from '../features/strategy-lab/ResearchMap'
@@ -247,6 +248,8 @@ export default function StrategyLab(): JSX.Element {
   const paramTab = params.get('tab')
   const route = routeOf(paramTab, hashId)
   const { tab, topic } = route
+  const showRanking = tab === 'all' || tab === 'overview'
+  const review = useRankingReview(showRanking)
 
   // 切页签、点卡片、页内跳转都新增历史条目，返回键回到上一个页签；只有旧链接改写（下方 Navigate）用 replace
   const go = (next: Pick<LabRoute, 'tab' | 'topic'>, id?: string): void => {
@@ -307,9 +310,21 @@ export default function StrategyLab(): JSX.Element {
         <TrioNav />
       </header>
 
-      <PlainCard testId="lab-summary-card" rows={[]}
-        title={`作者的模拟方案采用了这 ${IN_PLAN.length} 项研究`}
-        action={<>今天不用根据这张研究表操作。想看作者本月怎么安排，打开<Link to="/invest/my-rules">「我的策略」</Link>。</>} />
+      {showRanking && (
+        <>
+          {review.planIssue ? (
+            <PlainCard testId="lab-summary-card" rows={[]} title="模拟方案待核对"
+              action={`${review.planIssue}。暂停展示配置，仍可查阅历史研究。`} />
+          ) : (
+            <PlainCard testId="lab-summary-card" rows={[]}
+              title={`作者的模拟方案采用了这 ${IN_PLAN.length} 项研究`}
+              action={<>今天不用根据这张研究表操作。想看作者本月怎么安排，打开<Link to="/invest/my-rules">「我的策略」</Link>。</>} />
+          )}
+          {review.needsReview && !review.loading && (
+            <p role="status" className="lab-overview__hint">部分依据待核对，相关建议已暂停。 <button className="lab-textbtn" type="button" onClick={review.retry}>重新核对登记</button></p>
+          )}
+        </>
+      )}
 
       <PageTabs<LabTab>
         label="研究库"
@@ -328,6 +343,7 @@ export default function StrategyLab(): JSX.Element {
       >
         {tab === 'overview' ? (
           <LibraryOverview
+            issueFor={review.issueFor} planIssue={review.planIssue} loading={review.loading}
             onOpen={id => go({ tab: 'all', topic: null }, `lab-rank-${id}`)}
             onAll={() => go({ tab: 'all', topic: null })}
             onForward={() => go({ tab: 'forward', topic: null })}
@@ -343,7 +359,7 @@ export default function StrategyLab(): JSX.Element {
               </div>
             </nav>
             <StrategySummary />
-            <StrategyRanking />
+            <StrategyRanking issueFor={review.issueFor} />
             <section id="lab-cards-section" className="lab-overview" aria-labelledby="lab-all-title">
               <h2 id="lab-all-title" className="lab-overview__title">每项研究的卡片</h2>
               <p className="lab-overview__hint">有结论或在审计的在上，不通过的在下，各自从新到旧。点卡片看完整研究。</p>

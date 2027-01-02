@@ -8,6 +8,8 @@
 - [本轮四市场公司价格明细](research/company-price-audit-2026-10-23.csv)：1,299 条来源记录（us 294 / cn 811 / hk 127 / adr 67），含价格、行情日、核验时间、来源、行情日口径与可交易性标记。
 - 历史证据保留：[2026-10-13 盘点](research/data-freshness-audit-2026-10-13.md)、[2026-10-13 更新结果](research/data-refresh-2026-10-13.md)、[2026-10-13 价格明细](research/company-price-audit-2026-10-13.csv)、[2026-10-20 刷新经验](#2026-10-20-刷新经验)。
 
+- [港股通南向持股与月初名单](research/SOUTHBOUND-ARCHIVE.md)仅保存在研究机。运行 `npm run research:southbound -- audit` 核对首次持股存档和缺日。
+
 ## 如何判断过期
 
 维护时分开记录 **研究日期、报价时间、报告期末、披露日、实际核验时间、下次检查日**。文件修改时间、Git 提交时间和 `generatedAt/asOf` 都不能代替字段本身的数据日期。
@@ -24,6 +26,14 @@
 **统一文件外壳（2026-12-01 起）**：`public/data` 文件顶层带 `schemaVersion / source / asOf / generatedAt / frequency / expectedLagDays / calendar / units / currency / status`，规范写在 [datasetEnvelope.ts](../src/utils/datasetEnvelope.ts) 文件头。外壳的 `asOf` 由生产脚本从载荷里的真实观测日期推算（例如公司库取最新 `marketRefresh.priceDate`），不是生成时间。原本是对象的文件把外壳并列在顶层；数组、映射文件（cn/hk/us/adr、lynch、kpl-stock-*）的载荷放进 `data`。各文件的频率、日历、允许滞后、单位登记在 [dataset-specs.mjs](../scripts/lib/dataset-specs.mjs)，生产脚本用 `writeDatasetFile()` 写，Python 用 [dataset_envelope.py](../scripts/dataset_envelope.py) 沿用原外壳；读取一律经 `unwrapDataset` / `datasetPayload`（旧文件照常读）。前端用 `loadDataset(name, schema)` 读并把新鲜度交给 `PageDataFreshness`。规则调整后用 `node scripts/migrate-dataset-envelope.mjs` 统一重写，`--check` 只检查。巡检 `checkEnvelopes` 会自动覆盖所有带外壳的文件。
 
 现有量化规则：公司价格超过 **7 个自然日**才触发提示，见 [priceAnchor.ts](../src/features/dcf/priceAnchor.ts)；宏观使用 [quality.ts](../src/features/macro/quality.ts) 的逐指标阈值。提示未超期也不等于价格实时可用。月度指标日期通常代表统计月份，季度指标代表报告期间；阈值越界只表示需要查新，不证明源已经发布下一期。交易日判断以市场日历和接口实际行情日期为准，不按自然日机械补档。
+
+## 2027-01-01 前推记录核对
+
+监控页、月报与健康摘要共用 [输入检查](../src/features/strategy-lab/monitorReading.ts)。整份文件读取失败、逐行留档中有坏行，或一条策略解析出错时，对应记录显示中断，其他记录继续核对。交易日读数按市场当地日期检查，月度影子记录只接受已结束的 UTC 月份。正常更新只说明最近的记录按时到达，历史断档仍要保留。
+
+- L-039 分开统计留档天数和按时取得的均线信号。若当日收盘缺失或读数迟到，沿用最近可核对的按时状态，并注明来源日。缺失的日子不补写。2026-12-03 的留档缺口对应 2026-12-02 的收盘。
+- L-110 和 L-140 的仓位状态必须是数字 0 或 1，缺失时不能按空仓展示。
+- L-117 按北京时间核对连续的信号月份。成功冻结月必须有两地各四张票、正式宏观档位和匹配的次月目标权重。缺失月沿用上次成功冻结的权重，首次成功前用 43/36/21。缺失月不计入 36 个有效月。发生冲突时保留原档，停止续写与进度展示。
 
 ## 2026-12-28 盘点：两处采集缺陷与一处来源拒绝
 
@@ -209,18 +219,19 @@ PEP最新Q3、官方事件日历、8项ETF费用／规则及纳指QQQ持仓代�
 
 ## 基本面量化月度刷新
 
-在下个月第一个交易日收盘后，用有完整 A 股因子数据包的本机运行。先看行情计划，再补到目标交易日，确认更新报告的覆盖区间和跳过明细。
+用有完整 A 股因子数据包的本机运行。先看行情计划，再补到目标交易日，确认更新报告的覆盖区间和跳过明细。沿用下月第一个交易日收盘后的刷新流程时，首次冻结的名单只供回填复盘。若要完整跟踪下月，须在本月末收盘且行情齐全后、北京时间跨月前执行以下步骤。
 
 ```bash
 cd research-py
 uv run python -m factorlab.sources.cn_update --dry-run
 uv run python -m factorlab.sources.cn_update --until YYYY-MM-DD --resume
 uv run python -m factorlab.fq_site all
-uv run pytest -q tests/test_fq_site.py
+uv run pytest -q tests/test_fq_site.py tests/test_fq_forward.py tests/test_fq_publication.py
 ```
 
 - 行情更新可能耗时数小时。中断后沿用同一截止日期和 `--resume` 可以复用请求缓存。保留已冻结的财报和股本数据，避免全量重抓。
-- 导出后检查 `public/data/fundamental-quant/` 三个 JSON 的日期、更新提示和前推记录。行情未覆盖月末时，页面会标出回退日期。前推名单首次写入即冻结，发现旧名单或旧收益发生变化时脚本会报错。
+- 若已在月末冻结，等 UTC 月份结束且核对行情完整后，在 `research-py/` 运行 `uv run python -m factorlab.fq_site forward` 补记上月结果。同一名单保留首次冻结时间。
+- 导出后检查 `public/data/fundamental-quant/` 三个 JSON 的日期、更新提示和前推记录。首期允许使用行情回退日，以后前推只接收完整交易月末。行情不齐时可单独用 `screen` 输出带限制说明的截面。不要把回退日改成月末或回填冻结时间。
 - 确认登记簿只追加本次截面读取事件。月度提交包含三个站点数据文件及相应的审计记录。正式预注册前推由既有流程独立维护，站点只转录已记账读数。
 
 ## 抓数脚本 HTTP 约定

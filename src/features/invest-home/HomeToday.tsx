@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { Activity, ChevronRight, PieChart, SlidersHorizontal } from 'lucide-react'
 import { riskUrl } from '../portfolio-risk/healthModel'
 import { useDailyTasks } from './DailyTasks'
-import { dailyHero } from './dailyHero'
+import { taskSummary, dailyHero } from './dailyHero'
 import { HomeTodayFrame } from './HomeTodayFrame'
 import { useDailyOwner } from './useDailyOwner'
 import { useLocalDay } from './useLocalDay'
@@ -17,7 +17,7 @@ function Card({ day }: { day: string }) {
       {hero.rest.length > 0 && (
         <Link className="dc-rest" to="/invest/daily">
           <b>另外留意</b>
-          <span>{hero.rest.map(t => t.title).join('；')}</span>
+          <span>{taskSummary(hero.rest)}</span>
           <ChevronRight size={16} aria-hidden="true" />
         </Link>
       )}

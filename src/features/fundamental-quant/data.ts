@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { loadDataJson } from '../../utils/dataJson'
-import type { EvidenceFile, ForwardFile, ScreenFile } from './types'
+import { DatasetLoadError, loadDataset } from '../../utils/dataJson'
+import { checkedFile, type FqFiles } from './integrity'
 
 /** 三份数据文件（public/data/fundamental-quant/*），契约见 ./types.ts */
 export const FQ_FILES = {
@@ -9,23 +9,29 @@ export const FQ_FILES = {
   forward: 'fundamental-quant/forward-cn.json',
 } as const
 
-export type FqLoad<T> = { state: 'loading' } | { state: 'error' } | { state: 'ok'; data: T }
+export type FqLoad<T> = { state: 'loading' } | { state: 'error'; message?: string } | { state: 'ok'; data: T; notice?: string }
 
-const SCHEMA = { screen: 'fq-screen-cn/1', evidence: 'fq-evidence-cn/1', forward: 'fq-forward-cn/1' } as const
-
-function useFqFile<T extends { schema: string }>(kind: keyof typeof FQ_FILES): FqLoad<T> {
-  const [load, setLoad] = useState<FqLoad<T>>({ state: 'loading' })
+function useFqFile<K extends keyof FqFiles>(kind: K): FqLoad<FqFiles[K]> {
+  const [load, setLoad] = useState<FqLoad<FqFiles[K]>>({ state: 'loading' })
   useEffect(() => {
     const controller = new AbortController()
-    loadDataJson<T>(FQ_FILES[kind], { signal: controller.signal })
-      // 静态托管对缺失文件可能回退 index.html（200）：按 schema 判断，不认就当错误
-      .then(body => setLoad(body && body.schema === SCHEMA[kind] ? { state: 'ok', data: body } : { state: 'error' }))
-      .catch(() => { if (!controller.signal.aborted) setLoad({ state: 'error' }) })
+    const { signal } = controller
+    const invalid = '数据未通过研究记录或日期校验，已暂停展示这份文件。'
+    loadDataset<FqFiles[K]>(FQ_FILES[kind], null, { signal }).then(result => {
+      if (signal.aborted) return
+      try {
+        setLoad({ state: 'ok', ...checkedFile(kind, result) })
+      } catch {
+        setLoad({ state: 'error', message: invalid })
+      }
+    }, error => {
+      if (!signal.aborted) setLoad({ state: 'error', message: error instanceof DatasetLoadError && error.kind === 'invalid' ? invalid : undefined })
+    })
     return () => controller.abort()
   }, [kind])
   return load
 }
 
-export const useScreen = (): FqLoad<ScreenFile> => useFqFile<ScreenFile>('screen')
-export const useEvidence = (): FqLoad<EvidenceFile> => useFqFile<EvidenceFile>('evidence')
-export const useForward = (): FqLoad<ForwardFile> => useFqFile<ForwardFile>('forward')
+export const useScreen = () => useFqFile('screen')
+export const useEvidence = () => useFqFile('evidence')
+export const useForward = () => useFqFile('forward')

@@ -58,7 +58,7 @@ export function parseTencentQuote(fields) {
   if (!Array.isArray(fields) || fields.length < 82) throw new Error('腾讯行情字段不足（不是基金行情，或字段位置变了）')
   const t = String(fields[30] ?? '')
   const date = /^\d{14}$/.test(t) ? `${t.slice(0, 4)}-${t.slice(4, 6)}-${t.slice(6, 8)}` : null
-  const hhmmss = /^\d{14}$/.test(t) ? Number(t.slice(8)) : null
+  const hhmmss = /^\d{8}(?:[01]\d|2[0-3])[0-5]\d[0-5]\d$/.test(t) ? Number(t.slice(8)) : null
   // 字段 3 是「最新价」，收盘后才等于收盘价；盘中不能当收盘
   const last = num(fields[3])
   const iopv = num(fields[78])
@@ -124,15 +124,14 @@ export function parseSinaKline(body) {
 }
 
 /**
- * 备用日线没有「收盘后」标记：北京时间当天 15:00 前，把日期等于当天的那根（盘中未收盘）剔掉。
+ * 两家日线共同核对采集时点。不能靠行情最新一笔的日期判断，因为它可能缺失或仍是上一日。
  * now 是 Date；北京 = UTC+8，无夏令时。
  */
 export function dropUnsettledBar(daily, now = new Date(), { closeHHMM = 1500 } = {}) {
   const bj = new Date(now.getTime() + 8 * 3600_000)
   const today = bj.toISOString().slice(0, 10)
   const hhmm = bj.getUTCHours() * 100 + bj.getUTCMinutes()
-  if (hhmm >= closeHHMM || daily.at(-1)?.[0] !== today) return daily
-  return daily.slice(0, -1)
+  return daily.filter(row => row[0] < today || (row[0] === today && hhmm >= closeHHMM))
 }
 
 /** 新浪基金净值 CaihuiFundInfoService.getNav → [{ date, nav }]，日期升序（jjjz = 单位净值） */

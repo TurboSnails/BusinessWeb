@@ -1,20 +1,26 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { marketDate } from '../../../../scripts/lib/trading-calendar.mjs'
+import { loadDataSlice } from '../../../utils/dataSlice'
 import { loadDataJson } from '../../../utils/dataJson'
 import { datasetFreshness, parseDatasetMeta } from '../../../utils/datasetEnvelope'
 
 // undefined 表示请求仍在进行，null 表示读取失败或关键字段不完整。
-export function useRuleFile<T>(path: string | null, fetcher?: typeof fetch, attempt = 0) {
-  const [file, setFile] = useState<T | null>()
+export function useRuleFile<T>(path: string | null, fetcher?: typeof fetch, attempt = 0, latestSlice = false) {
+  const key = useMemo(() => ({ path, fetcher, attempt, latestSlice }), [path, fetcher, attempt, latestSlice])
+  const [file, setFile] = useState<{ key: typeof key; data: T | null }>()
   useEffect(() => {
     let alive = true
-    setFile(undefined)
+    const { path, fetcher, attempt, latestSlice } = key
     if (!path) return
-    loadDataJson<T>(path, { fetcher, fresh: attempt > 0, timeoutMs: 15_000 })
-      .then(body => { if (alive) setFile(body ?? null) })
-      .catch(() => { if (alive) setFile(null) })
+    const options = { fetcher, fresh: attempt > 0, timeoutMs: 15_000 }
+    const request = latestSlice
+      ? loadDataSlice<T>(path.replace(/\.json$/, '-latest.json'), path, body => !!body.latest && parseDatasetMeta(body).success, options)
+      : loadDataJson<T>(path, options)
+    request.then(body => { if (alive) setFile({ key, data: body ?? null }) })
+      .catch(() => { if (alive) setFile({ key, data: null }) })
     return () => { alive = false }
-  }, [path, fetcher, attempt])
-  return file
+  }, [key])
+  return file?.key === key ? file.data : undefined
 }
 
 export function quality(file: unknown) {
@@ -36,6 +42,12 @@ export function lastReading(file?: RefillFile | null) {
     ![w.eq, w.mf, w.cash].every(n => Number.isFinite(n) && n >= 0 && n <= 1) ||
     Math.abs(w.eq + w.mf + w.cash - 1) > 1e-6) return null
   return r
+}
+
+/** 读数对应上月收盘，配置只在纽约的目标月内有效。 */
+export function currentRefill(file: RefillFile | null | undefined, now: Date) {
+  const reading = lastReading(file)
+  return reading?.next?.t === marketDate('us', now).slice(0, 7) ? reading : null
 }
 
 /** 定档前后两个月规则③实际给出的股票比例；档位没变时，补仓开始或结束也会让它变 */

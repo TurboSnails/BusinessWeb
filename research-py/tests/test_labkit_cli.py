@@ -102,6 +102,8 @@ def test_end_to_end_and_violations_with_fake_engine(lab, tmp_path, capsys):
     k = FakeKernel()
     study = end_to_end(lab, tmp_path, capsys, k, replicate=echo)
     name = study.dir.name
+    code, out = call(lab, capsys, k, "replicate", name)
+    assert code == EXIT_OK and "已核对 4 个汇总数" in out and "未核对" in out and "@late" in out
     # 复算不一致 → 4；导入主实现 → 3；之后都不能判定
     p = study.dir / "replicate.py"
     good = p.read_text()
@@ -132,6 +134,80 @@ def test_run_before_freeze_and_results_before_freeze(lab, tmp_path, capsys):
     save(lab)
     code, out = call(lab, capsys, k, "freeze", study.dir.name)
     assert code == EXIT_REFUSED and "已有结果" in out
+
+
+def test_preflight_stops_wrong_first_decision_and_freezes_coverage(lab, tmp_path, capsys):
+    k = S.Kernel()
+    study = start(lab, tmp_path, capsys, k, until="2006-02-28")
+    name = study.dir.name
+    study.entry.write_text(study.entry.read_text().replace(
+        "SPEC = StudySpec(", 'SPEC = StudySpec(expected_first_decision="2006-01-31", lookahead_mode="full",'))
+    code, out = call(lab, capsys, k, "check", name)
+    assert code == EXIT_REFUSED and "首次决策日" in out and not LEAK.search(out)
+    assert "2006-01-31" in out and "2005-12-30" in out
+    assert call(lab, capsys, k, "register", name)[0] == EXIT_OK
+    save(lab)
+    code, out = call(lab, capsys, k, "freeze", name)
+    assert code == EXIT_REFUSED and "首次决策日" in out and not LEAK.search(out)
+    assert not (study.dir / "FREEZE.json").exists() and not (study.dir / "runs").exists()
+    study.entry.write_text(study.entry.read_text().replace("2006-01-31", "2005-12-30"))
+    save(lab)
+    code, out = call(lab, capsys, k, "freeze", name)
+    assert code == EXIT_OK, out
+    notes = S.read_freeze(study)["check"]["reminders"]
+    assert any("从 parse 开始" in line for line in notes)
+    assert any("首次决策日" in line and "2005-12-30" in line for line in notes)
+    assert any("逐个决策日" in line for line in notes)
+    assert not LEAK.search(" ".join(notes))
+
+
+@pytest.mark.parametrize("violation", ["plan", "parse", "imported"])
+def test_check_and_freeze_reject_conflicting_plan_or_future_rows(lab, tmp_path, capsys, violation):
+    kernel = S.Kernel()
+    study = start(lab, tmp_path, capsys, kernel, until="2006-01-05")
+    name = study.dir.name
+    day = "2006-01-03" if violation == "plan" else "2005-12-30"
+    study.plan.write_text(study.plan.read_text() + f"\n- 首次决策日：{day}\n")
+    source = study.entry.read_text().replace("SPEC = StudySpec(", 'SPEC = StudySpec(expected_first_decision="2005-12-30",')
+    if violation == "parse":
+        source = source.replace('pd.read_csv(paths["prices.csv"], parse_dates=["date"])',
+                                'pd.read_csv(paths["prices.csv"], parse_dates=["date"]).assign(s=lambda x: x.close.shift(-1))')
+    elif violation == "imported":
+        (study.dir / "preprocess.py").write_text("def enrich(table):\n    return table.assign(s=table.close.shift(-1))\n")
+        source = "import preprocess as prep\n" + source.replace('pd.read_csv(paths["prices.csv"], parse_dates=["date"])',
+                                                              'prep.enrich(pd.read_csv(paths["prices.csv"], parse_dates=["date"]))')
+    study.entry.write_text(source)
+    for step in ("check", "freeze"):
+        if step == "freeze":
+            assert call(lab, capsys, kernel, "register", name)[0] == EXIT_OK
+            save(lab)
+        code, out = call(lab, capsys, kernel, step, name)
+        assert code == EXIT_REFUSED and not LEAK.search(out), out
+        if violation == "plan":
+            assert "首次决策日" in out and day in out and "2005-12-30" in out
+        else:
+            assert "parse" in out and "shift" in out and "build_panel" in out
+            if violation == "imported":
+                assert "preprocess.py 第 2 行" in out
+        assert not (study.dir / "FREEZE.json").exists() and not (study.dir / "runs").exists()
+
+
+def test_freeze_rejects_parse_cache_even_when_first_target_date_matches(lab, tmp_path, capsys):
+    kernel = S.Kernel()
+    study = start(lab, tmp_path, capsys, kernel, until="2006-01-05")
+    name = study.dir.name
+    source = study.entry.read_text().replace(
+        "def parse(paths):", """last_close = None
+def parse(paths):
+    global last_close
+    last_close = pd.read_csv(paths["prices.csv"])["close"].iloc[-1]""")
+    study.entry.write_text(source.replace("close.iloc[-1] > close.mean()", "last_close is not None and last_close > 0")
+                           .replace("SPEC = StudySpec(", 'SPEC = StudySpec(expected_first_decision="2005-12-30",'))
+    assert call(lab, capsys, kernel, "register", name)[0] == EXIT_OK
+    save(lab)
+    code, out = call(lab, capsys, kernel, "freeze", name)
+    assert code == EXIT_REFUSED and "parse" in out and "2005-12-30" in out and "decide" in out, out
+    assert not LEAK.search(out) and not (study.dir / "FREEZE.json").exists()
 
 
 def test_real_engine_end_to_end(lab, tmp_path, capsys):
@@ -185,6 +261,8 @@ def test_real_forward_continues_and_reports_revisions(lab, tmp_path, capsys, mon
     study = start(lab, tmp_path, capsys, FakeKernel(), until="2008-12-30")
     k, name = S.Kernel(), study.dir.name
     monkeypatch.setattr(S, "_require_frozen", lambda _: {})                 # 冻结另有测试，这里只看前推
+    freeze = study.dir / "FREEZE.json"
+    freeze.write_text("{}")
     fresh = tmp_path / "fresh"
     fresh.mkdir()
     (fresh / "calendar.csv").write_bytes((tmp_path / "calendar.csv").read_bytes())
@@ -196,12 +274,25 @@ def test_real_forward_continues_and_reports_revisions(lab, tmp_path, capsys, mon
 
     code, out = forward(px[px["date"] < "2008-10-10"], "--start", "2008-06-02")
     assert code == EXIT_OK and "推进到 2008-10-09" in out, out
+    history = study.dir / "forward"
+    before = {f.name: f.read_bytes() for f in history.iterdir()}
+    freeze.write_text('{"revision": 1}')
+    code, out = forward(px)
+    assert code == EXIT_FROZEN and "freeze_sha256" in out, out
+    assert {f.name: f.read_bytes() for f in history.iterdir()} == before
+    freeze.write_text("{}")
+    p = study.dir / "study_def.py"
+    original = p.read_text()
+    p.write_text(original.replace("> close.mean() else {}", "<= close.mean() else {}"))
+    code, out = forward(px)
+    assert code == EXIT_FROZEN and "规则" in out, out
+    assert {f.name: f.read_bytes() for f in history.iterdir()} == before
+    p.write_text(original)
     code, out = forward(px)                                                # 第二次不用再给起始日
     assert code == EXIT_OK and "推进到 2008-12-31" in out and "没有发现改动" in out, out
     code, out = forward(px.assign(close=px["close"].where(px["date"] != "2008-06-30", px["close"] * 1.01)))
     assert code == EXIT_OK and "数据修订" in out, out                       # 数据商改旧价：报告，但不算违规
     assert "次因旧数据被改过没法核对" in out, out                             # 没核对到的次数要说出来
-    p = study.dir / "study_def.py"
     p.write_text(p.read_text().replace("> close.mean() else {}", "<= close.mean() else {}"))
     code, out = forward(px)
     assert code == EXIT_FROZEN and "规则" in out, out

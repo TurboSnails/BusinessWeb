@@ -15,8 +15,9 @@ export function StrategyChart({ title, lines, percent = false }: {
   percent?: boolean
 }): JSX.Element {
   const [boxRef, measured] = useElementWidth<HTMLElement>(FALLBACK_W)
-  const dates = lines[0]?.points.map(point => point.date) ?? []
-  const values = lines.flatMap(line => line.points.map(point => point.value)).filter(Number.isFinite)
+  const available = lines.filter(line => line.points.length > 0)
+  const dates = available[0]?.points.map(point => point.date) ?? []
+  const values = available.flatMap(line => line.points.map(point => point.value)).filter(Number.isFinite)
   if (dates.length === 0 || values.length === 0) return <p className="fq-st-chart-empty">暂无可比较的序列。</p>
   let min = Math.min(...values)
   let max = Math.max(...values)
@@ -36,7 +37,7 @@ export function StrategyChart({ title, lines, percent = false }: {
   return (
     <figure className="fq-st-chart" ref={boxRef}>
       <figcaption>{title}</figcaption>
-      <div className="fq-st-legend">{lines.map(line => <span key={line.label}><svg className="fq-st-swatch" width="14" height="4" aria-hidden="true"><line x1="0" x2="14" y1="2" y2="2" className={line.className} strokeWidth="3" /></svg>{line.label}</span>)}</div>
+      <div className="fq-st-legend">{available.map(line => <span key={line.label}><svg className="fq-st-swatch" width="14" height="4" aria-hidden="true"><line x1="0" x2="14" y1="2" y2="2" className={line.className} strokeWidth="3" /></svg>{line.label}</span>)}</div>
       <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={title} preserveAspectRatio="xMidYMid meet">
         <line x1={left} x2={width - right} y1={top} y2={top} className="fq-st-grid" />
         <line x1={left} x2={width - right} y1={height - bottom} y2={height - bottom} className="fq-st-grid" />
@@ -44,9 +45,10 @@ export function StrategyChart({ title, lines, percent = false }: {
         <text x={left - 8} y={top + 4} textAnchor="end">{format(max)}</text>
         <text x={left - 8} y={height - bottom + 4} textAnchor="end">{format(min)}</text>
         <text x={left} y={height - 13}>{dates[0]}</text>
-        <text x={width - right} y={height - 13} textAnchor="end">{dates[dates.length - 1]}</text>
-        {lines.map(line => {
+        {dates.length > 1 && <text x={width - right} y={height - 13} textAnchor="end">{dates[dates.length - 1]}</text>}
+        {available.map(line => {
           const path = line.points.map((point, index) => `${index === 0 ? 'M' : 'L'}${x(index).toFixed(2)},${y(point.value).toFixed(2)}`).join(' ')
+          if (line.points.length === 1) return <circle key={line.label} cx={x(0)} cy={y(line.points[0].value)} r="3" className={line.className} />
           return <path key={line.label} d={path} className={line.className} fill="none" strokeWidth="2" vectorEffect="non-scaling-stroke" />
         })}
       </svg>

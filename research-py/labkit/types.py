@@ -9,8 +9,10 @@
 
 from __future__ import annotations
 
+import math
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
+from datetime import date
 from typing import Any, Literal, Protocol, runtime_checkable
 
 import numpy as np
@@ -142,7 +144,7 @@ class Panel:
 class KnownAt:
     """原始表里哪一列说明「何时可知」，以及只有日期时怎么算。
 
-    close = 当天收盘即知（行情）；next_session = 只有公告日期，下一交易日才可见。带时刻的值按时刻算，与 rule 无关。
+    close 表示行情在收盘即知。next_session 用于公告，只有日期时下一交易日才可见，带时刻时须严格早于收盘。
     """
 
     column: str
@@ -296,7 +298,10 @@ class Verdict:
 
 # ---------------------------------------------------------------- 研究目录的入口
 class StudyContext(Protocol):
-    """交给 StudySpec.extra 的只读上下文：主结果与重跑手段，供研究自己的附加检验用。"""
+    """交给 StudySpec.extra 的只读上下文，供事后汇总与附加检验用。
+
+    rerun 复用成交与记账规则。调用方传入的目标如何生成，不在主策略的前视重放范围内。
+    """
 
     panel: Panel
     config: RunConfig
@@ -306,6 +311,10 @@ class StudyContext(Protocol):
 
     def rerun(self, targets: Mapping[pd.Timestamp, Mapping[str, float]], *, start: str | None = None,
               end: str | None = None, cost_scale: float = 1.0) -> Result: ...      # 即 run_targets，决策日 → 目标权重
+
+
+def valid_tolerance(value: Any) -> bool:
+    return type(value) in (float, int) and value >= 0 and math.isfinite(value)
 
 
 @dataclass(frozen=True)
@@ -326,3 +335,20 @@ class StudySpec:
     replicate_tol: float                   # 第二实现与主结果允许的最大绝对差；标量与日净值共用
     checks: tuple[Check, ...] = ()         # 附加条件，按顺序判断
     extra: Callable[[StudyContext], Mapping[str, float]] | None = None         # 返回值并入指标，名字以 e. 开头
+    expected_first_decision: str | None = None   # 首次给出目标（含全现金），可能早于 start
+    lookahead_mode: Literal["auto", "full"] = "auto"
+
+    def __post_init__(self) -> None:
+        if not valid_tolerance(self.replicate_tol):
+            raise ValueError("replicate_tol 必须是有限的非负数")
+        if self.lookahead_mode not in ("auto", "full"):
+            raise ValueError("lookahead_mode 只能是 auto 或 full")
+        if self.expected_first_decision is not None:
+            try:
+                if date.fromisoformat(self.expected_first_decision).isoformat() != self.expected_first_decision:
+                    raise ValueError
+            except (ValueError, TypeError):
+                raise ValueError("expected_first_decision 要写成 YYYY-MM-DD 的真实日期") from None
+            # 预备期可在 start 之前给出目标，end 之后的目标不可能进入完整基线。
+            if pd.Timestamp(self.expected_first_decision) > pd.Timestamp(self.end):
+                raise ValueError(f"首次决策日 {self.expected_first_decision} 不能晚于研究结束日 {self.end}")

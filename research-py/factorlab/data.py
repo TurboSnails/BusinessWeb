@@ -20,7 +20,7 @@ from dataclasses import dataclass
 
 import pandas as pd
 
-from . import guard, store
+from . import guard, lockbox_config, store
 from .guard import Lockbox, TrialLedger, UnsealToken, split_codes, truncate_panel, verify_prereg
 
 DERIVED = {"open_adj": ("open", "close", "close_adj")}
@@ -72,6 +72,7 @@ def add_open_adj(panel: dict) -> dict:
 def window(market: str, mode: str = "explore", token: UnsealToken | None = None, prereg: str | None = None,
            repo=None, lockbox: Lockbox | None = None) -> tuple[pd.Timestamp | None, tuple | None]:
     """该模式下的（可见上界（不含），被删区间）。forward 先核验预注册提交。"""
+    lockbox_config.validate_market(market)
     lockbox = lockbox or Lockbox()
     prereg_ok = False
     if mode == "forward":

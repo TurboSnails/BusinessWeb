@@ -32,6 +32,6 @@ export const strategyScreenFixture: ScreenFile = {
   presets: [{
     key: 'cn_multi4', label: '惊喜 + 换手稳定 + 价值', short: '惊喜换手价值',
     components: [{ factor: 'test_a', sign: 1, label: '数据成分甲' }, { factor: 'test_b', sign: -1, label: '数据成分乙' }],
-    round: '测试', verdict: 'lockbox_pending', verdictNote: '测试', verdictSource: '测试', verdictMetric: 'tmu_ew', posthoc: true,
+    round: '测试', verdict: 'reference', verdictNote: '测试', verdictSource: 'test', verdictMetric: 'tmu_cap', posthoc: true,
   }],
 }

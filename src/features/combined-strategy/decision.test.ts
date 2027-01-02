@@ -5,7 +5,7 @@ import reliability from '../../../docs/research/reliability-audit-2026-12-05/res
 import { MONITOR_RECORDS } from '../strategy-lab/monitor/records'
 import { PLAN, RANKING } from '../strategy-lab/data/strategy-ranking'
 import {
-  BEAR_RECORD, DOWNGRADE_NOTE, DOWNGRADE_RULES, MONTHLY_GAP_PP, SATELLITE_MAX_PCT, SINCE_2015_GAP_PP, V22_RELIABILITY,
+  BEAR_RECORD, DOWNGRADE_NOTE, DOWNGRADE_RULES, MONTHLY_GAP_PP, SATELLITE_MAX_PCT, V22_DAILY, V22_RELIABILITY,
   changeTimeline, firstDecision, monthText,
 } from './decision'
 
@@ -14,10 +14,12 @@ const read = (rel: string): string => readFileSync(resolve(root, rel), 'utf8')
 const v22 = RANKING.find(r => r.id === 'v22')
 
 describe('决定页读数：写在研究文字里的数字和出处逐字一致', () => {
-  it('按月约少 1.2、6 次熊市有效 4 次、2015 年起每年少 3.7：都来自综合排名 v22 一行', () => {
-    expect(v22?.objective).toContain(`约少 ${MONTHLY_GAP_PP}`)
+  it('按月差额来自 L-142，熊市次数来自综合排名，2015 年起按日差额来自 L-157', () => {
+    expect(read('docs/research/objective-rescore-2026-12-06/RESULTS.md')).toContain(`月末成交）约少 ${MONTHLY_GAP_PP} 个百分点`)
     expect(v22?.verdict).toContain(`历史 ${BEAR_RECORD.events} 次熊市有效 ${BEAR_RECORD.effective} 次`)
-    expect(v22?.numbers).toContain(`每年少 ${SINCE_2015_GAP_PP}`)
+    const { cagr, benchmark, d_cagr } = V22_DAILY.since2015
+    expect(d_cagr).toBeCloseTo(cagr - benchmark, 6)
+    expect(d_cagr).toBe(-0.036593)
   })
 
   it('卫星上限 5% 来自示例组合', () => {

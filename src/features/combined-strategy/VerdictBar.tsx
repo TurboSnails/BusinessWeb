@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import type { Stage } from '../macro/stages'
 import { useEquityCapInput } from '../macro-posture/composite/useEquityCapInput'
 import { resolveExecutable, tierLabel } from './labels'
-import { nyClock } from './qqqRisk'
 import { beijingToday, monthText, officialFreshness, pendingOfficialMonth } from './freshness'
 import { useCombinedStrategy } from './load'
 import '../../styles/verdict-bar.css'
@@ -54,9 +53,8 @@ export default function VerdictBar({ stage, hideStage = false, fetcher, today }:
     cap,
   })
   const officialMonth = state.data.current.official?.tier ? state.data.current.official.month : null
-  const marketDay = today ?? nyClock(new Date()).date
   const freshness = officialFreshness(officialMonth, today ?? beijingToday())
-  const pending = pendingOfficialMonth(state.data.current.official, marketDay)
+  const pending = pendingOfficialMonth(state.data.current.official, today ?? new Date(), state.data.generatedAt)
   const confirmed = pending === null
   const instruction = pending === null ? executable.text : `等待${monthText(pending)}底正式定档，暂不给本月目标比例。`
   const stageLine = stage

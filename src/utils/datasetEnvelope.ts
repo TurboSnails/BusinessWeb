@@ -19,6 +19,8 @@
 //
 // 过渡期读取方一律经 unwrapDataset：有外壳返回 { meta, data }，旧文件（没有外壳）meta 为 null、data 为原样。
 // 生产脚本用 scripts/lib/dataset-envelope.mjs 写外壳，两边的识别规则由测试对齐。
+import { isCalendarDate } from './marketTimestamp.ts'
+export { isCalendarDate, isMarketTimestamp } from './marketTimestamp.ts'
 import { addDays, daysBetween, latestReadySession, marketDate, tradingDaysBetween } from '../../scripts/lib/trading-calendar.mjs'
 
 export const DATASET_FREQUENCIES = ['intraday', 'daily', 'weekly', 'monthly', 'quarterly', 'annual', 'irregular', 'static'] as const
@@ -30,14 +32,6 @@ export type DatasetFrequency = typeof DATASET_FREQUENCIES[number]
 export type DatasetCalendar = typeof DATASET_CALENDARS[number]
 export type DatasetMarket = typeof DATASET_MARKETS[number]
 export type DatasetStatus = typeof DATASET_STATUSES[number]
-
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
-
-export function isCalendarDate(value: unknown): value is string {
-  if (typeof value !== 'string' || !ISO_DATE.test(value)) return false
-  const time = Date.parse(`${value}T00:00:00.000Z`)
-  return !Number.isNaN(time) && new Date(time).toISOString().slice(0, 10) === value
-}
 
 // 外壳校验手写、不用 zod：本模块经 utils/dataJson 进入所有页面的入口包，zod（约 94 KB）会随之进首屏。
 // 语义与原 zod schema 逐条一致（缺字段即不合规、未知键剔除、输出键序同 schema），测试用 zod 参照逐例对照。

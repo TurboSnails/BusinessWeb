@@ -1,5 +1,5 @@
 import type { PresetKey } from '../types'
-import { FLAG } from '../types'
+import { FLAG, PRESET_KEYS } from '../types'
 import { hasFlag } from './format'
 import type { ScreenRow } from './rows'
 
@@ -51,10 +51,7 @@ export const DEFAULT_FILTERS: ScreenFilters = {
   dir: 'desc',
 }
 
-const PRESET_SET = new Set<string>([
-  'cn_multi4', 'cn_vqs', 'cn_pead2', 'cn_quality', 'cn_value_rev_lowvol',
-  'cn_fscore_cheap', 'cn_dy_ttm', 'cn_ep_ttm', 'cn_ep_ttm_neutral',
-])
+const PRESET_SET = new Set<string>(PRESET_KEYS)
 
 const SORT_SET = new Set<string>([
   'code', 'name', 'industry', 'mcap', 'score', 'rank',
@@ -176,6 +173,12 @@ export function applyScreenFilters(
     if (typeof va === 'string' && typeof vb === 'string') {
       const cmp = va.localeCompare(vb, 'zh-CN')
       return cmp === 0 ? a.code.localeCompare(b.code) : cmp * (dir === 'asc' ? 1 : -1)
+    }
+    // 分数经过舍入，且同分证券的名次由导出端按稳定哈希决定。
+    if (sort === 'score' && va === vb) {
+      const ar = a.ranks[preset]
+      const br = b.ranks[preset]
+      if (ar != null && br != null) return (br - ar) * mult
     }
     const cmp = (Number(va) - Number(vb)) * mult
     return cmp === 0 ? a.code.localeCompare(b.code) : cmp

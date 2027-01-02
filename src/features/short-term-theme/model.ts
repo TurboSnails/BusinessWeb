@@ -89,6 +89,7 @@ export interface Reading {
     score: number | null; itemDays: number; scoreRank: number | null; scoreDays: number
     ice: boolean | null; iceFirst: boolean; nearIce: boolean | null; lastIceDate: string | null
     limitUp: number; limitDown: number; stocks: number; prevLimitUpToday: number | null; height: number
+    prevLimitUpCount?: number; prevLimitUpSourceDate?: string | null
     history: Array<[string, number, 0 | 1]>
   }
   leaders: Array<{ rank: number; code: string; name: string; industry: string | null; peak: number; peakDate: string; breakDate: string; daysSince: number; fromPeak: number | null }>

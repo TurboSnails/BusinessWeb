@@ -52,7 +52,7 @@ export default function NowPanel({
   const review = pendingMonth ? lastUsSession(pendingMonth) : current.nextReview
   const tier = current.macroTier
   const share = formatSharePct(current.equityShare)
-  const official = current.official?.tier ? officialText(current.official.month) : null
+  const official = !pendingMonth && current.official?.tier ? officialText(current.official.month) : null
   // 雷达缺读数时原文说的是「只按仓位执行」，照样适用
   const planStep = (text: string) => text.startsWith('雷达读数') || text.startsWith('等待') ? visibleText(text) : PLAN_ACTION
   const action = current.steps.find(step => step.title === '做法')?.text
@@ -100,7 +100,7 @@ export default function NowPanel({
           <div className="cs-review-day">
             <CalendarDays size={16} aria-hidden="true"/>
             {pendingMonth ? '待确认的月底' : outdated ? '原定复核' : '下次定档'} <b>{review || '待确认'}</b>
-            {!outdated && review && (!pendingMonth || awaitingOfficial(current.official)) && <span>（预计{tierReadyText(review.slice(0, 7))}能看到结果）</span>}
+            {!outdated && review && (!pendingMonth || awaitingOfficial(current.official, undefined, data.generatedAt)) && <span>（预计{tierReadyText(review.slice(0, 7))}能看到结果）</span>}
             <a href="#cs-triggers">什么情况会变 ↓</a>
           </div>
           {waiting && <p role="status">{waiting}，再核对月底档位。</p>}

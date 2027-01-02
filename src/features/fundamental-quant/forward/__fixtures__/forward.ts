@@ -58,7 +58,7 @@ function realized(multiCap: number, multiEqual: number): NonNullable<ForwardSnap
 }
 
 export const firstSnapshot: ForwardSnapshot = {
-  asof: '2026-11-26', frozenAt: '2026-12-01T00:00:00Z',
+  asof: '2026-11-26', frozenAt: '2026-11-30T07:00:00Z',
   holdings: holdings(['000001', '000002'], ['000001']),
 }
 
@@ -70,11 +70,12 @@ export const forwardFirstFixture: ForwardFile = {
 
 export const forwardTwoFixture: ForwardFile = {
   ...forwardFirstFixture,
+  generatedAt: '2027-02-01T00:00:00Z',
   snapshots: [
     { ...firstSnapshot, realized: realized(0.1, 0.05) },
     {
-      asof: '2026-12-31', frozenAt: '2027-01-01T00:00:00Z',
-      holdings: holdings(['000002', '000003'], ['000001']),
+      asof: '2026-12-31', frozenAt: '2026-12-31T07:00:00Z',
+      holdings: { ...holdings(['000002', '000003'], ['000001']), cn_ep_ttm_neutral: { code: ['000003'], wCap: [1] } },
       realized: { ...realized(-0.05, 0.02), periodEnd: '2027-01-31' },
     },
   ],

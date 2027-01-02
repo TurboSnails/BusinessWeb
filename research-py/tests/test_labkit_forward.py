@@ -7,6 +7,7 @@ import subprocess
 import sys
 from dataclasses import dataclass, replace
 from pathlib import Path
+from types import SimpleNamespace
 
 import pandas as pd
 import pytest
@@ -14,9 +15,9 @@ import pytest
 from labkit_cases import Rule, make_cfg, make_panel, random_close, ts
 from labkit.costs import FlatCost
 from labkit.engine import run
-from labkit.errors import EXIT_ERROR, EXIT_FROZEN, EXIT_OK, CalendarUnknown, FrozenViolation, MissingPrice
-from labkit.forward import advance, replay_check
-from labkit.types import Decision, FillRule
+from labkit.errors import EXIT_ERROR, EXIT_FROZEN, EXIT_OK, CalendarUnknown, FrozenViolation, LabError, MissingPrice, Refused
+from labkit.forward import advance, prepare_panel, replay_check, session_inputs
+from labkit.types import Decision, FillRule, KnownAt
 
 CLOSE = random_close(90, 6, seed=9, start="2024-01-01")
 START = CLOSE.index[25]
@@ -115,6 +116,185 @@ def test_unfinished_day_is_not_processed(tmp_path):
     assert report.last_date == str(CLOSE.index[39].date())
 
 
+def test_missing_clock_does_not_book_future_or_mark_on_time(tmp_path):
+    with pytest.raises(ValueError, match="now"):
+        go(tmp_path, CLOSE.index[40], now=pd.NaT)
+    assert not list(tmp_path.iterdir())
+
+
+@pytest.mark.parametrize("offset", [pd.Timedelta(-1, "h"), pd.NaT, pd.Timedelta(1, "D")])
+def test_invalid_market_close_does_not_book_future(tmp_path, offset):
+    panel = panel_until(CLOSE.index[40])
+    panel = replace(panel, meta=replace(panel.meta, close_time=offset))
+    with pytest.raises(LabError, match="收盘"):
+        advance(tmp_path, rule(), panel, config(panel), start=START, now=evening(START))
+    assert not list(tmp_path.iterdir())
+
+
+def test_short_input_cannot_silently_skip_first_scheduled_decision(tmp_path):
+    # 价格从起始日才开始，周五的预备决策不能用后面几周的数据补足。
+    with pytest.raises(Refused, match="首次决策.*2024-02-02"):
+        go(tmp_path, CLOSE.index[60], close=CLOSE.loc[START:])
+    assert not list(tmp_path.iterdir())
+
+
+def test_first_explicit_no_op_is_a_valid_forward_call(tmp_path):
+    skip = Rule(lambda v, s: None, every="week_end")
+    go(tmp_path, START, strategy=skip)
+    assert decisions(tmp_path)[0]["target"] is None
+
+
+@pytest.mark.parametrize("latest, expected", [(40, 39), (38, 38)])
+def test_forward_panel_drops_future_and_unreleased_inputs_before_features(latest, expected):
+    cut = CLOSE.index[expected]
+    raw = {"prices": CLOSE.iloc[:latest + 1].rename_axis("date").reset_index(),
+           "news": pd.DataFrame({"time": [cut - pd.Timedelta(1, unit="D"), cut, cut + pd.Timedelta(15, unit="h"),
+                                         cut + pd.Timedelta(16, unit="h"), CLOSE.index[41]], "value": [1, 2, 4, 8, 16]}),
+           "calendar": pd.DataFrame({"date": CLOSE.index})}
+
+    def build(tables):
+        # 故意让特征依赖表尾，核对传给构造函数的原始输入边界。
+        assert not (tables["news"]["time"] >= CLOSE.index[41]).any()
+        close = tables["prices"].set_index("date")
+        return make_panel(close, calendar=pd.DatetimeIndex(tables["calendar"]["date"]),
+                          extra={"news": close * 0 + tables["news"]["value"].sum()})
+
+    spec = SimpleNamespace(build_panel=build, raw_time={"prices": "date", "news": KnownAt("time", "next_session")})
+    now = CLOSE.index[40].tz_localize("UTC") + pd.Timedelta(19, unit="h")  # 纽约收盘前
+    clock = {"tz": "America/New_York", "close_time_ns": 57_600_000_000_000}
+    panel, local = prepare_panel(spec, raw, now, clock)
+    assert local == now.tz_convert("America/New_York").tz_localize(None)
+    assert panel.calendar.equals(CLOSE.index) and panel.close.index[-1] == cut
+    assert panel.extra["news"].iloc[-1, 0] == 5
+    assert len(raw["news"]) == 5
+    raw["news"].loc[0, "time"] = pd.NaT
+    with pytest.raises(ValueError, match="news.*空值"):
+        prepare_panel(spec, raw, now, clock)
+
+
+def test_future_news_cannot_fail_alignment_before_first_forward_cut():
+    from labkit.align import next_session
+    cal = CLOSE.index[:2]
+    raw = {"prices": CLOSE.iloc[:2].rename_axis("date").reset_index(),
+           "news": pd.DataFrame({"time": [cal[1] + pd.Timedelta(17, "h")]}),
+           "calendar": pd.DataFrame({"date": cal})}
+
+    def build(tables):
+        news = tables["news"]["time"]
+        if len(news):
+            next_session(news, cal, close_time=pd.Timedelta(16, "h"))
+        return make_panel(tables["prices"].set_index("date"), calendar=cal)
+
+    spec = SimpleNamespace(build_panel=build, raw_time={"prices": "date", "news": KnownAt("time", "next_session")})
+    now = evening(cal[0]).tz_localize("America/New_York")
+    clock = {"tz": "America/New_York", "close_time_ns": 57_600_000_000_000}
+    panel, _ = prepare_panel(spec, raw, now, clock)
+    assert panel.close.index.tolist() == [cal[0]]
+    with pytest.raises(Refused, match="收盘"):
+        prepare_panel(spec, raw, now, {**clock, "close_time_ns": 54_000_000_000_000})
+
+
+def test_reclip_uses_pristine_tables_if_builder_fills_in_place():
+    cal = CLOSE.index[:3]
+    raw = {"prices": CLOSE.iloc[:2].rename_axis("date").reset_index(),
+           "news": pd.DataFrame({"date": cal, "value": [1.0, None, 9.0]}),
+           "calendar": pd.DataFrame({"date": cal})}
+
+    def build(tables):
+        news = tables["news"]
+        news.loc[:, "value"] = news["value"].bfill()
+        close = tables["prices"].set_index("date")
+        signal = news.set_index("date")["value"].reindex(close.index).fillna(0.0)
+        return make_panel(close, calendar=cal, extra={"signal": close.mul(0).add(signal, axis=0)})
+
+    spec = SimpleNamespace(build_panel=build, raw_time={"prices": "date", "news": "date"})
+    clock = {"tz": "America/New_York", "close_time_ns": 57_600_000_000_000}
+    panel, _ = prepare_panel(spec, raw, evening(cal[2]).tz_localize(clock["tz"]), clock)
+    assert panel.close.index[-1] == cal[1]
+    assert panel.extra["signal"].iloc[-1, 0] == 0.0
+    assert pd.isna(raw["news"].loc[1, "value"])
+
+
+def test_catchup_and_replay_use_each_days_known_input(tmp_path):
+    friday, monday, tuesday, wednesday = CLOSE.index[24:28]
+    prices = CLOSE.copy()
+    prices["signal"] = 0.0
+    prices.loc[friday, "signal"] = float("nan")
+    prices.loc[monday, "signal"] = 1.0
+    raw = {"prices": prices.rename_axis("date").reset_index(), "calendar": pd.DataFrame({"date": prices.index})}
+
+    def build(tables):
+        data = tables["prices"].set_index("date")
+        signal = data[["signal"]].rename(columns={"signal": "S000"}).bfill()
+        close = data.drop(columns="signal")
+        # 估值日也需要独立裁切。最新的面板会用周三价格填上周二缺价。
+        close = close.mask(close.index.to_series().eq(tuesday), axis=0).bfill()
+        return make_panel(close, calendar=prices.index, extra={"signal": signal})
+
+    def strategy():
+        def decide(view, state):
+            return Decision({"S000": 1.0}) if view.last("signal")["S000"] > 0 else Decision({})
+        return Rule(decide, fields=("signal",), every="week_end")
+
+    spec = SimpleNamespace(build_panel=build, raw_time={"prices": "date"}, config=config, strategy=strategy)
+    clock = {"tz": "America/New_York", "close_time_ns": 57_600_000_000_000}
+    panel, now = prepare_panel(spec, raw, evening(wednesday).tz_localize(clock["tz"]), clock)
+    cfg = config(panel)
+    at = session_inputs(spec, raw, panel, cfg)
+    path = tmp_path / "catchup"
+    report = advance(path, strategy(), panel, cfg, start=START, now=now, at=at)
+    assert report.late_decisions == (str(friday.date()),)
+    assert decisions(path)[0]["target"] == {}
+    assert daily(path)["nav"].tolist() == [1.0, 1.0, 1.0]
+    before = {p.name: p.read_bytes() for p in path.iterdir()}
+    audit = replay_check(path, strategy(), panel, cfg, at=at)
+    assert audit.checked == 1 and not audit.revisions and not audit.rule_changes
+    assert {p.name: p.read_bytes() for p in path.iterdir()} == before
+
+    old_path = tmp_path / "old"
+    advance(old_path, strategy(), panel, cfg, start=START, now=now)
+    assert decisions(old_path)[0]["target"] == {"S000": 1.0}
+    before = {p.name: p.read_bytes() for p in old_path.iterdir()}
+    audit = replay_check(old_path, strategy(), panel, cfg, at=at)
+    assert any(row["date"] == str(friday.date()) for row in audit.revisions)
+    assert {p.name: p.read_bytes() for p in old_path.iterdir()} == before
+
+    def hold():
+        return Rule(lambda v, s: Decision({"S000": 1.0}), every="week_end")
+
+    held_spec = SimpleNamespace(build_panel=build, raw_time=spec.raw_time, config=config, strategy=hold)
+    held_at = session_inputs(held_spec, raw, panel, cfg)
+    held_path = tmp_path / "held"
+    advance(held_path, hold(), panel, cfg, start=START, now=now, at=held_at)
+    book = daily(held_path)
+    assert "missing_price:S000" in book.loc[tuesday, "flags"]
+    assert book.loc[tuesday, "nav"] == book.loc[monday, "nav"]
+    audit = replay_check(held_path, hold(), panel, cfg, at=held_at)
+    assert audit.checked == 1 and not audit.revisions and not audit.rule_changes
+
+
+def test_changed_trading_days_cannot_be_spliced_into_a_saved_log(tmp_path):
+    go(tmp_path, CLOSE.index[40])
+    before = {p.name: p.read_bytes() for p in tmp_path.iterdir()}
+    # 星期二，既不是周五的决策日也不是周一的成交日。
+    days = CLOSE.index.delete(31)
+    with pytest.raises(FrozenViolation, match=f"日历.*{CLOSE.index[31].date()}"):
+        go(tmp_path, CLOSE.index[50], calendar=days, close=CLOSE.loc[days])
+    assert {p.name: p.read_bytes() for p in tmp_path.iterdir()} == before
+
+
+def test_calendar_revision_cannot_move_pending_fill_before_recorded_at(tmp_path):
+    # 旧日历把周三列为下一交易日，周二收盘后才写下上周五的目标。新日历补上周一、周二。
+    friday = CLOSE.index[29]
+    old = CLOSE.index.delete([30, 31])
+    go(tmp_path, friday, calendar=old, now=evening(CLOSE.index[31]))
+    assert decisions(tmp_path)[-1]["late"] is False
+    before = {p.name: p.read_bytes() for p in tmp_path.iterdir()}
+    with pytest.raises(FrozenViolation, match=f"{friday.date()}.*成交.*补录"):
+        go(tmp_path, CLOSE.index[32])
+    assert {p.name: p.read_bytes() for p in tmp_path.iterdir()} == before
+
+
 def test_decision_before_start_is_recorded_in_time(tmp_path):
     """起始日之前的那次决策当晚就要写下，不能等到起始日之后才补（否则会被标成补录）。"""
     d0 = max(t for t in CLOSE.index[:25] if t.day_name() == "Friday")
@@ -172,6 +352,20 @@ def test_same_bar_fill_is_always_late(tmp_path):
     """收盘后才算出的决策不可能在同一根收盘成交。"""
     go(tmp_path, CLOSE.index[40], fill=FillRule(lag_bars=0, same_bar_reason="对照"))
     assert all(d["late"] for d in decisions(tmp_path))
+
+
+def test_deferred_exit_keeps_late_exposure_until_sold_across_resumes(tmp_path):
+    # 2 月 5 日补录建仓。下一次按时决定清仓，但持仓停牌 2 天，复牌后才能真正退出。
+    def switch():
+        return Rule(lambda v, s: Decision({"S000": 1.0} if v.date < START else {}), every="week_end")
+
+    close = CLOSE.copy()
+    close.iloc[30:32, 0] = float("nan")
+    go(tmp_path, START, close=close, strategy=switch())
+    for t in close.index[26:34]:
+        go(tmp_path, t, close=close, strategy=switch())
+    assert [d["late"] for d in decisions(tmp_path)] == [True, False]
+    assert daily(tmp_path)["late"].tolist() == [True] * 8 + [False]
 
 
 # ================================================================ 数据修订与规则改动

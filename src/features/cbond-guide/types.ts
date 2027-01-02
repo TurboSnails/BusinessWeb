@@ -11,10 +11,13 @@ const ranking = z.object({
   picks: z.array(z.tuple([code, z.string(), price, z.number(), z.number()])),
 }).refine(r => r.picks.length <= 20 && new Set(r.picks.map(p => p[0])).size === r.picks.length)
 
-export const forwardSchema = z.object({
-  asOf: date.nullable().optional(),
+export const forwardScheduleSchema = z.object({
   rankings: z.array(ranking),
   missedRankings: z.array(date),
+})
+
+export const forwardSchema = forwardScheduleSchema.extend({
+  asOf: date.nullable().optional(),
   holdings: z.array(z.object({
     code, name: z.string(), last: price, rankClose: price, ended: z.object({ lb: date, kind: z.string() }).nullable(),
   })),

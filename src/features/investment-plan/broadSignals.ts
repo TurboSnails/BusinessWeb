@@ -1,7 +1,8 @@
 // 规则④：A 股四只 ETF 的信号怎么读。held = 读者勾了「拿着」；模型持仓只说明规则怎么走，不能当成读者手里有没有。
-import { addDays, isTradingDay } from '../../../scripts/lib/trading-calendar.mjs'
-import { isCalendarDate } from '../../utils/datasetEnvelope'
+import { addDays, hasHolidayCalendar, isTradingDay, latestReadySession, marketDate } from '../../../scripts/lib/trading-calendar.mjs'
+import { datasetFreshness, isCalendarDate, parseDatasetMeta } from '../../utils/datasetEnvelope'
 import { monthDay } from '../../utils/monthDay'
+import { BROAD_ETFS } from './ownerPlanDomestic'
 
 export type BroadSignal = { date: string; side: 'buy' | 'sell' }
 export type BroadItem = { code: string; name: string; index: string; date: string; close?: number; holding: boolean; pending: 'buy' | 'sell' | null; lastSignal: BroadSignal | null }
@@ -12,6 +13,29 @@ export function broadReading(file?: BroadFile | null): BroadFile | null {
     !file.items.every(i => i?.code && i.index && typeof i.holding === 'boolean' && isCalendarDate(i.date)
       && (i.pending === null || i.pending === 'buy' || i.pending === 'sell')
       && (!i.lastSignal || isCalendarDate(i.lastSignal.date)))) return null
+  return file
+}
+
+/** 买卖提醒只使用最近一次收盘的四只完整快照。熊市只限制买入。 */
+export function currentBroadReading(raw: unknown, now: Date): BroadFile | null {
+  const file = broadReading(raw as BroadFile)
+  const meta = parseDatasetMeta(raw)
+  if (!file || !meta.success || meta.data.status !== 'complete' || Date.parse(meta.data.generatedAt) > now.getTime()) return null
+  const { stale, partial } = datasetFreshness(meta.data, now)
+  const day = latestReadySession('cn', now, '15:00')
+  // 生成于收盘前的文件不能因页面在收盘后打开就获得交易资格。跨年也须确认下一次开盘。
+  if (meta.data.calendar !== 'cn' || meta.data.frequency !== 'daily' ||
+      Date.parse(meta.data.generatedAt) < Date.parse(day + 'T15:00:00+08:00') ||
+      !hasHolidayCalendar('cn', day) || !hasHolidayCalendar('cn', marketDate('cn', now))) return null
+  if (stale || partial || file.asOf !== day || typeof file.hs300Bull !== 'boolean' ||
+      file.items.length !== BROAD_ETFS.length || !BROAD_ETFS.every(e => file.items.some(i => i.code === e.code))) return null
+  if (file.items.some(i => i.date !== day || typeof i.close !== 'number' || !Number.isFinite(i.close) || i.close <= 0 ||
+      (i.lastSignal && (i.lastSignal.date > day || !isTradingDay('cn', i.lastSignal.date) ||
+        !['buy', 'sell'].includes(i.lastSignal.side))) ||
+      (i.pending && (i.lastSignal?.date !== day || i.lastSignal.side !== i.pending)) ||
+      (i.pending === 'buy' && (!file.hs300Bull || i.holding)) || (i.pending === 'sell' && !i.holding))) return null
+  const pending = file.items.find(i => i.pending)
+  if (pending && !hasHolidayCalendar('cn', broadExecution(pending, now)!.day)) return null
   return file
 }
 

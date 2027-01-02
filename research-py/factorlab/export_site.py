@@ -11,11 +11,12 @@ from __future__ import annotations
 import importlib.util
 import json
 import re
-from collections import Counter
-from datetime import datetime, timezone
+from collections import Counter, defaultdict
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 from . import store
+from .guard import MODES, matches_trial_metadata, trial_key
 
 ROOT = Path(__file__).resolve().parents[2]
 LEDGER = Path(__file__).resolve().parents[1] / "factor-ledger"
@@ -31,7 +32,11 @@ MARKETS = [
     ("us", "美股个股", "日线（Yahoo，已还原拆股），只含当前上市股"),
     ("us_kf", "美国因子组合", "Ken French 数据库，组合级、由提供方处理退市"),
 ]
+DATASET_MARKETS = [market for market, *_ in MARKETS] + ["us_sec"]
 GRADE = {"A": "无幸存者偏差", "B": "有幸存者偏差（只含当前上市）", "C": "组合级，视同无偏"}
+# L-042 的预注册使用组合级专用确认脚本，不写 evaluate 确认事件。
+# docs/research/style-rotation-2026-11-28/confirm/PREREG-confirm.md
+CUSTOM_CONFIRMATION_BATCHES = {("us_kf", "L042-2026Q4")}
 
 # 引擎校验摘要（详见 docs/research/factorlab/VALIDATION.md）
 VALIDATION = [
@@ -46,8 +51,9 @@ VALIDATION = [
 
 def _manifest(m: str) -> dict | None:
     try:
-        return store.read_manifest(m)
-    except FileNotFoundError:
+        manifest = store.read_manifest(m)
+        return manifest if isinstance(manifest, dict) else None
+    except (OSError, ValueError):
         return None
 
 
@@ -57,10 +63,11 @@ def data_summary() -> list[dict]:
         man = _manifest(m)
         if not man:
             continue
+        downloaded = man.get("downloaded_at")
         out.append({"market": m, "label": label, "desc": desc, "rows": man.get("rows"),
                     "securities": man.get("securities"), "coverage": man.get("coverage"),
                     "grade": man.get("survivorship"), "gradeText": GRADE.get(man.get("survivorship"), ""),
-                    "downloadedAt": (man.get("downloaded_at") or "")[:10]})
+                    "downloadedAt": downloaded[:10] if isinstance(downloaded, str) else ""})
     pit = store.root() / "us_sec" / "pit"
     if pit.exists():
         n = sum(1 for _ in pit.glob("CIK*.parquet"))
@@ -71,35 +78,144 @@ def data_summary() -> list[dict]:
     return out
 
 
-def ledger_summary() -> dict:
-    per = {}
+def _read_ledgers() -> tuple[dict[str, list[dict]], bool]:
+    ledgers = {}
+    invalid = False
     for p in sorted(LEDGER.glob("*.jsonl")):
-        recs = [json.loads(line) for line in p.read_text(encoding="utf-8").splitlines() if line.strip()]
+        try:
+            records = [json.loads(line) for line in p.read_text(encoding="utf-8").splitlines() if line.strip()]
+        except (OSError, ValueError):
+            invalid = True
+            continue
+        if not all(isinstance(record, dict) for record in records):
+            invalid = True
+            continue
+        ledgers[p.stem] = records
+    return ledgers, invalid
+
+
+def ledger_summary(ledgers: dict[str, list[dict]] | None = None) -> dict:
+    if ledgers is None:
+        ledgers, _ = _read_ledgers()
+    per = {}
+    for market, recs in ledgers.items():
         evals = [r for r in recs if r.get("event", "evaluate") == "evaluate" or "stats" in r]
         ok = [r for r in evals if r.get("status") == "ok"]
-        per[p.stem] = {
+        identities = [trial_key(r) for r in ok]
+        timestamps = [r["ts"] for r in recs if isinstance(r.get("ts"), str)]
+        per[market] = {
             "records": len(recs),
             "trials": len(ok),
-            "distinct": len({(r.get("factor"), r.get("params_hash"), r.get("config_hash"), r.get("source_hash")) for r in ok}),
-            "byMode": dict(Counter(r.get("mode") for r in ok)),
-            "factors": sorted({r.get("factor") for r in ok if r.get("factor")}),
-            "last": max((r.get("ts", "") for r in recs), default=None),
+            "distinct": len({key for key in identities if all(field is None or _public_id(field) for field in key)}),
+            "byMode": dict(Counter(r["mode"] for r in ok if r.get("mode") in MODES)),
+            "factors": sorted({r["factor"] for r in ok if _public_id(r.get("factor"))}),
+            "last": max(timestamps, default=None),
         }
     return per
 
 
-def guard_summary() -> dict:
+def _public_id(value) -> bool:
+    return isinstance(value, str) and bool(re.fullmatch(r"\w[\w.-]*", value))
+
+
+def _confirmation_status(market: str, batch: str, identity: tuple, evidence: list) -> str:
+    successes = 0
+    for ledger_market, record in evidence:
+        declared_market = record.get("market")
+        declared_batch = record.get("batch_id")
+        if market not in (ledger_market, declared_market):
+            continue
+        # 同名因子可以在别批出现；没有批号的成功登记无法安全归属。
+        if _public_id(declared_batch) and declared_batch != batch:
+            continue
+        if (ledger_market != market or declared_market != market or declared_batch != batch
+                or trial_key(record) != identity or record.get("test_override") is True
+                or (record.get("factor_kind") == "registered" and not matches_trial_metadata(record))):
+            return "invalid"
+        successes += 1
+    if successes > 1:
+        return "invalid"
+    return "confirmed" if successes == 1 else "pending"
+
+
+def guard_summary(ledger_snapshot: tuple[dict[str, list[dict]], bool] | None = None) -> dict:
+    ledgers, unavailable = _read_ledgers() if ledger_snapshot is None else ledger_snapshot
     cfg = json.loads(LOCKBOX.read_text(encoding="utf-8"))
-    unseals = json.loads((LEDGER / "unseals.json").read_text(encoding="utf-8")) if (LEDGER / "unseals.json").exists() else []
+    try:
+        unseals = json.loads((LEDGER / "unseals.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        unseals = None
+    if not isinstance(unseals, list):
+        unseals = []
+        unavailable = True
+
+    markets = cfg.get("markets", {})
+    groups = defaultdict(list)
     used = Counter()
+    batches = Counter()
     for u in unseals:
-        used[u.get("market")] += len(u.get("candidates") or [])
+        if not isinstance(u, dict) or not _public_id(u.get("market")) or u["market"] not in markets:
+            unavailable = True
+            continue
+        market, batch = u["market"], u.get("batch_id")
+        candidates = u.get("candidates")
+        batches[market] += 1
+        if isinstance(candidates, list):
+            used[market] += len(candidates)
+        if not _public_id(batch):
+            unavailable = True
+            continue
+        groups[market, batch].append(u)
+
+    evidence = defaultdict(list)
+    for market, records in ledgers.items():
+        for record in records:
+            if (record.get("event") == "evaluate" and record.get("mode") == "confirm"
+                    and record.get("status") == "ok" and _public_id(record.get("factor"))):
+                evidence[record["factor"]].append((market, record))
+
+    confirmations = []
+    custom_batches = []
+    for (market, batch), entries in groups.items():
+        if (market, batch) in CUSTOM_CONFIRMATION_BATCHES:
+            custom_batches.append({"market": market, "batchId": batch})
+            unavailable |= len(entries) != 1
+            continue
+        unavailable |= market not in ledgers
+        identities = []
+        invalid_batch = len(entries) != 1
+        for entry in entries:
+            candidates = entry.get("candidates")
+            if not isinstance(candidates, list) or not candidates or entry.get("test_override") is True:
+                unavailable = True
+                invalid_batch = True
+                continue
+            for candidate in candidates:
+                identity = trial_key(candidate) if isinstance(candidate, dict) else ()
+                if not identity or not all(_public_id(field) for field in identity):
+                    unavailable = True
+                    invalid_batch = True
+                    continue
+                identities.append(identity)
+
+        invalid_batch |= len({identity[0] for identity in identities}) != len(identities)
+        for identity in dict.fromkeys(identities):
+            factor, source_hash, params_hash, config_hash = identity
+            status = "invalid" if invalid_batch else _confirmation_status(market, batch, identity, evidence[factor])
+            confirmations.append({
+                "market": market, "batchId": batch, "factor": factor, "sourceHash": source_hash,
+                "paramsHash": params_hash, "configHash": config_hash, "status": status,
+            })
+
     return {
         "budget": cfg.get("budget_candidates"),
         "exploreFrac": cfg.get("explore_frac"),
         "embargoMonths": cfg.get("embargo_months"),
-        "markets": {m: {**v, "used": used.get(m, 0), "batches": sum(1 for u in unseals if u.get("market") == m)}
-                    for m, v in cfg.get("markets", {}).items()},
+        "markets": {market: {**window, "used": used[market], "batches": batches[market]}
+                    for market, window in markets.items()},
+        "confirmations": confirmations,
+        "customBatches": custom_batches,
+        "confirmationsUnavailable": unavailable,
     }
 
 
@@ -119,47 +235,65 @@ def rounds_summary() -> list[dict]:
     return out
 
 
-def multiple_testing_summary() -> dict | None:
-    """多重检验摘要；登记簿或序列缺失时返回 None，页面应隐藏该节。"""
+def multiple_testing_summary() -> dict:
+    """多重检验摘要。发生错误时只公开可用性。"""
     try:
         from .multiple import build, site_summary
         return site_summary(build())
-    except Exception as e:  # noqa: BLE001 — 导出页不能因审计失败而整页空白
-        return {"error": str(e), "unavailable": True}
+    except Exception:  # noqa: BLE001 — 导出页不能因审计失败而整页空白
+        return {"error": "多重检验摘要暂不可用。", "unavailable": True}
+
+
+def _download_date(row: dict) -> date | None:
+    value = row.get("downloadedAt")
+    if isinstance(value, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        try:
+            return date.fromisoformat(value)
+        except ValueError:
+            pass
+    return None
 
 
 def _merge_data(fresh: list[dict]) -> list[dict]:
-    """本机缺 MANIFEST 时保留已有 factorlab.json 里的数据集，避免导出把页面数据抹掉。"""
-    if not OUT.exists():
-        return fresh
+    """本机清单缺失或过旧时，沿用已有 factorlab.json 的数据集。"""
     try:
         old = json.loads(OUT.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return fresh
+    except (OSError, ValueError):
+        old = {}
+    if not isinstance(old, dict):
+        old = {}
     # 数据集清单：接入统一外壳后叫 datasets（旧文件叫 data）
-    by = {d["market"]: d for d in old.get("datasets") or old.get("data") or [] if isinstance(d, dict) and d.get("market")}
+    old_data = old.get("datasets", old.get("data"))
+    old_rows = old_data if isinstance(old_data, list) else []
+    by = {d["market"]: {**d, "retained": True} for d in old_rows
+          if isinstance(d, dict) and _public_id(d.get("market"))}
     for d in fresh:
-        by[d["market"]] = d
-    order = [m for m, *_ in MARKETS] + ["us_sec"]
-    out = [by[m] for m in order if m in by]
-    out.extend(v for k, v in by.items() if k not in order)
+        market = d["market"]
+        if market in by:
+            downloaded_at = _download_date(d)
+            previous_date = _download_date(by[market])
+            if downloaded_at is None or (previous_date is not None and downloaded_at < previous_date):
+                continue
+        by[market] = {k: v for k, v in d.items() if k != "retained"}
+    out = [by[m] for m in DATASET_MARKETS if m in by]
+    out.extend(v for k, v in by.items() if k not in DATASET_MARKETS)
     return out
 
 
 def build() -> dict:
     data = _merge_data(data_summary())
-    out = {
+    dataset_markets = {d["market"] for d in data}
+    ledger_snapshot = _read_ledgers()
+    return {
         "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "datasets": data,
+        "missingDatasets": [market for market in DATASET_MARKETS if market not in dataset_markets],
         "validation": VALIDATION,
-        "ledger": ledger_summary(),
-        "guard": guard_summary(),
+        "ledger": ledger_summary(ledger_snapshot[0]),
+        "guard": guard_summary(ledger_snapshot),
         "rounds": rounds_summary(),
+        "multipleTesting": multiple_testing_summary(),
     }
-    mt = multiple_testing_summary()
-    if mt is not None:
-        out["multipleTesting"] = mt
-    return out
 
 
 def _envelope():

@@ -20,7 +20,6 @@ import {
 import { capWhyText } from './capComparison'
 import CapComparisonTable from './CapComparisonTable'
 import PlainCard from '../../../components/PlainCard'
-import { nyClock } from '../../combined-strategy/qqqRisk'
 import { monthEndOutlook } from '../../invest-desk/decisionMonthEnd'
 import { plainPosture, plainRows } from './plain'
 
@@ -31,10 +30,10 @@ function tierLabel(tiers: CompositeFile['tiers'], id: TierId | null | undefined)
   return tiers.find(t => t.id === id)?.label ?? '—'
 }
 
-function activeOfficial(strategy: ReturnType<typeof useCombinedStrategy>) {
+function activeOfficial(strategy: ReturnType<typeof useCombinedStrategy>, now: Date) {
   if (strategy.status !== 'ready' || strategy.freshness?.stale || strategy.freshness?.partial) return null
   const { official } = strategy.data.current
-  if (!official?.tier || !confirmedOfficialMonth(official, nyClock(new Date()).date)) return null
+  if (!official?.tier || !confirmedOfficialMonth(official, now, strategy.data.generatedAt)) return null
   return official
 }
 
@@ -265,13 +264,14 @@ export default function ConclusionCard({ data }: { data: CompositeFile }): JSX.E
   const explanation = React.useRef<HTMLDetailsElement>(null)
   const capInput = useEquityCapInput()
   const strategy = useCombinedStrategy()
-  const official = activeOfficial(strategy)
+  const now = new Date()
+  const official = activeOfficial(strategy, now)
   const lastTier = official?.tier
   const executable = official && strategy.status === 'ready' ? resolveExecutable({ ...strategy.data.current, cap: capInput.cap }) : null
   const holdShare = executable && executable.kind !== 'fallback' ? executable.holdShare : null
   const plain = plainPosture(holdShare == null ? null : Math.round(capInput.cap * holdShare), executable?.kind === 'adjust',
-    official ? monthEndOutlook(data, official.tier) : null, capInput.cap,
-    strategy.status === 'ready' ? awaitingOfficial(strategy.data.current.official)?.ready : null)
+    official ? monthEndOutlook(data, official.tier, now) : null, capInput.cap,
+    strategy.status === 'ready' ? awaitingOfficial(strategy.data.current.official, now, strategy.data.generatedAt)?.ready : null)
   const implied = current.final.equityShare == null || !share ? null : Math.round(capInput.cap * current.final.equityShare)
 
   return (

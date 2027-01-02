@@ -30,8 +30,9 @@ export function monthSchedule(month: string) {
 }
 
 type State = 'before-close' | 'waiting-list' | 'list-ready' | 'rebalance-today' | 'switching' | 'missed' | 'late' | 'holding' | 'unconfirmed'
+type ForwardSchedule = Pick<Forward, 'rankings' | 'missedRankings'>
 
-function timelyRanking(data: Forward | null, rankDate: string, execDate: string, now: Date): Ranking | null {
+function timelyRanking(data: ForwardSchedule | null, rankDate: string, execDate: string, now: Date): Ranking | null {
   const deadline = beijingTime(execDate, '15:00')
   return data?.rankings.find(r => r.rankDate === rankDate && r.picks.length > 0
     && Date.parse(r.recordedAt) >= beijingTime(rankDate, '15:00')
@@ -47,7 +48,7 @@ type GuideState = {
   end: string | null
 }
 
-export function guideState(data: Forward | null, now: Date): GuideState {
+export function guideState(data: ForwardSchedule | null, now: Date): GuideState {
   const today = beijingDate(now)
   const thisMonth = monthSchedule(today.slice(0, 7))
   const lastMonth = monthSchedule(addDays(`${today.slice(0, 7)}-01`, -1).slice(0, 7))
@@ -125,7 +126,11 @@ export function alertCoverage(alerts: Alerts | null, bonds: Bond[], now: Date) {
   // 19:00 起才要求当天收盘后的那次，避免每天收盘后误报「核查不完整」。
   const required = latestReadySession('cn', now, '19:00')
   const checkedAt = alerts ? Date.parse(alerts.checkedAt) : NaN
+  const generatedAt = alerts ? Date.parse(alerts.generatedAt) : NaN
+  // 公告在盘前和休市日也会更新，数据日取公告检查的北京时间。
   const globallyBlocked = !alerts || !covered(close) || checkedAt > now.getTime()
+    || !(generatedAt >= checkedAt && generatedAt <= now.getTime())
+    || alerts.asOf !== beijingDate(new Date(checkedAt))
     || !(checkedAt >= beijingTime(required, '16:00')) || tradingDaysBetween('cn', alerts.asOf, close) > 2
   const coveredCodes = new Set(alerts?.coverage.codes)
   const failed = new Set(alerts?.coverage.failed)
@@ -172,7 +177,7 @@ export function nextDomesticWindow(now: Date) {
 export function bondWindowText(now: Date) {
   const window = nextDomesticWindow(now)
   if (!window) return '换仓日期待确认。'
-  return `${monthDay(window.start)}开始，最晚 ${monthDay(window.end)}收盘前买完`
+  return `${monthDay(window.start)}开始，最晚 ${monthDay(window.end)}收盘前核对名单`
 }
 
 const alertNames = { redeem: '已公告强赎', maturity: '到期赎回', credit: '信用风险', delist: '退市风险' }

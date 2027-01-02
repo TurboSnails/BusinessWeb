@@ -10,7 +10,7 @@ import { useCandidates } from '../../candidates/useCandidates'
 import { useScreen } from '../data'
 import { VerdictLegend } from '../VerdictLegend'
 import type { FactorGroup, FactorKey, FactorMeta, PresetKey, PresetMeta, ScreenFile } from '../types'
-import { VERDICT_LABEL } from '../verdict'
+import { confirmationSummary, VERDICT_LABEL } from '../verdict'
 import { researchNotesPath, useCnResearchCodes } from './companyResearch'
 import { buildExposure, type DistItem } from './exposure'
 import {
@@ -174,7 +174,7 @@ function StockPortrait({
           </div>
         ))}
       </div>
-      <p className="fq-note">百分位按申万一级行业内计算（样本不足时改全市场），只作展示；规则本身不做行业中性。</p>
+      <p className="fq-note">百分位按申万一级行业计算，样本不足时改用全市场。行业中性低 PE 另行控制行业与流通市值。</p>
     </div>
   )
 }
@@ -188,7 +188,7 @@ function ExposurePanel({
   return (
     <PlainFold id="fq-exposure" className="fq-exposure" title="名单里都是些什么公司" plain={exposurePlain(summary.industry)}>
       <p className="fq-intro">
-        本规则进入前 20% 约 {summary.top20Count} 只（主口径股票池 {summary.poolCount} 只）。散户难以全部照做，下面名单用于缩小研究范围，不是买入清单。
+        主口径股票池共 {summary.poolCount} 只，其中 {data.rows.rank[preset].filter(r => r !== null).length} 只有有效排名，{summary.top20Count} 只进入前 20%。下方统计基于整份名单，不随页面筛选变化。
       </p>
       <div className="fq-exposure__grid">
         <div>
@@ -267,7 +267,7 @@ function PresetPicker({
   return (
     <PlainFold id="fq-presets" className="fq-presets" title="换一套排队规则"
       plain={current ? `现在用「${current.label}」：${VERDICT_LABEL[current.verdict]}。` : '还没有规则。'}>
-      <p className="fq-intro">每套规则都是事先写好的，点一下就按它重新排队。</p>
+      <p className="fq-intro">点选规则可查看当期排名。标有“事后选取”的规则在看过历史数据后选了成分，回测可能偏乐观。</p>
       <VerdictLegend />
       <div className="fq-preset-grid" role="list">
         {presets.map(preset => {
@@ -282,7 +282,7 @@ function PresetPicker({
               onClick={() => onChange(preset.key)}
             >
               <strong>{preset.label}</strong>
-              <span className="fq-preset__parts">{presetComponentsText(preset)}</span>
+              <span className="fq-preset__parts">{presetComponentsText(preset)}{preset.posthoc && ' · 事后选取'}</span>
               <span className="fq-verdict" data-verdict={preset.verdict}>
                 <span className="fq-verdict__text">{VERDICT_LABEL[preset.verdict]}</span>
               </span>
@@ -293,7 +293,7 @@ function PresetPicker({
       {current && (
         <div className="fq-preset-note">
           <p><span className="fq-label">{VERDICT_LABEL[current.verdict]}</span> {current.verdictNote}</p>
-          <p className="fq-note">成分：{presetComponentsText(current)}</p>
+          <p className="fq-note">{presetComponentsText(current)} · 按{current.verdictMetric === 'tmu_ew' ? '等权' : '市值加权'}月超额判定</p>
           {current.selectionNote ? <p className="fq-note">选股口径说明：{current.selectionNote}</p> : null}
         </div>
       )}
@@ -303,19 +303,16 @@ function PresetPicker({
 
 /** 最上面一句话：这些规则到底有没有用。只数判定，不改判定 */
 function ScreenVerdict({ data }: { data: ScreenFile }): JSX.Element {
-  const passed = data.presets.filter(p => p.verdict === 'lockbox_passed')
-  const close = data.presets.filter(p => p.verdict === 'lockbox_weak' || p.verdict === 'lockbox_pending')
-  const rest = data.presets.length - passed.length - close.length
+  const { passed, rest, rows } = confirmationSummary(data.presets)
   return (
-    <PlainCard testId="fq-verdict" tone={passed.length ? 'good' : 'mid'}
-      title={passed.length ? `有 ${passed.length} 套选股规则通过了检验` : '这些选股规则，还没有一套能证明赚钱'}
-      action="只拿来找研究对象。看到不认识的公司，先看它的研究，别照着名单买。"
+    <PlainCard testId="fq-verdict" tone={passed ? 'good' : 'mid'}
+      title={passed ? `有 ${passed} 套选股规则通过了锁箱检验` : '尚无选股规则通过锁箱检验'}
+      action="用名单缩小研究范围，入选只代表这次排序靠前。"
       rows={[
-        ...(passed.length ? [{ id: 'passed', label: '通过的', word: passed.map(p => p.label).join('、'), tone: 'good' as const }] : []),
-        ...(close.length ? [{ id: 'close', label: '最接近的', word: `${close.map(p => p.label).join('、')}：方向对，证据不够`, tone: 'mid' as const }] : []),
-        { id: 'rest', label: '没通过或只作比较的', word: `${rest} 套`, tone: 'bad' as const },
+        ...rows,
+        { id: 'rest', label: '未过筛选或仅作比较', word: `${rest} 套`, tone: 'mid' as const },
       ]}
-      note={`名单按 ${data.asof} 的数据算，每月初更新一次；财报最新到 ${data.dataSnapshot.latestReportPeriod}。`} />
+      note={`选股截面 ${data.asof}，最新财报期 ${data.dataSnapshot.latestReportPeriod || '未知'}。判定来自后续研究，不代表截面当日已知。`} />
   )
 }
 
@@ -532,7 +529,7 @@ export function ScreenTab({ data }: { data: ScreenFile }): JSX.Element {
           {data.universe.rules.map(rule => <li key={rule}>股票池：{rule}</li>)}
           <li>主口径在股票池内再剔除流通市值最小 30%；页面默认只显示主口径。</li>
           <li>前 20% 即回测买入组（名额按有效值个数 × 0.2 取整）。</li>
-          <li>因子百分位在申万一级行业内计算（样本不足改全市场），仅供展示，规则不做行业中性。</li>
+          <li>因子百分位按申万一级行业计算，样本不足时改用全市场。行业中性低 PE 在排序前另行控制行业和流通市值。</li>
           {data.selectionRules.map(rule => <li key={rule}>{rule}</li>)}
           <li>数据日期 {data.asof}{data.asofNote ? `（${data.asofNote}）` : ''} · 最新报告期参考 {data.dataSnapshot.latestReportPeriod}</li>
         </ul>
@@ -550,9 +547,12 @@ export function ScreenPanel(): JSX.Element {
     return (
       <div className="fq-empty" role="alert">
         <h3>数据暂不可用</h3>
-        <p>选股快照还没就绪或读取失败。稍后再试；方法手册与其它页签仍可浏览。</p>
+        <p>{screen.message ?? '选股快照还没就绪或读取失败。稍后再试。方法手册与其它页签仍可浏览。'}</p>
       </div>
     )
   }
-  return <ScreenTab data={screen.data} />
+  return <>
+    {screen.notice && <p role="status" className="fq-intro"><strong>{screen.notice}</strong> {screen.data.asofNote}</p>}
+    <ScreenTab data={screen.data} />
+  </>
 }

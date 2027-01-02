@@ -25,14 +25,14 @@ export function generate(root = ROOT, log = console) {
 
   const asOf = out.rows.map(r => r.date).filter(Boolean).sort().at(-1) ?? null
   const sha256 = text => createHash('sha256').update(text).digest('hex')
-  // 研究命令靠这两个哈希判断产物是否过期；归类同时取决于明细表
-  const studiesSha256 = studies == null ? null : sha256(studies)
+  // 两份文件分别写入。读取时同时核对来源与归类规则版本，防止跨次构建拼接。
+  const revision = { registryVersion: 3, ledgerSha256: sha256(ledger), studiesSha256: studies == null ? null : sha256(studies) }
   // 只投影规则与判定，策略总览不下载选股器的逐股明细。
   const screen = read('public/data/fundamental-quant/screen-cn.json')
   const presets = screen ? JSON.parse(screen).presets.map(({ key, label, verdict, verdictNote }) =>
     ({ key, label, verdict, verdictNote })) : []
   const files = [
-    ['research-registry.json', { ledgerSha256: sha256(ledger), rows: out.rows, presets }],
+    ['research-registry.json', { rows: out.rows, presets }],
     ['research-registry-text.json', out.texts],
   ]
   log.log(`[research-registry] 行数 ${out.rows.length}，警告 ${out.warnings.length}`)
@@ -40,7 +40,7 @@ export function generate(root = ROOT, log = console) {
   for (const [name, payload] of files) {
     const path = join(root, 'public/data', name)
     // 全文那份是 wrapped 外壳，载荷键会进 data，哈希要在包好之后加到外层
-    const envelope = { ...envelopeFor(name, payload, { asOf }), studiesSha256 }
+    const envelope = { ...envelopeFor(name, payload, { asOf }), ...revision }
     const written = writeDataset(path, envelope, { serialize: env => serializeDataset(name, env) })
     log.log(`[research-registry] ${written ? '已写入' : '未变化'} ${name}（gzip ${gzipSync(readFileSync(path)).length} 字节）`)
   }

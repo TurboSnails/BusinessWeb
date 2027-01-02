@@ -2,14 +2,20 @@
 import React from 'react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import type { Board } from './model'
+import { realRegistry } from '../research-registry/realRegistry.fixture'
+import { useRegistryList } from '../research-registry/useRegistry'
 
 const load = vi.hoisted(() => vi.fn())
 const posture = vi.hoisted(() => vi.fn())
 vi.mock('./model', () => ({ loadBoards: load }))
 vi.mock('./posture', () => ({ useDeskPosture: posture }))
+vi.mock('../research-registry/useRegistry', () => ({ useRegistryList: vi.fn() }))
 import { HomeMarket } from './HomeMarket'
+
+const registry = vi.mocked(useRegistryList)
+const confirmedRegistry = { data: realRegistry, error: null, loading: false, retry: vi.fn() }
 
 const ids = ['valuation', 'macro', 'liquidity', 'earnings', 'trend', 'themes'] as const
 const board = (market: Board['market'], label: string, date = '2026-12-17', opts: { stress?: Board['stress'] } = {}): Board => ({
@@ -18,13 +24,15 @@ const board = (market: Board['market'], label: string, date = '2026-12-17', opts
     metrics: [{ label: id === 'valuation' ? label : '指标', unit: '', source: 's', frequency: '日', note: '', points: [[date, 12.5]] }] })),
 })
 const tick = () => new Promise(r => setTimeout(r, 0))
-const mount = () => render(<MemoryRouter><HomeMarket /></MemoryRouter>)
+const homeMarket = () => <MemoryRouter><HomeMarket /></MemoryRouter>
+const mount = () => render(homeMarket())
 const expand = async () => fireEvent.click(await screen.findByRole('button', { name: /^再看 4 项/ }))
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date(2026, 11, 18, 12))
   load.mockImplementation(async (m: Board['market']) => [board(m, m + '估值')])
   posture.mockReturnValue({ data: undefined, retry: vi.fn() })
+  registry.mockReturnValue(confirmedRegistry)
 })
 afterEach(() => { cleanup(); vi.clearAllMocks(); vi.useRealTimers() })
 
@@ -123,6 +131,23 @@ describe('HomeMarket', () => {
     mount()
     fireEvent.click(await screen.findByRole('button', { name: '重试宏观攻守' }))
     expect(retry).toHaveBeenCalled()
+  })
+
+  it('研究登记不可用时隐藏攻守档位，六维读数仍可读', async () => {
+    posture.mockReturnValue({ data: { summary: { date: '2026-12-17', final: 'lean-defense', official: false } }, retry: vi.fn() })
+    const retry = vi.fn()
+    registry.mockReturnValue({ ...confirmedRegistry, error: 'offline', retry })
+    const { rerender } = mount()
+    const card = within(screen.getByRole('group', { name: '宏观攻守' }))
+    expect(card.getByText(/登记簿暂时无法读取/)).toBeTruthy()
+    expect(card.queryByText('偏防守')).toBeNull()
+    expect(await screen.findByRole('list')).toBeTruthy()
+    fireEvent.click(card.getByRole('button', { name: '重试研究登记' }))
+    expect(retry).toHaveBeenCalledOnce()
+
+    registry.mockReturnValue(confirmedRegistry)
+    rerender(homeMarket())
+    expect(card.getByText('偏防守')).toBeTruthy()
   })
 
   it('压力信号缺失给重试并重新请求；有数据时显示警报名称、比例与日期', async () => {

@@ -9,13 +9,33 @@ export interface HoldingChange {
   turnover: number
 }
 
-function weightMap(holding: { code: string[]; wCap: number[] } | undefined): Map<string, number> {
-  return new Map((holding?.code ?? []).map((code, index) => [code, holding?.wCap[index] ?? 0]))
+type Holding = NonNullable<ForwardSnapshot['holdings'][PresetKey]>
+
+function weightMap(holding: Holding): Map<string, number> {
+  return new Map(holding.code.map((code, index) => [code, holding.wCap[index]]))
+}
+
+function monthNumber(date: string): number {
+  return Number(date.slice(0, 4)) * 12 + Number(date.slice(5, 7)) - 1
+}
+
+export function nextCalendarMonth(date: string): string {
+  const next = monthNumber(date) + 1
+  return `${Math.floor(next / 12)}-${String(next % 12 + 1).padStart(2, '0')}`
+}
+
+const freezeMonth = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit' })
+
+export function frozenBeforeObservationMonth(snapshot: ForwardSnapshot): boolean {
+  const parts = freezeMonth.formatToParts(new Date(snapshot.frozenAt))
+  const year = Number(parts.find(part => part.type === 'year')?.value)
+  const month = Number(parts.find(part => part.type === 'month')?.value)
+  return year * 12 + month - 1 <= monthNumber(snapshot.asof)
 }
 
 export function holdingTurnover(
-  previous: { code: string[]; wCap: number[] } | undefined,
-  current: { code: string[]; wCap: number[] } | undefined,
+  previous: Holding,
+  current: Holding,
 ): number {
   const before = weightMap(previous)
   const after = weightMap(current)
@@ -31,64 +51,91 @@ export function holdingChanges(snapshots: ForwardSnapshot[]): HoldingChange[] {
   for (let index = 1; index < ordered.length; index += 1) {
     const previous = ordered[index - 1]
     const current = ordered[index]
-    const presets = [...new Set([...Object.keys(previous.holdings), ...Object.keys(current.holdings)])] as PresetKey[]
+    if (nextCalendarMonth(previous.asof) !== current.asof.slice(0, 7)) continue
+    const presets = Object.keys(current.holdings) as PresetKey[]
     for (const preset of presets) {
-      const before = new Set(previous.holdings[preset]?.code ?? [])
-      const after = new Set(current.holdings[preset]?.code ?? [])
+      const previousHolding = previous.holdings[preset]
+      const currentHolding = current.holdings[preset]
+      if (!previousHolding?.code.length || !currentHolding?.code.length) continue
+      const before = new Set(previousHolding.code)
+      const after = new Set(currentHolding.code)
       changes.push({
         from: previous.asof,
         to: current.asof,
         preset,
         added: [...after].filter(code => !before.has(code)),
         removed: [...before].filter(code => !after.has(code)),
-        turnover: holdingTurnover(previous.holdings[preset], current.holdings[preset]),
+        turnover: holdingTurnover(previousHolding, currentHolding),
       })
     }
   }
   return changes
 }
 
-export interface PresetRealized {
-  preset: PresetKey
+export interface RealizedReturns {
   monthCap: number
   monthEqual: number
-  cumulativeCap: number
-  cumulativeEqual: number
+  cumulative: { fromMonth: string; cap: number; equal: number } | null
+}
+
+interface PresetRealized extends RealizedReturns {
+  preset: PresetKey
 }
 
 export interface RealizedMonth {
   periodEnd: string
   netOfCost: boolean
+  frozenBeforeMonth: boolean
   presets: PresetRealized[]
-  universe: { monthCap: number; monthEqual: number; cumulativeCap: number; cumulativeEqual: number }
+  universe: RealizedReturns
+}
+
+function appendReturns(
+  periodEnd: string,
+  monthCap: number,
+  monthEqual: number,
+  frozenBeforeMonth: boolean,
+  previous?: RealizedReturns['cumulative'],
+): RealizedReturns {
+  return {
+    monthCap,
+    monthEqual,
+    cumulative: frozenBeforeMonth ? {
+      fromMonth: previous?.fromMonth ?? periodEnd.slice(0, 7),
+      cap: previous ? (1 + previous.cap) * (1 + monthCap) - 1 : monthCap,
+      equal: previous ? (1 + previous.equal) * (1 + monthEqual) - 1 : monthEqual,
+    } : null,
+  }
 }
 
 export function realizedPerformance(snapshots: ForwardSnapshot[]): RealizedMonth[] {
   const ordered = [...snapshots].sort((a, b) => a.asof.localeCompare(b.asof))
-  const cumulative = new Map<PresetKey, { cap: number; equal: number }>()
-  let universeCap = 1
-  let universeEqual = 1
+  let previous: RealizedMonth | undefined
   const months: RealizedMonth[] = []
   for (const snapshot of ordered) {
     const realized = snapshot.realized
     if (!realized) continue
-    universeCap *= 1 + realized.univCap
-    universeEqual *= 1 + realized.univEw
+    const { periodEnd, netOfCost } = realized
+    const frozenBeforeMonth = frozenBeforeObservationMonth(snapshot)
+    const contiguous = previous?.netOfCost === netOfCost
+      && nextCalendarMonth(previous.periodEnd) === periodEnd.slice(0, 7) ? previous : undefined
+    const previousRows = new Map(contiguous?.presets.map(row => [row.preset, row]))
     const presets = (Object.keys(realized.byPreset) as PresetKey[]).flatMap(preset => {
       const value = realized.byPreset[preset]
-      if (!value) return []
-      const previous = cumulative.get(preset) ?? { cap: 1, equal: 1 }
-      const next = { cap: previous.cap * (1 + value.topCap), equal: previous.equal * (1 + value.topEw) }
-      cumulative.set(preset, next)
+      if (!value || !snapshot.holdings[preset]?.code.length) return []
       return [{
-        preset, monthCap: value.topCap, monthEqual: value.topEw,
-        cumulativeCap: next.cap - 1, cumulativeEqual: next.equal - 1,
+        preset,
+        ...appendReturns(periodEnd, value.topCap, value.topEw, frozenBeforeMonth, previousRows.get(preset)?.cumulative),
       }]
     })
-    months.push({
-      periodEnd: realized.periodEnd, netOfCost: realized.netOfCost, presets,
-      universe: { monthCap: realized.univCap, monthEqual: realized.univEw, cumulativeCap: universeCap - 1, cumulativeEqual: universeEqual - 1 },
-    })
+    previous = {
+      periodEnd,
+      netOfCost,
+      frozenBeforeMonth,
+      presets,
+      universe: appendReturns(periodEnd, realized.univCap, realized.univEw, frozenBeforeMonth, contiguous?.universe.cumulative),
+    }
+    months.push(previous)
   }
   return months
 }

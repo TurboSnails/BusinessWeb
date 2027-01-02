@@ -18,6 +18,7 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from . import lockbox_config
 from .schema import KF_COLUMNS, PRICES_COLUMNS, SECURITIES_COLUMNS, Manifest, validate_frame
 
 DEFAULT_ROOT = Path(__file__).resolve().parents[1] / "factor-data"
@@ -45,6 +46,7 @@ def root() -> Path:
 
 
 def market_dir(market: str) -> Path:
+    lockbox_config.validate_market(market)
     d = root() / market
     d.mkdir(parents=True, exist_ok=True)
     return d
@@ -116,34 +118,36 @@ def read_manifest(market: str) -> dict:
 
 
 def read_securities(market: str) -> pd.DataFrame:
+    lockbox_start(market)
     return pd.read_parquet(market_dir(market) / "securities.parquet")
 
 
 # 与 guard.DEFAULT_LOCKBOX 是同一个文件：包内 lockbox.json，不受任何环境变量或测试钩子影响。
-LOCKBOX_FILE = Path(__file__).resolve().parent / "lockbox.json"
+LOCKBOX_FILE = lockbox_config.LOCKBOX_FILE
 
 
 def lockbox_start(market: str) -> pd.Timestamp | None:
-    """锁箱起点（包内 lockbox.json）；该市场未配置锁箱时为 None。"""
-    try:
-        cfg = json.loads(LOCKBOX_FILE.read_text(encoding="utf-8"))["markets"]
-    except FileNotFoundError:
-        return None
-    m = cfg.get(market)
-    return pd.Timestamp(m["start"]) if m else None
+    """锁箱起点（包内 lockbox.json）；无需锁箱且未配置的市场返回 None。"""
+    lockbox_config.validate_market(market)
+    interval = lockbox_config.interval(lockbox_config.read_config(LOCKBOX_FILE), market)
+    return interval[0] if interval is not None else None
 
 
-def _date_filters(market: str, start, end, raw: bool) -> list[tuple]:
-    """交给 parquet 读取器的日期条件：锁箱行在读文件时就被挡掉。"""
+def _date_bounds(start, end) -> list[tuple]:
     out = []
     if start is not None:
         out.append(("date", ">=", pd.Timestamp(start)))
     if end is not None:
         out.append(("date", "<=", pd.Timestamp(end)))
-    if not raw:
-        cut = lockbox_start(market)
-        if cut is not None:
-            out.append(("date", "<", cut))
+    return out
+
+
+def _date_filters(market: str, start, end, raw: bool) -> list[tuple]:
+    """交给 parquet 读取器的日期条件：锁箱行在读文件时就被挡掉。"""
+    cut = lockbox_start(market)
+    out = _date_bounds(start, end)
+    if not raw and cut is not None:
+        out.append(("date", "<", cut))
     return out
 
 
@@ -181,8 +185,8 @@ def read_prices(market: str, columns: list[str] | None = None, start=None, end=N
     """读日线长表。默认（raw=False）截掉锁箱起点及以后的数据——研究代码直接读 store 也看不到锁箱。
     只有数据源构建、数据审计和带护栏的 data.load_market（它按解封凭证自行截断）才传 raw=True。"""
     cols = None if columns is None else sorted(set(["date", "code", *columns]))
-    path = market_dir(market) / "prices.parquet"
     filters = _date_filters(market, start, end, raw)
+    path = market_dir(market) / "prices.parquet"
     if not filters:
         return pd.read_parquet(path, columns=cols)
     df = pd.read_parquet(path, columns=cols, filters=filters)
@@ -193,13 +197,22 @@ def read_prices(market: str, columns: list[str] | None = None, start=None, end=N
     return df
 
 
+def read_kf(dataset: str | None = None, *, start=None, end=None) -> pd.DataFrame:
+    """读取 Ken French 探索数据。起止日含当天，锁箱起点及以后始终排除。"""
+    cut = lockbox_start("us_kf")
+    filters = [("date", "<", cut), *_date_bounds(start, end)]
+    if dataset is not None:
+        filters.append(("dataset", "==", dataset))
+    return pd.read_parquet(root() / "us_kf" / "portfolios.parquet", engine="pyarrow", filters=filters)
+
+
 def load_panel(market: str, fields: list[str], start=None, end=None, *, raw: bool = False) -> dict[str, pd.DataFrame]:
     """长表 → {字段: 宽表（行 = 交易日，列 = 代码）}。raw 的含义同 read_prices。
     日期与代码只因子化一次，逐字段转换，结果与逐字段 df.pivot 一致。"""
+    filters = _date_filters(market, start, end, raw)
     path = market_dir(market) / "prices.parquet"
     cols = sorted({"date", "code", *fields})
-    t = pq.read_table(path, columns=cols, filters=_date_filters(market, start, end, raw) or None,
-                      read_dictionary=["code"])
+    t = pq.read_table(path, columns=cols, filters=filters or None, read_dictionary=["code"])
     types = _pandas_types(t.schema)
     # 分类列、空结果、空代码的行列标签规则特殊，且实际数据里不会大量出现：交给 pivot
     if (not len(t) or not pa.types.is_dictionary(t.schema.field("code").type) or t.column("code").null_count

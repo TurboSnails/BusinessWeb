@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { MID_MONTH_NOTE, OFFSET_TITLE, PENDING_TEXT, type MonthEnd } from '../invest-desk/decisionMonthEnd'
-import { TIER_SCOPE, dailyHero, dailyVerdict, triggerPosition, type DailyRules, type Task } from './dailyHero'
+import { compareTasks, taskSummary, TIER_SCOPE, dailyHero, dailyVerdict, triggerPosition, type DailyRules, type Task } from './dailyHero'
 
 const plan = { guidance: null, tier: '偏进攻', share: 85, target: 85, previous: 85, date: '2026-11-30', unchanged: true, review: '2026-12-31' }
 const steady: MonthEnd = { status: 'steady', asOf: '2026-12-21', remaining: 7, offset: null }
@@ -152,4 +152,19 @@ it('位置图：收盘在触发线哪一侧、差距大小都与读数一致，�
     expect(x).toBeGreaterThanOrEqual(0)
     expect(x).toBeLessThanOrEqual(100)
   }
+})
+
+it('本机风险先于模拟减仓，同级先看本人，未展示的提醒完整保留', () => {
+  const simulated = { ...task('watch', '模拟财报'), source: 'simulation' } as const
+  const reduction = { ...task('watch', '模拟减仓', 'reduce'), source: 'simulation' } as const
+  const local = task('watch', '我的复查')
+  const risk = task('risk', '持仓超限')
+  const tasks = [simulated, reduction, local, risk].sort(compareTasks)
+  expect(tasks).toEqual([risk, reduction, local, simulated])
+  const hero = run(tasks)
+  expect(hero.title).toBe('持仓超限')
+  expect(hero.rest).toEqual([reduction, local, simulated])
+  expect(taskSummary([])).toBe('')
+  expect(taskSummary(hero.rest.slice(0, 2))).toBe('模拟减仓；我的复查')
+  expect(taskSummary(hero.rest)).toBe('模拟减仓；我的复查；另有 1 项')
 })

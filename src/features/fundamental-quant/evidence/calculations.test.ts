@@ -31,6 +31,7 @@ describe('因子证据序列计算', () => {
   it('按年先复利再计算组合减基准', () => {
     const result = annualExcess(['2016-11-30', '2016-12-31', '2017-01-31'], [0.1, 0.1, 0.2], [0.05, 0.05, 0.1])
     expect(result.map(item => item.year)).toEqual(['2016', '2017'])
+    expect(result[0]).toMatchObject({ firstMonth: '2016-11', lastMonth: '2016-12', months: 2 })
     expect(result[0].top).toBeCloseTo(0.21)
     expect(result[0].universe).toBeCloseTo(0.1025)
     expect(result[0].excess).toBeCloseTo(0.1075)
@@ -43,7 +44,7 @@ describe('因子证据序列计算', () => {
       makeItem('b', '惊喜乙', { group: '盈余惊喜', verdict: 'lockbox_pending' }),
     ])
     expect(text).toContain('4.2–4.2')
-    expect(text).toContain('没有因子达到主口径月超额 |t| ≥ 2，2 个均未达到')
+    expect(text).toContain('1 个单因子的 |t| < 2，另有 1 个缺少 t 值')
     expect(text).toContain('锁箱待确认')
   })
 
@@ -53,6 +54,8 @@ describe('因子证据序列计算', () => {
       makeItem('b', '盈余惊喜', { group: '盈余惊喜', explore: makeStats({ tmuCapT: 2.615 }) }),
       makeItem('c', '营收惊喜', { group: '盈余惊喜', explore: makeStats({ tmuCapT: -2.413 }) }),
     ])
-    expect(text).toContain('只有盈余惊喜、营收惊喜，共 2 个；其余 1 个未达到')
+    expect(text).toContain('t ≥ 2 的有盈余惊喜。')
+    expect(text).toContain('营收惊喜的 t ≤ −2，方向与预期相反')
+    expect(text).toContain('1 个单因子的 |t| < 2')
   })
 })

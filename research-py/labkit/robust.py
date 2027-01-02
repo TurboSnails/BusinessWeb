@@ -12,6 +12,7 @@ import pandas as pd
 from . import metrics as M
 from .errors import LabError
 from .inference import circular_shift_pvalue
+from .schedule import fill_date
 from .types import Panel, Result, RunConfig, StudySpec
 
 MAX_SHIFTS = 1000          # 日度策略位移上万个时按种子抽这么多
@@ -133,6 +134,23 @@ def _shift_placebo(rep: RobustReport, spec: StudySpec, panel, main, bench, cfg, 
     rep.metrics["p.shift.total"] = n - 1
 
 
+def _late_issue(spec: StudySpec, panel: Panel, main: Result, cfg: RunConfig) -> str | None:
+    """按主策略给出目标的日期核对计划成交日，停牌造成的实际顺延仍由引擎处理。"""
+    seen = False
+    start, end = main.nav.index[0], main.nav.index[-1]
+    for date, target in zip(main.decisions["decided_on"], main.decisions["target"]):
+        if not isinstance(target, Mapping):
+            continue
+        delayed = fill_date(spec.late_fill, date, panel.calendar)
+        if delayed is None or delayed > end:
+            continue
+        normal = fill_date(cfg.fill, date, panel.calendar)
+        if normal is None or delayed <= normal:
+            return f"{date} 的晚一期规则未推迟计划成交日，请核对 late_fill 与交易日历"
+        seen |= delayed >= start
+    return None if seen else "窗口内没有可核对的晚一期计划成交日"
+
+
 def robust_report(spec: StudySpec, panel: Panel, main: Result, bench: Result, cfg: RunConfig, *,
                   run, run_targets, seed: int) -> RobustReport:
     """主结果之外的全部稳健性指标。只有引擎与数据报的 LabError 记为缺失，其他异常照常抛出。
@@ -168,6 +186,9 @@ def robust_report(spec: StudySpec, panel: Panel, main: Result, bench: Result, cf
     # 晚一期只晚策略信号，基准沿用主结果；晚一期必须重跑策略，不能拿主结果的决策重放
     for variant, c in (("cost2x", dataclasses.replace(cfg, costs=cfg.costs.scaled(2))),
                        ("late", dataclasses.replace(cfg, fill=spec.late_fill))):
+        if variant == "late" and (issue := _late_issue(spec, panel, main, cfg)):
+            rep.lack([f"{k}@late" for k in COMPARE_KEYS], issue)
+            continue
         try:
             s = run(spec.strategy(), panel, c, **window).nav
             b = run_targets(bench_targets, panel, c, **window).nav if variant == "cost2x" else bench.nav

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import {
-  CASH, COST, DECISION_EVENTS, buildRecord, computeDay, derive, fetchSinaAll, frozenViolations, gates, isSt, limitRatio, listedDays,
+  CASH, COST, DECISION_EVENTS, FINAL, buildRecord, computeDay, derive, fetchSinaAll, frozenViolations, gates, isSt, limitRatio, listedDays,
   listingFromArchive, mapSinaRows, parseCsindex, parseDtPool, parseKlineDates, poolCheck, roundPrice, secondReading, sinaSnapshot,
   sinaWindow, snapshotDate, takeSnapshot, verifySinaDate,
 } from './lib/limitdown-forward.mjs'
@@ -182,6 +182,34 @@ test('derive：第 10 个窗口结束时判定一次', () => {
   assert.equal(r.decision.bigDrop, true)
   assert.equal(r.decision.verdict, '前推确认')
   assert.equal(r.current.verdict, undefined)
+})
+
+test('derive：终期前触发但在终期后闭合的第 10 窗不改变终期描述', () => {
+  const days = weekdays('2035-01-01', 540)
+  const cutoff = days.findIndex((day) => day >= FINAL)
+  const triggers = [...Array.from({ length: 9 }, (_, index) => index * 30), cutoff - 11]
+  const readings = days.map((day, index) => {
+    const trigger = triggers.includes(index)
+    return [day, trigger ? 0.05 : 0, trigger ? 250 : 0, 5000, trigger ? 1 : 0, null]
+  })
+  let price = 100
+  const closes = days.map((day, index) => {
+    const half = triggers.some((trigger) => index >= trigger + 2 && index <= trigger + 21)
+    price *= half ? 0.995 : 1.004
+    return [day, price]
+  })
+
+  const atFinal = derive({ readings: readings.slice(0, cutoff + 1), closes: closes.slice(0, cutoff + 1), missing: [] })
+  assert.equal(atFinal.events[9].status, 'open')
+  assert.equal(atFinal.decision.kind, 'final')
+  assert.equal(atFinal.decision.date, days[cutoff - 1])
+  assert.equal(atFinal.decision.events, 9)
+  assert.equal(atFinal.decision.first, null)
+  assert.equal(atFinal.decision.verdict, '窗口不足 10 次，只描述不判定')
+
+  const later = derive({ readings, closes, missing: [] })
+  assert.equal(later.events[9].status, 'closed')
+  assert.deepEqual(later.decision, atFinal.decision)
 })
 
 test('gates：结论顺序', () => {

@@ -5,6 +5,7 @@ import { useEvidence } from '../data'
 import type { EvidenceItem, EvidenceStats, FactorGroup } from '../types'
 import { annualExcess, cumulativeReturns, evidenceConclusion, relativeExcessDrawdown, rollingMean } from './calculations'
 import { AnnualExcessChart, EvidenceLineChart, pointsToValues } from './Charts'
+import { confirmationSummary } from '../verdict'
 import { VerdictLegend } from '../VerdictLegend'
 import { formatNumber, formatPercent, readableNote, VERDICT_LABELS } from './format'
 import './EvidenceTab.css'
@@ -49,7 +50,7 @@ function SortButton({ column, label, sort, onSort }: {
 function StatsComparison({ stats, label }: { stats: EvidenceStats; label: string }): JSX.Element {
   return (
     <div className="fq-ev-stats-block">
-      <h4>{label}<small>{stats.firstPeriod} 至 {stats.lastPeriodEnd} · {stats.nPeriods} 个月</small></h4>
+      <h4>{label}<small>{stats.firstPeriod} 至 {stats.lastPeriodEnd} · RankIC 有效 {stats.nPeriods} 个月</small></h4>
       <dl>
         <div><dt>RankIC 均值 / t</dt><dd>{formatNumber(stats.rankIcMean, 3)} / {formatNumber(stats.rankIcT)}</dd></div>
         <div><dt>主口径月超额 / t</dt><dd>{formatPercent(stats.tmuCapMean)} / {formatNumber(stats.tmuCapT)}</dd></div>
@@ -77,7 +78,7 @@ export function EvidenceTab(): JSX.Element {
     return [...filtered].sort((left, right) => {
       const a = sortValue(left, sort.key)
       const b = sortValue(right, sort.key)
-      if (a === null) return 1
+      if (a === null) return b === null ? 0 : 1
       if (b === null) return -1
       const comparison = typeof a === 'string' && typeof b === 'string'
         ? a.localeCompare(b, 'zh-CN')
@@ -85,14 +86,14 @@ export function EvidenceTab(): JSX.Element {
       return (sort.direction === 'asc' ? comparison : -comparison) || left.label.localeCompare(right.label, 'zh-CN')
     })
   }, [group, items, sort])
-  const selected = items.find(item => `${item.kind}-${item.key}` === selectedKey) ?? items.find(item => item.kind === 'factor') ?? items[0]
+  const selected = rows.find(item => `${item.kind}-${item.key}` === selectedKey) ?? rows.find(item => item.kind === 'factor') ?? rows[0]
 
   if (load.state === 'loading') return <p className="fq-ev-state" role="status">正在读取因子证据…</p>
-  if (load.state === 'error') return <p className="fq-ev-state fq-ev-error" role="alert">因子证据暂时无法读取，请稍后重试。</p>
+  if (load.state === 'error') return <p className="fq-ev-state fq-ev-error" role="alert">{load.message ?? '因子证据暂时无法读取，请稍后重试。'}</p>
   if (items.length === 0) return <p className="fq-ev-state">暂无因子证据记录。</p>
 
-  const passed = load.data.items.filter(item => item.verdict === 'lockbox_passed')
-  const close = load.data.items.filter(item => item.verdict === 'lockbox_weak' || item.verdict === 'lockbox_pending')
+  const factors = items.filter(item => item.kind === 'factor')
+  const summary = confirmationSummary(factors)
   const onSort = (key: SortKey): void => {
     setSort(current => current.key === key
       ? { key, direction: current.direction === 'asc' ? 'desc' : 'asc' }
@@ -117,15 +118,14 @@ export function EvidenceTab(): JSX.Element {
 
   return (
     <div className="fq-ev" data-testid="evidence-tab">
-      <PlainCard testId="fq-ev-verdict" tone={passed.length ? 'good' : 'mid'}
-        title={passed.length ? `有 ${passed.length} 个选股指标通过了检验` : '还没有哪个选股指标，能证明一直赚钱'}
-        action="看到「低市盈率」「高分红」这类单一指标的选股办法，别直接信。"
+      <PlainCard testId="fq-ev-verdict" tone={summary.passed ? 'good' : 'mid'}
+        title={summary.passed ? `有 ${summary.passed} 个单因子通过锁箱检验` : '尚无单因子通过锁箱检验'}
+        action="先看独立确认结果，再看探索区的历史表现。"
         rows={[
-          ...(passed.length ? [{ id: 'passed', label: '通过的', word: passed.map(i => i.label).join('、'), tone: 'good' as const }] : []),
-          ...(close.length ? [{ id: 'close', label: '最接近的', word: `${close.map(i => i.label).join('、')}：方向对，证据不够`, tone: 'mid' as const }] : []),
-          { id: 'all', label: '一共试过', word: `${items.length} 个`, tone: 'mid' as const },
+          ...summary.rows,
+          { id: 'all', label: '单因子', word: `${factors.length} 个`, tone: 'mid' as const },
         ]}
-        note="「盈余惊喜」「营收惊喜」的意思：公司赚的钱、卖的货，比它自己以往的走势多出一截。" />
+        note="这里只统计单因子。行业中性对照和组合预设单独列示。" />
 
       <PlainFold id="fq-ev-numbers" title="每个指标的成绩单" plain="点一个指标的名字，下面会画出它的历史。">
       <section className="fq-ev-block" aria-labelledby="fq-ev-table-title">
@@ -175,7 +175,7 @@ export function EvidenceTab(): JSX.Element {
             <button type="button" aria-pressed={weighting === 'equal'} onClick={() => setWeighting('equal')}>等权</button>
           </div>
         </div>
-        <p>下列序列图由未扣成本的月度分组收益计算；扣成本回测数字见上方指标。</p>
+        <p>下图为 {selected.series.date.length} 个月的未扣成本分组收益。RankIC 缺失的月份仍保留收益，表中的扣成本回测另列。</p>
         <div className="fq-ev-compare">
           <StatsComparison stats={selected.explore} label="探索区" />
           {selected.validate && <StatsComparison stats={selected.validate} label="验证区（并排对照）" />}
@@ -198,8 +198,8 @@ export function EvidenceTab(): JSX.Element {
 
       <PlainFold id="fq-ev-scope" className="fq-ev-intro" title="怎么检验的" plain="先用老数据挑，再用没看过的数据考一次。">
         <p className="fq-ev-conclusion">{evidenceConclusion(load.data.items)}</p>
-        <p><strong>以下是探索区（{load.data.zone.explore}）的历史记录，不是确认结果。</strong>2026-12-24 拿封存的 2023-11 以后的数据确认过一次：盈余惊喜、营收惊喜和四合一组合都是「方向对，证据不够」，没有一条正式通过。</p>
-        <p>验证区：{load.data.zone.validate.replace(/。$/, '')}；锁箱：{load.data.zone.lockbox.replace(/。$/, '')}。</p>
+        <p><strong>探索区（{load.data.zone.explore}）展示历史记录。确认结论见判定栏。</strong>锁箱判定按各项登记的口径单独列出。</p>
+        <p>验证区覆盖{load.data.zone.validate.replace(/。$/, '')}。{load.data.zone.lockbox.replace(/。$/, '')}。</p>
         <ul>{load.data.method.map(line => <li key={line}>{line}</li>)}</ul>
         <VerdictLegend />
       </PlainFold>

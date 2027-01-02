@@ -12,6 +12,7 @@ import More from '../features/short-term-theme/More'
 import { iceState, SCANS, STRATEGIES, type Reading, type StrategyResult, type StrategyText, type UiData } from '../features/short-term-theme/model'
 import StrategyRanking from '../features/short-term-theme/StrategyRanking'
 import MoodScore from '../features/short-term-theme/MoodScore'
+import { previousLimitUp } from '../features/short-term-theme/moodSource'
 import { MOOD_UI, SCAN_UI, UI, useReading } from '../features/short-term-theme/useReading'
 import '../styles/short-term-theme.css'
 
@@ -95,13 +96,15 @@ export function Scan({ ui }: { ui: UiData | null }): JSX.Element {
 export function Today({ r }: { r: Reading }): JSX.Element {
   const m = r.mood
   const state = iceState(m)
+  const prev = previousLimitUp(m, r.asOf)
   return (
     <>
       <div className="st-stats">
         <div><span>冰点判断分（0–100）</span><strong>{m.score ?? '—'}</strong><small>打法回测用的四项平均，和上面的短线情绪分不是一回事</small></div>
         <div><span>是不是冰点</span><strong className={m.ice ? 'st-down' : ''}>{state}</strong><small>{m.scoreRank === null ? '分数个数不够' : `在 ${m.scoreDays} 天里从低往高排在 ${m.scoreRank}% 的位置；冰点要落在最低 10%，当天最高板不超过 3，且近 20 天出现过 5 板`}{m.lastIceDate ? `；上一个冰点 ${m.lastIceDate}` : ''}</small></div>
         <div><span>涨停 / 跌停</span><strong><em className="st-up">{m.limitUp}</em> / <em className="st-down">{m.limitDown}</em></strong><small>{m.stocks} 只股票，不含 ST 和新股</small></div>
-        <div><span>昨日涨停股今天</span><strong className={tone(m.prevLimitUpToday)}>{pct(m.prevLimitUpToday)}</strong><small>最高连板 {m.height} 板</small></div>
+        <div><span>{prev?.label ?? '昨涨停股表现'}</span><strong className={tone(prev?.value ?? null)}>{pct(prev?.value ?? null)}</strong>
+          <small>{prev?.note ?? '样本日期或数量待核对'} · 最高连板 {m.height} 板</small></div>
       </div>
       <Callout tone="warn">
         历史不够 {r.coverage.fullWindow} 天：站内日线只有 {r.coverage.from} 到 {r.coverage.to} 的 {r.coverage.days} 个交易日。四项分位实际用了 {m.itemDays} 天，冰点线实际用了 {m.scoreDays} 天。这个读数会随数据变长而改变，和回测用的 250 天口径不完全一样。

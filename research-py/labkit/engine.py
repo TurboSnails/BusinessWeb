@@ -11,7 +11,7 @@ import json
 import math
 import weakref
 from collections.abc import Mapping, Sequence
-from dataclasses import asdict, dataclass, replace
+from dataclasses import asdict, dataclass, field, replace
 from typing import Any, NamedTuple
 
 import numpy as np
@@ -423,20 +423,67 @@ def run(strategy: Strategy, panel: Panel, cfg: RunConfig, *, start, end, state: 
                 {"strategy": strategy.name, "version": strategy.version})
 
 
+def _target_engine(targets: Mapping[pd.Timestamp, Mapping[str, float]], panel: Panel, cfg: RunConfig) -> Engine:
+    kept = {t: w for t, w in targets.items() if w is not None}
+    return Engine(panel, cfg, targets=kept)
+
+
 def run_targets(targets: Mapping[pd.Timestamp, Mapping[str, float]], panel: Panel, cfg: RunConfig, *, start, end) -> Result:
     """直接给「决策日 → 目标权重」，按同一套成交规则记账；权重为 None 的日子等于没有决策。"""
-    kept = {t: w for t, w in targets.items() if w is not None}
-    return _run(Engine(panel, cfg, targets=kept), panel, start, end, None, {})
+    return _run(_target_engine(targets, panel, cfg), panel, start, end, None, {})
 
 
-def decisions_until(strategy: Strategy, panel: Panel, cfg: RunConfig, *, start, until) -> list[dict[str, Any]]:
+@dataclass
+class ReplayTrace:
+    """只供重放内部核对。逐日保留账本摘要，省去逐资产持仓矩阵和订单备注。"""
+    skipped: list[pd.Timestamp] = field(default_factory=list)
+    fills: dict[pd.Timestamp, list] = field(default_factory=dict)
+    portfolio: dict[pd.Timestamp, list] = field(default_factory=dict)
+
+
+def decisions_until(strategy: Strategy, panel: Panel, cfg: RunConfig, *, start, until,
+                    trace: ReplayTrace | None = None) -> list[dict[str, Any]]:
     """到 until 为止的全部决策，含 start 之前的预备决策。前视重放用。"""
-    engine = Engine(panel, cfg, strategy=strategy)
+    return _trace_until(Engine(panel, cfg, strategy=strategy), start, until, trace)
+
+
+def targets_until(targets: Mapping[pd.Timestamp, Mapping[str, float]], panel: Panel, cfg: RunConfig, *,
+                  start, until, trace: ReplayTrace) -> list[pd.Timestamp]:
+    """用正式基准的逐日成交规则收集摘要，只返回实际进入日程的决策日。"""
+    decisions = _trace_until(_target_engine(targets, panel, cfg), start, until, trace)
+    return [d["decided_on"] for d in decisions]
+
+
+def _trace_until(engine: Engine, start, until, trace: ReplayTrace | None) -> list[dict[str, Any]]:
     book = Book(init_state(), engine.m)
-    first, last = position(day(start), panel.calendar), _last_pos(until, panel.calendar)
-    out = [engine.decide(book, p) for p in engine.warmup(first) if p <= last and engine.source.is_due(p)]
-    out += [engine.advance(book, p).decision for p in range(first, last + 1)]
-    return [d for d in out if d is not None]
+    cal = engine.m.calendar
+    first, last = position(day(start), cal), _last_pos(until, cal)
+    out = []
+    held = False
+    for p in range(engine.warmup(first).start, last + 1):
+        if p < first:
+            if not engine.source.is_due(p):
+                continue
+            decision = engine.decide(book, p)
+        else:
+            row = engine.advance(book, p)
+            decision = row.decision
+            if trace is not None:
+                # 每日恢复目标权重不记入成交表。只有从前一日带入持仓时才应用该规则。
+                trace.portfolio[row.date] = [row.nav, row.cash_weight, row.cost, engine.cfg.hold if held else None]
+                held = bool(row.weights)
+            if trace is not None and row.fills:
+                # 资产列重排不算前视。保留委托日期、实际成交前后权重、价格和单笔费用。
+                trace.fills[row.date] = sorted([
+                    [f["asset"], f["decided_on"], f["weight_before"], f["weight_after"], f["price"], f["cost"]]
+                    for f in row.fills
+                ])
+        if decision is not None:
+            # 每次 ask 都用 JSON 副本。仅重放保留状态供逐项比较，前推仍用原有哈希。
+            out.append({**decision, "state": book.strategy_state} if trace is not None else decision)
+        elif trace is not None and not out and engine.source.is_due(p):
+            trace.skipped.append(cal[p])
+    return out
 
 
 def _run(engine: Engine, panel: Panel, start, end, state: EngineState | None, meta: dict[str, Any]) -> Result:

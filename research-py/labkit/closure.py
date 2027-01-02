@@ -50,6 +50,38 @@ def _resolve(base: Path, parts: Sequence[str]) -> list[Path] | None:
     return files if files or any(here.glob("*.py")) else None
 
 
+def _resolve_import(path: Path, home: Path, root: Path, level: int, parts: Sequence[str], names: Sequence[str] = ()) -> list[Path] | None:
+    if level:
+        bases = [path.parents[level - 1]] if level <= len(path.parents) else []
+    elif parts[0] in KERNEL:
+        bases = [Path(__file__).resolve().parents[1]]
+    elif parts[0] in sys.stdlib_module_names:
+        bases = [home]                  # 标准库只会被入口同目录的同名文件盖住
+    else:
+        bases = [home, path.parent, root / "research-py", root]
+    for base in bases:
+        found = _resolve(base, parts) if parts else [p for p in [base / "__init__.py"] if p.is_file()]
+        if found is not None:
+            return found + [p for name in names for p in (_resolve(base, [*parts, name]) or ())]
+    return None
+
+
+def local_import_ref(path: Path, home: Path, root: Path, level: int, parts: Sequence[str]) -> tuple[Path, str] | None:
+    """静态解析本地模块里的名字，例如 pkg.helpers.clean → (helpers.py, clean)。"""
+    if not level and (len(parts) < 2 or parts[0] in KERNEL):
+        return None
+    *module, symbol = parts
+    files = _resolve_import(path, home, root, level, module)
+    if not files:
+        return None
+    target = files[-1]
+    name = target.parent.name if target.name == "__init__.py" else target.stem
+    if module and name != module[-1]:
+        return None
+    target = target.resolve()
+    return (target, symbol) if target.is_relative_to(root) else None
+
+
 @functools.lru_cache(maxsize=512)
 def _parsed(path: Path, mtime_ns: int) -> tuple[list, set[str], set[str]]:
     """（导入清单，代码里的字符串，用到的 os.popen 一类）。内核文件每条命令要走好几遍，所以按修改时间缓存。"""
@@ -119,21 +151,8 @@ def import_closure(entry: Path, root: Path, *, ignore: tuple[str, tuple[str, ...
                     out.problems.append(f"{where} 动态导入的名字不是写死的，没法算进冻结哈希；改成普通 import")
                 continue
             parts = module.split(".") if module else []
-            if level:
-                bases = [path.parents[level - 1]]
-            elif parts[0] in KERNEL:
-                bases = [package_root]
-            else:
-                bases = [home, path.parent, root / "research-py", root]
             top_is_std = not level and parts and parts[0] in sys.stdlib_module_names
-            found = None
-            for base in bases[:1] if top_is_std else bases:          # 标准库只会被入口同目录的同名文件盖住
-                found = _resolve(base, parts) if parts else [p for p in [base / "__init__.py"] if p.is_file()]
-                if found is None:
-                    continue
-                for name in names:
-                    found += _resolve(base, [*parts, name]) or []
-                break
+            found = _resolve_import(path, home, root, level, parts, names)
             if not level:
                 if found is None or parts[0] in KERNEL:
                     out.external.add(parts[0])

@@ -3,8 +3,11 @@ import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import StrategyMonitor, { MONITOR_DISCIPLINE, orderRecords } from './StrategyMonitor'
+import StrategyMonitor, { MONITOR_DISCIPLINE, loadSource, orderRecords } from './StrategyMonitor'
 import { MONITOR_RECORDS, VERDICT_ORDER, nextReview } from './monitor/records'
+import { monthly, refill, session, through } from '../strategy-health/managedDecisions.fixtures'
+import { erpRecord } from '../strategy-health/erpRsrsDecision.fixtures'
+import { FIRST_DECISION } from '../../../scripts/lib/erp-rsrs-forward.mjs'
 
 const PUBLIC = resolve(__dirname, '../../../public')
 // 周六 2026-11-28 12:00 UTC（与仓库里现有数据同日）
@@ -47,16 +50,17 @@ function frozenMacroPosture(path: string): Response | null {
   const body = JSON.parse(readFileSync(resolve(PUBLIC, path), 'utf8')) as { current?: Record<string, unknown>; backtest?: { live?: { rows?: { d?: string }[] } } }
   const month = NOW.toISOString().slice(0, 7)
   const live = body.backtest?.live
-  const backtest = live ? { ...body.backtest, live: { ...live, rows: (live.rows ?? []).filter(r => !r.d || r.d <= month) } } : body.backtest
+  const backtest = live ? { ...body.backtest, live: { ...live, rows: (live.rows ?? []).filter(r => !r.d || r.d < month) } } : body.backtest
   const current = { ...body.current, asOf: '2026-11-27', final: { tier: 'lean-offense', equityShare: 0.85 } }
   return new Response(JSON.stringify({ ...body, current, backtest }), { status: 200, headers: { 'content-type': 'application/json' } })
 }
 
 /** VT3 影子读数同理：当月读数日期冻结成 NOW 前一个交易日 */
-function frozenVolTarget(path: string): Response | null {
+function frozenVolTarget(path: string, date = '2026-11-27'): Response | null {
   if (path !== 'data/vol-target-shadow.json') return null
-  const body = JSON.parse(readFileSync(resolve(PUBLIC, path), 'utf8')) as { current?: Record<string, unknown> }
-  return new Response(JSON.stringify({ ...body, current: { ...body.current, date: '2026-11-27' } }), { status: 200, headers: { 'content-type': 'application/json' } })
+  const body = JSON.parse(readFileSync(resolve(PUBLIC, path), 'utf8')) as { current?: Record<string, unknown>; rows: { month: string }[] }
+  const rows = body.rows.filter(row => row.month < NOW.toISOString().slice(0, 7))
+  return new Response(JSON.stringify({ ...body, rows, current: { ...body.current, date } }), { status: 200, headers: { 'content-type': 'application/json' } })
 }
 
 /**
@@ -78,6 +82,7 @@ afterEach(() => {
 
 const card = (id: string): HTMLElement => screen.getByTestId(`mon-card-${id}`)
 const statusOf = (id: string): string | null => card(id).getAttribute('data-status')
+const jsonResponse = (body: unknown): Response => Response.json(body)
 
 describe('策略监控页签', () => {
   it('每条记录标明检验结论：在监控里不等于通过；卡片按 现行规则 → 通过检验 → 待判定 → 未通过仅记录 排序', async () => {
@@ -95,7 +100,71 @@ describe('策略监控页签', () => {
     const order = screen.getAllByRole('listitem').filter(li => li.classList.contains('mon-card'))
       .map(li => MONITOR_RECORDS.find(r => `mon-card-${r.id}` === li.getAttribute('data-testid'))!.verdict.kind)
     expect(order.map(k => VERDICT_ORDER.indexOf(k))).toEqual([...order.map(k => VERDICT_ORDER.indexOf(k))].sort((a, b) => a - b))
-    expect(screen.getByTestId('mon-verdict-summary').textContent).toMatch(/通过检验\s*3 条/)
+    expect(screen.getByTestId('mon-verdict-summary').textContent).toMatch(/原登记分类：.*通过检验\s*3 条/)
+  })
+
+  it('正式判定用结算日并保留原登记；首判不确定显示终判复核日，已完成的判定移除待判定标签', async () => {
+    const generatedAt = '2030-01-02T12:00:00.000Z'
+    stubFetch(path => {
+      if (path === 'data/l077k2-forward/l141.json') return jsonResponse({ ...monthly('l077k2', 36, () => -0.01), generatedAt })
+      if (path === 'data/turbulence-mf-forward/l138.json') return jsonResponse({ ...monthly('turbMf', 36), generatedAt })
+      return null
+    })
+    render(<StrategyMonitor now={new Date(generatedAt)} />)
+    await screen.findByTestId('mon-summary')
+    expect(screen.getByTestId('mon-decisions-l077k2-l141').textContent).toBe(`${session('2029-12')} · 前推不成立`)
+    expect(screen.getByTestId('mon-review-l077k2-l141').textContent).toBe('已完成登记的复核')
+    expect(within(card('l077k2-l141')).queryByText('待判定')).toBeNull()
+    expect(screen.getByTestId('mon-verdict-l077k2-l141').textContent).toContain('原登记结论：')
+    expect(screen.getByTestId('mon-verdict-summary').textContent).toContain('待判定')
+    expect(screen.getByTestId('mon-decisions-turb-mf-l138').textContent).toBe(`${session('2029-12')} · 不确定`)
+    expect(screen.getByTestId('mon-review-turb-mf-l138').textContent).toMatch(/2032-01.*最后一次判定/)
+  })
+
+  it.each([
+    { triggers: [], refillDate: null },
+    { triggers: [0, 2, 4], refillDate: session('2027-04') },
+  ])('回补和管理期货分别出结论，保留尚未审完的部分（回补判定日 $refillDate）', async ({ triggers, refillDate }) => {
+    const data = refill(triggers, [], 36)
+    stubFetch(path => path === 'data/refill-shadow/l086.json' ? jsonResponse(data) : null)
+    render(<StrategyMonitor now={new Date(`${through}T12:00:00Z`)} />)
+    await screen.findByTestId('mon-summary')
+    const decisions = within(screen.getByTestId('mon-decisions-refill-l086')).getAllByRole('listitem')
+    expect(decisions[0].textContent).toBe(`${session('2029-11')} · 管理期货 · 前推确认`)
+    if (refillDate) {
+      expect(decisions).toHaveLength(2)
+      expect(decisions[1].textContent).toBe(`${refillDate} · 谷底回补 · 前推确认`)
+      expect(screen.getByTestId('mon-review-refill-l086').textContent).toBe('已完成登记的复核')
+    } else {
+      expect(decisions).toHaveLength(1)
+      expect(screen.getByTestId('mon-review-refill-l086').textContent).toMatch(/2036-11-30.*回补不满 3 段/)
+    }
+    expect(within(card('refill-l086')).queryByText('待判定')).toBeNull()
+  })
+
+  it('只描述、证据不符和试算未到期各自显示，均不产生正式判定', async () => {
+    const data = erpRecord(FIRST_DECISION, true, true)
+    const early = monthly('l077k2', 35)
+    const forged = monthly('turbMf', 36)
+    const generatedAt = '2029-12-07T12:00:00.000Z'
+    stubFetch(path => {
+      if (path === 'data/erp-rsrs-forward/l140.json') return jsonResponse(data)
+      if (path === 'data/l077k2-forward/l141.json') return jsonResponse({ ...early, generatedAt, current: { verdict: 'confirmed' } })
+      if (path === 'data/turbulence-mf-forward/l138.json') return jsonResponse({ ...monthly('turbMf', 35), generatedAt, summary: forged.summary })
+      return null
+    })
+    render(<StrategyMonitor now={new Date(`${FIRST_DECISION}T12:00:00Z`)} />)
+    await screen.findByTestId('mon-summary')
+    expect(screen.getByTestId('mon-description-erp-rsrs-l140').textContent).toMatch(new RegExp(`^${FIRST_DECISION}.*只描述`))
+    expect(screen.getByTestId('mon-review-erp-rsrs-l140').textContent).toBe('已完成登记的复核')
+    expect(screen.queryByTestId('mon-decisions-erp-rsrs-l140')).toBeNull()
+    expect(within(card('erp-rsrs-l140')).queryByText('待判定')).toBeNull()
+    expect(screen.getByTestId('mon-decision-issue-turb-mf-l138').textContent).toMatch(/证据|判词|摘要/)
+    expect(statusOf('turb-mf-l138')).toBe('broken')
+    expect(screen.queryByTestId('mon-decisions-turb-mf-l138')).toBeNull()
+    expect(within(card('l077k2-l141')).getByText('待判定')).toBeTruthy()
+    expect(screen.queryByTestId('mon-decisions-l077k2-l141')).toBeNull()
+    expect(screen.queryByTestId('mon-decision-issue-l077k2-l141')).toBeNull()
   })
 
   it('每条记录一张卡片，写明纪律；名称、起始、最新读数、下一个复核都在', async () => {
@@ -160,12 +229,98 @@ describe('策略监控页签', () => {
     expect(statusOf('macro-posture')).toBe('ok')
   })
 
+  it('留档坏行不会显示上一行信号，解析异常只中断对应记录', async () => {
+    stubFetch(path => {
+      if (path === 'data/crypto-forward/l039.jsonl') return new Response('{"date":"2026-12-04","k1Signal":"btc","close":120,"ma200":100,"k1OnTime":true}\n{坏行')
+      if (path === 'data/defensive-tilt-shadow.json') return new Response('{"current":{"missing":[{"toString":null,"valueOf":null}]}}')
+      if (path === 'data/vol-target-shadow.json') return new Response('null')
+      return null
+    })
+    render(<StrategyMonitor now={new Date('2026-12-05T12:00:00Z')} />)
+    await waitFor(() => expect(screen.getByTestId('mon-summary')).toBeTruthy())
+    expect(screen.getByTestId('mon-load-error').textContent).toContain('2 个')
+    expect(statusOf('crypto-l039')).toBe('broken')
+    expect(screen.getByTestId('mon-latest-crypto-l039').textContent).not.toContain('持有 BTC')
+    expect(statusOf('defensive-tilt')).toBe('broken')
+    expect(screen.getByTestId('mon-latest-defensive-tilt').textContent).toContain('无法解析')
+    expect(statusOf('vol-target')).toBe('broken')
+    expect(statusOf('factorlab-us')).toBe('none')
+  })
+
+  it('留档缺失可按空记录处理，返回其他格式的内容时报错', async () => {
+    const responses = [
+      new Response(null, { status: 404 }),
+      new Response('<!doctype html><html></html>'),
+      new Response('<error>'),
+      new Response('null'),
+    ]
+    stubFetch(path => path === 'data/crypto-forward/l039.jsonl' ? responses.shift() : null)
+    await expect(loadSource('crypto')).resolves.toEqual({ text: '' })
+    await expect(loadSource('crypto', undefined, true)).resolves.toEqual({ text: '' })
+    await expect(loadSource('crypto', undefined, true)).resolves.toEqual({ error: '留档格式异常（第 1 行）' })
+    await expect(loadSource('crypto', undefined, true)).resolves.toEqual({ error: '留档格式异常（第 1 行）' })
+  })
+
+  it('宏观参考数据读取失败时保留独立的主读数并标为中断', async () => {
+    stubFetch(path => (path === 'data/late-cycle-shadow.json' ? new Response(null, { status: 404 }) : null))
+    render(<StrategyMonitor now={NOW} />)
+    await waitFor(() => expect(screen.getByTestId('mon-load-error')).toBeTruthy())
+    expect(statusOf('macro-posture')).toBe('broken')
+    expect(screen.getByTestId('mon-latest-macro-posture').textContent).toContain('偏进攻')
+    expect(card('macro-posture').textContent).toContain('月中参考读数缺失或待更新')
+    expect(statusOf('vol-target')).toBe('ok')
+  })
+
+  it('宏观放弃条件的月中参考跌幅按月检查，辅助读数失效时不报进度', () => {
+    const record = MONITOR_RECORDS.find(row => row.id === 'macro-posture')!
+    const asOf = '2026-10-31'
+    const data = { schemaVersion: 1, asOf, generatedAt: '2026-11-27T22:00:00Z',
+      source: [{ id: 'test', url: null, fetchedAt: null }], status: 'complete',
+      frequency: 'monthly', calendar: 'days', expectedLagDays: 45, currency: null, units: {},
+      current: { month: '2026-11', values: { nearHigh: 0.70 } } }
+    const read = (late: Parameters<typeof record.evaluate>[0]['late'], now = NOW) =>
+      record.evaluate({ late, macro: { data: { current: { asOf: '2026-11-27', final: { tier: 'lean-offense', equityShare: 0.85 } } } } }, now).gauges[0]
+    expect(read({ data })).toMatchObject({ value: '2026-11 月中，距近 12 个月高点 −30.0%',
+      distance: '参考跌幅达到 25%，需用月末收盘复核', progress: 1 })
+    expect(read({ data }, new Date('2026-12-15T12:00:00Z')).progress).toBe(1)
+    expect(read({ data }, new Date('2026-12-16T12:00:00Z'))).toMatchObject({ value: '—', distance: '月中参考读数缺失或待更新' })
+    for (const late of [undefined, { error: '读取失败', data }, { data: { ...data, status: 'partial' } },
+      { data: { ...data, asOf: '2026-11-01' } }, { data: { ...data, generatedAt: '2026-11-28T13:00:00Z' } },
+      { data: { ...data, current: { ...data.current, month: '2026-12' } } },
+      { data: { ...data, current: { ...data.current, values: { nearHigh: null } } } }]) {
+      expect(read(late)).toMatchObject({ value: '—', distance: '月中参考读数缺失或待更新' })
+      expect(read(late).progress).toBeUndefined()
+    }
+  })
+
+  it.each([
+    { id: 'lv-timing-l110', source: 'lvTiming', bits: ['shadow'], flat: '影子空仓', invested: '影子持有沪深 300' },
+    { id: 'erp-rsrs-l140', source: 'erpRsrs', bits: ['rsrs', 'cheap', 'signal'], flat: '目标仓位 空仓', invested: '目标仓位 满仓' },
+  ])('$id 只按数字 0 或 1 显示仓位', ({ id, source, bits, flat, invested }) => {
+    const record = MONITOR_RECORDS.find(row => row.id === id)!
+    const now = new Date('2026-12-10T12:00:00Z')
+    const summary = { from: '2026-12-09', through: '2026-12-09' }
+    const read = (state: unknown) => record.evaluate({
+      [source]: { data: { days: [['2026-12-09']], state, summary } },
+    }, now)
+    const all = (value: number) => Object.fromEntries(bits.map(bit => [bit, value]))
+    expect(read(all(0))).toMatchObject({ status: 'ok', latest: expect.stringContaining(flat) })
+    expect(read(all(1))).toMatchObject({ status: 'ok', latest: expect.stringContaining(invested) })
+    const beforeStart = record.evaluate({ [source]: { data: { days: [], state: null, summary: null } } }, NOW)
+    expect(beforeStart.status).toBe('pending')
+    for (const state of [null, ...bits.flatMap(bit => [undefined, null, false, '0', 2].map(value => ({ ...all(0), [bit]: value })))]) {
+      const evaluation = read(state)
+      expect(evaluation.status).toBe('broken')
+      expect(evaluation.latest).toContain('仓位无法核对')
+      expect(evaluation.latest).not.toMatch(/空仓|满仓|影子持有/)
+    }
+  })
+
   it('读数停在多日以前：按巡检阈值显示滞后 / 中断', async () => {
-    const vt = JSON.parse(readFileSync(resolve(PUBLIC, 'data/vol-target-shadow.json'), 'utf8'))
     const etf = JSON.parse(readFileSync(resolve(PUBLIC, 'data/etf-timing.json'), 'utf8'))
     const json = (body: unknown): Response => new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json' } })
     stubFetch(path => {
-      if (path.endsWith('vol-target-shadow.json')) return json({ ...vt, current: { ...vt.current, date: '2026-11-20' } })
+      if (path.endsWith('vol-target-shadow.json')) return frozenVolTarget(path, '2026-11-20')
       if (path.endsWith('etf-timing.json')) return json({ ...etf, latest: { ...etf.latest, asOf: '2026-11-02' } })
       return null
     })
@@ -177,7 +332,9 @@ describe('策略监控页签', () => {
 
   it('逐行留档有记录时：按最新一行判断并统计覆盖进度', async () => {
     const days = ['2026-12-01', '2026-12-02', '2026-12-04']
-    const lines = days.map((date, i) => JSON.stringify({ date, k1Signal: i === 2 ? 'cash' : 'btc' })).join('\n')
+    const lines = days.map((date, i) => JSON.stringify({
+      date, k1Signal: i === 2 ? 'cash' : 'btc', close: i === 2 ? 80 : 120, ma200: 100, k1OnTime: true,
+    })).join('\n')
     stubFetch(path => (path.endsWith('l039.jsonl') ? new Response(`${lines}\n`, { status: 200, headers: { 'content-type': 'text/plain' } }) : null))
     render(<StrategyMonitor now={new Date('2026-12-05T12:00:00Z')} />)
     await waitFor(() => expect(screen.getByTestId('mon-summary')).toBeTruthy())

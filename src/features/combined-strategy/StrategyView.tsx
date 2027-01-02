@@ -62,7 +62,7 @@ export default function StrategyView({ state, onRetry }: {
   const today = nyClock(now).date
   const official = data.current.official
   const { stale } = officialFreshness(official?.tier ? official.month : null, beijingToday(now))
-  const pendingMonth = pendingOfficialMonth(official, today)
+  const pendingMonth = pendingOfficialMonth(official, now, data.generatedAt)
   const outdated = !!(freshness?.stale || freshness?.partial || stale)
   const month = today.slice(0, 7)
   const file = composite.status === 'ready' ? composite.data : null

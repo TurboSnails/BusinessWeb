@@ -155,9 +155,12 @@ class PanelView(View):
 
     def history(self, name: str, bars: int, *, end=None) -> pd.DataFrame:
         """截至 end（默认今天）的最近 bars 个交易日；停牌或缺行为 NaN。"""
-        pos = self._pos if end is None else position(day(end), self._source.calendar)
-        if pos > self._pos or bars < 1:
+        end_day = self.date if end is None else day(end)
+        if end_day > self.date:
             raise self._late(f"请求了 {name} 在决策日之后的数据（bars={bars}，end={end}）")
+        pos = self._pos if end_day == self.date else position(end_day, self._source.calendar)
+        if bars < 1:
+            raise self._late(f"请求了无效的 {name} 窗口（bars={bars}，end={end}）")
         if self._pos - pos + bars > self._lookback:
             raise ValueError(f"{name} 要回看 {self._pos - pos + bars} 个交易日，超过策略声明的 lookback={self._lookback}")
         return self._rows(name, bars, pos)

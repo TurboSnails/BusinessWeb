@@ -33,23 +33,23 @@ export default function LowvolBroadCard({ onOpen }: { onOpen(rankId: string): vo
       </h2>
       <p className="lab-overview__hint" data-testid="lab-lowvol-answer">
         <strong>两项改动值得继续验证。</strong>
-        初始一半 512890、一半按规则④择时四只宽基，{s2020.start.slice(0, 7)} 起年化 {pct(base.ann)}、回撤 {pct(base.dd)}，
+        L-152 原方案初始一半 512890、一半按规则④择时四只宽基，之后不再平衡，空仓资金不计息。{s2020.start.slice(0, 7)} 起年化 {pct(base.ann)}、回撤 {pct(base.dd)}，
         规则④ {pair(s2020.rows.timing)}。六个预设改动里，「{LB.qualified.map(k => LB_NAMES[k]).join('、')}」四条筛选全过，
         两项合用，年化 {pct(combined.ann)}，较原方案多 {combined.vs.base.dR.toFixed(2)} 个百分点，最大回撤 {pct(combined.dd)}。空仓收益为固定假设。
         但去掉 {LB.exStrong.cut[0].slice(0, 7)}～{LB.exStrong.cut[1].slice(0, 7)} 红利强势期后，原方案对规则④年化少 {Math.abs(LB_EX_STRONG_VS_TIMING.dR).toFixed(2)} 个百分点，被护栏挡住。
       </p>
 
       <p className="lab-overview__hint" data-testid="lab-threshold-details">
-        <strong>半年再平衡＋3% 偏离阈值 · L-156 待验证</strong>　每年 6 月和 12 月末收盘检查红利低波占比，低于 47% 或高于 53% 才在下个交易日恢复各半。
+        <strong>半年检查、偏离 3 个百分点 · L-156 降频观察</strong>　回测在每年 6 月和 12 月末检查红利低波占比，低于 47% 或高于 53% 才在下个交易日恢复各半。
         总览按收盘成交，调仓从 {balance.semi.trades} 次降至 {threshold.close.count} 次。{balance.windows} 个滚动三年窗口中，{threshold.wins} 个年化收益高于固定半年方案。
         若按前一日收盘确定金额、次日开盘成交，调仓 {threshold.opening.trades} 次，年化 {pct(threshold.opening.ann)}，最大回撤 {pct(threshold.opening.dd)}。
+        这一写法仅达到降频条件，未达到研究设定的收益与回撤门槛。作者的模拟方案仍每年恢复比例。
       </p>
 
       <p className="lab-overview__hint" data-testid="lab-rebalance-details">
-        <strong>半年再平衡 · L-155 待验证</strong>　每年 1 月和 7 月首个交易日收盘恢复各半，四只宽基内部比例随持仓变化。
+        <strong>固定半年再平衡 · L-155 探索</strong>　回测在每年 1 月和 7 月首个交易日收盘恢复两部分各半，保留四只宽基账户之间的相对比例。
         在 {balance.windows} 个滚动三年窗口中，半年方案有 {balance.wins} 个年化跑赢年度方案。空仓不计息，单边成本 0.1%。半年调仓 {balance.semi.trades} 次，较每年 1 月调仓年化多 {balance.semi.dR.toFixed(2)} 个百分点。
         截至 2025 年底只多 {balance.through2025.toFixed(3)} 个百分点。两种方案都推迟 5 个交易日执行，全期年化差缩至 {balance.delayed.toFixed(3)} 个百分点。
-        原组合的评级和持仓仍按原方案计算。
       </p>
 
       <TableWrap label="红利低波＋四宽基择时的主要对照">
@@ -108,7 +108,7 @@ export default function LowvolBroadCard({ onOpen }: { onOpen(rankId: string): vo
         <li>2025 年起重新等分起步：{pair(recent.rows.base)}，规则④ {pair(recent.rows.timing)}，年化少 {Math.abs(recent.rows.base.vs.timing.dR).toFixed(1)} 个百分点，在护栏内（L-151 的 −1.160 来自沿用漂移后的权重）。</li>
         <li>滚动 36 个月共 {LB_ROLLING.windows} 段：对规则④过线 {baseRoll.timing} 段，对单持 512890 只有 {baseRoll.lv} 段。窗口重叠，不是独立样本。</li>
         <li>每年恢复各半单独使用时，剔除强势期后年化仅多 {ex.yearly.vs.base.dR.toFixed(2)} 个百分点，回撤加深 {ex.yearly.vs.base.dD.toFixed(2)} 个百分点。不把空仓资金改持红利低波（收益高但回撤深 {s2020.rows.idleLv.vs.base.dD.toFixed(1)} 个百分点）。窗口不含 2008，红利低波指数长史最深约 −66%。</li>
-        <li data-testid="lab-lowvol-current">{currentText()}</li>
+        <li data-testid="lab-lowvol-current">原方案在回测末日的模拟持仓。{currentText()}</li>
         {gapText(rank) ? <li className="lab-grade__gap">证据不足：{gapText(rank)}</li> : null}
       </ul>
 

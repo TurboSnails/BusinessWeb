@@ -176,8 +176,8 @@ def quantile_analysis(f: pd.DataFrame, fwd: pd.DataFrame, mcap: pd.DataFrame | N
                       direction: int = 1) -> tuple[pd.DataFrame, pd.DataFrame]:
     """每期分组收益（等权）与主序列：tmu_cap（前 1/n_q 市值加权 − 股票池市值加权）、tmu_ew、tmb_ew。
 
-    fwd 须已按股票池置空：股票池收益用 fwd 当期全部非空的证券（= 全部入池证券，与回测基准一致），
-    分组只在因子有值的证券里做（backtest.quantile_labels，并列按代码哈希）。"""
+    f 和 fwd 须已按形成日股票池置空。先按有效信号分组，再在各组内对有前瞻收益的成员计算均值，
+    缺值不递补，整组缺值时为 NaN。股票池基准仍用全部有前瞻收益的入池证券。"""
     q_rows, s_rows = {}, {}
     cols = f.columns
     keys = tie_keys(cols)
@@ -185,16 +185,16 @@ def quantile_analysis(f: pd.DataFrame, fwd: pd.DataFrame, mcap: pd.DataFrame | N
     Y = fwd.reindex(index=f.index, columns=cols).to_numpy(float)
     W = None if mcap is None else mcap.reindex(index=f.index, columns=cols).to_numpy(float)
     for i, d in enumerate(f.index):
+        if np.isfinite(F[i]).sum() < n_q * 2:
+            continue
+        lab = quantile_labels(F[i], keys, n_q)
         y = Y[i]
         uni = np.isfinite(y)
-        ok = np.isfinite(F[i]) & uni
-        if ok.sum() < n_q * 2:
-            continue
-        lab = quantile_labels(np.where(ok, F[i], np.nan), keys, n_q)
-        q_rows[d] = pd.Series({g: y[lab == g].mean() for g in range(1, n_q + 1)})
-        top, bot = lab == n_q, lab == 1
+        groups = {g: _wmean(y[uni & (lab == g)], None) for g in range(1, n_q + 1)}
+        q_rows[d] = groups
+        top = uni & (lab == n_q)
         w = None if W is None else W[i]
-        s_rows[d] = {"top_ew": y[top].mean(), "univ_ew": y[uni].mean(), "bottom_ew": y[bot].mean(),
+        s_rows[d] = {"top_ew": groups[n_q], "univ_ew": _wmean(y[uni], None), "bottom_ew": groups[1],
                      "top_cap": _wmean(y[top], w[top]) if w is not None else np.nan,
                      "univ_cap": _wmean(y[uni], w[uni]) if w is not None else np.nan}
     qd = pd.DataFrame.from_dict(q_rows, orient="index")
@@ -262,6 +262,10 @@ def decay_table(fz: pd.DataFrame, fwd: pd.DataFrame, in_zone: np.ndarray, mask: 
 
 
 # ---------------------------------------------------------------- 主入口
+class NoCompletedForwardPeriod(ValueError):
+    """前推尚未到首个可结算日，供监控区分等待和评估失败。"""
+
+
 @dataclass
 class EvalResult:
     summary: dict
@@ -296,7 +300,7 @@ def _source_hash(spec: FactorSpec | None, df: pd.DataFrame | None) -> str | None
 
 def _identity(market: str, factor, *, params=None, name=None, direction=None, universe=None, preprocess=None,
               n_quantiles=5, top_q=0.2, execution="open", delist_return=-1.0, costs=None, slippage="default",
-              start=None, end=None, segments=None, min_universe=30, min_coverage=0.1, rebalance="M"):
+              start=None, end=None, segments=None, min_universe=30, min_coverage=0.1, rebalance="M", nw_lag=None):
     """因子与口径的身份：返回（spec 或 None，记录骨架，config）。evaluate_factor 与 candidate_spec 共用。"""
     params = dict(params or {})
     pp = {"mad_n": 5.0, "neutralize": None, "method": "zscore", **(preprocess or {})}
@@ -325,6 +329,10 @@ def _identity(market: str, factor, *, params=None, name=None, direction=None, un
         raise ValueError(f"rebalance 须为 M / W / D，得到 {rebalance}")
     if rebalance != "M":  # 默认月度不写入，已登记 / 已冻结候选的配置哈希保持不变
         config["rebalance"] = rebalance
+    if nw_lag is not None:  # 自动选滞后阶数的默认口径沿用原配置哈希
+        if isinstance(nw_lag, bool) or not isinstance(nw_lag, (int, np.integer)) or nw_lag < 0:
+            raise ValueError("nw_lag 须为非负整数或 None")
+        config["nw_lag"] = int(nw_lag)
     p_hash = params_hash(fname, version, params)
     record = {"event": "evaluate", "factor": fname, "version": version, "params": params, "params_hash": p_hash,
               "config": config, "config_hash": stable_hash(config),
@@ -335,7 +343,7 @@ def _identity(market: str, factor, *, params=None, name=None, direction=None, un
 
 def candidate_spec(market: str, factor, **kw) -> dict:
     """解封时冻结的候选身份 {factor, source_hash, params_hash, config_hash}。kw 与 evaluate_factor 的口径参数
-    相同（params / universe / preprocess / n_quantiles / top_q / execution / costs / slippage / start / end …），
+    相同（params / universe / preprocess / n_quantiles / top_q / execution / nw_lag / costs / slippage / start / end …），
     确认评估时必须给出完全相同的参数。DataFrame 因子不能做候选。"""
     if isinstance(factor, pd.DataFrame):
         raise TypeError("DataFrame（临时）因子不能做锁箱候选：请注册为因子并提交代码")
@@ -394,11 +402,12 @@ def evaluate_factor(market: str, factor, *, panel: dict | None = None, securitie
     """
     ledger = TrialLedger()
     lockbox = Lockbox()
+    lockbox.interval(market)
     spec, record, config, uspec, pp, params, direction = _identity(
         market, factor, params=params, name=name, direction=direction, universe=universe, preprocess=preprocess,
         n_quantiles=n_quantiles, top_q=top_q, execution=execution, delist_return=delist_return, costs=costs,
         slippage=slippage, start=start, end=end, segments=segments, min_universe=min_universe,
-        min_coverage=min_coverage, rebalance=rebalance)
+        min_coverage=min_coverage, rebalance=rebalance, nw_lag=nw_lag)
     fname, p_hash, c_hash = record["factor"], record["params_hash"], record["config_hash"]
     record.update(mode=mode, zone=mode, parent=parent, family=family or fname, motivation=motivation, note=note)
 
@@ -432,6 +441,13 @@ def evaluate_factor(market: str, factor, *, panel: dict | None = None, securitie
                     raise PermissionError("forward 需要已提交的预注册（prereg）")
                 record["prereg"] = verify_prereg(prereg, repo, [fname])[0]
                 if token is not None:
+                    # 月末信号需要锁箱末期历史。只复用同批、同一写法已有的确认，不扩大可见范围。
+                    if not lockbox.is_valid(token, market):
+                        raise PermissionError("前推凭证与本市场的解封记录不符")
+                    if record["prereg"] not in token.preregs or trial_key(record) not in token.candidates:
+                        raise PermissionError(f"{fname} 的预注册或候选身份与批次 {token.batch_id} 不符")
+                    if not ledger.confirmed(market, token.batch_id, trial_key(record)):
+                        raise PermissionError(f"{fname} 在批次 {token.batch_id} 尚未确认，不能使用锁箱末期信号")
                     record["batch_id"] = token.batch_id
 
             frac = lockbox.explore_frac
@@ -479,12 +495,18 @@ def evaluate_factor(market: str, factor, *, panel: dict | None = None, securitie
 
             fwd, ends = _forward_returns(panel, dates, execution, securities, delist_return)
             in_zone = lockbox.period_in_zone(dates, ends.reindex(dates), market, mode)
+            if mode == "forward" and execution == "open" and len(days):
+                # 通用回测在数据末尾可用期末收盘估值。逐月冻结必须等到下一交易日开盘。
+                in_zone &= (ends.reindex(dates) < days[-1]).to_numpy()
             if start is not None:
                 in_zone &= dates >= pd.Timestamp(start)
             if end is not None:
                 in_zone &= (ends.reindex(dates) <= pd.Timestamp(end)).to_numpy()
             zdates = dates[in_zone]
-            if len(zdates) < 3:
+            # 按月记账可从首期开始。不足三期时 nw_tstat 仍为空，其他模式维持原门槛。
+            if mode == "forward" and not len(zdates):
+                raise NoCompletedForwardPeriod("前推区尚无已完成调仓期")
+            if mode != "forward" and len(zdates) < 3:
                 raise ValueError(f"{mode} 层内可用的调仓期不足（{len(zdates)} 期）")
             mz = mask.loc[zdates]
             usize = float(mz.sum(axis=1).mean())
@@ -499,7 +521,7 @@ def evaluate_factor(market: str, factor, *, panel: dict | None = None, securitie
             record["weighting_applied"] = w_applied
             mcap = panel["mcap_float"].reindex(index=zdates, columns=mask.columns) if "mcap_float" in panel else None
 
-            lag = nw_lag
+            lag = config.get("nw_lag")
             ic = _ic_series(fz, fwdz)
             summ = ic_summary(ic, lag)
             qd, sd = quantile_analysis(fz, fwdz, wbase, n_quantiles, direction)
@@ -568,6 +590,8 @@ def evaluate_factor(market: str, factor, *, panel: dict | None = None, securitie
                           stats={k: (None if isinstance(v, float) and not np.isfinite(v) else v) for k, v in summ.items()},
                           segments=tiers_seg,
                           series_path=ledger.save_series(market, trial_id, series))
+            with (ledger.root / record["series_path"]).open("rb") as saved:
+                record["series_sha256"] = hashlib.file_digest(saved, "sha256").hexdigest()
             record = ledger.append(market, record, _locked=held)
             return EvalResult(summ, ic, qd, series, decay, tiers, bts, record, f, mask, tiers_seg)
         except Exception as e:

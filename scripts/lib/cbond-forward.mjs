@@ -383,7 +383,7 @@ export function derive(record) {
   const sc = stats(dates, navC), sh = stats(dates, navH)
   const summary = sc && sh ? { from: L.from, through: dates.at(-1), days: sc.days, months: sc.months, strategy: r6(sc), hold: r6(sh), closedPeriods: periods.filter((p) => p.closed).length } : null
   const current = sc && sh ? r6((({ verdict, ...g }) => g)(gates(sc, sh))) : null
-  // 判定：起点月 + 36 个月之后的第一个记账日按截至当天的数据判一次；未确认也未否定的，+ 60 个月再判最后一次
+  // 判定：起点月 + 36 个月之后的第一个记账日按截至当天的数据判一次；只有「不确定」才在 + 60 个月终判
   const startMonth = L.executed[0].rankDate
   const missed = (record.missedRankings ?? []).filter((d) => d > startMonth)
   const evalAt = (m, kind) => {
@@ -397,7 +397,7 @@ export function derive(record) {
     return { kind, date: dates[q], months: m, missed: miss, strategy: r6(c), hold: r6(h), ...r6(g) }
   }
   let decision = evalAt(DECISION_MONTHS, 'first')
-  if (decision && !['前推确认', '前推不成立'].includes(decision.verdict)) {
+  if (decision?.verdict === '不确定') {
     const fin = evalAt(FINAL_MONTHS, 'final')
     if (fin) {
       if (!['前推确认', '前推不成立', '漏记过多，只描述不判定'].includes(fin.verdict)) fin.verdict = '前推部分成立'

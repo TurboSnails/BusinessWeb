@@ -16,8 +16,10 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from .evaluate import nw_tstat
-from .guard import TrialLedger, deflated_sharpe, effective_trials, pbo_cscv
+from .evaluate import auto_lag, nw_tstat
+from .guard import (MonthlyExploration, TrialLedger, deflated_sharpe, effective_trials,
+                    monthly_exploration, pbo_cscv, trial_key)
+from .report import _clean
 
 ROOT = Path(__file__).resolve().parents[2]
 REPORT_MD = ROOT / "docs/research/factorlab/MULTIPLE-TESTING.md"
@@ -79,7 +81,7 @@ def cluster_effective_trials(matrix: pd.DataFrame, threshold: float = CORR_THRES
 def explore_matrix(market: str, ledger: TrialLedger | None = None,
                    column: str = "tmu_cap") -> pd.DataFrame:
     """探索区、按写法去重后的月度收益矩阵（挑选发生在探索区）。"""
-    return (ledger or TrialLedger()).series_matrix(market, column=column, mode="explore")
+    return monthly_exploration(market, ledger).matrix(column)
 
 
 def period_sharpe(x: pd.Series | np.ndarray) -> float:
@@ -108,6 +110,22 @@ def count_t_ge2(matrix: pd.DataFrame, threshold: float = T_THRESHOLD) -> dict:
     return {"n_pass": n_pass, "n_tested": len(ts), "t_stats": ts}
 
 
+def _bootstrap_tstats(x: np.ndarray) -> np.ndarray:
+    """只用于同一完整时间窗的自助样本。截距模型的 Bartlett HAC，逐列对应 nw_tstat。"""
+    periods = len(x)
+    lag = auto_lag(periods)
+    means = x.mean(axis=0)
+    residuals = x - means
+    # 截距估计量方差为加权残差交叉乘积之和除以 T²，与主计算保持相同的滞后和小样本口径。
+    ss = np.einsum("ij,ij->j", residuals, residuals)
+    for k in range(1, lag + 1):
+        ss += 2 * (1 - k / (lag + 1)) * np.einsum("ij,ij->j", residuals[k:], residuals[:-k])
+    valid = (ss > 0) & (np.ptp(x, axis=0) > 0)
+    result = np.full(x.shape[1], np.nan)
+    result[valid] = periods * means[valid] / np.sqrt(ss[valid])
+    return result
+
+
 def null_pass_distribution(matrix: pd.DataFrame, n_sims: int = NULL_SIMS, block: int = NULL_BLOCK,
                            threshold: float = T_THRESHOLD, seed: int = NULL_SEED) -> dict:
     """原假设：真实月均收益 = 0，保留截面相关与大致自相关。
@@ -115,10 +133,12 @@ def null_pass_distribution(matrix: pd.DataFrame, n_sims: int = NULL_SIMS, block:
     做法：先对完整重叠子样本去均值，再按块做循环块自助（同一时间索引作用于所有列），
     每次重算 NW t ≥ threshold 的个数。返回均值、分位数与 90% 区间。
     """
+    if type(n_sims) is not int or n_sims < 1 or type(block) is not int or block < 1:
+        raise ValueError("模拟次数和块长必须是正整数")
     m = matrix.dropna()
     x = m.to_numpy(float)
     T, N = x.shape
-    if T < block * 2 or N < 1:
+    if T < max(3, block * 2) or N < 1 or not np.isfinite(x).all():
         return {"n_sims": 0, "expected": float("nan"), "p05": float("nan"), "p50": float("nan"),
                 "p95": float("nan"), "ci90": [float("nan"), float("nan")], "method": "block_bootstrap"}
     demeaned = x - x.mean(0)
@@ -129,11 +149,11 @@ def null_pass_distribution(matrix: pd.DataFrame, n_sims: int = NULL_SIMS, block:
         starts = rng.integers(0, T, size=n_blocks)
         idx = np.concatenate([np.arange(s, s + block) % T for s in starts])[:T]
         xb = demeaned[idx]
-        n_pass = 0
-        for j in range(N):
-            if nw_tstat(xb[:, j]) >= threshold:
-                n_pass += 1
-        counts[i] = n_pass
+        t = _bootstrap_tstats(xb)
+        # 靠近阈值时沿用原始实现，避免矩阵求和顺序改变临界判定。
+        for j in np.flatnonzero(np.isclose(t, threshold, rtol=1e-10, atol=1e-12)):
+            t[j] = nw_tstat(xb[:, j])
+        counts[i] = np.count_nonzero(np.isfinite(t) & (t >= threshold))
     return {
         "n_sims": n_sims,
         "block": block,
@@ -147,124 +167,82 @@ def null_pass_distribution(matrix: pd.DataFrame, n_sims: int = NULL_SIMS, block:
     }
 
 
-def _find_candidate_record(ledger: TrialLedger, cand: dict) -> dict | None:
-    for r in ledger.trials(cand["market"], mode="explore"):
-        if (r.get("factor") == cand["factor"]
-                and r.get("params_hash") == cand["params_hash"]
-                and r.get("config_hash") == cand["config_hash"]):
-            return r
-    return None
-
-
-def candidate_dsr(cand: dict, n_effective: float, sr_var: float,
-                  ledger: TrialLedger | None = None) -> dict:
-    """按有效试验数校正的紧缩夏普（Deflated Sharpe / DSR）。"""
-    ledger = ledger or TrialLedger()
-    rec = _find_candidate_record(ledger, cand)
-    out = {
-        "id": cand["id"],
-        "label": cand["label"],
-        "factor": cand["factor"],
-        "market": cand["market"],
-        "column": cand["column"],
-        "found": rec is not None,
-    }
-    if rec is None or not rec.get("series_path"):
-        out.update({"dsr": float("nan"), "sr_period": float("nan"), "T": 0, "nw_t": float("nan")})
-        return out
-    ser = ledger.load_series(rec["series_path"])
+def candidate_dsr(cand: dict, n_effective: float | None, sr_var: float | None,
+                  ledger: TrialLedger | None = None, *, sample: MonthlyExploration | None = None) -> dict:
+    """按预注册四字段与指定列查找，不能由同名版本、别的权重或后续确认替代。"""
+    sample = sample or monthly_exploration(cand["market"], ledger)
+    key = trial_key(cand)
+    rec, frame = sample.records.get(key), sample.frames.get(key)
     col = cand["column"]
-    if col not in ser:
-        out.update({"dsr": float("nan"), "sr_period": float("nan"), "T": 0, "nw_t": float("nan")})
-        return out
-    x = ser[col].dropna()
+    out = {**cand, "found": False, "T": 0, "sr_period": None, "dsr": None, "nw_t": None}
+    if not rec or rec.get("market") != cand["market"]:
+        return {**out, "issue": "未找到与预注册身份一致的月度探索记录"}
+    if frame is None:
+        return {**out, "issue": "探索序列缺失或核对失败"}
+    if col not in frame:
+        return {**out, "issue": f"缺少预注册列 {col}"}
+    x = frame[col].dropna()
+    if (not pd.api.types.is_numeric_dtype(x) or pd.api.types.is_bool_dtype(x)
+            or not np.isfinite(x).all() or len(x) < 3 or x.nunique() < 2):
+        return {**out, "issue": f"预注册列 {col} 没有足够的有效观测"}
     sr, skew, kurt, T = moments(x)
-    nw = nw_tstat(x)
-    dsr = deflated_sharpe(sr, max(n_effective, 1), sr_var, T, skew, kurt) if np.isfinite(sr) else float("nan")
+    if not np.isfinite([sr, skew, kurt]).all():
+        return {**out, "issue": "候选统计量不可估计"}
     out.update({
-        "series_path": rec["series_path"],
-        "source_hash": rec.get("source_hash"),
-        "T": T,
-        "mean": float(x.mean()),
-        "sr_period": sr,
-        "skew": skew,
-        "kurtosis": kurt,
-        "nw_t": nw,
-        "n_effective_used": float(n_effective),
-        "sr_var": float(sr_var),
-        "dsr": float(dsr),
+        "found": True, "trial_id": rec["trial_id"], "series_path": rec["series_path"],
+        "T": T, "mean": float(x.mean()), "sr_period": sr, "skew": skew, "kurtosis": kurt,
+        "nw_t": nw_tstat(x, (rec.get("config") or {}).get("nw_lag")),
         "stats_tmu_cap_t_nw": (rec.get("stats") or {}).get("tmu_cap_t_nw"),
         "stats_tmu_ew_t_nw": (rec.get("stats") or {}).get("tmu_ew_t_nw"),
     })
-    return out
+    if (len(sample.frames) != len(sample.records) or n_effective is None
+            or not np.isfinite(n_effective) or n_effective < 1):
+        return {**out, "issue": "探索序列不完整，暂停计算紧缩夏普"}
+    fallback = sr_var is None or not np.isfinite(sr_var) or sr_var <= 0
+    v = 1 / (T - 1) if fallback else float(sr_var)
+    return {**out, "n_effective_used": float(n_effective), "sr_var": v, "variance_fallback": fallback,
+            "dsr": deflated_sharpe(sr, n_effective, v, T, skew, kurt)}
 
 
-def analyze_market(market: str, ledger: TrialLedger | None = None,
-                   n_sims: int = NULL_SIMS) -> dict:
-    ledger = ledger or TrialLedger()
-    trials_all = ledger.trials(market)
-    trials_explore = ledger.latest_by_trial(market, mode="explore")
-    n_records = len(trials_all)
-    n_explore_raw = len(ledger.trials(market, mode="explore"))
-    n_explore_distinct = len(trials_explore)
-
-    mat = explore_matrix(market, ledger, column="tmu_cap")
-    eff = cluster_effective_trials(mat)
-    # guard 默认：不限 mode，latest_by_trial 可能被验证区同名写法覆盖
-    guard_eff = effective_trials(market, ledger)
-    guard_note = (
-        "本报告只用探索区、按写法去重后的收益序列聚类；"
-        "引擎内置口径取各写法「最近一次」的序列"
-        "（验证区跑过的会覆盖探索区序列），因此两者的有效试验数可能略有不同。"
-    )
-
-    srs = []
-    for c in mat.columns:
-        s = period_sharpe(mat[c])
-        if np.isfinite(s):
-            srs.append(s)
-    sr_var = float(np.var(srs, ddof=1)) if len(srs) > 2 else float("nan")
-
-    pbo = pbo_cscv(mat, n_blocks=PBO_BLOCKS) if mat.shape[1] >= 2 else {
-        "pbo": float("nan"), "n_splits": 0, "T": int(mat.shape[0]), "N": int(mat.shape[1]),
+def analyze_market(market: str, ledger: TrialLedger | None = None, n_sims: int = NULL_SIMS,
+                   *, sample: MonthlyExploration | None = None) -> dict:
+    if type(n_sims) is not int or n_sims < 1:
+        raise ValueError("自助模拟次数必须是正整数")
+    sample = sample or monthly_exploration(market, ledger)
+    n_monthly = len(sample.records)
+    n_missing = n_monthly - len(sample.frames)
+    mat = sample.matrix() if not n_missing else pd.DataFrame()
+    eff = cluster_effective_trials(mat)["n_effective"] if not mat.empty else None
+    srs = mat.mean() / mat.std(ddof=1)
+    sr_var = float(srs.var(ddof=1)) if len(srs) > 2 else None
+    common = mat.dropna()
+    pbo = pbo_cscv(common, n_blocks=PBO_BLOCKS)
+    # 实际和零假设必须使用同一组写法、完全相同的期末日期。无法比较时不把缺测作零。
+    actual = count_t_ge2(common)
+    comparable = bool(n_monthly and actual["n_tested"] == n_monthly and len(common) >= NULL_BLOCK * 2)
+    null = null_pass_distribution(common, n_sims=n_sims) if comparable else {
+        "n_sims": 0, "expected": None, "ci90": None,
     }
-    actual = count_t_ge2(mat)
-    null = null_pass_distribution(mat, n_sims=n_sims) if mat.shape[1] >= 1 else {
-        "n_sims": 0, "expected": float("nan"), "ci90": [float("nan"), float("nan")],
-    }
-
     return {
-        "market": market,
-        "label": MARKET_LABEL.get(market, market),
-        "n_records": n_records,
-        "n_explore": n_explore_raw,
-        "n_explore_distinct": n_explore_distinct,
-        "n_raw_series": int(eff["n_raw"]),
-        "n_effective": int(eff["n_effective"]),
-        "guard_n_raw": int(guard_eff["n_raw"]),
-        "guard_n_effective": int(guard_eff["n_effective"]),
-        "effective_note": guard_note,
-        "corr_threshold": CORR_THRESHOLD,
-        "sr_var": sr_var,
-        "pbo": pbo.get("pbo"),
-        "pbo_n_splits": pbo.get("n_splits"),
-        "pbo_T": pbo.get("T"),
-        "pbo_N": pbo.get("N"),
-        "pbo_lambda_median": pbo.get("lambda_median"),
-        "t_ge2_actual": actual["n_pass"],
-        "t_ge2_tested": actual["n_tested"],
-        "t_ge2_expected": null.get("expected"),
-        "t_ge2_ci90": null.get("ci90"),
-        "t_ge2_null": null,
+        "market": market, "label": MARKET_LABEL.get(market, market),
+        "n_records": sample.n_records, "n_explore": sample.n_explore, "n_explore_distinct": sample.n_distinct,
+        "n_monthly": n_monthly, "n_missing": n_missing, "n_raw_series": len(sample.frames),
+        "n_effective": eff, "guard_n_raw": len(sample.frames), "guard_n_effective": eff,
+        "effective_note": "只用月度选股的探索序列，按因子名、源码、参数、配置去重。同一写法取最近一次成功记录。"
+                          "日频、周频、事件研究和只记摘要的试验保留在总账，未纳入月度校正。",
+        "corr_threshold": CORR_THRESHOLD, "sr_var": sr_var,
+        "pbo": pbo["pbo"], "pbo_n_splits": pbo["n_splits"], "pbo_T": pbo["T"], "pbo_N": pbo["N"],
+        "pbo_lambda_median": pbo.get("lambda_median"), "common_periods": len(common),
+        "t_ge2_actual": actual["n_pass"] if comparable else None, "t_ge2_tested": actual["n_tested"],
+        "t_ge2_expected": null["expected"], "t_ge2_ci90": null["ci90"], "t_ge2_null": null,
     }
 
 
-def analyze_candidates(cn_summary: dict, ledger: TrialLedger | None = None) -> list[dict]:
-    ledger = ledger or TrialLedger()
-    n_eff = float(cn_summary["n_effective"])
-    sr_var = float(cn_summary["sr_var"]) if np.isfinite(cn_summary.get("sr_var", float("nan"))) else None
-    # sr_var 缺失时 deflated_sharpe 用 1/(T-1)
-    return [candidate_dsr(c, n_eff, sr_var if sr_var and sr_var > 0 else None, ledger) for c in CANDIDATES]
+def analyze_candidates(cn_summary: dict, ledger: TrialLedger | None = None,
+                       *, sample: MonthlyExploration | None = None) -> list[dict]:
+    sample = sample or monthly_exploration("cn", ledger)
+    return [candidate_dsr(c, cn_summary["n_effective"], cn_summary.get("sr_var"), sample=sample)
+            for c in CANDIDATES]
 
 
 def site_summary(report: dict) -> dict:
@@ -274,7 +252,10 @@ def site_summary(report: dict) -> dict:
         markets.append({
             "market": m["market"],
             "label": m["label"],
-            "trials": m["n_explore_distinct"],
+            "trials": m["n_monthly"],
+            "missingTrials": m["n_missing"],
+            "commonPeriods": m["common_periods"],
+            "tGe2Tested": m["t_ge2_tested"],
             "effectiveTrials": m["n_effective"],
             "pbo": m["pbo"],
             "tGe2Actual": m["t_ge2_actual"],
@@ -290,8 +271,13 @@ def site_summary(report: dict) -> dict:
             "dsr": c.get("dsr"),
             "nwT": c.get("nw_t"),
             "srPeriod": c.get("sr_period"),
+            "issue": c.get("issue"),
+            "varianceFallback": c.get("variance_fallback", False),
         })
-    return {
+    return _clean({
+        "scope": "explore-monthly-v1",
+        "partial": any(m["missingTrials"] or not m["trials"] for m in markets)
+                   or any(c["issue"] for c in cands),
         "generatedAt": report["generatedAt"],
         "totalTrials": report["total_records"],
         "totalExploreDistinct": report["total_explore_distinct"],
@@ -299,7 +285,7 @@ def site_summary(report: dict) -> dict:
         "candidates": cands,
         "headline": report["headline"],
         "caveat": report["caveat"],
-    }
+    })
 
 
 def compose_headline(cn: dict | None, cands: list[dict]) -> tuple[str, str]:
@@ -307,11 +293,19 @@ def compose_headline(cn: dict | None, cands: list[dict]) -> tuple[str, str]:
 
     返回 (headline, luck_line)。数字全部取自本次计算。
     """
-    if not cn or cn.get("t_ge2_actual") is None or not np.isfinite(cn.get("pbo", float("nan"))):
+    if cn and cn.get("n_missing"):
+        msg = f"A 股有 {cn['n_missing']} 种月度探索序列缺失或核对失败，暂停多重检验。"
+        return msg, msg
+    if not cn:
+        return "本次未包含 A 股。", "未计算 A 股运气对照。"
+    if cn.get("t_ge2_actual") is None or cn.get("t_ge2_expected") is None:
         msg = "数据不足，未能完成 A 股运气对照。"
         return msg, msg
-    act, exp, pbo = cn["t_ge2_actual"], cn["t_ge2_expected"], float(cn["pbo"])
-    ci = cn.get("t_ge2_ci90") or [float("nan"), float("nan")]
+    act, exp, pbo = cn["t_ge2_actual"], cn["t_ge2_expected"], cn.get("pbo")
+    ci = cn.get("t_ge2_ci90")
+    if not ci or len(ci) != 2 or not all(x is not None and np.isfinite(x) for x in (act, exp, *ci)):
+        msg = "运气对照缺少完整的模拟区间。"
+        return msg, msg
     ci_txt = f"{ci[0]:.0f}–{ci[1]:.0f}"
     luck_line = (
         f"A 股探索区 {act} 个写法的主口径 t 值 ≥ 2；"
@@ -319,19 +313,23 @@ def compose_headline(cn: dict | None, cands: list[dict]) -> tuple[str, str]:
     )
 
     if np.isfinite(ci[1]) and act > ci[1]:
-        luck = f"A 股过 t 值 ≥ 2 的写法比纯运气多（{act} 个对 {ci_txt}），说明样本里确有规律"
+        luck = f"A 股过 t 值 ≥ 2 的写法比纯运气多（{act} 个对 {ci_txt}），仍需独立验证"
+    elif act < ci[0]:
+        luck = f"A 股过 t 值 ≥ 2 的写法（{act} 个）低于纯运气区间（{ci_txt}）"
     else:
         luck = f"A 股过 t 值 ≥ 2 的写法（{act} 个）仍落在纯运气区间（{ci_txt}）里，说不上有规律"
 
-    if pbo > 0.5:
+    if pbo is None or not np.isfinite(pbo):
+        pick = "因共同样本不足或分割后无法排序，过拟合概率无法估计"
+    elif pbo > 0.5:
         pick = (f"但挑选本身不可靠（A 股过拟合概率 {pbo:.2f}，高于 0.5：样本内最好的写法，"
                 "换一段样本后反而常常不如中位数）")
     elif pbo >= 0.4:
         pick = f"但挑选的信息量有限（A 股过拟合概率 {pbo:.2f}，接近 0.5）"
     else:
-        pick = f"挑选尚有一定预测力（A 股过拟合概率 {pbo:.2f}，低于 0.5）"
+        pick = f"A 股样本内估计的过拟合概率为 {pbo:.2f}，低于 0.5"
 
-    dsr_vals = [float(c["dsr"]) for c in cands if np.isfinite(c.get("dsr", float("nan")))]
+    dsr_vals = [float(c["dsr"]) for c in cands if c.get("dsr") is not None and np.isfinite(c["dsr"])]
     if dsr_vals:
         lo, hi = min(dsr_vals), max(dsr_vals)
         rng_txt = f"{lo:.2f}" if abs(hi - lo) < 0.005 else f"{lo:.2f}–{hi:.2f}"
@@ -349,16 +347,17 @@ def compose_headline(cn: dict | None, cands: list[dict]) -> tuple[str, str]:
     else:
         dsr = "候选的紧缩夏普未能算出"
 
-    headline = f"{luck}；{pick}，{dsr}；能不能用，要看没看过的数据和之后的记账。"
+    headline = f"{luck}。{pick}。{dsr}。能不能用，要看没看过的数据和之后的记账。"
     return headline, luck_line
 
 
 def build(markets: tuple[str, ...] = MARKETS, n_sims: int = NULL_SIMS,
           ledger: TrialLedger | None = None) -> dict:
     ledger = ledger or TrialLedger()
-    per = [analyze_market(m, ledger, n_sims=n_sims) for m in markets]
+    samples = {m: monthly_exploration(m, ledger) for m in markets}
+    per = [analyze_market(m, n_sims=n_sims, sample=samples[m]) for m in markets]
     cn = next((m for m in per if m["market"] == "cn"), None)
-    cands = analyze_candidates(cn, ledger) if cn else []
+    cands = analyze_candidates(cn, sample=samples["cn"]) if cn else []
     total_records = sum(m["n_records"] for m in per)
     total_explore = sum(m["n_explore_distinct"] for m in per)
 
@@ -366,6 +365,7 @@ def build(markets: tuple[str, ...] = MARKETS, n_sims: int = NULL_SIMS,
 
     return {
         "generatedAt": pd.Timestamp.now(tz="UTC").isoformat(timespec="seconds"),
+        "n_sims": n_sims,
         "total_records": total_records,
         "total_explore_distinct": total_explore,
         "markets": per,
@@ -374,7 +374,7 @@ def build(markets: tuple[str, ...] = MARKETS, n_sims: int = NULL_SIMS,
         "luck_line": luck_line,
         "caveat": (
             "有效试验数按月度收益 |相关|>0.7 聚类，不是独立试验的精确等价；"
-            "过拟合概率用组合对称交叉验证，列数少或重叠期短时不稳定；"
+            "实际过线数和模拟共用各写法都有观测的月份。过拟合概率用组合对称交叉验证，列数少或重叠期短时不稳定。"
             "运气模拟保留了截面相关与块自相关，但把真实效应一律当成 0，且未模拟选股规则本身。"
         ),
         "method": {
@@ -393,7 +393,7 @@ def _fmt(x, nd=2):
 
 
 def _dsr_gate_note(cands: list[dict]) -> str:
-    vals = [float(c["dsr"]) for c in cands if np.isfinite(c.get("dsr", float("nan")))]
+    vals = [float(c["dsr"]) for c in cands if c.get("dsr") is not None and np.isfinite(c["dsr"])]
     if not vals:
         return "候选紧缩夏普未能算出。"
     n_ok = sum(1 for v in vals if v >= DSR_THRESHOLD)
@@ -417,19 +417,19 @@ def render_markdown(report: dict) -> str:
         "",
         report["luck_line"],
         "",
-        f"三市场登记记录合计 **{report['total_records']}** 次，"
+        f"所选市场登记记录合计 **{report['total_records']}** 次，"
         f"探索区去重后 **{report['total_explore_distinct']}** 种写法。",
         "",
         "## 各市场：试了多少次、有多少「独立」",
         "",
-        "| 市场 | 登记次数 | 探索区去重 | 有效试验数（本报告） | 有效试验数（引擎内置口径） | 过拟合概率 PBO | t 值 ≥ 2 的写法 | 运气预期（90% 区间） |",
-        "|---|---:|---:|---:|---:|---:|---:|---|",
+        "| 市场 | 登记次数 | 探索区去重 | 月度写法 / 缺件 | 共同期数 | 有效试验数 | 过拟合概率 PBO | t 值 ≥ 2 的写法 | 运气预期（90% 区间） |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---|",
     ]
     for m in report["markets"]:
         ci = m.get("t_ge2_ci90") or [None, None]
         lines.append(
-            f"| {m['label']} | {m['n_records']} | {m['n_explore_distinct']} | {m['n_effective']} | "
-            f"{m['guard_n_effective']} | {_fmt(m['pbo'], 3)} | {m['t_ge2_actual']} | "
+            f"| {m['label']} | {m['n_records']} | {m['n_explore_distinct']} | {m['n_monthly']} / {m['n_missing']} | "
+            f"{m['common_periods']} | {_fmt(m['n_effective'], 0)} | {_fmt(m['pbo'], 3)} | {_fmt(m['t_ge2_actual'], 0)} | "
             f"{_fmt(m['t_ge2_expected'], 1)}（{_fmt(ci[0], 0)}–{_fmt(ci[1], 0)}） |"
         )
     lines += [
@@ -448,9 +448,11 @@ def render_markdown(report: dict) -> str:
         "",
         "## 三个锁箱候选的紧缩夏普（DSR）",
         "",
-        "紧缩夏普：先算这个写法本身的夏普有多「像样」，再扣掉「试了这么多次以后、纯运气也能摸到的最好水平」。"
-        f"越接近 1 越像真有货；常用门槛 {DSR_THRESHOLD:.2f}，{_dsr_gate_note(report['candidates'])}"
-        "校正用的试验次数 = A 股探索区有效试验数。",
+        "紧缩夏普按试验次数校正选择偏差，衡量候选夏普超过零假设下预期最高夏普的把握。"
+        f"参考线为 {DSR_THRESHOLD:.2f}，{_dsr_gate_note(report['candidates'])}"
+        "校正采用 A 股月度选股探索区的有效试验数。"
+        "以下候选使用 1/(T−1) 代替无法估计或非正的夏普方差 " +
+        ("、".join(c["id"] for c in report["candidates"] if c.get("variance_fallback")) or "无") + "。",
         "",
         "| 候选 | 判定序列 | 期数 | 每期夏普 | t 值（Newey–West） | 有效 N | DSR |",
         "|---|---|---:|---:|---:|---:|---:|",
@@ -465,7 +467,10 @@ def render_markdown(report: dict) -> str:
 
     # 手工核对：抽 K1
     hand = next((c for c in report["candidates"] if c["id"] == "K1"), None)
-    if hand and hand.get("found"):
+    for candidate in report["candidates"]:
+        if candidate.get("issue"):
+            lines.append(f"\n{candidate['id']} {candidate['issue']}。")
+    if hand and hand.get("dsr") is not None:
         lines += [
             "",
             "### 手工核对（K1 盈余惊喜）",
@@ -475,7 +480,7 @@ def render_markdown(report: dict) -> str:
             f"- NW t（与登记簿 `tmu_cap_t_nw`）= {hand['nw_t']:.6f}"
             f"（登记 {hand.get('stats_tmu_cap_t_nw')}）。",
             f"- 有效试验数 N_eff = {hand['n_effective_used']:.0f}，"
-            f"各写法夏普样本方差 sr_var = {hand['sr_var']:.6f}。",
+            f"使用的方差 sr_var = {hand['sr_var']:.6f}。",
             f"- DSR = Φ( (sr − E[max SR | N_eff, sr_var]) · √(T−1) / √(1 − skew·sr + (kurt−1)/4 · sr²) )"
             f" = **{hand['dsr']:.6f}**。",
             "",
@@ -488,13 +493,13 @@ def render_markdown(report: dict) -> str:
         "## 「靠运气能过 t 值 ≥ 2」的预期",
         "",
         "原假设：所有写法的真实月均超额 = 0，但截面相关、块内自相关与各写法波动率与数据里看到的一样。"
-        f"对去均值后的收益矩阵做循环块自助（块长 {NULL_BLOCK} 个月，{NULL_SIMS} 次），"
+        f"对去均值后的收益矩阵做循环块自助（块长 {NULL_BLOCK} 个月，{report['n_sims']} 次），"
         "每次数有多少列的 Newey–West t ≥ 2，得到预期个数与 90% 区间；再与探索区实际个数对比。",
         "",
     ]
     for m in report["markets"]:
         lines.append(
-            f"- **{m['label']}**：实际 {m['t_ge2_actual']} / {m['t_ge2_tested']}；"
+            f"- **{m['label']}**：实际 {_fmt(m['t_ge2_actual'], 0)} / {m['t_ge2_tested']}；"
             f"运气预期 {_fmt(m['t_ge2_expected'], 2)}，"
             f"90% 区间 {_fmt((m.get('t_ge2_ci90') or [None, None])[0], 0)}"
             f"–{_fmt((m.get('t_ge2_ci90') or [None, None])[1], 0)}。"
@@ -507,7 +512,7 @@ def render_markdown(report: dict) -> str:
         report["caveat"],
         "",
         "- 港股、美股个股数据有幸存者偏差，PBO / t 计数不能单独当采用依据。",
-        "- 锁箱确认尚未解封；本报告只回答「样本内挖出来的东西有多像运气」，不替代预注册门槛。",
+        "- 仅用探索区资料，不能据此判断锁箱确认结果或是否采用。",
         "- K3 换手波动的判定口径是等权超额（事后想到的口径），DSR 用该序列；有效 N 仍按主口径矩阵聚类。",
         "",
         "## 参考",
@@ -523,7 +528,7 @@ def render_markdown(report: dict) -> str:
 def write_outputs(report: dict, md_path: Path = REPORT_MD, json_path: Path = REPORT_JSON) -> None:
     md_path.parent.mkdir(parents=True, exist_ok=True)
     md_path.write_text(render_markdown(report), encoding="utf-8")
-    json_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    json_path.write_text(json.dumps(_clean(report), ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -537,7 +542,7 @@ def main(argv: list[str] | None = None) -> int:
     if not args.json_only:
         write_outputs(report)
         print(f"已写 {REPORT_MD.relative_to(ROOT)} 与 {REPORT_JSON.relative_to(ROOT)}")
-    print(json.dumps(site_summary(report), ensure_ascii=False, indent=2))
+    print(json.dumps(site_summary(report), ensure_ascii=False, indent=2, allow_nan=False))
     return 0
 
 

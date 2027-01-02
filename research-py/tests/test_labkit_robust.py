@@ -282,3 +282,38 @@ def test_failed_shift_says_what_to_use_instead_R1():
     rep = report(parts, run_targets=fails)
     assert rep.metrics["p.shift"] is None
     assert "无价" in rep.missing["p.shift"] and "上市" in rep.missing["p.shift"] and "同池随机" in rep.missing["p.shift"]
+
+
+@pytest.mark.parametrize("late", [
+    T.FillRule(lag_bars=1),
+    T.FillRule(lag_bars=0, same_bar_reason="合成测试"),
+    T.FillRule(lag_bars=None, month_day=1),  # 月末决策时，下月首日恰好就是下一交易日
+])
+def test_late_fill_must_really_delay_the_order(late):
+    spec, panel, main, bench, cfg = make("2019-01-01", "2020-12-31")
+    spec = dataclasses.replace(spec, late_fill=late)
+    rep = report((spec, panel, main, bench, cfg))
+    assert rep.metrics["x.cagr_pp@late"] is None
+    assert "未推迟" in rep.missing["x.cagr_pp@late"]
+    assert "s@late" not in rep.series and "s@cost2x" in rep.series
+
+
+def test_late_stress_requires_an_observable_delayed_date():
+    spec, panel, main, bench, cfg = make("2019-01-01", "2020-12-31")
+    spec = dataclasses.replace(spec, late_fill=T.FillRule(lag_bars=5000))
+    rep = report((spec, panel, main, bench, cfg))
+    assert rep.metrics["x.cagr_pp@late"] is None
+    assert "窗口" in rep.missing["x.cagr_pp@late"]
+
+
+def test_delay_is_checked_for_each_target_including_cash_but_not_skipped_decisions():
+    spec, panel, main, _, cfg = make("2019-01-01", "2020-12-31")
+    spec = dataclasses.replace(spec, late_fill=T.FillRule(lag_bars=None, month_day=1))
+    # 首个目标推迟至下月。第二个日程恰逢月末，若给出清仓目标，两套规则就会同日成交。
+    signals = pd.DataFrame({"decided_on": ["2019-02-11", "2019-02-28"], "target": [{"A": 1.0}, None]})
+    main = dataclasses.replace(main, decisions=signals)
+    assert R._late_issue(spec, panel, main, cfg) is None
+    signals.at[1, "target"] = {}
+    assert "2019-02-28" in R._late_issue(spec, panel, main, cfg)
+    valid = dataclasses.replace(spec, late_fill=T.FillRule(lag_bars=None, month_day=2))
+    assert R._late_issue(valid, panel, main, cfg) is None

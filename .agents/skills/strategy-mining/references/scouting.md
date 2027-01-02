@@ -6,10 +6,14 @@
 
 - `labkit search <机制词>`，中文、英文、策略俗名都试。
 - [RESEARCH-GAPS](../../../../docs/research/RESEARCH-GAPS-2026-11-28.md)：方向盘点。
-- [E-new-strategy](../../../../openspec/changes/archive/2026-12-29-add-research-kernel/research/E-new-strategy.md)：2026-12-29 的五个候选、挤满的方向、17 篇文献。E2 到 E5 还没算过，可以直接接着评。
+- [2027-01-01 研究准备与优先顺序](../../../../docs/research/RESEARCH-PRIORITIES-2027-01-01.md)记录了 E2 的数据缺项、L-044 的独立性核查和 L-415 的否决理由。继续前先查最新登记。
+- Ken French 探索用 `factorlab.store.read_kf(dataset, end="2023-10-31")`，锁箱在读取时过滤。避免照搬早期全表加载脚本，已知信息见 [L-044 独立性审计](../../../../docs/research/L044-INDEPENDENCE-2027-01-01.md)。
+- [E-new-strategy](../../../../openspec/changes/archive/2026-12-29-add-research-kernel/research/E-new-strategy.md)保留 2026-12-29 的五个候选和 17 篇文献，供追溯原始假设。
 - `src/features/strategy-lab/data/research-map.ts`：每个方向在三个市场各测到哪。
 
-截至 2026-12-29，登记簿 414 条里归为通过的 5 条，不通过的 254 条。新点子默认会失败，要靠证据把概率抬上去。
+截至 2027-01-01，登记簿共 415 条。[分类复核](../../../../docs/research/RESEARCH-CLASSIFICATION-2027-01-01.md)后，252 条不通过，112 条未能归类。5 条「通过类」包含「历史未证伪」，选题前要读原判，核对后续复核、样本独立性和可成交性。
+
+`new` 和首次 `register` 都会核对 90 天冷却期，范围包含其他本地工作区和上次拉取的 `origin/main`。起草之后出现新的否决时，先读对应报告，核实是否沿用同一数据和方法。改写方法名的大小写或分隔符不能解除冷却。旧登记缺少方法名时仍要人工查重。
 
 ## 去哪找
 

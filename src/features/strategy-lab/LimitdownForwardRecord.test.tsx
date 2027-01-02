@@ -46,6 +46,13 @@ const SAMPLE: LimitdownForwardFile = {
 }
 
 describe('L-087 跌停潮半仓前推记录', () => {
+  it('没有冻结证据的判词不能在详情页展示', async () => {
+    stub([() => json({ ...SAMPLE, state: { ...SAMPLE.state, exposureNext: 0.5, halfDaysLeft: 7 }, decision: { ...SAMPLE.current!, kind: 'first', date: '2031-05-06', verdict: '前推确认' } })])
+    render(<LimitdownForwardRecord />)
+    expect((await screen.findByRole('alert')).textContent).toContain('前推判定与冻结记录不符')
+    expect(screen.queryByTestId('lab-limitdown-forward-decision')).toBeNull()
+  })
+
   it('初始文件：还没有读数，满仓，写明判定时点', async () => {
     stub([() => json(INITIAL)])
     render(<LimitdownForwardRecord />)
@@ -75,13 +82,12 @@ describe('L-087 跌停潮半仓前推记录', () => {
     expect(rows[1].textContent).toContain('进行中，还剩 20 个交易日')
   })
 
-  it('半仓窗口中与判定结果', async () => {
-    stub([() => json({ ...SAMPLE, state: { ...SAMPLE.state, exposureNext: 0.5, halfDaysLeft: 7 }, decision: { ...SAMPLE.current!, kind: 'first', date: '2031-05-06', verdict: '前推确认' } })])
+  it('半仓窗口中的剩余交易日', async () => {
+    stub([() => json({ ...SAMPLE, state: { ...SAMPLE.state, exposureNext: 0.5, halfDaysLeft: 7 } })])
     render(<LimitdownForwardRecord />)
-    await waitFor(() => expect(screen.getByTestId('lab-limitdown-forward-decision')).toBeTruthy())
+    await waitFor(() => expect(screen.getByTestId('lab-limitdown-forward-position')).toBeTruthy())
     expect(screen.getByTestId('lab-limitdown-forward-position').textContent).toContain('半仓窗口中')
     expect(screen.getByTestId('lab-limitdown-forward-position').textContent).toContain('还有 7 个交易日')
-    expect(screen.getByTestId('lab-limitdown-forward-decision').textContent).toContain('前推确认')
   })
 
   it('加载失败有提示，重试后恢复', async () => {

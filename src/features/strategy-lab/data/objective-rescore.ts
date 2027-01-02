@@ -3,11 +3,23 @@
 // 数据由 docs/research/objective-rescore-2026-12-06/scripts/build_site.py 生成，页面只读这个文件，不手抄数字。
 // 新目标：和基准（一直满仓持有：美股标普 500、A / 港股本地指数，单项研究用它替代的指数）比，
 // 年化多出的百分点 > 最大回撤加深的百分点（回撤取正值，变浅记负），且年化不低于基准 − 1 个百分点；不设回撤上限，但报告 2008 级别危机的最深回撤。
+import controls from './published-controls.json'
 import raw from './objective-rescore.json'
 import { LOWVOL_CANDIDATE } from './lowvol-broad'
 import { recheckOf } from './rebacktest'
 
 export type ObjStatus = 'pass' | 'guard' | 'fail'
+
+export interface Comparison {
+  label: string
+  cagr: number
+  mdd: number
+  dR: number
+  dD: number
+  pass: boolean
+  /** 未标注用途的旧记录只作原研究对照，不能据此推断可替换现行规则。 */
+  kind?: 'rule' | 'exposure' | 'equalWeight' | 'market'
+}
 
 export interface ObjCandidate {
   study: string
@@ -21,7 +33,10 @@ export interface ObjCandidate {
   dR: number
   dD: number
   status: ObjStatus
-  comparison?: { label: string; cagr: number; mdd: number; dR: number; dD: number; pass: boolean }
+  comparison?: Comparison
+  /** L-157 指定保留原标签时，另列重测对持有的算术结果。 */
+  retestStatus?: ObjStatus
+  controlNote?: string
   verdict: string
   /** 2008 级别危机里的最深回撤（%）：crisis = 研究单列的 2008 段；window = 含 2008 的整段最深（不浅于 2008 那次）；replay = 按指数回放 */
   worstDd2008?: number
@@ -65,14 +80,67 @@ export interface ObjectiveData {
 /** L-142 当时的原始记录，只用来核对，不直接上页面 */
 export const OBJECTIVE_RAW = raw as unknown as ObjectiveData
 
+/** 两位小数的百分点，带正负号（负号用 −） */
+export const pp = (n: number): string => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n).toFixed(2)}`
+
+const rounded = (n: number) => Number(n.toFixed(2))
+
+// 只比较同一窗口的已发布汇总值。先按原精度判定，再舍入供界面显示。
+function compare(s: CagrMdd, b: CagrMdd, label: string, kind: Comparison['kind']): Comparison {
+  const dR = s.cagr - b.cagr
+  const dD = Math.abs(s.mdd) - Math.abs(b.mdd)
+  return {
+    label, kind, cagr: rounded(b.cagr), mdd: rounded(b.mdd),
+    dR: rounded(dR), dD: rounded(dD), pass: dR > dD && dR >= -OBJECTIVE_RAW.guardrailPp,
+  }
+}
+
+function alignControls(c: ObjCandidate): ObjCandidate {
+  // 这两份原报告中 H 和 EW 同池同币种。l092H 是原池的沪深 300 基准，不能重复使用。
+  if (c.study === 'L-099' && (c.key === 'C1' || c.key === 'C2')) {
+    const us = c.key === 'C1'
+    const x = us ? controls['L-099/C1'] : controls['L-099/C2']
+    const { label, cagr, mdd, dR, dD } = compare(x.strategy, x.hold, us ? '持有 SPY' : '持有沪深 300 全收益', 'market')
+    return {
+      ...c, hold: { label, cagr, mdd }, dR, dD,
+      comparison: compare(x.strategy, x.equalWeight, us ? '美元池五只等权' : '人民币池四只等权', 'equalWeight'),
+      controlNote: 'L-099 用各自池内的月度等权作对照。两组均未通过原进攻型门槛，不能据此推广原池规则。',
+    }
+  }
+  if (c.study === 'L-058' && c.key === 'C1') {
+    const x = controls['L-058/C1']
+    const { label, cagr, mdd, dR, dD } = compare(x.strategy, x.hold, '满仓持有盈富 B100', 'market')
+    const h = controls['L-058/holdout']
+    const full = compare(h.strategy, h.hold, label, 'market')
+    const avg = compare(h.strategy, h.sameExposure, '同平均仓位', 'exposure')
+    return {
+      ...c, hold: { label, cagr, mdd }, dR, dD,
+      comparison: compare(x.strategy, x.sameExposure, '同平均仓位 Bavg', 'exposure'),
+      controlNote: `L-058 留出段按新目标对满仓盈富 ${pp(full.dR)} / ${pp(full.dD)}，对同平均仓位 ${pp(avg.dR)} / ${pp(avg.dD)}。原检验触发留出否决，结论仍为不通过。`,
+    }
+  }
+  // L-157 审计 V5 只列这三个候选。主基准仍是同权重持有，人民币标普单独列示。
+  if ((c.study === 'L-102' && c.key === 'C1') || (c.study === 'L-106' && (c.key === 'C1' || c.key === 'C2'))) {
+    const source = controls[c.study]
+    const strategy = c.key === 'C2' ? controls['L-106'].C2 : source.C1
+    return { ...c, comparison: compare(strategy, source.market, '标普 500（人民币）', 'market') }
+  }
+  return c
+}
+
 /** 用 2026-12-22 重测的数字覆盖（rebacktest.ts） */
 function corrected(c: ObjCandidate): ObjCandidate {
   const r = recheckOf(c.study, c.key)
-  if (!r) return c
+  if (!r) return alignControls(c)
+  const preserve = c.study === 'L-117' && c.key === 'C2'
   return {
-    ...c, window: r.window, cagr: r.cagr, mdd: r.mdd, hold: r.hold, dR: r.dR, dD: r.dD, status: r.status,
-    comparison: r.comparison ?? c.comparison,
-    worstDd2008: c.worstDd2008Basis === 'window' ? r.mdd : c.worstDd2008,
+    ...c, window: r.window, cagr: r.cagr, mdd: r.mdd, hold: r.hold, dR: r.dR, dD: r.dD,
+    status: preserve ? c.status : r.status,
+    retestStatus: preserve ? r.status : undefined,
+    controlNote: preserve ? r.why : undefined,
+    comparison: r.comparison,
+    worstDd2008: r.crisis2008 ?? (c.worstDd2008Basis === 'window' ? r.mdd : c.worstDd2008),
+    worstDd2008Basis: r.crisis2008 == null ? c.worstDd2008Basis : 'crisis',
     before: { cagr: c.cagr, mdd: c.mdd, dR: c.dR, dD: c.dD, status: c.status },
   }
 }
@@ -101,8 +169,6 @@ export const OBJ_STATUS_HINT: Record<ObjStatus, string> = {
   fail: '回撤加深的比年化多出的还多',
 }
 
-/** 两位小数的百分点，带正负号（负号用 −） */
-export const pp = (n: number): string => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n).toFixed(2)}`
 /** 回撤百分比（输入为负数，如 −22.26） */
 export const ddPct = (n: number): string => `−${Math.abs(n).toFixed(1)}%`
 

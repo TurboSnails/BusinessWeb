@@ -60,6 +60,18 @@ describe('短线策略页', () => {
     expect(screen.getByRole('note').textContent).toContain(`历史不够 ${r!.coverage.fullWindow} 天`)
   })
 
+  it('旧记录不冒充当日观测，无样本时显示评分沿用日期', () => {
+    const r = asReading(reading)!
+    const { prevLimitUpCount, prevLimitUpSourceDate, ...legacy } = r.mood
+    const { rerender } = render(<Today r={{ ...r, mood: { ...legacy, prevLimitUpToday: 1.25 } }} />)
+    expect(screen.getByText(/旧记录未注明样本日期/)).toBeTruthy()
+    expect(screen.queryByText('昨日涨停股今天')).toBeNull()
+    const gap = { ...r.mood, prevLimitUpToday: null, prevLimitUpCount: 0, prevLimitUpSourceDate: '2026-12-28' }
+    rerender(<Today r={{ ...r, asOf: '2026-12-30', mood: gap }} />)
+    expect(screen.getByText(/无有效样本.*沿用 2026-12-28/)).toBeTruthy()
+    expect(screen.queryByText('+1.25%')).toBeNull()
+  })
+
   it('情绪分：九项齐全，写明比了几天，结论写不预测明天，不出现仓位建议', () => {
     const r = asReading(reading)!, v = asMoodVerdict(moodUi)!
     const { container } = render(<MoodScore r={r} verdict={v} />)

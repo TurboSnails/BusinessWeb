@@ -1,0 +1,13 @@
+.rr-findings {
+  margin: 10px 0;
+  padding: 10px 14px;
+  border-inline-start: 3px solid var(--cs-line);
+  font-size: .86rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.rr-findings ul { margin: 8px 0; padding-inline-start: 1.25em; }
+.rr-findings li + li { margin-top: 6px; }
+.rr-findings li > span { display: block; color: var(--text-secondary); }
+.rr-findings__links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.rr-findings__links a { text-decoration: underline; color: var(--accent-ink); }

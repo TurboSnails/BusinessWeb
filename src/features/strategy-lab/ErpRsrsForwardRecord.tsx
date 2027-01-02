@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react'
+import { decisionIssueForDisplay } from '../strategy-health/decisions'
 import { LoadError, TableWrap } from '../../components/ui'
 import { DataJsonError, isAbortError, loadDataJson } from '../../utils/dataJson'
 import { fmtPct } from './LabTable'
@@ -36,7 +37,7 @@ export interface ErpRsrsForwardFile {
   }
 }
 
-type State = { kind: 'loading' } | { kind: 'error'; message: string } | { kind: 'ready'; data: ErpRsrsForwardFile }
+type State = { kind: 'loading' } | { kind: 'error'; message: string; invalid?: boolean } | { kind: 'ready'; data: ErpRsrsForwardFile }
 
 const EMPTY: ErpRsrsForwardFile = {
   days: [], erp: [], nav: { dates: [], E9: [], RSRS: [], HOLD: [], K: [] }, summary: null, current: null, decision: null,
@@ -71,7 +72,11 @@ export default function ErpRsrsForwardRecord(): JSX.Element {
     const controller = new AbortController()
     setState({ kind: 'loading' })
     loadDataJson<ErpRsrsForwardFile>(ERP_RSRS_FORWARD_FILE, { signal: controller.signal, fresh: attempt > 0 })
-      .then(data => { if (!controller.signal.aborted) setState({ kind: 'ready', data: { ...EMPTY, ...data } }) })
+      .then(data => {
+        if (controller.signal.aborted) return
+        const issue = decisionIssueForDisplay('erpRsrs', data)
+        setState(issue ? { kind: 'error', invalid: true, message: issue } : { kind: 'ready', data: { ...EMPTY, ...data } })
+      })
       .catch(error => {
         if (controller.signal.aborted || isAbortError(error)) return
         if (error instanceof DataJsonError && error.status === 404) setState({ kind: 'ready', data: EMPTY })
@@ -82,7 +87,7 @@ export default function ErpRsrsForwardRecord(): JSX.Element {
 
   if (state.kind === 'loading') return <p className="ss-p" data-testid="lab-erp-rsrs-forward-loading">前推记录读取中…</p>
   if (state.kind === 'error') {
-    return <LoadError testId="lab-erp-rsrs-forward-error" reason="L-140 前推记录暂时取不到，请稍后重试。" detail={state.message} onRetry={retry} />
+    return <LoadError testId="lab-erp-rsrs-forward-error" reason={state.invalid ? '前推判定与冻结记录不符，暂不展示。' : 'L-140 前推记录暂时取不到，请稍后重试。'} detail={state.message} onRetry={retry} />
   }
   const { days, erp, nav, summary, current, decision, state: s } = state.data
   const months = monthlyReturns(nav).slice(-24).reverse()
@@ -112,7 +117,7 @@ export default function ErpRsrsForwardRecord(): JSX.Element {
           单独 RSRS {fmtPct(summary.strategies.RSRS.total, 2, true)}，持有沪深 300 全收益 {fmtPct(summary.strategies.HOLD.total, 2, true)}，
           同平均仓位（{fmtPct(summary.avgPosition, 0)}）{fmtPct(summary.strategies.K.total, 2, true)}；最大回撤 {fmtPct(summary.strategies.E9.maxDrawdown, 2)} 对持有 {fmtPct(summary.strategies.HOLD.maxDrawdown, 2)}。
           {summary.strategies.E9.annual != null && <> 年化 {fmtPct(summary.strategies.E9.annual, 2)} 对 {fmtPct(summary.strategies.HOLD.annual, 2)}。</>}
-          {current && <> 按判定口径的当前读数（未到判定时点，不下结论）：持有{current.bigDrop ? '已' : '未'}遇到 20% 以上的回撤；回撤浅 10 个百分点 {yes(current.D1)}；年化比持有少不超过 1 个百分点 {yes(current.D2)}；胜过同平均仓位 {yes(current.D3)}。</>}
+          {current && <> 按判定口径的当前读数（{decision ? '只作参考，判定以冻结日为准' : '未到判定时点，不下结论'}）：持有{current.bigDrop ? '已' : '未'}遇到 20% 以上的回撤；回撤浅 10 个百分点 {yes(current.D1)}；年化比持有少不超过 1 个百分点 {yes(current.D2)}；胜过同平均仓位 {yes(current.D3)}。</>}
         </p>
       )}
       {decision && (

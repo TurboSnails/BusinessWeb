@@ -1,4 +1,5 @@
-import { latestReadySession } from '../../../scripts/lib/trading-calendar.mjs'
+import { isMarketTimestamp } from '../../utils/datasetEnvelope'
+import { latestReadySession, marketDate, usCloseTime } from '../../../scripts/lib/trading-calendar.mjs'
 import { lastUsSession } from '../../../scripts/lib/macro-posture/calendar.mjs'
 
 import { beijingToday, previousMonth } from '../../../scripts/lib/combined-strategy/tier-freshness.mjs'
@@ -11,14 +12,25 @@ export function monthText(ym: string): string {
 
 type Official = { month: string; tier: string | null } | null | undefined
 
-/**
- * 现在有效的正式档位是哪个月底定的，没有就返回 null。平时是上月底；定档按 UTC 日期进入新月份后就会冻结，
- * 这时纽约可能还在月末当晚，本月这份已经算数。
- */
-export function confirmedOfficialMonth(official: Official, today: string): string | null {
+function latestClosedMonth(now: Date) {
+  const day = latestReadySession('us', now, usCloseTime(marketDate('us', now)))
+  const month = day.slice(0, 7)
+  const last = lastUsSession(month)
+  return last && day >= last ? month : previousMonth(month)
+}
+
+/** 实时调用按纽约月末收盘时间认档。仅提供日期时保留按日回看的口径。 */
+export function confirmedOfficialMonth(official: Official, today: string | Date, generatedAt?: string): string | null {
   if (!official?.tier) return null
-  const month = today.slice(0, 7)
+  if (generatedAt !== undefined) {
+    if (!isMarketTimestamp(generatedAt)) return null
+    const generated = new Date(generatedAt)
+    if ((today instanceof Date && generated > today) ||
+        official.month > latestClosedMonth(generated)) return null
+  }
+  const month = (typeof today === 'string' ? today : marketDate('us', today)).slice(0, 7)
   if (official.month === previousMonth(month)) return official.month
+  if (today instanceof Date) return official.month === latestClosedMonth(today) ? official.month : null
   const lastDay = lastUsSession(month)
   return official.month === month && lastDay && today >= lastDay ? month : null
 }
@@ -38,18 +50,19 @@ export const tierReadyText = (month: string): string => tierReadyDay(month).text
  * 月底收盘后到结果上线之间，正在等哪个月的定档；不在等、或过了该出来的日子还没出来（那是真的出问题）返回 null。
  * 用最近已收盘的美股交易日决定等哪期，用北京日期判断是否到期。
  */
-export function awaitingOfficial(official: Official, now = new Date()): { month: string; ready: string } | null {
-  const today = latestReadySession('us', now, '16:00')
-  const month = today.slice(0, 7)
-  const last = lastUsSession(month)
-  const due = last && today >= last ? month : previousMonth(month)
-  if (official?.tier && official.month >= due) return null
+export function awaitingOfficial(official: Official, now = new Date(), generatedAt?: string): { month: string; ready: string } | null {
+  const due = latestClosedMonth(now)
+  if (official?.month === due && confirmedOfficialMonth(official, now, generatedAt)) return null
   const { iso, text } = tierReadyDay(due)
   return beijingToday(now) <= iso ? { month: due, ready: text } : null
 }
 
 /** 跨月夜，采集端可能已经返回正在定档的新月份；等待提示应指向这份记录。 */
-export function pendingOfficialMonth(official: Official, today: string): string | null {
-  if (confirmedOfficialMonth(official, today)) return null
+export function pendingOfficialMonth(official: Official, today: string | Date, generatedAt?: string): string | null {
+  if (confirmedOfficialMonth(official, today, generatedAt)) return null
+  if (today instanceof Date) {
+    const month = marketDate('us', today).slice(0, 7)
+    return official?.month === month ? month : latestClosedMonth(today)
+  }
   return official?.month === today.slice(0, 7) && !official.tier ? official.month : previousMonth(today.slice(0, 7))
 }

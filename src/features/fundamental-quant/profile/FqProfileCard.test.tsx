@@ -91,7 +91,7 @@ describe('基本面量化画像', () => {
     expect(screen.getAllByText('行业百分位 80')).toHaveLength(12)
     expect(screen.getByText('全市场百分位 80')).toBeTruthy()
     expect(screen.getByRole('link', { name: '在选股器查看' }).getAttribute('href')).toBe('/invest/fundamental-quant?sq=600000&list=all&min30=1&out=1')
-    expect(screen.getByText('规则排序用于缩小研究范围，不是买入建议；百分位是行业内位置，只作展示。')).toBeTruthy()
+    expect(screen.getByText('入选仅反映当期排名。研究判定可能晚于选股截面，不能作为当时的买入依据。')).toBeTruthy()
   })
 
   it('加载中、数据不可用、代码不在截面中都有平实状态', () => {
@@ -133,21 +133,23 @@ describe('基本面量化画像', () => {
     expect(within(pb).queryByText('亏损')).toBeNull()
   })
 
-  it('列出进入前 20% 的规则、名次和池内只数', () => {
+  it('列出各自的有效排名分母、研究判定和快照提示', () => {
     const data = makeData()
     data.rows.top.cn_multi4 = [1]
-    data.rows.rank.cn_multi4 = [12]
+    data.rows.rank.cn_multi4 = [1, 2, 3]
     data.rows.top.cn_dy_ttm = [1]
-    data.rows.rank.cn_dy_ttm = [38]
-    mockedUseScreen.mockReturnValue({ state: 'ok', data })
+    data.rows.rank.cn_dy_ttm = [1, null, 2]
+    mockedUseScreen.mockReturnValue({ state: 'ok', data, notice: '名单仅供历史研究。' })
     render(ui())
 
     const rules = screen.getByRole('region', { name: '进入规则前 20%' })
     expect(within(rules).getAllByRole('listitem')).toHaveLength(2)
     expect(within(rules).getByText('惊喜 + 换手稳定 + 价值')).toBeTruthy()
-    expect(rules.textContent).toContain('第 12 名 / 池内 3,846 只')
+    expect(rules.textContent).toContain('第 1 名 / 有效排名 3 只')
+    expect(screen.getByText('名单仅供历史研究。')).toBeTruthy()
+    expect(rules.textContent).toContain('对照')
     expect(within(rules).getByText('高股息')).toBeTruthy()
-    expect(rules.textContent).toContain('第 38 名 / 池内 3,846 只')
+    expect(rules.textContent).toContain('第 1 名 / 有效排名 2 只')
     expect(within(rules).queryByText('质量（简化）')).toBeNull()
   })
 

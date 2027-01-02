@@ -1,8 +1,45 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { realRegistry } from '../research-registry/realRegistry.fixture'
+import { useRegistryList } from '../research-registry/useRegistry'
 import reports from './reports.json'
 import StrategyRanking from './StrategyRanking'
 import { catalog, levels, markets, selectStrategies } from './strategyCatalog'
+
+vi.mock('../research-registry/useRegistry', () => ({ useRegistryList: vi.fn() }))
+const complete = { data: realRegistry, error: null, loading: false, retry: vi.fn() }
+beforeEach(() => { vi.mocked(useRegistryList).mockReturnValue(complete) })
+
+it('更正任一执行复核后，受影响的组只列历史，不计入今日观察', () => {
+  const changed = realRegistry.rows.map(r => r.key === 'L-351' ? { ...r, sourceSha256: 'd'.repeat(64) } : r)
+  vi.mocked(useRegistryList).mockReturnValue({ ...complete, data: { ...realRegistry, rows: changed } })
+  const { rerender } = render(<StrategyRanking />)
+  expect(screen.getByRole('button', { name: '观察中 10' })).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: '待核查 1' }))
+  expect(document.querySelectorAll('.sr-entry')).toHaveLength(1)
+  expect(screen.getByText(/L-351.*暂停模拟观察/)).toBeTruthy()
+  fireEvent.click(screen.getByText(/查看回测依据/))
+  expect(screen.getByRole('link', { name: /L-351.*春节中盘/ }).getAttribute('href')).toContain('short-term-cny-pairs-2026-12-28/RESULTS.html')
+  vi.mocked(useRegistryList).mockReturnValue(complete)
+  rerender(<StrategyRanking />)
+  expect(screen.getByRole('button', { name: '观察中 11' })).toBeTruthy()
+  expect(screen.queryByText('待核查')).toBeNull()
+})
+
+it('旧索引、刷新及读取失败均不能恢复观察，允许重试且保留原报告', () => {
+  const retry = vi.fn()
+  vi.mocked(useRegistryList).mockReturnValue({ ...complete, retry, error: 'offline' })
+  const { rerender } = render(<StrategyRanking />)
+  fireEvent.click(screen.getByRole('button', {name:'重新核对登记'}))
+  expect(retry).toHaveBeenCalledOnce()
+  for (const flags of [{loading:true}, { data:{ ...realRegistry, registryVersion: 2 } }]) {
+    vi.mocked(useRegistryList).mockReturnValue({ ...complete, ...flags })
+    rerender(<StrategyRanking />)
+    expect(screen.getByRole('button', { name: '观察中 0' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: '待核查 11' })).toBeTruthy()
+    expect(screen.getAllByText(/查看回测依据/)).toHaveLength(11)
+  }
+})
 
 describe('短线策略回测分类', () => {
   it('每份报告只归入一组，复核不额外占用名额，分组分级完整', () => {

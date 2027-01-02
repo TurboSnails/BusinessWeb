@@ -9,7 +9,7 @@
 - **看不到 2023-11 以后。** `load_prices` 读不到锁箱数据，所以 2024 年初的小盘股大跌不在回测里。结果里要说。
 - **一字板没有模拟。** 内核按收盘价成交，停牌会顺延，但涨停买不进、跌停卖不出不管。小盘、低价、动量类会偏乐观，结果里要说。例子只在决策日剔除当天涨停的。
 - **港股、美股个股库缺退市股**，体检会拦。只有 A 股能直接用。
-- **从立项到 `run` 出数约半小时。** `check`、`freeze` 各要 3 到 6 分钟（`freeze` 会把检查再做一遍），`run` 约 8 分钟，复算另算。用户给的时间不够时，开工前就说清楚今天能交到哪一步。
+- **给前视检查留时间。** `check` 和 `freeze` 都会重放。全市场大表默认抽查，`lookahead_mode="full"` 会逐个检查决策日、首次调用前跳过的日程和全部估值日，含成交及未调仓的持有日。耗时随切点数增加。按计划填写 `expected_first_decision`，注意第一次决策可能早于首个成交日。
 - **内存峰值 8 到 15 GB。** 这几条命令放后台跑，同时别跑别的大任务。在 24 GB 的电脑上测过，更小的没试过。
 
 ## 例子
@@ -118,6 +118,7 @@ SPEC = StudySpec(
     benchmark=benchmark,
     late_fill=FillRule(lag_bars=2, max_defer=2000),
     start="2006-01-04",
+    expected_first_decision="2005-12-30",
     end="2023-10-31",
     basis=Basis(years="calendar", periods_per_year=252, excess_over="cash"),
     gate="objective",

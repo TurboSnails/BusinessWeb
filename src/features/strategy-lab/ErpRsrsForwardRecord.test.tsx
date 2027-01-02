@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { erpRecord } from '../strategy-health/erpRsrsDecision.fixtures'
 import ErpRsrsForwardRecord, { monthlyReturns, type ErpRsrsForwardFile } from './ErpRsrsForwardRecord'
 
 // 线上文件会被工作流不断追加；这里保留它的元数据、把记录部分清空，模拟初始文件。
@@ -22,6 +23,7 @@ const json = (body: unknown): Response => new Response(typeof body === 'string' 
 
 afterEach(() => {
   cleanup()
+  vi.useRealTimers()
   vi.unstubAllGlobals()
 })
 
@@ -46,6 +48,23 @@ const SAMPLE: ErpRsrsForwardFile = {
 }
 
 describe('L-140 ERP + RSRS 前推记录', () => {
+  it('复算吻合的首判和以后新增的当前读数分开展示', async () => {
+    const file = erpRecord('2029-12-10')
+    vi.useFakeTimers({toFake:['Date']})
+    vi.setSystemTime(new Date(file.asOf + 'T12:00Z'))
+    stub([() => json(file)])
+    render(<ErpRsrsForwardRecord />)
+    expect((await screen.findByTestId('lab-erp-rsrs-forward-decision')).textContent).toContain('第一次判定（2029-12-07）：前推不成立')
+    expect(screen.getByTestId('lab-erp-rsrs-forward-summary').textContent).toContain('判定以冻结日为准')
+  })
+
+  it('没有冻结证据的判词不能在详情页展示', async () => {
+    stub([() => json({ ...SAMPLE, decision: { kind: 'first', date: '2029-12-07', verdict: '前推不成立' } })])
+    render(<ErpRsrsForwardRecord />)
+    expect((await screen.findByRole('alert')).textContent).toContain('前推判定与冻结记录不符')
+    expect(screen.queryByTestId('lab-erp-rsrs-forward-decision')).toBeNull()
+  })
+
   it('初始文件：还没有前推读数，显示冻结起点与判定时点', async () => {
     stub([() => json(INITIAL)])
     render(<ErpRsrsForwardRecord />)

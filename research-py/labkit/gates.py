@@ -83,7 +83,7 @@ def defense_checks(*, single_market: bool, placebo: str, d3: str | Check, drop_c
             *direction("R6", "@from2015"))
 
 
-def _evaluate(check: Check, metrics: Mapping) -> CheckResult:
+def evaluate(check: Check, metrics: Mapping) -> CheckResult:
     def get(name):
         v = metrics.get(name)
         return None if v is None or math.isnan(v) else float(v)
@@ -111,7 +111,7 @@ def judge(metrics: Mapping, checks: Sequence[Check], *, exploratory: bool, seen_
     dup = sorted({i for i in ids if ids.count(i) > 1})
     if dup:
         raise ValueError(f"门槛 id 重复：{dup}")
-    results = tuple(_evaluate(c, metrics) for c in checks)
+    results = tuple(evaluate(c, metrics) for c in checks)
     failed = [r for r in results if not r.passed]
     notes = tuple(f"{r.check.id} 未过：{r.check.label}" + (f"（{r.note}）" if r.note else "") for r in failed)
     grade = next((g for g in FAILURE_ORDER if any(r.check.on_fail == g for r in failed)), None)

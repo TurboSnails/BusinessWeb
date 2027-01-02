@@ -46,6 +46,13 @@ const SAMPLE: CbondForwardFile = {
 }
 
 describe('L-093 可转债双低前推记录', () => {
+  it('没有冻结证据的判词不能在详情页展示', async () => {
+    stub([() => json({ ...SAMPLE, latestRanking: R1, rankings: [R1], missedRankings: ['2027-01-29'], decision: { ...SAMPLE.current!, O3: true, sharpeDiff: 0.2, kind: 'first', date: '2029-12-03', months: 36, missed: 1, strategy: SAMPLE.summary!.strategy, hold: SAMPLE.summary!.hold, verdict: '不确定' } })])
+    render(<CbondForwardRecord />)
+    expect((await screen.findByRole('alert')).textContent).toContain('前推判定与冻结记录不符')
+    expect(screen.queryByTestId('lab-cbond-forward-decision')).toBeNull()
+  })
+
   it('初始文件：还没有名单，写明判定时点', async () => {
     stub([() => json(INITIAL)])
     render(<CbondForwardRecord />)
@@ -75,17 +82,16 @@ describe('L-093 可转债双低前推记录', () => {
     expect(summary).toContain('月数不够')
   })
 
-  it('已买入：显示持仓与买入以来收益；漏记月份与判定', async () => {
-    stub([() => json({ ...SAMPLE, latestRanking: R1, rankings: [R1], missedRankings: ['2027-01-29'], decision: { ...SAMPLE.current!, O3: true, sharpeDiff: 0.2, kind: 'first', date: '2029-12-03', months: 36, missed: 1, strategy: SAMPLE.summary!.strategy, hold: SAMPLE.summary!.hold, verdict: '不确定' } })])
+  it('已买入：显示持仓与买入以来收益；漏记月份', async () => {
+    stub([() => json({ ...SAMPLE, latestRanking: R1, rankings: [R1], missedRankings: ['2027-01-29'] })])
     render(<CbondForwardRecord />)
-    await waitFor(() => expect(screen.getByTestId('lab-cbond-forward-decision')).toBeTruthy())
+    await waitFor(() => expect(screen.getByTestId('lab-cbond-forward-picks')).toBeTruthy())
     expect(screen.getByTestId('lab-cbond-forward-latest').textContent).toContain('已于 2026-12-01 收盘买入')
     const picks = screen.getByTestId('lab-cbond-forward-picks')
     expect(picks.querySelectorAll('tbody tr').length).toBe(2)
     expect(picks.textContent).toContain('+2.54%')
     expect(picks.textContent).toContain('−2.17%')
     expect(screen.getByTestId('lab-cbond-forward-missing').textContent).toContain('2027-01-29')
-    expect(screen.getByTestId('lab-cbond-forward-decision').textContent).toContain('第一次判定（2029-12-03，满 36 个月）：不确定')
   })
 
   it('加载失败有提示，重试后恢复', async () => {

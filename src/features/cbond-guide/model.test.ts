@@ -75,6 +75,16 @@ describe('风险核查', () => {
     expect(alertCoverage(ALERTS, bonds, new Date('2026-12-10T06:00:00Z')).globallyBlocked).toBe(true)
   })
 
+  it('公告日期按北京时间核对，盘前与休市日允许更新', () => {
+    const now = new Date('2027-01-01T08:41:00Z')
+    const holiday = { ...ALERTS, asOf: '2027-01-01', generatedAt: '2027-01-01T08:40:00Z', checkedAt: '2027-01-01T08:40:00Z' }
+    expect(alertCoverage(holiday, bonds, now)).toMatchObject({ close: '2026-12-31', globallyBlocked: false })
+    expect(alertCoverage({ ...holiday, asOf: '2027-01-02' }, bonds, now).globallyBlocked).toBe(true)
+    expect(alertCoverage({ ...holiday, asOf: '2026-12-31' }, bonds, now).globallyBlocked).toBe(true)
+    expect(alertCoverage({ ...holiday, generatedAt: '2027-01-01T08:42:00Z' }, bonds, now).globallyBlocked).toBe(true)
+    expect(urgentAlerts(holiday, bonds).map(([code]) => code)).toEqual(['127110', '123091'])
+  })
+
   it('未覆盖名单中的代码即使标成无公告也关闭该行', () => {
     const coverage = { ...ALERTS.coverage, codes: ['127110', '123002', '123091'] }
     expect(alertCoverage({ ...ALERTS, coverage }, bonds, new Date('2026-12-07T08:41:00Z')).unknown).toEqual(new Set(['113001', '123002']))
@@ -82,7 +92,7 @@ describe('风险核查', () => {
 })
 
 it('境内三日与指南首日共用月末起点，过了首日仍显示本期截止日', () => {
-  const window = '1 月 4 日开始，最晚 1 月 6 日收盘前买完'
+  const window = '1 月 4 日开始，最晚 1 月 6 日收盘前核对名单'
   for (const at of ['2026-12-26T09:00', '2027-01-04T15:00', '2027-01-06T14:59']) {
     expect(bondWindowText(new Date(at + ':00+08:00'))).toBe(window)
   }
@@ -105,7 +115,7 @@ it('名单与公告到齐才报数量，已公告和停止交易的都排除', (
 
 it('本期名单未按时记录时，不能拿上期名单算本期可买数', () => {
   const now = new Date('2027-01-05T09:00:00+08:00')
-  const currentAlerts = { ...ALERTS, asOf: '2027-01-04', checkedAt: '2027-01-04T09:00:00Z' }
+  const currentAlerts = { ...ALERTS, asOf: '2027-01-04', checkedAt: '2027-01-04T09:00:00Z', generatedAt: '2027-01-04T09:00:00Z' }
   expect(domesticBondList(FORWARD, currentAlerts, now).count).toBeNull()
   expect(domesticBondList(data, currentAlerts, now)).toMatchObject({ preview: false, rank: NEXT.rankDate, count: 1 })
 })

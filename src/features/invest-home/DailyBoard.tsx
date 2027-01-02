@@ -42,11 +42,11 @@ function TriggerChart({ line }: { line: TriggerLine }) {
 }
 
 /** 重点块底部四格：正式档位始终可见，读不到就写明 */
-function cells({ loading, plan, monthEnd, awaiting }: DailyRules): [string, string][] {
+function cells({ loading, plan, monthEnd, awaiting, planIssue }: DailyRules): [string, string][] {
   const none = loading ? '核对中…' : '—'
   const asOf = !plan ? none : !monthEnd ? '核对中…' : 'asOf' in monthEnd ? monthEnd.asOf : monthEnd.status === 'pending' ? '待首个收盘' : '待补充'
   return [
-    ['正式档位', plan ? `${plan.tier} · 目标 ${plan.target}%` : loading ? '核对中…' : awaiting ? '等结果' : '待核对'],
+    ['正式档位', plan ? `${plan.tier} · 目标 ${plan.target}%` : loading ? '核对中…' : planIssue ? '暂停提供' : awaiting ? '等结果' : '待核对'],
     ['定档日', plan?.date ?? none], ['下次看', plan ? plan.review ? tierReadyText(plan.review.slice(0, 7)) : '待定' : awaiting?.ready ?? none], ['数据截至', asOf],
   ]
 }
@@ -122,7 +122,7 @@ export function DailyBoard({ tasks, checking, nextReview, rules, dates, candidat
       <div className="rf-panel__bar"><h2>另外留意</h2><p className="rf-sub">{count > 0 && `${count} 件 · `}模拟组合与本机记录 · 本机金额不显示</p></div>
       {rows ? <ul>
         {hero.rest.map(task => <Row key={task.title} to={task.to} title={task.title} note={task.note} details={task.details} {...badge(task)}/>)}
-        {candidates.length > 0 && (!rules || (!rules.loading && rules.monthEnd)) && <CandidateRow items={candidates}/>}
+        {candidates.length > 0 && (!rules || (!rules.loading && (rules.monthEnd || rules.planIssue))) && <CandidateRow items={candidates}/>}
       </ul> : <p className="rf-row">{checking ? '正在核对今天的事项…' : '没有其他事项。'}</p>}
       {onRetry && <button type="button" className="rf-btn dr-retry" onClick={onRetry}>重试穿透数据</button>}
     </section>

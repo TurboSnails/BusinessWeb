@@ -4,11 +4,12 @@ import { ChevronDown, Search } from 'lucide-react'
 import SmartLink from '../components/SmartLink'
 import { Page } from '../components/ui'
 import { markets } from '../features/short-term-theme/strategyCatalog'
-import { useRegistryList } from '../features/research-registry/useRegistry'
+import { useStrategyActions } from '../features/strategy-guide/useStrategyActions'
+import { CandidateFindings } from '../features/research-registry/CandidateFindings'
 import { buildCatalog, inView, matches, views, type Entry } from '../features/strategy-guide/catalog'
 import { sections, type Section } from '../features/strategy-guide/families'
 import { Decisions } from '../features/strategy-guide/Decisions'
-import { DailyActions } from '../features/strategy-guide/DailyActions'
+import { ActionPanel } from '../features/strategy-guide/DailyActions'
 import '../styles/refine.css'
 import '../styles/strategy-guide.css'
 
@@ -30,8 +31,9 @@ function Strategy({ entry: e }: { entry: Entry }) {
       </div>}
       {e.rows.map(r => <div className="sg-record" key={r.key}>
         <Link to={'/invest/strategy-lab?tab=search&q=' + encodeURIComponent('=' + r.key)}>{r.id}{r.key !== r.id ? '（追加记录）' : ''} · 查看登记</Link>
-        <span className="rf-sub">{r.date} · {r.market} · {r.verdict === '未能归类' ? '见原文' : r.verdict}</span>
-        <p>{r.title}</p><p className="rf-sub">{r.conclusion}</p>
+        <span className="rf-sub">{r.date} · {r.market} · {r.review?.nature ?? (r.verdict === '未能归类' ? '见原文' : r.verdict)}</span>
+        <p>{r.title}</p><p className="rf-sub">{r.review?.reason ?? r.conclusion}</p>
+        {r.review?.breakdown && <CandidateFindings id={r.key} review={r.review.breakdown} />}
       </div>)}
     </div>
   </details>
@@ -52,17 +54,21 @@ function Group({ section, entries }: { section: Section; entries: Entry[] }) {
 const statusFilters: Record<string, (entry: Entry) => boolean> = {
   '作者模拟采用': e => !!e.simulated,
   '通过检验页收录': e => !!e.originalPass,
+  '前推不成立': e => !!e.forward?.some(item => item.state === 'failed'),
+  '前推待核对': e => !!e.forward?.some(item => item.state === 'invalid'),
   '前推或监测': e => e.tracking && !e.shortMarket,
   '短线模拟观察': e => e.tracking && !!e.shortMarket,
   '有未通过记录': e => e.rows.some(r => r.verdict === '不通过'),
+  '有候选明细': e => e.rows.some(r => r.review?.breakdown),
 }
 const origins = ['本站', '朋友', '公开方法', '博主']
 const advice = ['优先了解', '有条件参考', '只观察', '暂不采用', '核查资料', '已归档']
 const known = (options: readonly string[], s: string | null) => options.find(v => v === s) ?? ''
 
 export default function StrategyGuide() {
-  const { data, error, retry } = useRegistryList()
-  const entries = useMemo(() => data ? buildCatalog(data) : [], [data])
+  const actions = useStrategyActions()
+  const { registry: {data, error, retry}, registryIssue, forward } = actions
+  const entries = useMemo(() => data ? buildCatalog(data, registryIssue, forward) : [], [data, registryIssue, forward])
   const [params, setParams] = useSearchParams()
   const view = known(views, params.get('view')) || views[0]
   const origin = known(origins, params.get('source'))
@@ -87,15 +93,15 @@ export default function StrategyGuide() {
       </div>
       <nav className="sg-links" aria-label="核查研究"><Link to="/invest/strategy-lab?tab=long">中长线回测</Link><Link to="/invest/short-term-theme#st-ranking">短线回测</Link><Link to="/invest/strategy-lab?tab=forward">前推日历</Link><Link to="/invest/strategy-health">失效监测</Link></nav>
     </header>
-    <DailyActions />
+    <ActionPanel readings={actions} />
     <h2 className="rf-h2">按投资目标看历史证据</h2>
-    <Decisions />
+    <Decisions rows={data?.rows ?? []} registryIssue={registryIssue} forward={forward} />
     <section className="rf-section" aria-label="全部策略目录">
       <div className="rf-head">
         <h2 className="rf-h2">按用途查策略</h2>
         {data && <Link className="rf-link" to="/invest/strategy-lab?tab=search">登记至 {last} · {data.rows.length} 条原始记录 ↗</Link>}
       </div>
-      {error && <p role="alert">登记簿暂时无法读取。<button type="button" className="rf-btn" onClick={retry}>重试</button></p>}
+      {!actions.registry.loading && (error || data) && registryIssue && <p role="alert">{registryIssue}。<button type="button" className="rf-btn" onClick={retry}>重试</button></p>}
       {!error && !data && <p role="status">正在核对研究登记…</p>}
       {data && <>
         <div className="sg-controls">

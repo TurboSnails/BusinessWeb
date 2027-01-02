@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight, CircleCheck, CircleHelp, Crosshair, Info, OctagonAlert, TriangleAlert } from 'lucide-react'
 import { loadCombinedStrategyDataset } from '../combined-strategy/load'
 import { awaitingOfficial, tierReadyText } from '../combined-strategy/freshness'
-import { nyClock } from '../combined-strategy/qqqRisk'
 import { PLAN_ACTION, SCOPE_NOTE } from '../combined-strategy/labels'
 import { readEquityCap } from '../macro-posture/composite/useEquityCapInput'
 import { marketFocus, officialPlan, signalOf, toneNames, type Tone } from './decision'
@@ -35,10 +34,11 @@ function UsPlan({ posture, refresh }: { posture?: PostureSnapshot | null; refres
     return () => { active = false }
   }, [refresh])
   const cap = readEquityCap()
+  const now = new Date()
   const plan = strategy && strategy.freshness?.stale === false && !strategy.freshness.partial && posture
-    ? officialPlan(strategy.data, posture, nyClock(new Date()).date, cap) : null
+    ? officialPlan(strategy.data, posture, now, cap) : null
   if (strategy === undefined || posture === undefined) return <p className="hold-height" style={hold(222, 200)}>正在核对美股正式档位…</p>
-  const awaiting = !plan && strategy ? awaitingOfficial(strategy.data.current.official) : null
+  const awaiting = !plan && strategy ? awaitingOfficial(strategy.data.current.official, now, strategy.data.generatedAt) : null
   if (awaiting) return <div className="idk-focus" data-tone="neutral">
     <Signal tone="neutral">{Number(awaiting.month.slice(5))} 月底的结果还没出来</Signal>
     <p>股票比例先不变，不用操作。{awaiting.ready}再来看。</p>
@@ -88,18 +88,21 @@ function Focus({ board }: { board: Board }) {
   </>
 }
 
-export function DecisionBrief({ boards, posture, refresh }: {
-  boards: Board[]; posture?: PostureSnapshot | null; refresh: number
+export function DecisionBrief({ boards, posture, postureIssue, refresh }: {
+  boards: Board[]; posture?: PostureSnapshot | null; postureIssue: string | null; refresh: number
 }) {
   const board = boards[0]
   const global = boards.length > 1
   const us = global || board.market === 'us' || board.market === 'qqq'
   return <section className="idk-decision" aria-label="投资建议">
     <div className="idk-row">
-      <b><Crosshair size={18} aria-hidden="true"/>{us ? '按月调整的钱里，股票占' : markets[board.market] + ' 投资建议'}</b>
+      <b><Crosshair size={18} aria-hidden="true"/>{us ? '美股月度仓位' : markets[board.market] + ' 投资建议'}</b>
       <Link to={us ? '/invest/strategy' : '/invest/my-plan?view=local'}>{us ? '综合策略与上限' : '核对我的计划'} <ArrowUpRight size={14} aria-hidden="true"/></Link>
     </div>
-    {us ? <UsPlan posture={posture} refresh={refresh}/> : <>
+    {us ? postureIssue ? <div className="idk-focus" data-tone="unknown" role="status">
+      <Signal tone="unknown">暂停美股仓位建议</Signal>
+      <p>{postureIssue}。核对后再看档位和股票比例。</p>
+    </div> : <UsPlan posture={posture} refresh={refresh}/> : <>
       <div className="idk-local">
         <h2>先核对持仓与目标权重</h2>
         <p>按个人计划检查仓位偏离和持仓集中度。</p>

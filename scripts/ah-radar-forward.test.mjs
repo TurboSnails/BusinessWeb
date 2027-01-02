@@ -26,27 +26,37 @@ function evaluation({ technical = 'neutral', weekly = '2026-12-31', monthly = '2
 const allReady = (over = {}) => Object.fromEntries(MARKETS.map(m => [m, evaluation(over[m] ?? {})]))
 const emptyPrev = () => ({ ...committed, rows: [], missing: [] })
 
-test('初始文件：只有元数据与空 rows / missing，带合规外壳', () => {
+test('已发布台账：冻结月份与市场唯一，数据日与最后一个有效月末一致', () => {
   assert.equal(committed.ledger, 'L-125')
   assert.equal(committed.since, SINCE)
-  assert.deepEqual(committed.rows, [])
-  assert.deepEqual(committed.missing, [])
+  const seen = new Set()
+  for (const { month, market } of [...committed.rows, ...committed.missing]) {
+    assert.match(month, /^\d{4}-(0[1-9]|1[0-2])$/)
+    assert.ok(month >= SINCE && MARKETS.includes(market))
+    const key = month + '/' + market
+    assert.ok(!seen.has(key), key)
+    seen.add(key)
+  }
   assert.equal(committed.frequency, 'monthly')
   assert.equal(committed.calendar, 'cn')
-  assert.equal(committed.asOf, '2026-11-30')
+  const latest = committed.rows.map(row => row.month).sort().at(-1)
+  const end = latest && new Date(Date.UTC(Number(latest.slice(0, 4)), Number(latest.slice(5)), 0))
+  assert.equal(committed.asOf, end ? end.toISOString().slice(0, 10) : '2026-11-30')
   assert.equal(committed.judgment.nominalFirstJudge, '2032-07')
   assert.equal(committed.judgment.latestJudge, '2035-07')
   assert.equal(committed.frozenEngine.hash, engineHash(readEngineTexts(FROZEN_DIR)))
 })
 
-test('首个月末之前：什么都不冻结、不记 missing，载荷与已提交文件一致（不重写）', () => {
+test('首个月末之前：什么都不冻结、不记 missing，不重写初始台账', () => {
+  const initial = envelopeFor('ah-radar-forward/l125.json', emptyPrev())
+  assert.equal(initial.asOf, '2026-11-30')
   const { record, frozenNow, newlyMissing, blocked } = buildRecord({
-    previous: committed, today: '2026-12-20', decidedAt: '2026-12-20T00:00:00Z', evaluations: allReady(), rule: { ...RULE, hash: committed.frozenEngine.hash, version: committed.frozenEngine.version }, live: null, generatedAt: GEN,
+    previous: initial, today: '2026-12-20', decidedAt: '2026-12-20T00:00:00Z', evaluations: allReady(), rule: { ...RULE, hash: committed.frozenEngine.hash, version: committed.frozenEngine.version }, live: null, generatedAt: GEN,
   })
   assert.equal(frozenNow.length + newlyMissing.length + blocked.length, 0)
-  assert.deepEqual(frozenViolations(committed, record), [])
+  assert.deepEqual(frozenViolations(initial, record), [])
   const strip = b => JSON.stringify(Object.fromEntries(Object.entries(b).filter(([k]) => !META_KEYS.includes(k))))
-  assert.equal(strip(record), strip(committed))
+  assert.equal(strip(record), strip(initial))
 })
 
 test('月末数据齐：三个市场各冻结一行，状态 / 票 / 事件 / 规则指纹照抄', () => {

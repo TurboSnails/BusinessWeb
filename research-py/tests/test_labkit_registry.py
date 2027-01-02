@@ -70,6 +70,70 @@ def test_register_takes_max_of_origin_main(repo):
     assert R.register(R.Lab(repo), entry()) == "L-413"
 
 
+def add_failure(root, *, method="MACRO_Timing", day="2026-12-29"):
+    failure = entry("previous", method=method, date=day, title="旧标题").row("L-410").replace("| 待算 |", "| 不通过 |")
+    R.Lab(root).ledger.write_text(ledger(root).replace(TAIL, failure + "\n" + TAIL))
+
+
+@pytest.mark.parametrize("source", ["current", "sibling", "origin", "all"])
+def test_cooldown_rechecks_live_ledgers_without_building_an_index(repo, tmp_path, source):
+    lab = R.Lab(repo)
+    before = ledger(repo)
+    if source in ("sibling", "all"):
+        other = tmp_path / "other"
+        git(repo, "worktree", "add", "-qb", "other", str(other))
+        add_failure(other)
+    if source in ("current", "origin", "all"):
+        add_failure(repo)
+    if source in ("origin", "all"):
+        git(repo, "commit", "-qam", "rejected")
+        git(repo, "update-ref", "refs/remotes/origin/main", "HEAD")
+        if source == "origin":
+            lab.ledger.write_text(before)
+    before = lab.ledger.read_bytes()
+    assert [r["id"] for r in screen([], lab=lab).blocking] == ["L-410"]
+    for candidate in (entry(), entry(confirm=1, explore=0), entry(method=" Ｍacro timing ")):
+        with pytest.raises(Refused, match="L-410"):
+            R.register(lab, candidate, allow_over_quota=True)
+    assert before == lab.ledger.read_bytes()
+    assert not lab.registry.exists() and not lab.texts.exists()
+
+
+def test_cooldown_requires_a_working_parser_before_issuing_a_number(repo, monkeypatch):
+    lab = R.Lab(repo)
+    before = lab.ledger.read_bytes()
+    monkeypatch.setattr(shutil, "which", lambda _: None)
+    with pytest.raises(LabError, match="Node"):
+        R.register(lab, entry())
+    assert lab.ledger.read_bytes() == before
+    assert R.next_number(lab, ledger(repo)) == 407
+
+
+def test_cooldown_rechecks_after_write_race(repo, monkeypatch):
+    real = R.next_number
+
+    def racing(lab, text):
+        number = real(lab, text)
+        if "L-410" not in text:
+            add_failure(repo, method="macro-timing")
+        return number
+
+    monkeypatch.setattr(R, "next_number", racing)
+    with pytest.raises(Refused, match="L-410"):
+        R.register(R.Lab(repo), entry())
+    assert "L-410" in ledger(repo) and "demo-" not in ledger(repo)
+
+
+def test_cooldown_day_90_and_existing_registration(repo):
+    lab = R.Lab(repo)
+    original = R.register(lab, entry())
+    add_failure(repo, method="macro-timing", day="2026-11-04")
+    assert R.register(lab, entry()) == original
+    with pytest.raises(Refused, match="L-410"):
+        R.register(lab, entry("next"))
+    assert R.register(lab, entry("next", date="2027-02-02")) == "L-411"
+
+
 def test_register_twice_keeps_number(repo):
     lab = R.Lab(repo)
     assert R.register(lab, entry()) == R.register(lab, entry()) == "L-407"
@@ -276,11 +340,15 @@ def test_default_paths_follow_injected_root_and_git_is_read_only(repo):
 
 
 # ---------------------------------------------------------------- 读产物
-def write_registry(lab, rows, texts=None, sha=None):
+def write_registry(lab, rows, texts=None):
     lab.registry.parent.mkdir(parents=True, exist_ok=True)
-    sha = sha or hashlib.sha256(lab.ledger.read_bytes()).hexdigest()
-    lab.registry.write_text(json.dumps({"ledgerSha256": sha, "studiesSha256": hashlib.sha256(b"").hexdigest(), "rows": rows}))
-    lab.texts.write_text(json.dumps({"schemaVersion": 1, "data": texts or {}}))
+    metadata = {
+        "registryVersion": 3,
+        "ledgerSha256": hashlib.sha256(lab.ledger.read_bytes()).hexdigest(),
+        "studiesSha256": hashlib.sha256(lab.studies.read_bytes()).hexdigest() if lab.studies.exists() else None,
+    }
+    lab.registry.write_text(json.dumps({**metadata, "rows": rows}))
+    lab.texts.write_text(json.dumps({**metadata, "data": texts if texts is not None else {r["key"]: "" for r in rows}}))
 
 
 def row(key, **kw):
@@ -289,28 +357,70 @@ def row(key, **kw):
     return {**base, **kw}
 
 
-def test_stale_product_without_node_is_an_error(repo, monkeypatch):
+def test_matching_products_load_without_node_or_studies_file(repo, monkeypatch):
     lab = R.Lab(repo)
-    write_registry(lab, [row("L-406")], sha="0" * 64)
+    rows = [row("L-406"), row("L-406#2", id="L-406")]
+    full = {"L-406": "全文", "L-406#2": ""}
+    write_registry(lab, rows, full)
     monkeypatch.setattr(shutil, "which", lambda _: None)
-    with pytest.raises(LabError, match="Node"):
+    assert R.load(lab) == (rows, full)
+
+
+@pytest.mark.parametrize(("product", "replacements", "remove"), [
+    ("registry", {"registryVersion": 2}, ()),
+    ("texts", {"registryVersion": 2}, ()),
+    ("texts", {"registryVersion": 3.0}, ()),
+    ("texts", {}, ("registryVersion",)),
+    ("registry", {"ledgerSha256": "0" * 64}, ()),
+    ("texts", {"ledgerSha256": "0" * 64}, ()),
+    ("texts", {}, ("ledgerSha256",)),
+    ("registry", {}, ("studiesSha256",)),
+    ("texts", {}, ("studiesSha256",)),
+    ("texts", {"studiesSha256": hashlib.sha256(b"").hexdigest()}, ()),
+    ("registry", {"rows": {}}, ()),
+    ("registry", {"rows": [None]}, ()),
+    ("registry", {"rows": [row("L-406", confirm=True)]}, ()),
+    ("registry", {"rows": [row("L-406", links=[{}])]}, ()),
+    ("registry", {"rows": [row("L-406"), row("L-406")]}, ()),
+    ("texts", {"data": []}, ()),
+    ("texts", {"data": {}}, ()),
+    ("texts", {"data": {"L-406": None}}, ()),
+    ("texts", {"data": {"L-406": "", "L-405": ""}}, ()),
+])
+def test_invalid_products_need_node(repo, monkeypatch, product, replacements, remove):
+    lab = R.Lab(repo)
+    write_registry(lab, [row("L-406")])
+    path = getattr(lab, product)
+    envelope = json.loads(path.read_text()) | replacements
+    for name in remove:
+        del envelope[name]
+    path.write_text(json.dumps(envelope))
+    monkeypatch.setattr(shutil, "which", lambda _: None)
+    with pytest.raises(LabError, match="本机没有 Node"):
         R.load(lab)
-    write_registry(lab, [row("L-406")], {"L-406": "全文"})
-    rows, texts = R.load(lab)
-    assert rows[0]["id"] == "L-406" and texts["L-406"] == "全文"
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="没有 Node")
-def test_stale_product_is_regenerated_by_the_real_parser(repo):
+@pytest.mark.parametrize("stale_version", [False, True])
+def test_stale_product_is_regenerated_by_the_real_parser(repo, monkeypatch, stale_version):
     if not (REAL / "scripts/build-research-registry.mjs").exists():
         pytest.skip("解析器还没合入")
     shutil.copytree(REAL / "scripts", repo / "scripts", ignore=shutil.ignore_patterns("node_modules", "*.test.mjs"))
     lab = R.Lab(repo)
     R.register(lab, entry())
-    rows, _ = R.load(lab)
+    write_registry(lab, [row("L-405")])
+    if stale_version:
+        for path in (lab.registry, lab.texts):
+            path.write_text(json.dumps({**json.loads(path.read_text()), "registryVersion": 2}))
+    else:
+        lab.texts.write_text(json.dumps({**json.loads(lab.texts.read_text()), "ledgerSha256": "0" * 64}))
+    rows, texts = R.load(lab)
     mine = rows[-1]
     assert (mine["id"], mine["market"], mine["method"], mine["confirm"], mine["explore"], mine["structured"]) == \
         ("L-407", "美股", "macro-timing", 0, 1, True)
+    assert texts["L-407"] == "待算"
+    monkeypatch.setattr(shutil, "which", lambda _: None)
+    assert R.load(lab) == (rows, texts)
 
 
 def test_search_matches_all_words_in_full_text():

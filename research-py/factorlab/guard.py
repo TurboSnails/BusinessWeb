@@ -27,9 +27,11 @@ import math
 import os
 import re
 import subprocess
+from collections import Counter
 from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from io import BytesIO
 from pathlib import Path
 
 import numpy as np
@@ -38,10 +40,13 @@ from scipy import stats
 from scipy.cluster.hierarchy import fcluster, linkage
 from scipy.spatial.distance import squareform
 
+from . import lockbox_config
+from .registry import params_hash
+
 PKG_DIR = Path(__file__).resolve().parent
 RESEARCH_DIR = PKG_DIR.parent
 DEFAULT_LEDGER = RESEARCH_DIR / "factor-ledger"
-DEFAULT_LOCKBOX = PKG_DIR / "lockbox.json"
+DEFAULT_LOCKBOX = lockbox_config.LOCKBOX_FILE
 MODES = ("explore", "validate", "confirm", "forward")
 EULER = 0.5772156649015329
 # 预注册文件：提交里须有一个路径在 docs/research/ 下、文件名含 PREREG 的文件，且列出本批候选名
@@ -151,6 +156,15 @@ def trial_key(r: dict) -> tuple:
     return tuple(r.get(k) for k in CANDIDATE_FIELDS)
 
 
+def matches_trial_metadata(row: dict) -> bool:
+    """因子引擎的登记还应能从实际参数和执行口径还原身份，避免只改配置而沿用旧哈希。"""
+    config = row.get("config")
+    params = row.get("params")
+    return (isinstance(config, dict) and stable_hash(config) == row.get("config_hash")
+            and isinstance(params, dict) and type(row.get("version")) is int
+            and params_hash(row.get("factor"), row["version"], params) == row.get("params_hash"))
+
+
 class TrialLedger:
     """试验登记簿（JSONL，一行一个事件：evaluate / unseal / data_access）。根目录不可由调用方指定。"""
 
@@ -158,6 +172,7 @@ class TrialLedger:
         self.root = ledger_root()
 
     def path(self, market: str) -> Path:
+        lockbox_config.validate_market(market)
         return self.root / f"{market}.jsonl"
 
     @contextmanager
@@ -166,6 +181,7 @@ class TrialLedger:
             yield
 
     def append(self, market: str, record: dict, *, _locked: bool = False) -> dict:
+        lockbox_config.validate_market(market)
         event = record.get("event", "evaluate")
         if event == "evaluate" and record.get("mode", "explore") not in MODES:
             raise ValueError(f"mode 只能是 {MODES}")
@@ -188,14 +204,18 @@ class TrialLedger:
 
     def save_series(self, market: str, trial_id: str, df: pd.DataFrame) -> str:
         """保存月度收益序列，返回相对登记簿根目录的路径（写进记录）。"""
+        lockbox_config.validate_market(market)
         rel = Path("series") / market / f"{trial_id}.csv"
         p = self.root / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         df.to_csv(p, float_format="%.8g", index_label="date")
         return rel.as_posix()
 
-    def load_series(self, rel: str) -> pd.DataFrame:
-        return pd.read_csv(self.root / rel, index_col=0, parse_dates=True)
+    def load_series(self, rel: str, *, sha256: str | None = None) -> pd.DataFrame:
+        data = (self.root / rel).read_bytes()
+        if sha256 is not None and hashlib.sha256(data).hexdigest() != sha256:
+            raise ValueError("试验序列与登记摘要不符")
+        return pd.read_csv(BytesIO(data), index_col=0, parse_dates=True)
 
     def read(self, market: str) -> list[dict]:
         p = self.path(market)
@@ -228,17 +248,19 @@ class TrialLedger:
             last[self._key(r)] = r
         return list(last.values())
 
-    def trial_sharpes(self, market: str, key: str = "sr_period", since=None) -> np.ndarray:
-        vals = [(r.get("stats") or {}).get(key) for r in self.latest_by_trial(market, since)]
+    def trial_sharpes(self, market: str, key: str = "sr_period", since=None, mode: str = "explore") -> np.ndarray:
+        vals = [(r.get("stats") or {}).get(key) for r in self.latest_by_trial(market, since, mode)]
         return np.array([v for v in vals if v is not None and np.isfinite(v)], dtype=float)
 
-    def series_matrix(self, market: str, column: str = "tmu_cap", since=None, mode: str | None = None) -> pd.DataFrame:
-        """各不同写法最近一次的月度序列拼成 日期 × 试验 的矩阵。"""
+    def series_matrix(self, market: str, column: str = "tmu_cap", since=None, mode: str = "explore") -> pd.DataFrame:
+        """默认返回经核实的月度探索矩阵。其他模式或指定起点时用指定范围的原始序列。"""
+        if mode == "explore" and since is None:
+            return monthly_exploration(market, self).matrix(column)
         cols = {}
         for r in self.latest_by_trial(market, since, mode):
             rel = r.get("series_path")
             if rel and (self.root / rel).exists():
-                s = self.load_series(rel)
+                s = self.load_series(rel, sha256=r.get("series_sha256"))
                 if column in s:
                     cols[r.get("trial_id") or rel] = s[column]
         return pd.DataFrame(cols)
@@ -287,7 +309,7 @@ class Lockbox:
     def __init__(self):
         self.path = lockbox_path()
         self.ledger_dir = ledger_root()
-        self.config = json.loads(self.path.read_text(encoding="utf-8")) if self.path.exists() else {}
+        self.config = lockbox_config.read_config(self.path)
 
     @property
     def overridden(self) -> bool:
@@ -295,8 +317,7 @@ class Lockbox:
 
     # 配置
     def interval(self, market: str) -> tuple[pd.Timestamp, pd.Timestamp] | None:
-        m = self.config.get("markets", {}).get(market)
-        return (pd.Timestamp(m["start"]), pd.Timestamp(m["end"])) if m else None
+        return lockbox_config.interval(self.config, market)
 
     @property
     def embargo(self) -> pd.DateOffset:
@@ -316,6 +337,8 @@ class Lockbox:
         return self.ledger_dir / "unseals.json"
 
     def unseals(self, market: str | None = None) -> list[dict]:
+        if market is not None:
+            lockbox_config.validate_market(market)
         p = self.unseals_path
         rows = json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
         return [u for u in rows if market is None or u["market"] == market]
@@ -333,6 +356,7 @@ class Lockbox:
 
     def token(self, market: str, batch_id: str) -> UnsealToken:
         """取回已解封批次的凭证（解封本身只能发生一次；之后在别的进程里做确认评估用）。"""
+        self.interval(market)
         for u in self.unseals(market):
             if u["batch_id"] == batch_id:
                 return UnsealToken(market, batch_id, tuple(u["preregs"]), self._entry_cands(u), u["unsealed_at"])
@@ -468,6 +492,7 @@ def unseal(market: str, batch_id: str, prereg_commits, candidates, repo=None, no
     """
     ledger = TrialLedger()
     lockbox = Lockbox()
+    iv = lockbox.interval(market)
     cands = tuple(_cand_tuple(c) for c in candidates)
     if not prereg_commits or not cands:
         raise ValueError("至少要有一个预注册提交和一个候选")
@@ -498,7 +523,6 @@ def unseal(market: str, batch_id: str, prereg_commits, candidates, repo=None, no
             raise PermissionError(f"{market} 的锁箱候选预算已用完，锁箱已作废")
         if lockbox.budget_used(market) + len(cands) > lockbox.budget:
             raise PermissionError(f"超出 {market} 锁箱终身候选预算 {lockbox.budget}（已用 {lockbox.budget_used(market)}）")
-        iv = lockbox.interval(market)
         cand_dicts = [dict(zip(CANDIDATE_FIELDS, c)) for c in cands]
         entry = {"market": market, "batch_id": batch_id, "preregs": list(preregs), "candidates": cand_dicts,
                  "unsealed_at": now.isoformat(timespec="seconds"), "quarter": q,
@@ -552,16 +576,62 @@ def holm(pvals, alpha: float = 0.05) -> tuple[np.ndarray, np.ndarray]:
     return out, out <= alpha
 
 
-def holm_batch(market: str, batch_id: str, ledger: TrialLedger | None = None, key: str = "p_tmu") -> dict:
-    """批内 Holm：取该批每个候选最近一次 confirm 记录的单侧 p 值，返回 {候选: 调整后 p}。"""
-    ledger = ledger or TrialLedger()
-    last = {r["factor"]: (r.get("stats") or {}).get(key) for r in ledger.trials(market, mode="confirm")
-            if r.get("batch_id") == batch_id}
-    names = [k for k, v in last.items() if v is not None]
-    if not names:
-        return {}
-    adj, _ = holm([last[k] for k in names])
-    return dict(zip(names, adj.tolist()))
+def _batch_candidates(ledger: TrialLedger, market: str, batch_id: str) -> dict[str, tuple]:
+    """按传入登记簿的根目录读解封清单，避免测试钩子变化时混用两个目录。"""
+    path = ledger.root / "unseals.json"
+    entries = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    if not isinstance(entries, list) or not all(isinstance(u, dict) for u in entries):
+        raise ValueError("解封清单格式无效")
+    matches = [u for u in entries if u.get("market") == market and u.get("batch_id") == batch_id]
+    if len(matches) != 1:
+        raise ValueError(f"{market} 解封批次 {batch_id} 缺失或重复")
+    candidates = matches[0].get("candidates")
+    if not isinstance(candidates, list) or not candidates:
+        raise ValueError(f"批次 {batch_id} 缺少候选清单")
+    frozen = {}
+    for candidate in candidates:
+        identity = trial_key(candidate) if isinstance(candidate, dict) else None
+        if not identity or not all(isinstance(v, str) and v.strip() for v in identity):
+            raise ValueError(f"批次 {batch_id} 候选身份无效")
+        name = identity[0]
+        if name in frozen:
+            raise ValueError(f"批次 {batch_id} 候选 {name} 重复")
+        frozen[name] = identity
+    return frozen
+
+
+def holm_batch(market: str, batch_id: str, ledger: TrialLedger | None = None,
+               key: str = "p_tmu") -> dict[str, float | None]:
+    """按解封清单全批校正，返回每个候选的 Holm 调整后单侧 p 值。
+
+    未成功确认或缺少指定 p 值的候选仅在计算时用 1 占位，返回 None。
+    重复确认、身份不符或 p 值无效时报错。
+    """
+    if ledger is None:
+        ledger = TrialLedger()
+    frozen = _batch_candidates(ledger, market, batch_id)
+    observed = {}
+    for r in ledger.trials(market, mode="confirm"):
+        if r.get("batch_id") != batch_id:
+            continue
+        name = r.get("factor")
+        if r.get("market") != market or r.get("status") != "ok":
+            raise ValueError(f"批次 {batch_id} 的确认记录无效")
+        if not isinstance(name, str) or frozen.get(name) != trial_key(r):
+            raise ValueError(f"{name} 与批次 {batch_id} 冻结的候选身份不符")
+        if name in observed:
+            raise ValueError(f"{name} 在批次 {batch_id} 重复确认")
+        stats = r.get("stats")
+        if stats is not None and not isinstance(stats, dict):
+            raise ValueError(f"{name} 的 stats 格式无效")
+        p = stats.get(key) if stats is not None else None
+        if p is not None and (type(p) not in (int, float) or not 0 <= p <= 1):
+            raise ValueError(f"{name} 的 {key} 必须是 [0, 1] 内的有限数值")
+        observed[name] = p
+
+    pvals = [observed.get(n) for n in frozen]
+    adj, _ = holm([p if p is not None else 1.0 for p in pvals])
+    return {n: hp if observed.get(n) is not None else None for n, hp in zip(frozen, adj.tolist())}
 
 
 def expected_max_sharpe(n_trials: float, sr_var: float) -> float:
@@ -585,11 +655,85 @@ def deflated_sharpe(sr: float, n_trials: float, sr_var: float | None, T: int, sk
     return probabilistic_sharpe(sr, expected_max_sharpe(n_trials, v), T, skew, kurt)
 
 
+@dataclass
+class MonthlyExploration:
+    """同一份登记快照的月度选股试验。摘要、事件研究、周频和日频仍计入总账。"""
+
+    n_records: int
+    n_explore: int
+    n_distinct: int
+    records: dict[tuple, dict]
+    frames: dict[tuple, pd.DataFrame]
+
+    def matrix(self, column: str = "tmu_cap") -> pd.DataFrame:
+        cols = {self.records[k]["trial_id"]: frame[column] for k, frame in self.frames.items() if column in frame}
+        if len(cols) != len(self.records):
+            raise ValueError("月度探索序列不完整，不能缩小试验范围计算")
+        return pd.DataFrame(cols).sort_index()
+
+
+def _monthly_frame(ledger: TrialLedger, market: str, row: dict, lockbox: Lockbox) -> pd.DataFrame:
+    trial = row.get("trial_id")
+    rel = row.get("series_path")
+    if (not isinstance(trial, str) or not trial or Path(trial).name != trial
+            or rel != f"series/{market}/{trial}.csv" or row.get("market") != market
+            or not all(isinstance(x, str) and x.strip() for x in trial_key(row))
+            or (ledger.root / rel).resolve() != ledger.root.resolve() / rel):
+        raise ValueError("月度试验身份或序列路径不符")
+    if "series_sha256" in row and not isinstance(row["series_sha256"], str):
+        raise ValueError("序列摘要无效")
+    frame = ledger.load_series(rel, sha256=row.get("series_sha256"))
+    days = frame.index
+    if (not isinstance(days, pd.DatetimeIndex) or days.tz is not None or days.hasnans
+            or not days.is_monotonic_increasing or days.to_period("M").has_duplicates
+            or not lockbox.period_in_zone(days, days, market, "explore").all()):
+        raise ValueError("探索序列期末日期异常或越界")
+    values = frame["tmu_cap"].dropna()
+    if (not pd.api.types.is_numeric_dtype(values) or pd.api.types.is_bool_dtype(values)
+            or not np.isfinite(values).all() or values.nunique() < 2 or len(values) < 3):
+        raise ValueError("探索序列缺少有效的主口径观测")
+    return frame
+
+
+def monthly_exploration(market: str, ledger: TrialLedger | None = None) -> MonthlyExploration:
+    """只读成功的月频探索记录。先按四字段去重，再验文件，缺件不回退到旧版本。"""
+    ledger = ledger or TrialLedger()
+    lockbox_config.validate_market(market)
+    trials = ledger.trials(market)
+    explore = [row for row in trials if row.get("mode") == "explore"]
+    distinct = {trial_key(row) for row in explore}
+    records = {}
+    for row in explore:
+        kind = row.get("factor_kind")
+        if kind is None and "series_path" not in row and "sample" not in row:
+            continue  # 独立脚本的摘要登记，没有月度选股序列
+        if kind not in (None, "registered", "dataframe") or row.get("status") != "ok":
+            continue
+        # 先验配置再按频率排除。被改成周频的月度记录不能静默消失。
+        if matches_trial_metadata(row) and row["config"].get("rebalance", "M") in ("W", "D"):
+            continue
+        records[trial_key(row)] = row
+    frames = {}
+    box = Lockbox()
+    # 不同写法或不同层引用同一文件时，不能断定它属于哪一条。
+    seen = Counter(r["trial_id"] for r in trials if isinstance(r.get("trial_id"), str))
+    for key, row in records.items():
+        if (not matches_trial_metadata(row) or row["config"].get("rebalance", "M") != "M"
+                or not isinstance(row.get("trial_id"), str) or seen.get(row["trial_id"]) != 1
+                or (row.get("test_override") and not overridden())):
+            continue
+        try:
+            frames[key] = _monthly_frame(ledger, market, row, box)
+        except (ValueError, KeyError, OSError, TypeError):
+            continue  # 仍保留 records 中的写法，阻止缺件后以子集计算
+    return MonthlyExploration(len(trials), len(explore), len(distinct), records, frames)
+
+
 def effective_trials(market: str | None = None, ledger: TrialLedger | None = None, threshold: float = 0.7,
                      column: str = "tmu_cap", matrix: pd.DataFrame | None = None, min_overlap: int = 24) -> dict:
     """有效试验数：把登记簿里各写法的月度序列按 |相关| 做平均连接层次聚类，在 |相关| > threshold 处切开，
     簇数即有效试验数（正负号相反的同一信号视为同一试验）。重叠期数不足 min_overlap 的两两相关记为 0。"""
-    m = matrix if matrix is not None else (ledger or TrialLedger()).series_matrix(market, column)
+    m = matrix if matrix is not None else monthly_exploration(market, ledger).matrix(column)
     n = m.shape[1]
     if n <= 1:
         return {"n_raw": n, "n_effective": n, "labels": {c: 1 for c in m.columns}}
@@ -606,18 +750,25 @@ def pbo_cscv(returns: pd.DataFrame, n_blocks: int = 16) -> dict:
     returns：期 × 试验 的收益矩阵（缺失按行剔除）。把期切成 n_blocks 段，枚举一半作样本内：
     样本内夏普最高的写法在样本外的相对排名 ω，λ = log(ω / (1 - ω))；PBO = P(λ ≤ 0)。
     """
+    if type(n_blocks) is not int or n_blocks < 2 or n_blocks % 2:
+        raise ValueError("CSCV 分块数必须为正偶数")
     m = returns.dropna()
     T, N = m.shape
-    if N < 2 or T < n_blocks * 2:
-        return {"pbo": float("nan"), "n_splits": 0, "T": T, "N": N}
+    unavailable = {"pbo": float("nan"), "n_splits": 0, "T": T, "N": N}
+    if N < 2 or T < n_blocks * 2 or not np.isfinite(m.to_numpy(float)).all():
+        return unavailable
     blocks = np.array_split(np.arange(T), n_blocks)
     x = m.to_numpy(float)
     lam = []
     for train in itertools.combinations(range(n_blocks), n_blocks // 2):
         tr = np.concatenate([blocks[i] for i in train])
         te = np.concatenate([blocks[i] for i in range(n_blocks) if i not in train])
-        sr_tr = x[tr].mean(0) / x[tr].std(0, ddof=1)
-        sr_te = x[te].mean(0) / x[te].std(0, ddof=1)
+        with np.errstate(divide="ignore", invalid="ignore", over="ignore"):
+            sr_tr = x[tr].mean(0) / x[tr].std(0, ddof=1)
+            sr_te = x[te].mean(0) / x[te].std(0, ddof=1)
+        # 任一分割不能排序时，不能把 NaN ≤ 0 当成「未过拟合」，也不能事后删掉该分割。
+        if not np.isfinite(sr_tr).all() or not np.isfinite(sr_te).all():
+            return unavailable
         best = int(np.nanargmax(sr_tr))
         omega = stats.rankdata(sr_te)[best] / (N + 1)
         lam.append(math.log(omega / (1 - omega)))
@@ -632,10 +783,15 @@ def deflated_sharpe_from_ledger(market: str, returns: pd.Series, ledger: TrialLe
     T = len(r)
     sd = r.std(ddof=1)
     sr = float(r.mean() / sd) if T > 2 and sd > 0 else float("nan")
-    n_eff = max(effective_trials(market, ledger)["n_effective"], 1)
-    srs = ledger.trial_sharpes(market)
-    v = float(np.var(srs, ddof=1)) if len(srs) > 2 else 1 / max(T - 1, 1)
+    matrix = monthly_exploration(market, ledger).matrix()
+    n_eff = effective_trials(matrix=matrix)["n_effective"]
+    result = {"sr_period": sr, "T": T, "n_trials_raw": matrix.shape[1], "n_effective": n_eff,
+              "sr_var": float("nan"), "psr": float("nan"), "dsr": float("nan")}
+    if not np.isfinite(sr) or not n_eff:
+        return result
+    srs = matrix.mean() / matrix.std(ddof=1)
+    var = float(srs.var(ddof=1)) if len(srs) > 2 else None
+    v = var if var and np.isfinite(var) and var > 0 else 1 / (T - 1)
     skew, kurt = float(stats.skew(r)), float(stats.kurtosis(r, fisher=False))
-    return {"sr_period": sr, "T": T, "n_trials_raw": ledger.count_trials(market, distinct=True), "n_effective": n_eff,
-            "sr_var": v, "psr": probabilistic_sharpe(sr, 0.0, T, skew, kurt),
+    return {**result, "sr_var": v, "psr": probabilistic_sharpe(sr, 0.0, T, skew, kurt),
             "dsr": deflated_sharpe(sr, n_eff, v, T, skew, kurt)}

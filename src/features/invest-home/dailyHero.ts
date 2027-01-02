@@ -9,13 +9,27 @@ export const TASK_LABEL = { risk: '超限', watch: '待复核', info: '关注', 
 export type Task = {
   title: string; note: string; to: string; tone: keyof typeof TASK_LABEL
   details?: string[]
+  source?: 'simulation' | 'local'
   /** 单独展示或优先处理的事项 */
   kind?: 'reduce' | 'tier-change' | 'month-end' | 'offset' | 'no-plan' | 'month-gap' | 'calendar' | 'cheap' | 'start' | 'start-now'
+}
+
+// 本机超限置顶，其次是已触发的减仓。其余同级事项先看自己的记录。
+const order = { risk: 0, watch: 2, unknown: 3, info: 4, ok: 5 }
+const priority = (t: Task) => t.kind === 'reduce' ? 1 : order[t.tone]
+export function compareTasks(a: Task, b: Task) {
+  return priority(a) - priority(b) || Number(a.source === 'simulation') - Number(b.source === 'simulation')
+}
+
+export function taskSummary(tasks: Task[]) {
+  const top = tasks.slice(0, 2).map(t => t.title).join('；')
+  return tasks.length > 2 ? `${top}；另有 ${tasks.length - 2} 项` : top
 }
 
 export type DailyRules = {
   loading: boolean
   plan: ReturnType<typeof officialPlan>
+  planIssue?: string | null
   /** null 表示读数还没到齐 */
   monthEnd: MonthEnd | null
   /** 月底收盘了、定档结果还没出来：在等哪个月的、哪天能看到 */
@@ -71,8 +85,9 @@ export const TIER_SCOPE = '方案里每月调一次的那份标普，你还没�
 /** 自己设过上限才说怎么乘；没设就是档位本身的比例 */
 const capText = (cap: number, share: number) => `你设的美股上限 ${cap}% × 档位 ${share}%`
 
-function officialText({ loading, plan, cap, awaiting }: DailyRules): string {
+function officialText({ loading, plan, cap, awaiting, planIssue }: DailyRules): string {
   if (loading) return '核对正式档位中…'
+  if (planIssue) return `${planIssue}。暂停提供股票比例。`
   if (!plan && awaiting) return `正式档位：${Number(awaiting.month.slice(5))} 月底的还没出来。`
   if (!plan) return NO_PLAN
   return `正式档位：${plan.tier}，目标 ${plan.target}%${cap === 100 ? '' : `（${capText(cap, plan.share)}）`} · ${plan.date} 正式定档${plan.review ? ` · 下次看 ${tierReadyText(plan.review.slice(0, 7))}` : ''}`
@@ -92,7 +107,7 @@ export function dailyHero({ tasks, checking, nextReview, rules }: {
 }): DailyHero {
   const plan = rules?.plan ?? null
   const monthEnd = plan ? rules!.monthEnd : null
-  const scope = rules?.monthlyBought ? '等月底定档，再调按月那份标普。' : TIER_SCOPE
+  const scope = rules?.monthlyBought ? '等月底正式定档后，再核对按月那份标普的模拟配置。' : TIER_SCOPE
   const month = quietMonth(monthEnd)
   // 复核日与正式档位那行相同时不再说一遍
   const verdict = dailyVerdict(tasks, { checking, nextReview: nextReview === plan?.review ? null : nextReview, signals: rules?.signals })
@@ -100,7 +115,7 @@ export function dailyHero({ tasks, checking, nextReview, rules }: {
   const acting = top?.tone === 'risk' || top?.tone === 'watch'
   // 规则读数没到齐前，除超限外不先占深色块，免得标题跳动
   const urgent = top?.tone === 'risk' || top?.kind === 'reduce'
-  const waiting = !!rules && (rules.loading || !rules.monthEnd) && !urgent
+  const waiting = !!rules && (rules.loading || (!rules.monthEnd && !rules.planIssue)) && !urgent
 
   const capNote = plan && rules!.cap !== 100 ? capText(rules!.cap, plan.share) + '。' : null
   const build = (hero: Omit<DailyHero, 'official' | 'notes' | 'starting' | 'rest' | 'why'> & { why?: string[] }, shown: Task | null, notes: (string | null)[] = []): DailyHero => ({
@@ -133,7 +148,7 @@ export function dailyHero({ tasks, checking, nextReview, rules }: {
   }, gap)
 
   if (top?.tone === 'unknown') return build({
-    state: 'gap', lead: verdict.text, title: top.title, body: [top.kind === 'no-plan' ? NO_PLAN : top.note], line: null,
+    state: 'gap', lead: verdict.text, title: top.title, body: [top.kind === 'no-plan' && !rules?.planIssue ? NO_PLAN : top.note], line: null,
     link: top.to === STRATEGY ? null : { to: top.to, label: '去补充' },
   }, top, [month])
 

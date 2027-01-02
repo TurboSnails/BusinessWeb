@@ -44,18 +44,20 @@ it('排名表新增 l152：字母由复算候选机械算出，带减号，进 A
   expect(BASKET_ENTRIES.find(e => e.rank.id === 'l152')?.basket).toBe('weak')
 })
 
-it('卡片展示主对照、筛选、当前持仓，按钮打开分档理由并保留 L-151 入口', () => {
+it('卡片展示主对照、筛选、回测末日模拟持仓，保留分档理由和 L-151 入口', () => {
   const onOpen = vi.fn()
   render(<MemoryRouter><LowvolBroadCard onOpen={onOpen} /></MemoryRouter>)
   const card = screen.getByTestId('lab-lowvol-broad')
   expect(screen.getByTestId('lab-lowvol-grade').textContent).toBe('A−')
   const base = lbCase(2020).rows.base
   expect(screen.getByTestId('lab-lowvol-answer').textContent).toContain(`${base.ann.toFixed(2)}%`)
+  expect(screen.getByTestId('lab-lowvol-answer').textContent).toContain('之后不再平衡，空仓资金不计息')
   expect(screen.getByTestId('lab-lowvol-answer').textContent).toContain('空仓资金年化 1.5%')
   expect(within(screen.getByTestId('lab-lowvol-table')).getAllByRole('row')).toHaveLength(8)
   expect(within(screen.getByTestId('lab-lowvol-screen')).getAllByRole('row')).toHaveLength(LB_VARIANTS.length + 1)
   expect(screen.getByTestId('lab-lowvol-variant-cash15').textContent).not.toContain('✗')
   expect(screen.getByTestId('lab-lowvol-current').textContent).toContain(LB.current.asOf)
+  expect(screen.getByTestId('lab-lowvol-current').textContent).toContain('回测末日的模拟持仓')
   expect(screen.getByTestId('lab-lowvol-current').textContent).toContain('53.11%')
   expect(card.textContent).toContain('不含 2008')
   fireEvent.click(screen.getByTestId('lab-lowvol-open'))

@@ -6,7 +6,7 @@ import { periodReport, periodStart, reportDates } from './reports'
 const record=MONITOR_RECORDS.find(r=>r.id==='lv-timing-l110')!
 function example(last=1.2) {
   const dates=['2026-11-30','2026-12-01','2026-12-02','2026-12-03','2026-12-04','2026-12-07']
-  const data={study:'L-110',since:dates[1],asOf:dates.at(-1),basePoint:dates[0],status:'complete',
+  const data={study:'L-110',since:dates[1],asOf:dates.at(-1),basePoint:dates[0],status:'complete',state:{shadow:0},
     days:dates.map(d=>[d]),nav:{dates,LVF2:[1,1.1,1,0.94,0.95,last],HOLD300:[1,1.1,1.1,1.1,1.1,1.15]}}
   return assess(record,{lvTiming:{data}},new Date('2026-12-07T10:00Z'))
 }

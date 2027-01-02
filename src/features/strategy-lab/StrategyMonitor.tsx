@@ -4,31 +4,32 @@ import {
   MONITOR_RECORDS, SOURCES, VERDICT_ORDER, VERDICT_TEXT, nextReview,
   type Evaluation, type LoadedMap, type MonitorRecord, type SourceKey, type VerdictKind,
 } from './monitor/records'
-import { DataJsonError, loadDataJson, loadDataText } from '../../utils/dataJson'
+import { isMissingDataError, loadDataJson, loadDataText } from '../../utils/dataJson'
+import { evaluateMonitorRecord, readMonitorJson, readMonitorJsonl } from './monitorReading'
 import ForwardDigest from './ForwardDigest'
 import '../../styles/strategy-monitor.css'
 
 export const MONITOR_LEAD =
   '把站内所有影子运行、前推记录和月度冻结记录放在一起看：每条是否按时更新、积累了多久、下一次什么时候复核，以及事先写定的复核与撤下条件离现在还有多远。'
 export const MONITOR_VERDICT_NOTE =
-  '在监控里不等于检验通过：每条都标了对应研究的检验结论。「未通过 · 仅记录」是检验没有明确通过、但仍在继续前推或影子记录的；继续记录的依据有的出自预注册，有的出自研究待办，每条都标了出处，有的没写复核日期。都不影响仓位。'
+  '在监控里不等于检验通过。分类和排序沿用研究原登记，账本核对后的前推判定单列。「未通过 · 仅记录」是原检验没有明确通过、仍继续前推或影子记录的项目，复核条件与出处见各卡片。都不影响仓位。'
 export const MONITOR_DISCIPLINE =
   '监控只看这些记录是否按事先写定的规则运行与复核，不据此临时改规则；没有事先写定的门槛，这里不补。不构成买卖建议。'
 
 /** 读一个来源：json 解析失败或请求失败记为 error；逐行留档文件还不存在时（404 或站点回退成网页）当作空记录 */
 export async function loadSource(key: SourceKey, signal?: AbortSignal, fresh = false): Promise<{ data?: unknown; text?: string; error?: string }> {
-  const { path, kind } = SOURCES[key]
+  const spec = SOURCES[key]
+  if (!spec) return { error: '未登记的数据来源' }
+  const { path, kind } = spec
   // 与策略实验室各影子读数、市场雷达等共享请求与会话缓存（失败不缓存，重试会重新请求）
   const name = path.replace(/^data\//, '')
   try {
     if (kind === 'jsonl') {
-      const text = await loadDataText(name, { signal, fresh })
-      return { text: text.trimStart().startsWith('<') ? '' : text }
+      return readMonitorJsonl(await loadDataText(name, { signal, fresh }))
     }
-    return { data: await loadDataJson<unknown>(name, { signal, fresh }) }
+    return readMonitorJson(await loadDataJson(name, { signal, fresh }))
   } catch (error) {
-    if (kind === 'jsonl' && error instanceof DataJsonError && error.status === 404) return { text: '' }
-    // 站点回退成网页（200 + HTML）时 JSON 解析失败
+    if (isMissingDataError(error)) return kind === 'jsonl' ? { text: '' } : { error: '文件不存在' }
     if (error instanceof SyntaxError) return { error: '格式异常' }
     return { error: error instanceof Error ? error.message : '读取失败' }
   }
@@ -66,32 +67,74 @@ function Unwritten({ what }: { what: string }): JSX.Element {
 }
 
 function RecordCard({ record, evaluation, now }: { record: MonitorRecord; evaluation: Evaluation; now: Date }): JSX.Element {
-  const review = nextReview(record.reviews, now)
+  const { decisions } = evaluation
+  const hasReviewOutcome = Boolean(decisions?.results.length || decisions?.description)
+  const reviews = (decisions?.remaining ?? record.reviews).filter(r => !r.done)
+  const review = nextReview(reviews, now)
   const headId = `mon-${record.id}-title`
   return (
     <li className="mon-card" data-status={evaluation.status} data-testid={`mon-card-${record.id}`} aria-labelledby={headId}>
       <header className="mon-card__head">
         <div className="mon-card__tags">
-          <VerdictPill kind={record.verdict.kind} />
+          {hasReviewOutcome || decisions?.issue ? null : <VerdictPill kind={record.verdict.kind} />}
           <StatusPill status={evaluation.status} />
           <span className="mon-card__ledger">{record.ledger}</span>
           <span className="mon-card__market">{record.market}</span>
         </div>
         <h3 id={headId} className="mon-card__title">{record.name}</h3>
         <p className="mon-card__verdict" data-testid={`mon-verdict-${record.id}`}>
-          <strong>检验结论：</strong>{record.verdict.text}
+          <strong>原登记结论：</strong>{record.verdict.text}
           {record.verdict.noteLabel && <> <span className="mon-verdict mon-verdict--note">{record.verdict.noteLabel}</span></>}
         </p>
       </header>
 
       <dl className="mon-facts">
+        {decisions?.results.length ? (
+          <div className="mon-facts__wide">
+            <dt>正式前推判定</dt>
+            <dd data-testid={`mon-decisions-${record.id}`}>
+              <ul className="mon-quotes">
+                {decisions.results.map(result => (
+                  <li key={result.label}><time dateTime={result.date}>{result.date}</time> · <strong>{result.label}</strong></li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        ) : null}
+        {decisions?.description ? (
+          <div className="mon-facts__wide">
+            <dt>前推描述</dt>
+            <dd data-testid={`mon-description-${record.id}`}>
+              <time dateTime={decisions.description.date}>{decisions.description.date}</time> · {decisions.description.label}
+            </dd>
+          </div>
+        ) : null}
+        {decisions?.issue ? (
+          <div className="mon-facts__wide">
+            <dt>前推证据待核对</dt>
+            <dd data-testid={`mon-decision-issue-${record.id}`}>{decisions.issue}</dd>
+          </div>
+        ) : null}
         <div><dt>起始</dt><dd>{record.start}</dd></div>
         <div><dt>已积累</dt><dd data-testid={`mon-acc-${record.id}`}>{evaluation.accumulated}</dd></div>
         <div className="mon-facts__wide"><dt>最新读数</dt><dd data-testid={`mon-latest-${record.id}`}>{evaluation.latest}</dd></div>
         <div className="mon-facts__wide">
-          <dt>下一个复核</dt>
+          <dt>{hasReviewOutcome ? '剩余复核' : '下一个复核'}</dt>
           <dd data-testid={`mon-review-${record.id}`}>
-            {review ? <><strong>{review.date}</strong> · {review.label}</> : record.reviews.length ? '已过全部写定的复核日' : <Unwritten what="复核日期" />}
+            {hasReviewOutcome ? (
+              reviews.length ? (
+                <ul className="mon-quotes">
+                  {reviews.map(r => (
+                    <li key={`${r.date}-${r.label}`}>
+                      <strong>{r.date}</strong> · {r.label}{nextReview([r], now) ? '' : '（复核日已过）'}
+                    </li>
+                  ))}
+                </ul>
+              ) : '已完成登记的复核'
+            ) : review ? <><strong>{review.date}</strong> · {review.label}</>
+              : reviews.length ? '已过全部写定的复核日'
+                : record.reviews.length ? '已完成登记的复核'
+                  : <Unwritten what="复核日期" />}
           </dd>
         </div>
       </dl>
@@ -148,8 +191,8 @@ function RecordCard({ record, evaluation, now }: { record: MonitorRecord; evalua
 const ORDER: MonitorStatus[] = ['broken', 'lagging', 'ok', 'pending', 'none']
 
 /** 复核日排序用的键：只写到月的按月末算；没有下一个复核日的排最后 */
-const dueKey = (r: MonitorRecord, now: Date): string => {
-  const d = nextReview(r.reviews, now)?.date
+const dueKey = (r: MonitorRecord, now: Date, ev?: Evaluation): string => {
+  const d = nextReview(ev?.decisions?.remaining ?? r.reviews, now)?.date
   return d ? (d.length === 7 ? `${d}-31` : d) : '9999-99-99'
 }
 
@@ -165,7 +208,8 @@ export default function StrategyMonitor({ now: fixedNow, order = 'verdict' }: { 
   const { now, evaluations } = useMemo(() => {
     const at = fixedNow ?? new Date()
     const ranked = orderRecords(order, at)
-    const list = state.status === 'ready' ? ranked.map(r => ({ record: r, evaluation: r.evaluate(state.loaded, at) })) : []
+    const list = state.status === 'ready' ? ranked.map(r => ({ record: r, evaluation: evaluateMonitorRecord(r, state.loaded, at) })) : []
+    if (order === 'due') list.sort((a, b) => dueKey(a.record, at, a.evaluation).localeCompare(dueKey(b.record, at, b.evaluation)))
     return { now: at, evaluations: list }
   }, [state, fixedNow, order])
   const failedSources = state.status === 'ready' ? NEEDED.filter(k => state.loaded[k]?.error) : []
@@ -179,7 +223,7 @@ export default function StrategyMonitor({ now: fixedNow, order = 'verdict' }: { 
         <p className="mon-head__lead">{MONITOR_LEAD}</p>
         <p className="mon-head__verdict" data-testid="mon-verdict-note">{MONITOR_VERDICT_NOTE}</p>
         <p className="mon-summary" data-testid="mon-verdict-summary">
-          检验结论：
+          原登记分类：
           {verdictCounts.map(([k, n], i) => (
             <span key={k}>{i ? '，' : ''}<VerdictPill kind={k} /> {n} 条</span>
           ))}
@@ -205,7 +249,7 @@ export default function StrategyMonitor({ now: fixedNow, order = 'verdict' }: { 
         <>
           {failedSources.length ? (
             <div className="mon-alert" role="alert" data-testid="mon-load-error">
-              <span>有 {failedSources.length} 个数据文件暂时取不到，对应记录显示为「中断」。可能是网络不稳或数据正在更新。</span>
+              <span>有 {failedSources.length} 个数据文件读取失败或格式异常，对应记录显示为「中断」。</span>
               <button type="button" className="mon-retry" onClick={retry}>重试</button>
             </div>
           ) : null}

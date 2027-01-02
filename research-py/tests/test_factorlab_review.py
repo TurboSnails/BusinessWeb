@@ -158,14 +158,14 @@ def test_lockbox_and_ledger_paths_cannot_be_swapped(tmp_ledger, tmp_path, monkey
         TrialLedger()
     monkeypatch.delenv("FACTORLAB_LEDGER")
 
-    # 测试钩子换成「没有任何市场」的锁箱：记录里写明路径与 test_override
-    empty = tmp_path / "lb_none.json"
-    empty.write_text('{"markets": {}}')
-    use_lockbox(empty)
+    # 测试钩子用较晚的有效区间，记录里写明路径与 test_override。
+    alternate = tmp_path / "lb_late.json"
+    alternate.write_text('{"markets": {"cn": {"start": "2028-01-01", "end": "2030-01-01"}}}')
+    use_lockbox(alternate)
     panel, sec = market()
     res = evaluate_factor("cn", "size", panel=panel, securities=sec, run_backtest=False)
     rec = res.record
-    assert rec["test_override"] is True and rec["lockbox_path"].endswith("lb_none.json")
+    assert rec["test_override"] is True and rec["lockbox_path"].endswith("lb_late.json")
     assert rec["ledger_root"] == str(tmp_ledger.resolve())
     # 钩子 + 仓库数据目录：confirm / forward 拒绝，explore 仍截在包内锁箱起点（2023-11-01）以前
     p2, s2 = market(n=60, n_years=6, start="2019-01-01")

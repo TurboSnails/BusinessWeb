@@ -38,17 +38,20 @@ const rank = (tier: TierId) => TIER_ORDER_DEFENSE_LEFT.indexOf(tier)
 const points = (n: number) => Math.round(n).toLocaleString('en-US')
 
 /** 综合策略里当前有效的正式档位；过期、缺失或不是上月底定的返回 null */
-export function officialTier(strategy: LoadedStrategy | null | undefined, today = nyClock(new Date()).date): TierId | null {
+export function officialTier(strategy: LoadedStrategy | null | undefined, today: string | Date = new Date()): TierId | null {
   if (!strategy || strategy.freshness?.stale !== false || strategy.freshness.partial) return null
   const { official } = strategy.data.current
-  return confirmedOfficialMonth(official, today) ? official?.tier ?? null : null
+  return confirmedOfficialMonth(official, today, strategy.data.generatedAt) ? official?.tier ?? null : null
 }
 
 export function monthEndOutlook(file: CompositeFile | null | undefined, official: TierId | null, now = new Date()): MonthEnd {
   if (!file) return { status: 'unknown', reason: '宏观读数缺失' }
   if (!official) return { status: 'unknown', reason: '正式档位缺失或过期' }
   const meta = parseDatasetMeta(file)
-  if (!meta.success || datasetFreshness(meta.data, now).stale) return { status: 'unknown', reason: '宏观读数已过期' }
+  if (!meta.success || Date.parse(meta.data.generatedAt) > now.getTime()) return { status: 'unknown', reason: '宏观读数时间无法核对' }
+  const freshness = datasetFreshness(meta.data, now)
+  if (freshness.partial) return { status: 'unknown', reason: '宏观读数不完整' }
+  if (freshness.stale) return { status: 'unknown', reason: '宏观读数已过期' }
   const { tactical, final, driver } = file.current
   const mtd = tactical?.mtd
   const today = nyClock(now).date

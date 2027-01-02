@@ -11,10 +11,12 @@ export type FactorKey =
   | 'cn_sue' | 'cn_sur'
 
 /** 预设 key（已注册的组合因子或单因子名） */
-export type PresetKey =
-  | 'cn_multi4' | 'cn_vqs' | 'cn_pead2' | 'cn_quality' | 'cn_value_rev_lowvol'
-  | 'cn_fscore_cheap' | 'cn_dy_ttm' | 'cn_ep_ttm'
-  | 'cn_ep_ttm_neutral'   // 注册因子 cn_ep_ttm + 行业与市值中性化预处理（R6 N1 口径；不是新因子）
+export const PRESET_KEYS = [
+  'cn_multi4', 'cn_vqs', 'cn_pead2', 'cn_quality', 'cn_value_rev_lowvol',
+  'cn_fscore_cheap', 'cn_dy_ttm', 'cn_ep_ttm',
+  'cn_ep_ttm_neutral',   // 注册因子 cn_ep_ttm + 行业与市值中性化预处理（R6 N1 口径；不是新因子）
+] as const
+export type PresetKey = typeof PRESET_KEYS[number]
 
 export type FactorGroup = '价值' | '股东回报' | '盈利' | '质量' | '投资' | '成长' | '盈余惊喜'
 

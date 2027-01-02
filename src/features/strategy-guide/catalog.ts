@@ -10,6 +10,8 @@ import { MASTERS } from '../macro-masters/masters'
 import playbook from '../playbook/data/strategies.json'
 import type { RegistryRow } from '../research-registry/model'
 import type { RegistryList } from '../research-registry/useRegistry'
+import { reviewNatures, reviewStagedFindings, reviewText, type NatureReview } from '../research-registry/nature'
+import { candidateReviews } from '../research-registry/candidateReviews'
 import { SCANS, STRATEGIES } from '../short-term-theme/model'
 import { catalog, report } from '../short-term-theme/strategyCatalog'
 import { IN_PLAN } from '../strategy-lab/data/plan-use'
@@ -17,6 +19,9 @@ import { RANKING } from '../strategy-lab/data/strategy-ranking'
 import { IDEAS, STRATEGY_SUMMARY } from '../strategy-lab/data/strategy-summary'
 import { MONITOR_RECORDS } from '../strategy-lab/monitor/records'
 import { families, sections, type Advice, type Origin, type Section } from './families'
+import { evidenceIssues, familySources, idOf, requiredKeys } from './evidence'
+import { bookKeys, forwardKeys, reviewMessage, type ForwardEvidence, type ForwardMap } from './forwardEvidence'
+import { shortEvidenceIssues } from './shortEvidence'
 
 const lab = '/invest/strategy-lab'
 const short = '/invest/short-term-theme'
@@ -30,9 +35,10 @@ export interface Entry {
   advice: Advice
   note: string
   refs: Reference[]
-  rows: RegistryRow[]
+  rows: (RegistryRow & { review?: NatureReview })[]
   evidence: string
   tracking: boolean
+  forward?: ForwardEvidence[]
   terms: string
   originalPass?: boolean
   simulated?: boolean
@@ -93,13 +99,14 @@ for (const view of BLOGGER_VIEWS) {
   }
 }
 
-const idOf = (n: number) => 'L-' + String(n).padStart(3, '0')
 const summaries = new Map(STRATEGY_SUMMARY.map(s => [s.id, s]))
+const verifiedById = new Map(VERIFIED.map(item => [item.ledger, item]))
 const longIds = [388,389,392,395,399,405,409,413]
 const extras: Record<number, Reference> = {
   4: { label: '金叉规则模拟', to: '/lab/etf-timing' },
   6: { label: '再平衡模拟', to: '/lab/portfolio-rebalance' },
   7: { label: '现行综合策略', to: '/invest/strategy' },
+  55: { label: 'L-078 R2 · 无杠杆回补与管理期货', to: '/invest/verified?tab=refill' },
   93: { label: '双低操作指南', to: '/invest/cbond-double-low-guide' },
   123: { label: 'Train 创业板 Y1 / KD10 回测', to: train + '#train-plan-title-cyb' },
   122: { label: '三方案逐年对照', to: '/lab/etf-signal-plans' },
@@ -107,7 +114,8 @@ const extras: Record<number, Reference> = {
 }
 
 // 登记号可能重复（L-093 历史与前推），按 key 保留每一行。登记结论与本页建议分别存放。
-export function buildCatalog({ rows, presets = [] }: RegistryList): Entry[] {
+export function buildCatalog({ rows, presets = [] }: RegistryList, registryIssue?: string, forward?: ForwardMap): Entry[] {
+  const reviews = new Map([...reviewNatures(rows, null), ...reviewStagedFindings(rows, null)])
   const byId = new Map<string, RegistryRow[]>()
   for (const row of rows) byId.set(row.id, [...(byId.get(row.id) ?? []), row])
   function records(ids: number[]) {
@@ -125,29 +133,71 @@ export function buildCatalog({ rows, presets = [] }: RegistryList): Entry[] {
     const add = (r: Reference) => {
       if (!refs.some(x => x.to === r.to)) refs.push(r)
     }
-    const tracking = MONITOR_RECORDS.filter(m => has(m.ledger.slice(0, 5)))
+    const ids = new Set(f.ids.flatMap(requiredKeys))
+    const keys = bookKeys.filter(key => ids.has(forwardKeys[key]))
+    const tracking = MONITOR_RECORDS.filter(m => keys.some(key => key === m.sources[0]) || has(m.ledger.slice(0, 5)))
     for (const m of tracking) add({ label: m.name, to: '/invest/strategy-health?strategy=' + m.id })
+    const evidenceProblems = registryIssue ? [registryIssue] : evidenceIssues(rows, familySources(f.ids))
+    const annotated = studies.map(row => {
+      const review = reviews.get(row.key)
+      if (candidateReviews[row.key] && !review?.breakdown) evidenceProblems.push(row.key + ' 分项依据需要复核')
+      return review?.breakdown ? { ...row, review } : row
+    })
+    let hasVerifiedStudy = false
     for (const n of f.ids) {
+      const id = idOf(n)
       if (extras[n]) add(extras[n])
-      if (longIds.includes(n)) add({ label: idOf(n) + ' 分段回测', to: lab + '?tab=long#' + idOf(n) })
-      const item = summaries.get(idOf(n))
+      if (longIds.includes(n)) add({ label: id + ' 分段回测', to: lab + '?tab=long#' + id })
+
+      const verification = verifiedById.get(id)
+      if (verification) {
+        const original = studies.find(row => row.key === id)
+        const passed = original?.verdict === '通过类' || original?.verdict === '部分成立'
+        const invalid = evidenceIssues(studies, [n]).length > 0
+        if (original && !passed && !invalid) evidenceProblems.push(`${id} 登记结论与原检验标记不一致`)
+        const verified = passed && !invalid && !registryIssue
+        if (verified) hasVerifiedStudy = true
+        add({ label: verification.label + (verified ? ' · 原检验' : ' · 核对原检验'), to: '/invest/verified?tab=' + verification.id })
+      }
+      const item = summaries.get(id)
       const link = item?.link
       if (link) add({ label: item.title, to: link.path + (link.search ?? '') + (link.hash ? '#' + link.hash : '') })
     }
-    const verified = VERIFIED.filter(v => has(v.ledger))
-    for (const v of verified) add({ label: v.label + ' · 原检验', to: '/invest/verified?tab=' + v.id })
-    let simulated = has('L-154')
+    let inAuthorSimulation = has('L-154')
     for (const r of RANKING) {
       if (has(r.ledger.slice(0, 5)) || (r.id === 'benchmark' && has('L-154')) || (r.id === 'cap80' && has('L-020'))) {
-        if (IN_PLAN.includes(r.id)) simulated = true
+        if (IN_PLAN.includes(r.id)) inAuthorSimulation = true
         add({ label: '排名 · ' + r.name, to: lab + '?tab=all#lab-rank-' + r.id })
       }
     }
     const terms = playbook.rows.filter(r => has(r.ledgerIds[0])).map(r => r.title).join(' ')
     if (terms) add({ label: '投资分析流程中的用途与局限', to: '/invest/playbook#pb-strategies' })
-    const ongoing = studies.some(r => r.verdict === '进行中' || r.conclusion.startsWith('前推中'))
-    return { ...f, rows: studies, refs, terms, simulated, originalPass: verified.length > 0, tracking: ongoing || tracking.length > 0,
-      evidence: [simulated ? '作者模拟采用' : '', verified.length ? '含原检验通过项' : '', tracking.length ? '监测中' : ongoing ? '进行中' : ''].filter(Boolean).join(' · ') }
+    // 登记行的「进行中」只记录原判。核过前推的项目按实际剩余阶段计入跟踪。
+    const checked = forward === undefined ? [] : keys.map((key): ForwardEvidence => forward[key] ??
+      {key, state: 'checking', detail: '正在核对前推记录', tracking: false, asOf: ''})
+    const ongoing = studies.some(r => !r.warnings?.length && r.verdict === '进行中' &&
+      !checked.some(item => forwardKeys[item.key] === r.key))
+    const monitored = tracking.some(m => !checked.some(item => item.key === m.sources[0])) || checked.some(item => item.tracking)
+    const evidenceReady = evidenceProblems.length === 0
+    const needsReview = !evidenceReady && ['优先了解', '有条件参考', '只观察'].includes(f.advice)
+    let advice: Advice = needsReview ? '核查资料' : f.advice
+    // 这三项检验直接对应整组方案。其他分组还含独立研究，按编号单列限制。
+    const primary = checked.find(item => ['cbond', 'refill', 'l077k2'].includes(item.key))
+    if (primary && ['优先了解', '有条件参考', '只观察'].includes(advice)) {
+      if (primary.state === 'invalid' || primary.state === 'checking') advice = '核查资料'
+      else if (primary.state === 'failed') advice = '暂不采用'
+      else if (primary.state === 'limited') advice = '只观察'
+    }
+    // 已经「暂不采用」的策略仍维持原限制，但不能继续展示失去依据的历史过线说明。
+    const note = evidenceReady
+      ? f.note
+      : evidenceProblems.join('，') + (needsReview ? '。核实前暂停参考原建议。' : '。核实前不沿用原研究说明。')
+    const simulated = evidenceReady && inAuthorSimulation
+    const originalPass = evidenceReady && hasVerifiedStudy
+    const details = checked.map(item => forwardKeys[item.key] + ' ' + reviewMessage(item))
+    return { ...f, advice, note, rows: annotated, refs, terms, simulated, originalPass, forward: checked, tracking: ongoing || monitored,
+      evidence: [simulated ? '作者模拟采用' : '', originalPass ? '含原检验通过项' : '', monitored ? '监测中' : ongoing ? '进行中' : '',
+        ...details].filter(Boolean).join(' · ') }
   })
   for (const group of catalog) {
     const refs = group.sources.map(id => ({ label: idOf(id) + ' · ' + report(id).title, to: import.meta.env.BASE_URL + 'research/short-term/' + report(id).dir + '/RESULTS.html' }))
@@ -156,8 +206,11 @@ export function buildCatalog({ rows, presets = [] }: RegistryList): Entry[] {
       refs.push({ label: '短线情绪分', to: short + '#st-mood' })
     }
     const watch = group.level === '观察中'
-    entries.push({ title: group.title, section: 'short', source: '本站', advice: watch ? '只观察' : '暂不采用',
-      shortMarket: group.market, evidence: group.market + ' · ' + group.level, note: group.finding, refs, rows: records(group.sources), tracking: watch, terms: '' })
+    const problem = watch && (registryIssue || shortEvidenceIssues(rows, group.sources).join('，'))
+    entries.push({ title: group.title, section: 'short', source: '本站', advice: problem ? '核查资料' : watch ? '只观察' : '暂不采用',
+      shortMarket: group.market, evidence: group.market + ' · ' + (problem ? '暂停观察' : group.level),
+      note: problem ? problem + '。核实前暂停参考原建议。' : group.finding,
+      refs, rows: records(group.sources), tracking: watch && !problem, terms: '' })
   }
   // 新登记的研究尚未人工归组时也能按编号检索，不自动赋予适用性。
   for (const rest of byId.values()) for (const r of rest) entries.push({
@@ -188,6 +241,6 @@ export function matches(e: Entry, query: string) {
   const id = /^l-?(\d{3,})(#\d+)?$/i.exec(query.trim())
   if (id) return e.rows.some(r => (id[2] ? r.key : r.id) === 'L-' + id[1] + (id[2] ?? ''))
   const text = normalize([e.title, e.note, e.terms, e.source, sections[e.section][0], e.evidence,
-    ...e.refs.map(r => r.label), ...e.rows.map(r => r.id + r.title + r.market + r.conclusion)].join(' '))
+    ...e.refs.map(r => r.label), ...e.rows.map(r => r.id + r.title + r.market + r.conclusion + ' ' + reviewText(r.review))].join(' '))
   return query.trim().split(/\s+/).every(word => text.includes(normalize(word)))
 }

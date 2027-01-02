@@ -51,6 +51,7 @@ type Props = {
   holdings: Bond[]
   pending: Bond[]
   holdingRank: string | null
+  simulation: boolean
   inWindow: boolean
   holding: boolean
   mayJoin: boolean
@@ -65,16 +66,16 @@ type Props = {
 function allocationWarning(result: ReturnType<typeof allocate>, count: number) {
   if (result.reason === 'short') return (
     <p className="cg-warning" role="status">
-      这笔钱凑不齐 {count} 只，先不买，放货币基金。最少约要 {Math.ceil(result.minimum / 100).toLocaleString('zh-CN')} 元。
+      模拟资金凑不齐 {count} 只，最少约要 {Math.ceil(result.minimum / 100).toLocaleString('zh-CN')} 元。
     </p>
   )
-  if (result.reason === 'no-price') return <p className="cg-warning" role="status">有可买转债缺少有效报价，本次暂不计算张数。</p>
-  if (result.reason === 'no-candidates') return <p className="cg-warning" role="status">暂无可核实的买入对象，先保留现金。</p>
+  if (result.reason === 'no-price') return <p className="cg-warning" role="status">有名单内转债缺少有效报价，本次暂不计算张数。</p>
+  if (result.reason === 'no-candidates') return <p className="cg-warning" role="status">暂无可核实的模拟对象。</p>
   return null
 }
 
 export function PositionPlanner(props: Props) {
-  const { settings, onSettings, holdings, pending, holdingRank, inWindow, holding, mayJoin, nextExecution, alerts, globallyBlocked, unknown, close, now } = props
+  const { settings, onSettings, holdings, pending, holdingRank, simulation, inWindow, holding, mayJoin, nextExecution, alerts, globallyBlocked, unknown, close, now } = props
   const [fallback] = useState(defaultCapital)
   const [capital, setCapital] = useState(String(settings.capital ?? fallback.capital))
   const fromPlan = settings.capital === undefined && fallback.total !== null && capital === String(fallback.capital)
@@ -82,9 +83,10 @@ export function PositionPlanner(props: Props) {
   const [cash, setCash] = useState('')
   const [positions, setPositions] = useState<Record<string, string>>({})
   const first = settings.mode === 'first'
-  const midway = first && holding && mayJoin && entry === 'join'
+  const canSimulate = simulation && !globallyBlocked
+  const midway = canSimulate && first && holding && mayJoin && entry === 'join'
   const target = pending.length ? pending : holdings
-  const hasTarget = inWindow || midway
+  const hasTarget = canSimulate && (inWindow || midway)
   const union = new Map(holdings.map(bond => [bond.code, bond]))
   pending.forEach(bond => union.set(bond.code, bond))
   const allBonds = [...union.values()]
@@ -95,13 +97,12 @@ export function PositionPlanner(props: Props) {
   const available = first ? validFunds(capitalValue) : positionsReady
   const riskOf = (bond: Bond) => bondRisk(bond, alerts, globallyBlocked, unknown)
   const candidates = target.map(bond => ({ ...bond, blocked: Boolean(riskOf(bond)) }))
-  const planned = first && hasTarget && available && !globallyBlocked ? allocate(candidates, toCents(capitalValue), settings.fee) : null
-  const actual = !first && inWindow && positionsReady && !globallyBlocked
+  const planned = first && hasTarget && available ? allocate(candidates, toCents(capitalValue), settings.fee) : null
+  const actual = !first && hasTarget && positionsReady
     ? rebalance(candidates, allBonds.map(b => ({ ...b, blocked: Boolean(riskOf(b)), exit: alerts?.bonds[b.code]?.status === 'alert' })), Object.fromEntries(allBonds.map(({ code }) => [code, Number(positions[code])])), toCents(cashValue), settings.fee)
     : null
   const result = planned ?? actual
-  // 不在换仓日也要先说清钱够不够
-  const fit = first && available && target.length ? planned ?? allocate(target, toCents(capitalValue), settings.fee) : null
+  const fit = canSimulate && first && available && target.length ? planned ?? allocate(candidates, toCents(capitalValue), settings.fee) : null
   const short = fit?.reason === 'short'
   const orders = new Map([...(actual?.sells ?? []), ...(actual?.buys ?? [])].map(order => [order.code, order]))
   const targets = new Map(result?.targets.map(row => [row.code, row]))
@@ -121,22 +122,22 @@ export function PositionPlanner(props: Props) {
       ? { targetShares: desired.shares, weight: desired.amount / actual.portfolio }
       : {}
     if (order) return {
-      ...bond, ...personalTarget, label: order.action === 'sell' ? '卖出' : '买入',
+      ...bond, ...personalTarget, label: order.action === 'sell' ? '模拟卖出' : '模拟买入',
       tone: 'action', shares: order.shares, amount: order.action === 'sell' ? Math.max(0, order.amount - order.fee) : order.amount + order.fee,
     }
-    if (planned && desired) return { ...bond, label: '目标张数', tone: 'action', shares: desired.shares, amount: desired.amount + desired.fee, weight: desired.amount / budget }
+    if (planned && desired) return { ...bond, label: '模拟目标张数', tone: 'action', shares: desired.shares, amount: desired.amount + desired.fee, weight: desired.amount / budget }
     return { ...bond, ...personalTarget, label }
   }
 
   const exits = new Set(changes.exit)
   const entrants = new Set(changes.enter)
-  const groups = !first && pending.length
+  const groups = hasTarget && !first && pending.length
     ? [
-        { title: '卖出 / 退出名单', rows: allBonds.filter(b => orders.get(b.code)?.action === 'sell' || exits.has(b.code)).map(b => rowOf(b, exits.has(b.code) ? '退出' : '续持（可能补减）')) },
-        { title: '买入 / 新入名单', rows: target.filter(b => orders.get(b.code)?.action === 'buy' || (entrants.has(b.code) && !orders.has(b.code))).map(b => rowOf(b, '新入')) },
-        { title: '续持', rows: target.filter(b => !entrants.has(b.code) && !orders.has(b.code)).map(b => rowOf(b, '续持（可能补减）')) },
+        { title: '模拟卖出 / 退出名单', rows: allBonds.filter(b => orders.get(b.code)?.action === 'sell' || exits.has(b.code)).map(b => rowOf(b, exits.has(b.code) ? '退出' : '续持（可能补减）')) },
+        { title: '模拟买入 / 新入名单', rows: target.filter(b => orders.get(b.code)?.action === 'buy' || (entrants.has(b.code) && !orders.has(b.code))).map(b => rowOf(b, '新入')) },
+        { title: '模拟续持', rows: target.filter(b => !entrants.has(b.code) && !orders.has(b.code)).map(b => rowOf(b, '续持（可能补减）')) },
       ]
-    : [{ title: result && !result.reason ? '目标张数表' : pending.length ? '待执行名单预览' : '上期模型持仓预览', rows: target.map(b => rowOf(b, '预览')) }]
+    : [{ title: result && !result.reason ? '模拟目标张数表' : pending.length ? '本期记录名单' : '上期模型持仓预览', rows: target.map(b => rowOf(b, '预览')) }]
   const priced = target.filter(b => b.price && b.priceDate)
   const latest = priced.reduce((date, b) => b.priceDate! > date ? b.priceDate! : date, '')
   const stalePrices = latest && latest < close
@@ -146,7 +147,7 @@ export function PositionPlanner(props: Props) {
       <section className="cg-panel" aria-labelledby="cg-situation">
         <h2 id="cg-situation">你的情况</h2>
         <div className="cg-controls" aria-label="配置模式" role="group">
-          <button type="button" aria-pressed={first} onClick={() => onSettings({ ...settings, mode: 'first' })}>第一次买</button>
+          <button type="button" aria-pressed={first} onClick={() => onSettings({ ...settings, mode: 'first' })}>模拟从零开始</button>
           <button type="button" aria-pressed={!first} onClick={() => onSettings({ ...settings, mode: 'existing' })}>我已经有仓位</button>
         </div>
         <div className="cg-inputs">
@@ -163,17 +164,17 @@ export function PositionPlanner(props: Props) {
         {first && fromPlan && <p className="cg-meta">按你填的总本金 {fallback.total! / 10_000} 万的 10% 算。</p>}
         {first && !available && <p role="status">请输入 0.01 元至 1 亿元的专项资金。</p>}
         {fit && allocationWarning(fit, target.length)}
-        {first && available && !short && capitalValue < FALLBACK_CAPITAL && <p className="cg-meta">{SMALL_BUDGET_NOTE}</p>}
-        {first && holding && nextExecution && <>
+        {canSimulate && first && available && !short && capitalValue < FALLBACK_CAPITAL && <p className="cg-meta">{SMALL_BUDGET_NOTE}</p>}
+        {canSimulate && first && holding && nextExecution && <>
           <div className="cg-controls cg-start" role="group" aria-label="开始时间">
-            <button type="button" aria-pressed={entry === 'wait'} onClick={() => setEntry('wait')}>等下次调仓日一起开始（推荐）</button>
-            <button type="button" disabled={!mayJoin} aria-pressed={entry === 'join' && mayJoin} onClick={() => setEntry('join')}>现在就开始</button>
+            <button type="button" aria-pressed={entry === 'wait'} onClick={() => setEntry('wait')}>等下期名单再模拟</button>
+            <button type="button" disabled={!mayJoin} aria-pressed={entry === 'join' && mayJoin} onClick={() => setEntry('join')}>按上期名单模拟</button>
           </div>
-          <p>下次调仓日为 {dateLabel(nextExecution)}。</p>
-          {midway && <p>中途加入：持仓与规则相同，权重与模型略有差别。只换算上期模型持仓中已核查且无风险提示的转债。</p>}
+          <p>下次模拟换仓日为 {dateLabel(nextExecution)}。</p>
+          {midway && <p>沿用上期名单时，权重会与模型略有差别。只换算已核查且无风险提示的转债。</p>}
         </>}
         {!first && <>
-          <p>先卖后买。卖出未成交的钱不计入可用现金；根据券商成交回报更新张数和可用现金。数量按整手换算，零张也请填 0。</p>
+          {canSimulate && <p>模拟按整手换算，零张也请填 0。模拟卖出金额不会自动计入输入的可用现金。</p>}
           {allBonds.length > 0 && <details className="cg-details">
             <summary>填写实际持仓</summary>
             <div className="cg-positions">{allBonds.map(bond => (
@@ -193,20 +194,20 @@ export function PositionPlanner(props: Props) {
           <Checklist title="上期模型持仓" rows={holdings.map(b => ({ ...withStop(b), ...(riskOf(b) ?? { label: '模型持仓' }) }))} />
         </details>}
         {pending.length === 0 && holdingRank && <p>上期模型持仓来自 {dateLabel(holdingRank)} 的名单。</p>}
-        {pending.length > 0 && <p>待执行名单来自 {dateLabel(pending[0].priceDate!)} 的排序。</p>}
-        {stalePrices && <p className="cg-warning">价格是 {dateLabel(latest)} 收盘参考，下单前看券商实时价。</p>}
+        {pending.length > 0 && <p>本期记录来自 {dateLabel(pending[0].priceDate!)} 的排序。</p>}
+        {stalePrices && <p className="cg-warning">价格是 {dateLabel(latest)} 收盘参考。</p>}
         {hasTarget && candidates.some(b => b.blocked) && <p>有风险或待核实的份额留现金，名单名次保持原样。</p>}
         {hasTarget && target.length > 0 && target.length < 20 && <p>本名单有 {target.length} 只，按名单份数换算。</p>}
-        {!first && inWindow && !positionsReady && <p>填完每只实际张数和可用现金后，才会换算个人调仓数量。</p>}
+        {!first && hasTarget && !positionsReady && <p>填完每只张数和可用现金后，才会模拟换算张数。</p>}
         {result && !fit && allocationWarning(result, target.length)}
         {planned && !planned.reason && <p className="cg-cash">剩余现金 <strong>{money(planned.cash)}</strong>，占 {pct(planned.cash / budget)}。下方金额已计入估算佣金。</p>}
         {actual && !actual.reason && <p className="cg-cash">
           {actual.cashShortfall > 0
-            ? `按现有可用现金还差 ${money(actual.cashShortfall)}。请先确认卖出成交，再更新数据换算买入。`
-            : `买入后可用现金 ${money(actual.cash)}，占当前估算资金 ${pct(actual.cash / actual.portfolio)}。卖出金额已扣、买入金额已含估算佣金。`}
+            ? `模拟可用现金还差 ${money(actual.cashShortfall)}。`
+            : `模拟买入后剩余现金 ${money(actual.cash)}，占估算资金 ${pct(actual.cash / actual.portfolio)}。金额已计入估算佣金。`}
         </p>}
         {target.length === 0 && <p>目前没有可预览的名单。</p>}
-        {groups.map(group => <Checklist key={group.title} title={group.title} rows={group.rows} limit={group.title === '续持' ? 0 : 3} />)}
+        {groups.map(group => <Checklist key={group.title} title={group.title} rows={group.rows} limit={group.title === '模拟续持' ? 0 : 3} />)}
       </section>
     </>
   )

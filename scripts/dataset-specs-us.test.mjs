@@ -53,6 +53,7 @@ test('旧格式载荷：字符串 source / 抓取 status / data 清单改名，�
   assert.deepEqual(lab.datasets, [{ market: 'cn', downloadedAt: '2026-11-26' }])
   assert.equal('data' in lab, false)
   assert.equal(lab.asOf, '2026-11-26')
+  assert.equal(lab.status, 'complete')
 
   const members = envelopeFor('sp500-members.json', { schemaVersion: 1, asOf: '2026-11-07', checkedAt: '2026-11-07T10:38:40.462Z', status: 'public-list-proxy-verified', source: 'https://github.com/datasets/s-and-p-500-companies', symbols: ['A'] })
   assert.equal(members.verification, 'public-list-proxy-verified')
@@ -61,6 +62,29 @@ test('旧格式载荷：字符串 source / 抓取 status / data 清单改名，�
   const series = envelopeFor('portfolio-prices/AAPL.json', { schemaVersion: 1, symbol: 'AAPL', currency: 'USD', asOf: '2026-11-27', fetchedAt: '2026-11-28T04:16:11.620Z', source: { prices: 'p', crossCheck: 'c' }, status: 'ok', dates: [], adjClose: [] })
   assert.deepEqual(series.sourceDetail, { prices: 'p', crossCheck: 'c' })
   assert.equal(series.seriesStatus, 'ok')
+})
+
+test('因子实验室外壳区分本机数据与沿用数据，并标出缺件和审计异常', () => {
+  const fresh = { market: 'cn', downloadedAt: '2026-12-17' }
+  const retained = { market: 'hk', downloadedAt: '2026-12-22', retained: true }
+  const body = {
+    datasets: [fresh], missingDatasets: [], guard: { confirmations: [{ status: 'pending' }] },
+    multipleTesting: { markets: [] },
+  }
+  const lab = overrides => envelopeFor('factorlab.json', { ...body, ...overrides })
+  assert.equal(lab().status, 'complete')
+  assert.equal(lab({ datasets: [fresh, retained] }).asOf, fresh.downloadedAt)
+  assert.equal(lab({ datasets: [fresh, retained] }).status, 'partial')
+  assert.equal(lab({ datasets: [retained] }).asOf, null)
+  assert.equal(lab({ datasets: [fresh, { market: 'hk', downloadedAt: '2026-11-31' }] }).status, 'partial')
+  assert.equal(lab({ datasets: [], missingDatasets: undefined }).status, 'partial')
+  assert.equal(lab({ missingDatasets: ['hk'] }).status, 'partial')
+  assert.equal(lab({ guard: { confirmationsUnavailable: true, confirmations: [] } }).status, 'partial')
+  assert.equal(lab({ guard: { confirmations: [{ status: 'invalid' }] } }).status, 'partial')
+  assert.equal(lab({ guard: {} }).status, 'partial')
+  assert.equal(lab({ multipleTesting: { unavailable: true } }).status, 'partial')
+  assert.equal(lab({ multipleTesting: { partial: true } }).status, 'partial')
+  assert.equal(lab({ multipleTesting: undefined }).status, 'partial')
 })
 
 test('partial 只在生产脚本自己标出失败时出现', () => {

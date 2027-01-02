@@ -14,6 +14,7 @@ import { Headline, Readings } from '../features/invest-desk/Readings'
 import { historyFor, removeReview, saveReview, type Saved } from '../features/invest-desk/archive'
 import { MacroPostureCard } from '../features/invest-desk/MacroPostureCard'
 import { useDeskPosture } from '../features/invest-desk/posture'
+import { useDeskEvidence } from '../features/invest-desk/useDeskEvidence'
 import { GlobalStress } from '../features/invest-desk/GlobalStress'
 import { DeskHealth } from '../features/strategy-health/DeskHealth'
 import { AccountRisk } from '../features/invest-desk/AccountRisk'
@@ -36,9 +37,9 @@ function GlobalTable({ boards }: {boards: Board[]}) {
     </tr>)}</tbody></table></div>
   </section>
 }
-function Single({ tools, notice, current, market, posture, refresh, ...controls }: RangeControls & {
+function Single({ tools, notice, current, market, posture, postureIssue, refresh, ...controls }: RangeControls & {
   tools: React.ReactNode; notice: React.ReactNode; refresh: number
-  current?: Board; market: Market; posture?: ReturnType<typeof useDeskPosture>
+  current?: Board; market: Market; posture?: ReturnType<typeof useDeskPosture>; postureIssue: string | null
 }) {
   const [history, setHistory] = useState(() => historyFor(market))
   const [view, setView] = useState<Saved>()
@@ -48,10 +49,11 @@ function Single({ tools, notice, current, market, posture, refresh, ...controls 
   const [message, setMessage] = useState('')
   const board = view ?? current
   const canSave = current?.readings.some(r=>r.metrics.length)
+  const postureToSave = postureIssue ? undefined : posture?.data?.summary
   function save() {
     if (!current || !canSave) return
     try {
-      saveReview(current, note, posture?.data?.summary)
+      saveReview(current, note, postureToSave)
       setHistory(historyFor(market)); setMessage('已保存，可在历史回看中查看。')
       setNote(''); setWriting(false)
     } catch { setMessage('保存失败，请检查浏览器本机存储权限和剩余空间。') }
@@ -82,7 +84,7 @@ function Single({ tools, notice, current, market, posture, refresh, ...controls 
     {notice}
     {writing && <div className="idk-block">
       <label>本周判断与下次要验证的事（选填）<textarea maxLength={240} rows={3} value={note} onChange={e=>setNote(e.target.value)}/></label>
-      <p>在本机保存当前市场的六维数据、情绪与成交榜单、全球压力读数{current?.cnContext && '、股息差和深证成指象限'}{posture?.data && '、宏观攻守档位'}和笔记。不会保存策略监测、持仓或情景假设。</p>
+      <p>在本机保存当前市场的六维数据、情绪与成交榜单、全球压力读数{current?.cnContext && '、股息差和深证成指象限'}{postureToSave && '、宏观攻守档位'}和笔记。不会保存策略监测、持仓或情景假设。</p>
       <div className="idk-group"><button className="idk-action" onClick={save} disabled={!canSave}>确认保存</button>
         <button onClick={()=>setWriting(false)}>取消</button></div>
     </div>}
@@ -94,11 +96,11 @@ function Single({ tools, notice, current, market, posture, refresh, ...controls 
     </div>}
     {board && <React.Fragment key={view?.stamp ?? 'current'}>
       <Headline board={board} {...controls}>
-        {!view && <DecisionBrief boards={[board]} posture={posture?.data === null ? null : posture?.data?.summary} refresh={refresh}/>}
+        {!view && <DecisionBrief boards={[board]} posture={posture?.data === null ? null : posture?.data?.summary} postureIssue={postureIssue} refresh={refresh}/>}
       </Headline>
       <Readings board={board} archived={!!view} previous={!view ? history.records[0] : undefined}>
         <GlobalStress signal={board.stress} archived={!!view}/>
-        {view ? view.posture && <MacroPostureCard saved={view.posture}/> : posture && <MacroPostureCard live={posture}/>}
+        {view ? view.posture && <MacroPostureCard saved={view.posture}/> : posture && <MacroPostureCard live={posture} issue={postureIssue}/>}
       </Readings>
       {market === 'cn' && <div className="idk-folds">
         {(!view || board.cnContext) && <CnObservation board={board}/>}
@@ -129,6 +131,7 @@ function RegionView({ region, ...controls }: { region: Region } & RangeControls)
   },[region,refresh,day])
   const showPosture = region === 'us' || region === 'qqq' || region === 'global'
   const posture = useDeskPosture(showPosture,day,refresh,true)
+  const { postureIssue } = useDeskEvidence(showPosture, refresh)
   const busy = !result && !failed
   const empty = failed || result?.every(b=>!b.stress && b.readings.every(r=>!r.metrics.length))
   const missing = new Set(result?.flatMap(b=>b.unavailable)).size
@@ -146,14 +149,14 @@ function RegionView({ region, ...controls }: { region: Region } & RangeControls)
       <div className="idk-toolbar">{tools}</div>
       {notice}
       {result && !empty && <>
-        <DecisionBrief boards={result} posture={posture.data === null ? null : posture.data?.summary} refresh={refresh}/>
+        <DecisionBrief boards={result} posture={posture.data === null ? null : posture.data?.summary} postureIssue={postureIssue} refresh={refresh}/>
         <GlobalStress signal={result[0]?.stress}/>
-        <MacroPostureCard live={posture}/>
+        <MacroPostureCard live={posture} issue={postureIssue}/>
         <GlobalTable boards={result}/>
       </>}
       <DeskHealth refresh={refresh}/>
     </> :
-      <Single tools={tools} notice={notice} {...controls} refresh={refresh} posture={showPosture ? posture : undefined} market={region} current={!empty ? result?.[0] : undefined}/>}
+      <Single tools={tools} notice={notice} {...controls} refresh={refresh} posture={showPosture ? posture : undefined} postureIssue={postureIssue} market={region} current={!empty ? result?.[0] : undefined}/>}
   </>
 }
 export default function InvestmentDashboard() {

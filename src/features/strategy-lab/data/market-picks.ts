@@ -1,6 +1,4 @@
-// 研究库总览「各市场首选」（2026-12-16 用户要求）：每个组合部分挑 A / B 里排最前的一项（先比字母，同字母不带减号的在前，再按排名表顺序），
-// 并列出作者最终方案里的配置和三维组合回测（L-146 美股 / L-147 A 股）的结论。
-// 首选由 strategy-ranking.ts 自动算出，不手写；组合回测数字读 export_ui.py 导出的 JSON，不手抄。
+// 各组合部分的历史排名首项，附作者模拟配置和 L-146 / L-147 的研究对照。
 import { RANKING, type RankEntry, type Slot } from './strategy-ranking'
 import { gradeRank } from './grade'
 import { PLAN_BY_SLOT } from './plan-use'
@@ -21,9 +19,9 @@ export interface ComboResult {
 
 export interface MarketPick {
   slot: Slot
-  /** 档位最高的一项；这一部分没有可用研究时为 null */
+  /** 从 A / B 档按综合排名取第一项，含带减号的条目。 */
   top: RankEntry | null
-  /** 作者最终方案里这一部分怎么配（ownerPlan.ts，2026-12-22 定） */
+  /** 作者模拟方案里这一部分的配置。 */
   mine: string
   combo: ComboResult | null
 }
@@ -49,16 +47,18 @@ export const MARKET_PICKS: MarketPick[] = PICK_SLOTS.map(slot => ({
 
 const pct = (x: number): string => `${x.toFixed(1)}%`.replace('-', '−')
 
-/** 组合回测一句话：候选、现行、基准的年化 / 回撤，和结论 */
+/** 三维组合探索采用的历史对照与通过情况。 */
 export function comboText(c: ComboResult): string {
-  const best = [...c.cands].sort((a, b) => b.cagr - a.cagr)[0]
-  const verdict = c.beatsCurrent ? '有写法比现行更好' : '两个写法都没有比现行更好'
   if (c.ledger === 'L-147') {
-    const current = execution.rows.find(r => r.key === 'R4')!
-    const candidate = execution.rows.find(r => r.key === best.key)!
-    const result = execution.rows.some(r => r.beatsCurrent) ? '有写法对④过线' : '两个写法对④均不过线'
-    return `三维组合回测（L-147 执行对照，次日收盘卖，计入再平衡成本）：${best.label} ${pct(candidate.cagr)} / ${pct(candidate.mdd)}，规则④ ${pct(current.cagr)} / ${pct(current.mdd)}，${result}。`
+    const reference = execution.rows.find(r => r.key === 'R4')!
+    const candidates = c.cands.map(x => {
+      const row = execution.rows.find(r => r.key === x.key)!
+      return `${x.label} ${pct(row.cagr)} / ${pct(row.mdd)}`
+    }).join('，')
+    const result = execution.rows.some(r => r.beatsCurrent) ? '有写法对规则④过线' : '两个写法对规则④均未过线'
+    return `L-147 历史探索（次日收盘卖，计入再平衡成本）：${candidates}。研究对照为单独运行的规则④ ${pct(reference.cagr)} / ${pct(reference.mdd)}。${result}。`
   }
-  return `三维组合回测（${c.ledger}，${c.window[0].slice(0, 4)}–${c.window[1].slice(0, 4)}）：${best.label} ${pct(best.cagr)} / ${pct(best.mdd)}，`
-    + `现行 ${pct(c.current.cagr)} / ${pct(c.current.mdd)}，${c.benchmark.label} ${pct(c.benchmark.cagr)} / ${pct(c.benchmark.mdd)}——${verdict}，现行不改。`
+  const candidates = c.cands.map(x => `${x.label} ${pct(x.cagr)} / ${pct(x.mdd)}`).join('，')
+  const result = c.beatsCurrent ? '有写法对 R2 过线' : '两个写法对 R2 均未过线'
+  return `L-146 历史探索（${c.window[0].slice(0, 4)}–${c.window[1].slice(0, 4)}，按月末净值算回撤）：${candidates}。研究对照为单独运行的 R2 ${pct(c.current.cagr)} / ${pct(c.current.mdd)}，另比${c.benchmark.label} ${pct(c.benchmark.cagr)} / ${pct(c.benchmark.mdd)}。${result}。`
 }

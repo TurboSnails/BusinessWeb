@@ -99,6 +99,15 @@ it('跨年夜收盘后已发布并对齐的定档，在 1 月 1 日仍有效', (
   expect(officialPlan(january, yearEnd, '2027-01-01', 100)?.target).toBe(70)
 })
 
+it('日线和月末档位即使同日一致，盘中生成的档位也不给仓位', () => {
+  const premature = { ...file, generatedAt: '2026-12-31T20:59:00Z', current: { ...file.current,
+    official: { month: '2026-12', tier: 'neutral' as const, previousTier: 'lean-offense' as const } } }
+  const yearEnd = { ...posture, date: '2026-12-31', lastOfficial: { date: '2026-12-31', final: 'neutral' as const } }
+  const afterClose = new Date('2026-12-31T21:10:00Z')
+  expect(officialPlan(premature, yearEnd, afterClose, 100)).toBeNull()
+  expect(officialPlan({ ...premature, generatedAt: '2026-12-31T21:05:00Z' }, yearEnd, afterClose, 100)?.target).toBe(70)
+})
+
 it('状态换成大白话只影响显示：每个写得出的状态都有说法，着色仍按原状态', () => {
   for (const s of ['估值中性', '萨姆规则未触发', '融资同比增加', '同比为正', '宽度过半', '南向净流入', '外部利率平稳', '科技跑赢', '超预期参半', '杠杆净空']) expect(plainStatus(s)).not.toBe(s)
   expect(plainStatus('医疗保健参与度最高')).toBe('医疗保健走势好的最多')

@@ -29,8 +29,9 @@ def _clean(v):
 
 def to_dict(res: EvalResult) -> dict:
     return _clean({
-        "record": {k: res.record.get(k) for k in ("trial_id", "market", "factor", "version", "mode", "params_hash",
-                                                  "config_hash", "git_commit", "git_dirty", "series_path")},
+        "record": {k: res.record.get(k) for k in ("trial_id", "market", "factor", "version", "mode", "batch_id",
+                                                  "source_hash", "params_hash", "config_hash", "git_commit",
+                                                  "git_dirty", "series_path", "series_sha256")},
         "summary": res.summary,
         "decay": res.decay.reset_index().to_dict(orient="records"),
         "quantiles_mean": res.quantiles.mean().to_dict() if not res.quantiles.empty else {},
@@ -58,6 +59,7 @@ def to_markdown(res: EvalResult) -> str:
     """中文摘要。措辞按本次口径生成（成交时点、前百分之几、是否用成交额代理市值），不写死。"""
     s, r = res.summary, res.record
     cfg = r.get("config") or {}
+    freq = {"M": "月", "W": "周", "D": "日"}[cfg.get("rebalance", "M")]
     n_q = int(cfg.get("n_quantiles") or 5)
     grp = _pct_label(1 / n_q)                       # 分组口径：前 1/n_q
     top_bt = _pct_label(cfg.get("top_q", 0.2))      # 回测口径：前 top_q
@@ -71,7 +73,9 @@ def to_markdown(res: EvalResult) -> str:
         "",
         f"- 样本：{s.get('first_period')} 起至 {s.get('last_period_end')}，{s.get('n_periods')} 期；"
         f"平均股票池 {s.get('universe_size_mean', float('nan')):.0f} 只，覆盖率 {_f(s.get('coverage_mean'), True)}",
-        f"- 登记：trial {r.get('trial_id')}，参数哈希 {r.get('params_hash')}，git {r.get('git_commit')}"
+        f"- {freq}频调仓，Newey–West 滞后阶数 {cfg.get('nw_lag', '自动')}。",
+        f"- 登记 {r.get('trial_id')}，源码 {r.get('source_hash')}，参数 {r.get('params_hash')}，"
+        f"配置 {r.get('config_hash')}，git {r.get('git_commit')}"
         f"{'（有未提交改动）' if r.get('git_dirty') else ''}",
         "",
         "| 指标 | 值 |", "|---|---|",
@@ -101,7 +105,7 @@ def to_markdown(res: EvalResult) -> str:
             t = res.tiers.get(k, {})
             lines.append(f"| {lab} | {_f(t.get('rank_ic_mean'))} | {_f(t.get('tmu_ew_mean'), True, 4)} |")
     if res.segments:
-        lines += ["", "**分段**", "", "| 区间 | 期数 | RankIC | 主口径月超额 |", "|---|---|---|---|"]
+        lines += ["", "**分段**", "", f"| 区间 | 期数 | RankIC | 主口径{freq}超额 |", "|---|---|---|---|"]
         for k, v in res.segments.items():
             lines.append(f"| {k} | {v['n_periods']} | {_f(v['rank_ic_mean'])} | {_f(v['tmu_cap_mean'], True, 4)} |")
     if not res.decay.empty:

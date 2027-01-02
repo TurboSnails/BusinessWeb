@@ -28,7 +28,7 @@ it('无可比数据不报零，支持筛选直达与强制重读',async()=>{
 it('单源可用仍能看落后、切换回吐、搜索和打开记录',async()=>{
   const dates=['2026-11-30','2026-12-01','2026-12-02','2026-12-03','2026-12-04']
   vi.mocked(loadSource).mockImplementation(async key=>key==='lvTiming'?{data:{
-    study:'L-110',since:dates[1],asOf:dates[4],status:'complete',basePoint:dates[0],
+    study:'L-110',since:dates[1],asOf:dates[4],status:'complete',basePoint:dates[0],state:{shadow:0},
     days:dates.map(d=>[d]),nav:{dates,LVF2:[1,1,1,0.98,0.99],HOLD300:dates.map(()=>1)},
   }}:{error:'断网'})
   const nav=await show()
@@ -46,7 +46,7 @@ it('单源可用仍能看落后、切换回吐、搜索和打开记录',async()=
 function fixture(nav:number[]) {
   const dates=['2026-11-30','2026-12-01','2026-12-02','2026-12-03','2026-12-04']
   vi.mocked(loadSource).mockImplementation(async key=>key==='lvTiming'?{data:{
-    study:'L-110',since:dates[1],asOf:dates[4],status:'complete',basePoint:dates[0],
+    study:'L-110',since:dates[1],asOf:dates[4],status:'complete',basePoint:dates[0],state:{shadow:0},
     days:dates.map(d=>[d]),nav:{dates,LVF2:nav,HOLD300:dates.map(()=>1)},
   }}:{error:'断网'})
 }

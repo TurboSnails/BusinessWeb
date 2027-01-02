@@ -6,10 +6,19 @@ import { MemoryRouter } from 'react-router-dom'
 import InvestmentDashboard from './InvestmentDashboard'
 import { loadDataJson } from '../utils/dataJson'
 import { historyFor } from '../features/invest-desk/archive'
+import { loadCombinedStrategyDataset } from '../features/combined-strategy/load'
+import { combinedStrategyFixture } from '../features/combined-strategy/fixture'
+import { realRegistry } from '../features/research-registry/realRegistry.fixture'
+import { useRegistryList } from '../features/research-registry/useRegistry'
 
 vi.mock('../utils/dataJson',async orig=>({...await orig<typeof import('../utils/dataJson')>(),loadDataJson:vi.fn()}))
+vi.mock('../features/combined-strategy/load', () => ({ loadCombinedStrategyDataset: vi.fn() }))
+vi.mock('../features/research-registry/useRegistry', () => ({ useRegistryList: vi.fn() }))
 const load=vi.mocked(loadDataJson)
-const show=()=>render(<MemoryRouter initialEntries={['/invest/dashboard']}><InvestmentDashboard/></MemoryRouter>)
+const registry = vi.mocked(useRegistryList)
+const confirmedRegistry = { data: realRegistry, error: null, loading: false, retry: vi.fn() }
+const dashboard = () => <MemoryRouter initialEntries={['/invest/dashboard']}><InvestmentDashboard/></MemoryRouter>
+const show=()=>render(dashboard())
 const click=(name:string)=>fireEvent.click(screen.getByRole('button',{name}))
 function source(name:string) {
   if(name==='us-market-breadth.json')return {breadth:{ndx:{date:'2026-10-15',covered:100,total:101,above200:32,history:[]},spx:{date:'2026-10-15',covered:400,total:500,above200:43,history:[['2026-10-08',48]]}}}
@@ -19,7 +28,11 @@ function source(name:string) {
   }
   return {other:true}
 }
-beforeEach(()=>{vi.useFakeTimers({toFake:['Date']});vi.setSystemTime(new Date(2026,9,16,12));load.mockImplementation(async name=>source(name))})
+beforeEach(()=>{
+  vi.useFakeTimers({toFake:['Date']});vi.setSystemTime(new Date(2026,9,16,12));load.mockImplementation(async name=>source(name))
+  registry.mockReturnValue(confirmedRegistry)
+  vi.mocked(loadCombinedStrategyDataset).mockRejectedValue(new Error('offline'))
+})
 afterEach(()=>{cleanup();vi.useRealTimers();vi.resetAllMocks();localStorage.clear()})
 describe('六维仪表盘联调',()=>{
   it('详情能打开和关闭，本机复盘保存、回放隔离实时组合、删除',async()=>{
@@ -185,6 +198,56 @@ it('宏观攻守缺源时保留六维卡片，独立重试不改变市场',async
   expect(await screen.findByRole('button',{name:'展开宏观攻守时间线'})).toBeTruthy()
   expect(load).toHaveBeenCalledWith('macro-posture-daily.json',expect.objectContaining({fresh:true}))
   expect(screen.getByRole('link',{name:'SPY'}).getAttribute('aria-current')).toBe('page')
+})
+
+it('研究登记重新核对时立即隐藏档位与比例，保留市场、持仓风险和已存档位', async () => {
+  const { makeDailyFixture } = await import('../features/macro-posture/composite/daily.fixture')
+  const date = '2026-10-15'
+  const daily = { ...makeDailyFixture({ start: '2026-09-01', end: date }),
+    asOf: date, status: 'complete', calendar: 'us', expectedLagDays: 5 }
+  const lastOfficial = daily.rows.find(row => row[4] === 1)!
+  lastOfficial[3] = 1
+  load.mockImplementation(async name => name === 'macro-posture-daily.json' ? daily : source(name))
+  const strategy = combinedStrategyFixture({ generatedAt: `${date}T22:00:00Z` })
+  strategy.current.official = { month: '2026-09', tier: 'lean-offense', previousTier: 'neutral' }
+  vi.mocked(loadCombinedStrategyDataset).mockResolvedValue({ data: strategy,
+    freshness: { asOf: date, expected: date, lag: 0, unit: 'trading', stale: false, detail: '' } })
+  registry.mockReturnValue({ ...confirmedRegistry, data: { ...realRegistry, rows: realRegistry.rows.filter(row => row.key !== 'L-158') } })
+  const { rerender } = show()
+  const brief = () => within(screen.getByRole('region', { name: '投资建议' }))
+  const posture = () => within(screen.getByRole('region', { name: '美国宏观攻守' }))
+  expect(await screen.findByText('85%')).toBeTruthy()
+  expect(posture().getByText('最终档位')).toBeTruthy()
+  click('保存本次复盘');click('确认保存')
+  const saved = historyFor('us').records[0]
+
+  registry.mockReturnValue({ ...confirmedRegistry, loading: true })
+  rerender(dashboard())
+  expect(brief().getByText(/正在核对研究登记/)).toBeTruthy()
+  expect(brief().queryByText('85%')).toBeNull()
+  expect(posture().queryByText('最终档位')).toBeNull()
+
+  const rows = realRegistry.rows.map(row => row.key === 'L-028' ? { ...row, conclusion: '已变更' } : row)
+  registry.mockReturnValue({ ...confirmedRegistry, data: { ...realRegistry, rows } })
+  rerender(dashboard())
+  expect(brief().getByText(/L-028/)).toBeTruthy()
+  expect(posture().getByText('展开历史时间线')).toBeTruthy()
+  expect(brief().getByRole('button', { name: /查看依据/ })).toBeTruthy()
+  expect(screen.getByText('我的组合')).toBeTruthy()
+  fireEvent.change(screen.getByRole('combobox'), { target: { value: String(saved.stamp) } })
+  expect(posture().getByText('最终档位')).toBeTruthy()
+  expect(posture().getByText(/复盘存档/)).toBeTruthy()
+  expect(screen.queryByRole('region', { name: '投资建议' })).toBeNull()
+
+  click('返回最新')
+  vi.setSystemTime(Date.now() + 1000)
+  click('保存本次复盘');click('确认保存')
+  expect(historyFor('us').records[0].posture).toBeUndefined()
+  expect(historyFor('us').records[1].posture).toEqual(saved.posture)
+
+  registry.mockReturnValue(confirmedRegistry)
+  rerender(dashboard())
+  expect(await brief().findByText('85%')).toBeTruthy()
 })
 
 const summaryName='strategy-health-summary.json'

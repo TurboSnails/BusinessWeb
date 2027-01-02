@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { loadDataset, type DatasetResult } from '../../utils/dataJson'
 import { asMoodVerdict, asReading, asUiData, SCAN_IDS, type Reading } from './model'
+import { afterCnClose, previousLimitUp } from './moodSource'
 
 const UI_FILES = import.meta.glob<unknown>('../../../docs/research/short-term-theme-2026-12-23/ui.json', { eager: true, import: 'default' })
 /** 回测结论，构建时打进页面 */
@@ -22,7 +23,10 @@ export function useReading() {
     loadDataset<unknown>('short-term-theme.json', null, { signal: controller.signal, fresh: attempt > 0 })
       .then(res => {
         const data = asReading(res.data)
-        setLoad(data ? { result: { ...res, data } } : { error: '数据文件格式不对' })
+        if (!data || !previousLimitUp(data.mood, data.asOf)) setLoad({ error: '短线数据或样本记录待核对' })
+        else if (!res.meta || res.meta.asOf !== data.asOf || !afterCnClose(res.meta, new Date())) {
+          setLoad({ error: '短线数据的收盘时间待核对' })
+        } else setLoad({ result: { ...res, data } })
       })
       .catch((e: unknown) => { if (!controller.signal.aborted) setLoad({ error: e instanceof Error ? e.message : '网络错误' }) })
     return () => controller.abort()

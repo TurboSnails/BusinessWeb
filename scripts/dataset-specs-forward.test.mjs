@@ -202,9 +202,13 @@ for (const [rel, cfg] of Object.entries(LEDGERS)) {
 
 test('外壳数据日：取面板同项检查用的观测日', () => {
   assert.equal(data('vol-target-shadow.json').asOf, data('vol-target-shadow.json').current.date)
-  // 每月初新的一期还没开始时 current.period 为 null、rows 为空，按「尚未开始」取起点前一天
-  const tilt = data('defensive-tilt-shadow.json')
-  assert.equal(tilt.asOf, tilt.current?.period ? tilt.current.period[1] : (tilt.rows?.length ? tilt.asOf : notStartedAsOf(tilt)))
+  // 月初尚无本月估算时，仍按各 ETF 共同收盘日判断价格是否更新。
+  for (const file of ['defensive-tilt-shadow.json', 'sector-rotation-shadow.json']) {
+    const shadow = data(file)
+    assert.ok(shadow.latestCommonClose)
+    assert.equal(shadow.asOf, shadow.latestCommonClose)
+    assert.equal(envelopeFor(file, { since: '2026-12', current: { period: null }, latestCommonClose: '2026-12-31', rows: [], generatedAt: '2027-01-01T01:00:00Z' }).asOf, '2026-12-31')
+  }
   // 月度读数按「数据截至上月末」
   assert.equal(envelopeFor('style-rotation-shadow.json', { since: '2026-12', radar: { month: '2026-11' }, rows: [], generatedAt: GEN }).asOf, '2026-10-31')
   assert.equal(envelopeFor('late-cycle-shadow.json', { since: '2026-11', current: { month: '2026-12' }, rows: [{ month: '2026-11' }], generatedAt: GEN }).asOf, '2026-11-30')
@@ -212,6 +216,14 @@ test('外壳数据日：取面板同项检查用的观测日', () => {
   assert.equal(envelopeFor('limitdown-forward/l087.json', { since: '2026-12-01', readings: [['2026-12-01', 0.001, 5, 5000, 0, 3], ['2026-12-02', 0.002, 10, 5000, 0, 9]], generatedAt: GEN }).asOf, '2026-12-02')
   assert.equal(envelopeFor('cbond-forward/l093.json', { since: '2026-11-30', rankings: [{ rankDate: '2026-11-30' }], prices: [['2026-12-01', {}]], generatedAt: GEN }).asOf, '2026-12-01')
   assert.equal(data('lv-timing-forward/l110.json').asOf, data('lv-timing-forward/l110.json').days.at(-1)[0])
+})
+
+test('不能把非法月份、无效起点换算成其他日期或用生成日代替异常读数', () => {
+  for (const month of ['2026-00', '2026-13', '2026-99']) {
+    assert.throws(() => envelopeFor('style-rotation-shadow.json', { radar: { month }, rows: [], generatedAt: GEN }), /月份无效/)
+    assert.throws(() => envelopeFor('late-cycle-shadow.json', { rows: [{ month }], generatedAt: GEN }), /月份无效/)
+  }
+  assert.throws(() => notStartedAsOf({ since: '2026-02-29', generatedAt: GEN }), /起点无效/)
 })
 
 test('尚未开始的台账：数据日取起点前一天，不晚于生成日', () => {

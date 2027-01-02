@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { buildPanel, cycleLeaders, dailyMood, ignitions, leadersAt, limitRate, moodScores, newThemes, pctRank, stirring } from './short-term-theme-lib.mjs'
+import { buildPanel, buildReading, cycleLeaders, dailyMood, ignitions, leadersAt, limitRate, moodScores, newThemes, pctRank, stirring } from './short-term-theme-lib.mjs'
 
 const date = (i) => `d${String(i).padStart(3, '0')}`
 const meta = new Map([
@@ -32,6 +32,30 @@ test('涨跌幅限制按板块与 ST', () => {
 test('分位与 pandas rank(pct=True) 一致，天数不够给 null', () => {
   assert.deepEqual(pctRank([1, 2, 2], 2, 250, 3), { rank: 2.5 / 3, n: 3 })
   assert.deepEqual(pctRank([1, 2], 1, 250, 3), { rank: null, n: 2 })
+})
+
+test('昨涨停股无有效样本时仅评分沿用，不能把上一次读数当成今天的涨幅', () => {
+  const days = makeDays({ 600001: up(1, 1), 600002: () => 0 }, 5)
+  const read = n => buildReading(days.slice(0, n), meta).mood
+  assert.equal(read(2).prevLimitUpSourceDate, null)
+  const observed = read(3)
+  assert.equal(observed.prevLimitUpToday, 0)
+  assert.equal(observed.prevLimitUpCount, 1)
+  assert.equal(observed.prevLimitUpSourceDate, date(2))
+  const carried = read(5)
+  assert.equal(carried.prevLimitUpToday, null)
+  assert.equal(carried.prevLimitUpCount, 0)
+  assert.equal(carried.prevLimitUpSourceDate, date(2))
+  assert.equal(dailyMood(buildPanel(days, meta)).at(-1).prem, 0)
+})
+
+test('昨涨停股今天停牌时不算样本，恢复观测后更新样本日期', () => {
+  const days = makeDays({ 600001: i => i === 2 ? null : up(1, 1)(i), 600002: up(2, 2) }, 4)
+  const rows = dailyMood(buildPanel(days, meta))
+  assert.equal(rows[2].premCount, 0)
+  assert.equal(rows[2].premDate, null)
+  assert.equal(rows[3].premCount, 1)
+  assert.equal(rows[3].premDate, date(3))
 })
 
 test('停牌不打断连板，复牌当天没涨停才算断板', () => {

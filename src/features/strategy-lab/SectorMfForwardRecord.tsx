@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { TableWrap } from '../../components/ui'
 import { DataJsonError, isAbortError, loadDataJson } from '../../utils/dataJson'
+import { decisionIssueForDisplay } from '../strategy-health/decisions'
 
 // L-141：L-077 K2「现行档位不变、股票部分换板块轮动、现金部分放一部分管理期货」前推记录
 // （docs/research/l077k2-forward-2026-12-06/SPEC.md）。
@@ -61,7 +62,7 @@ export interface K2File {
     judgement: { verdict: Verdict; first: Judged | null; final: Judged | null }
   }
 }
-type State = 'loading' | 'unavailable' | K2File
+type State = 'loading' | 'unavailable' | { decisionIssue: string } | K2File
 
 const pct = (v: number | null | undefined, digits = 2): string => (v == null ? '—' : `${(v * 100).toFixed(digits)}%`)
 const signed = (v: number | null | undefined): string => (v == null ? '—' : `${v > 0 ? '+' : ''}${(v * 100).toFixed(2)}%`)
@@ -103,7 +104,8 @@ export default function SectorMfForwardRecord(): JSX.Element {
     loadDataJson<K2File>('l077k2-forward/l141.json', { signal: controller.signal })
       .then(data => {
         if (controller.signal.aborted) return
-        setState({ readings: data.readings ?? [], months: data.months ?? [], summary: data.summary })
+        const decisionIssue = decisionIssueForDisplay('l077k2', data)
+        setState(decisionIssue ? { decisionIssue } : { readings: data.readings ?? [], months: data.months ?? [], summary: data.summary })
       })
       .catch(error => {
         if (controller.signal.aborted || isAbortError(error)) return
@@ -115,6 +117,7 @@ export default function SectorMfForwardRecord(): JSX.Element {
   const body = (): JSX.Element => {
     if (state === 'loading') return <p className="ss-p">前推记录读取中…</p>
     if (state === 'unavailable') return <p className="ss-p" role="alert">前推记录暂时取不到，请稍后再试。</p>
+    if ('decisionIssue' in state) return <p className="ss-p" role="alert">前推判定待核对。{state.decisionIssue}。</p>
     const latest = state.readings.at(-1)
     const s = state.summary
     const j = s?.judgement

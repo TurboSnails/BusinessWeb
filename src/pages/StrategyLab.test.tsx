@@ -1,7 +1,7 @@
 import React from 'react'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter, useLocation, useNavigate, type NavigateFunction } from 'react-router-dom'
-import { beforeAll, describe, expect, it, vi } from 'vitest'
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import data from '../features/strategy-lab/data/late-cycle.json'
 import daily from '../features/strategy-lab/data/daily-execution.json'
 import vt from '../features/strategy-lab/data/vol-target.json'
@@ -25,10 +25,22 @@ import { findCandidate } from '../features/strategy-lab/data/objective-rescore'
 import StrategyLab, { CARD_OBJECTIVE, LAB_GROUPS, LAB_STUDIES, STRATEGY_LAB_LEAD, groupedStudies, isFailed, routeOf } from './StrategyLab'
 import { resolveLabTab } from './StrategyLab.data'
 import { RANKING } from '../features/strategy-lab/data/strategy-ranking'
+import { gradeRank } from '../features/strategy-lab/data/grade'
 import { MARKET_PICKS } from '../features/strategy-lab/data/market-picks'
 import usCombo from '../features/strategy-lab/data/multi-factor-combo-us.json'
 import { BASKET_ENTRIES, basketEntries } from '../features/strategy-lab/data/library-baskets'
 import { MONITOR_RECORDS } from '../features/strategy-lab/monitor/records'
+import { useRegistryList } from '../features/research-registry/useRegistry'
+import { realRegistry } from '../features/research-registry/realRegistry.fixture'
+import { useCombinedStrategy } from '../features/combined-strategy/load'
+
+vi.mock('../features/research-registry/useRegistry', async importOriginal => ({
+  ...await importOriginal<typeof import('../features/research-registry/useRegistry')>(),
+  useRegistryList: vi.fn(),
+}))
+const reviewed = { data: realRegistry, error: null, loading: false, retry: vi.fn() }
+beforeAll(() => { vi.mocked(useRegistryList).mockReturnValue(reviewed) })
+beforeEach(() => { vi.mocked(useRegistryList).mockReturnValue(reviewed) })
 
 vi.mock('../features/combined-strategy/load', () => ({
   useCombinedStrategy: vi.fn(() => ({ status: 'ready', data: { current: { instruction: '股票仓位保持在你上限的 85%，本月不用调。' } } })),
@@ -120,7 +132,7 @@ describe('研究中页签', () => {
     expect(screen.queryByTestId('lab-cards')).toBeNull()
   })
 
-  it('总览默认只展示自己方案里在用的五个，主指标读对应回测，研究细则默认收起', () => {
+  it('总览默认展示作者模拟方案的五个条目，主指标读对应回测，研究细则默认收起', () => {
     renderPage()
     expect(screen.getAllByTestId(/^lab-bcard-/).map(x => x.dataset.testid)).toEqual(['l078', 'v22', 'l093', 'l152', 'l004'].map(id => 'lab-bcard-' + id))
     for (const plan of screen.getAllByTestId(/^lab-plan-/)) expect(plan.dataset.in).toBe('true')
@@ -133,15 +145,15 @@ describe('研究中页签', () => {
       expect(card.querySelectorAll('dd')[1].firstChild?.textContent).toBe('−' + Math.abs(obj.mdd).toFixed(2) + '%')
       expect(card.querySelector('details')?.open).toBe(false)
     }
-    expect(screen.getByTestId('lab-bcard-l098').textContent).toContain('成绩最好')
+    expect(screen.getByTestId('lab-bcard-l098').textContent).toContain('历史证据较足')
     expect(screen.getByTestId('lab-bcard-l092').textContent).toContain('靠不住，不要用')
     // 档位高不等于在方案里：每张卡写明在不在最终方案
-    expect(screen.getByTestId('lab-plan-l098').textContent).toContain('不在最终方案里')
-    expect(screen.getByTestId('lab-plan-l152').textContent).toContain('在最终方案里：拆成两块')
+    expect(screen.getByTestId('lab-plan-l098').dataset.in).toBe('false')
+    expect(screen.getByTestId('lab-plan-l152').textContent).toContain('每年恢复')
     const comparison = screen.getByTestId('lab-rebalance')
     expect(comparison.closest('details')).toBeNull()
-    expect(comparison.textContent).toContain('每年10.17%−12.35%')
-    expect(screen.getByTestId('lab-l155-semi').textContent).toBe('每半年10.51%−12.25%')
+    expect(comparison.textContent).toContain('每年一月（模拟方案频率）10.17%−12.35%')
+    expect(screen.getByTestId('lab-l155-semi').textContent).toBe('固定半年（探索对照）10.51%−12.25%')
     const assessment = screen.getByTestId('evaluation-l152')
     fireEvent.click(assessment.querySelector('summary')!)
     expect(assessment.hasAttribute('open')).toBe(true)
@@ -149,16 +161,20 @@ describe('研究中页签', () => {
     expect(screen.getByTestId('evaluation-l098').textContent).toContain('0.667')
   })
 
-  it('半年加阈值按收盘成交与固定半年对比，开盘复核仅在详情展示', () => {
+  it('L-152 主读数、模拟方案年调和半年阈值观察各自标明口径', () => {
     renderPage()
+    const card = within(screen.getByTestId('lab-bcard-l152'))
+    expect(card.getByText('L-152 原方案回测从各半开始，此后不再平衡，空仓资金不计息。')).toBeTruthy()
+    expect(card.getByTestId('lab-plan-l152').textContent).toContain('每年恢复')
     const row = screen.getByTestId('lab-l156-band3')
     expect(row.closest('details')).toBeNull()
-    expect(row.textContent).toBe('半年，偏了 3 个点才调10.53%−12.24%')
+    expect(row.textContent).toBe('半年检查，超出 47%–53% 才调（仅降频观察）10.53%−12.24%')
     const detail = screen.getByTestId('lab-threshold-details')
     expect(detail.closest('details')?.open).toBe(false)
     expect(detail.textContent).toContain('低于 47% 或高于 53%')
     expect(detail.textContent).toContain('13 次降至 5 次')
     expect(detail.textContent).toContain('调仓 7 次，年化 10.64%，最大回撤 −12.35%')
+    expect(detail.textContent).toContain('未达到研究设定的收益与回撤门槛')
   })
 
   it('总览括号内显示同一窗口的基准年化和回撤，覆盖全部策略', () => {
@@ -211,29 +227,39 @@ describe('研究中页签', () => {
     expect(ids.sort()).toEqual(RANKING.filter(r => r.tier !== 'base').map(r => r.id).sort())
   })
 
-  it('总览：各市场首选取「历史证据较足」里档位最高的一项，写明在用的规则与三维组合回测；点名字跳到排名那一行', () => {
+  it('总览：历史首项沿用档位和排名表顺序，分别展示证据限制、模拟配置和研究对照', () => {
     renderPage()
     expect(MARKET_PICKS.map(p => `${p.slot}:${p.top?.id}`)).toEqual(['us:l078', 'cn:sellmay', 'hk:l098', 'satellite:l093'])
     for (const p of MARKET_PICKS) {
       expect(['A', 'B']).toContain(p.top!.tier)
       // 同一部分里没有比它档位更高、或同档排在它前面的
-      const better = RANKING.filter(r => r.slot.includes(p.slot) && r.tier !== 'base' && (r.tier < p.top!.tier || (r.tier === p.top!.tier && RANKING.indexOf(r) < RANKING.indexOf(p.top!))))
+      const better = RANKING.filter(r => r.slot.includes(p.slot) && (gradeRank(r) < gradeRank(p.top!) || (gradeRank(r) === gradeRank(p.top!) && RANKING.indexOf(r) < RANKING.indexOf(p.top!))))
       expect(better, p.slot).toEqual([])
       expect(screen.getByTestId(`lab-pick-top-${p.slot}`).textContent).toContain(p.top!.name)
     }
+    for (const slot of ['us', 'cn', 'satellite']) {
+      expect(screen.getByTestId(`lab-pick-gap-${slot}`).textContent).toContain('仅供历史参考。证据不足')
+    }
+    expect(screen.queryByTestId('lab-pick-gap-hk')).toBeNull()
     expect(screen.getByTestId('lab-pick-mine-us').textContent).toContain('按月调整')
     expect(screen.getByTestId('lab-pick-mine-cn').textContent).toContain('④')
-    expect(screen.getByTestId('lab-pick-mine-us').textContent).toBe('最终方案：标普 500 一直持有 40%，按月调整 40%（股票比例由规则①定）')
+    expect(screen.getByTestId('lab-pick-mine-us').textContent).toMatch(/作者的模拟方案：.*40%.*40%/)
     expect(screen.getByTestId('lab-pick-mine-satellite').textContent).toContain('10%')
     expect(screen.getByTestId('lab-pick-mine-hk').textContent).toContain('没有配置')
     const us = screen.getByTestId('lab-pick-combo-us').textContent ?? ''
-    expect(us).toContain('L-146')
+    expect(us).toContain('L-146 历史探索')
+    expect(us).toContain('按月末净值算回撤')
+    expect(us).toContain('加板块动量 + 低波')
+    expect(us).toContain('研究对照为单独运行的 R2')
     expect(us).toContain(`${usCombo.current.cagr.toFixed(1)}%`)
-    expect(us).toContain('没有比现行更好')
-    expect(screen.getByTestId('lab-pick-combo-cn').textContent).toContain('L-147')
+    expect(us).toContain('两个写法对 R2 均未过线')
+    const cn = screen.getByTestId('lab-pick-combo-cn').textContent
+    expect(cn).toContain('L-147 历史探索')
+    expect(cn).toContain('五月卖出半仓 + 300 / 红利低波各半 + 金债')
+    expect(cn).toContain('研究对照为单独运行的规则④')
     expect(screen.queryByTestId('lab-pick-combo-hk')).toBeNull()
     expect(screen.getByTestId('lab-picks').closest('details')?.open).toBe(false)
-    fireEvent.click(screen.getByText('每个市场成绩最好的是哪个'))
+    fireEvent.click(screen.getByText('查看各组合部分的历史排名首项'))
     fireEvent.click(screen.getByTestId('lab-pick-top-us'))
     expect(screen.getByRole('tab', { name: '全部研究' }).getAttribute('aria-selected')).toBe('true')
   })
@@ -621,13 +647,26 @@ describe('研究中页签', () => {
     expect(s?.summary).toContain('预注册等级为「不稳定」')
   })
 
-  it('有效策略初版（方法与可信度 · 历史版本）：美股读数来自综合策略，A 股读数加载失败时有提示', async () => {
-    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))))
-    renderPage(at('method'))
-    expect(screen.getByTestId('lab-v01-us-now').textContent).toBe('股票仓位保持在你上限的 85%，本月不用调。')
-    expect(await screen.findByText('读数暂时加载不了')).toBeTruthy()
-    expect(within(screen.getByTestId('lab-v01')).getByRole('link', { name: 'ETF 择时观察（逐只信号）' }).getAttribute('href')).toBe('/lab/etf-timing')
-    vi.unstubAllGlobals()
+  it('低频方案历史存档：保留历史规则和证据，指向现行入口，不请求或显示实时指令', async () => {
+    const fetcher = vi.fn(async () => new Response('', { status: 404 }))
+    vi.stubGlobal('fetch', fetcher)
+    vi.mocked(useCombinedStrategy).mockClear()
+    try {
+      await act(async () => renderPage('/invest/strategy-lab#lab-v01'))
+      const archive = within(screen.getByTestId('lab-v01'))
+      expect(archive.getByRole('heading', { name: '低频方案（2026-11-26 版）：一条按月、一条按日' })).toBeTruthy()
+      expect(archive.getByRole('link', { name: '综合策略' }).getAttribute('href')).toBe('/invest/strategy')
+      expect(archive.getByRole('link', { name: '策略说明书' }).getAttribute('href')).toBe('/invest/strategy/spec')
+      expect(archive.getByRole('link', { name: /L-056/ }).getAttribute('href')).toBe('/invest/strategy-lab#lab-etf-timing-confirm')
+      expect(archive.getByTestId('lab-v01-archived').textContent).toContain('被归为「不通过」')
+      expect(archive.getByText(/当时的交易假设/)).toBeTruthy()
+      expect(archive.queryByText(/现在：|本月不用调|读数暂时加载不了|金叉可进场/)).toBeNull()
+      expect(archive.queryByRole('link', { name: /逐只信号/ })).toBeNull()
+      expect(useCombinedStrategy).not.toHaveBeenCalled()
+      expect(fetcher).not.toHaveBeenCalled()
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 
   it('波动率目标：三个写法的结论、同等仓位对照与当前读数', () => {
@@ -851,4 +890,89 @@ it('中长线按同组同窗口排名，修改样本不会改变另一市场的�
   fireEvent.change(screen.getAllByLabelText('组内排序')[1], { target: { value: 'drawdown' } })
   expect(first(domestic)).toContain('分红增长较快')
   expect(screen.getAllByRole('link', { name: '回测报告' })[0].getAttribute('href')).toContain('research/long-term/long-term-2026-12-29/RESULTS.html')
+})
+
+
+describe('总览和综合排名共用登记核对', () => {
+  it('刷新期间不闪现旧方案或整页待核对卡片，恢复后保留所选分组', () => {
+    const registry = vi.mocked(useRegistryList)
+    const page = () => <MemoryRouter initialEntries={[at('overview')]}><StrategyLab /></MemoryRouter>
+    registry.mockReturnValue(reviewed)
+    const { rerender } = render(page())
+    fireEvent.click(screen.getByTestId('lab-basket-use'))
+    registry.mockReturnValue({ ...reviewed, loading: true })
+    rerender(page())
+    expect(screen.getByText(/完成后显示筛选结果/)).toBeTruthy()
+    expect(screen.queryAllByTestId(/^lab-bcard-/)).toHaveLength(0)
+    expect(screen.queryByTestId('lab-pick-mine-us')).toBeNull()
+    registry.mockReturnValue(reviewed)
+    rerender(page())
+    expect(screen.getByTestId('lab-basket-use').getAttribute('aria-pressed')).toBe('true')
+    expect(screen.getByTestId('lab-bcard-l098')).toBeTruthy()
+  })
+
+  const without = (...keys: string[]) => ({
+    ...reviewed, data: { ...realRegistry, rows: realRegistry.rows.filter(r => !keys.includes(r.key)) },
+  })
+
+  it('缺转债前推暂停整套比例，不从其余四条拼装模拟方案，独立研究保留', () => {
+    vi.mocked(useRegistryList).mockReturnValue(without('L-093#2'))
+    renderPage()
+    expect(screen.getByTestId('lab-summary-card').textContent).toContain('L-093#2')
+    expect(screen.queryByTestId('lab-plan-l078')).toBeNull()
+    expect(screen.queryByTestId('lab-pick-mine-us')).toBeNull()
+    expect(screen.queryByTestId('lab-pick-top-satellite')).toBeNull()
+    expect(screen.getByTestId('lab-pick-top-us')).toBeTruthy()
+    expect(screen.getByTestId('lab-bcard-l093').dataset.basket).toBe('paused')
+    expect(screen.getByTestId('lab-bcard-l093').textContent).toContain('12.22%')
+    expect(screen.queryByTestId('lab-assessment-l093')).toBeNull()
+    expect(screen.getByTestId('lab-assessment-l098').textContent).toContain('替换价值待核实')
+  })
+
+  it('港股复核缺失只撤下本项，原排序不自动递补，组合核验各自独立', () => {
+    vi.mocked(useRegistryList).mockReturnValue(without('L-111', 'L-147'))
+    renderPage()
+    expect(screen.getByTestId('lab-summary-card').textContent).toContain('5 项研究')
+    expect(screen.queryByTestId('lab-pick-top-hk')).toBeNull()
+    expect(screen.queryByTestId('lab-pick-combo-cn')).toBeNull()
+    expect(screen.getByTestId('lab-pick-combo-us')).toBeTruthy()
+    expect(screen.getByTestId('lab-basket-use').textContent).toContain('0')
+    fireEvent.click(screen.getByRole('button', { name: '待核对 1' }))
+    expect(screen.getByTestId('lab-bcard-l098').textContent).toContain('L-111')
+    expect(screen.getByTestId('lab-bcard-l098').textContent).not.toContain('历史证据较足')
+    expect(screen.queryByTestId('lab-plan-l098')).toBeNull()
+  })
+
+  it('索引不完整时隐藏示例比例、现行判断和各档首项，重试成功才恢复', () => {
+    const registry = vi.mocked(useRegistryList)
+    const retry = vi.fn()
+    const page = () => <MemoryRouter initialEntries={[at('all')]}><StrategyLab /></MemoryRouter>
+    registry.mockReturnValue({ ...reviewed, data: { ...realRegistry, status: 'partial' }, retry })
+    const { rerender } = render(page())
+    expect(screen.getByTestId('lab-example-paused').textContent).toContain('登记索引不完整')
+    expect(screen.queryByTestId('lab-ranking-plan')).toBeNull()
+    expect(screen.queryByTestId('lab-ranking-grade-l098')).toBeNull()
+    expect(screen.getByTestId('lab-ranking-row-l098').textContent).toContain('8.02%')
+    fireEvent.click(screen.getByRole('button', { name: '重新核对登记' }))
+    expect(retry).toHaveBeenCalledOnce()
+    registry.mockReturnValue({ ...reviewed, loading: true })
+    rerender(page())
+    expect(screen.getByTestId('lab-ranking-paused-l078').textContent).toContain('正在核对')
+    expect(screen.queryByTestId('lab-ranking-plan')).toBeNull()
+    registry.mockReturnValue({ ...reviewed, error: 'offline' })
+    rerender(page())
+    expect(screen.getByTestId('lab-summary-card').textContent).toContain('无法读取')
+    registry.mockReturnValue(reviewed)
+    rerender(page())
+    expect(screen.getByTestId('lab-ranking-plan')).toBeTruthy()
+    expect(screen.getByTestId('lab-ranking-grade-l098').textContent).toBe('A')
+  })
+
+  it('历史示例的独立依据失效不会隐藏已核对的模拟方案', () => {
+    vi.mocked(useRegistryList).mockReturnValue(without('L-113'))
+    renderPage(at('all'))
+    expect(screen.getByTestId('lab-example-paused').textContent).toContain('L-113')
+    expect(screen.getByTestId('lab-summary-card').textContent).toContain('5 项研究')
+    expect(screen.queryByTestId('lab-ranking-plan')).toBeNull()
+  })
 })

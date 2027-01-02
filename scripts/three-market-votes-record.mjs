@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import { spliceOfficialDaily, parseOfficialDaily, ENIU_HSI_PE_STOPPED_ON } from './market-cycle-hk-pe-history.mjs'
 import {
-  SINCE, buildRecord, frozenViolations, hiborDailyListUrl, lastByMonth, monthlyFfillToLastObs,
+  SINCE, buildRecord, frozenViolations, hiborDailyListUrl, lastByMonth, monthlyFfillToLastObs, threeMarketIssue,
   pendingMonths,
 } from './lib/three-market-votes.mjs'
 import { beijingDate, leguleguToken } from './lib/legulegu-token.mjs'
@@ -126,6 +126,8 @@ async function main() {
   const cnMarket = readLocal('public/data/cn-market-data.json')
   const macro = readLocal('public/data/macro-posture.json', {})
   const previous = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : null
+  const priorIssue = previous && threeMarketIssue(previous, today)
+  if (priorIssue) throw new Error(`L-117 旧记录无法核对，停止续写。${priorIssue}`)
 
   if (!indexHistory?.indexes?.csi300?.monthly?.length) throw new Error('index-history.json 缺少 csi300.monthly')
   if (!indexHistory?.indexes?.hsi?.daily?.length) throw new Error('index-history.json 缺少 hsi.daily（港股月末价改由日线 lastByMonth）')
@@ -206,6 +208,8 @@ async function main() {
   }
 
   const { blocked, newlyMissing, ...payload } = next
+  const issue = threeMarketIssue(payload, today)
+  if (issue) throw new Error(`L-117 新记录无法核对，未写入。${issue}`)
   // 告警路径：partial，且远端 source.fetchedAt 置 null（不假装刚取成功）
   const sourceAt = remoteOk ? now.toISOString() : null
   const overrides = {

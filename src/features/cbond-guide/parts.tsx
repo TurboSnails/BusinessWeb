@@ -58,19 +58,19 @@ export function noticeSummary(alert: BondAlert, now: Date, last?: { price: numbe
 
 export function TodayAction({ state }: { state: ReturnType<typeof guideState> }) {
   const { key, schedule } = state
-  if (!schedule) return <span>交易日历待确认。先保留现有仓位，等交易日确认后再核对下期安排。</span>
+  if (!schedule) return <span>交易日历待确认。</span>
   const r = dateLabel(schedule.rankDate)
   const e = dateLabel(schedule.execDate)
-  const last = state.end ? `${monthDay(state.end)}收盘（${GUIDE_CLOSE}）前` : `${monthDay(schedule.execDate)} ${GUIDE_CLOSE} 前`
+  const last = state.end ? `${monthDay(state.end)}收盘（${GUIDE_CLOSE}）` : `${monthDay(schedule.execDate)} ${GUIDE_CLOSE}`
   const messages = {
-    'before-close': `今天（${r}）是月末最后一个交易日，收盘后出新名单；${e} 开始换仓，最晚 ${last}换完。`,
-    'waiting-list': `新名单还没出来，先等。只有在 ${e} 15:00 前出了名单才换；到点还没有，这个月就不换，继续拿上期的。`,
-    'list-ready': `新名单出来了。${e} 开始换，最晚 ${last}换完，先看看下面的清单。`,
-    'rebalance-today': `今天（${e}）开始换仓，最晚 ${last}换完。先卖后买，照下面的清单一只一只来。`,
-    'switching': `还没换完的，最晚 ${last}换完；已经换完就不用动。`,
-    'missed': `${r} 的记录漏记，按规则继续持有上期，本期不调仓。`,
-    'late': `${e} 15:00 已过，记录待确认。本期先不调仓，请稍后再看。`,
-    'holding': `这个月不用换仓。下次 ${r} 收盘后出名单，${e} 开始换，最晚 ${last}换完。`,
+    'before-close': `今天（${r}）是月末最后一个交易日，收盘后出新名单。${e} 开始模拟换仓，窗口到 ${last}结束。`,
+    'waiting-list': `新名单还没出来。${e} 15:00 前仍未记录名单时，模型本期沿用上期名单。`,
+    'list-ready': `新名单已公布。${e} 开始模拟换仓，窗口到 ${last}结束。`,
+    'rebalance-today': `今天（${e}）开始模拟换仓，窗口到 ${last}结束。`,
+    'switching': `模拟窗口到 ${last}结束。`,
+    'missed': `${r} 的记录漏记，模型本期沿用上期名单。`,
+    'late': `${e} 15:00 已过，名单待核对，本期暂停模拟换仓。`,
+    'holding': `模型当前不用换仓。下次 ${r} 收盘后出名单，${e} 开始模拟换仓，窗口到 ${last}结束。`,
     'unconfirmed': '交易日历待确认。',
   }
   return <span data-state={key}>{messages[key]}</span>
@@ -185,7 +185,6 @@ export function BeginnerNotes() {
       <ul className="cg-notes">
         <li>先确认券商权限。个人投资者一般需在开通前 20 个交易日日均资产至少 10 万元，并参与证券交易满 2 年，以券商核验为准。<a href="https://www.sse.com.cn/lawandrules/sselawsrules2025/bond/convertible/trading/c/c_20250606_10782994.shtml">上交所通知</a>、<a href="https://docs.static.szse.cn/www/lawrules/rule/memberty/W020250327575720498353.pdf">深交所通知</a>。</li>
         <li>在券商 App 搜代码。1 手是 10 张，转债面值通常为 100 元/张，页面报价按每张，金额等于价格乘张数。</li>
-        <li>先卖后买，用限价单。部分成交就按成交回报更新张数和可用现金；遇到停牌、未成交或超时，先核对订单和公告。</li>
         <li>强赎是发行人提前按公告价格赎回剩余转债。过了交易和转股期限，持有人可能只能按赎回价兑付，低于当时的市价。</li>
         <li>分散到 20 只可降低单只信用风险。只用亏得起的专项资金，别借钱。</li>
       </ul>
@@ -201,18 +200,18 @@ export function ResearchNotes({ summary, backtest, chart }: { summary: Forward['
     <PlainFold id="cg-record" title="过去 9 年的成绩" plain="回测每年约 12.2%，中途最多跌过 22.6%；还在观察中。">
     <div className="cg-stack">
       <p className="cg-eyebrow">这套方法靠谱吗</p>
-      <p>2018 年 1 月到 2026 年 11 月，这段回测的总收益折合每年 <strong>12.2%</strong>，各年有涨有跌；从高点到低点最多跌了 <strong>22.6%</strong>（在 2022 到 2024 年）。同期中证转债指数折合每年 4.78%，最多跌 21.85%。全期最深跌幅和指数接近，部分是因为指数 2026 年自己也跌得深；只看到 2025 年底，指数最深只跌了 16.99%。这两个数 2026 年 12 月更正过（原来写 12.40%、22.53%）：挑债时改为只用当时已经公告的日期。分两三天换完，实际每年大约 11%。</p>
+      <p>2018 年 1 月到 2026 年 11 月，这段回测的总收益折合每年 <strong>12.2%</strong>，各年有涨有跌；从高点到低点最多跌了 <strong>22.6%</strong>（在 2022 到 2024 年）。同期中证转债指数折合每年 4.78%，最多跌 21.85%。全期最深跌幅和指数接近，部分是因为指数 2026 年自己也跌得深；只看到 2025 年底，指数最深只跌了 16.99%。这两个数 2026 年 12 月更正过（原来写 12.40%、22.53%）：挑债时改为只用当时已经公告的日期。模拟分两三天换仓时，历史年化约 11%。</p>
       {chart}
       <p>研究的结论是「部分成立」：多数年份赚得比指数多，但 2020 年秋到 2021 年初那段双低一度跌了约 21%，指数跌得很少；单看回测前半段，两边各自的最大跌幅差了约 8.4 个百分点，超过了事先定的 6 个。所以从 2026 年 11 月底开始，用新行情记一本模拟账（不是真下单），预计 2029 年 12 月第一次检验，结果不确定就再记两年；漏记太多时只公布记录、不下结论。</p>
       {summary && <p>模拟账{summary.from ? `从 ${dateLabel(summary.from)}收盘算起` : ''}记到 {dateLabel(summary.through)}{summary.days ? `，已走过 ${summary.days} 个交易日` : ''}：双低 {pct(summary.strategy.total)}，中证转债 {pct(summary.hold.total)}。{(summary.months ?? 0) < 12 ? '时间还太短，说明不了什么。' : ''}</p>}
-      {backtest && <Details foldId="parts-b" className="cg-details"><summary>小资金照着做，能拿到多少</summary><BacktestResults data={backtest} /></Details>}
+      {backtest && <Details foldId="parts-b" className="cg-details"><summary>小资金整手回测</summary><BacktestResults data={backtest} /></Details>}
       <p><Link to={RESEARCH}>查看完整研究</Link> · <Link to={FORWARD}>看每月名单和模拟账</Link></p>
     </div>
     </PlainFold>
   )
 }
 
-export const SMALL_BUDGET_NOTE = '历史整手回测中，3 万元约有四分之一资金留在现金里。想减少整手限制，建议至少用 5 万元作为配置参考。'
+export const SMALL_BUDGET_NOTE = '历史整手回测中，3 万元约有四分之一资金留在现金里。'
 
 function BacktestResults({ data }: { data: Backtest }) {
   const percent = (points: number) => `${points.toFixed(2)}%`
@@ -243,7 +242,7 @@ function BacktestResults({ data }: { data: Backtest }) {
           </table>
         </TableWrap>
       </details>
-      <p>用排序日收盘价定张数，下一交易日收盘成交。现金按 1.5% 年化计算。两档佣金估算未计入买卖价差、冲击和成交失败。</p>
+      <p>用排序日收盘价定张数，下一交易日收盘模拟成交。现金按 1.5% 年化计算。两档佣金估算未计入买卖价差、冲击和成交失败。</p>
     </div>
   )
 }

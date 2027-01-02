@@ -17,7 +17,7 @@ import { useUpcoming } from './useUpcoming'
 import { useReviewedGates } from '../research/reviewedGates'
 import { cheapTask } from './cheapTask'
 import { DailyBoard } from './DailyBoard'
-import { dailyVerdict, type DailyRules, type Task } from './dailyHero'
+import { compareTasks, dailyVerdict, type DailyRules, type Task } from './dailyHero'
 import type { NextDate } from './dateList'
 
 export { dailyVerdict, type Task }
@@ -80,7 +80,7 @@ export function useDailyTasks(compact:boolean,owner?:OwnerSummary) {
     const noLedger=!book.error && !book.ledger.entries.length
     return {candidates,items,due,hasResearch,status,enabled,tick,ledger,noLedger}
   },[today,snapshot,tick])
-  const rulesReady = !owner?.rules || (!owner.rules.loading && !!owner.rules.monthEnd)
+  const rulesReady = !owner?.rules || (!owner.rules.loading && !!(owner.rules.monthEnd || owner.rules.planIssue))
   const {result,refresh:retry}=useCatalog(rulesReady && local.enabled)
   const upcoming=useUpcoming(local.items, rulesReady)
   const gates=useReviewedGates(rulesReady, true)
@@ -100,13 +100,14 @@ export function useDailyTasks(compact:boolean,owner?:OwnerSummary) {
       const companies=new Set(due.map(row=>row.subject.market+':'+row.subject.code)).size
       rows.push({title:'投资逻辑复查 · '+due.length+' 条判断',note:companies+' 家公司到期或逾期；评估或延期后不再提醒。',to:'/invest/decision-quality?filter=due',tone:'watch'})
     }
-    const cheap=cheapTask(gates)
+    const cheap=rulesReady?cheapTask(gates):null
     if (cheap) rows.push(cheap)
     if (items.length) rows.push({title:'未来 7 天财报',note:upcoming.loading?'正在核对…':upcoming.count===null?'财报日期待核对。':upcoming.count+' 家候选公司预计披露',to:'/candidates?earnings=7',tone:upcoming.count===null?'unknown':'info'})
     if (!items.length && candidates.status!=='unreadable' && !compact) rows.push({title:'添加关注公司',note:'加入候选池后显示复查日和近期财报。',to:'/candidates',tone:'info'})
-    const order={risk:0,watch:1,unknown:2,info:3,ok:4}
-    return rows.sort((a,b) => Number(b.kind === 'reduce') - Number(a.kind === 'reduce') || order[a.tone] - order[b.tone])
-  },[today,local,snapshot,result,upcoming.count,upcoming.loading,compact,owner,gates])
+    return rows.sort(compareTasks).map(task => task.source === 'simulation' && !task.title.startsWith('模拟组合') && !task.title.startsWith('作者模拟')
+      ? { ...task, title: '作者模拟 · ' + task.title }
+      : task)
+  },[today,local,snapshot,result,upcoming.count,upcoming.loading,compact,owner,gates,rulesReady])
   const primary=local.hasResearch && !local.ledger?'plan':'ledger'
   const checking= (local.enabled && !result) || upcoming.loading || !!owner?.checking
   const nextReview=local.status?.review.next??owner?.nextReview??null

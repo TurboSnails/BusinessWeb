@@ -54,7 +54,7 @@ export const LOWVOL_CANDIDATE: ObjCandidate = {
   dR: r2(vsHold.dR),
   dD: r2(vsHold.dD),
   status: vsHold.passed ? 'pass' : vsHold.dR > vsHold.dD ? 'guard' : 'fail',
-  comparison: { label: LB_NAMES.timing, cagr: r2(main.rows.timing.ann), mdd: r2(main.rows.timing.dd), dR: r2(vsTiming.dR), dD: r2(vsTiming.dD), pass: vsTiming.passed },
+  comparison: { kind: 'rule', label: LB_NAMES.timing, cagr: r2(main.rows.timing.ann), mdd: r2(main.rows.timing.dd), dR: r2(vsTiming.dR), dD: r2(vsTiming.dD), pass: vsTiming.passed },
   verdict: '探索，不判等级（L-152）',
 }
 

@@ -1,16 +1,17 @@
 // 决定页（2026-12-06 重排）用到的读数：全部从数据文件读，或写明出处并由测试和出处核对。
 // 设计稿：docs/superpowers/specs/2026-12-06-strategy-module-redesign-design.md「A. 决定页」。
 import reliability from '../../../docs/research/reliability-audit-2026-12-05/results.json'
+import daily from '../strategy-lab/data/verified-daily.json'
 import { MONITOR_RECORDS, type MonitorRecord } from '../strategy-lab/monitor/records'
 
 // ---------------------------------------------------------------- 写在研究文字里的数字（测试与出处逐字核对）
 
-/** v2.2 按月记账的研究里年化约少多少个百分点（strategy-ranking.ts v22 一行：「按月口径的研究里约少 1.2」） */
+/** L-142 RESULTS.md 的月均价或月末成交口径，仅作敏感性对照。 */
 export const MONTHLY_GAP_PP = 1.2
 /** 历史熊市里 v2.2 起作用的次数（strategy-ranking.ts v22：「历史 6 次熊市有效 4 次」；L-107） */
 export const BEAR_RECORD = { events: 6, effective: 4 } as const
-/** 2015 年起 v2.2 每年比标普少赚多少（月均价口径；strategy-ranking.ts v22：「每年少 3.7」） */
-export const SINCE_2015_GAP_PP = 3.7
+/** L-157 按日净值重测。四档上限实验另用原表。 */
+export const V22_DAILY = daily['L-007/v2.2']
 /** 卫星合计上限（strategy-ranking.ts PLAN「卫星 0%–5%」） */
 export const SATELLITE_MAX_PCT = 5
 
@@ -55,8 +56,8 @@ const PICKS: { recordId: string; ledger: string; name: string; decides: string }
 const L044: ChangeItem = {
   date: '2027-01',
   ledger: 'L-044',
-  name: '美股选股规则考一次',
-  decides: '先写好怎么考，再拿没看过的 2023 年 11 月以后的数据考一次。写好之前不看结果。',
+  name: '复核美股选股规则的检验条件',
+  decides: '先核对短样本误报风险和已知信息。2027 年 1 月是预注册计划，完成预注册与冻结前不解封。',
   source: '研究登记簿 L-044：计划 2027-01 预注册',
 }
 

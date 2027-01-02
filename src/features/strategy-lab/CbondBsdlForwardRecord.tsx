@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react'
+import { decisionIssueForDisplay } from '../strategy-health/decisions'
 import { LoadError, TableWrap } from '../../components/ui'
 import { DataJsonError, isAbortError, loadDataJson } from '../../utils/dataJson'
 import { fmtPct } from './LabTable'
@@ -34,7 +35,7 @@ export interface CbondBsdlForwardFile {
   versusL093: { from: string; through: string; strategy: Side; l093: Side; excess: number; ddDiff: number; sharpeDiff: number | null } | null
 }
 
-type State = { kind: 'loading' } | { kind: 'error'; message: string } | { kind: 'ready'; data: CbondBsdlForwardFile }
+type State = { kind: 'loading' } | { kind: 'error'; message: string; invalid?: boolean } | { kind: 'ready'; data: CbondBsdlForwardFile }
 
 const EMPTY: CbondBsdlForwardFile = { rankings: [], missedRankings: [], latestRanking: null, holdings: [], periods: [], summary: null, current: null, decision: null, versusL093: null }
 const pp = (v: number | null | undefined): string => (v == null ? '—' : `${v > 0 ? '+' : v < 0 ? '−' : '±'}${Math.abs(v * 100).toFixed(2)}`)
@@ -50,7 +51,11 @@ export default function CbondBsdlForwardRecord(): JSX.Element {
     const controller = new AbortController()
     setState({ kind: 'loading' })
     loadDataJson<CbondBsdlForwardFile>(CBOND_BSDL_FORWARD_FILE, { signal: controller.signal, fresh: attempt > 0 })
-      .then(data => { if (!controller.signal.aborted) setState({ kind: 'ready', data: { ...EMPTY, ...data } }) })
+      .then(data => {
+        if (controller.signal.aborted) return
+        const issue = decisionIssueForDisplay('cbondBsdl', data)
+        setState(issue ? { kind: 'error', invalid: true, message: issue } : { kind: 'ready', data: { ...EMPTY, ...data } })
+      })
       .catch(error => {
         if (controller.signal.aborted || isAbortError(error)) return
         if (error instanceof DataJsonError && error.status === 404) setState({ kind: 'ready', data: EMPTY })
@@ -61,7 +66,7 @@ export default function CbondBsdlForwardRecord(): JSX.Element {
 
   if (state.kind === 'loading') return <p className="ss-p" data-testid="lab-cbond-bsdl-forward-loading">前推记录读取中…</p>
   if (state.kind === 'error') {
-    return <LoadError testId="lab-cbond-bsdl-forward-error" reason="转债「模型价 + 双低」前推记录暂时取不到，请稍后重试。" detail={state.message} onRetry={retry} />
+    return <LoadError testId="lab-cbond-bsdl-forward-error" reason={state.invalid ? '前推判定与冻结记录不符，暂不展示。' : '转债「模型价 + 双低」前推记录暂时取不到，请稍后重试。'} detail={state.message} onRetry={retry} />
   }
   const { latestRanking: latest, holdings, periods, summary, current, decision, missedRankings, versusL093: vs } = state.data
   const lastExecuted = periods.at(-1)
@@ -83,7 +88,7 @@ export default function CbondBsdlForwardRecord(): JSX.Element {
         <p className="ss-p" data-testid="lab-cbond-bsdl-forward-summary">
           前推以来（{summary.from} 至 {summary.through}）：模型价 + 双低 {fmtPct(summary.strategy.total, 2)}，中证转债 {fmtPct(summary.hold.total, 2)}；
           最大回撤 {fmtPct(summary.strategy.maxDrawdown, 2)} 对 {fmtPct(summary.hold.maxDrawdown, 2)}。
-          按判定口径的当前读数（未到判定时点，不下结论）：年化多 {pp(current.excess)} 个百分点（要求至少 +2，{yes(current.O1)}）；
+          按判定口径的当前读数（{decision ? '只作参考，判定以冻结日为准' : '未到判定时点，不下结论'}）：年化多 {pp(current.excess)} 个百分点（要求至少 +2，{yes(current.O1)}）；
           回撤差 {pp(current.ddDiff)} 个百分点（不能深 3 个以上，{yes(current.O2)}）；夏普{current.sharpeDiff == null ? '月数不够，暂不比较' : `差 ${signed(current.sharpeDiff)}（不能更低，${yes(current.O3)}）`}。
         </p>
       )}

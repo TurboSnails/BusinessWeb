@@ -353,8 +353,11 @@ def build_kf(names: list[str] | None = None, verbose: bool = True) -> dict:
 # 结构审计（不计算任何因子表现统计）
 # --------------------------------------------------------------------------------------------
 def audit_kf() -> dict:
-    df = pd.read_parquet(store.market_dir(MARKET) / "portfolios.parquet")
-    out: dict = {"rows": int(len(df)), "datasets": int(df["dataset"].nunique()),
+    """包括收益和规模一致性在内的全部检查仅覆盖锁箱起点前。"""
+    df = store.read_kf()
+    dates = df["date"]
+    out: dict = {"scope": "仅锁箱起点前", "coverage": (str(dates.min().date()), str(dates.max().date())) if len(df) else None,
+                 "rows": int(len(df)), "datasets": int(df["dataset"].nunique()),
                  "duplicates": int(df.duplicated(["date", "dataset", "portfolio", "weighting"]).sum()),
                  "nan_ret": int(df["ret"].isna().sum()),
                  "ret_lt_minus_1": int((df["ret"] <= -1).sum()),
@@ -362,29 +365,37 @@ def audit_kf() -> dict:
     # 月份缺口（每个数据集 × 组合 × 加权）
     gaps = {}
     for (ds, pf, w), g in df.groupby(["dataset", "portfolio", "weighting"]):
-        m = g["date"].dt.to_period("M").sort_values()
-        holes = int((m.diff().dropna().map(lambda x: x.n) > 1).sum())
+        date = g["date"].dt
+        months = (date.year * 12 + date.month).sort_values()
+        holes = int((months.diff() > 1).sum())
         if holes:
             gaps.setdefault(ds, []).append(f"{pf}/{w}:{holes}")
     out["series_with_month_gaps"] = {k: v[:6] for k, v in gaps.items()}
     out["extreme_abs_ret_gt_100pct"] = int((df["ret"].abs() > 1).sum())
     # 一致性核对：49 行业（与 ME 十分位）用 n_firms × avg_size 加权的收益 vs Mkt-RF + RF
-    ff = df[df["dataset"] == "F-F_Research_Data_Factors"].pivot(index="date", columns="portfolio", values="ret")
-    mkt = ff["Mkt-RF"] + ff["RF"]
+    ff = df[(df["dataset"] == "F-F_Research_Data_Factors") & df["portfolio"].isin(["Mkt-RF", "RF"])]
+    out["benchmark_duplicate_keys"] = int(ff.duplicated(["date", "portfolio"]).sum())
+    mkt = pd.Series(dtype=float)
+    if not ff.empty and not out["benchmark_duplicate_keys"]:
+        factors = ff.pivot(index="date", columns="portfolio", values="ret").reindex(columns=["Mkt-RF", "RF"])
+        mkt = (factors["Mkt-RF"] + factors["RF"]).dropna()
     for ds, cols in (("49_Industry_Portfolios", None),
                      ("Portfolios_Formed_on_ME", [f"{x}-Dec" for x in range(2, 10)] + ["Lo 10", "Hi 10"])):
-        g = df[(df["dataset"] == ds) & (df["weighting"] == "vw")].copy()
-        if cols:
+        g = df[(df["dataset"] == ds) & (df["weighting"] == "vw") & df["date"].isin(mkt.index)]
+        if cols is not None:
             g = g[g["portfolio"].isin(cols)]
-        g["cap"] = g["n_firms"] * g["avg_size"]
-        agg = g.groupby("date").apply(lambda x: np.average(x["ret"], weights=x["cap"]) if x["cap"].sum() > 0
-                                      else np.nan, include_groups=False)
-        d = (agg - mkt).dropna().abs()
+        d = pd.Series(dtype=float)
+        if not g.empty and {"n_firms", "avg_size"}.issubset(g.columns):
+            g = g.assign(cap=g["n_firms"] * g["avg_size"])
+            agg = g.groupby("date").apply(lambda x: np.average(x["ret"], weights=x["cap"]) if x["cap"].sum() > 0
+                                          else np.nan, include_groups=False)
+            d = (agg - mkt).dropna().abs()
         out[f"consistency_{ds}_vs_mkt"] = {
-            "months": int(len(d)), "mean_abs_diff": round(float(d.mean()), 6),
-            "median_abs_diff": round(float(d.median()), 6), "max_abs_diff": round(float(d.max()), 6),
+            "months": int(len(d)), "mean_abs_diff": round(float(d.mean()), 6) if len(d) else None,
+            "median_abs_diff": round(float(d.median()), 6) if len(d) else None,
+            "max_abs_diff": round(float(d.max()), 6) if len(d) else None,
             "max_month": str(d.idxmax().date()) if len(d) else None,
-            "share_abs_diff_lt_0_5pct": round(float((d < 0.005).mean()), 4)}
+            "share_abs_diff_lt_0_5pct": round(float((d < 0.005).mean()), 4) if len(d) else None}
     return out
 
 

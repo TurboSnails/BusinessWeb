@@ -1,5 +1,5 @@
 import type { Forward } from './forward'
-import { factors } from './factors'
+import { factorOrder, factors } from './factors'
 
 // 中港因子前推的配对净值。
 // 新增冻结月份的记账行额外带 top_ret（前 20% 组合真实月收益）与 univ_ret（股票池真实月收益），
@@ -12,16 +12,6 @@ type Point = Forward['points'][number]
 const BASE_DATE = '2026-11-30'
 const BASE_MONTH = '2026-11'
 const TOL = 1e-8
-
-const ORDER: Record<string, { name: string; id: string; metric: string }[]> = {
-  'factorlab-cn': [
-    { name: 'cn_sue', id: 'K1', metric: 'tmu_cap' },
-    { name: 'cn_sur', id: 'K2', metric: 'tmu_cap' },
-    { name: 'turnover_vol_20d', id: 'K3', metric: 'tmu_ew' },
-    { name: 'cn_multi4', id: 'K4', metric: 'tmu_ew' },
-  ],
-  'factorlab-hk': [{ name: 'hk_vqs52', id: 'H1', metric: 'tmu_ew' }],
-}
 
 const obj = (x: unknown): Obj | null => (x !== null && typeof x === 'object' && !Array.isArray(x) ? (x as Obj) : null)
 const num = (x: unknown): number | null => (typeof x === 'number' && Number.isFinite(x) ? x : null)
@@ -81,7 +71,7 @@ export function factorPairs(key: string, raw: unknown, today: string): Forward {
   if (base.mode === 'invalid') return base
   if (base.mode === 'waiting') return {...base,
     note:'调仓期结束后，分别记录前 20% 组合和同期股票池的月收益。两者之差须与原月超额一致，只有超额的旧记录无法还原净值。'}
-  const order = ORDER[key]
+  const order = factorOrder(key)
   if (!order) return { ...base, mode: 'invalid', points: [], error: '只支持 factorlab-cn、factorlab-hk' }
   const fail = (error: string): Forward => ({ ...base, mode: 'invalid', points: [], error })
   const cands = obj(obj(raw)?.candidates) as Obj
@@ -118,7 +108,7 @@ export function factorPairs(key: string, raw: unknown, today: string): Forward {
     `配对净值取自记账行新增的两腿：前 20% 组合与同期入池股票池各自的真实月收益，按自己的候选分别逐月复利，` +
     `基点是 2026-11 月末取 1，横轴标日历月末，候选之间不混合。默认显示 ${label(def)}，已记 ${months} 个月。` +
     `局限：两腿是调仓期的毛收益，不含成本与冲击，不是可交易回测。股票池按入池证券，基准随候选口径不同（K1 K2 市值加权，其余等权）。` +
-    `只有记账时已写入两腿的月份才有净值，旧行只有超额不能补。前推只作记录，通过与否看 12 月锁箱确认` +
+    `只有记账时已写入两腿的月份才有净值，旧行只有超额不能补。前推只作记录。锁箱确认中已撤下的候选不因继续记账而恢复资格` +
     (skipped.length ? `。未能配对：${skipped.join('，')}` : '') +
     (rest.length ? `。可切换其他候选查看各自的对照` : '')
   return {

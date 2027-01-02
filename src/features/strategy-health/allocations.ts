@@ -1,6 +1,7 @@
 // 策略健康度：多资产与三地前推账本读成月度配对净值。
 // 只复利已冻结的 months[].net 月净收益，不用 readings、信号或目标权重冒充收益，缺什么就明确报错。
 import type { Forward } from './forward'
+import { threeMarketIssue } from '../../../scripts/lib/three-market-votes.mjs'
 
 type Obj = Record<string, unknown>
 type Mode = Forward['mode']
@@ -245,20 +246,8 @@ function threeMarketForward(raw: unknown, today: string): Forward {
   if (!data) return bad('账本不是对象')
   const head = headerError(data, THREE.ledger, THREE.since, today)
   if (head) return bad(head)
-  for (const key of ['rows', 'returns', 'missing'] as const) {
-    if (!Array.isArray(data[key])) return bad(`缺 ${key} 数组`)
-  }
-  for (const r of data.rows as unknown[]) {
-    const row = obj(r)
-    if (!row || !isMonth(row.month)) return bad('rows 含非法月份')
-    if (monthEnd(row.month) >= today) return bad(`rows 含未结束或未来的月份：${row.month}`)
-  }
-  for (const r of data.returns as unknown[]) {
-    const row = obj(r)
-    if (!row || !isMonth(row.month)) return bad('returns 含非法月份')
-    if (!obj(row.weights)) return bad(`returns ${row.month} 缺目标权重`)
-    if (row.month > today.slice(0, 7)) return bad(`returns 含未来月份：${row.month}`)
-  }
+  const issue = threeMarketIssue(data, today)
+  if (issue) return bad(issue)
   const frozen = (data.rows as unknown[]).length
   return result(
     'restricted',

@@ -60,6 +60,12 @@ describe('月底换档提示', () => {
     expect(monthEndOutlook(recovering, 'neutral', NOW)).toMatchObject({ direction: 'up', to: 'lean-offense' })
   })
 
+  it('当日读数不完整或尚未生成时，不能给出月末降档预估', () => {
+    for (const patch of [{ status: 'partial' }, { generatedAt: '2026-12-22T04:01:00Z' }]) {
+      expect(monthEndOutlook({ ...file(), ...patch }, 'lean-offense', NOW).status).toBe('unknown')
+    }
+  })
+
   it('过期、缺失、跨月或没有正式档位都不下结论', () => {
     const cases: [CompositeFile | null, TierId | null, Date][] = [
       [null, 'lean-offense', NOW], [file(), null, NOW],
@@ -104,7 +110,7 @@ describe('月底换档提示', () => {
   })
 
   it('正式档位只认上月底定的、未过期的', () => {
-    const data = combinedStrategyFixture()
+    const data = combinedStrategyFixture({ generatedAt: '2026-12-01T06:00:00Z' })
     data.current.official = { month: '2026-11', tier: 'lean-offense', previousTier: 'lean-offense' }
     const freshness = { stale: false, partial: false } as LoadedStrategy['freshness']
     expect(officialTier({ data, freshness }, '2026-12-22')).toBe('lean-offense')

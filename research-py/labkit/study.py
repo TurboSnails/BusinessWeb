@@ -27,13 +27,15 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from . import doctor, inputs, registry
+from . import doctor, inputs, registry, replication
 from .closure import FLOW_DIRS, FLOW_FILES, KERNEL, PRICE_READER, changed_files, hashes, import_closure, protected_files
 from .errors import FrozenViolation, LabError, NotFrozen, Refused, ReplicationMismatch
 from .hygiene import crowded, hygiene, tracked_names
 from .inputs import sha256_file, to_days, write_atomic, write_json
 from .registry import Lab, git
-from .types import Basis, Check, CheckResult, Result, StudySpec, Verdict
+from .replica_nav import compare_nav
+from .types import Basis, Check, CheckResult, Result, StudySpec, Verdict, valid_tolerance
+from .variant_windows import validate_variant_window
 
 TEMPLATES = Path(__file__).parent / "templates"
 PLACEHOLDER = re.compile(r"【待填[^】]*】")
@@ -47,8 +49,8 @@ VARIANTS = {"cost2x": "成本翻倍", "late": "晚一期", "drop_best_year": "�
             "from2015": "2015 年起", "from2020": "2020 年起", "from2023": "2023 年起", "gfc": "2008 年危机（2007-10 至 2009-03）"}
 BLIND_SPOTS = ("输入的可知时间是否如实申报（要人工对照输入锁里的出处）", "样本是否漏掉已消失的标的（体检只看申报的等级）",
                "数据商事后有没有改过历史数值", "定规则之前是否已经看过这段数据",
-               "parse 里的跨行计算有没有用到未来（检查时只提醒，不能证明）",
-               "只在极少数决策日发生的偷看（前视检查只抽约 10 个切点，可能漏掉）")
+               "parse 里的跨行计算有没有用到未来（静态检查只能拦截部分写法）",
+               "极少数决策日发生的前视仍可能漏检，例如未来数据变化没有改变被比较的字段、目标或策略状态")
 MARKET_CLOCK = {"CN": ("Asia/Shanghai", 15), "HK": ("Asia/Hong_Kong", 16), "US": ("America/New_York", 16)}
 BOOTSTRAP_DRAWS = 2000
 BASIS_HINT = "填 price 或 total（含息），没有基准写 不适用"        # 不改就过不了体检
@@ -206,7 +208,7 @@ def new(lab: Lab, slug: str, *, title: str, market: str, kind: str, engine: str,
     rows, _ = registry.load(lab)
     screening = registry.screen(rows, title=title, market=market, method=method, confirm=confirm if seen_data else 0,
                                 today=today, lab=lab)
-    _refuse_conflicts(screening, not_variant_of, exception, reason)
+    registry.ConflictReview(not_variant_of, exception, reason).check(screening)
 
     id = f"L-{registry.next_number(lab, lab.ledger.read_text(encoding='utf-8')):03d}"
     meta = {"schema": 1, "id": id, "registered": False, "slug": slug, "date": today.isoformat(), "title": title, "market": market,
@@ -218,6 +220,8 @@ def new(lab: Lab, slug: str, *, title: str, market: str, kind: str, engine: str,
     entry = "run.py" if engine == "custom" else "study_def.py"
     core = CORE_METRICS["trades" if engine == "custom" else "nav"]
     words = {**{k: str(v) for k, v in meta.items()}, "entry": "study.json 的 custom" if engine == "custom" else entry,
+             "decision_line": ("【待填：把本行换成「- 首次决策日：YYYY-MM-DD」，填首次给出目标的日期，"
+                               "与 expected_first_decision 一致】\n\n" if engine == "labkit" else ""),
              "required": "、".join(core)}
     folder.mkdir(parents=True)
     for template, target in (("PLAN.md", plan), (entry, entry), ("replicate.py", "replicate.py")):
@@ -225,28 +229,6 @@ def new(lab: Lab, slug: str, *, title: str, market: str, kind: str, engine: str,
         write_atomic(folder / target, re.sub(r"\{\{(\w+)\}\}", lambda m: words[m.group(1)], text))
     write_json(folder / "study.json", meta)
     return open_study(lab, folder), screening
-
-
-def _refuse_conflicts(s: registry.Screening, not_variant_of: Sequence[str], exception: Sequence[str], reason: str) -> None:
-    def show(rows):
-        return "\n".join(f"  {r['id']}  {r['date']}  {r['market']}  {r['verdict']}  {r['title'][:50]}" for r in rows)
-
-    handled = {*not_variant_of, *exception}
-    blocking = [r for r in s.blocking if r["id"] not in exception]
-    possible = [r for r in s.possible if r["id"] not in handled]
-    if blocking:
-        ids = ",".join(r["id"] for r in blocking)
-        raise Refused(f"同一市场、同一方法在 {registry.COOLDOWN_DAYS} 天内刚判过不通过：\n{show(blocking)}\n"
-                      f"换个想法，或等冷却期过；确实要破例就加 --exception {ids} --reason \"破例理由\"")
-    if possible:
-        ids = ",".join(r["id"] for r in possible)
-        raise Refused(f"下面这些近期不通过的旧研究题目很像，可能冲突：\n{show(possible)}\n"
-                      f"读过之后确认不是同一个想法，就加 --not-variant-of {ids} --reason \"区别在哪\"")
-    if s.quota_full and "quota" not in exception:
-        raise Refused(f"这个市场本季度的确认名额已用 {s.used} 个，上限 {s.quota} 个；只能登记为探索：改成 --kind explore，"
-                      "或加 --exception quota --reason \"破例理由\"")
-    if handled and not reason.strip():
-        raise Refused("用了 --not-variant-of 或 --exception 就要用 --reason 写明理由，会存进 study.json")
 
 
 # ---------------------------------------------------------------- 读研究定义
@@ -288,8 +270,8 @@ def _custom_settings(study: Study) -> dict[str, Any]:
         except TypeError as e:
             raise LabError('custom.basis 要写全，例如 {"years": "calendar", "periods_per_year": 252, "excess_over": "zero"}') from e
     tol = c.get("replicate_tol")
-    if not isinstance(tol, (int, float)) or tol < 0:
-        raise LabError("custom.replicate_tol 要写一个不小于 0 的数：第二份计算允许差多少")
+    if not valid_tolerance(tol):
+        raise LabError("custom.replicate_tol 要写一个有限的非负数：第二份计算允许差多少")
     try:
         checks = tuple(Check(**x) for x in c.get("checks", []))
     except TypeError as e:
@@ -359,6 +341,8 @@ def _definition(study: Study, frozen: Mapping[str, Any] | None = None) -> tuple[
     if frozen is not None and frozen.get("schema", 1) >= 2:
         saved = frozen["definition"]
         checks = tuple(Check(**item) for item in saved["checks"])
+        if not valid_tolerance(saved.get("replicate_tol")):
+            raise Refused("冻结记录里的复算容差 replicate_tol 无效，须是有限的非负数")
         return _checked_grades(checks), saved["replicate_tol"]
     if study.custom:
         c = _custom_settings(study)
@@ -416,6 +400,8 @@ class CheckReport:
     reminders: list[str] = field(default_factory=list)               # 不挡流程，但要让人看见
     doctor: dict[str, list[dict]] = field(default_factory=dict)      # 表名 → 体检项
     definition: tuple[tuple[Check, ...], float] | None = None
+    market_clock: dict[str, str | int] | None = None
+    decision_dates: dict[str, str | None] | None = None
 
     def text(self) -> str:
         """只有通过与否、第一个不一致的日期和要改的地方；不含任何收益、净值或信号次数。"""
@@ -508,6 +494,14 @@ def _check(study: Study, kernel: Kernel, frozen: Mapping[str, Any] | None = None
     out.problems += import_closure(study.entry, study.lab.root).problems
     out.problems += hygiene(study)
     try:
+        if not study.custom:
+            # _definition 会导入研究模块。先静态检查，避免执行含有已知前视操作的解析代码。
+            from .lookahead import check_parse_source
+
+            parse_problems, _ = check_parse_source(study.entry, study.lab.root)
+            if parse_problems:
+                out.problems.extend(parse_problems)
+                return out
         with inputs.linked_inputs(study.dir) as folder:
             out.definition = _definition(study, frozen)
             _p_value_metrics(study, out.definition[0], frozen)
@@ -537,17 +531,57 @@ def _error_place(study: Study, e: Exception) -> str:
     return f"{place}{type(e).__name__}：{str(e)[:200]}"
 
 
+def _market_clock(panel) -> dict[str, str | int]:
+    from .align import _cutoffs
+
+    _cutoffs(panel.calendar, panel.meta.close_time)
+    return {"tz": panel.meta.tz, "close_time_ns": panel.meta.close_time.value}
+
+
+def _check_plan_decision(plan: Path, expected: str | None) -> None:
+    """只认独立的日期声明，不从旧方案的自由文本或首次成交日期推断决策日。"""
+    # Markdown 加粗标签、行内代码日期和有序列表同样是独立声明，不能因为排版跳过核对。
+    text = re.sub(r"(\*\*|__|`)([^\n]+?)\1", r"\2", plan.read_text(encoding="utf-8"))
+    text = re.sub(r"([*_])首次决策日\1", "首次决策日", text)
+    declared = re.findall(r"^[ \t]*(?:(?:[-*+]|\d+[.)])[ \t]+)?首次决策日[ \t]*[：:](.*)$", text, re.M)
+    # 表格中只认首列字段和紧邻的日期列，忽略备注列及正文中提到的决策日。
+    declared.extend(re.findall(r"^[ \t]*\|?[ \t]*首次决策日[ \t]*\|([^|\n]*)", text, re.M))
+    if not declared:
+        return
+    if len(declared) != 1:
+        raise Refused(f"{plan.name} 中首次决策日重复，请只保留一行")
+    day = declared[0].strip()
+    try:
+        if date.fromisoformat(day).isoformat() != day:
+            raise ValueError
+    except ValueError:
+        raise Refused(f"{plan.name} 的首次决策日请单独写成 YYYY-MM-DD 的真实日期") from None
+    if day != expected:
+        raise Refused(f"{plan.name} 的首次决策日为 {day}，与 expected_first_decision（{expected or '未声明'}）不一致")
+
+
 def _check_labkit(study: Study, kernel: Kernel, folder: Path, out: CheckReport) -> None:
     spec = load_spec(study.entry)
-    raw = spec.parse({name: folder / name for name in inputs.read_lock(study.dir)})
-    panel = spec.build_panel(raw)
+    _check_plan_decision(study.plan, spec.expected_first_decision)
+    paths = {name: folder / name for name in inputs.read_lock(study.dir)}
+    raw = spec.parse(paths.copy())
+    # 研究代码可能原地填补、平移或删除列。体检与各次截断都必须从 parse 原表开始。
+    panel = spec.build_panel({name: table.copy() for name, table in raw.items()})
+    out.market_clock = _market_clock(panel)
     out.doctor = _doctor(study, raw, panel)
     hindsight = [n for n, f in panel.features.items() if f.hindsight]
     if hindsight:
         out.problems.append(f"特征 {hindsight} 标了 hindsight（事后才知道），新研究不能用；换成当时可知的数据")
-    for path in import_closure(study.entry, study.lab.root).files:
-        out.problems += [f"{path.name}：{p}" for p in kernel.check_strategy_source(path)]
-    report = kernel.check_study(study.entry, raw)
+    del panel
+    if spec.extra is not None:
+        out.not_done.append("前视重放未覆盖 extra 的事后指标和 rerun 的目标生成过程。若用于模拟交易，须另核对每个决策日可知的信息。")
+    source_problems = [f"{path.name}：{problem}" for path in import_closure(study.entry, study.lab.root).files
+                       for problem in kernel.check_strategy_source(path)]
+    if source_problems:
+        out.problems.extend(source_problems)
+        return
+    report = kernel.check_study(study.entry, raw, parse_paths=paths)
+    out.decision_dates = getattr(report, "decision_dates", None)
     out.reminders += getattr(report, "notes", ())
     if report.status == "lookahead":
         out.problems.append(f"前视：改动某天之后的数据，之前的结果跟着变；第一个不一致的日期 {report.first_bad_date}（{report.what} {report.name}）。"
@@ -557,8 +591,9 @@ def _check_labkit(study: Study, kernel: Kernel, folder: Path, out: CheckReport) 
 
 
 # ---------------------------------------------------------------- 登记
-def _over_quota_allowed(study: Study) -> bool:
-    return "quota" in study.meta.get("exception", ()) and bool(study.meta.get("reason", "").strip())
+def _review(study: Study) -> registry.ConflictReview:
+    m = study.meta
+    return registry.ConflictReview(m.get("not_variant_of", ()), m.get("exception", ()), m.get("reason", ""))
 
 
 def register(study: Study) -> str:
@@ -566,11 +601,11 @@ def register(study: Study) -> str:
     m = study.meta
     with study_lock(study):
         frozen = (study.dir / "FREEZE.json").exists()
-        day = date.today().isoformat() if m["confirm"] else m["date"]
+        day = date.today().isoformat()
         entry = registry.Entry(study.dir.name, study.plan.name, day, m["title"], m["market"],
                                m["method"], m["data_note"], m["confirm"], m["explore"],
                                seen_data=m.get("seen_data", True))
-        id = registry.register(study.lab, entry, frozen=frozen, allow_over_quota=_over_quota_allowed(study))
+        id = registry.register(study.lab, entry, frozen=frozen, review=_review(study))
         if id != m["id"] or not m["registered"]:
             text = study.plan.read_text(encoding="utf-8")
             write_atomic(study.plan, re.sub(r"(登记编号：)L-\d+", rf"\g<1>{id}", text, count=1))
@@ -631,17 +666,25 @@ def _inspect(study: Study, kernel: Kernel, revisions: list[dict], first_commit: 
         if registry.own_row(study.lab, study.dir.name, committed=True) != registry.own_row(study.lab, study.dir.name):
             raise Refused("本项登记簿记录尚未提交，请先提交研究目录和对应登记行")
         if _historical_confirmation(study):
-            registry.check_rollover(study.lab, study.dir.name, allow_over_quota=_over_quota_allowed(study))
+            registry.check_rollover(study.lab, study.dir.name, allow_over_quota="quota" in _review(study).exception)
     report = _check(study, kernel)
     if report.problems:
         raise Refused("检查没过，不能冻结：\n" + report.text())
     assert report.definition is not None
     checks, tol = report.definition
+    definition = {"checks": [asdict(check) for check in checks], "replicate_tol": tol,
+                  "p_value_metrics": list(_p_value_metrics(study, checks))}
+    if report.market_clock is not None:
+        definition["market_clock"] = report.market_clock
+    if report.decision_dates is not None:
+        definition["decision_dates"] = report.decision_dates
+    if study.meta["kind"] == "confirm":
+        nav = not study.custom or _custom_settings(study)["output"] == "nav"
+        definition["replication"] = replication.contract(checks, nav=nav)
     head = git(study.lab.root, "rev-parse", "HEAD").strip()
     return {"schema": 2, "id": study.id, "frozen_at": _now(), "commit": head, "first_commit": first_commit or head,
             "protected": protected, "recorded": recorded, "revisions": revisions, "versions": _versions(),
-            "definition": {"checks": [asdict(check) for check in checks], "replicate_tol": tol,
-                           "p_value_metrics": list(_p_value_metrics(study, checks))},
+            "definition": definition,
             "check": {"not_done": report.not_done, "doctor": report.doctor, "reminders": report.reminders}}
 
 
@@ -773,11 +816,25 @@ class _Context:
         return self.kernel.run_targets(targets, self.panel, cfg, start=start or self.spec.start, end=end or self.spec.end)
 
 
-def _run_labkit(study: Study, kernel: Kernel, folder: Path) -> Outcome:
+def _run_labkit(study: Study, kernel: Kernel, folder: Path, frozen: dict) -> Outcome:
+    from .lookahead import check_first_decision, decision_dates
+
     spec = load_spec(study.entry)
     panel = spec.build_panel(spec.parse({name: folder / name for name in inputs.read_lock(study.dir)}))
     cfg = spec.config(panel)
     main = kernel.run(spec.strategy(), panel, cfg, start=spec.start, end=spec.end)
+    decisions = dict(zip(main.decisions["decided_on"], main.decisions["target"]))
+    check_first_decision(decisions, spec.expected_first_decision)
+    # 旧冻结没有基线日期，仍按其已有声明检查。新冻结同时防止调用和目标相互替代。
+    definition = frozen.get("definition", {})
+    if "decision_dates" in definition:
+        expected = definition["decision_dates"]
+        actual = decision_dates(decisions)
+        if not isinstance(expected, dict) or expected.keys() != actual.keys():
+            raise Refused("冻结记录缺少完整的首次决策日期")
+        for name, label in (("first_call", "首次调用"), ("first_target", "首次目标")):
+            if expected[name] != actual[name]:
+                raise Refused(f"{label}日期与冻结重放不符，预期 {expected[name] or '无'}，实际 {actual[name] or '无'}")
     bench = kernel.run_targets(spec.benchmark(panel), panel, cfg, start=spec.start, end=spec.end)
     rep = kernel.robust_report(spec, panel, main, bench, cfg, run=kernel.run, run_targets=kernel.run_targets, seed=cfg.seed)
     metrics, missing = dict(rep.metrics), dict(rep.missing)
@@ -842,13 +899,20 @@ def _run_custom(study: Study, folder: Path, p_value_metrics: Sequence[str] = ())
                 continue
             if kind == "trades":
                 table = _read_output(out / name, ("entry_date", "exit_date", "asset", "net_ret"), ("entry_date", "exit_date"))
-                got, lacking = _trade_metrics(table, segments=variant is None)
             else:
                 table = _read_output(out / name, ("date", "nav", "bench_nav"), ("date",))
+            validate_variant_window(kind, variant or "main", tables.get(f"{kind}.csv", table), table)
+            if kind == "trades":
+                got, lacking = _trade_metrics(table, segments=variant is None)
+                if variant == "late":
+                    notes.append("晚一期逐笔表没有信号编号，须人工核对延后成交与原信号是否一一对应。")
+            else:
                 got, lacking = _nav_metrics(table, settings["basis"], segments=variant is None)
             metrics |= {k + suffix: v for k, v in got.items()}
             missing |= {k + suffix: v for k, v in lacking.items()}
             tables[name] = table
+        if any(value is not None and not _valid_p(value) for value in p_values.values()):
+            raise LabError("p-values.json 的原始 p 值必须是 0 到 1 的有限数或 null")
         if metrics.keys() & p_values.keys():
             raise LabError("p-values.json 中的指标名与已有运行指标重复")
         metrics.update(p_values)
@@ -885,7 +949,7 @@ def _nav_metrics(table: pd.DataFrame, basis: Basis, *, segments: bool) -> tuple[
 
 
 def _trade_metrics(table: pd.DataFrame, *, segments: bool) -> tuple[dict, dict]:
-    """逐笔净收益的统一口径：先按进场日平均，再检验，免得同一天的几十笔被当成独立样本。"""
+    """描述统计按笔计。t 值和自助检验先按进场日平均，避免把同一天的交易当成独立样本。"""
     from . import inference
     from .robust import GFC
 
@@ -955,7 +1019,7 @@ def run(study: Study, kernel: Kernel) -> dict:
                     names = _p_value_metrics(study, _definition(study, frozen)[0], frozen)
                     got = _run_custom(study, folder, names)
                 else:
-                    got = _run_labkit(study, kernel, folder)
+                    got = _run_labkit(study, kernel, folder, frozen)
             private_metrics = {}
             metrics = _clean(got.metrics, got.missing)
             if study.private:
@@ -973,14 +1037,20 @@ def run(study: Study, kernel: Kernel) -> dict:
             if private_metrics:
                 write_json(series / "private-metrics.json", {"metrics": private_metrics})
             _, recorded, _ = protected_files(study)
-            log |= {"status": "ok", "results_sha256": sha256_file(target / "results.json")}
+            # 复算和判定必须对应当次实际写出的表，尤其是含首次目标日期的决策表。
+            artifacts = [*got.tables]
+            if private_metrics:
+                artifacts.append("private-metrics.json")
+            success = {**log, "status": "ok", "results_sha256": sha256_file(target / "results.json"),
+                       "replication_log": True, "series_sha256": {name: sha256_file(series / name) for name in artifacts}}
             write_json(target / "run-meta.json", {
-                **log, "started_at": started, "seconds": round((datetime.now() - clock).total_seconds(), 1), "versions": _versions(),
+                **success, "started_at": started, "seconds": round((datetime.now() - clock).total_seconds(), 1), "versions": _versions(),
                 "seed": got.seed, "flags": list(got.flags), "notes": list(got.notes), "missing": got.missing,
                 "private_metrics": sorted(private_metrics), "inputs": {k: e["sha256"] for k, e in inputs.read_lock(study.dir).items()},
                 "protected": frozen["protected"], "recorded": recorded,
                 "unfrozen": frozen["unfrozen"],
                 "kernel_changed": sorted(k for k in recorded if recorded[k] != frozen["recorded"].get(k))})
+            log = success
         finally:
             _log(study, log)
         _require_clean(study)
@@ -998,7 +1068,34 @@ def _require_clean(study: Study) -> None:
         raise Refused("结果已写好，但有不该入库的内容，先处理再提交：\n  " + "\n  ".join(problems))
 
 
-def _latest_run(study: Study) -> tuple[int, dict]:
+def _series_manifest(record: dict, run_meta: dict, meta: dict, private: bool) -> dict[str, str] | None:
+    """本项判定与同批 Holm 共用。旧版无清单返回空字典，清单损坏返回 None。"""
+    if not isinstance(run_meta, dict):
+        return None
+    if "series_sha256" not in record and "series_sha256" not in run_meta:
+        return {}
+    series = record.get("series_sha256")
+    if not isinstance(series, dict) or series != run_meta.get("series_sha256"):
+        return None
+    if meta["engine"] == "custom":
+        kind = meta["custom"]["output"]
+        if kind not in ("nav", "trades"):
+            return None
+        required = {f"{kind}.csv"}
+        optional = {f"{kind}-cost2x.csv", f"{kind}-late.csv"}
+    else:
+        required = {"nav.csv", "decisions.csv", "trades-ledger.csv"}
+        optional = {"variants.csv"}
+    if private:
+        optional.add("private-metrics.json")
+    if not required <= series.keys() <= required | optional:
+        return None
+    if any(not isinstance(sha, str) or not re.fullmatch(r"[a-f0-9]{64}", sha) for sha in series.values()):
+        return None
+    return series
+
+
+def _latest_run(study: Study, *, check_series: bool = True) -> tuple[int, dict]:
     """当前冻结版本下最近一次成功的运行。"""
     freeze_sha = sha256_file(study.dir / "FREEZE.json")
     ok = [r for r in _runs(study) if r["status"] == "ok" and r["freeze"] == freeze_sha]
@@ -1008,13 +1105,24 @@ def _latest_run(study: Study) -> tuple[int, dict]:
     path = study.dir / f"runs/{n}/results.json"
     if not path.exists() or sha256_file(path) != ok[-1]["results_sha256"]:
         raise FrozenViolation(f"runs/{n}/results.json 被改过或不见了；用 git 找回，或重新 run 一次")
+    if not check_series:  # 换机时用原始快照重算公开汇总，不依赖本机私有产物。
+        return n, ok[-1]
+    meta_path = path.with_name("run-meta.json")
+    run_meta = _read_json(meta_path) if meta_path.is_file() else {}
+    series = _series_manifest(ok[-1], run_meta, study.meta, study.private)
+    if series is None:
+        raise FrozenViolation(f"第 {n} 次运行的时序清单不完整或与运行记录不一致，请恢复原件或重新 run")
+    for filename, digest in series.items():
+        source = _series_dir(study, n) / filename
+        if not source.is_file() or sha256_file(source) != digest:
+            raise FrozenViolation(f"第 {n} 次运行的 {filename} 被改过或缺失，请恢复本机原件或重新 run")
     return n, ok[-1]
 
 
 def recompute(study: Study, kernel: Kernel) -> tuple[int, list[str]]:
     """换电脑时用：重算最近一次成功的运行，只比不写。返回（比了几个数，对不上的指标名）。"""
     with study_lock(study):
-        n, _ = _latest_run(study)
+        n, _ = _latest_run(study, check_series=False)
         old = _read_json(study.dir / f"runs/{n}/results.json")["metrics"]
         with inputs.linked_inputs(study.dir) as folder:
             if study.custom:
@@ -1022,7 +1130,7 @@ def recompute(study: Study, kernel: Kernel) -> tuple[int, list[str]]:
                 names = _p_value_metrics(study, _definition(study, frozen)[0], frozen)
                 got = _run_custom(study, folder, names)
             else:
-                got = _run_labkit(study, kernel, folder)
+                got = _run_labkit(study, kernel, folder, read_freeze(study))
         mine = _clean(got.metrics, got.missing)
 
     def same(a, b):
@@ -1112,15 +1220,18 @@ def replicate(study: Study) -> dict:
         _independent(study, script)
         main, hidden = _all_metrics(study, n)
         nav_path = _series_dir(study, n) / "nav.csv"
-        main_nav = pd.read_csv(nav_path, parse_dates=["date"]).set_index("date")["nav"] if nav_path.exists() else None
+        main_nav = pd.read_csv(nav_path, parse_dates=["date"]).set_index("date") if nav_path.exists() else None
+        attempt = 1 + sum(r["n"] == n and r["status"] == "replicating" for r in _runs(study))
+        log = {"n": n, "freeze": record["freeze"], "at": _now(), "attempt": attempt}
+        _log(study, {**log, "status": "replicating"})
         used = hashes(_replica_files(study), study.lab.root)
         with inputs.linked_inputs(study.dir) as folder, tempfile.TemporaryDirectory(prefix="labkit-replica-") as tmp:
-            _, tol = _definition(study, frozen)
+            checks, tol = _definition(study, frozen)
             out = Path(tmp) / "replica.json"
             with _hidden_results(study):
                 _script(study, script, folder, out, cwd=Path(tmp))
             second = _read_replica(out)
-            second_nav = _read_output(Path(tmp) / "nav.csv", ("date", "nav"), ("date",)).set_index("date")["nav"] \
+            second_nav = _read_output(Path(tmp) / "nav.csv", ("date", "nav"), ("date",)).set_index("date") \
                 if (Path(tmp) / "nav.csv").exists() else None
 
         unknown = sorted(set(second) - set(main))
@@ -1138,26 +1249,23 @@ def replicate(study: Study) -> dict:
             if diff is None or diff > tol:
                 bad.append((math.inf if diff is None else diff, f"{name} 差 {'算不出' if diff is None else format(diff, '.6g')}"
                             + ("" if name in hidden else f"（主 {a}，复算 {value}）")))
-        nav = None
-        if second_nav is not None:
-            if main_nav is None:
-                raise LabError("replicate.py 写了 nav.csv，但主结果没有逐日净值可比；删掉它")
-            if not second_nav.index.equals(main_nav.index):
-                bad.append((math.inf, f"逐日净值的日期对不上：主 {len(main_nav)} 天，复算 {len(second_nav)} 天"))
-            else:
-                gap = (second_nav - main_nav).abs()
-                nav = {"days": len(gap), "max_diff": float(gap.max())}
-                write_atomic(study.dir / f"local/runs/{n}/replicate-diff.csv", gap.rename("diff").to_csv())
-                if not gap.max() <= tol:
-                    bad.append((float(gap.max()), f"逐日净值最大差 {gap.max():.6g}，在 {gap.idxmax().date()}"))
+        nav, nav_bad = compare_nav(main_nav, second_nav, tol, study.dir / f"local/runs/{n}/replicate-diff.csv")
+        extra, gate_bad = replication.compare_gates(main, second, checks, tol, quarterly=_historical_confirmation(study))
+        bad.extend(nav_bad)
+        bad.extend(gate_bad)
         numbers = [c["diff"] for c in compared.values() if c["diff"] is not None] + ([nav["max_diff"]] if nav else [])
-        result = {"ok": not bad, "at": _now(), "tol": tol, "max_diff": max(numbers, default=None), "compared": compared, "nav": nav,
+        numbers.extend(d for d in extra["derived_diff"].values() if d is not None)
+        result = {"ok": not bad, "at": _now(), "attempt": attempt, "tol": tol, "max_diff": max(numbers, default=None),
+                  "compared": compared, "nav": nav, "derived_diff": extra["derived_diff"],
                   "replicate_files": used, "results_sha256": record["results_sha256"]}
-        write_json(study.dir / f"runs/{n}/replicate.json", result)
+        result["coverage"] = replication.coverage(frozen, checks, result)
+        path = study.dir / f"runs/{n}/replicate.json"
+        write_json(path, result)
         if bad:
             bad.sort(key=lambda x: x[0], reverse=True)
             raise ReplicationMismatch(f"两份计算对不上（允许差 {tol:g}），不能判定：\n  " + "\n  ".join(t for _, t in bad)
                                       + "\n先查清哪一份错：主实现有错走 amend；复算有错，把差异和预注册原文交回写它的人改")
+        _log(study, {**log, "status": "replicated", "at": result["at"], "replicate_sha256": sha256_file(path)})
         return {"n": n, **result}
 
 
@@ -1176,7 +1284,7 @@ def _replica_changed(study: Study, replica: Mapping[str, Any]) -> list[str]:
     if not script.is_file():
         return [script.name]
     now = hashes(_replica_files(study), study.lab.root)
-    then = replica.get("replicate_files") or {f"{study.rel}/replicate.py": replica["replicate_sha256"]}      # 旧记录只有脚本自己
+    then = replica.get("replicate_files") or {f"{study.rel}/replicate.py": replica.get("replicate_sha256")}  # 旧记录只有脚本自己
     return [Path(n).name for n in sorted(now.keys() | then.keys()) if now.get(n) != then.get(n)]
 
 
@@ -1210,16 +1318,16 @@ def _not_done(study: Study, frozen: dict, meta: dict, replica: dict, results: Se
         reasons.setdefault(why, []).append(name)
     out += [f"{'、'.join(names[:4])}{' 等 ' + str(len(names)) + ' 项' if len(names) > 4 else ''}：{why}" for why, names in reasons.items()]
     gate_names = {x for r in results for x in (r.check.lhs, r.check.rhs) if isinstance(x, str)}
-    covered = set(replica["compared"])
+    covered = set(replica["compared"]) | set(replica.get("derived_diff", {}))
     covered |= {HOLM_PREFIX + name for name in replica["compared"]}
-    for diff, part in (("x.cagr_pp", "cagr"), ("x.dd_worse_pp", "maxdd"), ("x.sharpe", "sharpe")):      # 两边都比过，差值就不用再比
-        covered |= {diff + n.removeprefix(f"s.{part}") for n in covered
-                    if re.match(rf"s\.{part}(@|$)", n) and "b" + n[1:] in covered}
     alone = sorted(gate_names - covered)
     if alone:
         out.append(f"第二份计算没有覆盖这些门槛用到的数：{'、'.join(alone)}")
-    if replica["nav"] is None and not (study.custom and _custom_settings(study)["output"] == "trades"):
-        out.append("第二份计算没有给逐日净值，只比了汇总数")
+    if not study.custom or _custom_settings(study)["output"] == "nav":
+        if replica["nav"] is None:
+            out.append("第二份计算没有给逐日净值，只比了汇总数")
+        elif "bench_nav" not in replica["nav"].get("columns", []):
+            out.append("逐日只比了策略净值，未核对基准净值")
     return out + [f"程序查不出：{x}" for x in BLIND_SPOTS]
 
 
@@ -1236,28 +1344,33 @@ def _replica_evidence(path: Path) -> dict | None:
     return {**replica, "evidence_sha256": hashlib.sha256(raw).hexdigest()}
 
 
-def _replicated_run(study: Study) -> tuple[int, dict, dict]:
-    n, record = _latest_run(study)
+def _checked_replica(study: Study, n: int, record: dict, frozen: dict) -> dict:
     replica = _replica_evidence(study.dir / f"runs/{n}/replicate.json")
     if not replica or replica.get("results_sha256") != record["results_sha256"]:
         raise Refused("最近一次运行还没有复算；先跑 replicate")
     changed = _replica_changed(study, replica)
     if changed:
         raise Refused(f"复算之后 {'、'.join(changed)} 又改过；重新跑 replicate")
-    if not replica["ok"]:
+    if replica.get("ok") is not True:
         raise Refused("第二份计算与主结果对不上，复算没过就不能判定；先查清差异，再跑 replicate")
-    return n, record, replica
+    _, tol = _definition(study, frozen)
+    if not valid_tolerance(replica.get("tol")) or replica["tol"] != tol:
+        raise Refused("复算容差与冻结记录不一致，请重新复算")
+    replication.audit_record(record, replica["evidence_sha256"], _runs(study))
+    if not set(required_metrics(study)) <= set(replica.get("compared", {})):
+        raise Refused("复算记录不含必要汇总指标，请重新复算")
+    return replica
 
 
 def _valid_p(value: Any) -> bool:
     return type(value) in (float, int) and 0 <= value <= 1
 
 
-def _public_replica_p(raw: bytes, record: dict, replica: dict, names: tuple[str, ...], tol: float) -> dict[str, float]:
+def _public_replica_p(raw: bytes, record: dict, replica: dict, names: tuple[str, ...], tol: float) -> dict[str, tuple[float, float]]:
     """只取与本次主结果一致、且满足冻结容差的独立复算值。"""
     if hashlib.sha256(raw).hexdigest() != record["results_sha256"]:
         raise FrozenViolation("计算结果与运行记录的哈希不一致")
-    if replica.get("tol") != tol:
+    if not valid_tolerance(tol) or not valid_tolerance(replica.get("tol")) or replica["tol"] != tol:
         raise Refused("复算容差与冻结记录不一致，请重新复算")
     metrics = json.loads(raw)["metrics"]
     found = {}
@@ -1266,7 +1379,7 @@ def _public_replica_p(raw: bytes, record: dict, replica: dict, names: tuple[str,
         second = comparison.get("second")
         if (_valid_p(primary) and _valid_p(second) and comparison.get("main") == primary
                 and abs(primary - second) <= tol):
-            found[name] = float(primary)
+            found[name] = (float(primary), float(second))
     return found
 
 
@@ -1294,7 +1407,7 @@ def _committed_replica_matches(lab: Lab, revision: str, folder: str, meta: dict,
         return not _replica_changed(Study(Lab(root), root / folder, meta), replica)
 
 
-def _committed_holm_source(lab: Lab, member: registry.Confirmation, revision: str) -> tuple[tuple[str, ...], dict[str, float], dict]:
+def _committed_holm_source(lab: Lab, member: registry.Confirmation, revision: str) -> tuple[tuple[str, ...], dict[str, tuple[float, float]], dict]:
     """从同一个 Git 版本读取同批研究。主结果未提交或复算尚未完成时，该项仍然占位。"""
     folder = f"docs/research/{member.folder}"
 
@@ -1305,7 +1418,11 @@ def _committed_holm_source(lab: Lab, member: registry.Confirmation, revision: st
         return data
 
     def matches(files: dict[str, str]) -> bool:
-        return all(hashlib.sha256(read(name)).hexdigest() == sha for name, sha in files.items())
+        for name, digest in files.items():
+            data = registry.committed_bytes(lab, revision, name)
+            if data is None or hashlib.sha256(data).hexdigest() != digest:
+                return False
+        return True
 
     meta = json.loads(read(f"{folder}/study.json"))
     if (meta["id"] != member.id or meta["market"] != member.market or meta["confirm"] != member.count
@@ -1319,22 +1436,33 @@ def _committed_holm_source(lab: Lab, member: registry.Confirmation, revision: st
     definition = frozen["definition"]
     names = tuple(definition["p_value_metrics"])
     lines = read(f"{folder}/runs.jsonl").splitlines()
-    runs = (json.loads(line) for line in reversed(lines) if line.strip())
-    record = next((r for r in runs if r["status"] == "ok" and r["freeze"] == digest), None)
+    runs = [json.loads(line) for line in lines if line.strip()]
+    record = next((r for r in reversed(runs) if r["status"] == "ok" and r["freeze"] == digest), None)
     if not record or len(names) != member.count:
         return names, {}, {}
     run = f"{folder}/runs/{record['n']}"
     evidence = read(f"{run}/replicate.json")
     replica = json.loads(evidence)
+    replication.audit_record(record, hashlib.sha256(evidence).hexdigest(), runs)
     if (replica.get("ok") is not True or replica.get("results_sha256") != record["results_sha256"]
             or not _committed_replica_matches(lab, revision, folder, meta, replica)):
+        return names, {}, {}
+    run_meta_raw = registry.committed_bytes(lab, revision, f"{run}/run-meta.json")
+    run_meta = json.loads(run_meta_raw) if run_meta_raw is not None else {}
+    locked = json.loads(read(f"{folder}/{inputs.LOCK_NAME}"))["inputs"]
+    private = any(entry["redistributable"] is not True for entry in locked.values())
+    series = _series_manifest(record, run_meta, meta, private)
+    if series is None:
+        return names, {}, {}
+    # 私有序列按输入许可只留本机，公开序列须与同次提交的运行清单相符。
+    if not private and not matches({f"{run}/{name}": sha for name, sha in series.items()}):
         return names, {}, {}
     values = _public_replica_p(read(f"{run}/results.json"), record, replica, names, definition["replicate_tol"])
     return names, values, {"run": record["n"], "freeze": digest, "results_sha256": record["results_sha256"],
                            "replicate_sha256": hashlib.sha256(evidence).hexdigest()}
 
 
-def _peer_holm_source(lab: Lab, member: registry.Confirmation, revision: str) -> tuple[tuple[str, ...], dict[str, float], dict]:
+def _peer_holm_source(lab: Lab, member: registry.Confirmation, revision: str) -> tuple[tuple[str, ...], dict[str, tuple[float, float]], dict]:
     if member.legacy:
         return (), {}, {}
     # 已持有本研究的锁，不阻塞等待其他研究，以免两份 judge 互相等待。
@@ -1373,11 +1501,14 @@ def _quarterly_holm(study: Study, frozen: dict, checks: Sequence[Check], n: int,
             declared, values, source = _peer_holm_source(study.lab, member, revision)
         for index in range(member.count):
             name = declared[index] if index < len(declared) else None
+            primary, second = values.get(name, (None, None))
             candidates.append({"id": member.id, "candidate": index + 1, "metric": name,
-                               "raw_p": values.get(name), **source})
-    upper = holm([row["raw_p"] if row["raw_p"] is not None else 1.0 for row in candidates])
-    for row, value in zip(candidates, upper):
-        row["adjusted_p"] = float(value) if row["raw_p"] is not None else None
+                               "raw_p": primary, "replica_raw_p": second, **source})
+    # 复算值即使只差最后一位也可能改变排序或越过门槛，独立排序并校正整批两次。
+    for source_name, output in (("raw_p", "adjusted_p"), ("replica_raw_p", "replica_adjusted_p")):
+        upper = holm([row[source_name] if row[source_name] is not None else 1.0 for row in candidates])
+        for row, value in zip(candidates, upper):
+            row[output] = float(value) if row[source_name] is not None else None
     return {"market": own.market, "quarter": own.quarter, "closes_on": own.closes_on.isoformat(),
             "open": date.today() < own.closes_on, "candidates": candidates}
 
@@ -1394,15 +1525,25 @@ def judge(study: Study, kernel: Kernel) -> Verdict:
     """按冻结的门槛出等级，写 verdict.json 与 RESULTS.md。没有手填结论的入口。"""
     with study_lock(study):
         frozen = _require_frozen(study)
-        n, record, replica = _replicated_run(study)
+        n, record = _latest_run(study)
+        replica = _checked_replica(study, n, record, frozen)
         checks, _ = _definition(study, frozen)
         metrics, hidden = _all_metrics(study, n)
+        coverage = replication.coverage(frozen, checks, replica)
         batch = _quarterly_holm(study, frozen, checks, n, record, replica)
         if batch is not None:
             checks = tuple(dataclasses.replace(check, lhs=HOLM_PREFIX + check.lhs) if _r3(check) else check for check in checks)
             metrics.update({HOLM_PREFIX + row["metric"]: None if batch["open"] else row["adjusted_p"]
                             for row in batch["candidates"] if row["id"] == study.id and row["metric"]})
         verdict = kernel.judge(metrics, checks, exploratory=study.meta["kind"] == "explore", seen_data=study.meta.get("seen_data", True))
+        if batch is not None and not batch["open"]:
+            from . import gates
+            second = {HOLM_PREFIX + row["metric"]: row["replica_adjusted_p"]
+                      for row in batch["candidates"] if row["id"] == study.id and row["metric"]}
+            for r in verdict.results:
+                if r.check.lhs in second and gates.evaluate(r.check, second).passed != r.passed:
+                    raise ReplicationMismatch(f"季度 Holm 校正后 {r.check.id} 两份计算的门槛判定不一致，请核对复算")
+        replication.enforce_coverage(coverage, verdict.grade)
         if batch is not None and batch["open"]:
             results = tuple(
                 dataclasses.replace(r, note=f"季度校正暂定，{batch['closes_on']} 后重新判定")
@@ -1420,6 +1561,7 @@ def judge(study: Study, kernel: Kernel) -> Verdict:
         result = {
             "schema": 1, "id": study.id, "grade": verdict.grade, "exploratory": verdict.exploratory, "at": _now(), "run": n,
             "results_sha256": record["results_sha256"], "replicate_max_diff": replica["max_diff"], "results": rows,
+            "replication": coverage, "replicate_sha256": replica["evidence_sha256"],
             "notes": list(verdict.notes), "revisions": frozen["revisions"], "not_done": not_done}
         if batch is not None:
             result["quarterly_holm"] = batch
@@ -1461,10 +1603,11 @@ def _write_results(study, verdict, rows, metrics, hidden, meta, replica, frozen,
                   f"{missing} 个缺少可核对的原始 p 值，计算时按 1 占位。"]
         if batch["open"]:
             lines.append(f"本季度仍开放。下表为暂定值，自 {batch['closes_on']} 起可重新判定 R3。")
-        lines += ["", "| 本研究候选指标 | 原始 p | Holm 校正 p |", "|---|---:|---:|"]
+        lines += ["", "| 本研究候选指标 | 原始 p | Holm 校正 p | 复算原始 p | 复算 Holm 校正 p |", "|---|---:|---:|---:|---:|"]
         for row in candidates:
             if row["id"] == study.id:
-                lines.append(f"| {row['metric'] or '未声明'} | {_fmt('p', row['raw_p'])} | {_fmt('p', row['adjusted_p'])} |")
+                values = [_fmt("p", row[key]) for key in ("raw_p", "adjusted_p", "replica_raw_p", "replica_adjusted_p")]
+                lines.append("| " + " | ".join([row["metric"] or "未声明", *values]) + " |")
     heads = {"e.n": "笔数", "e.mean": "平均每笔"} if trades else {
         "s.cagr": "策略年化", "b.cagr": "基准年化", "x.cagr_pp": "年化差", "s.maxdd": "策略最大回撤", "x.dd_worse_pp": "回撤加深"}
     lines += ["", "## 稳健性", "", "| 情形 | " + " | ".join(heads.values()) + " |", "|---" * (len(heads) + 1) + "|"]
@@ -1482,8 +1625,10 @@ def _write_results(study, verdict, rows, metrics, hidden, meta, replica, frozen,
         lines += [f"- 全期：策略 {cell('s.maxdd')}，基准 {cell('b.maxdd')}。",
                   "- 2008 年危机（2007-10 至 2009-03）：" + (f"没有这一段，{gfc}。不能当作没有风险。" if gfc or metrics.get("s.maxdd@gfc") is None
                                                        else f"策略 {cell('s.maxdd@gfc')}，基准 {cell('b.maxdd@gfc')}。")]
+    nav = replica["nav"]
+    scope = "策略与基准" if nav and "bench_nav" in nav.get("columns", ()) else "策略"
     lines += ["", "## 第二份计算（复算）", "",
-              f"比了 {len(replica['compared'])} 个数" + (f"和 {replica['nav']['days']} 天逐日净值" if replica["nav"] else "")
+              f"比了 {len(replica['compared'])} 个数" + (f"和 {nav['days']} 天{scope}逐日净值" if nav else "")
               + f"，最大差 {replica['max_diff']:.3g}，允许 {replica['tol']:g}。", "", "## 修订记录", ""]
     lines += [f"- 第 {r['n']} 次（{r['at'][:10]}）：{r['reason']}。{'当时已经有结果' if r['results_seen'] else '当时还没有结果'}；变动：{'、'.join(r['changed'])}"
               for r in frozen["revisions"]] or ["冻结后没有改过。"]
@@ -1532,13 +1677,14 @@ def next_step(study: Study) -> str:
         return f"run {name}"
     except FrozenViolation as e:
         return str(e)
-    path = study.dir / f"runs/{n}/replicate.json"
-    replica = _replica_evidence(path)
-    if not replica or not replica["ok"] or replica["results_sha256"] != run_record["results_sha256"] or _replica_changed(study, replica):
+    try:
+        replica = _checked_replica(study, n, run_record, record)
+    except Refused:
         return f"replicate {name}"
     verdict = study.dir / "verdict.json"
     saved = _read_json(verdict) if verdict.exists() else {}
-    if saved.get("results_sha256") != run_record["results_sha256"]:
+    if (saved.get("results_sha256") != run_record["results_sha256"] or saved.get("run") != n
+            or saved.get("replicate_sha256", replica["evidence_sha256"]) != replica["evidence_sha256"]):
         return f"judge {name}"
     if _historical_confirmation(study):
         checks, _ = _definition(study, record)
@@ -1553,26 +1699,51 @@ def next_step(study: Study) -> str:
 # ---------------------------------------------------------------- 前推
 def forward(study: Study, kernel: Kernel, *, data_dir: Path, start: str | None) -> tuple[Any, Any]:
     """用新数据把冻结的策略往前推，再整段核对。data_dir 放与输入锁同名的最新文件。"""
+    from .forward import prepare_panel, session_inputs
+
     if study.custom:
         raise LabError("自带脚本的研究没有统一的决策入口，前推不支持；要前推就把规则写成 study_def.py 另立一项")
     if inputs.uses_factor_data(study.dir):
         raise LabError("第一版前推不支持 factor-data 行情：锁箱之后的数据没有读取通道；换成自己下载并锁定的数据")
-    names = list(inputs.read_lock(study.dir))
-    absent = [n for n in names if not (Path(data_dir) / n).is_file()]
-    if absent:
-        raise LabError(f"新数据目录里缺 {'、'.join(absent)}；文件名要与输入锁一致")
     with study_lock(study):
-        _require_frozen(study)
+        frozen = _require_frozen(study)
+        identity = sha256_file(study.dir / "FREEZE.json")
+        paths = {n: Path(data_dir) / n for n in inputs.read_lock(study.dir)}
+        absent = [n for n, path in paths.items() if not path.is_file()]
+        if absent:
+            raise LabError(f"新数据目录里缺 {'、'.join(absent)}；文件名要与输入锁一致")
         spec = load_spec(study.entry)
-        panel = spec.build_panel(spec.parse({n: Path(data_dir) / n for n in names}))
-        cfg, folder = spec.config(panel), study.dir / ("local/forward" if study.private else "forward")
-        now = pd.Timestamp.now(tz=panel.meta.tz).tz_localize(None)
-        begin = str(pd.Timestamp(start or now).date())
-        saved = folder / "state.json"
-        if saved.exists():                               # 建档时的起始日已冻结在前推目录里，续写沿用它
-            first = _read_json(saved)["frozen"]["start"]
-            if start and begin != first:
-                raise FrozenViolation(f"这项前推从 {first} 开始，建档后不能改成 {begin}；去掉 --start 就会接着往下写")
-            begin = first
-        report = kernel.advance(folder, spec.strategy(), panel, cfg, start=begin, now=now)
-        return report, kernel.replay_check(folder, spec.strategy(), panel, cfg)
+        folder = study.dir / ("local/forward" if study.private else "forward")
+        try:
+            clock = frozen.get("definition", {}).get("market_clock")
+            if clock is None:  # 旧冻结文件没有单独存时区与收盘时间，从原始输入锁恢复。
+                with inputs.linked_inputs(study.dir) as folder_in:
+                    clock = _market_clock(spec.build_panel(spec.parse({n: folder_in / n for n in paths})))
+            raw = spec.parse(paths)
+            panel, now = prepare_panel(spec, raw, pd.Timestamp.now(tz="UTC"), clock)
+            cfg = spec.config(panel)
+            at = session_inputs(spec, raw, panel, cfg)
+            begin = str(pd.Timestamp(start or now).date())
+
+            def audit():
+                return kernel.replay_check(folder, spec.strategy(), panel, cfg, freeze_sha256=identity, at=at)
+
+            saved = folder / "state.json"
+            previous = None
+            if saved.exists():
+                first = _read_json(saved)["frozen"]["start"]
+                if start and begin != first:
+                    raise FrozenViolation(f"这项前推从 {first} 开始，建档后不能改成 {begin}；去掉 --start 就会接着往下写")
+                begin = first
+                # 先核对旧记录，避免新决策已落盘才发现规则变化。旧数据改价仍按修订报告。
+                previous = audit()
+                if previous.rule_changes:
+                    raise FrozenViolation(f"{previous.rule_changes[0]['date']} 的决策与原记录不符，规则变化，未续写")
+                if any(r["what"] == "calendar" for r in previous.revisions):
+                    raise FrozenViolation("历史决策日发生变化，请核对交易日历和行情起点，未续写")
+            report = kernel.advance(folder, spec.strategy(), panel, cfg, start=begin, now=now, freeze_sha256=identity, at=at)
+            if previous is not None and not (report.new_days or report.new_decisions):
+                return report, previous
+            return report, audit()
+        except (ValueError, KeyError, TypeError) as exc:
+            raise LabError(f"无法处理前推数据，{_error_place(study, exc)}") from exc

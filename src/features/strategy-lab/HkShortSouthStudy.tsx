@@ -119,6 +119,12 @@ export default function HkShortSouthStudy(): JSX.Element {
         <li>{data.cooldownUntil} 前不在同一份淡仓数据上试这条规则的参数变体，也不把「同花顺 · 港股」页的卖空比例分位标签改写成仓位规则。</li>
         <li>历史统计，不构成买卖建议。</li>
       </ul>
+      <h3 className="ss-h3">南向个股持股变化（F2）还缺什么</h3>
+      <p className="ss-p" data-testid="lab-hk-south-holdings">
+        上面的降仓判定只适用于 C1。F2 单独收集港股通每日持股全表，前推从首次实时写入起算。
+        月初可买范围要核对沪深两所名单及生效公告。持股榜只展示部分股票，缺失比例不能按零计算。
+        满期后另行预注册判定，当前不据此选股或调整仓位。
+      </p>
     </article>
   )
 }

@@ -1,15 +1,10 @@
-// 通过检验页「回测总览」：每个页签一张小表，数字直接取各研究的页面数据（与详情里的表同源），不另算。
+// 通过检验页「回测总览」：优先用整套 L-157 日频结果，其他页签取原研究。
 import sector from './data/sector-rotation.json'
 import tilt from './data/defensive-tilt.json'
 import style from './data/style-rotation.json'
 import mf from './data/managed-futures.json'
-import r2 from './data/strategy-optimize-r2.json'
-import rot from './data/etf-rotation-cn.json'
-import cal from './data/calendar-cn.json'
-import hkd from './data/hk-dividend.json'
-import tms from './data/three-market-sizing.json'
-
-import { RECHECK_AS_OF, recheckOf } from './data/rebacktest'
+import daily from './data/verified-daily.json'
+import { RECHECK_AS_OF, RECHECK_LEDGER } from './data/rebacktest'
 
 export interface OverviewRow {
   label: string
@@ -27,7 +22,6 @@ export interface Overview {
 }
 
 const pct = (v: number): string => `${v < 0 ? '−' : ''}${Math.abs(v * 100).toFixed(2)}%`
-const pctPts = (v: number): string => pct(v / 100)
 const n2 = (v: number): string => v.toFixed(2)
 const n3 = (v: number): string => v.toFixed(3)
 
@@ -39,8 +33,8 @@ function sectorOverview(): Overview {
   return {
     window: '1927–2026 年，每月调仓，扣成本',
     rows: [
-      row('买过去一年最强的 3 个行业', S1.cand, true),
-      row('改看 3、6、12 个月平均，买最强 3 个', S2.cand, true),
+      row('S1 一年动量选 3 个行业，跳过最近一个月', S1.cand, true),
+      row('S2 改看 3、6、12 个月平均，买最强 3 个', S2.cand),
       row('11 个行业平均买', S1.ew),
       row('大盘', S1.mkt),
     ],
@@ -96,91 +90,79 @@ function mfOverview(): Overview {
   }
 }
 
-/** 2026-12-22 重算过的研究一律用重算后的年化和回撤（按每天的净值），夏普仍是原研究的 */
-type YearDrop = { cagr: number; mdd: number }
-const redone = (study: string, key: string) => {
-  const x = recheckOf(study, key)
-  if (!x) throw new Error(`通过检验：找不到 ${study} ${key} 的重算结果`)
-  return x
-}
-const again = (label: string, x: YearDrop, sharpe: number, self = false): OverviewRow =>
-  ({ label, cagr: pctPts(x.cagr), mdd: pctPts(x.mdd), sharpe: n2(sharpe), self })
-const REDONE = `跌幅按每天算，${RECHECK_AS_OF} 重算过；下面研究正文里的旧数字只看月末，会浅一些。`
+// 数字均取同一份报告的同一窗口。完整研究保留预注册时的口径与判定。
+type DailyStats = { cagr: number; mdd: number; sharpe: number }
+const again = (label: string, s: DailyStats, self = false): OverviewRow =>
+  ({ label, cagr: pct(s.cagr), mdd: pct(s.mdd), sharpe: n2(s.sharpe), self })
+const period = (x: { window: string[] }) => x.window.join(' 至 ')
+const REDONE = `${RECHECK_LEDGER} · ${RECHECK_AS_OF} 按日净值重测。完整研究保留当时的口径与原判。`
 
 function refillOverview(): Overview {
-  const m = r2.main
-  const R2 = redone('L-078', 'R2'), R1 = redone('L-078', 'R1')
-  if (!R2.comparison) throw new Error('通过检验：L-078 R2 缺现行对照')
+  const r2 = daily['L-078/R2'], r1 = daily['L-078/R1'], b = daily['L-078/B']
   return {
-    window: `${r2.window.start} 至 ${r2.window.end}，每月调仓，不借钱`,
+    window: `${period(r2)}，每月调仓，不借钱`,
     rows: [
-      again('大跌后补满 + 管理期货', R2, m.R2.sharpe, true),
-      again('只做大跌后补满（没通过）', R1, m.R1.sharpe),
-      again('只按月调', R2.comparison, m.B.sharpe),
-      again('一直拿标普 500', R2.hold, m.H.sharpe),
+      again('R2 大跌后补满 + 管理期货', r2.strategy, true),
+      again('R1 只做大跌后补满（原检验未通过）', r1.strategy),
+      again('只按月调', b.strategy),
+      again('一直拿标普 500', r2.benchmark),
     ],
-    note: `2010 年以后它每年 ${pctPts(m.R2.post2010)}，只按月调 ${pctPts(m.B.post2010)}，一直拿标普 ${pctPts(m.H.post2010)}：最近 16 年还是比不过一直拿着。${REDONE}`,
+    note: `2010 年起 R2 年化 ${pct(r2.since2010.cagr)}，只按月调 ${pct(b.since2010.cagr)}，标普 ${pct(r2.since2010.benchmark)}。${REDONE}`,
   }
 }
 
 function rotationOverview(): Overview {
-  const m = rot.main
-  const r = (label: string, x: { cagr: number; mdd: number; sharpe: number }, self = false): OverviewRow =>
-    ({ label, cagr: pctPts(x.cagr), mdd: pctPts(x.mdd), sharpe: x.sharpe.toFixed(2), self })
-  const s15 = rot.segments.find(x => x.key === 'since2015')
+  const c = daily['L-092/C1']
   return {
-    window: `${rot.window.start} 至 ${rot.window.end}，每日收盘出信号、次日收盘换仓，每次换仓 0.2% 成本；ETF 上市前用指数代理`,
+    window: `${period(c)}，原资产池，收盘出信号、次日收盘换仓。ETF 上市前用指数代理。`,
     rows: [
-      r('社区原样：每天挑 25 日走势最强的一只', m.C1, true),
-      r('文献版：每月按 12 个月动量挑（部分成立）', m.C2),
-      r('五只等权，每月调回', m.EW5),
-      r('朋友 ETF 择时（沪深 300）', m.F),
-      r('一直持有沪深 300 全收益', m.H),
+      again('C1 每天挑 25 日走势最强的一只', c.strategy, true),
+      again('C2 每月按 12 个月动量挑（部分成立）', daily['L-092/C2'].strategy),
+      again('五类等权，每月调回', c.equalWeight),
+      again('一直持有沪深 300 全收益', c.benchmark),
     ],
-    note: s15 ? `2015 年起社区原样 ${pctPts(s15.C1.cagr)}、持有沪深 300 ${pctPts(s15.H.cagr)}；2023 年起对五只等权的领先缩到约 4 个百分点。` : '',
+    note: `L-099 保持规则不变，换用两组事先写定的资产池，均未达到原门槛。${REDONE}`,
   }
 }
 
 function calendarCnOverview(): Overview {
-  const pick = ['C1', 'Bavg', 'H', 'C2']
-  const rows = pick.flatMap(k => {
-    const x = cal.main.find(r => r.key === k)
-    return x ? [{ label: x.label, cagr: pctPts(x.cagr), mdd: pctPts(x.mdd), sharpe: x.sharpe.toFixed(3), self: k === 'C1' }] : []
-  })
-  const p = (k: string) => cal.periods.find(r => r.key === k)
-  const r6 = p('r6'); const y20 = p('y2020')
+  const c = daily['L-096/C1']
   return {
-    window: `${cal.window.start} 至 ${cal.window.end}，沪深 300 全收益，每年 5 月第一个交易日减到一半、11 月第一个交易日补回`,
-    rows,
-    note: r6 && y20 ? `2015 年起五月卖出 ${pctPts(r6.C1.cagr)}、回撤 ${pctPts(r6.C1.mdd)}，持有 ${pctPts(r6.H.cagr)} / ${pctPts(r6.H.mdd)}；2020 年起 ${pctPts(y20.C1.cagr)} 对 ${pctPts(y20.H.cagr)}，收益已不占优，只剩回撤浅。` : '',
+    window: `${period(c)}，沪深 300 全收益，4 月末收盘减到一半、10 月末收盘补回，月末调回目标比例`,
+    rows: [
+      again('C1 五月卖出半仓', c.strategy, true),
+      again('维持相同平均仓位', c.sameExposure),
+      again('始终持有沪深 300 全收益', c.benchmark),
+      again('C2 春节换仓（部分成立）', daily['L-096/C2'].strategy),
+    ],
+    note: `2020 年起 C1 年化 ${pct(c.since2020.cagr)}，持有 ${pct(c.since2020.benchmark)}，收益已不占优。${REDONE}`,
   }
 }
 
 function hkDividendOverview(): Overview {
-  const m = hkd.main
-  const C1 = redone('L-098', 'C1'), C2 = redone('L-098', 'C2')
+  const c1 = daily['L-098/C1'], c2 = daily['L-098/C2']
   return {
-    window: `指数 ${C1.window.join(' 至 ')}（每年扣 0.60% 费用）；ETF ${C2.window.join(' 至 ')}（真实价格）`,
+    window: `指数 ${period(c1)}（每年扣 0.60% 费用），ETF ${period(c2)}（真实价格）`,
     rows: [
-      again('港股高股息指数', C1, m.C1.sharpe, true),
-      again('恒生指数（同期）', C1.hold, m.H.sharpe),
-      again('能买到的高股息 ETF（3110）', C2, m.C2.sharpe, true),
-      again('恒生指数 ETF（2800，同期）', C2.hold, m.H2.sharpe),
+      again('C1 港股高股息指数', c1.strategy),
+      again('恒生指数含息（同期）', c1.benchmark),
+      again('C2 高股息 ETF（3110）', c2.strategy, true),
+      again('恒生指数 ETF（2800，同期）', c2.benchmark),
     ],
-    note: `多赚的主要来自 2021–2023 年恒指里科技、内房大跌那几年；2014–2020 年几乎打平。${REDONE}`,
+    note: `评分对应 C2。多赚的主要来自 2021–2023 年，2014–2020 年几乎打平。${REDONE}`,
   }
 }
 
 function threeMarketOverview(): Overview {
-  const m = tms.main
-  const C1 = redone('L-117', 'C1')
+  const c = daily['L-117/C1']
   return {
-    window: `${C1.window.join(' 至 ')}，人民币计，每月调一次，扣掉费用`,
+    window: `${period(c)}，人民币计，月末取信号，次月 A 股和港股共同开市的首日成交`,
     rows: [
-      again('A 股、港股看条件定几成', C1, m.C1.sharpe, true),
-      again('比例不变（美 43 / A 36 / 港 21）', C1.hold, m.B.sharpe),
+      again('C1 A 股、港股看条件定几成', c.strategy, true),
+      again('比例不变（美 43 / A 36 / 港 21）', c.benchmark),
+      again('维持相同平均仓位', c.sameExposure),
     ],
-    note: `每年反而少赚 ${Math.abs(C1.dR).toFixed(2)} 个百分点，换来少跌；好处大半来自 2008 年。${REDONE}`,
+    note: `对固定比例的年化少 ${Math.abs(c.d_cagr * 100).toFixed(2)} 个百分点，回撤改善主要来自 2008 年。${REDONE}`,
   }
 }
 

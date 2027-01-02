@@ -117,10 +117,15 @@ describe('allocations 等待与限制', () => {
   })
 
   it('L-117 只冻结权重，结构正确时 restricted，权重不会变成净值', () => {
-    const returns = [{ month: '2027-01', signalMonth: '2026-12', weights: { us: 0.43, a: 0.27, h: 0.21, cash: 0.09 } }]
+    const frozenAt = '2027-01-01'
+    const tier = { value: 'neutral', status: 'official' }
+    const market = { inputs: { tier }, votes: { valuation: false, trend: true, liquidity: false, global: false }, share: 0.75, favorable: 3 }
+    const rows = [{ month: '2026-12', frozenAt, markets: { A: market, H: market } }]
+    const returns = [{ month: '2027-01', signalMonth: '2026-12', signalStatus: 'frozen', frozenAt, fA: 0.75, fH: 0.75,
+      weights: { us: 0.43, a: 0.27, h: 0.1575, cash: 0.1425 } }]
     expectFailed(allocations('threeMarket', three(), '2026-12-18'), 'restricted', '不能从本账本还原')
-    expectFailed(allocations('threeMarket', three({ returns }), '2027-01-10'), 'restricted')
-    const f = allocations('threeMarket', three({ rows: [{ month: '2026-12' }], returns }), '2027-02-10')
+    expectFailed(allocations('threeMarket', three({ returns }), '2027-01-10'), 'invalid', '没有一一对应')
+    const f = allocations('threeMarket', three({ rows, returns }), '2027-02-10')
     expectFailed(f, 'restricted', '已冻结 1 个信号月')
     expect(f.benchmark).toContain('43/36/21')
   })

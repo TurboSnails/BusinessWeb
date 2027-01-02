@@ -186,13 +186,13 @@ uv run python -m factorlab.forward holm --market cn --batch 2026Q4-cn \
   --json ../docs/research/factorlab-confirm-2026Q4/holm.json
 ```
 
-若 K3 要用等权 t 的 p，手算后覆盖，例如：
+2027-01-01 起，命令自动用 K3 的等权 `tmu_ew_t_nw` 计算单侧 p，缺失时停止。K1、K2 使用市值加权 `p_tmu` 或同口径 NW t。必须齐备三项，重复确认、身份冲突或非法数值都会中止。输出的 `mean_source` 和 `p_source` 标明来源，手填值标为 `manual`。以下为完整手工复核示例，三项均填全时不读登记簿，另存复核文件。
 
 ```bash
 uv run python -m factorlab.forward holm --market cn --batch 2026Q4-cn \
   --mean cn_sue=... --mean cn_sur=... --mean turnover_vol_20d=... \
   --p cn_sue=... --p cn_sur=... --p turnover_vol_20d=... \
-  --json ../docs/research/factorlab-confirm-2026Q4/holm.json
+  --json /tmp/holm-manual.json
 ```
 
 单边 p（标准正态近似，与引擎 `p_tmu` 一致）：`p = 1 - Φ(NW_t)`。Holm：对批内 p 排序后逐步乘以剩余个数，见 `guard.holm`。
@@ -216,22 +216,31 @@ uv run python -m factorlab.export_site
 
 ## 解封后的前推（本批不论通过与否）
 
+### 首期与补记检查（2027-01-01 更新，A 股和港股通用）
+
+- 2026-12 的建仓信号取自锁箱结束月的最后交易日。程序从原登记簿查找同市场已解封批次（`2026Q4-cn` 或 `2026Q4-hk`），核对锁箱区间、预注册提交、候选身份和已成功确认记录。凭证只用于衔接既有信号历史，结果仍须在前推区。无需再次解封或确认。没有原凭证时锁箱区间仍不可见，缺首期会拒绝跳月。换机时应恢复原登记簿及其解封记录。
+- 每期在 UTC 自然月结束并补齐期末之后的首个交易日行情后记账，按原开盘执行口径结算。首期即可记录，累计不足三期时 NW t 留空。若满 24 期后统计量仍不可用，先核查数据，不据此给出通过或撤下判定。
+- 累计均值和 NW t 使用原冻结月收益加本次新增收益。重拉行情可能修订历史数据，累计统计不吸收这些修订。新月份须连续，缺口补齐后可以一次追加多期。重复、回插、跳月及冻结历史不一致时，保留该候选原记录并检查 `last_error`。其他候选单独记账。
+- 监控按候选逐项检查，共同进度取最早的末期。换手稳定已在锁箱确认时撤下，仍按约定记账。港股锁箱确认已通过，2027-12 针对「方向一致、证据不足」的重判条件不适用于它。
+
+### A 股前推
+
 从 **2026-12** 起每月（A 股四个候选 K1–K4 同记一份 `forward.json`）：
 
 ```bash
 uv run python -m factorlab.sources.cn_update                    # 补行情；--help 为准
 uv run python -m factorlab.forward status --market cn           # 先看：K1–K4 哈希核对须 OK
-uv run python -m factorlab.forward run --market cn --dry-run    # 预览要追加的行（不写文件）
+uv run python -m factorlab.forward run --market cn --dry-run    # 预览要追加的行（不写前推文件）
 uv run python -m factorlab.forward run --market cn              # 追加冻结行 → forward.json
 ```
 
 - 候选与预注册：K1–K3 按 `PREREG.md`（提交 `001087bd`），K4 cn_multi4 按 `PREREG-L043.md`（提交 `24ce2039`）。程序给每个候选传**它自己的**预注册提交（`evaluate_factor(mode='forward', prereg=…)` 会核验该提交的预注册文件里列有这个因子）；`--prereg` 只给测试覆盖用，正式记账不要传。
 - `run` 先用 `candidate_spec` 核对本市场**全部**候选的源码 / 参数 / 配置哈希，与上面冻结值逐位一致才继续，任何一个不一致整次拒绝、不写文件。
 - 记账口径：每个候选记它的判定统计量（K1、K2 `tmu_cap`；K3、K4 `tmu_ew`），只记锁箱 end（2026-11-30）之后已完成的调仓期；每月一行，含当月收益、累计期数、累计均值、累计 NW t。
-- 已写入的月份**冻结**；改旧行、删旧行会拒绝退出。写错市场的文件（例如把 A 股记进 `forward-hk.json`）也拒绝。
+- 已写入的月份**冻结**；写入前加锁重读，拒绝修改、删除、重排旧行及变更已记账的候选身份。并发写入导致文件已更新时须重读后再重试。写错市场的文件（例如把 A 股记进 `forward-hk.json`）也拒绝。
 - 撤下：累计 ≥ 24 期且判定口径累计 NW t < −1 → 该候选撤下（`withdrawn: true`）。三份预注册「连续 24 个月 t < −1」按此读，见 `CLARIFY-1.md`。
 - 某个候选当月算不出（数据未补齐等）时，其余候选照常记账，该候选写 `last_error`，下月补跑时把缺的月份一起追加（不重新计数）。
-- `--dry-run` 只打印不写文件；冻结检查照做，会被拒绝的写入会提前列出。
+- `--dry-run` 不写月度前推文件，仍会评估并在因子试验登记簿留下记录。冻结检查照做，会被拒绝的写入会提前列出。
 
 ---
 

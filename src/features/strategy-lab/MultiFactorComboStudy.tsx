@@ -31,7 +31,10 @@ export interface ComboData {
   crisis: { cols: string[]; rows: CrisisRow[] }
 }
 
-export const US_COMBO = us as ComboData
+export const US_COMBO: ComboData = {
+  ...us,
+  benchmark: { ...us.benchmark, label: '持有 Ken French 美国大盘含息' },
+}
 export const CN_COMBO = cn as ComboData
 const CN_EXTRA = cn
 
@@ -51,7 +54,7 @@ const COL_LABEL: Record<string, string> = {
 function MainTable({ d, id, benchName }: { d: ComboData; id: string; benchName: string }): JSX.Element {
   const h = rowOf(d, 'H')
   return (
-    <TableWrap label="确认候选、现行与对照">
+    <TableWrap label="候选、现行与对照">
       <table className="cs-table" data-testid={`${id}-main`}>
         <thead>
           <tr>
@@ -66,8 +69,8 @@ function MainTable({ d, id, benchName }: { d: ComboData; id: string; benchName: 
         <tbody>
           {d.main.map(r => (
             <tr key={r.key}>
-              <th scope="row">{r.label}</th>
-              <td>{r.kind}</td>
+              <th scope="row">{r.key === 'H' ? d.benchmark.label : r.label}</th>
+              <td>{r.kind === '确认候选' ? '主候选' : r.kind}</td>
               <td className="num">{pct(r.cagr)}</td>
               <td className="num">{pct(r.mdd)}</td>
               <td className="num">{r.sharpe?.toFixed(2) ?? '—'}</td>
@@ -96,7 +99,9 @@ function GateTable({ d, id }: { d: ComboData; id: string }): JSX.Element {
             const b = d.gates.C2[i]
             return (
               <tr key={a.id}>
-                <th scope="row">{a.id} {a.label}</th>
+                <th scope="row">
+                  {a.id} {a.id === 'O1' ? '对持有基准的年化增幅须大于回撤加深幅度' : a.id === 'O3' ? '对现行对照也须过线' : a.label}
+                </th>
                 <td>{a.pass ? '过' : '不过'}：{a.text}</td>
                 <td>{b.pass ? '过' : '不过'}：{b.text}</td>
               </tr>
@@ -149,7 +154,7 @@ function LaterTable({ d, id }: { d: ComboData; id: string }): JSX.Element {
         <tbody>
           {d.later.rows.map(r => (
             <tr key={r.key}>
-              <th scope="row">{r.label}</th>
+              <th scope="row">{r.key === 'H' ? d.benchmark.label : r.label}</th>
               <td className="num">{pct(r.cagr)}</td>
               <td className="num">{pct(r.mdd)}</td>
             </tr>
@@ -186,7 +191,7 @@ function CrisisTable({ d, id }: { d: ComboData; id: string }): JSX.Element {
 function Status({ d }: { d: ComboData }): JSX.Element {
   return (
     <p className="lab-status">
-      {d.asOf} · {d.ledger} · 预注册 {d.spec} · C1 {d.cands[0].verdict}、C2 {d.cands[1].verdict} · 超预算 · 用户要求 · 不改仓位规则
+      {d.asOf} · {d.ledger} · C1 {d.cands[0].verdict}、C2 {d.cands[1].verdict} · 超预算 · 用户要求 · 未做独立复算
     </p>
   )
 }
@@ -203,22 +208,21 @@ export function MultiFactorComboUsStudy(): JSX.Element {
 
       <div className="ss-cover lab-answer" data-testid={`${id}-answer`}>
         <p className="ss-cover__summary">
-          <strong>两个组合对持有标普都过线，但都没比你在用的规则更好。</strong>
-          C1 年化 {pct(c1.cagr)}、回撤 {pct(c1.mdd)}，C2 {pct(c2.cagr)} / {pct(c2.mdd)}；你在用的 v2.2 + 谷底回补 + 管理期货（R2）{pct(cur.cagr)} / {pct(cur.mdd)}，持有标普 {pct(h.cagr)} / {pct(h.mdd)}。
-          C1 对 R2 {o3('C1').text}，多赚的刚好被多跌的抵掉，成本翻倍就不过；C2 加的趋势票和 v2.2 里已有的均线降档重复，只加回撤。
-          所以美股这块不改：R2 仍是能买到的写法里最好的。
+          <strong>C1、C2 对持有基准均过线，对现行 R2 均未过线。</strong>
+          C1 年化 {pct(c1.cagr)}、回撤 {pct(c1.mdd)}，C2 {pct(c2.cagr)} / {pct(c2.mdd)}。现行 R2（v2.2 + 谷底回补 + 管理期货）为 {pct(cur.cagr)} / {pct(cur.mdd)}，持有基准（Ken French 美国大盘含息，不计费用）为 {pct(h.cagr)} / {pct(h.mdd)}。
+          C1 对 R2 {o3('C1').text}，成本翻倍仍未过线。C2 的趋势票与 v2.2 已有的均线降档重复，回撤更深。
         </p>
       </div>
 
       <p className="ss-p">
         <strong>怎么测的</strong>：三个维度各挑已有研究里站得住的写法拼起来——① 现在放多少股票（v2.2 宏观档位、谷底回补、十个月均线趋势票）；
         ② 股票放什么（宽基、12 行业里最强的板块、板块动量与低波行业各半）；③ 不放股票的钱放哪里（现金，或最多 15% 管理期货）。
-        先写好两个候选和门槛（预注册 {d.spec}）再算。门槛除了按你的目标对持有标普过线，还要求对你在用的 R2 也过线，否则换了没意义。
-        {d.window[0]} 至 {d.window[1]}，月末调仓，全程不借钱。本月的美股确认名额已经用完，按规则只算探索。
+        {d.window[0]} 至 {d.window[1]}，按月计算。方案记载候选和门槛在计算前写定（摘要 {d.spec}），方案与结果首次见于同一 Git 提交。
+        12 月美股确认名额已用完，本次按探索处理。共用模块核对了旧结果，组合未做独立复算。
       </p>
 
       <h4 className="ss-h3">主要数字（{d.window[0]} 至 {d.window[1]}）</h4>
-      <MainTable d={d} id={id} benchName="持有标普" />
+      <MainTable d={d} id={id} benchName="持有基准" />
 
       <h4 className="ss-h3">逐条门槛</h4>
       <GateTable d={d} id={id} />
@@ -233,10 +237,10 @@ export function MultiFactorComboUsStudy(): JSX.Element {
       </ul>
       <p className="ss-p" data-testid={`${id}-top`}>
         {d.grid.cells} 种组合里年化最高的是「{d.grid.top.label}」：{pct(d.grid.top.cagr)} / {pct(d.grid.top.mdd)}，对 R2 Δ年化 {pp(d.grid.top.vsCur.dCagr)} / Δ回撤 {pp(d.grid.top.vsCur.dMdd)}，
-        是唯一对 R2 也过线的（共 {d.grid.passCur} 种）。它是看过全部组合以后挑的，股票腿又是买不到的 12 行业版本，只作描述；它的两半已经各有前推在跑（K2 {pct(k2.cagr)} / {pct(k2.mdd)} 的 L-141，和 R2 的 L-086），2029 年 12 月第一次判。
+        是唯一对 R2 也过线的（共 {d.grid.passCur} 种）。它是看过全部组合后挑出的，股票部分用的是 12 行业学术数据，只作描述。现有前推分别跟踪 K2（L-141，历史读数 {pct(k2.cagr)} / {pct(k2.mdd)}）和 R2（L-086），两项预计于 2029 年 12 月首次判定。
       </p>
 
-      <h4 className="ss-h3">{d.later.label}：所有组合都跑不赢标普</h4>
+      <h4 className="ss-h3">{d.later.label}：C1、C2 的年化均低于持有基准</h4>
       <LaterTable d={d} id={id} />
 
       <h4 className="ss-h3">危机段（累计收益）</h4>
@@ -260,21 +264,20 @@ export function MultiFactorComboCnStudy(): JSX.Element {
 
       <div className="ss-cover lab-answer" data-testid={`${id}-answer`}>
         <p className="ss-cover__summary">
-          <strong>两个组合对持有沪深 300 都过线，但都没比你在用的规则 ④ 更好。</strong>
-          C1 年化 {pct(c1.cagr)}、回撤 {pct(c1.mdd)}，C2 {pct(c2.cagr)} / {pct(c2.mdd)}；④（择时 + 只认金叉）{pct(cur.cagr)} / {pct(cur.mdd)}，持有沪深 300 {pct(h.cagr)} / {pct(h.mdd)}。
-          ④ 平均只有三成仓位，非常防守；两个组合都留了五成以上底仓，对 ④ 分别 {o3('C1').text}、{o3('C2').text}，2008 年要跌一半。
-          三个维度里真正起作用的是「持有什么」：红利低波。不建议替换 ④，也不要把 ④ 的标的换成红利低波。
+          <strong>C1、C2 对持有沪深 300 全收益均过线，对规则④的沪深 300 单指数代理均未过线。</strong>
+          C1 年化 {pct(c1.cagr)}、回撤 {pct(c1.mdd)}，C2 {pct(c2.cagr)} / {pct(c2.mdd)}。规则④的代理为 {pct(cur.cagr)} / {pct(cur.mdd)}，不计费用的持有基准为 {pct(h.cagr)} / {pct(h.mdd)}。
+          两项对代理分别 {o3('C1').text}、{o3('C2').text}，2008 年危机段都跌约一半。实际规则④使用四只宽基。
         </p>
       </div>
 
       <p className="ss-p">
         <strong>怎么测的</strong>：① 现在放多少股票（五月卖出半仓、择时管一半、择时全进全出）；② 股票放什么（沪深 300、红利低波、各半）；
-        ③ 不放股票的钱放哪里（现金、国债、15% 黄金 + 国债）。先写好两个候选和门槛（预注册 {d.spec}）再算，门槛要求对持有沪深 300 过线、对你在用的 ④ 也过线。
-        {d.window[0]} 至 {d.window[1]}，按日计算，空仓现金按 3 个月 Shibor。本季度 A 股确认名额已用完，按规则只算探索。
+        ③ 不放股票的钱放哪里（现金、国债、15% 黄金 + 国债）。{d.window[0]} 至 {d.window[1]}，按日计算，空仓现金按 3 个月 Shibor。
+        方案记载候选和门槛在计算前写定（摘要 {d.spec}），方案与结果首次见于同一 Git 提交。12 月 A 股确认名额已用完，本次按探索处理。共用模块核对了旧结果，组合未做独立复算。
       </p>
 
       <h4 className="ss-h3">执行对照（{execution.window.join(' 至 ')}）</h4>
-      <p className="ss-p">指数只有收盘价。死叉确认后推迟到下一交易日收盘卖出，每日调仓计入资产涨跌导致的权重漂移。实际 ETF 计划使用次日开盘价。</p>
+      <p className="ss-p">执行敏感性检验仍用规则④的沪深 300 单指数代理。死叉确认后推迟到下一交易日收盘卖出，每日调仓计入资产涨跌导致的权重漂移。实际 ETF 计划使用次日开盘价。</p>
       <TableWrap label="A 股执行对照">
         <table className="cs-table" data-testid="cn-execution">
           <thead><tr><th>写法</th><th>年化</th><th>最大回撤</th><th>对规则④</th></tr></thead>
@@ -284,9 +287,8 @@ export function MultiFactorComboCnStudy(): JSX.Element {
           </tr>)}</tbody>
         </table>
       </TableWrap>
-      <h4 className="ss-h3">预注册原口径（死叉当日收盘卖，仅对目标权重变化计费）</h4>
+      <h4 className="ss-h3">原方案口径（死叉当日收盘卖，仅对目标权重变化计费）</h4>
       <MainTable d={d} id={id} benchName="持有沪深 300" />
-      <p className="ss-p">④ 只用沪深 300 近似，实际还看多只宽基 ETF；这里只为和组合同口径比较。</p>
 
       <h4 className="ss-h3">逐条门槛</h4>
       <GateTable d={d} id={id} />

@@ -4,20 +4,23 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
-from dataclasses import replace
+from dataclasses import dataclass, replace
+from datetime import datetime
 import hashlib
-import inspect
 import json
+import math
 from pathlib import Path
+import re
 
 import numpy as np
 import pandas as pd
 import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
-from . import backtest, fundamentals_cn as fin, guard, store
+from . import backtest, forward, fundamentals_cn as fin, guard, store
 from .calendar import month_end_dates
 from .data import add_open_adj, repo_data
+from .evaluate import candidate_spec
 from .export_site import _envelope
 from .factors.r15 import _fscore8
 from .preprocess import standard_pipeline
@@ -218,9 +221,16 @@ def screen_securities(securities):
 
 
 def screen_date(bar_counts, securities, now, cutoff=None):
+    generated = _utc(now)
+    if not bar_counts.index.is_unique or not bar_counts.index.is_monotonic_increasing:
+        raise ValueError("截面交易日重复或乱序")
     if cutoff is not None:
+        if pd.isna(cutoff) or cutoff.tzinfo is not None or cutoff != cutoff.normalize() or _close_at(cutoff) > generated:
+            raise ValueError("截面截止日须为已收盘的交易日期或过去的自然日")
         bar_counts = bar_counts.loc[:cutoff]
     days = bar_counts.index
+    if len(days) and _close_at(days[-1]) > generated:
+        raise ValueError("截面行情包含未收盘或未来日期")
     complete = month_end_dates(days)
     eligible = complete[complete.to_period("M") >= FIRST_MONTH]
     if len(eligible):
@@ -266,7 +276,9 @@ def load_screen_panel(days, asof, securities):
     panel = {name: values.reindex(columns=codes) for name, values in panel.items()}
     # F8 uses shift(12) on monthly fundamental rows. Surprise only needs the snapshot.
     months = fin.month_rows(panel["close"].index)[-13:]
-    financials = fin.guard_fin(fin.read_fin(codes), asof + pd.Timedelta(days=1), None)
+    financials = fin.guard_fin(fin.read_fin(codes), asof + pd.offsets.Day(1), None)
+    # 防止错误的可用日期把未结束报告期带入历史截面或 F8 的回看月份。
+    financials = financials.loc[financials["report_period"].le(financials["avail_date"])]
     core = fin.core_fields(financials, months, codes)
     panel.update(fin.compute_fields(core, needs, panel["close"], panel["close_adj"],
                                     panel["mcap_total"], panel["industry"]))
@@ -305,6 +317,10 @@ def preset_selection(raw, main, cap, direction, *, log_size=None, industry=None)
 
 
 def make_screen(panel, securities, periods, asof, now, hashes, note=None, *, neutral_ep_note):
+    if (_close_at(asof) > _utc(now) or periods.gt(asof).any()
+            or any(not frame.index.is_unique or not frame.index.is_monotonic_increasing
+                   or frame.index.empty or frame.index[-1] > asof for frame in panel.values())):
+        raise ValueError("截面输入含有未来数据或无效时间轴")
     close = panel["close_adj"]
     codes = close.columns
     securities = screen_securities(securities)
@@ -395,13 +411,19 @@ def make_screen(panel, securities, periods, asof, now, hashes, note=None, *, neu
 
 
 def export_screen(bar_counts, now, ledger, cutoff=None):
+    # 单独更新选股页时也要逐一核对登记身份，不能让换过定义的规则继承原判定。
+    records = ledger.trials("cn")
+    for key in dict.fromkeys((*FACTORS, *PRESETS)):
+        if key != NEUTRAL_EP:
+            evidence_records(records, get(key), neutral=False)
+    explore, validate = evidence_records(records, get(registered_factor(NEUTRAL_EP)), neutral=True)
+    neutral_note = neutral_ep_verdict_note(explore, validate)
     securities = store.read_securities("cn")
     asof, note = screen_date(bar_counts, securities, now, cutoff)
     panel, periods = load_screen_panel(bar_counts.index, asof, securities)
     hashes = {"prices": store._sha256(price_path()), "fin": store._sha256(fin.fin_path())}
-    explore, validate = evidence_records(ledger.trials("cn"), get("cn_ep_ttm"), neutral=True)
     screen = make_screen(panel, securities, periods, asof, now, hashes, note,
-                         neutral_ep_note=neutral_ep_verdict_note(explore, validate))
+                         neutral_ep_note=neutral_note)
     payload_hash = hashlib.sha256(json.dumps({k: v for k, v in screen.items() if k != "generatedAt"},
                                              ensure_ascii=False, allow_nan=False).encode()).hexdigest()
     ledger.append("cn", dict(event="data_access", purpose="基本面量化单日截面与因子回看",
@@ -428,30 +450,80 @@ BT_FIELDS = {
 }
 
 
-def latest_record(records, key, mode, source_hash, neutral=False):
-    def eligible(rec):
-        config = rec.get("config", {})
-        neutralize = config.get("preprocess", {}).get("neutralize")
-        family = rec.get("family")
-        neutral_match = (family == NEUTRAL_FAMILY and neutralize == "size+industry"
-                         if neutral else neutralize is None and family not in ("R2-cn-listed-only", NEUTRAL_FAMILY))
-        end = rec.get("sample", {}).get("last_period_end")
-        return (rec.get("event", "evaluate") == "evaluate" and rec.get("status") == "ok"
-                and rec.get("factor") == key and rec.get("mode") == mode
-                and rec.get("source_hash") == source_hash and config.get("rebalance", "M") == "M"
-                and neutral_match and bool(end) and end <= EVIDENCE_END)
+@dataclass(frozen=True)
+class _Published:
+    source: str
+    params: str
+    config: str
+    explore: str
+    validate: str | None = None
+    snapshot: str = "7d8ab44650c80957+03754c609093d483"
 
-    return max((r for r in records if eligible(r)),
-               key=lambda r: (pd.Timestamp(r["ts"]), r["trial_id"]), default=None)
+    def trial_id(self, factor, mode):
+        stamp = {"explore": self.explore, "validate": self.validate}[mode]
+        return f"{stamp}-{factor}-{self.params[:6]}-{self.config[:6]}" if stamp else None
+
+
+# public/data/fundamental-quant/evidence-cn.json @ 87ed21698。键为（注册名，是否行业与规模中性）。
+# 只存 trialId 的时间前缀，其余部分由因子名与哈希拼回。新增判定要同时核对两层的原始记录。
+_POSITIVE = "efc06e526d76"
+_NEGATIVE = "97643c4fdcb6"
+_NEUTRAL = "300c91112314"
+_PUBLISHED = {
+    ("cn_ep_ttm", False): _Published("6037b8669d78", "cf047ea09788", _POSITIVE, "20261127T014535197884"),
+    ("cn_ep_ded_ttm", False): _Published("7561a93a13aa", "cadbb608c2c3", _POSITIVE, "20261127T014618120477"),
+    ("cn_bp", False): _Published("6b36eafa84fa", "d4f0e11250a6", _POSITIVE, "20261127T014701118552"),
+    ("cn_sp_ttm", False): _Published("c07fc7cdcd7f", "5ad8aaf68820", _POSITIVE, "20261127T014744026721"),
+    ("cn_cfp_ttm", False): _Published("e6bc04357e3c", "734d22c430b0", _POSITIVE, "20261127T014827014920"),
+    ("cn_dy_ttm", False): _Published("20b157794779", "3aaeda066622", _POSITIVE, "20261127T220715064258", snapshot="7d8ab44650c80957"),
+    ("cn_roe_ttm", False): _Published("3de47dbe1ddf", "cb8001f15452", _POSITIVE, "20261127T014909950190"),
+    ("cn_gpa_ttm", False): _Published("b3b33c9be23c", "ff4840e8beab", _POSITIVE, "20261127T014955140272"),
+    ("cn_accruals", False): _Published("a4b200841e45", "8f37883c7fe5", _NEGATIVE, "20261127T015037665630"),
+    ("cn_asset_growth", False): _Published("c606550b7549", "37426998bd8f", _NEGATIVE, "20261127T015121875726"),
+    ("cn_np_growth_yoy", False): _Published("2b4d408a7624", "bd6ef4e6f92a", _POSITIVE, "20261127T025126163927", "20261127T025221123788"),
+    ("cn_sue", False): _Published("5e60044b630a", "2f0d6888b739", _POSITIVE, "20261127T023322219498", "20261127T023949794377"),
+    ("cn_sur", False): _Published("e4013d23f458", "8f32cce74a31", _POSITIVE, "20261127T023409221633", "20261127T024025590520"),
+    ("cn_multi4", False): _Published("005c85c7cbcc", "8181f7de3f67", _POSITIVE, "20261127T203503462936", "20261127T203857392630"),
+    ("cn_vqs", False): _Published("c6c1d89eb393", "fd25e36990f8", _POSITIVE, "20261127T210254249202"),
+    ("cn_pead2", False): _Published("0b96c0fbf6ec", "931a877e99ff", _POSITIVE, "20261127T203416409921", "20261127T203816637277"),
+    ("cn_quality", False): _Published("f7668ed74998", "b059cece3434", _POSITIVE, "20261127T020729768516"),
+    ("cn_value_rev_lowvol", False): _Published("d7e461b30609", "a191abc6f17a", _POSITIVE, "20261127T020648226125", "20261127T022803994005"),
+    ("cn_fscore_cheap", False): _Published("837c5ecd0e03", "80a28cc9f7ea", _POSITIVE, "20261128T040754351401"),
+    ("cn_ep_ttm", True): _Published("6037b8669d78", "cf047ea09788", _NEUTRAL, "20261127T022713189341", "20261127T022924092742"),
+    ("cn_bp", True): _Published("6b36eafa84fa", "d4f0e11250a6", _NEUTRAL, "20261127T022802319000"),
+}
 
 
 def evidence_records(records, spec, neutral):
-    source_hash = guard.stable_hash(inspect.getsource(spec.func))
-    explore = latest_record(records, spec.name, "explore", source_hash, neutral)
-    if explore is None:
-        raise ValueError(f"找不到 {spec.name} 与现行源码一致的月度探索记录（中性化：{neutral}）")
-    validate = latest_record(records, spec.name, "validate", source_hash, neutral)
-    return explore, validate
+    """只给原试验展示既有判定。后来的重跑（即使四字段一致）不能替换原证据。"""
+    pin = _PUBLISHED.get((spec.name, neutral))
+    if pin is None:
+        raise ValueError(f"{spec.name} 缺少已发布证据的身份")
+    # R6 的 MAD 参数登记为整数 5，与默认浮点数 5.0 的配置哈希不同。
+    pp = {"mad_n": 5, "neutralize": "size+industry", "method": "zscore"} if neutral else None
+    expected = (spec.name, pin.source, pin.params, pin.config)
+    if guard.trial_key(candidate_spec("cn", spec, preprocess=pp)) != expected:
+        raise ValueError(f"{spec.name} 当前定义与已发布证据不符，需复核判定")
+
+    def published(mode):
+        trial_id = pin.trial_id(spec.name, mode)
+        matches = [r for r in records if r.get("trial_id") == trial_id]
+        if len(matches) != 1:
+            raise ValueError(f"{mode} 已发布记录缺失或重复：{trial_id}")
+        rec = matches[0]
+        family = rec.get("family")
+        family_ok = (family == NEUTRAL_FAMILY if neutral else family not in ("R2-cn-listed-only", NEUTRAL_FAMILY))
+        end = rec.get("sample", {}).get("last_period_end")
+        if (rec.get("event", "evaluate") != "evaluate" or rec.get("status") != "ok"
+                or rec.get("market") != "cn" or rec.get("mode") != mode
+                or guard.trial_key(rec) != expected or guard.stable_hash(rec.get("config")) != pin.config
+                or rec.get("params") != {} or rec.get("data_snapshot") != pin.snapshot
+                or not family_ok or not end or end > EVIDENCE_END
+                or rec.get("series_path") != f"series/cn/{trial_id}.csv"):
+            raise ValueError(f"{mode} 记录与已发布证据不符：{trial_id}")
+        return rec
+
+    return published("explore"), published("validate") if pin.validate else None
 
 
 def neutral_ep_verdict_note(explore, validate):
@@ -477,7 +549,18 @@ def evidence_stats(rec):
 
 
 def evidence_series(ledger, rec):
-    frame = ledger.load_series(rec["series_path"]).sort_index().loc[:rec["sample"]["last_period_end"]]
+    frame = ledger.load_series(rec["series_path"], sha256=rec.get("series_sha256"))
+    sample = rec["sample"]
+    frame = frame.sort_index().loc[:sample["last_period_end"]]
+    if (frame.empty or iso(frame.index[0]) <= sample["first_period"]
+            or iso(frame.index[-1]) != sample["last_period_end"] or sample["last_period_end"] > EVIDENCE_END
+            or not (np.diff(frame.index.to_period("M").asi8) == 1).all()
+            or frame["rank_ic"].count() != sample["n_periods"] or not frame["rank_ic"].dropna().between(-1, 1).all()):
+        raise ValueError("月度证据区间、连续性或有效期数与登记不符")
+    returns = frame[[src for src in SERIES_FIELDS.values() if src != "rank_ic"]]
+    if (not np.isfinite(returns.to_numpy()).all() or (returns[["top_cap", "top_ew"]] < -1).any().any()
+            or (returns[["univ_cap", "univ_ew"]] <= -1).any().any()):
+        raise ValueError("月度分组收益缺失或无效")
     return dict(date=[iso(d) for d in frame.index],
                 **{key: numbers(frame[src]) for key, src in SERIES_FIELDS.items()})
 
@@ -518,33 +601,125 @@ def export_evidence(now, ledger):
     )
 
 
+def _utc(value):
+    if not isinstance(value, str) or "T" not in value:
+        raise ValueError("前推时间须为带时区的 ISO 时间")
+    stamp = datetime.fromisoformat(value)
+    if stamp.utcoffset() is None:
+        raise ValueError("前推时间须带时区")
+    return pd.Timestamp(stamp).tz_convert("UTC")
+
+
+def _close_at(day):
+    return day.replace(hour=15).tz_localize("Asia/Shanghai")
+
+
+def _asof(value):
+    if not isinstance(value, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
+        raise ValueError("前推截面日期格式错误")
+    return pd.Timestamp(value)
+
+
+def _active_presets(month):
+    return [k for k in PRESETS if k != NEUTRAL_EP or month >= pd.Period(NEUTRAL_EP_SINCE, freq="M")]
+
+
+def _check_codes(codes):
+    if (not isinstance(codes, list) or not codes
+            or any(not isinstance(c, str) or not re.fullmatch(r"[0-9]{6}", c) for c in codes)
+            or len(set(codes)) != len(codes)):
+        raise ValueError("前推名单缺失、重复或代码格式错误")
+
+
 def target_weights(codes, base):
     weights = base.reindex(codes)
-    if not np.isfinite(weights).all() or (weights <= 0).any():
-        raise ValueError("冻结名单有证券缺少流通市值")
+    if not len(weights) or not np.isfinite(weights).all() or (weights <= 0).any() or not np.isfinite(weights.sum()):
+        raise ValueError("冻结名单为空或有证券缺少流通市值")
     return dict(code=list(codes), wCap=(weights / weights.sum()).tolist())
 
 
 def snapshot_holdings(screen, cap):
-    rows = screen["rows"]
-    month = pd.Period(screen["asof"], freq="M")
+    rows = screen.get("rows")
+    if not isinstance(rows, dict) or any(not isinstance(rows.get(k), dict) for k in ("rank", "top")):
+        raise ValueError("截面缺少排名或入选列")
+    _check_codes(rows.get("code"))
     holdings = {}
-    for key in PRESETS:
-        if key == NEUTRAL_EP and month < pd.Period(NEUTRAL_EP_SINCE, freq="M"):
-            continue
-        selected = sorted((rank, code) for rank, code, top in zip(rows["rank"][key], rows["code"], rows["top"][key])
-                          if top)
-        holdings[key] = target_weights([code for _, code in selected], cap)
+    for key in _active_presets(_asof(screen["asof"]).to_period("M")):
+        ranks, top = rows["rank"].get(key), rows["top"].get(key)
+        if (not isinstance(ranks, list) or not isinstance(top, list)
+                or len(ranks) != len(rows["code"]) or len(top) != len(ranks)
+                or any(type(x) is not int or x not in (0, 1) for x in top)
+                or any(type(r) is not int for r in ranks if r is not None)):
+            raise ValueError(f"{key} 截面排名或入选列不完整")
+        ranked = sorted((r, i) for i, r in enumerate(ranks) if r is not None)
+        n = backtest.n_select(len(ranked), top_q=TOP_Q)
+        selected = [i for _, i in ranked[:n]]
+        if (not n or any(r != pos for pos, (r, _) in enumerate(ranked, 1))
+                or sum(top) != n or not all(top[i] for i in selected)):
+            raise ValueError(f"{key} 入选名单与排名不符")
+        holdings[key] = target_weights([rows["code"][i] for i in selected], cap)
     return holdings
 
 
 def ensure_frozen(previous, snapshots):
-    # Compare unconditionally, including published realized values recomputed from frozen orders.
-    by_month = {pd.Period(s["asof"], freq="M"): s for s in snapshots}
-    for old in previous:
-        new = by_month.get(pd.Period(old["asof"], freq="M"), {})
-        if any(new.get(key) != value for key, value in old.items()):
+    # A month-keyed dict would silently collapse duplicate snapshots and hide reordering.
+    for rows in (previous, snapshots):
+        if not isinstance(rows, list):
+            raise ValueError("已冻结月份缺少快照数组")
+        for i, row in enumerate(rows):
+            if not isinstance(row, dict) or _asof(row.get("asof")).to_period("M") != FIRST_MONTH + i:
+                raise ValueError(f"已冻结月份必须从 {FIRST_MONTH} 开始逐月连续")
+    for i, old in enumerate(previous):
+        new = snapshots[i] if i < len(snapshots) else {}
+        if "realized" not in old:
+            new = {k: v for k, v in new.items() if k != "realized"}
+        if old != new:
             raise ValueError(f"已冻结月份 {old['asof']} 的名单或收益发生变化")
+
+
+def _check_snapshots(snapshots, generated, days):
+    ends = {d.to_period("M"): d for d in month_end_dates(days)}
+    last = None
+    for i, row in enumerate(snapshots):
+        day, frozen = _asof(row["asof"]), _utc(row.get("frozenAt"))
+        month = day.to_period("M")
+        # Only the inaugural snapshot may precede month end. Its orders still wait for lockbox end.
+        if day not in days or (month != FIRST_MONTH and ends.get(month) != day):
+            raise ValueError(f"{month} 截面缺行情或不是完整月末")
+        if (not _close_at(day) <= frozen <= generated or (last is not None and frozen <= last)
+                or frozen.strftime("%Y-%m") > str(month + 1)):
+            raise ValueError(f"{month} 名单冻结时间错误或事后补录")
+        last = frozen
+        holdings = row.get("holdings")
+        if not isinstance(holdings, dict) or set(holdings) != set(_active_presets(month)):
+            raise ValueError(f"{month} 冻结预设不符")
+        for holding in holdings.values():
+            if not isinstance(holding, dict):
+                raise ValueError(f"{month} 缺冻结名单")
+            codes, weights = holding.get("code"), holding.get("wCap")
+            _check_codes(codes)
+            if (not isinstance(weights, list) or len(weights) != len(codes)
+                    or any(not forward._finite_return(w) or w <= 0 for w in weights)
+                    or not math.isclose(sum(weights), 1.0, rel_tol=1e-9)):
+                raise ValueError(f"{month} 冻结权重无效")
+        if "realized" not in row:
+            if i < len(snapshots) - 1 and str(month + 1) < generated.strftime("%Y-%m"):
+                raise ValueError(f"{month} 缺少已结束月份的前推结果")
+            continue
+        result = row["realized"]
+        end = ends.get(month + 1)
+        if (not isinstance(result, dict) or result.get("netOfCost") is not True
+                or end is None or result.get("periodEnd") != iso(end)
+                or str(month + 1) >= generated.strftime("%Y-%m")):
+            raise ValueError(f"{month} 前推期末或费用口径错误")
+        by_preset = result.get("byPreset")
+        if (not isinstance(by_preset, dict) or by_preset.keys() != holdings.keys()
+                or any(not isinstance(v, dict) for v in by_preset.values())):
+            raise ValueError(f"{month} 前推结果与冻结预设不符")
+        values = [result.get("univCap"), result.get("univEw")]
+        values.extend(v.get(k) for v in by_preset.values() for k in ("topCap", "topEw"))
+        if any(not forward._finite_return(v) or v < -1 for v in values):
+            raise ValueError(f"{month} 前推收益无效")
 
 
 def calendar_entries(days, snapshots, lockbox_end):
@@ -635,35 +810,65 @@ def simulate_portfolios(panel, securities, entries):
     return pd.DataFrame(net, index=dates, columns=pd.MultiIndex.from_product([portfolios, ["Cap", "Ew"]]))
 
 
-def fill_realized(days, snapshots, securities):
-    complete = {date.to_period("M"): date for date in month_end_dates(days)}
+def fill_realized(days, snapshots, securities, *, now=None):
+    before = (_utc(now) if now is not None else pd.Timestamp.now(tz="UTC")).strftime("%Y-%m")
+    complete = {date.to_period("M"): date for date in month_end_dates(days)
+                if date.strftime("%Y-%m") < before}
     pending = {s["asof"]: complete.get(pd.Period(s["asof"], freq="M") + 1) for s in snapshots}
     ends = [end for end in pending.values() if end is not None]
     if not ends:
         return
-    _, lockbox_end = guard.Lockbox().interval("cn")
+    interval = guard.Lockbox().interval("cn")
+    if interval is None or interval[1] != FIRST_MONTH.end_time.normalize():
+        raise ValueError("A 股锁箱结束日与首期前推不符")
+    _, lockbox_end = interval
     start = pd.Timestamp(snapshots[0]["asof"])
     first = days[days <= start][-(SPEC.min_list_days + 1):][0]
     panel = price_panel(FORWARD_FIELDS, first, max(ends))
+    expected_days = days[(days >= first) & (days <= max(ends))]
+    if not FORWARD_FIELDS.issubset(panel) or any(
+            not panel[k].index.equals(expected_days) or not panel[k].columns.equals(panel["close_adj"].columns)
+            for k in FORWARD_FIELDS):
+        raise ValueError("前推行情缺少交易日、证券或字段")
+    if not {"code", "list_date", "delist_date"}.issubset(securities) or securities.empty:
+        raise ValueError("前推缺少证券上市或退市资料")
+    post = expected_days[expected_days > lockbox_end]
+    active = panel["volume"].loc[post].gt(0) & ~bool_values(panel["is_suspended"].loc[post])
+    for field in ("open", "close", "high", "low", "close_adj"):
+        quotes = panel[field].loc[post]
+        if (active & ~(np.isfinite(quotes) & quotes.gt(0))).to_numpy().any():
+            raise ValueError(f"前推交易报价 {field} 缺失或无效")
+    if panel["close_adj"].loc[post].isna().all(axis=1).any():
+        raise ValueError("前推缺少整日行情")
     pool_securities = screen_securities(securities)
     entries = {}
-    for date, snapshot in calendar_entries(panel["close_adj"].index, snapshots, lockbox_end).items():
+    due = [s for s in snapshots if pending[s["asof"]] is not None]
+    for date, snapshot in calendar_entries(expected_days, due, lockbox_end).items():
         asof = pd.Timestamp(snapshot["asof"])
+        if date.to_period("M") != asof.to_period("M") + 1:
+            raise ValueError("冻结名单未能在次月开盘执行")
         _, mask, _ = universe_rows(panel, asof, pool_securities)
+        if mask.attrs["size_screen"]["amount"]:
+            raise ValueError("前推股票池缺少流通市值")
         cap = panel["mcap_float"].loc[asof].where(mask.iloc[0])
         positive = cap.notna() & np.isfinite(cap) & (cap > 0)
+        pool = set(cap.index[positive])
+        if not pool.issubset(securities["code"]) or any(
+                not pool.issuperset(h["code"]) for h in snapshot["holdings"].values()):
+            raise ValueError("冻结名单有证券缺少行情或不在原股票池")
         entries[date] = {**snapshot["holdings"], "universe": target_weights(cap.index[positive], cap)}
-    if not entries:
-        return
+    if len(entries) != len(due):
+        raise ValueError("前推交易日不完整")
     daily = simulate_portfolios(panel, securities, entries)
     for snapshot in snapshots:
         end = pending[snapshot["asof"]]
         if end is None:
             continue
         block = daily.loc[daily.index.to_period("M") == end.to_period("M")]
-        if block.empty:
-            continue
-        gain = block.prod() - 1
+        if (block.empty or not block.index.equals(days[days.to_period("M") == end.to_period("M")])
+                or not np.isfinite(block.to_numpy()).all()):
+            raise ValueError("前推月内交易日或组合收益不完整")
+        gain = block.prod(skipna=False) - 1
         snapshot["realized"] = dict(
             periodEnd=iso(end), netOfCost=True,
             byPreset={key: dict(topCap=number(gain[key, "Cap"]), topEw=number(gain[key, "Ew"]))
@@ -672,30 +877,110 @@ def fill_realized(days, snapshots, securities):
         )
 
 
-def official_forward():
-    candidate = json.loads((ROOT / OFFICIAL).read_text())["candidates"]["cn_multi4"]
+def official_forward(now=None):
+    cutoff = _utc(now) if now is not None else pd.Timestamp.now(tz="UTC")
+    doc = json.loads((ROOT / OFFICIAL).read_text())
+    if (not isinstance(doc, dict) or doc.get("market") != "cn" or doc.get("prereg") != forward.PREREG_COMMIT
+            or doc.get("lockbox_end") != iso(FIRST_MONTH.end_time) or not isinstance(doc.get("candidates"), dict)):
+        raise ValueError("正式前推市场、预注册或锁箱区间错误")
+    generated = _utc(doc.get("generated_at"))
+    candidate = doc["candidates"].get("cn_multi4")
+    fields = ("id", "prereg", "metric", "source_hash", "params_hash", "config_hash")
+    if (generated > cutoff or not isinstance(candidate, dict)
+            or any(candidate.get(k) != forward.CN_K4[k] for k in fields)):
+        raise ValueError("正式前推生成时间或候选身份错误")
+    rows = candidate.get("rows")
+    if (not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows)
+            or (candidate.get("last_error") and (rows or candidate["last_error"] != "前推区尚无已完成调仓期"))):
+        raise ValueError("正式前推缺记账行或最近记账失败")
+    forward._frozen_returns(rows, str(FIRST_MONTH + 1), generated.strftime("%Y-%m"))
+    if candidate.get("withdrawn") is not bool(rows and rows[-1]["withdraw_trigger"]):
+        raise ValueError("正式前推撤下状态与末期不符")
+    last = None
+    for row in rows:
+        frozen = _utc(row.get("frozen_at"))
+        if (frozen > generated or frozen.strftime("%Y-%m") <= row["month"]
+                or (last is not None and frozen < last)):
+            raise ValueError("正式前推记账冻结时间错误")
+        last = frozen
+        if "top_ret" in row or "univ_ret" in row:
+            top, univ = row.get("top_ret"), row.get("univ_ret")
+            if (not forward._finite_return(top) or not forward._finite_return(univ)
+                    or abs(top - univ - row["ret"]) > forward.LEG_TOL):
+                raise ValueError("正式前推两腿与判定口径不符")
     return [dict(preset="cn_multi4", label="预注册候选", source=OFFICIAL, metric=candidate["metric"],
-                 months=[dict(period=row["month"], value=row["ret"]) for row in candidate["rows"]])]
+                 months=[dict(period=row["month"], value=row["ret"]) for row in rows])]
 
 
 def export_forward(screen, days, now, previous):
-    old = previous.get("snapshots", [])
-    month = pd.Period(screen["asof"], freq="M")
-    by_month = {pd.Period(s["asof"], freq="M"): {k: v for k, v in s.items() if k != "realized"} for s in old}
-    if by_month and month < max(by_month):
+    generated = _utc(now)
+    if (not days.is_unique or not days.is_monotonic_increasing or days.empty
+            or days[-1].date() > generated.tz_convert("Asia/Shanghai").date()):
+        raise ValueError("前推交易日重复、乱序、缺失或含未来行情")
+    old = []
+    official = official_forward(now)
+    if previous != {}:
+        if (not isinstance(previous, dict) or previous.get("schema") != "fq-forward-cn/1"
+                or not previous.get("snapshots")):
+            raise ValueError("已发布前推缺少冻结记录")
+        old = previous["snapshots"]
+        published = _utc(previous.get("generatedAt"))
+        if published > generated:
+            raise ValueError("本次导出早于已发布时间")
+        ensure_frozen([], old)
+        _check_snapshots(old, published, days)
+        prev = previous.get("official")
+        if not isinstance(prev, list) or len(prev) != 1 or not isinstance(prev[0], dict):
+            raise ValueError("已发布正式前推记录缺失")
+        months = prev[0].get("months")
+        if (not isinstance(months, list)
+                or prev[0] != {**official[0], "months": official[0]["months"][:len(months)]}
+                or any(not forward._finite_return(m["value"]) or m["period"] >= published.strftime("%Y-%m")
+                       for m in months)):
+            raise ValueError("已发布正式前推记录被改写、删除或含未结束月份")
+
+    date = _asof(screen.get("asof"))
+    if "generatedAt" in screen and not _close_at(date) <= _utc(screen["generatedAt"]) <= generated:
+        raise ValueError("截面生成时间错误")
+    month = date.to_period("M")
+    if month < FIRST_MONTH + len(old) - 1:
         raise ValueError("本次截面早于已冻结月份")
-    if by_month and month > max(by_month) + 1:
-        raise ValueError("缺少前一期冻结名单，请先检查月度更新记录")
-    date = pd.Timestamp(screen["asof"])
-    cap = price_panel({"mcap_float"}, date, date)["mcap_float"].loc[date]
-    by_month[month] = dict(asof=screen["asof"], frozenAt=by_month.get(month, {}).get("frozenAt", now),
-                           holdings=snapshot_holdings(screen, cap))
-    snapshots = [by_month[m] for m in sorted(by_month)]
-    fill_realized(days, snapshots, store.read_securities("cn"))
+    if month > FIRST_MONTH + len(old) or month < FIRST_MONTH or date not in days:
+        raise ValueError("缺少前一期冻结名单或本次截面行情")
+    cap = price_panel({"mcap_float"}, date, date)["mcap_float"]
+    if date not in cap.index:
+        raise ValueError("前推截面缺少市值数据")
+    snapshots = [{k: v for k, v in s.items() if k != "realized"} for s in old]
+    frozen = snapshots.pop()["frozenAt"] if month == FIRST_MONTH + len(old) - 1 else now
+    snapshots.append(dict(asof=screen["asof"], frozenAt=frozen, holdings=snapshot_holdings(screen, cap.loc[date])))
+    _check_snapshots([snapshots[-1]], generated, days)
+    fill_realized(days, snapshots, store.read_securities("cn"), now=now)
     ensure_frozen(old, snapshots)
-    return dict(schema="fq-forward-cn/1", generatedAt=now, snapshots=snapshots, official=official_forward(),
+    _check_snapshots(snapshots, generated, days)
+    return dict(schema="fq-forward-cn/1", generatedAt=now, snapshots=snapshots, official=official,
                 note="页面按月冻结名单，仅用于观察。正式预注册前推另行列出。"
                      "满一个月后按开盘成交和默认成本补记，按月末收盘计收益。")
+
+
+def _check_published_screen(screen):
+    if (not isinstance(screen, dict) or screen.get("schema") != "fq-screen-cn/1"
+            or not screen.get("generatedAt") or not screen.get("asof") or screen.get("asOf") != screen["asof"]):
+        raise ValueError("前推截面的版本、数据日或生成时间不符")
+    # 独立更新前推时从网站文件读取截面，核对同名预设的成分与判定。
+    metadata = screen.get("presets")
+    if not isinstance(metadata, list) or len(metadata) != len(PRESETS):
+        raise ValueError("前推截面预设不完整")
+    for key in PRESETS:
+        rows = [p for p in metadata if isinstance(p, dict) and p.get("key") == key]
+        expected = preset_meta(key, "")
+        if len(rows) != 1 or any(rows[0].get(field) != expected.get(field) for field in (
+                "components", "since", "verdict", "verdictSource", "verdictMetric", "posthoc")):
+            raise ValueError(f"前推截面预设 {key} 与当前定义不符")
+
+
+def _input_version(path):
+    stat = path.stat()
+    return stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns
 
 
 def main(argv=None):
@@ -711,8 +996,14 @@ def main(argv=None):
     screen_file = OUT / "screen-cn.json"
     forward_file = OUT / "forward-cn.json"
     outputs = []
+    if args.command in ("forward", "all"):
+        inputs = [forward_file, ROOT / OFFICIAL, screen_file]
+        versions = {path: path.read_bytes() if path.exists() else None for path in inputs}
     if args.command != "evidence":
-        price_version = price_path().stat().st_mtime_ns
+        market_files = [price_path(), store.market_dir("cn") / "securities.parquet"]
+        if args.command in ("screen", "all"):
+            market_files.append(fin.fin_path())
+        market_versions = {path: _input_version(path) for path in market_files}
         bar_counts = price_bar_counts()
     if args.command in ("screen", "all"):
         screen = export_screen(bar_counts, now, ledger, args.asof)
@@ -721,15 +1012,26 @@ def main(argv=None):
         outputs.append((OUT / "evidence-cn.json", export_evidence(now, ledger)))
     if args.command in ("forward", "all"):
         if args.command == "forward":
-            screen = envelope.read_payload(screen_file)
-        prev = envelope.read_payload(forward_file) if forward_file.exists() else {}
+            if not versions[screen_file]:
+                raise ValueError("前推缺少已发布截面")
+            screen = envelope.payload(json.loads(versions[screen_file]))
+            _check_published_screen(screen)
+        prev = {}
+        if versions[forward_file] is not None:
+            prev = envelope.payload(json.loads(versions[forward_file]))
+            if not prev:
+                raise ValueError("已发布前推文件为空")
         outputs.append((forward_file, export_forward(screen, bar_counts.index, now, prev)))
     with ledger.locked():
-        if args.command != "evidence" and price_path().stat().st_mtime_ns != price_version:
-            raise RuntimeError("写入前发现行情版本变动，请等行情更新结束后重跑")
-        if args.command in ("forward", "all") and forward_file.exists():
-            # Another process may have published between the first read and this write.
-            ensure_frozen(envelope.read_payload(forward_file)["snapshots"], outputs[-1][1]["snapshots"])
+        if args.command != "evidence":
+            for path, version in market_versions.items():
+                if not path.exists() or _input_version(path) != version:
+                    raise RuntimeError(f"写入前发现 {path.name} 版本变动，请等数据更新结束后重跑")
+        if args.command in ("forward", "all"):
+            # The official writer shares this lock. Check additions and removals too.
+            for path, version in versions.items():
+                if (path.read_bytes() if path.exists() else None) != version:
+                    raise RuntimeError(f"写入前发现 {path.name} 变动，请重新导出")
         for path, doc in outputs:
             envelope.write_enveloped(path, doc, compact=True)
             print(f"{path.name} {path.stat().st_size:,} B")

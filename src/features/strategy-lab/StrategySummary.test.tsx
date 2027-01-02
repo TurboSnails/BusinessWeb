@@ -3,6 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it } from 'vitest'
 import StrategySummary, { TIER_LABEL, TIER_OF, TIER_ORDER, VERDICT_ORDER } from './StrategySummary'
+import { candidateReviews } from '../research-registry/candidateReviews'
 import { IDEAS, LESSONS, STRATEGY_SUMMARY, VERDICT_LABEL } from './data/strategy-summary'
 import { LAB_STUDIES } from '../../pages/StrategyLab'
 import { NOT_SERIOUS, NOTABLE_PASSES, OBJECTIVE, entryObjective, findCandidate, pp } from './data/objective-rescore'
@@ -12,13 +13,23 @@ it('按同一写法比较第二对照，未知不算失败，清除后复原', (
   renderIt()
   const select = screen.getByTestId('sm-comparison')
   const filter = (value: string) => fireEvent.change(select, { target: { value } })
+  expect(screen.getByTestId('sm-comparison-counts').textContent).toContain('22 个也通过第二对照，18 个未通过第二对照，16 个缺少第二对照')
   filter('holdOnly')
+  expect(document.getElementById('sm-L-106')?.textContent).toContain('标普 500（人民币）')
+  expect(document.getElementById('sm-L-102')?.textContent).toContain('−1.91')
+  expect(document.getElementById('sm-L-092')?.textContent).toContain('符合筛选的 C2')
   expect(document.getElementById('sm-L-080')?.textContent).toContain('对现行v2.2(B)')
   expect(document.getElementById('sm-L-098')).toBeNull()
   filter('unknown')
+  expect(document.getElementById('sm-L-106')).toBeNull()
+  expect(document.getElementById('sm-L-102')).toBeNull()
   expect(document.getElementById('sm-L-098')?.textContent).toContain('缺少第二对照')
   expect(document.getElementById('sm-L-080')).toBeNull()
   filter('both')
+  expect(document.getElementById('sm-L-092')?.textContent).toContain('符合筛选的 C1')
+  expect(document.getElementById('sm-L-099')?.textContent).toContain('人民币池四只等权')
+  expect(document.getElementById('sm-L-117')?.textContent).toContain('保留标签「不过线」')
+  expect(document.getElementById('sm-L-117')?.textContent).toContain('对同平均仓位恒定持有')
   expect(document.getElementById('sm-L-078')).toBeTruthy()
   expect(document.getElementById('sm-L-080')).toBeNull()
   filter('all')
@@ -55,6 +66,45 @@ describe('研究中 · 全部汇总', () => {
       unreliable: 'skip', withdrawn: 'skip', audit: 'checkup',
     })
     expect(TIER_ORDER.reduce((sum, t) => sum + tierCount(t), 0)).toBe(STRATEGY_SUMMARY.length)
+  })
+
+  it('仅给已有登记复核的条目添加精确登记链接，并保留专题链接', () => {
+    renderIt()
+    const ids = Object.keys(candidateReviews)
+    const reviewLinks = [...document.querySelectorAll<HTMLAnchorElement>('.sm-entry a')]
+      .filter(link => link.textContent === '核对原判与适用范围')
+    expect(reviewLinks).toHaveLength(ids.length)
+    for (const id of ids) {
+      const card = document.getElementById(`sm-${id}`)!
+      const link = reviewLinks.find(link => card.contains(link))!
+      const url = new URL(link.href)
+      expect(url.pathname, id).toBe('/invest/strategy-lab')
+      expect(url.searchParams.get('tab'), id).toBe('search')
+      expect(url.searchParams.get('q'), id).toBe(`=${id}`)
+      expect(card.textContent, id).not.toContain(candidateReviews[id].reason)
+    }
+    expect(document.querySelector('#sm-L-146 .sm-entry__title a')?.getAttribute('href'))
+      .toBe('/invest/strategy-lab#lab-multi-factor-combo-us')
+  })
+
+  it('摘要保留候选原判，并标明复用验证段、未核实的预注册和探索项', () => {
+    renderDetail()
+    const cardText = (id: string) => document.getElementById(`sm-${id}`)!.textContent
+    for (const [id, text] of [
+      ['L-007', '预注册文字与结果同批提交，无法核实先后'],
+      ['L-009', '验证段已在前两轮用过，M4 偏冷升档在该段未触发'],
+      ['L-015', '1959–1972 年留出段夏普 0.32'],
+      ['L-018', '一项更差 · 两项无实质差别'],
+      ['L-036', 'T1、T2 均不稳定'],
+      ['L-038', 'K1、K2 证据不足 · K3 不通过并撤下'],
+      ['L-041', 'C1 不稳定 · C2 不通过'],
+      ['L-044', '强自相关模拟中误报仍超标，暂不解封'],
+      ['L-044', '组合与高盈利收益率均有部分信息泄露'],
+      ['FL-R9', '旧脚本曾读取整表'],
+      ['L-071', '原报告仅提议给「趋势管杠杆」建影子记录'],
+      ['L-071', 'E5c（只在宏观中性或更防守时用均线）是事后挑出的探索写法'],
+    ] as const) expect(cardText(id), id).toContain(text)
+    expect(cardText('L-015')).not.toContain('往后按夏普')
   })
 
   it('默认简单视图：档位计数与数据一致，每档条数一致，原标签留在条目上', () => {

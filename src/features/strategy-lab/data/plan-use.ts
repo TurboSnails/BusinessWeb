@@ -16,7 +16,7 @@ const USE: Record<string, PlanUse> = {
   l093: { inPlan: true, text: `规则②，占 ${pct('cbond')}。` },
   l152: { inPlan: true, text: `拆成两块：红利低波 ETF 一直持有 ${pct('cn-lowvol')}，规则④ ${pct('cn-broad')}，每年恢复一次比例。` },
   l004: { inPlan: true, text: `规则④，占 ${pct('cn-broad')}。` },
-  l098: { inPlan: false, text: '方案里没有港股。已经持有恒指 ETF 的，可以考虑换成它。' },
+  l098: { inPlan: false, text: '模拟方案未配港股。已有港股配置需求时，可比较基金的跟踪差距、费用和行业集中度。' },
   sellmay: { inPlan: false, text: '2020 年起比一直持有少赚，好处主要来自两次大跌。' },
 }
 
@@ -25,10 +25,10 @@ export const IN_PLAN: string[] = Object.keys(USE).filter(id => USE[id].inPlan)
 
 export const planUse = (rankId: string): PlanUse => USE[rankId] ?? { inPlan: false, text: '' }
 
-/** 「在最终方案里：…」或「不在最终方案里。…」 */
+/** 「在最终方案里（模拟）：…」或「不在最终方案里（模拟）。…」 */
 export function planUseText(rankId: string): string {
   const u = planUse(rankId)
-  return u.inPlan ? `在最终方案里：${u.text}` : `不在最终方案里。${u.text}`
+  return u.inPlan ? `在最终方案里（模拟）：${u.text}` : `不在最终方案里（模拟）。${u.text}`
 }
 
 /** 总览「各市场历史回测排名第一」每一部分现在用什么 */

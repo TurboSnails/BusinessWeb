@@ -19,6 +19,9 @@ import CalendarCnStudy from '../features/strategy-lab/CalendarCnStudy'
 import HkDividendStudy from '../features/strategy-lab/HkDividendStudy'
 import ThreeMarketSizingStudy from '../features/strategy-lab/ThreeMarketSizingStudy'
 import RefillShadowRecord from '../features/strategy-lab/RefillShadowRecord'
+import { registryProblem } from '../features/research-registry/model'
+import { useRegistryList } from '../features/research-registry/useRegistry'
+import { verifiedIssue } from '../features/strategy-lab/verified-evidence'
 import { VERIFIED_OVERVIEW } from '../features/strategy-lab/verified-overview'
 import { VERIFIED as verifiedItems, type VerifiedItem, type VerifiedTab } from './VerifiedStrategies.data'
 import { VerifiedObjectiveCard, VfObjPill, VfTierPill, byTier, shortDelta, verifiedObjective, type VfGroup } from './VerifiedStrategies.objective'
@@ -59,22 +62,40 @@ export const VERIFIED_LEAD =
 const inPlan = (item: VerifiedItem): boolean => planUse(item.rank).inPlan
 
 /** 页面最上面的大白话结论：数字和名称都按页面数据数出来 */
-function VerifiedPlainCard(): JSX.Element {
+type Issues = ReadonlyMap<VerifiedTab, string | null>
+
+function VerifiedPlainCard({ issues, loading, retry }: { issues: Issues; loading: boolean; retry(): void }): JSX.Element {
+  const paused = VERIFIED.filter(x => issues.get(x.id))
+  if (paused.length) {
+    const available = VERIFIED.filter(x => !issues.get(x.id))
+    return (
+      <PlainCard
+        testId="verified-summary"
+        title={loading ? '正在核对研究登记' : `${paused.length} 项建议暂停展示`}
+        action={<>可查阅历史成绩，待核对项暂不提供建议。{!loading && <button type="button" className="vf-link" onClick={retry}>重新核对登记</button>}</>}
+        rows={[
+          { id: 'paused', label: '待核对', word: paused.map(x => x.label).join('、'), tone: 'missing' },
+          { id: 'reviewed', label: '登记已核对', word: available.map(x => x.label).join('、') || '暂无', tone: 'mid' },
+        ]}
+        note="登记核对只检查原结论及其复核依据，历史成绩不代表以后。"
+      />
+    )
+  }
   const names = (g: VfGroup): string => VERIFIED.filter(x => x.obj.group === g).map(x => x.label).join('、') || '没有'
   const used = VERIFIED.filter(inPlan).map(x =>
-    `作者的方案已经在用「${x.label}」。${x.obj.group === 'watch' ? '证据还不够，所以继续记录效果。' : ''}`,
+    `作者的模拟方案包含「${x.label}」。${x.obj.group === 'watch' ? '证据还不够，所以继续记录效果。' : ''}`,
   ).join('')
   return (
     <PlainCard
       testId="verified-summary"
       title={`${VERIFIED.length} 项通过了当初的检验，按现在的标准 ${groupCount('keep')} 项还值得看、${groupCount('watch')} 项证据不够、${groupCount('skip')} 项不建议照做`}
-      action={`${used || '作者的方案还没用这些做法。'}你看这页不用操作。`}
+      action={`${used || '作者的模拟方案尚未纳入这些做法。'}你看这页不用操作。`}
       rows={[
         { id: 'keep', label: '还值得看', word: names('keep'), tone: 'good' },
         { id: 'watch', label: '证据不够，再等等', word: names('watch'), tone: 'mid' },
         { id: 'skip', label: '不建议照做', word: names('skip'), tone: 'bad' },
       ]}
-      note="历史成绩不代表以后，不构成买卖建议。"
+      note="模拟方案无法说明实际持仓。历史成绩不代表以后，不构成买卖建议。"
     />
   )
 }
@@ -134,6 +155,13 @@ export default function VerifiedStrategies(): JSX.Element {
   const paramTab = params.get('tab')
   const tab: VerifiedTab = resolveTab(paramTab, location.hash)
   const item = VERIFIED.find(x => x.id === tab) ?? VERIFIED[0]
+  const { data, error, loading = false, retry } = useRegistryList()
+  const issues = React.useMemo<Issues>(() => {
+    // 刷新时即使还保留上次的列表，也等新一轮读完再恢复建议。
+    const issue = loading ? '正在核对研究登记' : error || !data ? '登记簿暂时无法读取' : registryProblem(data)
+    return new Map(VERIFIED.map(x => [x.id, issue ?? verifiedIssue(x.ledger, data?.rows ?? [])]))
+  }, [data, error, loading])
+  const paused = issues.get(item.id)
   // 切换到总表锚点后，仍保留从短链接反查出的策略。
   const comparisonParams = new URLSearchParams(params)
   if (!isTab(paramTab) && tab !== DEFAULT_TAB) comparisonParams.set('tab', tab)
@@ -167,21 +195,21 @@ export default function VerifiedStrategies(): JSX.Element {
         <TrioNav />
       </header>
 
-      <VerifiedPlainCard />
+      <VerifiedPlainCard issues={issues} loading={loading} retry={retry} />
 
       <PlainFold id="verified-standard" title="检验标准和怎么分的组" plain={`${VERIFIED.length} 项都过了当初定的门槛；过了门槛不等于放进分钱方案。`}>
         <LeadText className="cs-head__lead" data-testid="verified-lead">
-          {VERIFIED_LEAD}{' '}
+          {VERIFIED.some(x => issues.get(x.id)) ? '以下为原研究的历史分组，建议以登记核对结果为准。' : VERIFIED_LEAD}{' '}
           <Link to="/invest/strategy-lab" data-testid="verified-lead-library">查看研究库总览</Link>
         </LeadText>
-        <VerifiedRules items={VERIFIED} />
+        <VerifiedRules items={VERIFIED} issues={issues} />
       </PlainFold>
 
       <GroupedPageTabs<VerifiedTab>
         label="通过检验的策略"
         value={tab}
         onChange={selectTab}
-        items={VERIFIED.map(x => ({ id: x.id, label: x.label, group: VF_TAB_GROUP[x.obj.group] }))}
+        items={VERIFIED.map(x => ({ id: x.id, label: x.label, group: issues.get(x.id) ? '待核对' : VF_TAB_GROUP[x.obj.group] }))}
       />
 
       <div ref={panel} className="ss-body lab-panel" role="tabpanel" aria-label={item.label} data-testid={`verified-panel-${tab}`}>
@@ -189,8 +217,8 @@ export default function VerifiedStrategies(): JSX.Element {
           <h2>{item.label}</h2>
           <Link to={{ search: comparisonParams.toString(), hash: '#verified-glance-title' }}>查看策略对照表</Link>
         </div>
-        <section className="vf-plain" data-used={inPlan(item) || undefined} aria-label="先说结论" data-testid="verified-plain">
-          <p className="vf-plain__verdict">{item.plain.verdict}</p>
+        <section className="vf-plain" data-used={(!paused && inPlan(item)) || undefined} aria-label="先说结论" data-testid="verified-plain">
+          <p className="vf-plain__verdict" role="status">{paused ? `${paused}，暂停建议。下列数据只供查阅历史。` : item.plain.verdict}</p>
           <dl>
             <div><dt>怎么做</dt><dd>{item.plain.does}</dd></div>
             <div><dt>好处</dt><dd>{item.plain.good}</dd></div>
@@ -202,19 +230,24 @@ export default function VerifiedStrategies(): JSX.Element {
 
         <Details foldId="reasons" className="vf-more" data-testid="verified-more">
         <summary>详细理由：优点、局限和检验标准（比较专业）</summary>
-        <VerifiedObjectiveCard o={item.obj} />
+        <VerifiedObjectiveCard o={item.obj} historicalOnly={!!paused} />
         <section className="ss-section vf-step" aria-labelledby="verified-advice-title" data-testid="verified-conclusion">
           <h2 id="verified-advice-title">结论与未采用原因</h2>
           <p className="vf-status" data-testid="verified-status">
             <span className="vf-status__item" data-on="">检验：通过当初的门槛</span>
-            <span className="vf-status__item" data-on={inPlan(item) ? '' : undefined}>{planUseText(item.rank)}</span>
+            {!paused && <span className="vf-status__item" data-on={inPlan(item) ? '' : undefined}>{planUseText(item.rank)}</span>}
           </p>
           <div className="vf-advice" data-testid="verified-advice">
-            <p className="vf-advice__head"><span className={`vf-tag vf-tag--${adviceTone(item.id)}`}>{item.adviceTag}</span></p>
-            <p className="ss-p">{item.advice}</p>
-            <p className="ss-p"><strong>影子记录：</strong>{item.shadow}</p>
-            {item.id === 'refill' && <RefillShadowRecord />}
-            <p className="vf-muted">综合策略按宏观攻守的档位确定仓位，股票部分使用宽基指数。</p>
+            {paused ? <p className="ss-p">{paused}，暂停建议与影子记录解读。</p> : (
+              <>
+                <p className="vf-advice__head"><span className={`vf-tag vf-tag--${adviceTone(item.id)}`}>{item.adviceTag}</span></p>
+                <p className="ss-p">{item.advice}</p>
+                <p className="ss-p"><strong>影子记录：</strong>{item.shadow}</p>
+                {item.id === 'refill' && <RefillShadowRecord />}
+                <p className="vf-muted">综合策略按宏观攻守的档位确定仓位，股票部分使用宽基指数。</p>
+              </>
+            )}
+            {item.reports?.map(report => <p key={report.href} className="ss-p"><a href={report.href} className="vf-link">{report.label}</a></p>)}
           </div>
           <div className="vf-pc__col vf-pc__col--con" data-testid="verified-why">
             <h3>主要局限</h3>
@@ -241,6 +274,7 @@ export default function VerifiedStrategies(): JSX.Element {
             <span className="vf-muted">检验门槛、分段表现、危机表与原始说明</span>
           </summary>
           <div className="vf-details__body">
+            {paused && <p className="vf-muted">以下为历史研究原文，仅供追溯当时的判定。</p>}
             {(item.id === 'sector' || item.id === 'tilt') && <DailyRecheck tab={item.id} />}
             <item.Component />
           </div>
@@ -250,12 +284,12 @@ export default function VerifiedStrategies(): JSX.Element {
       <Details foldId="glance" ref={glance} id="verified-glance-title" className="vf-glance" data-testid="verified-glance">
         <summary>
           <span className="vf-glance__title">完整对照表（{VERIFIED.length} 项）</span>
-          <span className="vf-muted">用途、按新目标的读数、综合排名、原来的建议，逐项并排</span>
+          <span className="vf-muted">用途、历史复算、历史排名及登记核对情况，逐项并排</span>
         </summary>
         <TableWrap label="通过检验的策略一览">
           <table className="cs-table vf-table">
             <thead>
-              <tr><th scope="col">策略</th><th scope="col">按新目标</th><th scope="col">综合排名</th><th scope="col">解决什么</th><th scope="col">原来的建议</th></tr>
+              <tr><th scope="col">策略</th><th scope="col">按新目标</th><th scope="col">历史排名</th><th scope="col">解决什么</th><th scope="col">建议状态</th></tr>
             </thead>
             <tbody>
               {VERIFIED.map(x => (
@@ -270,7 +304,7 @@ export default function VerifiedStrategies(): JSX.Element {
                   </td>
                   <td><VfTierPill rank={x.obj.rank} /></td>
                   <td>{x.role}</td>
-                  <td><span className={`vf-tag vf-tag--${adviceTone(x.id)}`}>{x.adviceTag}</span></td>
+                  <td>{issues.get(x.id) ? <span className="vf-tag vf-tag--wait">暂停建议</span> : <span className={`vf-tag vf-tag--${adviceTone(x.id)}`}>{x.adviceTag}</span>}</td>
                 </tr>
               ))}
             </tbody>

@@ -237,21 +237,46 @@ def trial(trial_id="record", **changes):
     }
 
 
-def test_record_selection_and_evidence_fields():
-    newest = trial("new", ts="2026-11-26T00:00:00Z")
-    records = [trial(), newest, trial("z", status="error"), trial("z", mode="confirm"),
-               trial("z", source_hash="different"), trial("z", family="R2-cn-listed-only"),
-               trial("z", config={"rebalance": "W"}), trial("z", config={"preprocess": {"neutralize": "size"}}),
-               trial("z", sample={"last_period_end": "2023-10-01"}), trial("validate", mode="validate"),
-               trial("neutral", family=fq_site.NEUTRAL_FAMILY,
-                     config={"preprocess": {"neutralize": "size+industry"}})]
-    for record in records:
-        if record["trial_id"] == "z":
-            record["ts"] = "2026-11-30T00:00:00Z"
-    assert fq_site.latest_record(records, "cn_ep_ttm", "explore", "hash") == newest
-    assert fq_site.latest_record(records, "cn_ep_ttm", "validate", "hash")["trial_id"] == "validate"
-    assert fq_site.latest_record(records, "cn_ep_ttm", "explore", "hash", neutral=True)["trial_id"] == "neutral"
-    stats = fq_site.evidence_stats(newest)
+def published_ep(neutral=False, mode="explore"):
+    pp = {"mad_n": 5, "neutralize": "size+industry"} if neutral else None
+    _, identity, *_ = evaluate._identity("cn", "cn_ep_ttm", preprocess=pp)
+    trial_id = "20261127T014535197884-cn_ep_ttm-cf047e-efc06e"
+    if neutral:
+        trial_id = ("20261127T022713189341-cn_ep_ttm-cf047e-300c91" if mode == "explore" else
+                    "20261127T022924092742-cn_ep_ttm-cf047e-300c91")
+    return trial(trial_id, **identity, market="cn", mode=mode, series_path=f"series/cn/{trial_id}.csv",
+                 family=fq_site.NEUTRAL_FAMILY if neutral else "R2-cn-value",
+                 data_snapshot="7d8ab44650c80957+03754c609093d483")
+
+
+def test_evidence_does_not_inherit_reruns_or_new_validation():
+    plain, neutral, validate = published_ep(), published_ep(True), published_ep(True, "validate")
+    records = [plain, neutral, validate, dict(plain, trial_id="new-validation", mode="validate")]
+    for rec in (plain, neutral, validate):
+        for i, changes in enumerate(({}, {"params_hash": "other"}, {"config_hash": "other"})):
+            records.append(dict(rec, trial_id=f"rerun-{i}", ts="2027-01-01T00:00:00Z", **changes))
+    spec = fq_site.get("cn_ep_ttm")
+    assert fq_site.evidence_records(records, spec, False) == (plain, None)
+    assert fq_site.evidence_records(records, spec, True) == (neutral, validate)
+    with pytest.raises(ValueError, match="validate"):
+        fq_site.evidence_records([r for r in records if r is not validate], spec, True)
+    with pytest.raises(ValueError, match="explore"):
+        fq_site.evidence_records(records + [plain], spec, False)
+
+
+@pytest.mark.parametrize("changes", [
+    {"status": "error"}, {"mode": "confirm"}, {"market": "us"}, {"source_hash": "other"},
+    {"family": "R2-cn-listed-only"}, {"config": {"rebalance": "W"}}, {"config_hash": "other"},
+    {"params_hash": "other"}, {"data_snapshot": "other"}, {"sample": {"last_period_end": "2023-10-01"}},
+    {"series_path": "series/cn/other.csv"},
+])
+def test_evidence_rejects_invalid_published_trial(changes):
+    with pytest.raises(ValueError, match="explore"):
+        fq_site.evidence_records([dict(published_ep(), **changes)], fq_site.get("cn_ep_ttm"), False)
+
+
+def test_evidence_fields():
+    stats = fq_site.evidence_stats(trial())
     assert stats["tmuEwT"] is None
     assert stats["bt"]["cap"]["topMaxdd"] is None
     assert set(stats) == ({"trialId", "mode", "sourceHash", "paramsHash", "configHash", "dataSnapshot",
@@ -271,15 +296,32 @@ def test_series_preserves_month_and_returns_when_rank_ic_is_missing():
     frame.loc["2023-08-31", "top_cap"] = -0.025
 
     class Ledger:
-        def load_series(self, path):
+        def load_series(self, path, *, sha256=None):
             assert path == "series.csv"
+            assert sha256 is None
             return frame
 
-    series = fq_site.evidence_series(Ledger(), trial())
+    rec = trial()
+    rec["sample"]["n_periods"] = 2
+    series = fq_site.evidence_series(Ledger(), rec)
     assert series["date"] == ["2023-07-31", "2023-08-31", "2023-09-28"]
     assert series["rankIc"] == [0.01, None, 0.01]
     assert series["topCap"] == [0.01, -0.025, 0.01]
     assert all(len(values) == 3 for values in series.values())
+
+
+def test_evidence_checks_recorded_series_digest(tmp_path, monkeypatch):
+    ledger = fq_site.guard.TrialLedger()
+    monkeypatch.setattr(ledger, "root", tmp_path)
+    frame = pd.DataFrame(0.01, index=pd.DatetimeIndex(["2023-09-28"]), columns=list(fq_site.SERIES_FIELDS.values()))
+    path = tmp_path / "series.csv"
+    frame.to_csv(path)
+    rec = trial(series_sha256=fq_site.hashlib.sha256(path.read_bytes()).hexdigest())
+    rec["sample"]["n_periods"] = 1
+    assert fq_site.evidence_series(ledger, rec)["date"] == ["2023-09-28"]
+    path.write_bytes(path.read_bytes() + b"\n")
+    with pytest.raises(ValueError, match="摘要"):
+        fq_site.evidence_series(ledger, rec)
 
 
 def test_forward_freeze_allows_only_additions():
@@ -335,6 +377,7 @@ def test_forward_output_schema_and_no_unfinished_realized(monkeypatch):
     cap = pd.DataFrame([[4e9]], index=[days[1]], columns=["600000"])
     monkeypatch.setattr(fq_site, "price_panel", lambda *args: {"mcap_float": cap})
     monkeypatch.setattr(fq_site.store, "read_securities", lambda _market: pd.DataFrame())
+    monkeypatch.setattr(fq_site, "official_forward", lambda *args: [])
     result = fq_site.export_forward(screen, days, NOW, {})
     assert result["schema"] == "fq-forward-cn/1"
     assert set(result) == {"schema", "generatedAt", "note", "official", "snapshots"}
@@ -349,6 +392,8 @@ def test_forward_fills_complete_month_and_carries_positions(monkeypatch):
     dec = pd.Timestamp("2026-12-31")
     nov = pd.Timestamp("2026-11-30")
     jan = pd.Timestamp("2027-01-29")
+    monkeypatch.setattr(fq_site.guard.Lockbox, "__init__", lambda self: None)
+    monkeypatch.setattr(fq_site.guard.Lockbox, "interval", lambda self, market: (None, nov))
     codes = ["600000", "600001"]
     panel = {field: pd.DataFrame(10.0, index=days, columns=codes) for field in fq_site.FORWARD_FIELDS}
     panel["amount"][:] = 1e9
@@ -367,7 +412,7 @@ def test_forward_fills_complete_month_and_carries_positions(monkeypatch):
         }, panel["mcap_float"].loc[date])}
         for date in (nov, dec, jan)
     ]
-    fq_site.fill_realized(days, snapshots, securities)
+    fq_site.fill_realized(days, snapshots, securities, now="2027-02-01T12:00:00Z")
     assert snapshots[0]["realized"]["periodEnd"] == "2026-12-31"
     assert snapshots[0]["realized"]["byPreset"]["cn_ep_ttm"] == {"topCap": -0.00076, "topEw": -0.00076}
     assert fq_site.NEUTRAL_EP not in snapshots[0]["realized"]["byPreset"]
@@ -375,3 +420,50 @@ def test_forward_fills_complete_month_and_carries_positions(monkeypatch):
     assert snapshots[1]["realized"]["byPreset"]["cn_ep_ttm"] == {"topCap": 0, "topEw": 0}
     assert snapshots[1]["realized"]["byPreset"][fq_site.NEUTRAL_EP] == {"topCap": -0.00076, "topEw": -0.00076}
     assert "realized" not in snapshots[2]
+
+
+def test_screen_rejects_unclosed_future_and_duplicate_bars():
+    days = pd.to_datetime(["2026-11-25", "2026-11-26"])
+    counts = pd.Series([100, 100], index=days)
+    securities = pd.DataFrame({"code": range(100), "list_date": days[0], "delist_date": pd.NaT})
+    with pytest.raises(ValueError, match="未收盘"):
+        fq_site.screen_date(counts, securities, "2026-11-26T06:59:59Z")
+    assert fq_site.screen_date(counts, securities, "2026-11-26T07:00:00Z")[0] == days[-1]
+    with pytest.raises(ValueError, match="截止日"):
+        fq_site.screen_date(counts, securities, NOW, cutoff=pd.Timestamp("2027-01-31"))
+    with pytest.raises(ValueError, match="重复"):
+        fq_site.screen_date(pd.concat([counts, counts]), securities, NOW)
+
+
+@pytest.mark.parametrize("field", ["report_period", "close", "fin_roe"])
+def test_screen_rejects_future_inputs_before_scoring(screen_inputs, field):
+    panel, securities, periods, asof = screen_inputs
+    if field == "report_period":
+        periods.iloc[0] = asof + pd.offsets.Day(1)
+    else:
+        panel[field].loc[asof + pd.offsets.Day(1)] = 1
+    with pytest.raises(ValueError, match="未来数据"):
+        fq_site.make_screen(panel, securities, periods, asof, NOW, {}, neutral_ep_note=NEUTRAL_EP_NOTE)
+
+
+@pytest.mark.parametrize("defect", ["gap", "duplicate", "end", "rank_ic", "top_ew", "univ_cap"])
+def test_evidence_does_not_publish_broken_monthly_history(defect):
+    frame = pd.DataFrame(0.01, index=pd.to_datetime(["2023-07-31", "2023-08-31", "2023-09-28"]),
+                         columns=list(fq_site.SERIES_FIELDS.values()))
+    rec = trial()
+    if defect == "gap":
+        frame = frame.iloc[[0, 2]]
+    elif defect == "duplicate":
+        frame = pd.concat([frame, frame.iloc[:1]])
+    elif defect == "end":
+        frame = frame.iloc[:2]
+    else:
+        frame.loc["2023-08-31", defect] = np.nan
+    rec["sample"]["n_periods"] = len(frame)
+
+    class Ledger:
+        def load_series(self, path, *, sha256=None):
+            return frame
+
+    with pytest.raises(ValueError, match="月度"):
+        fq_site.evidence_series(Ledger(), rec)

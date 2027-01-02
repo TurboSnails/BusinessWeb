@@ -13,21 +13,23 @@ import io
 import json
 import os
 import re
-from collections.abc import Sequence
-from dataclasses import asdict, dataclass, field, is_dataclass
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import asdict, dataclass, field, is_dataclass, replace
 from pathlib import Path
 from typing import Any
 
 import pandas as pd
 
+from .align import _cutoffs
 from .engine import Book, Engine, init_state, state_from_json, state_to_json
-from .errors import EXIT_FROZEN, EXIT_OK, CalendarUnknown, FrozenViolation
+from .errors import EXIT_FROZEN, EXIT_OK, CalendarUnknown, FrozenViolation, Refused
 from .schedule import day, position
-from .types import DECISION_COLUMNS, DayRow, EngineState, Panel, RunConfig, Strategy
+from .types import DECISION_COLUMNS, DayRow, EngineState, Panel, RunConfig, Strategy, StudySpec
 
 STATE, DECISIONS, DAILY = "state.json", "decisions.jsonl", "daily.csv"
 DAILY_COLUMNS = ("date", "nav", "ret", "cost", "cash_weight", "weights", "flags", "fills", "late", "recorded_at")
 NAV_TOL = 1e-9
+SessionInputs = Callable[[pd.Timestamp], tuple[Strategy, Panel, RunConfig]]
 
 
 @dataclass(frozen=True)
@@ -146,11 +148,12 @@ class _Log:
 
 
 # ---------------------------------------------------------------- 冻结的设置
-def _frozen(strategy: Strategy, panel: Panel, cfg: RunConfig, start) -> dict[str, Any]:
+def _frozen(strategy: Strategy, panel: Panel, cfg: RunConfig, start, freeze_sha256: str | None) -> dict[str, Any]:
     if not is_dataclass(cfg.costs):
         raise ValueError(f"成本模型 {type(cfg.costs).__qualname__} 不是 dataclass，记不下费率，中途改了也查不出来；"
                          "前推请给它加上 @dataclass(frozen=True)")
     return json.loads(_json({
+        **({"freeze_sha256": freeze_sha256} if freeze_sha256 is not None else {}),
         "name": strategy.name, "version": strategy.version, "fields": strategy.fields, "features": strategy.features,
         "lookback": strategy.lookback, "schedule": asdict(strategy.schedule), "fill": asdict(cfg.fill),
         "costs": repr(cfg.costs), "hold": cfg.hold, "charge_initial": cfg.charge_initial, "seed": cfg.seed,
@@ -165,16 +168,106 @@ def _same_setup(log: _Log, now: dict[str, Any]) -> None:
 
 
 # ---------------------------------------------------------------- 续写
-def advance(dir: Path, strategy: Strategy, panel: Panel, cfg: RunConfig, *, start, now) -> ForwardReport:
+def prepare_panel(spec: StudySpec, raw: Mapping[str, pd.DataFrame], now: pd.Timestamp,
+                  clock: Mapping[str, str | int]) -> tuple[Panel, pd.Timestamp]:
+    """只把截至最后一个已有行情的收盘时点可知的数据交给前推。日历保留到将来以判断成交日。"""
+    from .lookahead import CALENDAR, _check_tables, check_calendar_table, truncate
+
+    check_calendar_table(raw)
+    if pd.isna(now) or now.tzinfo is None:
+        raise ValueError("前推时钟须为带时区的有效时间")
+    local = now.tz_convert(str(clock["tz"])).tz_localize(None)
+    close_time = pd.Timedelta(int(clock["close_time_ns"]), unit="ns")
+    # 先按冻结的市场时钟裁掉未发布的行，再调用研究代码，避免未来公告连可用日都无法对齐。
+    calendar = (pd.DatetimeIndex(raw[CALENDAR].iloc[:, 0]) if CALENDAR in raw
+                else pd.date_range(local.normalize() - pd.Timedelta(1, "D"), periods=2))
+    _check_tables(raw, spec.raw_time, calendar)
+    end = int(_cutoffs(calendar, close_time).searchsorted(local, side="right"))
+    if not end:
+        raise Refused("新数据里还没有已收盘的交易日，等收盘或补齐历史数据后再前推")
+    available = truncate(raw, spec.raw_time, calendar[end - 1], close_time)
+    sizes = {name: len(table) for name, table in available.items()}
+    panel = spec.build_panel(available)
+    del available
+    if panel.meta.tz != clock["tz"] or panel.meta.close_time != close_time:
+        raise Refused("前推市场时区或收盘时间与冻结记录不符")
+    closes = _cutoffs(panel.calendar, close_time)
+    end = int(closes.searchsorted(local, side="right"))
+    if not end or panel.close.empty or panel.close.index[0] > panel.calendar[end - 1]:
+        raise Refused("新数据里还没有已收盘的行情，等收盘或补齐历史数据后再前推")
+    last_price = panel.close.index.searchsorted(panel.calendar[end - 1], side="right") - 1
+    cut = panel.close.index[last_price]
+    # 行情滞后时从 parse 原表重新裁切。首次建面板可能已经原地填充或删列。
+    visible = truncate(raw, spec.raw_time, cut, panel.meta.close_time)
+    if panel.close.index[-1] != cut or any(len(visible[n]) != sizes[n] for n in raw):
+        clipped = spec.build_panel(visible)
+        if (clipped.meta.tz != panel.meta.tz or clipped.meta.close_time != panel.meta.close_time
+                or not clipped.calendar.equals(panel.calendar)):
+            raise Refused("截去尚不可知的数据后交易日历、时区或收盘时间发生变化，请核对日历来源")
+        if clipped.close.empty or clipped.close.index[-1] != cut:
+            raise Refused(f"截去尚不可知的数据后，末笔行情不在 {cut.date()}，请核对可知时间和价格来源")
+        panel = clipped
+    if any(f.hindsight for f in panel.features.values()):
+        raise Refused("前推特征标了 hindsight（事后才知道），不能写入前推记录")
+    return panel, local
+
+
+def session_inputs(spec: StudySpec, raw: Mapping[str, pd.DataFrame], panel: Panel, cfg: RunConfig) -> SessionInputs:
+    """用各交易日已知的输入重建面板和配置。行情已知的最后一天复用准备好的面板。"""
+    from .lookahead import truncate
+
+    close = panel.meta.close_time
+    calendar = panel.calendar.copy(deep=True)
+    prepared = panel.close.index[-1], panel, cfg
+
+    def at(cut: pd.Timestamp) -> tuple[Strategy, Panel, RunConfig]:
+        nonlocal prepared
+        if cut == prepared[0]:
+            if not prepared[1].calendar.equals(calendar):
+                raise Refused(f"{cut.date()} 的交易日历在前推中被改动")
+            return spec.strategy(), prepared[1], prepared[2]
+        current = spec.build_panel(truncate(raw, spec.raw_time, cut, close))
+        if not current.calendar.equals(calendar):
+            raise Refused(f"{cut.date()} 按当日可知数据重建后交易日历变化；请使用独立交易日历")
+        if current.close.empty:
+            raise Refused(f"{cut.date()} 按当日可知数据重建后没有行情")
+        if current.close.index[-1] > cut or any(f.hindsight for f in current.features.values()):
+            raise Refused(f"{cut.date()} 的前推面板含当时不可知的行情或特征")
+        if current.close.index[-1] < cut:
+            # 处在已经收盘的历史区间内。整日缺价也按引擎的缺价规则记账，不填任何价格。
+            current = replace(current, close=current.close.reindex(current.close.index.append(pd.DatetimeIndex([cut]))))
+        config = spec.config(current)
+        prepared = cut, current, config
+        return spec.strategy(), current, config
+
+    return at
+
+
+def _engine_at(pos: int, engine: Engine, log: _Log, at: SessionInputs | None) -> Engine:
+    if at is None:
+        return engine
+    strategy, panel, cfg = at(engine.m.calendar[pos])
+    frozen = log.frozen
+    _same_setup(log, _frozen(strategy, panel, cfg, frozen["start"], frozen.get("freeze_sha256")))
+    return Engine(panel, cfg, strategy=strategy)
+
+
+def advance(dir: Path, strategy: Strategy, panel: Panel, cfg: RunConfig, *, start, now,
+            freeze_sha256: str | None = None, at: SessionInputs | None = None) -> ForwardReport:
     """处理到 now 为止已收盘、且面板里有行情的交易日。首次调用建档，之后续写。
 
     中途出错（日历未知、缺价等）时，先把已算完的日子存好再抛出，下次从停下的地方继续。
-    补录的决策照常成交并记账，与回测一致；daily.csv 的 late 列标出受它影响的日子，判定时剔除。
+    补录的决策照常成交并记账；daily.csv 的 late 列标出受它影响的日子，判定时剔除。
+    正式前推传入逐日输入提供器；直接传面板的调用由调用方保证面板的点时性。
     """
     now = pd.Timestamp(now)
+    if pd.isna(now):
+        raise ValueError("now 不能为空，无法判断收盘和补录时间")
     if now.tzinfo is not None:
         now = now.tz_convert(panel.meta.tz).tz_localize(None)
-    frozen = _frozen(strategy, panel, cfg, start)
+    cal = panel.calendar
+    closes = _cutoffs(cal, panel.meta.close_time)
+    frozen = _frozen(strategy, panel, cfg, start, freeze_sha256)
     log = _Log.load(Path(dir))
     if log is None:
         log = _Log(Path(dir), frozen, init_state())
@@ -182,63 +275,83 @@ def advance(dir: Path, strategy: Strategy, panel: Panel, cfg: RunConfig, *, star
     if log.updated_at is not None and now < pd.Timestamp(log.updated_at):
         raise ValueError(f"now={now} 早于上次写入时间 {log.updated_at}")
 
+    first = position(day(start), cal)
+    for pos, line in enumerate(log.lines[DAILY][1:], first):
+        prior = line.split(",", 1)[0]
+        if pos >= len(cal) or prior != str(cal[pos].date()):
+            raise FrozenViolation(f"交易日历与已写入的 {prior} 不符，不能跳过或插入旧交易日，请核对日历")
     engine = Engine(panel, cfg, strategy=strategy)
-    cal, close_time = panel.calendar, panel.meta.close_time
-    book, first = Book(log.state, engine.m), position(day(start), cal)
-    closed = min(int((cal + close_time).searchsorted(now, side="right")) - 1, engine.m.last_row)
+    closed = min(int(closes.searchsorted(now, side="right")) - 1, engine.m.last_row)
     new_days: list[str] = []
     new_decisions: dict[str, bool] = {}
+    recorded = {d["decided_on"]: d for d in log.decisions()}
+    late_of = {k: d["late"] for k, d in recorded.items()}
+    for order in log.state.pending:
+        if order.only or late_of[order.decided_on]:
+            continue
+        # 已记账的交易日完全一样，尚未成交的下一个交易日仍可能因日历修订而提前。
+        fill = engine.fill_pos(order.decided_on)
+        written = pd.Timestamp(recorded[order.decided_on]["recorded_at"])
+        if fill is not None and written >= closes[max(fill, first)]:
+            raise FrozenViolation(f"{order.decided_on} 的成交时间已提前到留档时或之前，原按时标记与补录规则冲突，请核对日历")
 
-    def record(decision: dict[str, Any]) -> None:
+    def record(pos: int, decision: dict[str, Any] | None) -> None:
+        if decision is None:
+            raise Refused(f"前推首次决策日 {cal[pos].date()} 所需历史不足，不能跳过，请补齐 lookback 所需的行情和字段")
         name = str(decision["decided_on"].date())
         fill = engine.fill_pos(name)
         if fill is None and now.normalize() > cal[-1]:
             raise CalendarUnknown(f"{name} 的决策算不出成交日：交易日历止于 {cal[-1].date()}，现在已是 {now.date()}，"
                                   "无法判断它算不算补录；请把日历补长到今天以后再跑")
         # start 之前的决策最早在 start 收盘成交
-        late = fill is not None and now >= cal[max(fill, first)] + close_time
-        new_decisions[name] = bool(late)
+        late = fill is not None and now >= closes[max(fill, first)]
+        new_decisions[name] = late_of[name] = bool(late)
         row = {k: decision[k] for k in DECISION_COLUMNS} | {"decided_on": name, "recorded_at": str(now), "late": bool(late),
                                                             "reads": decision["reads"], "state_hash": decision["state_hash"]}
         log.fresh[DECISIONS].append(_json(row))
 
     stopped: Exception | None = None
     try:
-        if book.pos is None:
+        book = Book(log.state, engine.m)
+        if log.state.date is None:
             for pos in engine.warmup(first):
                 if pos > closed or (log.warmed_to is not None and cal[pos] <= day(log.warmed_to)):
                     continue
-                if engine.source.is_due(pos) and (decision := engine.decide(book, pos)) is not None:
-                    record(decision)
-                log.warmed_to, log.state = str(cal[pos].date()), book.to_state(engine.m)
+                if engine.source.is_due(pos):
+                    current = _engine_at(pos, engine, log, at)
+                    if at is not None:
+                        book = Book(log.state, current.m)
+                    record(pos, current.decide(book, pos))
+                    log.state = book.to_state(current.m)
+                log.warmed_to = str(cal[pos].date())
         for pos in range(first if book.pos is None else book.pos + 1, closed + 1):
-            waiting = _whole_orders(log.state)
-            row = engine.advance(book, pos)
-            if row.decision is not None:
-                record(row.decision)
-            log.state = book.to_state(engine.m)
+            waiting = {o.decided_on for o in log.state.pending}
+            current = _engine_at(pos, engine, log, at)
+            if at is not None:
+                book = Book(log.state, current.m)
+            row = current.advance(book, pos)
+            if row.decision is not None or (not late_of and engine.source.is_due(pos)):
+                record(pos, row.decision)
+            log.state = book.to_state(current.m)
             name = str(row.date.date())
-            started = (waiting | ({name} if row.decision and row.decision["target"] is not None else set())
-                       ) - _whole_orders(log.state)
+            if row.decision and row.decision["target"] is not None:
+                waiting.add(name)
+            executed = waiting - {o.decided_on for o in log.state.pending if not o.only}
             before = log.late_position
-            if started:                             # 今天开始成交的最近一次决策，决定之后的持仓算不算补录
-                late_of = {d["decided_on"]: d["late"] for d in log.decisions()}
-                log.late_position = late_of[max(started)]
+            if executed:
+                # 按时的替代单仍有顺延时，旧补录持仓可能还没卖掉。完整成交当天也有旧仓损益。
+                partial = any(o.only for o in log.state.pending)
+                log.late_position = late_of[max(executed)] or (before and partial)
             log.fresh[DAILY].append(_daily_line(row, before or log.late_position, now))
             new_days.append(name)
     except Exception as e:                         # 任何错误都先存进度，免得已按时算出的决策下次变成补录
         stopped = e
-    if any(log.fresh.values()) or log.updated_at is None:
+    if any(log.fresh.values()) or (stopped is None and log.updated_at is None):
         log.save(str(now))
     if stopped is not None:
         raise stopped
     return ForwardReport(log.state.date, tuple(new_days), tuple(new_decisions),
                          tuple(d for d, late in new_decisions.items() if late))
-
-
-def _whole_orders(state: EngineState) -> set[str]:
-    """还没开始成交的挂单（部分顺延的不算）。"""
-    return {o.decided_on for o in state.pending if not o.only}
 
 
 def _daily_line(row: DayRow, late: bool, now: pd.Timestamp) -> str:
@@ -248,7 +361,8 @@ def _daily_line(row: DayRow, late: bool, now: pd.Timestamp) -> str:
 
 
 # ---------------------------------------------------------------- 整段重放
-def replay_check(dir: Path, strategy: Strategy, panel: Panel, cfg: RunConfig) -> ForwardReport:
+def replay_check(dir: Path, strategy: Strategy, panel: Panel, cfg: RunConfig, *,
+                 freeze_sha256: str | None = None, at: SessionInputs | None = None) -> ForwardReport:
     """用现在的数据和代码从头重放，与已写入的记录比。只读，不改任何文件里的历史行。
 
     每次决策都存了「依次请求了什么、读到内容的哈希」。策略是确定的，所以第一处不同就能定性：
@@ -259,13 +373,25 @@ def replay_check(dir: Path, strategy: Strategy, panel: Panel, cfg: RunConfig) ->
     if log is None:
         raise ValueError(f"{Path(dir).name} 里没有前推记录")
     start = log.frozen["start"]
-    _same_setup(log, _frozen(strategy, panel, cfg, start))
+    _same_setup(log, _frozen(strategy, panel, cfg, start, freeze_sha256))
     engine, cal = Engine(panel, cfg, strategy=strategy), panel.calendar
-    book, first = Book(init_state(), engine.m), position(day(start), cal)
+    state, first = init_state(), position(day(start), cal)
+    book = Book(state, engine.m)
     until = log.state.date or log.warmed_to
     last = -1 if until is None else position(day(until), cal)
-    replayed = [engine.decide(book, p) for p in engine.warmup(first) if p <= last and engine.source.is_due(p)]
-    rows = [engine.advance(book, p) for p in range(first, last + 1)]
+    replayed, rows = [], []
+    for p in range(engine.warmup(first).start, last + 1):
+        if p < first and not engine.source.is_due(p):
+            continue
+        current = _engine_at(p, engine, log, at)
+        if at is not None:
+            book = Book(state, current.m)
+        if p < first:
+            replayed.append(current.decide(book, p))
+        else:
+            rows.append(current.advance(book, p))
+        if at is not None:
+            state = book.to_state(current.m)
     new = {str(d["decided_on"].date()): d for d in (*replayed, *(r.decision for r in rows)) if d is not None}
     old = {d["decided_on"]: d for d in log.decisions()}
 

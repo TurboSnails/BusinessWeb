@@ -3,6 +3,7 @@ import React from 'react'
 import { Details } from '../components/ui/Details'
 import { Link } from 'react-router-dom'
 import { planUse } from '../features/strategy-lab/data/plan-use'
+import { RECHECK_AS_OF } from '../features/strategy-lab/data/rebacktest'
 import { OBJECTIVE } from '../features/strategy-lab/data/objective-rescore'
 import type { VerifiedItem } from './VerifiedStrategies.data'
 import type { VfGroup, VfObjective } from './VerifiedStrategies.objective'
@@ -14,19 +15,30 @@ export const VF_TAB_GROUP: Record<VfGroup, string> = {
   skip: '不建议照做',
 }
 
-/** 原来的建议标签的色调：谷底回补可跟，管理期货与 A 股 ETF 轮动不做，其余观察 */
-export const adviceTone = (id: VerifiedItem['id']): 'go' | 'no' | 'wait' =>
-  id === 'refill' ? 'go' : id === 'mf' || id === 'etf-rotation' ? 'no' : 'wait'
+/** 原来的建议标签的色调：管理期货与 A 股 ETF 轮动不做，其余观察 */
+export const adviceTone = (id: VerifiedItem['id']): 'no' | 'wait' =>
+  id === 'mf' || id === 'etf-rotation' ? 'no' : 'wait'
 
-export function VerifiedRules({ items }: { items: readonly (VerifiedItem & { obj: VfObjective })[] }): JSX.Element {
-  const used = items.filter(x => planUse(x.rank).inPlan)
+export function VerifiedRules({ items, issues }: {
+  items: readonly (VerifiedItem & { obj: VfObjective })[]
+  issues: ReadonlyMap<VerifiedItem['id'], string | null>
+}): JSX.Element {
+  const reviewed = items.filter(x => issues.get(x.id) === null)
+  const pending = items.filter(x => issues.get(x.id) !== null)
+  const used = reviewed.filter(x => planUse(x.rank).inPlan)
+  const unused = reviewed.length - used.length
+  const adoption = [
+    used.length > 0 && `${used.map(x => x.label).join('、')}列入作者模拟方案`,
+    unused > 0 && `${used.length > 0 && pending.length === 0 ? '其余 ' : ''}${unused} 项未纳入`,
+    pending.length > 0 && `${pending.map(x => x.label).join('、')}的采用情况待核对`,
+  ].filter(Boolean).join('，')
   return (
     <section id="vf-objective-title" className="vf-rules" aria-labelledby="vf-rules-title" data-testid="verified-objective">
       <h2 id="vf-rules-title" className="vf-rules__title">检验结果与采用情况</h2>
       <p className="vf-rules__status" data-testid="verified-objective-groups">
         <span>检验：{items.length} 项均通过原定检验</span>
-        <span>采用：{used.length ? `${used.map(x => x.label).join('、')}已放进我的分钱方案，其余 ${items.length - used.length} 项没用` : '都没用'}</span>
-        <span>按证据分组 · {OBJECTIVE.asOf}</span>
+        <span>采用：{adoption}</span>
+        <span>历史复算 · {OBJECTIVE.asOf}，重测更新 · {RECHECK_AS_OF}</span>
       </p>
       <Details foldId="standard" className="vf-rules__more" data-testid="verified-objective-more">
         <summary>检验标准与采用条件</summary>

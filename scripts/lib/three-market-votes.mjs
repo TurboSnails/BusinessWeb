@@ -574,3 +574,60 @@ export function frozenViolations(previous, next) {
   }
   return issues
 }
+
+/** L-117 信号月、缺失月和下月目标必须一一对应。三个入口共用，核对过程不涉及收益。 */
+export function threeMarketIssue(data, today) {
+  if (data?.ledger !== LEDGER || data.since !== SINCE) return 'L-117 账本身份或起点不符'
+  const month = today.slice(0, 7)
+  const isMonth = m => typeof m === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(m)
+  const isDate = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(Date.parse(d))
+    && new Date(d).toISOString().slice(0, 10) === d
+  for (const key of ['rows', 'missing', 'returns']) {
+    if (!Array.isArray(data[key])) return `缺 ${key} 数组`
+    let last = ''
+    for (const row of data[key]) {
+      const t = row?.month
+      if (!isMonth(t)) return `${key} 含非法月份`
+      if (t <= last) return `${key} 月份重复或倒序（${t}）`
+      last = t
+      if (key === 'returns') {
+        if (!row.weights) return `returns ${t} 缺目标权重`
+        if (t > month) return `returns 含未来月份（${t}）`
+        continue
+      }
+      if (t >= month) return `${key} 含未结束或未来的月份（${t}）`
+      if (t < SINCE || t > LATEST_SIGNAL_THROUGH) return `${t} 超出前推期`
+      const stamp = key === 'rows' ? row.frozenAt : row.markedAt
+      if (!isDate(stamp) || stamp > today || stamp <= monthEndDay(t)) return `${t} 的留档日期无效`
+    }
+  }
+  const { rows, missing, returns } = data
+  const frozen = new Map(rows.map(r => [r.month, r]))
+  const missed = new Map(missing.map(r => [r.month, r]))
+  if (rows.length + missing.length !== returns.length) return '信号月和次月目标权重没有一一对应'
+  for (const [i, target] of returns.entries()) {
+    const t = addMonth(SINCE, i)
+    const row = frozen.get(t)
+    const gap = missed.get(t)
+    if (!!row === !!gap) return `${t} 缺少记录或同时标为冻结和缺失`
+    if (row) {
+      for (const market of ['A', 'H']) {
+        const reading = row.markets?.[market]
+        const tier = reading?.inputs?.tier
+        if (tier?.status !== 'official' || tier.value !== row.markets?.A?.inputs?.tier?.value
+          || !['offense', 'lean-offense', 'neutral', 'lean-defense', 'defense'].includes(tier.value))
+          return `${t} 缺少一致的正式宏观档位`
+        const votes = reading.votes
+        if (!['valuation', 'trend', 'liquidity', 'global'].every(k => typeof votes?.[k] === 'boolean')
+          || votes.global !== globalUnfavorable(tier.value)) return `${t} ${market} 的四张票不完整或与档位冲突`
+        const share = shareFromVotes(votes)
+        if (reading.favorable !== 4 * share || reading.share !== share) return `${t} ${market} 的票数或比例不符`
+      }
+    }
+    const expected = row ? returnTargetFromSignal(row) : returnTargetForMissingSignal(t, rows, gap.markedAt)
+    if (['signalMonth', 'month', 'signalStatus', 'carryFrom', 'fA', 'fH', 'frozenAt'].some(k => expected[k] !== target[k])
+      || Object.keys(expected.weights).some(k => target.weights[k] !== expected.weights[k]))
+      return `${t} 的次月目标权重或沿用来源不符`
+  }
+  return null
+}
